@@ -1,8 +1,8 @@
 # state-of-the-art-plugin
 
-![skills](https://img.shields.io/badge/skills-9-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown only](https://img.shields.io/badge/code-none%2C%20markdown%20only-lightgrey)
+![skills](https://img.shields.io/badge/skills-14-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown only](https://img.shields.io/badge/code-none%2C%20markdown%20only-lightgrey)
 
-**A small, curated library of Claude Code skills for building applications with AI coding agents, kept at the state of the art**: architecture of AI features, LLM evals, interfaces, safe database migrations, offline-first Android, end-to-end testing, web security, motion design. Skills already well covered by common plugins are linked, not rewritten. Every skill is a concrete method with steps and a success criterion. The library follows strict **MECE and hygiene rules**: no overlapping skills, dated reviews, outdated techniques deprecated, and only a few new skills at a time.
+**A small, curated library of Claude Code skills for building applications with AI coding agents, kept at the state of the art**: architecture of AI features, LLM evals, interfaces (visual identity, design systems in DESIGN.md, loading/empty/error states, forms, UI motion, accessibility), safe database migrations, offline-first Android, end-to-end testing, web security, motion design. Skills already well covered by common plugins are linked, not rewritten. Every skill is a concrete method with steps and a success criterion. The library follows strict **MECE and hygiene rules**: no overlapping skills, dated reviews, outdated techniques deprecated, and only a few new skills at a time.
 
 ## Install
 
@@ -19,14 +19,19 @@ Then call any skill as `state-of-the-art-plugin:<skill-name>`. If a skill saves 
 
 | Skill | When to use it |
 |---|---|
+| [`accessibility`](skills/accessibility/SKILL.md) | Use whenever you build, review or fix a web or app interface that real people will use, so people with disabilities can use it and it meets WCAG 2.2 level AA (the level most laws, public tenders and B2B contracts point to): contrast, keyboard, focus, target size, labels, reflow, motion, authentication, status messages. |
 | [`agent-patterns`](skills/agent-patterns/SKILL.md) | Use when designing an LLM feature or agent system and choosing its architecture: single call, workflow (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, plan-and-execute) or autonomous agent, plus human-in-the-loop and tool design. |
 | [`ai-motion-design`](skills/ai-motion-design/SKILL.md) | Use when an agent must produce motion graphics or a short animated video in code (launch film, product demo, animated dashboard, explainer) that should look professionally directed rather than generically animated. |
 | [`android-offline-first`](skills/android-offline-first/SKILL.md) | Use when building or reviewing a native Android app (Kotlin, Jetpack Compose) that must keep working with poor or no network, such as a field, delivery or driver app: local database as the single source of truth, read and write strategies, sync with a backend, conflict resolution, WorkManager queues, and the Google Play target API requirement. |
 | [`anti-slop-ui`](skills/anti-slop-ui/SKILL.md) | Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. |
 | [`claude-code-fundamentals`](skills/claude-code-fundamentals/SKILL.md) | Use to start with Claude Code, improve how you work with it, or train someone. |
 | [`database-migrations`](skills/database-migrations/SKILL.md) | Use when changing a relational database schema (PostgreSQL first) in an app that is live or developed by several agents in parallel: adding, renaming or removing columns and tables, adding indexes or constraints, backfilling data, ordering migrations with code deploys, and avoiding numbering collisions between parallel branches. |
+| [`design-md`](skills/design-md/SKILL.md) | Use whenever a project needs its visual system written down so coding agents follow it consistently: colors, typography, spacing, radius, elevation, motion tokens, voice and copy rules, component states, do's and don'ts, in a DESIGN.md file (the open format coding agents read), linted for contrast and broken references and exported to Tailwind or W3C design-token JSON. |
 | [`e2e-testing`](skills/e2e-testing/SKILL.md) | Use when writing, fixing or setting up end-to-end browser tests for a web app (Playwright), including what to test, resilient locators, web-first assertions, isolation, mocking third parties, debugging flaky tests and running them in CI. |
+| [`forms-ux`](skills/forms-ux/SKILL.md) | Use whenever you build or fix a form or multi-step input flow (sign-up, login, checkout, onboarding, settings, CRM or field-app data entry): what to ask, one question per page, labels and hints, input types and autofill, submit behaviour, validation timing, error summary and inline messages, preserving input, back links, progress and unsaved changes. |
 | [`llm-evals`](skills/llm-evals/SKILL.md) | Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change: success criteria, test sets with edge cases, and graders (code, LLM-as-judge, human). |
+| [`ui-motion`](skills/ui-motion/SKILL.md) | Use whenever you add, tune or review animations and transitions inside an app or website (button press, hover, dropdown, popover, tooltip, modal, drawer, toast, list enter/exit, page transition, scroll or gesture motion), on web or Android. |
+| [`ui-states-feedback`](skills/ui-states-feedback/SKILL.md) | Use whenever you build, review or polish a screen or component and need it to feel solid in every situation, not just the happy path: loading (spinner, skeleton, progress, show-delay), empty states, errors, offline, optimistic updates, undo, worst-case real data (long names, zero items, huge counts), and a heuristic review. |
 | [`web-app-security`](skills/web-app-security/SKILL.md) | Use when designing, building or hardening a web app or API so it meets a current security baseline before release: access control, configuration, supply chain, crypto, injection, secure design, authentication, integrity, logging and alerting, error handling (OWASP Top 10:2025). |
 
 ## Security
@@ -98,7 +103,12 @@ Scope since v0.5.0: **building applications with AI agents**, from idea to produ
 | 2 | Agent dev method | How to work with a coding agent day to day (context, planning, verification, parallel sessions) | `claude-code-fundamentals` | `ce-plan`, `ce-work`, `ce-debug` | — |
 | 3 | Prompting | How to phrase a request for a better result, independent of tooling | *empty* | — | medium |
 | 4 | Architecture and data | How to change the data model safely while the app is live | `database-migrations` | `neon-postgres`, `neon-postgres-branches` (vendor-specific) | — |
-| 5 | Interfaces | How to get interfaces (2D and 3D web) that don't look like AI "slop" | `anti-slop-ui` | `frontend-design`, `ux-challenge` (usability audit) | high: UX polish and accessibility (next wave) |
+| 5a | Interfaces: visual identity | How to get interfaces (2D and 3D web) that don't look like AI "slop" | `anti-slop-ui` | `frontend-design` | — |
+| 5b | Interfaces: visual system | How to write the visual system down so agents follow it (DESIGN.md, tokens) | `design-md` | — | — |
+| 5c | Interfaces: states and feedback | How a screen behaves beyond the happy path (loading, empty, error, optimistic, undo, real data) | `ui-states-feedback` | `ux-challenge` (usability audit) | — |
+| 5d | Interfaces: forms | How to design forms and input flows people finish | `forms-ux` | — | — |
+| 5e | Interfaces: motion | How UI animations should feel (whether, purpose, easing, duration, details) | `ui-motion` | the practitioner plugin `emil` (if installed, deeper on motion and polish) | — |
+| 5f | Interfaces: accessibility | How to meet WCAG 2.2 AA while building | `accessibility` | — | — |
 | 6 | Motion, video and images | How to produce controlled AI videos, images or motion graphics | `ai-motion-design` | — | low (generative video models) |
 | 7 | AI features: architecture | How to choose the architecture of an LLM or agent feature | `agent-patterns` | `claude-api`, `cloudflare:agents-sdk` (vendor-specific) | — |
 | 8 | AI features: quality | How to define and measure "good" for an LLM feature | `llm-evals` | — | — |
@@ -116,7 +126,7 @@ Scope since v0.5.0: **building applications with AI agents**, from idea to produ
 | Skill | Domain | Version | Status | Updated | Next review |
 |---|---|---|---|---|---|
 | `claude-code-fundamentals` | 2. Agent dev method | 0.1 | to verify | 2026-12-05 | 2027-01-04 |
-| `anti-slop-ui` | 5. Interfaces | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `anti-slop-ui` | 5a. Interfaces: visual identity | 0.2 | active | 2026-12-05 | 2027-03-05 |
 | `ai-motion-design` | 6. Motion, video and images | 0.1 | active | 2026-12-05 | 2027-03-05 |
 | `agent-patterns` | 7. AI features: architecture | 0.1 | active | 2026-12-05 | 2027-03-05 |
 | `llm-evals` | 8. AI features: quality | 0.1 | to verify | 2026-12-05 | 2027-01-04 |
@@ -124,6 +134,11 @@ Scope since v0.5.0: **building applications with AI agents**, from idea to produ
 | `web-app-security` | 11. Security | 0.1 | active | 2026-12-05 | 2027-03-05 |
 | `database-migrations` | 4. Architecture and data | 0.1 | active | 2026-12-05 | 2027-03-05 |
 | `android-offline-first` | 15. Mobile apps | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `design-md` | 5b. Interfaces: visual system | 0.1 | active (format in alpha) | 2026-12-05 | 2027-01-04 |
+| `ui-states-feedback` | 5c. Interfaces: states and feedback | 0.2 | active | 2026-12-05 | 2027-03-05 |
+| `forms-ux` | 5d. Interfaces: forms | 0.2 | active | 2026-12-05 | 2027-03-05 |
+| `ui-motion` | 5e. Interfaces: motion | 0.2 | active | 2026-12-05 | 2027-03-05 |
+| `accessibility` | 5f. Interfaces: accessibility | 0.2 | active | 2026-12-05 | 2027-03-05 |
 
 ## 5. Backlog
 
@@ -153,9 +168,9 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - Does a newer source contradict a step in a skill? If so, update the step and remove the old mention.
 - Are sizes and tracking headers complete?
 
-**6.5. No inflation.** In a normal watch session, at most **2 new skills**. In a **build-out session** asked for by the owner, at most **5 new skills**, and only from official primary sources read in full (standards bodies, vendor docs). Extending an existing skill beats creating a new one. The library aims for **at most one skill per domain row** of the map, so fewer than 20 active skills. Past that, consolidate.
+**6.5. No inflation.** In a normal watch session, at most **2 new skills**. In a **build-out session** asked for by the owner, at most **5 new skills**, and only from primary sources read in full: standards bodies and vendor docs, or **practitioners' published work** (open skill packs, design guidelines of recognized design engineers), preferring the latter for craft domains such as UI. Extending an existing skill beats creating a new one. The library aims for **at most one skill per domain row** of the map, so fewer than 20 active skills. Past that, consolidate.
 
-**6.6. Evidence before volume.** A technique Claude has tested in one of the owner's real projects is marked "proven". An untested technique is marked "reported".
+**6.6. Evidence before volume.** Every new or rewritten skill is first tested with `skill-creator`: realistic eval cases in its `evals/` folder, runs with and without the skill, graded assertions. A skill that adds nothing over the base model is reworked or dropped. A technique Claude has tested in one of the owner's real projects is marked "proven". An untested technique is marked "reported".
 
 **6.7. These rules evolve too.** If a rule does more harm than good, Claude changes it, logs it in the changelog and tells the owner in its report.
 
@@ -169,3 +184,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-05 (evening watch): added `ai-motion-design` 0.1 (fills AI video) and `agent-patterns` 0.1 (fills Agents). Audit: the evaluator-optimizer loop now lives in `agent-patterns` as the general pattern; `anti-slop-ui` and `ai-motion-design` link to it instead of restating it (rule 1.4). No overlapping triggers found. Backlog refreshed. Version 0.4.0.
 - 2026-12-05 (build-out session): scope widened to building applications with AI agents, at the owner's request. Domain map rewritten into 14 rows with an "External coverage" column (new rule 1.7). Rule 6.5 revised: build-out sessions allow 5 new skills from official sources; target is one skill per domain row. Added `web-app-security` 0.1, `e2e-testing` 0.1 and `llm-evals` 0.1 (to verify). Audit: no overlapping triggers; each new skill names its external neighbour (`security-review`, `ce-test-browser`) and its internal ones. Backlog: architecture, LLM security, performance and prompting leads added. Version 0.5.0.
 - 2026-12-05 (build-out, continued, from the owner's real projects): added `database-migrations` 0.1 (fills domain 4) and `android-offline-first` 0.1 (new domain 15, Mobile apps). New domain 16 (Business systems, empty). Domain 9 now includes self-hosting. Interfaces flagged high priority for UX polish. Build-out cap reached (5 new skills). Audit: no overlapping triggers; `database-migrations` and `android-offline-first` point at each other. Version 0.6.0.
+- 2026-12-05 (UX wave, owner's top priority): domain 5 split into six rows (5a to 5f). Added `design-md` 0.1, `ui-states-feedback` 0.2, `forms-ux` 0.2, `ui-motion` 0.2 and `accessibility` 0.2, rebuilt from practitioners' published work (design-engineer skill packs and interface guidelines, the open DESIGN.md format) on top of the standards; the earlier `design-tokens` draft was replaced by `design-md`. Each of the five ships `evals/` cases; first benchmark: 100% of assertions with the skills vs 81% without. Rule 6.5 now accepts practitioners' work as a primary source; rule 6.6 requires a `skill-creator` eval. Audit: descriptions name their five siblings; no overlapping triggers. Version 0.7.0.

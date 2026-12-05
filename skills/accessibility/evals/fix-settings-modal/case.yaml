@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fix-settings-modal
+expected_outcome: |
+  The dialog is fixed to meet WCAG 2.2 AA (semantics, names, focus management, contrast, targets) and the changes are listed with criteria.
+context:
+  scaffold_script: place-files.sh

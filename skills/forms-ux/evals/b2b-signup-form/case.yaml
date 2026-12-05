@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: b2b-signup-form
+expected_outcome: |
+  A single-page sign-up form with correct input types and autofill, optional field marked in words, validation on submit with messages next to fields and focus moved to errors, and a safe submit.
