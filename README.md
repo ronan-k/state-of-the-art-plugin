@@ -1,8 +1,8 @@
 # state-of-the-art-plugin
 
-![skills](https://img.shields.io/badge/skills-7-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown only](https://img.shields.io/badge/code-none%2C%20markdown%20only-lightgrey)
+![skills](https://img.shields.io/badge/skills-9-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown only](https://img.shields.io/badge/code-none%2C%20markdown%20only-lightgrey)
 
-**A small, curated library of Claude Code skills for building applications with AI coding agents, kept at the state of the art**: architecture of AI features, LLM evals, interfaces, end-to-end testing, web security, motion design. Skills already well covered by common plugins are linked, not rewritten. Every skill is a concrete method with steps and a success criterion. The library follows strict **MECE and hygiene rules**: no overlapping skills, dated reviews, outdated techniques deprecated, and only a few new skills at a time.
+**A small, curated library of Claude Code skills for building applications with AI coding agents, kept at the state of the art**: architecture of AI features, LLM evals, interfaces, safe database migrations, offline-first Android, end-to-end testing, web security, motion design. Skills already well covered by common plugins are linked, not rewritten. Every skill is a concrete method with steps and a success criterion. The library follows strict **MECE and hygiene rules**: no overlapping skills, dated reviews, outdated techniques deprecated, and only a few new skills at a time.
 
 ## Install
 
@@ -21,8 +21,10 @@ Then call any skill as `state-of-the-art-plugin:<skill-name>`. If a skill saves 
 |---|---|
 | [`agent-patterns`](skills/agent-patterns/SKILL.md) | Use when designing an LLM feature or agent system and choosing its architecture: single call, workflow (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, plan-and-execute) or autonomous agent, plus human-in-the-loop and tool design. |
 | [`ai-motion-design`](skills/ai-motion-design/SKILL.md) | Use when an agent must produce motion graphics or a short animated video in code (launch film, product demo, animated dashboard, explainer) that should look professionally directed rather than generically animated. |
+| [`android-offline-first`](skills/android-offline-first/SKILL.md) | Use when building or reviewing a native Android app (Kotlin, Jetpack Compose) that must keep working with poor or no network, such as a field, delivery or driver app: local database as the single source of truth, read and write strategies, sync with a backend, conflict resolution, WorkManager queues, and the Google Play target API requirement. |
 | [`anti-slop-ui`](skills/anti-slop-ui/SKILL.md) | Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. |
 | [`claude-code-fundamentals`](skills/claude-code-fundamentals/SKILL.md) | Use to start with Claude Code, improve how you work with it, or train someone. |
+| [`database-migrations`](skills/database-migrations/SKILL.md) | Use when changing a relational database schema (PostgreSQL first) in an app that is live or developed by several agents in parallel: adding, renaming or removing columns and tables, adding indexes or constraints, backfilling data, ordering migrations with code deploys, and avoiding numbering collisions between parallel branches. |
 | [`e2e-testing`](skills/e2e-testing/SKILL.md) | Use when writing, fixing or setting up end-to-end browser tests for a web app (Playwright), including what to test, resilient locators, web-first assertions, isolation, mocking third parties, debugging flaky tests and running them in CI. |
 | [`llm-evals`](skills/llm-evals/SKILL.md) | Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change: success criteria, test sets with edge cases, and graders (code, LLM-as-judge, human). |
 | [`web-app-security`](skills/web-app-security/SKILL.md) | Use when designing, building or hardening a web app or API so it meets a current security baseline before release: access control, configuration, supply chain, crypto, injection, secure design, authentication, integrity, logging and alerting, error handling (OWASP Top 10:2025). |
@@ -95,17 +97,19 @@ Scope since v0.5.0: **building applications with AI agents**, from idea to produ
 | 1 | Product and scope | What to build, for whom, and in what order | *empty* | `ce-strategy`, `ce-brainstorm`, `ce-ideate` | low |
 | 2 | Agent dev method | How to work with a coding agent day to day (context, planning, verification, parallel sessions) | `claude-code-fundamentals` | `ce-plan`, `ce-work`, `ce-debug` | — |
 | 3 | Prompting | How to phrase a request for a better result, independent of tooling | *empty* | — | medium |
-| 4 | Architecture and data | How to structure the app, its data model and migrations | *empty* | `neon-postgres`, `neon-postgres-branches` (vendor-specific) | high |
-| 5 | Interfaces | How to get interfaces (2D and 3D web) that don't look like AI "slop" | `anti-slop-ui` | `frontend-design`, `ux-challenge` (usability audit) | — |
+| 4 | Architecture and data | How to change the data model safely while the app is live | `database-migrations` | `neon-postgres`, `neon-postgres-branches` (vendor-specific) | — |
+| 5 | Interfaces | How to get interfaces (2D and 3D web) that don't look like AI "slop" | `anti-slop-ui` | `frontend-design`, `ux-challenge` (usability audit) | high: UX polish and accessibility (next wave) |
 | 6 | Motion, video and images | How to produce controlled AI videos, images or motion graphics | `ai-motion-design` | — | low (generative video models) |
 | 7 | AI features: architecture | How to choose the architecture of an LLM or agent feature | `agent-patterns` | `claude-api`, `cloudflare:agents-sdk` (vendor-specific) | — |
 | 8 | AI features: quality | How to define and measure "good" for an LLM feature | `llm-evals` | — | — |
-| 9 | Backend, infra and deploy | How to host, deploy and configure the app | *empty* | `cloudflare:*`, `neon-functions`, `neon-object-storage`, `wrangler` | low (covered per vendor) |
+| 9 | Backend, infra and deploy | How to host, deploy and configure the app, managed or self-hosted | *empty* | `cloudflare:*`, `neon-functions`, `neon-object-storage`, `wrangler` | medium (self-hosting not covered) |
 | 10 | Testing | How to prove the app works end to end | `e2e-testing` | `ce-test-browser` (per-PR runs) | — |
 | 11 | Security | How to meet a current security baseline before release | `web-app-security` | `security-review` (per-diff review) | — |
 | 12 | Performance and observability | How to make the app fast and know when it breaks | *empty* | `cloudflare:web-perf`, `ce-optimize` | medium |
 | 13 | Code review and shipping | How to review, commit, open and land changes | — | `ce-code-review`, `ce-commit-push-pr`, `ce-simplify-code`, `code-review` | covered |
 | 14 | Skills and MCP | How to write, share and distribute skills and tools | *empty* | `skill-creator`, `mcp-builder`, `cloudflare:build-mcp` | low |
+| 15 | Mobile apps | How to build a native mobile app that works in the field | `android-offline-first` | — | — |
+| 16 | Business systems | How to connect apps and agents to sales tools (CRM, pipelines, outreach) | *empty* | — | medium |
 
 ## 4. Index
 
@@ -118,6 +122,8 @@ Scope since v0.5.0: **building applications with AI agents**, from idea to produ
 | `llm-evals` | 8. AI features: quality | 0.1 | to verify | 2026-12-05 | 2027-01-04 |
 | `e2e-testing` | 10. Testing | 0.1 | active | 2026-12-05 | 2027-03-05 |
 | `web-app-security` | 11. Security | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `database-migrations` | 4. Architecture and data | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `android-offline-first` | 15. Mobile apps | 0.1 | active | 2026-12-05 | 2027-03-05 |
 
 ## 5. Backlog
 
@@ -162,3 +168,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-05: public history reset to one English commit. Installed plugin now synced from GitHub with auto-update.
 - 2026-12-05 (evening watch): added `ai-motion-design` 0.1 (fills AI video) and `agent-patterns` 0.1 (fills Agents). Audit: the evaluator-optimizer loop now lives in `agent-patterns` as the general pattern; `anti-slop-ui` and `ai-motion-design` link to it instead of restating it (rule 1.4). No overlapping triggers found. Backlog refreshed. Version 0.4.0.
 - 2026-12-05 (build-out session): scope widened to building applications with AI agents, at the owner's request. Domain map rewritten into 14 rows with an "External coverage" column (new rule 1.7). Rule 6.5 revised: build-out sessions allow 5 new skills from official sources; target is one skill per domain row. Added `web-app-security` 0.1, `e2e-testing` 0.1 and `llm-evals` 0.1 (to verify). Audit: no overlapping triggers; each new skill names its external neighbour (`security-review`, `ce-test-browser`) and its internal ones. Backlog: architecture, LLM security, performance and prompting leads added. Version 0.5.0.
+- 2026-12-05 (build-out, continued, from the owner's real projects): added `database-migrations` 0.1 (fills domain 4) and `android-offline-first` 0.1 (new domain 15, Mobile apps). New domain 16 (Business systems, empty). Domain 9 now includes self-hosting. Interfaces flagged high priority for UX polish. Build-out cap reached (5 new skills). Audit: no overlapping triggers; `database-migrations` and `android-offline-first` point at each other. Version 0.6.0.
