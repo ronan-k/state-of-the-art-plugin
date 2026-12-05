@@ -1,6 +1,6 @@
 # state-of-the-art-plugin
 
-![skills](https://img.shields.io/badge/skills-2-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown only](https://img.shields.io/badge/code-none%2C%20markdown%20only-lightgrey)
+![skills](https://img.shields.io/badge/skills-4-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown only](https://img.shields.io/badge/code-none%2C%20markdown%20only-lightgrey)
 
 **A small, curated library of Claude Code skills that tracks the state of the art** in AI agents, AI interface design, prompting and AI video. Every skill is a concrete method with steps and a success criterion. The library follows strict **MECE and hygiene rules**: no overlapping skills, dated reviews, outdated techniques deprecated, and only a few new skills at a time.
 
@@ -19,6 +19,8 @@ Then call any skill as `state-of-the-art-plugin:<skill-name>`. If a skill saves 
 
 | Skill | When to use it |
 |---|---|
+| [`agent-patterns`](skills/agent-patterns/SKILL.md) | Use when designing an LLM feature or agent system and choosing its architecture: single call, workflow (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, plan-and-execute) or autonomous agent, plus human-in-the-loop and tool design. |
+| [`ai-motion-design`](skills/ai-motion-design/SKILL.md) | Use when an agent must produce motion graphics or a short animated video in code (launch film, product demo, animated dashboard, explainer) that should look professionally directed rather than generically animated. |
 | [`anti-slop-ui`](skills/anti-slop-ui/SKILL.md) | Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. |
 | [`claude-code-fundamentals`](skills/claude-code-fundamentals/SKILL.md) | Use to start with Claude Code, improve how you work with it, or train someone. |
 
@@ -86,8 +88,8 @@ Skills must not overlap (mutually exclusive), and together they must cover the t
 | Claude Code method | How to work effectively with a coding agent (context, planning, verification, parallel sessions) | `claude-code-fundamentals` |
 | Interfaces | How to get interfaces (2D and 3D web) that don't look like AI "slop" | `anti-slop-ui` |
 | Prompting | How to phrase a request for a better result, independent of tooling | *empty* |
-| Agents and orchestration | How to design and run multi-agent systems | *empty* |
-| AI video and images | How to produce controlled AI videos or images | *empty* |
+| Agents and orchestration | How to choose and build the architecture of an LLM or agent system | `agent-patterns` |
+| AI video and images | How to produce controlled AI videos or images | `ai-motion-design` (motion graphics in code); generative video models: *empty* |
 | Skills and MCP | How to write, share and distribute skills and tools | *empty* |
 
 ## 4. Index
@@ -96,6 +98,8 @@ Skills must not overlap (mutually exclusive), and together they must cover the t
 |---|---|---|---|---|---|
 | `anti-slop-ui` | Interfaces | 0.1 | active | 2026-12-05 | 2027-03-05 |
 | `claude-code-fundamentals` | Claude Code method | 0.1 | to verify | 2026-12-05 | 2027-01-04 |
+| `agent-patterns` | Agents and orchestration | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `ai-motion-design` | AI video and images | 0.1 | active | 2026-12-05 | 2027-03-05 |
 
 ## 5. Backlog
 
@@ -138,3 +142,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-05: automatic install allowed by the owner (rule 2.9). Added continuous improvement rules (§6). Version 0.2.0.
 - 2026-12-05: everything renamed to `state-of-the-art-plugin` and translated to English. Version 0.3.0.
 - 2026-12-05: public history reset to one English commit. Installed plugin now synced from GitHub with auto-update.
+- 2026-12-05 (evening watch): added `ai-motion-design` 0.1 (fills AI video) and `agent-patterns` 0.1 (fills Agents). Audit: the evaluator-optimizer loop now lives in `agent-patterns` as the general pattern; `anti-slop-ui` and `ai-motion-design` link to it instead of restating it (rule 1.4). No overlapping triggers found. Backlog refreshed. Version 0.4.0.
