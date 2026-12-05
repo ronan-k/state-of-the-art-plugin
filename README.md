@@ -1,0 +1,139 @@
+# state-of-the-art-plugin
+
+![skills](https://img.shields.io/badge/skills-2-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown only](https://img.shields.io/badge/code-none%2C%20markdown%20only-lightgrey)
+
+**A small, curated library of Claude Code skills that tracks the state of the art** in AI agents, AI interface design, prompting and AI video. Every skill is a concrete method with steps and a success criterion. The library follows strict **MECE and hygiene rules**: no overlapping skills, dated reviews, outdated techniques deprecated, and only a few new skills at a time.
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add <owner>/state-of-the-art-plugin
+/plugin install state-of-the-art-plugin@state-of-the-art-plugin
+```
+
+Then call any skill as `state-of-the-art-plugin:<skill-name>`. If a skill saves you time, a ⭐ helps others find it.
+
+## Skills
+
+| Skill | When to use it |
+|---|---|
+| [`anti-slop-ui`](skills/anti-slop-ui/SKILL.md) | Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. |
+| [`claude-code-fundamentals`](skills/claude-code-fundamentals/SKILL.md) | Use to start with Claude Code, improve how you work with it, or train someone. |
+
+## Security
+
+- The plugin contains **only Markdown files**: no scripts, no hooks, no MCP server, nothing runs at install.
+- All content is rewritten in our own words. No third-party text is copied.
+- Before installing an update, you can read the diff: everything is plain text.
+
+## License
+
+Content under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Methods synthesised from practices shared publicly by the community.
+
+---
+
+# How the library is maintained
+
+## 1. MECE rules
+
+Skills must not overlap (mutually exclusive), and together they must cover the topics of the watch (collectively exhaustive).
+
+**1.1. A fixed domain map.** Every skill belongs to **exactly one** domain on the map (§3). A new domain means changing the map, and the owner must approve it.
+
+**1.2. One problem, one skill.** A skill answers one precise question, such as "how do I stop an agent from producing a generic interface?". It does not cover a vague topic like "design". If two skills answer the same question, merge them.
+
+**1.3. A written boundary.** Every SKILL.md has an "Out of scope" section that points to the neighbouring skill. The `description` starts with the trigger ("Use when…") and names the closest excluded case.
+
+**1.4. A general principle lives in the most general skill.** Example: "give the agent a way to check its own work" belongs to `claude-code-fundamentals`. `anti-slop-ui` does not repeat it. It applies it to interfaces and links back.
+
+**1.5. Overlap test before creating anything.** For each existing skill in the same domain, ask whether the new technique would fit there without changing that skill's question.
+- If yes, **extend** the existing skill: add the source and bump the minor version.
+- If no, create a new skill and adjust the neighbour's boundary.
+
+**1.6. Gaps stay visible.** A domain with no skill yet is marked "empty". Leads that are spotted but not yet well sourced go to the **backlog** (§5). They do not become speculative skills.
+
+## 2. Hygiene rules
+
+**2.1. Sources are mandatory.** Every skill is grounded in at least one primary source read in full. A summary of a summary does not count. Sources are kept in the working copy and are not published.
+
+**2.2. Paraphrase only.** All content is rewritten. No quote longer than 15 words, and no copying of authors' prompts. We write our own versions.
+
+**2.3. A tracking header** at the top of every SKILL.md, under the frontmatter:
+`Version · Updated · Status · Next review`
+- Status is one of `active`, `to verify` (old or untested source) or `deprecated`.
+- The next review is **90 days** after the update, or **30 days** if the status is `to verify`.
+
+**2.4. Versioning.** A minor version (0.x → 0.x+1) means a source or technique was added. A major version means the skill's question or boundary changed.
+
+**2.5. Merging.** When two skills overlap, the one with more sources absorbs the other. The other is deprecated and points to the winner.
+
+**2.6. Deprecation and removal.** An outdated technique (an abandoned tool, or a method contradicted by a newer and stronger source) gets the `deprecated` status, with the reason and the replacement. Its folder moves to `_deprecated/`, which Claude Code does not load. It is deleted after 90 days without use.
+
+**2.7. Red flags.** Some posts are never used as sources: engagement bait ("comment X and I'll send you…"), numbers without proof, undisclosed promotion.
+
+**2.8. Size limit.** A SKILL.md stays under 200 lines. Beyond that, split it without breaking rule 1.2, or move the detail into extra files in the same folder.
+
+**2.9. Automatic install, public release on approval.** Since 2026-12-05, the owner allows skills to be added, changed and installed without case-by-case approval, as long as the rules in this file are followed. Every **public release** still needs the owner's explicit approval.
+
+**2.10. Changelog.** Every change gets one dated line in the changelog (§7).
+
+## 3. Domain map
+
+| Domain | Question covered | Skills |
+|---|---|---|
+| Claude Code method | How to work effectively with a coding agent (context, planning, verification, parallel sessions) | `claude-code-fundamentals` |
+| Interfaces | How to get interfaces (2D and 3D web) that don't look like AI "slop" | `anti-slop-ui` |
+| Prompting | How to phrase a request for a better result, independent of tooling | *empty* |
+| Agents and orchestration | How to design and run multi-agent systems | *empty* |
+| AI video and images | How to produce controlled AI videos or images | *empty* |
+| Skills and MCP | How to write, share and distribute skills and tools | *empty* |
+
+## 4. Index
+
+| Skill | Domain | Version | Status | Updated | Next review |
+|---|---|---|---|---|---|
+| `anti-slop-ui` | Interfaces | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `claude-code-fundamentals` | Claude Code method | 0.1 | to verify | 2026-12-05 | 2027-01-04 |
+
+## 5. Backlog
+
+Kept in the working copy.
+
+## 6. Continuous improvement rules (applied by Claude)
+
+**6.1. Routine for every watch session**, in this order:
+1. Review the skills whose review date has passed.
+2. Work through the backlog.
+3. Add new sources.
+4. Run the audit (6.4).
+5. Update the changelog.
+
+**6.2. From backlog to skill.** A lead becomes a skill when both conditions hold:
+- it has **one primary source read in full** (post, carousel, transcript, docs), **or two independent sources** that agree;
+- it answers a question no existing skill covers (test 1.5).
+
+Otherwise it stays in the backlog, with a note on what is missing.
+
+**6.3. Every skill must be actionable.** It has concrete steps and a checkable success criterion, such as "every score at 8 or higher". A list of tips with no method is not a skill. It goes into the notes of an existing skill.
+
+**6.4. Library audit at the end of every session.**
+- Do two `description` fields trigger on the same request? If so, fix the boundaries or merge (rule 2.5).
+- Has a domain been "empty" for more than 60 days? If so, flag it to the owner, or propose removing the domain from the map.
+- Is a skill's general principle copied into another skill? If so, replace the copy with a link (rule 1.4).
+- Does a newer source contradict a step in a skill? If so, update the step and remove the old mention.
+- Are sizes and tracking headers complete?
+
+**6.5. No inflation.** At most **2 new skills per session**. Extending an existing skill beats creating a new one. The library aims for fewer than 15 active skills. Past that, consolidate.
+
+**6.6. Evidence before volume.** A technique Claude has tested in one of the owner's real projects is marked "proven". An untested technique is marked "reported".
+
+**6.7. These rules evolve too.** If a rule does more harm than good, Claude changes it, logs it in the changelog and tells the owner in its report.
+
+## 7. Changelog
+
+- 2026-12-05: library created, with MECE and hygiene rules and the domain map. Added `anti-slop-ui` 0.1 and `claude-code-fundamentals` 0.1.
+- 2026-12-05: packaged as an installable Claude Code plugin, with its own local marketplace.
+- 2026-12-05: automatic install allowed by the owner (rule 2.9). Added continuous improvement rules (§6). Version 0.2.0.
+- 2026-12-05: everything renamed to `state-of-the-art-plugin` and translated to English. Version 0.3.0.
