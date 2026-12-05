@@ -34,7 +34,7 @@ From the references, record the exact values: fonts, type scale, spacing, colors
 - Rebuild the page **one section at a time**, with the user's own content. Never reuse the reference's logo, copy or images.
 
 ### 4. Scored review loop
-This is the interface version of the principle "give the agent a way to check its own work" (see claude-code-fundamentals).
+This is the interface version of the principle "give the agent a way to check its own work" (see claude-code-fundamentals) and of the evaluator-optimizer pattern (see agent-patterns).
 1. Describe the layout in words, then build the section, then take a screenshot at desktop and phone widths next to the reference.
 2. A **fresh reviewer** scores the section from 1 to 10 on five criteria: type, spacing, color, layout, motion. The reviewer is a subagent or a new session, with none of the build context. It also lists **5 patterns** the section shares with a default AI-built page.
 3. Fix the lowest score and every pattern on the list, then review again.
