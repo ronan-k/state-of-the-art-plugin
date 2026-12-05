@@ -137,3 +137,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-05: packaged as an installable Claude Code plugin, with its own local marketplace.
 - 2026-12-05: automatic install allowed by the owner (rule 2.9). Added continuous improvement rules (§6). Version 0.2.0.
 - 2026-12-05: everything renamed to `state-of-the-art-plugin` and translated to English. Version 0.3.0.
+- 2026-12-05: public history reset to one English commit. Installed plugin now synced from GitHub with auto-update.
