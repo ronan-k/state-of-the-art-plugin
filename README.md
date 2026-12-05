@@ -1,8 +1,8 @@
 # state-of-the-art-plugin
 
-![skills](https://img.shields.io/badge/skills-4-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown only](https://img.shields.io/badge/code-none%2C%20markdown%20only-lightgrey)
+![skills](https://img.shields.io/badge/skills-7-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown only](https://img.shields.io/badge/code-none%2C%20markdown%20only-lightgrey)
 
-**A small, curated library of Claude Code skills that tracks the state of the art** in AI agents, AI interface design, prompting and AI video. Every skill is a concrete method with steps and a success criterion. The library follows strict **MECE and hygiene rules**: no overlapping skills, dated reviews, outdated techniques deprecated, and only a few new skills at a time.
+**A small, curated library of Claude Code skills for building applications with AI coding agents, kept at the state of the art**: architecture of AI features, LLM evals, interfaces, end-to-end testing, web security, motion design. Skills already well covered by common plugins are linked, not rewritten. Every skill is a concrete method with steps and a success criterion. The library follows strict **MECE and hygiene rules**: no overlapping skills, dated reviews, outdated techniques deprecated, and only a few new skills at a time.
 
 ## Install
 
@@ -23,6 +23,9 @@ Then call any skill as `state-of-the-art-plugin:<skill-name>`. If a skill saves 
 | [`ai-motion-design`](skills/ai-motion-design/SKILL.md) | Use when an agent must produce motion graphics or a short animated video in code (launch film, product demo, animated dashboard, explainer) that should look professionally directed rather than generically animated. |
 | [`anti-slop-ui`](skills/anti-slop-ui/SKILL.md) | Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. |
 | [`claude-code-fundamentals`](skills/claude-code-fundamentals/SKILL.md) | Use to start with Claude Code, improve how you work with it, or train someone. |
+| [`e2e-testing`](skills/e2e-testing/SKILL.md) | Use when writing, fixing or setting up end-to-end browser tests for a web app (Playwright), including what to test, resilient locators, web-first assertions, isolation, mocking third parties, debugging flaky tests and running them in CI. |
+| [`llm-evals`](skills/llm-evals/SKILL.md) | Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change: success criteria, test sets with edge cases, and graders (code, LLM-as-judge, human). |
+| [`web-app-security`](skills/web-app-security/SKILL.md) | Use when designing, building or hardening a web app or API so it meets a current security baseline before release: access control, configuration, supply chain, crypto, injection, secure design, authentication, integrity, logging and alerting, error handling (OWASP Top 10:2025). |
 
 ## Security
 
@@ -56,6 +59,8 @@ Skills must not overlap (mutually exclusive), and together they must cover the t
 
 **1.6. Gaps stay visible.** A domain with no skill yet is marked "empty". Leads that are spotted but not yet well sourced go to the **backlog** (§5). They do not become speculative skills.
 
+**1.7. External coverage counts.** A domain or question already covered by a skill installed alongside this library (built-in Claude Code skills, vendor plugins, workflow plugins) is **covered**: the map names that skill and we link to it instead of rewriting it. We only write a skill where nothing installed answers the question, or where ours adds a cross-vendor standard the installed one lacks. Each of our skills names the external skill next to it in "Out of scope".
+
 ## 2. Hygiene rules
 
 **2.1. Sources are mandatory.** Every skill is grounded in at least one primary source read in full. A summary of a summary does not count. Sources are kept in the working copy and are not published.
@@ -83,23 +88,36 @@ Skills must not overlap (mutually exclusive), and together they must cover the t
 
 ## 3. Domain map
 
-| Domain | Question covered | Skills |
-|---|---|---|
-| Claude Code method | How to work effectively with a coding agent (context, planning, verification, parallel sessions) | `claude-code-fundamentals` |
-| Interfaces | How to get interfaces (2D and 3D web) that don't look like AI "slop" | `anti-slop-ui` |
-| Prompting | How to phrase a request for a better result, independent of tooling | *empty* |
-| Agents and orchestration | How to choose and build the architecture of an LLM or agent system | `agent-patterns` |
-| AI video and images | How to produce controlled AI videos or images | `ai-motion-design` (motion graphics in code); generative video models: *empty* |
-| Skills and MCP | How to write, share and distribute skills and tools | *empty* |
+Scope since v0.5.0: **building applications with AI agents**, from idea to production, plus the AI-practice domains the watch started with. Columns: our skill, and the installed external skill that already covers the question (rule 1.7). Priority applies to empty cells only.
+
+| # | Domain | Question covered | Our skill | External coverage | Gap priority |
+|---|---|---|---|---|---|
+| 1 | Product and scope | What to build, for whom, and in what order | *empty* | `ce-strategy`, `ce-brainstorm`, `ce-ideate` | low |
+| 2 | Agent dev method | How to work with a coding agent day to day (context, planning, verification, parallel sessions) | `claude-code-fundamentals` | `ce-plan`, `ce-work`, `ce-debug` | — |
+| 3 | Prompting | How to phrase a request for a better result, independent of tooling | *empty* | — | medium |
+| 4 | Architecture and data | How to structure the app, its data model and migrations | *empty* | `neon-postgres`, `neon-postgres-branches` (vendor-specific) | high |
+| 5 | Interfaces | How to get interfaces (2D and 3D web) that don't look like AI "slop" | `anti-slop-ui` | `frontend-design`, `ux-challenge` (usability audit) | — |
+| 6 | Motion, video and images | How to produce controlled AI videos, images or motion graphics | `ai-motion-design` | — | low (generative video models) |
+| 7 | AI features: architecture | How to choose the architecture of an LLM or agent feature | `agent-patterns` | `claude-api`, `cloudflare:agents-sdk` (vendor-specific) | — |
+| 8 | AI features: quality | How to define and measure "good" for an LLM feature | `llm-evals` | — | — |
+| 9 | Backend, infra and deploy | How to host, deploy and configure the app | *empty* | `cloudflare:*`, `neon-functions`, `neon-object-storage`, `wrangler` | low (covered per vendor) |
+| 10 | Testing | How to prove the app works end to end | `e2e-testing` | `ce-test-browser` (per-PR runs) | — |
+| 11 | Security | How to meet a current security baseline before release | `web-app-security` | `security-review` (per-diff review) | — |
+| 12 | Performance and observability | How to make the app fast and know when it breaks | *empty* | `cloudflare:web-perf`, `ce-optimize` | medium |
+| 13 | Code review and shipping | How to review, commit, open and land changes | — | `ce-code-review`, `ce-commit-push-pr`, `ce-simplify-code`, `code-review` | covered |
+| 14 | Skills and MCP | How to write, share and distribute skills and tools | *empty* | `skill-creator`, `mcp-builder`, `cloudflare:build-mcp` | low |
 
 ## 4. Index
 
 | Skill | Domain | Version | Status | Updated | Next review |
 |---|---|---|---|---|---|
-| `anti-slop-ui` | Interfaces | 0.1 | active | 2026-12-05 | 2027-03-05 |
-| `claude-code-fundamentals` | Claude Code method | 0.1 | to verify | 2026-12-05 | 2027-01-04 |
-| `agent-patterns` | Agents and orchestration | 0.1 | active | 2026-12-05 | 2027-03-05 |
-| `ai-motion-design` | AI video and images | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `claude-code-fundamentals` | 2. Agent dev method | 0.1 | to verify | 2026-12-05 | 2027-01-04 |
+| `anti-slop-ui` | 5. Interfaces | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `ai-motion-design` | 6. Motion, video and images | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `agent-patterns` | 7. AI features: architecture | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `llm-evals` | 8. AI features: quality | 0.1 | to verify | 2026-12-05 | 2027-01-04 |
+| `e2e-testing` | 10. Testing | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `web-app-security` | 11. Security | 0.1 | active | 2026-12-05 | 2027-03-05 |
 
 ## 5. Backlog
 
@@ -129,7 +147,7 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - Does a newer source contradict a step in a skill? If so, update the step and remove the old mention.
 - Are sizes and tracking headers complete?
 
-**6.5. No inflation.** At most **2 new skills per session**. Extending an existing skill beats creating a new one. The library aims for fewer than 15 active skills. Past that, consolidate.
+**6.5. No inflation.** In a normal watch session, at most **2 new skills**. In a **build-out session** asked for by the owner, at most **5 new skills**, and only from official primary sources read in full (standards bodies, vendor docs). Extending an existing skill beats creating a new one. The library aims for **at most one skill per domain row** of the map, so fewer than 20 active skills. Past that, consolidate.
 
 **6.6. Evidence before volume.** A technique Claude has tested in one of the owner's real projects is marked "proven". An untested technique is marked "reported".
 
@@ -143,3 +161,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-05: everything renamed to `state-of-the-art-plugin` and translated to English. Version 0.3.0.
 - 2026-12-05: public history reset to one English commit. Installed plugin now synced from GitHub with auto-update.
 - 2026-12-05 (evening watch): added `ai-motion-design` 0.1 (fills AI video) and `agent-patterns` 0.1 (fills Agents). Audit: the evaluator-optimizer loop now lives in `agent-patterns` as the general pattern; `anti-slop-ui` and `ai-motion-design` link to it instead of restating it (rule 1.4). No overlapping triggers found. Backlog refreshed. Version 0.4.0.
+- 2026-12-05 (build-out session): scope widened to building applications with AI agents, at the owner's request. Domain map rewritten into 14 rows with an "External coverage" column (new rule 1.7). Rule 6.5 revised: build-out sessions allow 5 new skills from official sources; target is one skill per domain row. Added `web-app-security` 0.1, `e2e-testing` 0.1 and `llm-evals` 0.1 (to verify). Audit: no overlapping triggers; each new skill names its external neighbour (`security-review`, `ce-test-browser`) and its internal ones. Backlog: architecture, LLM security, performance and prompting leads added. Version 0.5.0.

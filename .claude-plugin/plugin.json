@@ -1,6 +1,6 @@
 {
   "name": "state-of-the-art-plugin",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Curated Claude Code skills that track the AI state of the art (agents, AI interface design, prompting, AI video), maintained under MECE and hygiene rules.",
   "author": {
     "name": "state-of-the-art-plugin"
