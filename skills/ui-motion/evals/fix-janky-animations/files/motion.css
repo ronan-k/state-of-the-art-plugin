@@ -1,0 +1,25 @@
+/* Dropdown menu (opens below its trigger button) */
+.dropdown { transform-origin: center; animation: dropdown-in 400ms ease-in; }
+@keyframes dropdown-in { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Command palette, opened with Cmd+K many times a day */
+.palette { animation: palette-in 350ms ease; }
+@keyframes palette-in { from { transform: translateY(-40px) scale(0.8); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Toasts stack in the bottom-right corner */
+.toast { transition: all 500ms linear; }
+.toast.entering { margin-bottom: -80px; opacity: 0; }
+
+/* Modal dialog */
+.modal-backdrop { transition: opacity 600ms ease-in-out; }
+.modal { animation: modal-in 600ms cubic-bezier(.68,-0.55,.27,1.55); }
+@keyframes modal-in { from { top: -200px; } to { top: 20vh; } }
+
+/* Buttons */
+.button:hover { transform: scale(1.1); transition: all 300ms; }
+.button:active { transform: scale(0.8); }
+
+/* List items appear one by one */
+.list-item { animation: fade-in 500ms ease-in both; }
+.list-item:nth-child(n) { animation-delay: calc(var(--i) * 200ms); }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }

@@ -1,6 +1,6 @@
 ---
 name: ai-motion-design
-description: Use when an agent must produce motion graphics or a short animated video in code (launch film, product demo, animated dashboard, explainer) that should look professionally directed rather than generically animated. Covers studying reference videos frame by frame, a motion rules file, a storyboard approved before building, components built on one timeline, blind review and measured checks of the final cut. Not for static web interfaces (see anti-slop-ui).
+description: Use when an agent must produce motion graphics or a short animated video in code (launch film, product demo, animated dashboard, explainer) that should look professionally directed rather than generically animated. Covers studying reference videos frame by frame, a motion rules file, a storyboard approved before building, components built on one timeline, blind review and measured checks of the final cut. Not for static web interfaces (see anti-slop-ui) nor for animations inside an app's UI such as menus, modals and toasts (see ui-motion).
 ---
 
 Version 0.1 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fix-janky-animations
+expected_outcome: |
+  The CSS is rewritten with purposeful, fast, interruptible animations, correct origins, no animation on the keyboard palette, and reduced-motion support.
+context:
+  scaffold_script: place-files.sh

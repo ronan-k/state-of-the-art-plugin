@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+  body { font-family: sans-serif; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; }
+  .overlay.open { display: block; }
+  .modal { background: #fff; width: 420px; margin: 10vh auto; padding: 20px; border-radius: 8px; }
+  .title { font-size: 20px; font-weight: bold; }
+  .hint { color: #aaa; font-size: 12px; }
+  .close { float: right; cursor: pointer; font-size: 14px; padding: 2px; }
+  .toggle { width: 36px; height: 20px; background: #ccc; border-radius: 10px; display: inline-block; cursor: pointer; }
+  .toggle.on { background: #4caf50; }
+  .btn { background: #5aa9e6; color: #fff; padding: 6px 10px; border-radius: 4px; cursor: pointer; display: inline-block; }
+  *:focus { outline: none; }
+  .error { color: red; }
+</style>
+</head>
+<body>
+<div class="btn" onclick="openModal()">Settings</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <span class="close" onclick="closeModal()">✕</span>
+    <div class="title">Notification settings</div>
+    <p class="hint">Changes apply to all your devices.</p>
+
+    <div>Email notifications <span class="toggle on" onclick="this.classList.toggle('on')"></span></div>
+
+    <div style="margin-top:12px">
+      <input type="text" id="email" placeholder="Backup email">
+      <div class="error" id="err"></div>
+    </div>
+
+    <div style="margin-top:12px">
+      <img src="digest.png"> Weekly digest
+      <select id="day"><option>Monday</option><option>Friday</option></select>
+    </div>
+
+    <div style="margin-top:20px">
+      <div class="btn" onclick="save()">Save</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(){ document.getElementById('overlay').classList.add('open'); }
+function closeModal(){ document.getElementById('overlay').classList.remove('open'); }
+function save(){
+  var v = document.getElementById('email').value;
+  if (v && v.indexOf('@') < 0) { document.getElementById('err').style.color='red'; document.getElementById('err').innerText=''; document.getElementById('email').style.borderColor='red'; return; }
+  closeModal();
+}
+</script>
+</body>
+</html>

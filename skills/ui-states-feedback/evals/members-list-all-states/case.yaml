@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: members-list-all-states
+expected_outcome: |
+  The component handles loading without flicker, empty, error with recovery and real-world data extremes, and gives a way to see all states.
+context:
+  scaffold_script: place-files.sh

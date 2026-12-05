@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: scheduling-dashboard-design-system
+expected_outcome: |
+  A DESIGN.md at the root with YAML tokens (colors with primary, typography, spacing, rounded, purpose-named motion, component states) and prose sections in the standard order, including voice and do's and don'ts.
