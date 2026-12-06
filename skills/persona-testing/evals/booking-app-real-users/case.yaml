@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: booking-app-real-users
+expected_outcome: |
+  A persona-based test setup with constrained personas, tester rules, instrumented speed checks, a structured report and conversion of found bugs into regression tests.

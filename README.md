@@ -1,8 +1,8 @@
 # state-of-the-art-plugin
 
-![skills](https://img.shields.io/badge/skills-14-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown only](https://img.shields.io/badge/code-none%2C%20markdown%20only-lightgrey)
+![skills](https://img.shields.io/badge/skills-17-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown only](https://img.shields.io/badge/code-none%2C%20markdown%20only-lightgrey)
 
-**A small, curated library of Claude Code skills for building applications with AI coding agents, kept at the state of the art**: architecture of AI features, LLM evals, interfaces (visual identity, design systems in DESIGN.md, loading/empty/error states, forms, UI motion, accessibility), safe database migrations, offline-first Android, end-to-end testing, web security, motion design. Skills already well covered by common plugins are linked, not rewritten. Every skill is a concrete method with steps and a success criterion. The library follows strict **MECE and hygiene rules**: no overlapping skills, dated reviews, outdated techniques deprecated, and only a few new skills at a time.
+**A small, curated library of Claude Code skills for building applications with AI coding agents, kept at the state of the art**: architecture of AI features, LLM evals, interfaces (visual identity, design systems in DESIGN.md, loading/empty/error states, forms, UI motion, accessibility), agents that judge each other's work, parallel agents on one repo, testing as real users, safe database migrations, offline-first Android, end-to-end testing, web security, motion design. Skills already well covered by common plugins are linked, not rewritten. Every skill is a concrete method with steps and a success criterion. The library follows strict **MECE and hygiene rules**: no overlapping skills, dated reviews, outdated techniques deprecated, and only a few new skills at a time.
 
 ## Install
 
@@ -20,6 +20,7 @@ Then call any skill as `state-of-the-art-plugin:<skill-name>`. If a skill saves 
 | Skill | When to use it |
 |---|---|
 | [`accessibility`](skills/accessibility/SKILL.md) | Use whenever you build, review or fix a web or app interface that real people will use, so people with disabilities can use it and it meets WCAG 2.2 level AA (the level most laws, public tenders and B2B contracts point to): contrast, keyboard, focus, target size, labels, reflow, motion, authentication, status messages. |
+| [`agent-harness`](skills/agent-harness/SKILL.md) | Use when an agent build must reach a quality the agent cannot judge in its own work: a whole app or feature built autonomously over hours, a UI that must look and feel good rather than merely work, or any job where "the tests pass" is not the same as "it's done". |
 | [`agent-patterns`](skills/agent-patterns/SKILL.md) | Use when designing an LLM feature or agent system and choosing its architecture: single call, workflow (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, plan-and-execute) or autonomous agent, plus human-in-the-loop and tool design. |
 | [`ai-motion-design`](skills/ai-motion-design/SKILL.md) | Use when an agent must produce motion graphics or a short animated video in code (launch film, product demo, animated dashboard, explainer) that should look professionally directed rather than generically animated. |
 | [`android-offline-first`](skills/android-offline-first/SKILL.md) | Use when building or reviewing a native Android app (Kotlin, Jetpack Compose) that must keep working with poor or no network, such as a field, delivery or driver app: local database as the single source of truth, read and write strategies, sync with a backend, conflict resolution, WorkManager queues, and the Google Play target API requirement. |
@@ -30,6 +31,8 @@ Then call any skill as `state-of-the-art-plugin:<skill-name>`. If a skill saves 
 | [`e2e-testing`](skills/e2e-testing/SKILL.md) | Use when writing, fixing or setting up end-to-end browser tests for a web app (Playwright), including what to test, resilient locators, web-first assertions, isolation, mocking third parties, debugging flaky tests and running them in CI. |
 | [`forms-ux`](skills/forms-ux/SKILL.md) | Use whenever you build or fix a form or multi-step input flow (sign-up, login, checkout, onboarding, settings, CRM or field-app data entry): what to ask, one question per page, labels and hints, input types and autofill, submit behaviour, validation timing, error summary and inline messages, preserving input, back links, progress and unsaved changes. |
 | [`llm-evals`](skills/llm-evals/SKILL.md) | Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change: success criteria, test sets with edge cases, and graders (code, LLM-as-judge, human). |
+| [`parallel-agents`](skills/parallel-agents/SKILL.md) | Use when several coding agents work at the same time on one product or repository (for example console, mobile app, server and demo moving in parallel), or when deciding whether to: picking subagents vs separate sessions vs agent teams vs one machine per agent, isolating files, ports and databases, splitting ownership so agents never edit the same files, writing the shared contract (API, types, events) before they start, merge order, steering, and keeping the token bill proportional. |
+| [`persona-testing`](skills/persona-testing/SKILL.md) | Use when you need to find what real users will hit that your own tests never imagined: agents that play realistic personas (low vision at 200% font, right-to-left language, flaky network, one hand on a train, impatient first-timer, small old phone, tablet) and use the running app or site like a newcomer, screenshot after every action, and report blockers with steps to reproduce; plus measuring what an agent can't feel (latency, jank, animation timing) with instruments instead of guessing. |
 | [`ui-motion`](skills/ui-motion/SKILL.md) | Use whenever you add, tune or review animations and transitions inside an app or website (button press, hover, dropdown, popover, tooltip, modal, drawer, toast, list enter/exit, page transition, scroll or gesture motion), on web or Android. |
 | [`ui-states-feedback`](skills/ui-states-feedback/SKILL.md) | Use whenever you build, review or polish a screen or component and need it to feel solid in every situation, not just the happy path: loading (spinner, skeleton, progress, show-delay), empty states, errors, offline, optimistic updates, undo, worst-case real data (long names, zero items, huge counts), and a heuristic review. |
 | [`web-app-security`](skills/web-app-security/SKILL.md) | Use when designing, building or hardening a web app or API so it meets a current security baseline before release: access control, configuration, supply chain, crypto, injection, secure design, authentication, integrity, logging and alerting, error handling (OWASP Top 10:2025). |
@@ -93,6 +96,8 @@ Skills must not overlap (mutually exclusive), and together they must cover the t
 
 **2.10. Changelog.** Every change gets one dated line in the changelog (§7).
 
+**2.11. Write for judgment.** Skills state intent and reasons rather than absolute rules, keep hard rules for costly mistakes only, avoid examples that narrow exploration, and split into extra files when long (progressive disclosure). Each skill carries what the base model doesn't already know.
+
 ## 3. Domain map
 
 Scope since v0.5.0: **building applications with AI agents**, from idea to production, plus the AI-practice domains the watch started with. Columns: our skill, and the installed external skill that already covers the question (rule 1.7). Priority applies to empty cells only.
@@ -100,10 +105,12 @@ Scope since v0.5.0: **building applications with AI agents**, from idea to produ
 | # | Domain | Question covered | Our skill | External coverage | Gap priority |
 |---|---|---|---|---|---|
 | 1 | Product and scope | What to build, for whom, and in what order | *empty* | `ce-strategy`, `ce-brainstorm`, `ce-ideate` | low |
-| 2 | Agent dev method | How to work with a coding agent day to day (context, planning, verification, parallel sessions) | `claude-code-fundamentals` | `ce-plan`, `ce-work`, `ce-debug` | — |
+| 2a | Agent dev method: basics | How to work with a coding agent day to day (context, planning, verification, token use) | `claude-code-fundamentals` | `ce-plan`, `ce-work`, `ce-debug` | — |
+| 2b | Agent dev method: builder and judge | How to get work the agent can't judge itself to a real "done" (separate evaluator, contracts, gradable taste) | `agent-harness` | — | — |
+| 2c | Agent dev method: parallel agents | How several agents work on one product without collisions or runaway cost | `parallel-agents` | — | — |
 | 3 | Prompting | How to phrase a request for a better result, independent of tooling | *empty* | — | medium |
 | 4 | Architecture and data | How to change the data model safely while the app is live | `database-migrations` | `neon-postgres`, `neon-postgres-branches` (vendor-specific) | — |
-| 5a | Interfaces: visual identity | How to get interfaces (2D and 3D web) that don't look like AI "slop" | `anti-slop-ui` | `frontend-design` | — |
+| 5a | Interfaces: visual identity | How to get interfaces (2D and 3D web) that don't look like AI "slop" | `anti-slop-ui` | `frontend-design`; the `impeccable` plugin (if installed: design critique, polish, anti-AI rules) | — |
 | 5b | Interfaces: visual system | How to write the visual system down so agents follow it (DESIGN.md, tokens) | `design-md` | — | — |
 | 5c | Interfaces: states and feedback | How a screen behaves beyond the happy path (loading, empty, error, optimistic, undo, real data) | `ui-states-feedback` | `ux-challenge` (usability audit) | — |
 | 5d | Interfaces: forms | How to design forms and input flows people finish | `forms-ux` | — | — |
@@ -113,7 +120,8 @@ Scope since v0.5.0: **building applications with AI agents**, from idea to produ
 | 7 | AI features: architecture | How to choose the architecture of an LLM or agent feature | `agent-patterns` | `claude-api`, `cloudflare:agents-sdk` (vendor-specific) | — |
 | 8 | AI features: quality | How to define and measure "good" for an LLM feature | `llm-evals` | — | — |
 | 9 | Backend, infra and deploy | How to host, deploy and configure the app, managed or self-hosted | *empty* | `cloudflare:*`, `neon-functions`, `neon-object-storage`, `wrangler` | medium (self-hosting not covered) |
-| 10 | Testing | How to prove the app works end to end | `e2e-testing` | `ce-test-browser` (per-PR runs) | — |
+| 10a | Testing: scripted | How to prove the app works end to end | `e2e-testing` | `ce-test-browser` (per-PR runs) | — |
+| 10b | Testing: as real users | How to find what real users hit that scripts never imagined, and measure what agents can't feel | `persona-testing` | the open-source `mobile-agent-testers` plugin (mobile, if installed) | — |
 | 11 | Security | How to meet a current security baseline before release | `web-app-security` | `security-review` (per-diff review) | — |
 | 12 | Performance and observability | How to make the app fast and know when it breaks | *empty* | `cloudflare:web-perf`, `ce-optimize` | medium |
 | 13 | Code review and shipping | How to review, commit, open and land changes | — | `ce-code-review`, `ce-commit-push-pr`, `ce-simplify-code`, `code-review` | covered |
@@ -121,16 +129,29 @@ Scope since v0.5.0: **building applications with AI agents**, from idea to produ
 | 15 | Mobile apps | How to build a native mobile app that works in the field | `android-offline-first` | — | — |
 | 16 | Business systems | How to connect apps and agents to sales tools (CRM, pipelines, outreach) | *empty* | — | medium |
 
+### 3b. Recommended external packs (not installed unless the owner approves)
+
+Proven packs published by others that cover what our skills deliberately leave out (rule 1.7). One pack per need: several taste packs overlap each other, so install one, not all.
+
+| Need (agents' difficulty) | Recommended | Why this one | Alternatives, not to stack with it |
+|---|---|---|---|
+| Design critique from screenshots, AI tells, polish (visual judgment, average design, no taste, fine detail) | `impeccable` (Apache-2.0) | Critique runs as two isolated subagents (design review, deterministic detector in the browser) with scored heuristics and P0-P3 findings; commands such as polish, bolder, quieter, typeset | `taste-skill`, `ui-ux-pro-max-skill`, `hallmark` |
+| Motion and interaction craft (fine detail, feel) | the `emil` plugin (MIT) | A design engineer's own skills: animate, review animations, fix layout shift, learn taste from corrections | — |
+| A rules audit of the UI (100+ rules: accessibility, performance, UX) | `web-design-guidelines` from `vercel-labs/agent-skills` | Short, checkable rules; complements `accessibility` and `forms-ux` | — |
+| Instruments: traces, Lighthouse, console, network (no sense of time) | Chrome DevTools MCP (Apache-2.0) | The agent measures instead of guessing | Playwright MCP for driving the page |
+| Real-user testing on phones (tests miss real use) | `mobile-agent-testers` (MIT) | Persona agents on simulators and emulators, bug reports with screenshots, bugs replayed as tests | — |
+| Real components instead of hand-drawn UI | shadcn MCP or Storybook MCP | The agent installs or reuses existing components | — |
+
 ## 4. Index
 
 | Skill | Domain | Version | Status | Updated | Next review |
 |---|---|---|---|---|---|
-| `claude-code-fundamentals` | 2. Agent dev method | 0.1 | to verify | 2026-12-05 | 2027-01-04 |
+| `claude-code-fundamentals` | 2a. Agent dev method: basics | 0.3 | to verify | 2026-12-06 | 2027-01-05 |
 | `anti-slop-ui` | 5a. Interfaces: visual identity | 0.2 | active | 2026-12-05 | 2027-03-05 |
 | `ai-motion-design` | 6. Motion, video and images | 0.1 | active | 2026-12-05 | 2027-03-05 |
 | `agent-patterns` | 7. AI features: architecture | 0.1 | active | 2026-12-05 | 2027-03-05 |
 | `llm-evals` | 8. AI features: quality | 0.1 | to verify | 2026-12-05 | 2027-01-04 |
-| `e2e-testing` | 10. Testing | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `e2e-testing` | 10a. Testing: scripted | 0.1 | active | 2026-12-05 | 2027-03-05 |
 | `web-app-security` | 11. Security | 0.1 | active | 2026-12-05 | 2027-03-05 |
 | `database-migrations` | 4. Architecture and data | 0.1 | active | 2026-12-05 | 2027-03-05 |
 | `android-offline-first` | 15. Mobile apps | 0.1 | active | 2026-12-05 | 2027-03-05 |
@@ -139,6 +160,9 @@ Scope since v0.5.0: **building applications with AI agents**, from idea to produ
 | `forms-ux` | 5d. Interfaces: forms | 0.2 | active | 2026-12-05 | 2027-03-05 |
 | `ui-motion` | 5e. Interfaces: motion | 0.2 | active | 2026-12-05 | 2027-03-05 |
 | `accessibility` | 5f. Interfaces: accessibility | 0.2 | active | 2026-12-05 | 2027-03-05 |
+| `agent-harness` | 2b. Agent dev method: builder and judge | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `parallel-agents` | 2c. Agent dev method: parallel agents | 0.1 | active | 2026-12-05 | 2027-03-05 |
+| `persona-testing` | 10b. Testing: as real users | 0.1 | active | 2026-12-05 | 2027-03-05 |
 
 ## 5. Backlog
 
@@ -185,3 +209,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-05 (build-out session): scope widened to building applications with AI agents, at the owner's request. Domain map rewritten into 14 rows with an "External coverage" column (new rule 1.7). Rule 6.5 revised: build-out sessions allow 5 new skills from official sources; target is one skill per domain row. Added `web-app-security` 0.1, `e2e-testing` 0.1 and `llm-evals` 0.1 (to verify). Audit: no overlapping triggers; each new skill names its external neighbour (`security-review`, `ce-test-browser`) and its internal ones. Backlog: architecture, LLM security, performance and prompting leads added. Version 0.5.0.
 - 2026-12-05 (build-out, continued, from the owner's real projects): added `database-migrations` 0.1 (fills domain 4) and `android-offline-first` 0.1 (new domain 15, Mobile apps). New domain 16 (Business systems, empty). Domain 9 now includes self-hosting. Interfaces flagged high priority for UX polish. Build-out cap reached (5 new skills). Audit: no overlapping triggers; `database-migrations` and `android-offline-first` point at each other. Version 0.6.0.
 - 2026-12-05 (UX wave, owner's top priority): domain 5 split into six rows (5a to 5f). Added `design-md` 0.1, `ui-states-feedback` 0.2, `forms-ux` 0.2, `ui-motion` 0.2 and `accessibility` 0.2, rebuilt from practitioners' published work (design-engineer skill packs and interface guidelines, the open DESIGN.md format) on top of the standards; the earlier `design-tokens` draft was replaced by `design-md`. Each of the five ships `evals/` cases; first benchmark: 100% of assertions with the skills vs 81% without. Rule 6.5 now accepts practitioners' work as a primary source; rule 6.6 requires a `skill-creator` eval. Audit: descriptions name their five siblings; no overlapping triggers. Version 0.7.0.
+- 2026-12-05 (agents' difficulties wave): the owner's agents listed ten difficulties (judging visuals from screenshots, many agents on one repo, token cost, average design, no taste, tests that miss real use, no sense of time, overestimating "done", intent lost between agents, fine visual detail). Answers: `agent-harness` 0.1 (separate skeptical evaluator, done-contract before code that turns fuzzy intent into checks, gradable taste with thresholds), `parallel-agents` 0.1 (isolation of files, ports and databases, ownership, contract first, merge order, cost), `persona-testing` 0.1 (constrained personas, instruments for latency and animation, bugs become tests), `claude-code-fundamentals` 0.2 (token use). Taste and fine visual detail are left to proven external packs, mapped as external coverage. Domains 2 and 10 split into sub-rows. Benchmark of the three new skills: 100% of assertions with the skills vs 69% without. From a Claude Code team member's articles: `claude-code-fundamentals` 0.3 (effort levels, writing context for current models), `agent-harness` HTML-mockup references and effort split, new hygiene rule 2.11 (write for judgment). Version 0.8.0.
