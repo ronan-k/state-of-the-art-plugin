@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: overnight-app-build
+expected_outcome: |
+  A run setup where the builder never grades its own work: planner, generator and a separate skeptical evaluator using the live app, a done-contract written before code that turns 'fluid' and 'wow' into checks, gradable design criteria with hard thresholds, and a note on cost.

@@ -11,7 +11,7 @@
       "name": "state-of-the-art-plugin",
       "source": "./",
       "description": "Curated Claude Code skills that track the AI state of the art, maintained under MECE and hygiene rules.",
-      "version": "0.7.0"
+      "version": "0.8.0"
     }
   ]
 }

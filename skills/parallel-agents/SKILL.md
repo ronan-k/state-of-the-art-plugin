@@ -1,0 +1,69 @@
+---
+name: parallel-agents
+description: Use when several coding agents work at the same time on one product or repository (for example console, mobile app, server and demo moving in parallel), or when deciding whether to: picking subagents vs separate sessions vs agent teams vs one machine per agent, isolating files, ports and databases, splitting ownership so agents never edit the same files, writing the shared contract (API, types, events) before they start, merge order, steering, and keeping the token bill proportional. Use it when parallel agents overwrite each other, fight over a dev server or database, drift apart on an interface, or burn tokens. Not for how to write a safe migration (database-migrations), the builder/evaluator split inside one piece of work (agent-harness) nor for day-to-day basics with one agent (claude-code-fundamentals).
+---
+
+Version 0.1 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
+
+# Running agents in parallel
+
+## 1. Pick the lightest setup that works
+| Setup | Use when | Cost |
+|---|---|---|
+| **One session** | Sequential work, same files, many dependencies | Lowest |
+| **Subagents** | Focused side tasks where only the result matters (research, review, a test run) | Low: results come back summarized |
+| **Separate sessions, each in a git worktree** | Independent features or layers you steer yourself | One context per session |
+| **Agent team** (lead plus teammates, shared task list, direct messages) | Teammates must discuss, challenge each other or coordinate across layers | High: grows with each teammate |
+| **One machine per agent** (cloud environment or container with its own dev server and a preview URL) | A real stack where worktrees still collide on the database, ports or a dev server that runs in one place only | Infra cost, least mental clutter |
+
+Teams are best for research, review, new modules each owned by one teammate, and debugging with competing hypotheses. Start with review or research before parallel implementation.
+
+## 2. Isolate everything an agent touches
+- **Files**: one worktree per agent (`claude --worktree <name>`, or `isolation: worktree` in a subagent definition). Add `.claude/worktrees/` to `.gitignore`. A worktree is a fresh checkout: install dependencies there, and list gitignored files it needs (such as `.env`) in `.worktreeinclude`.
+- **Ports**: give each agent its own range (agent 1: 3100-3199, agent 2: 3200-3299…) through an env file in its worktree.
+- **Database**: one per agent: a database branch, a separate schema, or a Docker Compose project name per worktree. Never two agents migrating the same database.
+- **Proof**: each agent must hand back evidence a human can check without setting anything up: test output, a short screen recording, or a live preview URL. A good closing prompt: "give me irrefutable evidence that this works".
+
+## 3. Split by ownership, not by step
+- Each agent owns **a set of files** (a package, a layer, a screen). Two agents editing the same file overwrite each other.
+- Size tasks as self-contained deliverables (a function, a screen, a test file). Aim for 5-6 tasks per teammate so the lead can reassign.
+- Start with **3-5 agents**. Three focused agents often beat five scattered ones; coordination overhead grows with each one.
+
+## 4. Write the contract first
+Before parallel work starts, one agent (or you) writes and **commits to the main branch** the interface the others build against:
+1. The shared shapes: API schema (OpenAPI, tRPC or zod types), events, database tables that cross boundaries, error codes.
+2. Example payloads for every call, including errors and empty results.
+3. Who owns each side, and the rule: **a contract change goes through the lead**, is committed to main first, then every agent rebases.
+4. A contract test on each side (the server satisfies the schema; each client parses the examples), so drift fails a build instead of surfacing at demo time.
+
+Pass the contract **by path** in every spawn prompt; teammates don't inherit the lead's conversation, only the project's CLAUDE.md, skills, MCP servers and their spawn prompt.
+
+## 5. Merge in dependency order
+1. Contract (already on main).
+2. Producers: server, database migrations (see `database-migrations`).
+3. Consumers: console, app, demo, each rebased on the latest main.
+4. After each merge, run the whole test suite on main, not only the agent's own tests.
+
+Small, single-purpose diffs land faster and conflict less.
+
+## 6. Steer while it runs
+- Check in on each agent; redirect approaches that aren't working. A team left unattended wastes effort.
+- If the lead starts doing the work itself, tell it to wait for its teammates. If it declares victory early, tell it to keep going.
+- Add quality gates with hooks: a `TaskCompleted` hook that exits with code 2 blocks completion and sends feedback (for example "tests must pass").
+- Pre-approve routine commands before spawning a team, or permission prompts pile up in the lead.
+
+## 7. Keep the bill proportional
+- Token use grows roughly linearly with the number of active agents.
+- Use a cheaper model (Sonnet) for teammates doing coordination or routine work; keep the strongest model for the lead or the hard part.
+- Keep spawn prompts focused; shut down agents as soon as their task is done.
+- Prefer subagents over a team when only the result matters.
+- Check `/usage` for which skills, subagents and MCP servers use the most, and apply its recommendations.
+
+## Success criterion
+No two agents ever edit the same file, each has its own ports and database, the contract was on main before any agent started, every merge was followed by a green full-suite run, and each agent handed back checkable evidence.
+
+## Out of scope
+- Separating builder and judge inside one piece of work: see `agent-harness`.
+- Basics of working with one agent, including context and cost habits: see `claude-code-fundamentals`.
+- Safe schema changes while several branches are live: see `database-migrations`.
+

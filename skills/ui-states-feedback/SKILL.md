@@ -1,6 +1,6 @@
 ---
 name: ui-states-feedback
-description: Use whenever you build, review or polish a screen or component and need it to feel solid in every situation, not just the happy path: loading (spinner, skeleton, progress, show-delay), empty states, errors, offline, optimistic updates, undo, worst-case real data (long names, zero items, huge counts), and a heuristic review. Reach for it when a user says the app "feels unfinished", "breaks with real data", "flickers", or asks to "add loading/empty/error states", even if they don't name it. Not for visual identity (anti-slop-ui), animation timing (ui-motion), form validation flow (forms-ux) or accessibility compliance (accessibility).
+description: Use whenever you build, review or polish a screen or component and need it to feel solid in every situation, not just the happy path: loading (spinner, skeleton, progress, show-delay), empty states, errors, offline, optimistic updates, undo, worst-case real data (long names, zero items, huge counts), and a heuristic review. Reach for it when a user says the app "feels unfinished", "breaks with real data", "flickers", or asks to "add loading/empty/error states", even if they don't name it. Not for visual identity (anti-slop-ui), animation timing (ui-motion), form validation flow (forms-ux), accessibility compliance (accessibility) nor writing automated tests for these states (e2e-testing).
 ---
 
 Version 0.2 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
