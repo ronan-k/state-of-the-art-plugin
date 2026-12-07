@@ -1,0 +1,7 @@
+# Copy to site.auto.tfvars and fill in. The image tag changes after each build.
+project_id         = "my-project-id"
+project_number     = "123456789012"
+service_name       = "expense-helper-explainer"
+service_account_id = "expense-helper-explainer"
+display_name       = "Expense Helper Explainer"
+image              = "europe-west1-docker.pkg.dev/my-project-id/app-containers/expense-helper-explainer:20260101-1200"

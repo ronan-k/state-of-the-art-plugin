@@ -58,5 +58,6 @@ Every component passes the blind review, the measured checks are clean (or the h
 
 ## Out of scope
 - Static web interfaces and their visual style: see `anti-slop-ui`.
+- An interactive site that explains a system's design scene by scene, clicked through rather than watched: see `story-explainer`.
 - Generative video models (prompting a text-to-video or image-to-video model): not covered yet, backlog.
 
