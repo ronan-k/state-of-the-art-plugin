@@ -55,4 +55,5 @@ The chosen architecture is the simplest one whose measured quality meets the tar
 ## Out of scope
 - Using Claude Code day to day (context, plan mode, shortcuts): see `claude-code-fundamentals`.
 - Domain uses of the evaluator-optimizer loop: interfaces in `anti-slop-ui`, motion in `ai-motion-design`.
+- How the agent's plan, approvals, activity and receipts appear on screen: `agent-ux`. This skill decides where a human checkpoint sits; that one designs it.
 

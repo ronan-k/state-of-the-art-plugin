@@ -1,9 +1,9 @@
 ---
 name: anti-slop-ui
-description: Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. A 5-step method with real references, real components, a DESIGN.md with a banned list, a scored review loop and a library of approved sections. Goes further than the generic frontend-design guidance: it forces real references and a scored review. Not for writing the system down as tokens (design-md), screen states (ui-states-feedback), animation (ui-motion) nor the general way of working with Claude Code (claude-code-fundamentals).
+description: Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. A 5-step method with real references, real components, a DESIGN.md with a banned list, a scored review loop and a library of approved sections, plus a first-prompt mode for when the user gives one line and no references. Goes further than the generic frontend-design guidance: it forces real references and a scored review. Not for writing the system down as tokens (design-md), screen states (ui-states-feedback), animation (ui-motion) nor the general way of working with Claude Code (claude-code-fundamentals).
 ---
 
-Version 0.2 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
+Version 0.3 · Updated 2026-12-07 · Status: active · Next review: 2027-03-07
 
 # Interfaces without "slop"
 
@@ -21,10 +21,20 @@ Before writing code, ask for or set three things:
 
 If the user has no references, suggest picking 3 from outside web UI (type, print, architecture). Sites like Fonts In Use, Are.na or siteinspire help find them. Describe them in words: the agent doesn't need to see them.
 
+**Find the references yourself when you can.** A missing reference is a research task, not a reason to guess. Where to look is in [`references.md`](references.md), by need: shipped product screens and flows (for apps and dashboards), curated site galleries (for landing pages), motion captures, single-section galleries. If a design-reference MCP is connected (Mobbin, Refero), search it first: it returns real shipped screens for the exact screen type, which beats a description from memory. Prefer shipped products to concept shots, which were never tested by users.
+
+**First-prompt mode** (the user gave one line and wants a strong first result, or is not there to answer). Don't stop to ask, and don't fall back to the default page:
+1. Name the product type, the audience and one adjective pair for the feel (for example "dense and calm").
+2. Pick 3 references that fit it, from two different sources, and say in one line each what you take from them (type, layout, color, motion). Never take everything from one.
+3. Write the choices at the top of your reply as a short "direction" block the user can overrule in one sentence, then build. Section picks in step 2 are yours to make in this mode; list them in the same block.
+The review loop in step 4 still runs before you show anything: first-prompt mode removes the questions, not the checks. It is for a project with no identity yet: if a `DESIGN.md`, a brand or an existing interface is there, that is the direction, and you don't pick new references.
+
 ### 2. Build from real components
-- Start from the component lists of established libraries: shadcn/ui, Base UI, Radix, beui, rareui, beautifului, transitions.dev, etc. Prefer the ones already in the project.
-- For each section of the page, offer **2 candidate components** with a one-line reason, then **wait for the user's pick**.
+- Start from the component lists of established libraries: shadcn/ui, Base UI, Radix, beui, rareui, beautifului, transitions.dev, etc. Prefer the ones already in the project. More, sorted by what they are good at, in [`references.md`](references.md).
+- If a component MCP is connected (the shadcn MCP reads any shadcn-compatible registry; the 21st MCP searches a community catalog), let the agent search and install through it instead of writing components from memory.
+- For each section of the page, offer **2 candidate components** with a one-line reason, then **wait for the user's pick** (except in first-prompt mode).
 - Never rewrite a component a library already provides, such as a dropdown, a dialog or a date picker.
+- Animated component packs are where the new slop comes from: the same glowing hero and moving border on every page. Take at most one signature effect per page from them, and restyle it with the DESIGN.md tokens.
 
 ### 3. Write the values into `DESIGN.md`
 From the references, record the exact values (fonts, type scale, spacing, colors, corner radius, shadows, motion) in a `DESIGN.md` at the project root, the open format agents read (see `design-md` for the format and its linter).
@@ -52,8 +62,12 @@ This is the interface version of the principle "give the agent a way to check it
 - A reviewer who saw the build judges too kindly. It must be fresh.
 - Popular taste skills (UI UX Pro Max, Taste Skill, Impeccable, the "emil" animation plugin) can complement this method but don't replace it. They have not been evaluated here yet.
 
+## Success criterion
+A fresh reviewer scores every section 8 or higher on the five criteria and finds no pattern shared with a default AI-built page; no raw font, color, radius, shadow or spacing value sits outside the `DESIGN.md` tokens; and in first-prompt mode the direction block (audience, feel, references and what each gave) opens the reply.
+
 ## Out of scope
 - How to work with Claude Code in general (context, planning, permissions, parallel sessions): see `claude-code-fundamentals`.
 - Writing, linting and exporting the design system file: `design-md`. States, motion and polish once the look is set: `ui-states-feedback`, `ui-motion`.
-- Agent interfaces that "show" instead of tell (Generative UI): in the backlog, no skill yet.
+- How an agent's work shows up on screen (plan, approvals, activity, receipts, generative UI): `agent-ux`.
+- Scroll storytelling and cinematic landing pages: `ui-motion` and its `cinematic-scroll.md`.
 

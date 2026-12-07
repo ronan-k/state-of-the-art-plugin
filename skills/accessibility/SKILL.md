@@ -71,5 +71,5 @@ Every key flow passes the five-step release test with no blocker, and the automa
 ## Out of scope
 - Usability beyond access (feedback, empty states, error tone): see `ui-states-feedback`.
 - Form flow design and validation timing: see `forms-ux`.
-- Visual identity: see `anti-slop-ui`. A usability audit of an existing screen: the installed `ux-challenge` skill.
+- Visual identity: see `anti-slop-ui`. A usability audit of an existing screen: `ux-challenge`.
 

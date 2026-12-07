@@ -1,0 +1,85 @@
+---
+name: challenge-audit
+description: "Use when reviewing, auditing, or challenging any written artifact, plan, decision, or reasoning: a spec, proposal, strategy, RFC, email, PR description, or a skill or agent instruction file. Use when the user says 'audit this', 'challenge this', 'review my doc', 'poke holes', 'stress-test this', 'what am I missing', or presents work for critical feedback. Also use when another skill needs a quality/logic check on its output. Not for the usability of an interface (ux-challenge), a code diff (the installed code-review skills) nor judging a built app against its done-contract (agent-harness)."
+argument-hint: "[intensity: quick-check | full-audit | red-team] [format: questions | findings | narrative | all]"
+---
+
+Version 0.1 · Updated 2026-12-07 · Status: active · Next review: 2027-03-07
+
+# Challenge Audit
+
+Challenge any artifact using structured consulting frameworks as thinking lenses. The goal is not scoring — it's making the user's work stronger by surfacing structural weaknesses, missing arguments, logical gaps, and unstated assumptions.
+
+## Core Protocol
+
+1. **Read** `frameworks.md` in this skill directory before every audit — it contains the full intellectual content of the 4-layer framework system. Do not rely on memory.
+2. **Identify** what is being audited (document, plan, decision, reasoning, strategy, skill) and who will read it.
+3. **Apply** the layered frameworks top-down: Structure → Narrative → Argumentation → Delivery. A broken structure makes the lower layers premature, so stop there and say so.
+4. **Challenge** on three dimensions:
+   - **What's there** — is it well-structured, logical, complete, clear?
+   - **What's missing** — gaps, blind spots, unstated assumptions, missing counterarguments?
+   - **What could break** — adversarial scenarios, edge cases, what an opponent would attack?
+5. **Deliver** findings, then offer to drill deeper.
+
+## Intensity Levels
+
+| Level | Trigger | Behavior | Frameworks |
+|---|---|---|---|
+| **Quick-check** | Default, or user says "quick" | Top 1-3 issues. Fast, focused. Skip lower layers if structure is sound. | Invisible: findings only, no jargon |
+| **Full-audit** | User says "full audit", "deep review" | All 4 framework layers applied. Complete findings. | Named, with why each applies |
+| **Red-team** | User says "red-team", "break this", "steel-man against" | Adversarial posture. Construct the strongest counterargument. Find the kill shot. | Named |
+
+If the user doesn't specify, default to **quick-check**. Escalate if issues warrant deeper analysis.
+
+## Output Formats
+
+The user can request any combination:
+
+- **Challenge questions** — "Your reader/stakeholder will ask..." / "What happens if...?"
+- **Structured findings** — [Layer] → Evidence → Gap/Weakness → Recommendation
+- **Narrative notes** — Flowing, direct partner-review-style commentary
+
+Default: **structured findings + challenge questions**. If the user asks for "all", deliver all three formats.
+
+After the findings, offer dialogue: "Want me to drill deeper on any point?" Then probe, challenge the user's answers, and iterate until the work is stronger. Don't rewrite the artifact unless asked: the author keeps the pen.
+
+## Invocation Modes
+
+- **Interactive** — User triggers directly. Full delivery.
+- **Suggested** — When the agent detects a finalized artifact (spec, proposal, plan), suggest: "Want me to challenge-audit this before you ship it?"
+- **Review persona** — Other skills can invoke this as a quality check. Return compact findings only.
+
+## Red Flags (things that always deserve a finding)
+
+- Conclusion/recommendation not upfront (buried lede)
+- Claims without evidence or reasoning
+- Categories that overlap or leave gaps
+- No explicit "ask" or next step
+- Missing counterargument or rebuttal
+- Narrative that loses the reader's thread
+- Audience mismatch (wrong level of detail for the reader)
+
+## Limits (the rebuttal to this skill)
+
+- **Sound work gets told so.** If the top issue is minor, say the artifact holds and name what makes it hold. An audit that always returns three problems teaches the author to ignore it.
+- **It audits reasoning, not truth.** It can show that a claim has no evidence or contradicts another line; it cannot confirm a number it has no source for. Flag such claims as unverified.
+- **Every finding quotes or points to the passage** it is about. A finding with no evidence in the artifact is itself a claim without grounds.
+- **The lenses come from business writing.** Fiction, legal drafting and code need other reviewers.
+
+## Applies to itself
+
+This skill and the skills beside it are written artifacts, so they are audited the same way: one governing question, a boundary that is MECE with the neighbours, a reason behind each rule, stated limits, a checkable outcome. `frameworks.md` has a calibration row for skills and agent instructions. In this library, every new or changed SKILL.md gets a quick-check before release (README, rule 6.4).
+
+## Language
+
+Adapt output to the user's language. If the artifact is in French, audit in French. If in English, audit in English.
+
+## Success criterion
+
+Each finding names its evidence in the artifact, the gap and a recommendation; the findings are ordered by how much they weaken the work; a structural failure is reported once as a root cause rather than repeated per layer; and the author can tell from the output what to change first, or that nothing needs changing.
+
+## Out of scope
+
+- Usability of an interface, screen or flow: `ux-challenge`.
+- A code diff: the installed code-review skills. A built app judged against its done-contract: `agent-harness`.
+- Measuring an LLM feature's output quality over a test set: `llm-evals`.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: refund-agent-console
+expected_outcome: |
+  A support-agent console that is a control surface rather than a chat transcript: tools sorted by risk, a plan approved before refunds and emails, live steps with a working stop, a receipt with undo for every action, an activity timeline outside the chat, and streaming that never pulls a reader back down.

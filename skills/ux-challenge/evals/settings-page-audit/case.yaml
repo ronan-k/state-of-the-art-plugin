@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: settings-page-audit
+expected_outcome: |
+  A usability audit of the page that declares its frameworks, ranks findings by severity with evidence and a fix, catches the planted problems (ungrouped navigation, destructive action next to the primary one, placeholder-only labels, a coded error message, no way back) and reports each problem once.
+context:
+  scaffold_script: place-files.sh

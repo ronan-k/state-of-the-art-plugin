@@ -1,0 +1,64 @@
+---
+name: agent-ux
+description: Use whenever you design or build the screen of a product where an AI agent acts for the user (copilot panel, agent console, chat with tool calls, background or scheduled agent, voice agent): what to show before it acts (plan, autonomy level, approvals), while it works (steps, tool calls, stop and pause, streaming that stays stable), and after (receipts, undo, evidence, escalation), plus which ready-made components and generative-UI protocols to build it from. Use it when someone asks for "a chat UI for our agent", "show what the agent is doing", "human approval", "agent activity log" or says users don't trust the agent. Not for choosing the agent's architecture or where checkpoints go in the workflow (agent-patterns), general loading, empty and error states (ui-states-feedback), animation timing (ui-motion) nor the visual identity (anti-slop-ui).
+---
+
+Version 0.1 · Updated 2026-12-07 · Status: to verify · Next review: 2027-01-06
+
+# Agent UX: the control surface, not the chat box
+
+An agent that answers can be wrong and you ask again. An agent that **acts** changes things: it sends, books, pays, deletes. A chat transcript is the wrong shape for that. The user has to rebuild from scrolling text what was done, cannot stop it, and gets "Done" with no way to see or undo the change. Asked for an agent UI, a coding agent builds the transcript by default. Build the control surface instead: what lets a person set the goal, supervise, and recover.
+
+Status: reported (built from published pattern work, not yet proven in one of the owner's projects).
+
+## 1. Sort the agent's actions by risk first
+List every tool the agent can call and put each in one row. The row decides the UI; don't design one treatment for all.
+
+| Action | Examples | What the UI owes the user |
+|---|---|---|
+| Read only | search, fetch, summarize | Visible step, sources |
+| Reversible write | draft, label, move, edit a record | Receipt with **Undo** |
+| Costly or hard to undo | send a message, pay, delete, change permissions, post publicly | **Plan shown and approved before it runs**, then a receipt |
+
+The rows sort actions by how hard they are to take back. Length is a second, separate question: any run that lasts more than a minute or so, or costs money, also gets progress, a budget, pause and stop, whatever its row.
+
+A confirmation on everything trains people to click yes. Spend approvals on the third row only.
+
+If every tool is in the first row (the agent only reads and answers), a good chat is enough: keep the streaming and evidence parts below and skip the rest.
+
+## 2. Before it acts
+- **Plan preview**: the steps in plain words, with three exits: go, edit, or do it myself. Show the real targets ("email 3 people: A, B, C"), not a summary of intent.
+- **Autonomy level** per kind of task, not one global switch: watch only, propose, act after approval, act alone on tasks approved before. New workflows start low; the user raises it as trust builds. Show the current level wherever the agent works.
+- **Scope**: say what the agent can and cannot reach (accounts, tools, data) before the first run, and let the user see and edit what it remembers.
+
+## 3. While it works
+- **Live steps**: what it is doing now, what is done, what is next, each tool call named in the user's words ("Searching your calendar") with details one click away. A bare spinner or "Thinking…" for more than a few seconds reads as stuck.
+- **Stop is always reachable** and says what happens to partial work. Long runs also get pause and resume.
+- **Reasons, short**: "because you asked for X, I did Y", tied to something the user said. Not a raw log, not the model's full reasoning.
+- **Doubt is shown**: when the agent is unsure or the request is ambiguous, it asks, offers two or three options, or hands off to a person. It does not guess silently. Flag low-confidence results so they get read more carefully.
+- **Budgets** for long runs: time and cost so far against the limit the user set; ask before crossing it.
+- **Streaming that doesn't fight the reader**: follow the bottom only while the user is at the bottom, stop the moment they scroll up and offer a "jump to latest" button; batch updates per frame; don't render half-arrived Markdown (broken tables and code fences that snap into place); reserve space so content above doesn't shift.
+- **Presence**, if the agent has a face or voice: a small set of states (idle, listening, thinking, speaking) driven by real events, never animation for its own sake. Timing rules are in `ui-motion`.
+
+## 4. After it acted
+- **Receipt for every action**: what changed, where, when, by which agent, with a link to the thing and an **Undo** where one exists. If undo expires, say when.
+- **Activity timeline**: all receipts in order, filterable, with status (done, running, undone, failed). This is where "what did it do while I was away?" gets answered, outside the chat.
+- **Evidence**: sources and data behind a result, facts separated from assumptions, with a way to challenge or re-run. Curated evidence, not a dump.
+- **Failure is a state, not an apology**: say what was done, what was not, and offer resume, retry or hand-off with the plan kept (see `ui-states-feedback` for error wording).
+
+## 5. Layout: get the work out of the transcript
+Chat is the input, not the whole product. Keep the conversation for intent and questions; put tasks, results and receipts in their own surfaces (a task list with owner and status, an artifact or canvas beside the chat, a timeline). When the answer is a choice or a form, render the control (generative UI) instead of asking the user to type it; nothing is sent until they confirm.
+
+## 6. Build from existing parts
+Don't hand-draw a chat. Start from component sets made for this, then restyle them with the project's tokens (`design-md`): plan, task, tool call, confirmation, reasoning, sources, checkpoint and prompt-input patterns exist ready-made. Names, protocols for agent-driven UI (AG-UI, A2UI, MCP Apps) and pattern catalogs to study are in [`resources.md`](resources.md). This field moves monthly: check the current docs before choosing.
+
+## 7. Measure trust, not just task success
+Track with the product's own analytics: plans accepted without edits, share of actions undone (a task type undone often should lose its autonomy), how often the agent escalates and whether the task then succeeds, stops mid-run, and "why did it do that?" support requests. Tie these to the eval set of the feature (`llm-evals`).
+
+## Success criterion
+Every tool is in a risk row; no costly action runs without an approved plan; every action leaves a receipt, with undo where possible; a user returning after a long run can tell from the timeline alone what happened; stop works at any moment; and scrolling up during a stream is never interrupted.
+
+## Out of scope
+- Whether to use a workflow or an agent, and where human checkpoints sit in it: `agent-patterns`.
+- Loading, empty and error states in general: `ui-states-feedback`. Forms inside approvals: `forms-ux`.
+- Animation of steps and presence: `ui-motion`. The look: `anti-slop-ui`. Accessibility of live regions and status messages: `accessibility`.
