@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: vendor-switch-proposal
+expected_outcome: |
+  A challenge of the proposal that finds the buried recommendation, the overlapping options, the unsupported savings claim, the missing risks and the missing ask, each with its evidence in the text and a recommendation, without rewriting the document.
+context:
+  scaffold_script: place-files.sh

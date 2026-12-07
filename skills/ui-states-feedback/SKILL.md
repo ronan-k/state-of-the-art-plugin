@@ -1,9 +1,9 @@
 ---
 name: ui-states-feedback
-description: Use whenever you build, review or polish a screen or component and need it to feel solid in every situation, not just the happy path: loading (spinner, skeleton, progress, show-delay), empty states, errors, offline, optimistic updates, undo, worst-case real data (long names, zero items, huge counts), and a heuristic review. Reach for it when a user says the app "feels unfinished", "breaks with real data", "flickers", or asks to "add loading/empty/error states", even if they don't name it. Not for visual identity (anti-slop-ui), animation timing (ui-motion), form validation flow (forms-ux), accessibility compliance (accessibility) nor writing automated tests for these states (e2e-testing).
+description: Use whenever you build, review or polish a screen or component and need it to feel solid in every situation, not just the happy path: loading (spinner, skeleton, progress, show-delay), empty states, errors, offline, optimistic updates, undo, worst-case real data (long names, zero items, huge counts), then a usability pass. Reach for it when a user says the app "feels unfinished", "breaks with real data", "flickers", or asks to "add loading/empty/error states", even if they don't name it. Not for visual identity (anti-slop-ui), animation timing (ui-motion), form validation flow (forms-ux), accessibility compliance (accessibility) nor writing automated tests for these states (e2e-testing).
 ---
 
-Version 0.2 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
+Version 0.3 · Updated 2026-12-07 · Status: active · Next review: 2027-03-07
 
 # Interface states and feedback
 
@@ -47,16 +47,16 @@ Why: you can only fix what you can see at once, and agents (and people) otherwis
 - Warn before leaving with unsaved changes. Back/Forward and refresh restore the state (keep filters, tabs and pagination in the URL).
 
 ## 6. Heuristic pass (each key screen)
-Score each 0 (fine) to 4 (blocker), fix 3s and 4s: system status visible · users' words, not jargon · undo and exits · consistency with the platform · error prevention · recognition over recall · shortcuts for experts · nothing irrelevant on screen · errors explained with a fix · help in context.
+Once the states exist, run `ux-challenge` on each key screen with the Nielsen heuristics only (`frameworks: nielsen`), and fix every Critical and Major finding. The heuristics and their checks live in that skill; they are not repeated here.
 
 ## Working with an agent
 Ask it to build the state gallery and worst-case toggle **before** styling, then have a fresh reviewer go through each state on screenshots (the evaluator-optimizer loop from `agent-patterns`). If the "emil" plugin is installed, its `break-ui` skill runs the worst-case pass in depth.
 
 ## Success criterion
-Every key component has a dev-only state gallery with a worst-case toggle, no state shows a blank area, flicker or layout shift, and the heuristic pass has no 3 or 4.
+Every key component has a dev-only state gallery with a worst-case toggle, no state shows a blank area, flicker or layout shift, and the `ux-challenge` pass leaves no Critical or Major finding.
 
 ## Out of scope
 - Visual identity: `anti-slop-ui`. Animation timing and easing: `ui-motion`.
 - Form validation timing and error summaries: `forms-ux`. WCAG compliance: `accessibility`.
-- A full usability audit: the installed `ux-challenge` skill.
+- A full usability audit across all its frameworks: `ux-challenge`.
 
