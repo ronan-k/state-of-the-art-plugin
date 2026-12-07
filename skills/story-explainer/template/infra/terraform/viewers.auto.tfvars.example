@@ -1,0 +1,7 @@
+# Copy this file to viewers.auto.tfvars and put the real list in it.
+# Keep viewers.auto.tfvars on this machine only: it holds people's addresses.
+
+viewers = [
+  "first.person@devoteam.com",
+  "second.person@devoteam.com",
+]
