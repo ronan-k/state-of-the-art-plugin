@@ -9,9 +9,9 @@ Checked 2026-12-07. "Checked" means the page or its official docs were opened th
 | Tool | What the agent gets | Notes |
 |---|---|---|
 | Mobbin MCP | Search of real shipped screens, multi-step flows and website sections (heroes, pricing, footers), in natural language | Hosted server, sign-in with a Mobbin account; paid plans only. Checked |
-| Refero MCP | Search of real product screens and user flows, strong on web apps | Works in Claude Code and Codex; pricing not checked. Checked (launch page) |
-| shadcn MCP | Browse, search and install items from shadcn/ui and any shadcn-compatible registry, including private ones | Free, part of the shadcn CLI. Checked |
-| 21st MCP (formerly Magic MCP) | Search a community catalog of React components and install them through the shadcn CLI | Needs an API key. Checked |
+| Refero MCP | Search of real product screens and user flows, strong on web apps | Works in Claude Code, Codex and others; needs a paid plan, with a monthly call limit. Checked |
+| shadcn MCP | Browse, search and install items from shadcn/ui and any shadcn-compatible registry, including private ones | Part of the shadcn CLI (`npx shadcn@latest mcp`). Checked |
+| 21st MCP (formerly Magic MCP) | Search a community catalog of React components and install them through the shadcn CLI | Needs an API key; the install changed in 2026 (now through the 21st CLI, old keys reset): follow its current README. Checked |
 
 Why first: an agent that can pull thirty real paywalls or onboarding flows before it draws one stops designing from memory. Without one of these, use the galleries below through web search and screenshots.
 

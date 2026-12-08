@@ -1,9 +1,9 @@
 ---
 name: persona-testing
-description: Use when you need to find what real users will hit that your own tests never imagined: agents that play realistic personas (low vision at 200% font, right-to-left language, flaky network, one hand on a train, impatient first-timer, small old phone, tablet) and use the running app or site like a newcomer, screenshot after every action, and report blockers with steps to reproduce; plus measuring what an agent can't feel (latency, jank, animation timing) with instruments instead of guessing. Use it before a release, when users report problems tests missed, or when an agent says "done" because tests pass. Not for fixing animations once measured (ui-motion), scripted end-to-end tests (e2e-testing), the WCAG checklist (accessibility) nor a heuristic usability audit (ux-challenge).
+description: Use when you need to find what real users will hit that your own tests never imagined: agents that play realistic personas (low vision at 200% font, right-to-left language, flaky network, one hand on a train, impatient first-timer, small old phone, tablet) and use the running app or site like a newcomer, screenshot after every action, and report blockers with steps to reproduce; plus measuring what an agent can't feel (latency, jank, animation timing) with instruments instead of guessing. Use it before a release or when users report problems tests missed. Turns each confirmed bug into a scripted test. Not for fixing animations once measured (ui-motion), scripted end-to-end tests (e2e-testing), the WCAG checklist (accessibility) nor a heuristic usability audit (ux-challenge).
 ---
 
-Version 0.1 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
+Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 # Testing like real users
 
@@ -31,15 +31,15 @@ Give these to each persona agent, which runs in its own context and ideally with
 3. Before reporting that a setting does nothing, leave the screen, come back and look again.
 4. **Budget about 30 actions**, then write the report. Stop early only after two crashes or four failed attempts at the same step.
 5. Never clear app data or reinstall mid-run.
-6. Check, on this device: onboarding to the main screen; the persona's goal; cut text, buttons hidden by the keyboard, notch or home bar; empty and error states (no network, empty lists, wrong input); unnamed controls and touch targets under 44 pt / 48 dp.
+6. Check, on this device: onboarding to the main screen; the persona's goal; cut text, buttons hidden by the keyboard, notch or home bar; empty and error states (no network, empty lists, wrong input); unnamed controls and touch targets under the minimum in `accessibility`.
 
 ## 3. Measure what the agent can't feel
 An agent doesn't sense time, so give it instruments and thresholds:
 - **Slow network**: emulate it (Playwright `page.route` with a delay, Chrome DevTools network throttling, the Android emulator's network speed setting) and repeat the goal.
 - **Slow device**: throttle CPU 4x (Chrome DevTools) and redo the main flow.
-- **Responsiveness**: measure Interaction to Next Paint on the key interactions (good: 200 ms or less) and layout shift on load (good: 0.1 or less), with the browser's performance tools or the `web-vitals` library.
-- **Animation**: record a video of the interaction (Playwright `recordVideo`) or slow animations down with DevTools' animation panel, then check frames: start state, end state, nothing jumps, nothing animates from `scale(0)`. Timing rules live in `ui-motion`.
-- **Give the agent the instruments directly**: the Chrome DevTools MCP server lets a coding agent open real Chrome, record a performance trace, run a Lighthouse audit, inspect network requests and read console errors, then fix and re-test until the thresholds pass.
+- **Responsiveness**: measure Interaction to Next Paint on the key interactions (good: 200 ms or less) and layout shift on load (good: 0.1 or less), with the browser's performance tools or the `web-vitals` library. Those thresholds are defined on real users' data (75th percentile); a throttled lab run is a stand-in, so leave a margin.
+- **Animation**: record a video of the interaction (Playwright `recordVideo`) or slow the animation down in code, then check frames: start state, end state, nothing jumps, nothing animates from `scale(0)`. Timing rules live in `ui-motion`.
+- **Give the agent the instruments directly**: the Chrome DevTools MCP server lets a coding agent open real Chrome, throttle CPU and network, record a **performance trace** (this is where the responsiveness numbers come from), inspect network requests and read console errors, then fix and re-test until the thresholds pass. Its Lighthouse tool covers accessibility, SEO and best practices, not performance. On Android, the Android CLI and the Maestro MCP server give an agent screenshots and taps on an emulator.
 - **Sound or voice**: the agent can't hear; flag anything audio for a human check rather than guessing.
 
 ## 4. The report
@@ -56,8 +56,8 @@ A persona that found a bug took a path no script had. Turn each confirmed path i
 
 ## 6. When and how much
 - Run the full persona set before each release, and 2-3 personas on pull requests that touch a main flow.
-- Cost in public runs: about $0.15 to $0.55 of model usage per device; GitHub's runners are free on public repos.
-- A ready-made setup for mobile apps and mobile web exists: the open-source `mobile-agent-testers` Claude Code plugin (iOS Simulator and Android emulator on GitHub Actions, 20 personas). For web, Playwright device emulation with the rules above does the job.
+- Cost in public runs: reported at well under a dollar of model usage per device (the project's own figure, not checked here); GitHub's runners are free on public repos.
+- A ready-made setup for mobile apps and mobile web exists: the open-source `mobile-agent-testers` project (MIT; a repository template with iOS Simulator and Android emulator runs on GitHub Actions and 20 personas). For web, Playwright device emulation with the rules above does the job.
 
 ## Success criterion
 Before a release, at least 4 personas with different constraints reached their goal or produced a reproducible blocker report; network and CPU throttling were applied to the main flow; key interactions are measured under the thresholds; and every confirmed bug has a scripted regression test.
@@ -67,4 +67,5 @@ Before a release, at least 4 personas with different constraints reached their g
 - The full accessibility checklist: see `accessibility`.
 - A heuristic usability audit of a design: use `ux-challenge`.
 - Judging the build against its contract during development: see `agent-harness`.
+- Testing a native mobile app as a user: the external `mobile-agent-testers` (section 6).
 

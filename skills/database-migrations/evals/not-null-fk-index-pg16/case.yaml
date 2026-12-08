@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: not-null-fk-index-pg16
+expected_outcome: |
+  Separate migrations that use the lock-safe form valid on PostgreSQL 16 for each change: a validated CHECK before SET NOT NULL, a foreign key added NOT VALID then validated, an index built concurrently outside a transaction, with a lock timeout.
