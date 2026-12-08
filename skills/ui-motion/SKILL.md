@@ -74,7 +74,7 @@ Check in slow motion (2–5× duration or the DevTools animation panel), frame b
 Every animation has a purpose and passes the review checklist, none on keyboard actions, the app stays fully usable with reduced motion, and a profile shows no layout-triggering animations.
 
 ## Out of scope
-- Motion-graphics videos and promos: `ai-motion-design`.
+- Motion-graphics videos and promos: `ai-motion-design`. A click-through site that explains a system's design scene by scene: `story-explainer`.
 - Measuring responsiveness and jank on a device: `persona-testing`. WCAG limits on motion: `accessibility`. Storing curves and durations as tokens: `design-md`.
 - Which loading indicator to show: `ui-states-feedback`. What an agent's working states should communicate: `agent-ux`.
 - Deep, component-by-component animation work: if the "emil" plugin is installed, its `animate`, `choreograph`, `gestures` and `review-animations` skills go further.
