@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ticket-router-weekly
+expected_outcome: |
+  A new explainer site made from the skill's template (design files untouched), with a first chapter written as data from the notes: 5 to 10 scenes, one idea each, every text in English and French, story wording, a source line naming the notes, the layout check run (or its result reported), and no hosting step taken without asking.
+context:
+  scaffold_script: place-files.sh
