@@ -1,9 +1,9 @@
 ---
 name: ui-states-feedback
-description: Use whenever you build, review or polish a screen or component and need it to feel solid in every situation, not just the happy path: loading (spinner, skeleton, progress, show-delay), empty states, errors, offline, optimistic updates, undo, worst-case real data (long names, zero items, huge counts), then a usability pass. Reach for it when a user says the app "feels unfinished", "breaks with real data", "flickers", or asks to "add loading/empty/error states", even if they don't name it. Not for visual identity (anti-slop-ui), animation timing (ui-motion), form validation flow (forms-ux), accessibility compliance (accessibility) nor writing automated tests for these states (e2e-testing).
+description: Use whenever you build or polish a screen or component and need it to feel solid in every situation, not just the happy path: loading (spinner, skeleton, progress, show-delay), empty states, errors, offline, optimistic updates, undo, worst-case real data (long names, zero items, huge counts). Reach for it when a user says the app "feels unfinished", "breaks with real data", "flickers", or asks to "add loading/empty/error states", even if they don't name it. Not for visual identity (anti-slop-ui), animation timing (ui-motion), form validation flow (forms-ux), accessibility compliance (accessibility), auditing the usability of an existing screen (ux-challenge) nor writing automated tests for these states (e2e-testing).
 ---
 
-Version 0.3 · Updated 2026-12-07 · Status: active · Next review: 2027-03-07
+Version 0.4 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 # Interface states and feedback
 
@@ -35,6 +35,7 @@ Why: you can only fix what you can see at once, and agents (and people) otherwis
 - No results: say so and how to widen the search or filter.
 - First use: say what will appear here and offer a **direct action** to create the first item (optionally demo data).
 - **No dead ends**: every screen offers a next step or a way back.
+- **Offline**: keep showing the last data with a visible, quiet "offline" mark; for each action, either queue it and say so, or disable it with the reason. Which writes may be queued is a data decision: see the write strategies in `android-offline-first`.
 
 ## 4. Errors (any error, not only forms)
 - Next to the source, with icon + color + text (never color alone), styled by severity.

@@ -1,9 +1,9 @@
 ---
 name: parallel-agents
-description: Use when several coding agents work at the same time on one product or repository (for example console, mobile app, server and demo moving in parallel), or when deciding whether to: picking subagents vs separate sessions vs agent teams vs one machine per agent, isolating files, ports and databases, splitting ownership so agents never edit the same files, writing the shared contract (API, types, events) before they start, merge order, steering, and keeping the token bill proportional. Use it when parallel agents overwrite each other, fight over a dev server or database, drift apart on an interface, or burn tokens. Not for how to write a safe migration (database-migrations), the builder/evaluator split inside one piece of work (agent-harness) nor for day-to-day basics with one agent (claude-code-fundamentals).
+description: Use when several coding agents work at the same time on one product or repository (for example console, mobile app, server and demo moving in parallel), or when deciding whether to: picking subagents vs separate sessions vs a scripted fan-out vs agent teams vs one machine per agent, isolating files, ports and databases, splitting ownership so agents never edit the same files, writing the shared interface contract (API, types, events) before they start, merge order, steering, and the cost of a multi-agent run. Use it when parallel agents overwrite each other, fight over a dev server or database, drift apart on an interface, or burn tokens. Not for agents inside your product and whether that feature needs several (agent-patterns), how to write a safe migration (database-migrations), the builder/evaluator split and its done-contract (agent-harness) nor for day-to-day basics and cost habits with one agent (claude-code-fundamentals).
 ---
 
-Version 0.1 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
+Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 # Running agents in parallel
 
@@ -13,10 +13,13 @@ Version 0.1 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
 | **One session** | Sequential work, same files, many dependencies | Lowest |
 | **Subagents** | Focused side tasks where only the result matters (research, review, a test run) | Low: results come back summarized |
 | **Separate sessions, each in a git worktree** | Independent features or layers you steer yourself | One context per session |
-| **Agent team** (lead plus teammates, shared task list, direct messages) | Teammates must discuss, challenge each other or coordinate across layers | High: grows with each teammate |
-| **One machine per agent** (cloud environment or container with its own dev server and a preview URL) | A real stack where worktrees still collide on the database, ports or a dev server that runs in one place only | Infra cost, least mental clutter |
+| **Scripted fan-out** (a workflow script, or `/batch`, that launches many subagents, each unit in its own worktree) | The same job repeated over many independent units: migrate each module, review each file, research each question | High and fast: dozens of agents at once. Read the projected size before confirming |
+| **Agent team** (lead plus teammates, shared task list, direct messages) | Teammates must discuss, challenge each other or coordinate across layers | High: grows with each teammate. Still experimental and off by default in Claude Code (December 2026), interactive sessions only |
+| **One machine per agent** (a cloud session, or a container, with its own dev server and a preview URL) | A real stack where worktrees still collide on the database, ports or a dev server that runs in one place only | Infra cost, least mental clutter |
 
 Teams are best for research, review, new modules each owned by one teammate, and debugging with competing hypotheses. Start with review or research before parallel implementation.
+
+Whether more than one agent pays at all follows the three cases in `agent-patterns` ("One agent or several"). Applied to a repository: parallelize independent deliverables, never one feature split by role; an outside judge is the exception (`agent-harness`).
 
 ## 2. Isolate everything an agent touches
 - **Files**: one worktree per agent (`claude --worktree <name>`, or `isolation: worktree` in a subagent definition). Add `.claude/worktrees/` to `.gitignore`. A worktree is a fresh checkout: install dependencies there, and list gitignored files it needs (such as `.env`) in `.worktreeinclude`.
@@ -29,7 +32,7 @@ Teams are best for research, review, new modules each owned by one teammate, and
 - Size tasks as self-contained deliverables (a function, a screen, a test file). Aim for 5-6 tasks per teammate so the lead can reassign.
 - Start with **3-5 agents**. Three focused agents often beat five scattered ones; coordination overhead grows with each one.
 
-## 4. Write the contract first
+## 4. Write the interface contract first
 Before parallel work starts, one agent (or you) writes and **commits to the main branch** the interface the others build against:
 1. The shared shapes: API schema (OpenAPI, tRPC or zod types), events, database tables that cross boundaries, error codes.
 2. Example payloads for every call, including errors and empty results.
@@ -54,16 +57,18 @@ Small, single-purpose diffs land faster and conflict less.
 
 ## 7. Keep the bill proportional
 - Token use grows roughly linearly with the number of active agents.
-- Use a cheaper model (Sonnet) for teammates doing coordination or routine work; keep the strongest model for the lead or the hard part.
+- Choose the model per role with the rule of `claude-code-fundamentals`: the lead or the hard part on the strongest, routine workers on a cheaper one.
 - Keep spawn prompts focused; shut down agents as soon as their task is done.
 - Prefer subagents over a team when only the result matters.
-- Check `/usage` for which skills, subagents and MCP servers use the most, and apply its recommendations.
+- A scripted fan-out has no natural brake: set its agent cap, and try it on three units before three hundred.
+- The single-session cost habits (`/usage`, `/clear`, context size) are in `claude-code-fundamentals`.
 
 ## Success criterion
 No two agents ever edit the same file, each has its own ports and database, the contract was on main before any agent started, every merge was followed by a green full-suite run, and each agent handed back checkable evidence.
 
 ## Out of scope
-- Separating builder and judge inside one piece of work: see `agent-harness`.
+- Separating builder and judge inside one piece of work, and the contract of what "done" means: see `agent-harness`.
+- Agents inside your product: see `agent-patterns`.
 - Basics of working with one agent, including context and cost habits: see `claude-code-fundamentals`.
 - Safe schema changes while several branches are live: see `database-migrations`.
 
