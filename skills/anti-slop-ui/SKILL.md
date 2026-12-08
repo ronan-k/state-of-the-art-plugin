@@ -1,9 +1,9 @@
 ---
 name: anti-slop-ui
-description: Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. A 5-step method with real references, real components, a DESIGN.md with a banned list, a scored review loop and a library of approved sections, plus a first-prompt mode for when the user gives one line and no references. Goes further than the generic frontend-design guidance: it forces real references and a scored review. Not for writing the system down as tokens (design-md), screen states (ui-states-feedback), animation (ui-motion) nor the general way of working with Claude Code (claude-code-fundamentals).
+description: Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. A 5-step method with real references, real components, a DESIGN.md with a banned list, a scored review loop and a library of approved sections, plus a first-prompt mode for when the user gives one line and no references. Goes further than the generic frontend-design guidance: it forces real references and a scored review. Not for writing the system down as tokens (design-md), screen states (ui-states-feedback), animation and scroll-storytelling pages (ui-motion), a whole autonomous build with a separate judge (agent-harness) nor the general way of working with Claude Code (claude-code-fundamentals).
 ---
 
-Version 0.3 · Updated 2026-12-07 · Status: active · Next review: 2027-03-07
+Version 0.4 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 # Interfaces without "slop"
 
@@ -19,7 +19,7 @@ Before writing code, ask for or set three things:
 - **Real content**: copy, logo, images. No lorem ipsum.
 - **References**: 3 links or screenshots, or one site to match.
 
-If the user has no references, suggest picking 3 from outside web UI (type, print, architecture). Sites like Fonts In Use, Are.na or siteinspire help find them. Describe them in words: the agent doesn't need to see them.
+If the user has no references, suggest picking 3 from outside web UI (type, print, architecture). Sites like Fonts In Use, Are.na or siteinspire help find them. Give the agent something it can open (a link, a screenshot, best of all a page) when you can; a description in words is the fallback.
 
 **Find the references yourself when you can.** A missing reference is a research task, not a reason to guess. Where to look is in [`references.md`](references.md), by need: shipped product screens and flows (for apps and dashboards), curated site galleries (for landing pages), motion captures, single-section galleries. If a design-reference MCP is connected (Mobbin, Refero), search it first: it returns real shipped screens for the exact screen type, which beats a description from memory. Prefer shipped products to concept shots, which were never tested by users.
 
@@ -60,14 +60,16 @@ This is the interface version of the principle "give the agent a way to check it
 ## Watch out
 - The method produces a **borrowed style**. If everyone draws from the same references, you end up with a new kind of slop. So change references from one project to the next.
 - A reviewer who saw the build judges too kindly. It must be fresh.
-- Popular taste skills (UI UX Pro Max, Taste Skill, Impeccable, the "emil" animation plugin) can complement this method but don't replace it. They have not been evaluated here yet.
+- Popular taste skills (UI UX Pro Max, Taste Skill, Impeccable, the "emil" animation plugin) can complement this method but don't replace it. They have not been benchmarked here; the README lists the recommended ones (section 3b).
 
 ## Success criterion
-A fresh reviewer scores every section 8 or higher on the five criteria and finds no pattern shared with a default AI-built page; no raw font, color, radius, shadow or spacing value sits outside the `DESIGN.md` tokens; and in first-prompt mode the direction block (audience, feel, references and what each gave) opens the reply.
+A fresh reviewer scores every section 8 or higher on the five criteria and finds no pattern shared with a default AI-built page; the `DESIGN.md` meets the criterion of `design-md` (tokens only, lint clean); and in first-prompt mode the direction block (audience, feel, references and what each gave) opens the reply.
 
 ## Out of scope
 - How to work with Claude Code in general (context, planning, permissions, parallel sessions): see `claude-code-fundamentals`.
 - Writing, linting and exporting the design system file: `design-md`. States, motion and polish once the look is set: `ui-states-feedback`, `ui-motion`.
+- Builder and judge over a whole autonomous build: `agent-harness`. Accessible behaviour of the components you pick: `accessibility`.
 - How an agent's work shows up on screen (plan, approvals, activity, receipts, generative UI): `agent-ux`.
+- Critique and polish of a finished screen from screenshots: the external `impeccable`; a first distinctive draft with no references: the external `frontend-design`.
 - Scroll storytelling and cinematic landing pages: `ui-motion` and its `cinematic-scroll.md`.
 

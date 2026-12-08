@@ -17,13 +17,13 @@ Agents fail here by animating everything a little. A film has few shots.
 ## 2. Choose the stack by what the beats need
 | Need | Use |
 |---|---|
-| Reveal on entry, parallax, progress bar, simple scrubbing | Native scroll-driven animations (`animation-timeline: view()` / `scroll()`), inside `@supports`, off the main thread |
+| Reveal on entry, parallax, progress bar, simple scrubbing | Native scroll-driven animations (`animation-timeline: view()` / `scroll()`), inside `@supports`, off the main thread. An animation that should **play once** when a section arrives is a different feature (scroll-triggered animations), Chromium-only in December 2026: use an IntersectionObserver or GSAP for that |
 | Pinned scenes, several elements on one scrubbed timeline, snapping between beats, split-text reveals | GSAP with ScrollTrigger (and SplitText): one timeline per beat |
 | Scenes with depth, a product turning, particles | three.js through React Three Fiber, scroll progress as the only input to the scene; Theatre.js if a camera path needs keyframing by hand |
 | A designer-made scene or effect | Spline (3D) or Unicorn Studio (WebGL effects) embeds, loaded lazily |
 | Inertia on the scroll itself | Lenis, only if the brand calls for it (see below) |
 
-Smooth-scroll libraries change how the wheel feels for everyone. Lenis moves the native scroll position, so sticky positioning, anchors and scroll-driven CSS keep working, and it reads the reduced-motion preference. It still costs: it can fight scroll snap and nested scrollers, and native touch scrolling is better left alone on phones. Default to native scroll; add it for an editorial or showcase site, never for an app.
+Smooth-scroll libraries change how the wheel feels for everyone. Lenis moves the native scroll position, so sticky positioning keeps working, and it respects the reduced-motion preference by default. It still costs: anchor links need its `anchors` option, CSS scroll snap is not supported (it has its own snap module), nested scrollers need care, and native touch scrolling is better left alone on phones. Test your scroll-driven CSS with it rather than assuming. Default to native scroll; add it for an editorial or showcase site, never for an app.
 
 ## 3. Rules that keep it from feeling cheap
 - **One moving lead per beat.** Everything else holds still or follows with a short delay.

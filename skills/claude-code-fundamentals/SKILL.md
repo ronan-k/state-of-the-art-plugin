@@ -1,9 +1,11 @@
 ---
 name: claude-code-fundamentals
-description: Use to start with Claude Code, improve how you work with it, or train someone. Covers the learning order (questions about the code first, then edits), plan before code, the verification loop, context (CLAUDE.md, commands, MCP), shortcuts, non-interactive mode, parallel sessions basics, choosing the effort level, writing CLAUDE.md and skills for current models, and keeping token use low. Not for the visual quality of interfaces (anti-slop-ui), running many agents on one repo (parallel-agents) nor separating builder and evaluator (agent-harness).
+description: Use to start with Claude Code or improve how you work with it day to day. Covers the learning order (questions about the code first, then edits), plan before code, the verification loop, context (CLAUDE.md, skills, MCP), permission modes and rewind, shortcuts, non-interactive mode, choosing the effort level, writing CLAUDE.md and skills for current models, and keeping token use low. Not for the visual quality of interfaces (anti-slop-ui), running many agents on one repo (parallel-agents) separating builder and evaluator (agent-harness) nor auditing an existing CLAUDE.md or skill (challenge-audit).
 ---
 
-Version 0.3 · Updated 2026-12-06 · Status: to verify · Next review: 2027-01-05
+Version 0.4 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
+
+Commands, shortcuts and settings below were checked against the Claude Code documentation on 2026-12-07. The tool changes weekly: when a command here doesn't exist, trust the tool's own `/help`, not this page.
 
 # Claude Code fundamentals
 
@@ -12,7 +14,7 @@ Version 0.3 · Updated 2026-12-06 · Status: to verify · Next review: 2027-01-0
 2. **Only then, have it edit code.** Along the way you learn what the agent gets right on the first try and what needs guidance.
 
 ## 2. Plan before code
-For any sizeable task, just ask: "think, propose a plan and wait for my approval before writing code". No special tool needed. This avoids getting a big feature that isn't the one you wanted.
+For any sizeable task, ask for a plan and approve it before any code: either in words ("think, propose a plan and wait for my approval") or with **plan mode**, one of the permission modes (section 6), in which the agent can read and search but not edit. This avoids getting a big feature that isn't the one you wanted.
 
 Short phrases work too. For example "commit, push, PR": the agent works out the commit format from the history on its own.
 
@@ -31,15 +33,16 @@ Example: provide a mock, build the UI, take a screenshot, fix, and repeat 2 or 3
 - **CLAUDE.md at the project root**: read at every session. Commit it and share it. One or two lines on what the repo is for, then spend the tokens on **gotchas** the agent can't see by reading the files (for example "types live in one file and nowhere else"). Skip what is obvious from the file tree. **Keep it short**: a long file burns context for little gain. Detailed procedures (how to verify, how to release) go in a skill that CLAUDE.md points to.
 - **Personal CLAUDE.md**: not committed, holds each person's preferences.
 - **CLAUDE.md in subfolders**: loaded when the agent works in that folder.
-- **Custom commands**: one file per command in `.claude/commands/`, at project or user level.
+- **Skills**: a folder with a `SKILL.md` in `.claude/skills/`, at project or user level, loaded only when its description matches the task or when called as `/name`. Custom commands have been merged into skills: files in `.claude/commands/` still work, but write new ones as skills.
+- **Automatic memory**: the agent saves what it learns about the project and your preferences on its own and reloads a short index each session. To record something, ask it to remember; `/memory` shows and edits what is kept. The old `#` shortcut is gone from the documentation.
 - **Settings hierarchy** (enterprise, user, project): applies to memory, commands, permissions and MCP servers. At enterprise level you can pre-approve a command for everyone or block a URL for good.
 - **Where to start**: shared project context. Written once, it benefits the whole team.
 
 ## 6. Useful shortcuts (check against the current version)
 - **Esc**: safely interrupts the agent so you can correct course (for example "19 of these 20 lines are fine, change this one").
-- **Esc twice**: jumps back in the conversation history.
-- **Shift+Tab**: auto-accepts file edits. Shell commands still need approval.
-- **Memory**: recent versions save relevant memories automatically; the older `#` shortcut wrote to CLAUDE.md.
+- **Esc twice** (empty prompt): opens **rewind**. Every edit is checkpointed; you can restore the code, the conversation or both to an earlier point (`/rewind` does the same). Changes made by shell commands are not tracked: rewind is not a substitute for git.
+- **Unattended runs** belong in an isolated environment (a sandbox, a container or a cloud session) with no production credentials, not in a permissive mode on your own machine. The reasoning is the rule of two in `agent-patterns`.
+- **Shift+Tab**: cycles the **permission modes**: ask before each edit, accept edits automatically (shell commands still ask), plan mode, and where your plan offers it an auto mode in which a classifier approves routine actions. Pick the mode per task instead of approving prompts by reflex.
 - **`!`**: runs a shell command whose output goes into the context.
 - **`@`**: mentions a file or folder.
 - **`--resume` or `--continue`**: resumes a session.
@@ -47,14 +50,14 @@ Example: provide a mock, build the UI, take a screenshot, fix, and repeat 2 or 3
 - **Images**: you can drag and drop or paste a mock directly.
 
 ## 7. Non-interactive mode
-`claude -p "<request>"` works like a Unix utility: pipe data in and get JSON out. Example uses: CI, incident response, analysing a large log file.
+`claude -p "<request>"` works like a Unix utility: pipe data in, get text out, or JSON with `--output-format json`. Example uses: CI, incident response, analysing a large log file. In scripts, `--bare` skips CLAUDE.md, hooks, skills and memory so the run depends only on what you pass.
 
 ## 8. Parallel sessions
 Power users run several sessions at once, each in its own checkout or git worktree, often through tmux or SSH. How to isolate them, split ownership and share contracts: see `parallel-agents`.
 
 ## 9. Keep token use proportional
 - `/clear` between unrelated tasks: stale context is paid on every message. `/rename` first so you can `/resume` later.
-- Match the model to the job: Sonnet for most coding, the strongest model for hard design and multi-step reasoning, Haiku for simple subagents.
+- Match the model to the job: the default is now the strongest model at medium effort; a cheaper model costs less on routine work and on simple subagents.
 - Keep CLAUDE.md under about 200 lines; move workflow-specific instructions into skills, which load only when used.
 - Prefer CLI tools (`gh`, cloud CLIs) to MCP servers when both exist; disable unused MCP servers (`/mcp`); `/context` shows what fills the window.
 - Let hooks pre-filter big outputs (for example keep only error lines of a log) before the agent reads them.
@@ -67,9 +70,9 @@ Effort sets how much the agent verifies, tests edge cases and decides on its own
 | Effort | Use for |
 |---|---|
 | Low | Staying in the loop: brainstorming, sketches, small edits. A design sketch in about a minute instead of half an hour |
-| Medium | Most everyday feature work |
-| High | Work where verification matters: a bug in an existing codebase, code review, security, performance |
-| Max | Fully autonomous runs: building and verifying a whole app end to end, hunting vulnerabilities |
+| Medium (the default) | Most everyday feature work |
+| High, extra high | Work where verification matters: a bug in an existing codebase, code review, security, performance |
+| Max | Long autonomous runs that must verify themselves. The documentation warns of diminishing returns and overthinking: try it on one task before making it a habit |
 
 A good loop for a new feature: give a spec and ask the agent to **interview you** about missing details; build on low or medium; review that it got the gist and iterate; then **verify and test on high**. The more detailed the spec, the less the effort level changes the result.
 
@@ -82,7 +85,13 @@ Recent models need far less instruction: the vendor removed most of its own syst
 - **Rich references beat descriptions.** A test suite, a function to port or an **HTML mockup** of a design gives better results than a written description or a screenshot. A rubric lets a verifier agent check taste.
 - **Encode what is yours.** The best skills carry opinions and knowledge specific to you, your team or your product, not what the model already knows.
 
+## Success criterion
+A new session in the repository makes a correct change without the project being explained again: CLAUDE.md is under about 200 lines and holds only what the code doesn't show; every sizeable task had a plan approved before code and a check the agent ran itself; and `/context` shows no MCP server or skill loaded that the work doesn't use.
+
 ## Out of scope
 - The visual quality of interfaces: see `anti-slop-ui`.
-- How to phrase a request independent of the tool: Prompting domain, still empty.
+- Several agents on one repository, scripted fan-outs and agent teams: see `parallel-agents`. A separate judge for work the agent can't grade: see `agent-harness`.
+- Auditing a CLAUDE.md or a skill that already exists: `challenge-audit`. Building and testing a skill step by step: the external `skill-creator`. Architecture of an LLM feature in your product: `agent-patterns`.
+- A full plan, work and debug workflow with its own commands: the external `ce-plan`, `ce-work` and `ce-debug`.
+- Prompts inside a product's own LLM features: not covered by this library (map row 3).
 

@@ -1,10 +1,10 @@
 ---
 name: challenge-audit
-description: "Use when reviewing, auditing, or challenging any written artifact, plan, decision, or reasoning: a spec, proposal, strategy, RFC, email, PR description, or a skill or agent instruction file. Use when the user says 'audit this', 'challenge this', 'review my doc', 'poke holes', 'stress-test this', 'what am I missing', or presents work for critical feedback. Also use when another skill needs a quality/logic check on its output. Not for the usability of an interface (ux-challenge), a code diff (the installed code-review skills) nor judging a built app against its done-contract (agent-harness)."
+description: "Use when reviewing, auditing, or challenging any written artifact, plan, decision, or reasoning: a spec, proposal, strategy, RFC, email, PR description, or a skill or agent instruction file. Use when the user says 'audit this', 'challenge this', 'review my doc', 'poke holes', 'stress-test this', 'what am I missing', or presents work for critical feedback. Also use when another skill needs a quality/logic check on its output. Not for the usability of an interface (ux-challenge), a code diff (the installed code-review skills), judging a built app against its done-contract (agent-harness) nor how to write a CLAUDE.md or a skill in the first place (claude-code-fundamentals)."
 argument-hint: "[intensity: quick-check | full-audit | red-team] [format: questions | findings | narrative | all]"
 ---
 
-Version 0.1 · Updated 2026-12-07 · Status: active · Next review: 2027-03-07
+Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 # Challenge Audit
 
