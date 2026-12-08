@@ -1,0 +1,20 @@
+# Only the site and the server go to Cloud Build. Everything else stays here:
+# notes, drafts, the Terraform, the tests.
+*
+!Dockerfile
+!index.html
+!engine.js
+!story.js
+!i18n.js
+!site.json
+!assets/
+assets/*
+!assets/*.png
+!assets/README.md
+!server/
+server/*
+!server/__init__.py
+!server/access.py
+!server/app.py
+!server/denied.py
+!server/requirements.txt

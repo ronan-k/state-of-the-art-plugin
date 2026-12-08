@@ -1,0 +1,7 @@
+# People's addresses, project details and state stay on this machine.
+viewers.auto.tfvars
+site.auto.tfvars
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform/
