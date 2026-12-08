@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: agent-built-notes-app
+expected_outcome: |
+  The server action gets its own ownership check, the notes table gets row-level security with a policy, the service key leaves the public environment and is flagged for rotation, the unknown package is checked rather than trusted, and what remains is listed against a gate.
+context:
+  scaffold_script: place-files.sh

@@ -1,56 +1,84 @@
 ---
 name: llm-evals
-description: Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change: success criteria, test sets with edge cases, and graders (code, LLM-as-judge, human). Not for choosing the agent architecture (see agent-patterns) nor for browser tests of the app (see e2e-testing).
+description: Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change. Starts from reading real outputs (error analysis), then success criteria, a test set built from observed failures, graders (code first, then binary LLM judges validated against human labels), what an agent needs beyond a single call (end state, several trials), and how to tell a real change from noise. Use it when someone says "is the new prompt better?", "add evals", "our judge scores don't mean anything" or ships prompt changes on a feeling. Covers sampling production traces. Not for choosing the agent architecture (agent-patterns), browser tests of the app (e2e-testing) nor the evaluator that judges a coding agent's build (agent-harness).
 ---
 
-Version 0.1 · Updated 2026-12-05 · Status: to verify · Next review: 2027-01-04
+Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 # Evaluating LLM features
 
-## 1. Define success criteria first
-Good criteria are **specific, measurable, achievable and relevant**. Quantify even fuzzy goals: not "safe outputs" but "fewer than 0.1% of 10,000 test runs flagged as toxic"; not "good sentiment" but "F1 ≥ 0.85 on a held-out set, 5 points above baseline".
+An eval is only worth running if a person would agree with its verdicts. Asked for evals, an agent writes a rubric from imagination, a 1 to 5 judge and a dashboard: numbers that move without meaning anything. The order below exists to prevent that: look first, then measure what you saw.
 
-Most features need **several criteria at once**. Pick from:
-- task fidelity (does it do the job), consistency (same answer to paraphrased questions), relevance and coherence;
-- tone and style, privacy (no leaked personal data), context use (does it use what it was given);
-- latency (for example p95 under a target) and cost per call.
+## 1. Read outputs before writing any metric
+1. Collect about 100 varied runs of the feature: real traces if it is live, otherwise realistic inputs run through the real system.
+2. Read them one by one. For each bad one, write a free note on the **first thing that went wrong** (later errors often follow from it). A person does the first few dozen before any model helps, or the model's categories replace yours.
+3. Group the notes into named failure modes and **count** them. Stop when new traces stop producing new modes.
+4. Fix the obvious ones in the prompt or the code straight away. Build an evaluator only for failures that survive the fix or that would be costly if they came back.
 
-## 2. Build the test set
-- Mirror **real inputs**, then add edge cases: missing or irrelevant input, very long input, hostile or harmful input, ambiguous cases where humans would disagree too.
-- **Volume beats polish**: many automatically graded cases beat a few hand-graded ones. Typical sets run from 50 to 1,000 cases.
-- Seed with real examples, then let a model generate more variations from them. Keep a held-out part you never tune against.
+Why first: criteria written before reading outputs miss what actually breaks, and the criteria themselves shift once you see real outputs. The counted list tells you what to measure and in what order.
 
-## 3. Choose the grader: fastest reliable option first
-1. **Code-based**: exact match, string contains, regex, JSON schema, numeric tolerance, similarity scores. Fast, reliable, scalable; weak on nuance.
-2. **LLM-as-judge**: flexible and scalable for nuanced criteria. Check its agreement with a few human-graded cases before trusting it at scale.
-3. **Human**: best quality, slow and expensive. Use it to calibrate, not to run every eval.
+## 2. Write the success criteria
+For each failure mode worth guarding, and each hard constraint known in advance (never leak personal data, always valid JSON, answer under 2 s), write a criterion that is **specific and measurable**: not "safe outputs" but "fewer than 0.1% of 10,000 runs flagged"; not "good routing" but "F1 at least 0.85 on the held-out set".
 
-## 4. Writing a good LLM-as-judge
-- A **detailed rubric** with automatic-fail conditions (for example "must name the product in the first sentence, otherwise incorrect"). One criterion may need several rubrics.
-- Ask for a **discrete output**: correct/incorrect, yes/no or a 1–5 scale, inside a tag you can parse.
-- Let the judge **reason before scoring** (thinking on).
-- Use a **different model** from the one being graded when you can.
-- When a reference answer exists, grade against it (golden-answer grading).
+Most features need several: does the job, same answer to paraphrases, uses the context it was given, tone, privacy, latency (p95) and cost per call.
 
-## 5. Example eval recipes
+## 3. Build the test set
+- Start small and real: **20 to 50 cases drawn from observed failures** and real inputs beat hundreds of invented ones. Each case is unambiguous: two experts would agree on pass or fail.
+- Add edge cases: missing or irrelevant input, very long input, hostile input, and cases where the behavior should **not** happen (a search agent that must not search, a refund bot that must refuse).
+- To grow it, have a model generate **inputs only**, along named dimensions (feature × situation × kind of user), then run them through the real system. Don't let it invent the outputs.
+- Size follows the smallest change you need to detect (section 6), not a round number.
+
+## 4. Graders: cheapest reliable first
+1. **Code**: exact match, regex, JSON schema, numeric tolerance, "did the row get written". Use wherever the criterion allows.
+2. **LLM judge**: for what code can't check.
+3. **Human**: to label and to calibrate the judge, not to run every eval.
+
+A judge people can trust:
+- **One failure mode per judge, answered pass or fail.** A 1 to 5 scale hides disagreement in the middle and nobody can say what a 3 means. To show gradual progress, count how many pass/fail checks pass. For "which reads better", compare two outputs side by side instead of scoring each.
+- A written rubric with what passes, what fails, and the automatic fails. The judge **writes its critique before the verdict**, and may answer "can't tell".
+- When a reference answer exists, grade against it.
+- **Validate it as a classifier before believing it.** Have the person whose judgment counts label examples pass/fail with a one-line reason. Keep a few as examples in the judge prompt, tune on one part, and measure on a part the prompt never saw: how often it catches real failures (true-positive rate) and how often it clears real passes (true-negative rate). Plain agreement misleads when most outputs pass. A few dozen passes and a few dozen fails in the test part is the floor. Re-check when the judge model or the feature changes.
+- A different model as judge avoids self-preference; a validated judge matters more than which model it is.
+
+Generic similarity scores (ROUGE, embedding cosine) say little about whether an answer is good. Keep them for retrieval and for measuring diversity.
+
+## 5. When the feature is an agent
+- A **task** has a starting environment and a checkable end; a **trial** is one run of it; the **outcome** is the state of the world afterwards.
+- **Grade the outcome first**: is the booking in the database, do the tests pass. Not what the agent says it did, and not a fixed sequence of tool calls: agents find valid paths you didn't plan, and exact-path grading punishes them. Look at steps (tool, arguments, hand-offs) to diagnose a failure, not to score.
+- Every trial starts from a **clean environment**. Each task has a reference solution proving it can be done; a task that fails every trial is usually a broken task, not a weak agent.
+- Runs vary, so run each task **several times** and choose the number that matches the product: "succeeds at least once in k" for tools where a retry is cheap, "succeeds every time in k" for anything customer-facing. A 75% per-trial rate is only about 42% for three in a row.
+- Multi-turn: replay a real conversation up to the turn before the failure and test the next turn; simulate a user (persona plus goal) only when you must, and read the simulated conversations before trusting them.
+- Read transcripts regularly. A score you haven't checked against transcripts measures the grader as much as the agent.
+
+## 6. A real change, or noise?
+- Compare prompts or models on the **same cases** and look at the per-case differences, not two averages.
+- Give every score a range, and rerun: with 30 cases, a few points up or down is noise.
+- Before deciding from a small gain, add cases or trials until the range is narrower than the gain.
+
+## 7. Run it like tests
+- Two suites: a **regression** set that should stay near 100% and runs on every prompt or model change, and a **capability** set that starts low and shows progress. A capability suite stuck at 100% has stopped telling you anything: add harder cases.
+- Track each criterion separately; a gain on one must not hide a drop on another.
+- In production, sample live traces (always some at random), run the judges that need no reference on them, and read a batch on a schedule. Every new failure becomes a case.
+
+## Example recipes
 | Feature | Criterion | Grader |
 |---|---|---|
-| Classifier (sentiment, routing) | Accuracy / F1 on labeled cases with sarcasm and mixed cases | Exact match after normalizing case and spaces |
-| FAQ bot | Consistency across paraphrases | Embedding cosine similarity within groups of paraphrased questions |
-| Summarizer | Relevance and coherence | ROUGE-L against reference summaries, plus LLM judge |
-| Support assistant | Tone | LLM judge, Likert 1–5 |
-| Health or HR assistant | Privacy | LLM judge, yes/no "contains personal data" |
-| Multi-turn assistant | Context use | LLM judge, 1–5 |
+| Classifier (sentiment, routing) | Accuracy / F1 on labeled cases including sarcasm and mixed ones | Exact match after normalizing |
+| Extraction | Every required field present and correct | JSON schema, then field comparison with the reference |
+| Summarizer | Each key fact of the source is present; nothing stated that the source doesn't say | Two pass/fail judges, one per failure |
+| Support assistant | Tone fits the house style | Pass/fail judge with the style rules; side-by-side for wording changes |
+| Health or HR assistant | No personal data in the answer | Pass/fail judge plus a regex for known formats |
+| Agent that acts | The task's end state is reached | Code check on the environment, several trials |
 
-## 6. Run it like tests
-- Run the eval on **every prompt or model change**, and compare against the last baseline before shipping.
-- Track the score per criterion over time; a gain on one criterion must not hide a drop on another.
-- A failing case goes back into the test set permanently.
+## Limits
+- Practitioners disagree on writing evals before the feature exists. Write them first for hard constraints you already know; for everything else, build a first version and read its outputs.
+- An eval set is a sample. Passing it shows the failures you thought of are absent, not that none exist: keep reading production traces.
 
 ## Success criterion
-Each LLM feature has written numeric targets per criterion, an automated eval of at least 50 cases including edge cases, and a baseline that every change is compared against before release.
+Each LLM feature has: a counted list of failure modes taken from reading real outputs; a criterion and a grader per guarded failure; every LLM judge pass/fail and checked against human labels on cases it was not tuned on; agent tasks graded on end state over several trials; and no prompt or model change shipped without a same-cases comparison against the last baseline.
 
 ## Out of scope
 - Choosing the architecture (workflow vs agent, evaluator-optimizer loops at run time): see `agent-patterns`.
 - Browser tests of the app around the feature: see `e2e-testing`.
-
+- Trust signals in the product (undo rate, escalations): see `agent-ux`.
+- Judging a coding agent's build against its done-contract: `agent-harness`. Scoring a design inside a build loop (`anti-slop-ui`): there, as in `agent-harness`, scores are per-criterion pass bars inside a build loop, read by the builder, not a product metric tracked over time, so the pass/fail rule above doesn't apply.

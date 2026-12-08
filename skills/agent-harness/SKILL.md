@@ -1,16 +1,16 @@
 ---
 name: agent-harness
-description: Use when an agent build must reach a quality the agent cannot judge in its own work: a whole app or feature built autonomously over hours, a UI that must look and feel good rather than merely work, or any job where "the tests pass" is not the same as "it's done". Sets up planner, generator and a separate skeptical evaluator that clicks through the live result, a written contract of what "done" means before any code (which also keeps fuzzy intent like "fluid" or "wow" from getting lost between agents), gradable criteria with hard thresholds, and tells you when the extra cost is worth it. Use it when outputs keep coming back "ugly", "half-finished" or "not what I meant". Not for the visual design method itself (anti-slop-ui), LLM features inside your product (agent-patterns), for running several agents in parallel on one repo (parallel-agents), nor for testing as real users would (persona-testing).
+description: Use when an agent build must reach a quality the agent cannot judge in its own work: a whole app or feature built autonomously over hours, a UI that must look and feel good rather than merely work, or any job where "the tests pass" is not the same as "it's done". Sets up planner, generator and a separate skeptical evaluator that clicks through the live result, a written done-contract (what "done" means) before any code (which also keeps fuzzy intent like "fluid" or "wow" from getting lost between agents), gradable criteria with hard thresholds, state kept in files across a long run, and tells you when the extra cost is worth it. Use it when a long autonomous build keeps coming back "half-finished", "not what I meant" or declared done while broken. Not for the visual design method itself (anti-slop-ui), LLM features inside your product (agent-patterns), for running several agents in parallel on one repo (parallel-agents), testing as real users would (persona-testing) nor validating the LLM judge of a product feature (llm-evals).
 ---
 
-Version 0.1 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
+Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 # Agent harness: separate the builder from the judge
 
 An agent asked to grade its own work praises it, even when a human sees it is mediocre. This is worst for subjective work (design, feel) but also happens on code that "works". The fix is structural: the agent that builds never grades.
 
 ## 1. Is it worth it?
-A full harness cost about 20 times a solo run in the reference experiment (6 h and $200 against 20 min and $9), and the solo app's core feature did not work while the harness app's did.
+A full harness cost about 20 times a solo run in the reference experiment (6 h and $200 against 20 min and $9), and the solo app's core feature did not work while the harness app's did. Rerun with a stronger model and a simpler harness (no per-chunk rounds, the evaluator once per build round), the same kind of build took under 4 h and about $125: the harness shrinks as the model improves.
 - **Use it** when the task sits beyond what the current model does reliably on its own: a whole app, a long feature, a UI that must have character, a domain the model knows thinly.
 - **Skip the evaluator** for tasks inside that boundary: it becomes overhead. Re-check the boundary when a new model ships.
 - **Keep the planner** almost always: without it the builder under-scopes.
@@ -24,34 +24,38 @@ A full harness cost about 20 times a solo run in the reference experiment (6 h a
 
 Agents talk through **files**: one writes, the next reads and answers in the same or a new file. Each file is a handoff artifact a fresh agent can resume from.
 
+This split works because the evaluator judges **from the outside**: it needs the contract and the running product, not the builder's context. The planner is a stage, not a teammate: it hands over a finished spec and leaves. Those two are the role splits worth their hand-off cost; don't extend them into specialists sharing one feature (why: `agent-patterns`).
+
 ## 3. The contract: write "done" before the code
 Before each chunk of work, the generator proposes **what it will build and how success will be verified**; the evaluator reviews the proposal until both agree. Save it as `contracts/<chunk>.md`. The reference build had 27 criteria for one editor.
+
+How often to grade depends on the model. If the builder drifts or wraps up early, grade every chunk. If it holds a long build, keep one contract for the build and run the evaluator at the end of each build round. The contract before code stays in both cases.
 
 This is also where fuzzy intent stops leaking. Every vague word in the request becomes checks that every downstream agent receives verbatim:
 
 | The owner says | The contract says (examples to adapt) |
 |---|---|
-| "fluid", "snappy" | Feedback on every tap within 100 ms; no layout shift on load; UI animations 150-250 ms, interruptible; scrolling stays smooth on a mid-range phone with CPU throttled 4x |
+| "fluid", "snappy" | Feedback on every tap within 100 ms; no layout shift on load; animation durations within the `ui-motion` table, interruptible; scrolling stays smooth on a mid-range phone with CPU throttled 4x |
 | "wow" | One named signature moment (which screen, what happens, why it fits the product), and nothing else competing with it |
 | "clean", "premium" | The DESIGN.md tokens only; one accent color; the banned-pattern list of `anti-slop-ui` passes |
 | "simple" | The main task in at most N steps, measured by the evaluator, with no help text needed |
 
-Keep the owner's original words at the top of every contract so no agent works only from a paraphrase. Where a look or a flow matters, attach a **reference the agent can read as code**, such as an HTML mockup or an existing screen: it carries proportions and rhythm far better than a description or a screenshot.
+Keep the owner's original words at the top of every contract so no agent works only from a paraphrase. Where a look or a flow matters, attach a **reference the agent can read as code**, such as an HTML mockup or an existing screen (why: `claude-code-fundamentals`, section 11).
 
 ## 4. Make taste gradable
 "Is it beautiful?" gets inconsistent answers. "Does it follow these principles?" does not. Give the **same criteria to generator and evaluator**:
 1. **Design quality**: does it feel like one coherent whole with its own mood and identity?
-2. **Originality**: are there deliberate choices, or template layouts, library defaults and AI tells (purple gradient over white cards, generic hero, emoji bullets)?
+2. **Originality**: are there deliberate choices, or template layouts, library defaults and AI tells (the banned list of `anti-slop-ui`)?
 3. **Craft**: type hierarchy, spacing consistency, color harmony, contrast. A competence check.
 4. **Functionality**: can a user understand it, find the main action and finish the task without guessing?
 
 Weight **design quality and originality** above craft and functionality: models already do the last two by default; the first two are where they turn out bland. For a full app, use product depth, functionality, visual design and code quality.
 
-**Calibrate the evaluator** with a few examples you graded yourself, with score breakdowns. Watch the wording: a phrase like "museum quality" pulls every design toward the same look.
+**Calibrate the evaluator** with a few examples you graded yourself, with score breakdowns. Watch the wording: a phrase like "museum quality" pulls every design toward the same look. These four criteria judge a whole product; to score the look of one section, use the review loop of `anti-slop-ui` and its cap on rounds.
 
 ## 5. Hard thresholds and the loop
 - Each criterion has a **pass bar**. One score below the bar fails the round, with detailed feedback.
-- Run 5 to 15 rounds for a design; stop when every criterion clears its bar or progress stalls.
+- The reference ran 5 to 15 rounds for a design; stop when every criterion clears its bar or progress stalls.
 - **Keep every round.** The last one is not always the best; let the owner pick between the top two.
 - Findings must be actionable without more digging: criterion, FAIL, what happened, where (file and line when known), expected behavior.
 
@@ -60,21 +64,28 @@ Out of the box, a model is a weak QA agent: it finds a real problem, then talks 
 1. Read its logs on a realistic run.
 2. Find each place where its judgment differs from yours.
 3. Add a rule for that case to its prompt (for example "a stubbed feature fails functionality even if the UI shows it"; "probe at least 3 edge cases per feature").
-4. Repeat until its verdicts match yours.
+4. Repeat until its verdicts match yours. (Measuring that match on labeled examples is the judge validation of `llm-evals`.)
 
 Making a separate evaluator skeptical is far easier than making a builder critical of itself.
 
+Three failures to rule out in its instructions:
+- **Early victory**: it runs one or two checks and passes the round. Say which checks must run every time (the whole suite, the negative cases, each criterion of the contract) and have it list what it ran.
+- **Matching instead of merit**: a builder graded against expected output learns to produce the output (copying a fixture into place) rather than the behaviour. Keep a human look at any fix that leaves the sandbox, and vary the evaluator's inputs.
+- **What it cannot perceive**: sound, and anything else its tools don't reach, passes by default. Route those criteria to a person, and say so in the report.
+
 ## 7. Long runs
 - Context fills and coherence drops. A **reset** (fresh agent plus a structured handoff file: state, decisions, next steps) gives a clean slate; **compaction** keeps continuity. Recent models handle long sessions with compaction alone; use resets if the agent starts wrapping up early.
-- Spend effort where it pays: the generator can work at low or medium effort, the evaluator at high, since higher effort mostly buys edge-case testing and verification (see `claude-code-fundamentals`).
+- **Run it where a mistake is cheap**: an isolated environment with no production credentials (the rule of two in `agent-patterns`).
+- **State lives in files, not in the context.** A feature list where each item has a pass flag that only the evaluator may flip; a progress note and a git commit after every unit; and each new session starts by running the app and a smoke test before touching anything. Compaction is lossy: keep the full log on disk so the agent can reread what was dropped.
+- Spend effort where it pays: the generator can work at low or medium effort, the evaluator at high, since higher effort mostly buys edge-case testing and verification (see `claude-code-fundamentals`). This split is our own inference, not part of the reference experiment.
 - When a new model lands, remove one harness component at a time and measure. Every component encodes an assumption about what the model can't do, and those assumptions go stale.
 
 ## Success criterion
-No chunk is marked done by the agent that built it. Each has a written contract signed off before code, an evaluator report from the running product with every criterion at or above its bar, and the owner's original words carried in the contract.
+No chunk is marked done by the agent that built it. Each chunk (or the whole build, when one contract covers it) has a written contract signed off before code, an evaluator report from the running product that lists the checks it ran with every criterion at or above its bar, criteria the evaluator can't perceive handed to a person, and the owner's original words carried in the contract.
 
 ## Out of scope
 - Evaluator-optimizer loops inside your product's LLM features: see `agent-patterns`.
 - Several agents building in parallel on one repo: see `parallel-agents`.
-- Testing like naive real users on real devices: see `persona-testing`.
+- Testing like naive real users on real devices: see `persona-testing`. Measuring an LLM feature of your product, and validating its judge: `llm-evals`.
 - The design rules themselves: see `anti-slop-ui`, `design-md`, `ui-motion`.
 

@@ -1,0 +1,11 @@
+  1) tests/checkout.spec.ts:3:5 › checkout shows the order total
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Total: $42.00"
+    Received: "Total: $45.00"
+
+      11 |   const total = await page.locator('.summary .total').textContent();
+    > 12 |   expect(total).toBe('Total: $42.00');
+
+  1 failed
