@@ -1,0 +1,19 @@
+# Same rule as .gcloudignore: only the site and the server.
+*
+!Dockerfile
+!index.html
+!engine.js
+!story.js
+!i18n.js
+!site.json
+!assets/
+assets/*
+!assets/*.png
+!assets/README.md
+!server/
+server/*
+!server/__init__.py
+!server/access.py
+!server/app.py
+!server/denied.py
+!server/requirements.txt
