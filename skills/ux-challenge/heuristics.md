@@ -15,7 +15,7 @@ People can always tell what the system is doing, because it answers each action 
 **Measurable checks:**
 - Async actions have loading indicators (spinners, skeletons, progress bars)
 - Response to user input within 100ms (visual acknowledgment) and 1000ms (result)
-- Multi-step flows show progress (step X of Y)
+- Multi-step flows show where the user is (in a form, a step count only when the total is reliable: `forms-ux` decides)
 - State changes are visually confirmed (save → "Saved", delete → item removed)
 - File uploads show progress percentage
 
@@ -81,7 +81,7 @@ The same thing looks, reads and behaves the same everywhere, and follows what th
 A design that makes the mistake impossible beats a well-worded error message.
 
 **Measurable checks:**
-- Constrained inputs where possible (datepicker vs. free text, dropdown vs. typed value)
+- Errors prevented by offering choices where the set is known (datepicker, dropdown), never by rejecting keystrokes or paste in a text field (`forms-ux`)
 - Validation happens at a moment that helps and is shown next to the field (timing rules: `forms-ux`)
 - Destructive actions are either undoable or confirmed, and hard to trigger by accident
 - Auto-save or draft state on long forms
@@ -280,7 +280,7 @@ Elements that move or change together are perceived as grouped.
 $T = a + b \cdot \log_2\left(\frac{2D}{W}\right)$
 
 ### Measurable checks:
-- Targets at least 24×24 CSS px (WCAG 2.2 AA); on touch screens aim for 44px or more (Android guidance: 48dp)
+- Targets at or above the minimum sizes in `accessibility` (Pointer and touch)
 - Spacing between adjacent interactive elements ≥ 8px
 - Primary CTA is the largest interactive element in its context
 - Destructive actions are NOT the easiest to hit (smaller, further from flow)
@@ -342,7 +342,7 @@ The numbers below are prompts to look for grouping, not pass/fail limits: a long
 **Core principle:** Unfinished tasks stay on people's minds more than finished ones. Use it to help them finish what they came to do, never to pull them back for the product's sake.
 
 ### Measurable checks:
-- Multi-step flows (>2 steps) show progress indicators (step X of Y)
+- Multi-step flows (>2 steps) show where the user is (same limit as above for forms)
 - Long forms have save-as-draft or auto-save
 - Onboarding uses completion meters ("3 of 5 steps done")
 - Profile/account setup shows completeness percentage

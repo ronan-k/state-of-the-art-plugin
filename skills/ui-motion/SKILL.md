@@ -1,9 +1,9 @@
 ---
 name: ui-motion
-description: Use whenever you add, tune or review animations and transitions inside an app or website (button press, hover, dropdown, popover, tooltip, modal, drawer, toast, list enter/exit, page transition, scroll or gesture motion), on web or Android. Gives the decision order practitioners use: should it animate at all, purpose, easing, duration, then the details (origin, interruptibility, reduced motion, performance) the lightest tool that does the job (CSS, view transitions, scroll-driven animations, Motion, GSAP, Rive) and a review checklist, with a companion method for "cinematic" scroll-storytelling pages. Use it when someone says the UI "feels slow", "janky", "cheap" or "too animated". Not for standalone animated assets such as promo videos, animated logos or Lottie files (ai-motion-design) nor for choosing loading indicators (ui-states-feedback).
+description: Use whenever you add, tune or review animations and transitions inside an app or website (button press, hover, dropdown, popover, tooltip, modal, drawer, toast, list enter/exit, page transition, scroll or gesture motion), on web or Android. Gives the decision order practitioners use: should it animate at all, purpose, easing, duration, then the details (origin, interruptibility, reduced motion, performance), the lightest tool that does the job (CSS, view transitions, scroll-driven animations, Motion, GSAP, Rive) and a review checklist, with a companion method for "cinematic" scroll-storytelling pages. Use it when someone says the animations feel "slow", "janky", "cheap" or "too much". Not for producing standalone animated assets such as promo videos or animated logos (ai-motion-design), choosing loading indicators (ui-states-feedback) nor measuring latency and jank (persona-testing).
 ---
 
-Version 0.3 · Updated 2026-12-07 · Status: active · Next review: 2027-03-07
+Version 0.4 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 # Motion in interfaces
 
@@ -28,7 +28,7 @@ Valid purposes: **feedback** (a press is heard), **state change** (a button morp
 - Built-in CSS curves are weak; use stronger custom curves as tokens, for example ease-out `cubic-bezier(0.23, 1, 0.32, 1)`, ease-in-out `cubic-bezier(0.77, 0, 0.175, 1)`, drawer `cubic-bezier(0.32, 0.72, 0, 1)`.
 - Springs for drags, gestures and anything that may be interrupted: they keep velocity. Keep bounce subtle (0.1–0.3) and rare in work tools.
 - A spring without a library: the CSS `linear()` easing function approximates a spring or bounce curve from many stops. Generate the stops with a tool, store the curve as a token, always set a duration (the function has none of its own), declare a plain ease-out first as the fallback, and keep overshoot off `opacity` (it flickers).
-- Android (Material 3 Expressive): motion is spring-based and comes as theme tokens, in two families, **spatial** (position, size, shape: may overshoot) and **effects** (color, opacity: never overshoot), each in fast, default and slow. Use the tokens of the motion scheme instead of hand-set durations.
+- Android (Material 3 Expressive): motion is spring-based and comes as theme tokens, in two families, **spatial** (position, size, shape: may overshoot) and **effects** (color, opacity: never overshoot), each in fast, default and slow. Use the tokens of the motion scheme instead of hand-set durations: in Compose, `MaterialTheme.motionScheme.fastSpatialSpec()`, `defaultEffectsSpec()` and their siblings.
 
 ## 4. Duration
 | Element | Duration |
@@ -46,25 +46,25 @@ Keep UI animations **under 300 ms** except modals, drawers, sheets and toasts. E
 - Tooltips: delay the first one, then open neighbours instantly with no animation.
 - Use **CSS transitions** (interruptible, retarget mid-way) rather than keyframes for anything triggered rapidly (toasts, toggles).
 - When a crossfade looks like two objects overlapping, a small blur (about 2px) during the transition merges them.
-- List enter: stagger 30–80 ms per item, never block interaction meanwhile.
+- List enter: stagger 30–80 ms per item, never block interaction meanwhile. In CSS the delay can come from the element's position, `calc(sibling-index() * 50ms)`, with no script (in every major browser since August 2026; older ones simply show no stagger).
 - Hover effects only on devices that truly hover: `@media (hover: hover) and (pointer: fine)`.
 
 ## 6. Accessibility and performance
 - **Reduced motion means fewer and gentler animations, not none**: keep opacity and color changes that aid understanding, remove movement, scaling, parallax (`prefers-reduced-motion`; Android "remove animations").
-- Nothing auto-moves more than 5 s without a pause control; nothing flashes more than 3 times per second.
+- Pause and flash limits are WCAG criteria: see `accessibility` (Media and motion).
 - Animate only `transform` and `opacity`; never `transition: all`; prefer CSS, then the Web Animations API, then JS libraries; keep animated blur under 20px; virtualize long animated lists.
 - Match motion to the product's personality: crisp and fast for a work tool, softer for a playful one, and the same few curves everywhere (store them as tokens, see `design-md`).
 
 ## 7. Pick the lightest tool that does it
 Agents reach for a JavaScript library out of habit, from training data older than the platform. Go down this list and stop at the first that fits:
 1. **CSS transitions and keyframes**: state changes, hover, press, enter and exit (`@starting-style` gives an entry transition to an element that just appeared).
-2. **View transitions**: one state or page morphing into another (list to detail, tab change, route change). Same-document view transitions are in every major browser since October 2025; name the elements that should travel, leave the rest to the default crossfade, and keep it under the durations above.
+2. **View transitions**: one state or page morphing into another (list to detail, tab change, route change). Same-document view transitions are in every major browser since October 2025; name the elements that should travel, leave the rest to the default crossfade, and keep it under the durations above. Between two separate pages of a multi-page site they still don't run in Firefox (December 2026): treat them there as an enhancement.
 3. **Scroll-driven animations** (`animation-timeline: scroll()` or `view()`): progress bars, reveal on entry, parallax, run off the main thread with no scroll listener. In every major browser since late October 2026: wrap them in `@supports` so older browsers get the static page.
 4. **Motion** (the library formerly called Framer Motion): layout animation, gestures, springs with velocity, exit animations in React or Vue.
-5. **GSAP**: long sequenced timelines, pinning and scrubbing, text splitting, SVG morphing. Free of charge including every plugin since 2025, under GSAP's own licence (not open source: read it before using GSAP inside a product that builds or hosts sites for others).
+5. **GSAP**: long sequenced timelines, pinning and scrubbing, text splitting, SVG morphing. Free of charge including every plugin since 2025, under GSAP's own licence (not open source). Ordinary sites and apps, commercial ones included, are allowed; what it excludes is using GSAP inside a visual, no-code animation builder that competes with its owner's.
 6. **Rive** (or Lottie for playback only): an asset with its own states, such as a mascot or an agent's presence indicator, driven by inputs from the app. This skill covers wiring it to the UI's states, not drawing the asset.
 
-Whatever the tool, the decisions in sections 1 to 6 don't change. If the library's own agent skill or MCP is installed (Motion and GSAP both publish one), use it for API details instead of memory. Sources of real motion to study, and these tools, are in [`resources.md`](resources.md). For a page whose story is told by scrolling, read [`cinematic-scroll.md`](cinematic-scroll.md).
+Whatever the tool, the decisions in sections 1 to 6 don't change. If the library's own agent skill is installed (Motion publishes a skill and an MCP server, GSAP a set of skills), use it for API details instead of memory. Animating to an automatic height in pure CSS (`interpolate-size`) is still Chromium-only: enhancement, not a base. Sources of real motion to study, and these tools, are in [`resources.md`](resources.md). For a page whose story is told by scrolling, read [`cinematic-scroll.md`](cinematic-scroll.md).
 
 ## 8. Review checklist
 `transition: all` → list properties · `scale(0)` entry → 0.95 + opacity · ease-in on UI → ease-out or custom curve · popover from center → trigger origin · animation on a keyboard action → remove · UI animation over 300 ms → 150–250 ms · hover without the media query → gate it · keyframes on rapid triggers → transitions · same enter/exit speed → faster exit · everything appearing at once → short stagger.
@@ -75,6 +75,7 @@ Every animation has a purpose and passes the review checklist, none on keyboard 
 
 ## Out of scope
 - Motion-graphics videos and promos: `ai-motion-design`.
+- Measuring responsiveness and jank on a device: `persona-testing`. WCAG limits on motion: `accessibility`. Storing curves and durations as tokens: `design-md`.
 - Which loading indicator to show: `ui-states-feedback`. What an agent's working states should communicate: `agent-ux`.
 - Deep, component-by-component animation work: if the "emil" plugin is installed, its `animate`, `choreograph`, `gestures` and `review-animations` skills go further.
 

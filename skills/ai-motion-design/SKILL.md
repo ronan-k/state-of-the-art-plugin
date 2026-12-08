@@ -1,9 +1,9 @@
 ---
 name: ai-motion-design
-description: Use when an agent must produce motion graphics or a short animated video in code (launch film, product demo, animated dashboard, explainer) that should look professionally directed rather than generically animated. Covers studying reference videos frame by frame, a motion rules file, a storyboard approved before building, components built on one timeline, blind review and measured checks of the final cut. Not for static web interfaces (see anti-slop-ui) nor for animations inside an app's UI such as menus, modals and toasts (see ui-motion).
+description: Use when an agent must produce motion graphics or a short animated video in code (launch film, product demo, a video of an animated dashboard, explainer) that should look professionally directed rather than generically animated. Covers studying reference videos frame by frame, a motion rules file, a storyboard approved before building, components built on one timeline, blind review and measured checks of the final cut. Not for static web interfaces (see anti-slop-ui) nor for animations inside an app's UI such as menus, modals and toasts (see ui-motion).
 ---
 
-Version 0.1 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
+Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 # AI motion design
 
@@ -35,6 +35,7 @@ Claude Opus and Codex-class agents both handle this workflow.
 
 ### 4. Build each component in code, on one timeline
 - Build the approved storyboard as HTML on **one paused timeline**, where every value is a function of time. HyperFrames, Remotion or plain code all work. Use three.js only where something is physical or spatial.
+- Both frameworks publish an official skill for coding agents: install the one for the framework in use instead of writing its API from memory. Check the licence before choosing: HyperFrames is Apache-2.0; Remotion is free for individuals and very small companies and paid above that (checked December 2026).
 - Each component enters at its own cue (for example: the stat cards count up, then the lines draw on, then the bars grow in sequence).
 - Build each component on its own test page and render a proof **before** it joins the film. If a step can't be done, say so.
 
@@ -57,6 +58,6 @@ This is the evaluator-optimizer pattern from `agent-patterns`, applied to motion
 Every component passes the blind review, the measured checks are clean (or the holds are confirmed intentional), and the cold critic retells the intended story with the sound off.
 
 ## Out of scope
-- Static web interfaces and their visual style: see `anti-slop-ui`.
+- Static web interfaces and their visual style: see `anti-slop-ui`. Animations inside a live app or site: see `ui-motion`.
 - Generative video models (prompting a text-to-video or image-to-video model): not covered yet, backlog.
 

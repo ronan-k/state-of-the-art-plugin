@@ -1,9 +1,9 @@
 ---
 name: forms-ux
-description: Use whenever you build or fix a form or multi-step input flow (sign-up, login, checkout, onboarding, settings, CRM or field-app data entry): what to ask, one question per page, labels and hints, input types and autofill, submit behaviour, validation timing, error summary and inline messages, preserving input, back links, progress and unsaved changes. Use it when users abandon a form, complain about errors, or when an agent generates a form. Not for general error, empty and loading states (see ui-states-feedback) nor for the accessibility checklist as a whole (see accessibility), nor for storing and syncing entered data offline (see android-offline-first).
+description: Use whenever you build or fix a form or multi-step input flow (sign-up, login, checkout, onboarding, settings, CRM or field-app data entry): what to ask, one question per page, labels and hints, input types and autofill, submit behaviour, validation timing, error summary and inline messages, preserving input, back links and progress. Use it when users abandon a form, complain about errors, or when an agent generates a form. Not for general error, empty and loading states (see ui-states-feedback) nor for the accessibility checklist as a whole (see accessibility), nor for storing and syncing entered data offline (see android-offline-first).
 ---
 
-Version 0.2 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
+Version 0.3 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 # Forms and input flows
 
@@ -25,22 +25,22 @@ Version 0.2 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
 - Every control has a real `<label>`; clicking the label focuses the field; checkbox/radio and label share one generous hit target.
 - Right `type`, `inputmode` and **`autocomplete`** (name, email, tel, address, `one-time-code`) so the right keyboard and autofill appear; spellcheck off for emails, codes, usernames.
 - On mobile, input text at least 16px, or iOS zooms the page on focus.
-- **Never block typing or paste**, even in number or code fields: accept, then explain. Trim trailing whitespace that text expansions add.
+- **Never block typing or paste**, even in number, code or password fields: accept, then explain. Trim trailing whitespace that text expansions add.
 - Placeholders show an example value ("+33 6 12 34 56 78"), never replace the label.
 - Enter submits a single-field form; in a textarea, Cmd/Ctrl+Enter submits.
-- **Don't pre-disable the submit button**: let people submit and see what's missing. Disable it only while the request is in flight, with a spinner, and send an idempotency key so a double submit can't create two records.
-- Warn before navigating away with unsaved changes; let password managers and pasted one-time codes work.
+- **Don't pre-disable the submit button**: let people submit and see what's missing. What the button does while the request is in flight: `ui-states-feedback`, section 2.
+- **Sign-in and sign-up**: `autocomplete="username"`, `current-password` on sign-in and `new-password` on sign-up, so managers fill and offer to generate; a show-password toggle instead of a confirm-password field; no confirm-email field. If the product has passkeys, add `webauthn` to the username field's `autocomplete` and start a conditional passkey request on page load (after checking the browser supports it), so the passkey appears in the same autofill list as saved passwords instead of behind a separate button. Password rules themselves: `web-app-security`.
 
 ## 4. Validation: when
 - Validate when the user tries to **continue or submit**, not when they leave a field and not while they type. Exception: limits users would otherwise waste effort on (character count), if done accessibly.
 - **Always validate on the server**; add client-side checks only for a proven user need, and keep both rule sets identical.
-- Turn off the browser's built-in validation bubbles (`novalidate`) so all errors look and behave the same.
+- Turn off the browser's built-in validation bubbles (`novalidate`) so all errors look and behave the same, and don't put the `required` attribute on inputs: with your own validation it only adds a second, different error path.
 - Reject only what is impossible (13th month), too ambiguous to use, or missing when required. Eligibility or permission problems are **not** validation errors: send users to a page explaining why and what to do next.
 
 ## 5. Validation: how to show it
 1. Redisplay the page with **every answer kept**, passing and failing.
 2. Prefix the page title with "Error: " so screen readers announce it at once.
-3. Put an **error summary** at the top, linking to each field, and move focus to it (on short forms, focusing the first invalid field is enough).
+3. Put an **error summary** at the top, linking to each field, and move focus to it, even for a single error. This is the pattern for page-by-page journeys, and the safe default. In a dense app form that validates in place without reloading (a settings panel, an inline editor), focusing the first invalid field is the accepted alternative; pick one per product and keep to it.
 4. Show each message **next to its field**, after the label and hint, with a colored border tying them together; name the exact sub-field ("Enter a year").
 5. Use the **same text** in the summary and next to the field.
 
@@ -48,7 +48,7 @@ Version 0.2 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
 - Reuse the label's words: label "How many hours do you work a week?" → "Enter how many hours you work a week".
 - Specific per case: empty, too long, too short, wrong characters, wrong format each get their own message; never "This field is required" or "Invalid input".
 - **Instruction** for empty fields ("Enter your first name"), **description** for rule breaks ("First name must be 35 characters or less"); be consistent.
-- No jargon or codes, no "please", "sorry", "oops", "invalid", "forbidden", "you forgot". Don't repeat an example already shown in the hint.
+- Tone is the same as for any error (plain words, no blame, no codes: `ui-states-feedback`, section 4), and in a form also no "please", "sorry" or "oops". Don't repeat an example already shown in the hint.
 - Track how often each error appears and fix the questions that cause the most.
 - Button labels: in a step-by-step journey, "Continue"; for an action that does something, name the outcome ("Save API key", "Create invoice").
 
@@ -56,7 +56,8 @@ Version 0.2 · Updated 2026-12-05 · Status: active · Next review: 2027-03-05
 On the key forms: no question without a stated reason, no answer lost on error, every error message specific and matching its field, and completion tested with keyboard and screen reader.
 
 ## Out of scope
-- Error tone and states outside forms (outages, empty results, loading): `ui-states-feedback`.
+- Error tone, in-flight buttons, unsaved-changes warnings and states outside forms (outages, empty results, loading): `ui-states-feedback`.
+- Storing and syncing entered data offline: `android-offline-first`.
 - Contrast, focus, target size and the full WCAG list: `accessibility`.
 - Server-side input safety (injection, allow-lists): `web-app-security`.
 

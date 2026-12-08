@@ -4,7 +4,7 @@ description: "Use when auditing, reviewing, or challenging the usability of any 
 argument-hint: "[target: URL, screenshot, component, flow description] [frameworks: nielsen, gestalt, fitts, hicks, miller, zeigarnik, rams, all] [format: conversation, findings, hybrid]"
 ---
 
-Version 0.1 · Updated 2026-12-07 · Status: active · Next review: 2027-03-07
+Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 # UX Challenge
 
@@ -31,7 +31,7 @@ Not all frameworks apply to all surfaces. Declare what you're applying:
 |---------|-------------------|
 | Web/Mobile GUI | All 7 |
 | CLI | Nielsen, Hick's, Miller's, Zeigarnik |
-| API/Docs | Nielsen, Hick's, Miller's, Rams |
+| API/Docs, as something a developer uses (the writing itself: `challenge-audit`) | Nielsen, Hick's, Miller's, Rams |
 | Physical product | Gestalt, Fitts's, Rams, Nielsen |
 | Process/Workflow | Hick's, Miller's, Zeigarnik, Nielsen |
 
@@ -42,7 +42,7 @@ State which frameworks apply and why before auditing. Skip inapplicable ones wit
 Frameworks are configurable per invocation:
 - Default: all applicable frameworks
 - User can specify: `frameworks: nielsen, fitts` to limit scope
-- User can add custom principles: brand guidelines, WCAG, platform-specific conventions
+- User can add custom principles: brand guidelines, platform-specific conventions (for WCAG conformance, use `accessibility` instead)
 
 ## Severity Levels
 
@@ -82,6 +82,7 @@ Use whatever's available: screenshots, browser navigation, code/markup, text des
 
 - **A heuristic audit predicts, it does not observe.** It finds what principles say will hurt; it misses what only real use reveals, and it can flag things real users never trip on. Confirm Critical and Major findings on the running product with `persona-testing` when the stakes justify it.
 - **A sound interface gets told so.** Don't pad the list to look thorough: if nothing is Major, say what works and stop at the few Minor points.
+- **The checks in `heuristics.md` are written for graphical interfaces.** On a CLI, an API, a physical product or a process, apply the principle and label the finding as judgment.
 - **Counts are prompts, not verdicts.** "9 items in the menu" is a finding only with the reason it hurts this user on this task.
 
 ## Language
@@ -95,6 +96,6 @@ The audit states which frameworks it applied and why; every finding has a severi
 ## Out of scope
 
 - Building what the audit asks for: loading, empty and error states in `ui-states-feedback`, forms in `forms-ux`, animation in `ui-motion`, the agent's control surface in `agent-ux`.
-- WCAG 2.2 AA compliance: `accessibility`. This audit only spots the obvious contrast and target-size problems.
+- WCAG 2.2 AA compliance: `accessibility`. This audit only spots the obvious contrast and target-size problems. A long rules checklist run over the code: the external `web-design-guidelines`.
 - Finding problems by using the running app as a real user would: `persona-testing`.
 - Visual identity and "does it look generic": `anti-slop-ui`. Written documents and plans: `challenge-audit`.
