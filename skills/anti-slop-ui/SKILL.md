@@ -3,7 +3,7 @@ name: anti-slop-ui
 description: Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. A 5-step method with real references, real components, a DESIGN.md with a banned list, a scored review loop and a library of approved sections, plus a first-prompt mode for when the user gives one line and no references. Goes further than the generic frontend-design guidance: it forces real references and a scored review. Not for writing the system down as tokens (design-md), screen states (ui-states-feedback), animation and scroll-storytelling pages (ui-motion), a whole autonomous build with a separate judge (agent-harness) nor the general way of working with Claude Code (claude-code-fundamentals).
 ---
 
-Version 0.5 · Updated 2026-12-10 · Status: active · Next review: 2027-03-08
+Version 0.5 · Updated 2026-12-10 · Status: active · Next review: 2027-03-10
 
 # Interfaces without "slop"
 
