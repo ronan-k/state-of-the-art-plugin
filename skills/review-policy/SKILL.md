@@ -1,0 +1,56 @@
+---
+name: review-policy
+description: Use when coding agents produce more pull requests than people can review and you must decide which changes need a human, how many, and who: sorting changes by risk with a classifier prompt, two reviewers for the costly classes (payments and billing, user data, security, sign-in, credentials, compliance), one or none for the rest, a policy file with per-folder overrides, a rule for when an approval must be redone, and validating the whole policy on a year of past incidents and reverts before relaxing anything. Use it when reviews became a stamp, a backlog or a bottleneck. Not for reviewing the diff itself (the external code-review skills), a security checklist for the app (web-app-security), challenging a document (challenge-audit) nor judging an agent's own work in a build (agent-harness).
+---
+
+Version 0.1 · Updated 2026-12-10 · Status: active · Next review: 2027-03-10
+
+# Review policy: spend human attention where a mistake is expensive
+
+When agents multiply the number of changes, review breaks in one of two ways: people rubber-stamp each other's changes, or a backlog grows. Both are the same failure: every change gets the same attention. The fix is a written policy that gives each change the attention its risk deserves, and a way to prove the policy works before you rely on it.
+
+## 1. Sort by risk with one question per change
+A classifier (a prompt run by a model, or a person on a small team) gets three things: a short description of the product and where its risks lie, the cost of getting each kind of change wrong, and the change itself plus the signals already there (automated review, tests, security scan). It returns **higher risk** or **lower risk**, with a reason in one line.
+- Start with two classes, not a scale. A multi-criteria decision tree flagged too many safe changes in the case this is drawn from; a model reading the product's context did better.
+- **Always higher risk**, whatever the model says: payments and billing, user data, security, sign-in and sessions, credentials and secrets, anything a regulation requires a person to approve.
+- Treat a classifier "unsure" as higher risk.
+
+## 2. Map risk to people
+| Class | Required |
+|---|---|
+| Higher risk | Two humans, at least one who did not prompt the change |
+| Lower risk, all automated signals green | One human, usually the person who directed the agent; they read the diff and merge |
+| Lower risk in an area you have measured as safe (docs, tests, generated code) | None, with a monitor (section 4) |
+
+A person who merges a change they cannot explain is not a review: the one human must be able to say what it does and what could break.
+
+## 3. Write the policy down, with overrides
+- One default policy file at the root of the repository, plus a nested file per folder or product that tightens or relaxes it. One classifier for a mobile app, an API and a billing service is too strict for one and too loose for another.
+- Changes to the policy itself go through two humans.
+- A **break-glass** rule for incidents: which requirements may be waived, by whom, and a note written afterwards.
+- **Redo approval** when a pushed change alters the intent or the shape of what was approved, not for every small fix.
+- Where risk is high everywhere (a startup path every feature touches), reduce the blast radius by splitting the code, rather than accepting heavy review as the permanent answer.
+
+## 4. Prove it before relaxing it
+1. Build ground truth from **outcomes**, not from review comments (which are inconsistent): incidents, reverts, fixes shipped forward, blocked releases.
+2. Replay the classifier and the automated review on the past year of changes, with a held-out test set. Report the share of real incidents it would have flagged, and the share of safe changes it would have flagged. Do not relax anything while only one of these two numbers is known.
+3. Roll out by relaxing one path at a time and **monitor a metric on it**, for example reverts per 1,000 merged changes. Alert when it degrades and tighten again.
+4. Run a daily check of outcomes against baseline. A missed baseline is investigated before the next relaxation.
+5. Expect trust to lag the tooling: people keep asking for reviews on changes the policy says need none. Show them the outcome data instead of forbidding it.
+
+Automated review that feeds the classifier should skip drafts, comment on patterns rather than every instance, put important issues before nits, and look only at what changed in later rounds, or people stop reading it.
+
+## Success criterion
+- The policy file exists, names the always-higher-risk classes and the required reviewers, and says when approval is redone.
+- The classifier was replayed on past outcomes and both numbers (incidents caught, safe changes flagged) are written down.
+- Each relaxed path has a named metric with an alert threshold.
+
+## Limits
+- A classifier is a model: it is wrong sometimes, so it narrows human review, it does not replace it where a regulation or a contract requires a person.
+- The published evidence for this approach is one organisation's own, self-assessed, without a published false-positive rate for the classifier: treat the numbers you gather yourself as the only proof.
+- Small teams do not need a model: a two-line written rule (which folders need two people) is the same policy.
+
+## Out of scope
+- Reading and judging a diff: the external `ce-code-review` and `code-review` skills. Committing and opening PRs: `ce-commit-push-pr`.
+- The security content of a review: `web-app-security`. Judging an agent's work inside a build: `agent-harness`.
+- Several agents on one repo and merge order: `parallel-agents`. Challenging a document or plan: `challenge-audit`.
