@@ -4,7 +4,7 @@ description: "Use when reviewing, auditing, or challenging any written artifact,
 argument-hint: "[intensity: quick-check | full-audit | red-team] [format: questions | findings | narrative | all]"
 ---
 
-Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
+Version 0.3 · Updated 2026-12-10 · Status: active · Next review: 2027-03-10
 
 # Challenge Audit
 
@@ -47,6 +47,7 @@ After the findings, offer dialogue: "Want me to drill deeper on any point?" Then
 
 - **Interactive** — User triggers directly. Full delivery.
 - **Suggested** — When the agent detects a finalized artifact (spec, proposal, plan), suggest: "Want me to challenge-audit this before you ship it?"
+- **After a new model** (reported practice, one practitioner): re-audit your skills and instruction files with the audit prompt each time a stronger model ships, and look specifically for lines the model no longer needs (steps it now does by default, rules that only compensated for an old weakness). Cut them and re-run your evals: shorter files mean less to read and fewer places for instructions to conflict. Keep any rule whose removal makes an eval fail.
 - **Review persona** — Other skills can invoke this as a quality check. Return compact findings only.
 
 ## Red Flags (things that always deserve a finding)

@@ -3,7 +3,7 @@ name: claude-code-fundamentals
 description: Use to start with Claude Code or improve how you work with it day to day. Covers the learning order (questions about the code first, then edits), plan before code, the verification loop, context (CLAUDE.md, skills, MCP), permission modes and rewind, shortcuts, non-interactive mode, choosing the effort level, writing CLAUDE.md and skills for current models, and keeping token use low. Not for the visual quality of interfaces (anti-slop-ui), running many agents on one repo (parallel-agents) separating builder and evaluator (agent-harness) nor auditing an existing CLAUDE.md or skill (challenge-audit).
 ---
 
-Version 0.4 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
+Version 0.5 · Updated 2026-12-10 · Status: active · Next review: 2027-03-10
 
 Commands, shortcuts and settings below were checked against the Claude Code documentation on 2026-12-07. The tool changes weekly: when a command here doesn't exist, trust the tool's own `/help`, not this page.
 
@@ -43,6 +43,11 @@ Example: provide a mock, build the UI, take a screenshot, fix, and repeat 2 or 3
 - **Esc twice** (empty prompt): opens **rewind**. Every edit is checkpointed; you can restore the code, the conversation or both to an earlier point (`/rewind` does the same). Changes made by shell commands are not tracked: rewind is not a substitute for git.
 - **Unattended runs** belong in an isolated environment (a sandbox, a container or a cloud session) with no production credentials, not in a permissive mode on your own machine. The reasoning is the rule of two in `agent-patterns`.
 - **Shift+Tab**: cycles the **permission modes**: ask before each edit, accept edits automatically (shell commands still ask), plan mode, and where your plan offers it an auto mode in which a classifier approves routine actions. Pick the mode per task instead of approving prompts by reflex.
+- **Auto mode in practice** (checked against the official docs on 2026-12-10). A separate classifier model reviews each action before it runs, in a fixed order: your allow, ask and deny rules first, then built-in approval of reads and edits inside the working directory, then the classifier; a block comes back to the agent with a reason. By default it blocks things like running downloaded code, force pushes, production deploys, mass deletes, sending sensitive data out, and merging a PR no human approved; it allows local edits, declared dependencies and pushes to the working repository. It stops and asks again after 3 blocks in a row or 20 in total.
+  - It is not a safety guarantee: it sees your messages, CLAUDE.md and the tool calls, not everything the agent read, so hostile content can still shape calls. Keep sensitive operations behind a human or a sandbox.
+  - Entering it drops broad allow rules that grant arbitrary code execution (such as a blanket shell allow); narrow ones (a single test command) stay.
+  - Anything that must never happen goes in a **deny rule**, not in a sentence in the conversation: spoken boundaries are re-read from the transcript and can be lost when the context is compacted. A human checkpoint (before push or PR) goes in an **ask rule**.
+  - Repeated blocks usually mean the classifier doesn't know your infrastructure: declare trusted repos, services and buckets in the auto-mode settings instead of approving one by one, and check the built-in lists with the CLI's defaults command.
 - **`!`**: runs a shell command whose output goes into the context.
 - **`@`**: mentions a file or folder.
 - **`--resume` or `--continue`**: resumes a session.
