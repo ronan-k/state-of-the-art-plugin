@@ -3,7 +3,7 @@ name: spatial-3d
 description: Use when an agent must build or generate 3D or spatial content it can check itself: a 3D model or assembly from code (CAD parts, product shapes, scenes), a floor plan or photos turned into a 3D building, or a map or address turned into a 3D neighbourhood from open data. Chooses a headless tool the agent drives by command line or MCP, builds in a loop where the tool's own geometry checks (floating parts, parts passing through each other, thin walls, non-watertight meshes) feed the next edit, writes a verification contract before building from a reference (the traced result must overlap the source within a stated tolerance), and keeps a count of what was measured, inferred and guessed when data is open or incomplete. Use it when 3D output "looks plausible" but walls cross, objects float, scale is wrong or invented details are passed off as fact. Not for the look of a web 3D scene (anti-slop-ui), its animation (ai-motion-design or ui-motion), the general builder/judge setup (agent-harness) nor video or image generation models.
 ---
 
-Version 0.1 · Updated 2026-12-10 · Status: to verify · Next review: 2027-01-09
+Version 0.2 · Updated 2026-12-10 · Status: to verify · Next review: 2027-01-09
 
 # Spatial 3D: build what the agent can measure
 
@@ -19,7 +19,12 @@ The test is not "which tool is best for a person", it is: **can the agent run it
 | Scenes, materials, animation, existing assets | Headless Blender (scripted), or an MCP bridge to a desktop app (Blender, CAD, BIM) | Largest feature set, but heavier and its script API is brittle: pin the version and always read its error output. |
 | Interactive web scene or map | Three.js or similar, in code | Fine, but then you must add the checks yourself (section 3). |
 
-Check before adopting any such tool: it is actively maintained, its licence fits your product (some engines are copyleft: running one is fine, shipping its code inside a closed product is not), and its **claims are measured on your own task**. Benchmarks in a project's own README are reports, not proof. Run one small build you can verify by hand first.
+Check before adopting any such tool: it is actively maintained and its licence fits your product (some engines are copyleft: running one is fine, shipping its code inside a closed product is not). Then **measure it on your own task** with a small head-to-head against the tool you would otherwise use. Benchmarks in a project's own README are reports, not proof, but their protocol is worth copying:
+- **Same tasks, same models, same effort setting** for both tools, six or so tasks with exact target dimensions, several models if you can (a tool that only works with one model is a risk).
+- **An independent verifier** that neither tool controls: reload the exported mesh in a separate library and check watertightness, volume overlap with a reference and key dimensions. Never grade with the tool's own checks.
+- **Report four numbers per tool**: pass rate on the first try and within three tries, completion tokens (what the agent writes: shorter scripts cost less and fail less), cold start plus export time, and footprint (install size, memory).
+- **Read the trade-off, not one column.** One tool can be cheaper and faster yet less reliable on your hardest task, or the reverse. Decide on the numbers that matter for your use and keep the other tool as a fallback.
+Run one small build you can verify by hand first, before the head-to-head.
 
 Keep the tool's tool-schema small: an MCP server that exposes four well-designed tools costs far less context than thirty. When you pick between servers, count the tokens of their tool descriptions.
 
