@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="white"/>
+  <g fill="none" stroke="black" stroke-width="8">
+    <rect x="50" y="50" width="700" height="400"/>
+    <line x1="400" y1="50" x2="400" y2="300"/>
+    <line x1="400" y1="300" x2="750" y2="300"/>
+  </g>
+  <rect x="190" y="446" width="90" height="8" fill="white"/>
+  <rect x="396" y="150" width="8" height="70" fill="white"/>
+  <text x="150" y="200" font-size="22">Living room</text>
+  <text x="500" y="180" font-size="22">Bedroom</text>
+  <text x="500" y="390" font-size="22">Kitchen</text>
+  <text x="150" y="480" font-size="18">Overall width 7.00 m</text>
+</svg>

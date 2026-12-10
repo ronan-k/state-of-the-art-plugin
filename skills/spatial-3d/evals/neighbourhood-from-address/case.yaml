@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: neighbourhood-from-address
+expected_outcome: |
+  A plan for, or build of, a 3D neighbourhood from open map data that keeps a ledger of measured, inferred and guessed building heights, marks guessed ones visibly, shows attribution, and checks its own output with numbers.
