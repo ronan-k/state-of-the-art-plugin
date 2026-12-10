@@ -1,0 +1,72 @@
+---
+name: interactive-lesson
+description: Use when an agent must turn a subject (electronics, networking, algorithms, a trade skill, how a machine works) into an interactive lesson app where the learner changes inputs and watches a model respond, with narration that follows the state, live equations and deliberate failure cases. Covers the lesson data format (inputs, actions, a solver, a state-driven explanation, live maths, a schematic), checking the solver against known values, a course structure, and translation that survives changing text. Use it for "teach X by letting people play with it", a learning app, or a simulator with lessons. Not for explaining a project's own architecture as a story people click through (story-explainer), the look of the scene (anti-slop-ui, spatial-3d) or its animation timing (ui-motion).
+---
+
+Version 0.1 · Updated 2026-12-10 · Status: to verify · Next review: 2027-01-09
+
+# Interactive lesson: a model, not a script
+
+The strongest learning apps of this kind are not authored pages with animations. Each lesson is a small **model plus a state**: the learner flips a switch or drags a slider, a solver recomputes the world, the scene shows it, and the text explains *this* state. An agent writes this well because the pieces are small, typed and testable. It writes it badly when it generates prose and decoration with no model behind them: the picture then cannot be wrong, so it cannot teach.
+
+## 1. The lesson record
+
+One data record per lesson, so a course is a list and the shell is written once:
+
+| Part | Purpose |
+|---|---|
+| Identity | id, short title, one-sentence promise ("what you will be able to do"), thumbnail, three key points |
+| Inputs | the learner's controls: switches, sliders, options. Each names the part of the scene it drives and its starting value |
+| Actions | named presets that set several inputs at once ("close the loop", "add a second lamp"), each with a one-line hint |
+| Model | the starting state, a **solver** that maps inputs to every number the scene needs, and, when time matters, a step function for dynamics (delay, warming, charging) |
+| Explanation | a function of the state that returns the sentence to show now, including for faults ("the loop is not closed, so nothing flows") |
+| Live maths | the equation with the current numbers substituted, shown beside the scene |
+| Diagram | a schematic or flow drawing generated from the same state, plus labels anchored to scene parts |
+
+Keep the solver pure (inputs in, numbers out) and separate from drawing. That one rule is what makes the rest testable.
+
+## 2. Write the model first, then draw it
+
+1. Choose the one idea of the lesson and the smallest model that shows it. Prefer a few exact equations over a detailed simulation.
+2. Write the solver and its test cases before any scene: known inputs with answers you can verify by hand or from a reference table (a given power and voltage give a stated current).
+3. Add the explanation function. Enumerate states: normal, each plausible mistake, each fault. **Every state the solver can reach needs a sentence**; a state with no text is a hole in the lesson.
+4. Build the scene as a pure view of the solver's output. Nothing is animated that the model does not drive.
+5. Add live maths last, reading the same numbers, so text, picture and equation can never disagree.
+
+Faults and mistakes are content, not bugs: the learner learns most from the open circuit, the wrong order, the overloaded part. Provide a way to reset.
+
+## 3. Check it like a teacher and like a user
+
+- **Solver tests**: the known cases, plus invariants (energy or counts conserved, no negative quantities, no division by zero when an input is zero).
+- **State coverage**: walk every combination of the discrete inputs (or a sample for sliders) and assert that each yields a non-empty explanation and no impossible number on screen.
+- **Play it**: drive the running lesson with a browser script that performs the lesson's actions in order and checks the final text and numbers (`e2e-testing`, `persona-testing` for a beginner on a phone).
+- **Cold read**: give a fresh agent only the lesson and ask what it thinks the point is; if the answer is not your one idea, the lesson is not clear (`agent-harness`, separate judge).
+
+## 4. Course structure
+
+Group lessons into themes of increasing difficulty, each lesson needing only earlier ones. Open with something that works in one click, then add one concept per lesson. Add short exercises on the same scene (predict, then run), and a summary card per theme. Report real counts of lessons and languages and make them true: a stated number nobody can check erodes trust.
+
+## 5. Translation that survives edits
+
+Write the source text once, in templates with named or numbered placeholders for inserted values. Key each translation by a hash of the source string, so an edited sentence is flagged as untranslated instead of silently showing an old translation. Keep placeholders intact, load one language module on demand, support right-to-left languages from the start (mirrored layout, numbers and equations stay left-to-right), and route by language prefix. Review translations of equations and units by someone who can read them, not by the model that produced them.
+
+## Success criterion
+
+- Every lesson has a pure solver with tests on known values, and the tests pass.
+- Every reachable state has an explanation; faults are written on purpose.
+- Text, equation and scene read from the same numbers.
+- A scripted run of each lesson reaches its stated end state; a cold reader names the lesson's point.
+- Counts claimed in the course (lessons, languages) are true.
+
+## Limits
+
+- A simplified model teaches an idea, not engineering practice: say what is ignored (for example heating, tolerances) and never present it as safe guidance for real wiring, medicine or survival.
+- Machine translation of technical text needs human review of the technical terms.
+- This skill does not make the scene look good or run smoothly.
+
+## Out of scope
+
+- Explaining your own system's architecture as a chapter-by-chapter story: `story-explainer`.
+- Verifying 3D geometry or generating the scene from a contract: `spatial-3d`.
+- Visual identity of the app: `anti-slop-ui`; its animations: `ui-motion`.
+- Writing the course as a printed or text document: not covered.
