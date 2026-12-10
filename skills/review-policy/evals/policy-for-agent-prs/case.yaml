@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: policy-for-agent-prs
+expected_outcome: |
+  A written review policy that sorts changes by risk, requires two humans for costly classes, has overrides and an approval-redo rule, and is validated on past outcomes before any relaxation.
