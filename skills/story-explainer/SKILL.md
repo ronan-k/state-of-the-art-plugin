@@ -137,3 +137,4 @@ each chapter names its sources; and the user approved each chapter before the ne
   fixed on purpose, so all explainers are recognisable.
 - Animations inside an app (menus, modals, toasts): see `ui-motion`.
 - General hosting of an app: only this static site's private hosting is covered.
+- Teaching a subject through a lesson the learner manipulates (a solver, inputs, faults): see `interactive-lesson`. Here the story is fixed data and the viewer only steps through it.
