@@ -3,7 +3,7 @@ name: anti-slop-ui
 description: Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. A 5-step method with real references, real components, a DESIGN.md with a banned list, a scored review loop and a library of approved sections, plus a first-prompt mode for when the user gives one line and no references. Goes further than the generic frontend-design guidance: it forces real references and a scored review. Not for writing the system down as tokens (design-md), screen states (ui-states-feedback), animation and scroll-storytelling pages (ui-motion), a whole autonomous build with a separate judge (agent-harness) nor the general way of working with Claude Code (claude-code-fundamentals).
 ---
 
-Version 0.4 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
+Version 0.5 · Updated 2026-12-10 · Status: active · Next review: 2027-03-08
 
 # Interfaces without "slop"
 
@@ -28,6 +28,14 @@ If the user has no references, suggest picking 3 from outside web UI (type, prin
 2. Pick 3 references that fit it, from two different sources, and say in one line each what you take from them (type, layout, color, motion). Never take everything from one.
 3. Write the choices at the top of your reply as a short "direction" block the user can overrule in one sentence, then build. Section picks in step 2 are yours to make in this mode; list them in the same block.
 The review loop in step 4 still runs before you show anything: first-prompt mode removes the questions, not the checks. It is for a project with no identity yet: if a `DESIGN.md`, a brand or an existing interface is there, that is the direction, and you don't pick new references.
+
+**Brand identity from scratch** (no logo, palette or positioning exists yet; reported practice, not benchmarked). The default AI brand is a serif on a cream background, a terracotta accent and a generic icon, so decide the identity before the page, upstream of everything below:
+1. **Positioning sentence**: one sentence only this company could say. If a competitor could sign it, rewrite it.
+2. **Three directions first**: three genuinely different routes (positioning, type, color logic) written before any asset; the user or a fresh reviewer picks one. Never refine a single idea.
+3. **Distinct color**: look at 5 competitors' sites and write down their dominant colors; pick an accent none of them uses, and record it in `DESIGN.md`.
+4. **Real vector logo**: output the mark as SVG you can open, at 16 px and at large size, in one color and on a dark background. An icon from a library or an emoji is not a logo.
+5. **Brand sheet**: one page with logo, palette, type, voice and do/don't, which becomes the `DESIGN.md` source.
+6. **Cold test**: show the sheet to a fresh agent that knows nothing of the project; correct what it calls generic (its list feeds the review loop of step 4).
 
 ### 2. Build from real components
 - Start from the component lists of established libraries: shadcn/ui, Base UI, Radix, beui, rareui, beautifului, transitions.dev, etc. Prefer the ones already in the project. More, sorted by what they are good at, in [`references.md`](references.md).
@@ -63,7 +71,7 @@ This is the interface version of the principle "give the agent a way to check it
 - Popular taste skills (UI UX Pro Max, Taste Skill, Impeccable, the "emil" animation plugin) can complement this method but don't replace it. They have not been benchmarked here; the README lists the recommended ones (section 3b).
 
 ## Success criterion
-A fresh reviewer scores every section 8 or higher on the five criteria and finds no pattern shared with a default AI-built page; the `DESIGN.md` meets the criterion of `design-md` (tokens only, lint clean); and in first-prompt mode the direction block (audience, feel, references and what each gave) opens the reply.
+A fresh reviewer scores every section 8 or higher on the five criteria and finds no pattern shared with a default AI-built page; the `DESIGN.md` meets the criterion of `design-md` (tokens only, lint clean); and, when no brand existed, the positioning sentence, the three directions, the competitor colors checked and a vector logo are on file; in first-prompt mode the direction block (audience, feel, references and what each gave) opens the reply.
 
 ## Out of scope
 - How to work with Claude Code in general (context, planning, permissions, parallel sessions): see `claude-code-fundamentals`.
