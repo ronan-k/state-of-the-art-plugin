@@ -3,7 +3,7 @@ name: spatial-3d
 description: Use when an agent must build or generate 3D or spatial content it can check itself: a 3D model or assembly from code (CAD parts, product shapes, scenes), a floor plan or photos turned into a 3D building, or a map or address turned into a 3D neighbourhood from open data. Chooses a headless tool the agent drives by command line or MCP, builds in a loop where the tool's own geometry checks (floating parts, parts passing through each other, thin walls, non-watertight meshes) feed the next edit, writes a verification contract before building from a reference (the traced result must overlap the source within a stated tolerance), and keeps a count of what was measured, inferred and guessed when data is open or incomplete. Use it when 3D output "looks plausible" but walls cross, objects float, scale is wrong or invented details are passed off as fact. Not for the look of a web 3D scene (anti-slop-ui), its animation (ai-motion-design or ui-motion), the general builder/judge setup (agent-harness) nor video or image generation models.
 ---
 
-Version 0.2 · Updated 2026-12-10 · Status: to verify · Next review: 2027-01-09
+Version 0.3 · Updated 2026-12-10 · Status: to verify · Next review: 2027-01-09
 
 # Spatial 3D: build what the agent can measure
 
@@ -16,6 +16,7 @@ The test is not "which tool is best for a person", it is: **can the agent run it
 | Need | Prefer | Why |
 |---|---|---|
 | Solid parts, assemblies, CAD export, product shapes | A **headless modelling engine** with a command line or MCP server, a compact script language, rollback and a geometry linter | Text in, text out: the agent edits a script, not a mouse. Typical engines also render a preview and export mesh or CAD formats in one call. |
+| Solid parts as Python code (code-CAD libraries such as CadQuery or build123d) | Script the part in a library the model already knows well, run it headless, export STEP or mesh | Large training coverage and a plain-text script; selection is by geometry (direction, position), so see the naming rule in section 2 |
 | Scenes, materials, animation, existing assets | Headless Blender (scripted), or an MCP bridge to a desktop app (Blender, CAD, BIM) | Largest feature set, but heavier and its script API is brittle: pin the version and always read its error output. |
 | Interactive web scene or map | Three.js or similar, in code | Fine, but then you must add the checks yourself (section 3). |
 
@@ -31,7 +32,7 @@ Keep the tool's tool-schema small: an MCP server that exposes four well-designed
 ## 2. The build loop
 
 1. **State dimensions and units first** (a real-world scale, the origin, the up axis). Most "wrong-looking" scenes are scale or axis errors.
-2. **Build parametrically**: named parts, named variables, no magic numbers inline. A change then touches one value, not forty.
+2. **Build parametrically**: named parts, named variables, no magic numbers inline. A change then touches one value, not forty. Refer to features by **name or by geometric intent** (the top rim, the face nearest the +Z side), never by position in a list: index picks depend on the order geometry happens to be in and silently point at a different face after an edit. After each selection, assert what you expect (how many faces, which bounding box) so a wrong pick fails loudly.
 3. **Build strict**: use the tool's strict mode so that an invalid result (non-watertight, non-manifold) is rolled back instead of silently kept.
 4. **Run the lint after every meaningful edit**, not only at the end. Typical findings and what to do:
    - *Floating or disjoint part*: it touches nothing. Decide whether it should rest on something (move it) or is truly separate (name it so).

@@ -3,7 +3,7 @@ name: claude-code-fundamentals
 description: Use to start with Claude Code or improve how you work with it day to day. Covers the learning order (questions about the code first, then edits), plan before code, the verification loop, context (CLAUDE.md, skills, MCP), permission modes and rewind, shortcuts, non-interactive mode, choosing the effort level, writing CLAUDE.md and skills for current models, and keeping token use low. Not for the visual quality of interfaces (anti-slop-ui), running many agents on one repo (parallel-agents) separating builder and evaluator (agent-harness) nor auditing an existing CLAUDE.md or skill (challenge-audit).
 ---
 
-Version 0.5 · Updated 2026-12-10 · Status: active · Next review: 2027-03-10
+Version 0.6 · Updated 2026-12-10 · Status: active · Next review: 2027-03-10
 
 Commands, shortcuts and settings below were checked against the Claude Code documentation on 2026-12-07. The tool changes weekly: when a command here doesn't exist, trust the tool's own `/help`, not this page.
 
@@ -63,6 +63,7 @@ Power users run several sessions at once, each in its own checkout or git worktr
 ## 9. Keep token use proportional
 - `/clear` between unrelated tasks: stale context is paid on every message. `/rename` first so you can `/resume` later.
 - Match the model to the job: the default is now the strongest model at medium effort; a cheaper model costs less on routine work and on simple subagents.
+- **Split by cost of thinking** (one large company's measured cases, plus one demo, so reported): run tool-heavy or exploratory steps in a **worker subagent on a smaller model that returns only a short, bounded summary** (one tool-heavy skill cost 46% less per use); put deterministic steps in a **script** the agent runs instead of re-deriving them each time; keep the strongest model for planning and for the judge at gates (before locking a plan, after the same mistake twice, before any "done"). Measure the cost of each change on its own: a change that helped one skill did nothing for another.
 - Keep CLAUDE.md under about 200 lines; move workflow-specific instructions into skills, which load only when used.
 - Prefer CLI tools (`gh`, cloud CLIs) to MCP servers when both exist; disable unused MCP servers (`/mcp`); `/context` shows what fills the window.
 - Let hooks pre-filter big outputs (for example keep only error lines of a log) before the agent reads them.

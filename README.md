@@ -160,11 +160,11 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 
 | Skill | Domain | Version | Status | Updated | Next review |
 |---|---|---|---|---|---|
-| `claude-code-fundamentals` | 2a. Agent dev method: basics | 0.5 | active | 2026-12-10 | 2027-03-10 |
+| `claude-code-fundamentals` | 2a. Agent dev method: basics | 0.6 | active | 2026-12-10 | 2027-03-10 |
 | `anti-slop-ui` | 5a. Interfaces: visual identity | 0.5 | active | 2026-12-10 | 2027-03-10 |
 | `ai-motion-design` | 6. Motion, video and images | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `agent-patterns` | 7. AI features: architecture | 0.2 | active | 2026-12-08 | 2027-03-08 |
-| `llm-evals` | 8. AI features: quality | 0.2 | active | 2026-12-08 | 2027-03-08 |
+| `llm-evals` | 8. AI features: quality | 0.3 | active | 2026-12-10 | 2027-03-10 |
 | `e2e-testing` | 10a. Testing: scripted | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `web-app-security` | 11. Security | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `database-migrations` | 4. Architecture and data | 0.2 | active | 2026-12-08 | 2027-03-08 |
@@ -176,13 +176,13 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `accessibility` | 5f. Interfaces: accessibility | 0.3 | active | 2026-12-08 | 2027-03-08 |
 | `agent-harness` | 2b. Agent dev method: builder and judge | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `parallel-agents` | 2c. Agent dev method: parallel agents | 0.2 | active | 2026-12-08 | 2027-03-08 |
-| `persona-testing` | 10b. Testing: as real users | 0.2 | active | 2026-12-08 | 2027-03-08 |
+| `persona-testing` | 10b. Testing: as real users | 0.3 | active | 2026-12-10 | 2027-03-10 |
 | `agent-ux` | 5g. Interfaces: agent experiences | 0.2 | to verify | 2026-12-08 | 2027-01-07 |
 | `ux-challenge` | 5h. Interfaces: usability audit | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `challenge-audit` | 17. Review of written work | 0.3 | active | 2026-12-10 | 2027-03-10 |
 | `story-explainer` | 18. Explaining a system | 0.1 | active | 2026-12-07 | 2027-03-07 |
 | `review-policy` | 13. Code review and shipping | 0.1 | active | 2026-12-10 | 2027-03-10 |
-| `spatial-3d` | 19. Spatial: 3D, plans and maps | 0.2 | to verify | 2026-12-10 | 2027-01-09 |
+| `spatial-3d` | 19. Spatial: 3D, plans and maps | 0.3 | to verify | 2026-12-10 | 2027-01-09 |
 
 ## 5. Backlog
 
@@ -239,3 +239,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-10 (owner request): `spatial-3d` 0.2 adds a protocol for choosing an agent tool by measuring it: same tasks and models, an independent verifier, four numbers per tool (pass rate at first and third try, completion tokens, cold start plus export, footprint), read as a trade-off. Kept inside `spatial-3d` (not a new skill, rule 1.5): the method is one paragraph and was only seen for 3D tools; if a second domain needs it, lift it into `agent-patterns` (tool design). Source: a project's self-published benchmark, read in its documentation, not reproduced.
 - 2026-12-10 (owner request, from the watch): `claude-code-fundamentals` 0.5 gains an "auto mode in practice" entry in section 6, written from the vendor documentation read on that date (classifier decision order, default blocks and allows, the 3-in-a-row and 20-total pause, dropped broad allow rules, deny rules for must-never boundaries and ask rules for checkpoints, declared trusted infrastructure, not a safety guarantee). Extension, not a new skill (rule 1.5): the question is still how to work with the agent day to day; `agent-patterns` keeps the untrusted-content design rule and `web-app-security` the app side. The post that prompted it was not read, only the documentation.
 - 2026-12-10 (owner request, from the watch): added `review-policy` 0.1 on row 13 (the first skill of ours there; reviewing the diff stays external under rule 1.7). Source: one vendor article on risk-tiered human review of agent PRs, read in full; its figures are self-assessed, said so in Limits; one eval case, benchmark not run. `challenge-audit` 0.3: re-audit skills after each new model to cut what the model no longer needs (reported practice, one practitioner; the audit prompt itself was not read). Section 3b: three Google-published design and web skills checked at their repositories (they exist; `gemini-frontend-design` read in part, `modern-web-guidance` README read, eval results are the project's own); one design-extraction skill of the same family needs a vendor MCP and an API key and its skill file was not found, so it is not recommended. A skill called "Unslop" could not be traced to a repository and was dropped. Version 0.12.0.
+- 2026-12-10 (evening watch, enrichment only, no new skill): `llm-evals` 0.3 (new section 8, evaluating a library of skills: per-use logging and cost, replay with and without the skill against a noise band, case mix, ablation, a 70 to 90 percent pass rate; source: one company's engineering article, read in full; plus a judge-drift bullet from one post's reasoning, reported). `persona-testing` 0.3 (a protocol for performance claims: production build, median of runs, one change per commit, the command behind every number; one source, reported). `spatial-3d` 0.3 (code-CAD libraries in the tool table, name or intent instead of index, assert after a selection; library documentation read: their selectors are geometric and index picks depend on order). `claude-code-fundamentals` 0.6 (split work by cost of thinking: small-model worker subagents, scripts for deterministic steps, strongest model at gates; the first two from the same article, the third from one demo post). The per-model judge routing candidate stays in the backlog as a method: only a promotional demo supports it. Version 0.13.0.
