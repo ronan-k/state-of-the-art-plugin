@@ -1,9 +1,9 @@
 ---
 name: spatial-3d
-description: Use when an agent must build or generate 3D or spatial content it can check itself: a 3D model or assembly from code (CAD parts, product shapes, scenes), a floor plan or photos turned into a 3D building, or a map or address turned into a 3D neighbourhood from open data. Chooses a headless tool the agent drives by command line or MCP, builds in a loop where the tool's own geometry checks (floating parts, parts passing through each other, thin walls, non-watertight meshes) feed the next edit, writes a verification contract before building from a reference (the traced result must overlap the source within a stated tolerance), and keeps a count of what was measured, inferred and guessed when data is open or incomplete. Use it when 3D output "looks plausible" but walls cross, objects float, scale is wrong or invented details are passed off as fact. Not for the look of a web 3D scene (anti-slop-ui), its animation (ai-motion-design or ui-motion), the general builder/judge setup (agent-harness) nor video or image generation models.
+description: Use when an agent must build or generate 3D or spatial content it can check itself: a 3D model or assembly from code (CAD parts, product shapes, scenes), a floor plan or photos turned into a 3D building, or a map or address turned into a 3D neighbourhood from open data, or a scene a language model generates inside an app from the user's words. Chooses a headless tool the agent drives by command line or MCP, builds in a loop where the tool's own geometry checks (floating parts, parts passing through each other, thin walls, non-watertight meshes) feed the next edit, writes a verification contract before building from a reference (the traced result must overlap the source within a stated tolerance), and keeps a count of what was measured, inferred and guessed when data is open or incomplete, and, when the model itself emits the scene, constrains it to a typed scene contract that code validates (ground rule, bounds, defaults) instead of a prose rule. Use it when 3D output "looks plausible" but walls cross, objects float, scale is wrong or invented details are passed off as fact. Not for the look of a web 3D scene (anti-slop-ui), its animation (ai-motion-design or ui-motion), the general builder/judge setup (agent-harness) nor video or image generation models.
 ---
 
-Version 0.2 · Updated 2026-12-10 · Status: to verify · Next review: 2027-01-09
+Version 0.3 · Updated 2026-12-10 · Status: to verify · Next review: 2027-01-09
 
 # Spatial 3D: build what the agent can measure
 
@@ -69,6 +69,23 @@ Report the counts (for example "412 buildings: 96 measured, 140 inferred, 176 gu
 
 Detail (queries, coordinate handling, heights, rendering): `references/from-maps.md`.
 
+## 4b. A model that generates the scene: constrain it with a contract
+
+When an app lets a user type "add an orange car" and a model fills a 3D scene, the weak point is the model's free-form output. Make it emit **structured data, not code**, and make code check that data before anything is drawn.
+
+- **A small closed schema**: a type from a fixed list, a position, a colour, geometry arguments, an optional rotation. Raw numbers only (no expressions such as `Math.PI / 2`), so the output parses directly. Bound the numbers (a stated coordinate range).
+- **Defaults in the prompt**: a table of geometry arguments per type for when the user gives no dimensions, so an unspecified request still produces a sane size.
+- **Worked examples** of valid output, including one that respects the ground rule.
+- **Enforce rules in code, not in the prompt.** A prose rule such as "nothing goes below the ground" is a request; positions are usually object centres, so a model that places a tall part at height zero sinks half of it. Compute each object's lowest point from its type, arguments, position and rotation, then reject or lift it. Same for bounds and for parts that float.
+- **Feed rejections back**: return the validator's message to the model for one repair attempt, then fall back to a safe default and tell the user.
+- Keep the contract versioned and add a test that replays saved prompts against it.
+
+A closed schema is fast and safe but limited (a few primitives make boxy results). When the vocabulary has to grow, extend the schema (more shapes, a parent and offset for assemblies, a material field) before letting the model write free code. Detail and a validator sketch: `references/scene-contract.md`.
+
+## 4c. Probe a model's spatial reasoning with one precise engineering subject
+
+To compare models, or to see whether a model can drive this skill's loop at all, give it one precise mechanical design with a known answer, then make it simulate the result in a changing situation (for example a multi-link suspension designed for a rover, then driven over several kinds of terrain). It tests geometry, constraint reasoning and code at once, and the outcome is checkable: the lint, the stated dimensions, and whether the simulation behaves physically. Keep the subject fixed across models and runs, grade with the independent verifier from section 1, and treat one subject as a probe, not a benchmark.
+
 ## Success criterion
 
 A reviewer can check all of these without trusting the agent:
@@ -77,6 +94,7 @@ A reviewer can check all of these without trusting the agent:
 - For a reference-based build: the trace overlap number is reported and within the stated tolerance, and the unknowns are listed as assumptions.
 - For open data: the measured, inferred and guessed counts are reported, and guessed objects are visibly marked.
 - Renders from at least two views exist and were looked at.
+- For a model-generated scene: the schema is closed, the rules run in code, and a replay of saved prompts passes.
 
 ## Limits
 
