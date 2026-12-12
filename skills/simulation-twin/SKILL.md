@@ -1,9 +1,9 @@
 ---
 name: simulation-twin
-description: Use when an agent must build a digital twin or operations simulator with a 3D or 2D view (warehouse with robots, factory, supply chain, delivery network, traffic, any "simulate it, inject a failure, compare what-if" app): a deterministic seeded simulation core that runs and is tested without a screen, one typed state contract shared by engine, renderer and AI copilot, injected failures as data, what-if runs on cloned engines against a same-seed baseline, a copilot grounded in the live state, and visual checks on fixed-seed screenshots. Use it when a simulation "looks alive" but nobody can say if its numbers are right, when robots clip through each other, or when the demo cannot be reproduced. Not for checking static 3D geometry (spatial-3d), the look of the scene (anti-slop-ui), its animation (ui-motion), or a lesson with one small solver (interactive-lesson).
+description: Use when an agent must build a digital twin or operations simulator with a 3D or 2D view (warehouse with robots, factory, supply chain, delivery network, traffic, any "simulate it, inject a failure, compare what-if" app): a deterministic seeded simulation core that runs and is tested without a screen, one typed state contract shared by engine, renderer and AI copilot, injected failures as data, what-if runs on cloned engines against a same-seed baseline, a copilot grounded in the live state that can also raise attention flags and request typed, approval-gated actions in connected systems, and visual checks on fixed-seed screenshots. Use it when a simulation "looks alive" but nobody can say if its numbers are right, when robots clip through each other, or when the demo cannot be reproduced. Not for checking static 3D geometry (spatial-3d), the look of the scene (anti-slop-ui), its animation (ui-motion), or a lesson with one small solver (interactive-lesson).
 ---
 
-Version 0.1 · Updated 2026-12-12 · Status: to verify · Next review: 2027-01-11
+Version 0.2 · Updated 2026-12-12 · Status: to verify · Next review: 2027-01-11
 
 # Simulation twin: the engine is the product, the 3D view is a window on it
 
@@ -71,6 +71,16 @@ Record the test count and the seeds used in the report. A test that never fails 
 - If a vision model reads a virtual camera frame, the engine knows the ground truth (who is where): grade the model's output against it.
 - Make every assignment explainable: store the score and the reasons for the winner and for each rejected candidate. It is the same data the copilot cites.
 
+## 6b. Act from the view: the twin as a control surface
+
+A twin that only shows is a dashboard. One that also acts lets the person go from "this machine failed its pre-start" to the next step without leaving the scene. Keep the three-layer rule intact while adding this.
+
+- **Attention comes from the state, not from the picture.** Derive a list of things that need a human (failed check, service due, late urgent job, blocked queue) in the core or the contract, with an id, a severity and the entity it concerns. The view marks those entities (colour, outline, badge) and lists them; it never decides what is urgent.
+- **Actions are typed requests, not free commands.** A closed set such as open the inspection report, flag a job as urgent and visible to everyone, or draft a message to a contractor to book a service. Each has validated arguments (the target exists, the kind fits the target) and sits in the same family as injections: data, applied by one function, testable without a screen.
+- **Connected systems sit behind tools.** The asset register, the planning system and email are reached through the agent's tools (an MCP server or an API client on the server side), never from the browser. Reading is free; each write is classed as in `agent-ux`: reversible writes get a receipt and undo, costly or outward ones (an email to a third party, a purchase) show the plan and wait for an approval enforced on the server.
+- **Draft, then send.** The agent prepares the message or the record from the live snapshot and the contract, cites the ids it used (checked as in section 6), and the person sends it. Autonomy rises per kind of action as trust builds.
+- **Test the loop, not only the screen.** For each action: the flag raised in the state, the action requested through the typed interface, the tool called against a stub, the receipt recorded, and the flag cleared or changed in the next snapshot. An action with no visible effect in the state afterwards is not finished.
+
 ## 7. The view: draw the state, keep it cheap, keep it checkable
 
 - Draw repeated things (racks, pallets, vehicles) with instanced meshes built from the layout file; draw dynamic entities from the snapshot only. Offer quality tiers (shadows, pixel ratio, effects) that fall back automatically on a slow device.
@@ -104,6 +114,7 @@ A reviewer can check, without trusting the agent:
 - A what-if returns per-KPI differences from clones started at the same tick, and the live state is untouched.
 - Copilot citations are validated against the snapshot, and an offline answer exists.
 - Screenshots from a fixed seed and tick, for each camera preset, were looked at, and the drawn entity count matches the state.
+- If the view can act: every action is a typed request, writes to outside systems pass the approval rules of `agent-ux`, and each action was seen changing the next snapshot.
 
 ## Limits
 
@@ -118,4 +129,4 @@ A reviewer can check, without trusting the agent:
 - A lesson built around one small solver and state-driven text: `interactive-lesson`.
 - Visual identity of the scene: `anti-slop-ui`; its animations: `ui-motion`.
 - Builder and judge setup for a long run, and the done-contract: `agent-harness`. End-to-end browser tests: `e2e-testing`. Evaluating the copilot's answers at scale: `llm-evals`.
-- Architecture of the AI feature (single call, workflow or agent): `agent-patterns`.
+- Architecture of the AI feature (single call, workflow or agent): `agent-patterns`. How approvals, receipts and undo look on screen: `agent-ux`.

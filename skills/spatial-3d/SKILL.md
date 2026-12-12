@@ -3,7 +3,7 @@ name: spatial-3d
 description: Use when an agent must build or generate 3D or spatial content it can check itself: a 3D model or assembly from code (CAD parts, product shapes, scenes), a floor plan or photos turned into a 3D building, or a map or address turned into a 3D neighbourhood from open data, or a scene a language model generates inside an app from the user's words. Chooses a headless tool the agent drives by command line or MCP, builds in a loop where the tool's own geometry checks (floating parts, parts passing through each other, thin walls, non-watertight meshes) feed the next edit, writes a verification contract before building from a reference (the traced result must overlap the source within a stated tolerance), and keeps a count of what was measured, inferred and guessed when data is open or incomplete, and, when the model itself emits the scene, constrains it to a typed scene contract that code validates (ground rule, bounds, defaults) instead of a prose rule. Use it when 3D output "looks plausible" but walls cross, objects float, scale is wrong or invented details are passed off as fact. Not for the look of a web 3D scene (anti-slop-ui), its animation (ai-motion-design or ui-motion), the general builder/judge setup (agent-harness) a running operations simulation (simulation-twin) nor video or image generation models.
 ---
 
-Version 0.3 · Updated 2026-12-10 · Status: to verify · Next review: 2027-01-09
+Version 0.4 · Updated 2026-12-12 · Status: to verify · Next review: 2027-01-11
 
 # Spatial 3D: build what the agent can measure
 
@@ -67,7 +67,7 @@ Keep a **provenance ledger** while building, and show it in the output:
 
 Report the counts (for example "412 buildings: 96 measured, 140 inferred, 176 guessed") in the UI or the export, and style guessed objects differently (lighter, hatched) so a viewer never mistakes them for facts. Also: show the data licence and its required attribution wherever the result is displayed, cache the data instead of hammering a public service, and keep addresses and coordinates of real people's homes out of anything published.
 
-Detail (queries, coordinate handling, heights, rendering): `references/from-maps.md`.
+Detail (queries, coordinate handling, heights, rendering): `references/from-maps.md`. For the case where one pasted prompt must take an address to a finished 3D page, the same file gives a **gated recipe**: the agent states its plan and its exact web requests first, confirms the place it found before loading anything, and reports the guessed-height count before it draws.
 
 ## 4b. A model that generates the scene: constrain it with a contract
 
