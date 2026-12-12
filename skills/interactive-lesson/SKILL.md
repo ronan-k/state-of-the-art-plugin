@@ -69,4 +69,5 @@ Write the source text once, in templates with named or numbered placeholders for
 - Explaining your own system's architecture as a chapter-by-chapter story: `story-explainer`.
 - Verifying 3D geometry or generating the scene from a contract: `spatial-3d`.
 - Visual identity of the app: `anti-slop-ui`; its animations: `ui-motion`.
+- A full operations simulator with failures and what-if runs: `simulation-twin`.
 - Writing the course as a printed or text document: not covered.
