@@ -1,0 +1,1 @@
+My 3D page showing my home servers and their load looks like an old life-simulator game. I said "make it look like a video game" but I meant animated 3D games, not realism. Write the plan to fix the look, in this folder, and say how you will check it.
