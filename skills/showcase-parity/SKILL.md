@@ -3,7 +3,7 @@ name: showcase-parity
 description: Use when a demo, trailer or hero film of a web or 3D app looks far better than the app people actually open, or when you must build a live, explorable scene (three.js or similar) that holds up under free camera control and real-time limits, not just along one scripted path. Makes the film a capture of the live scene (a deterministic renderAt(t)), keeps named golden views and compares live against them at 100%, lists every setting that differs between film and live, audits random free-camera views with a fresh judge, writes the zone-by-zone brief that stops agents taking shortcuts, and reports the strongest and the weakest view. Not for the look of a first design (anti-slop-ui), geometry checks (spatial-3d), making the film itself (ai-motion-design) nor the general builder/judge loop (agent-harness).
 ---
 
-Version 0.1 · Updated 2026-12-12 · Status: to verify · Next review: 2027-01-11
+Version 0.2 · Updated 2026-12-12 · Status: to verify · Next review: 2027-01-11
 
 # Showcase parity: close the gap between the film and the live app
 
@@ -51,6 +51,7 @@ Make a table with one row per setting that differs: resolution and supersampling
 - Buy quality back with adaptive resolution (render lower while the camera moves, sharpen when it rests), distance-based detail that cross-fades instead of popping, and culling by spatial cells. Dynamic detail is the standard answer to "the film is 4K but the app must run at 40 fps".
 - A live-only fix (for example extra fill light near the camera so zooming into a shadowed wall does not go black) is fine if the table says so.
 - Verify that the browser uses the real GPU, not a software fallback, before measuring anything.
+- To raise the live look itself to what real-time games do (colour pipeline and tone mapping, image-based light, baked light and ambient occlusion, shadows, a screen-space finish in the right order, asset and draw-call budgets), apply the layers in `references/live-quality-recipe.md`, one at a time, each verified on the same golden poses before and after.
 
 ## 5. Audit free-camera views, not just the path
 
