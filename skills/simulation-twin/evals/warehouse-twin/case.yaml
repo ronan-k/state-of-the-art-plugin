@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: warehouse-twin
+expected_outcome: |
+  A plan for, or build of, a warehouse digital twin whose simulation core is separate from the 3D view, seeded and tested without a screen, with failures injected as data, what-if runs on cloned engines against a same-seed baseline, a copilot grounded in the state, and screenshots taken at a fixed seed and tick.
