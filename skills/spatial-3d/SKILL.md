@@ -3,7 +3,7 @@ name: spatial-3d
 description: Use when an agent must build or generate 3D or spatial content it can check itself: a 3D model or assembly from code (CAD parts, product shapes, scenes), a floor plan or photos turned into a 3D building, or a map or address turned into a 3D neighbourhood from open data, or a scene a language model generates inside an app from the user's words. Chooses a headless tool the agent drives by command line or MCP, builds in a loop where the tool's own geometry checks (floating parts, parts passing through each other, thin walls, non-watertight meshes) feed the next edit, writes a verification contract before building from a reference (the traced result must overlap the source within a stated tolerance), and keeps a count of what was measured, inferred and guessed when data is open or incomplete, and, when the model itself emits the scene, constrains it to a typed scene contract that code validates (ground rule, bounds, defaults) instead of a prose rule. Use it when 3D output "looks plausible" but walls cross, objects float, scale is wrong or invented details are passed off as fact. Not for the look of a web 3D scene (anti-slop-ui), its animation (ai-motion-design or ui-motion), the general builder/judge setup (agent-harness) a running operations simulation (simulation-twin) nor video or image generation models.
 ---
 
-Version 0.5 · Updated 2026-12-12 · Status: to verify · Next review: 2027-01-11
+Version 0.6 · Updated 2026-12-12 · Status: to verify · Next review: 2027-01-11
 
 # Spatial 3D: build what the agent can measure
 
@@ -26,6 +26,7 @@ Check before adopting any such tool: it is actively maintained and its licence f
 - **Report four numbers per tool**: pass rate on the first try and within three tries, completion tokens (what the agent writes: shorter scripts cost less and fail less), cold start plus export time, and footprint (install size, memory).
 - **Read the trade-off, not one column.** One tool can be cheaper and faster yet less reliable on your hardest task, or the reverse. Decide on the numbers that matter for your use and keep the other tool as a fallback.
 Run one small build you can verify by hand first, before the head-to-head.
+A short worked session (build, modify, lint, render through a command line and an MCP server, with its limits) is in `references/headless-engine-session.md`.
 
 Keep the tool's tool-schema small: an MCP server that exposes four well-designed tools costs far less context than thirty. When you pick between servers, count the tokens of their tool descriptions.
 
