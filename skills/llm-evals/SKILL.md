@@ -3,7 +3,7 @@ name: llm-evals
 description: Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change. Starts from reading real outputs (error analysis), then success criteria, a test set built from observed failures, graders (code first, then binary LLM judges validated against human labels), what an agent needs beyond a single call (end state, several trials), and how to tell a real change from noise. Use it when someone says "is the new prompt better?", "add evals", "our judge scores don't mean anything" or ships prompt changes on a feeling. Covers sampling production traces. Not for choosing the agent architecture (agent-patterns), browser tests of the app (e2e-testing) nor the evaluator that judges a coding agent's build (agent-harness).
 ---
 
-Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
+Version 0.3 · Updated 2026-12-10 · Status: active · Next review: 2027-03-10
 
 # Evaluating LLM features
 
@@ -39,6 +39,7 @@ A judge people can trust:
 - When a reference answer exists, grade against it.
 - **Validate it as a classifier before believing it.** Have the person whose judgment counts label examples pass/fail with a one-line reason. Keep a few as examples in the judge prompt, tune on one part, and measure on a part the prompt never saw: how often it catches real failures (true-positive rate) and how often it clears real passes (true-negative rate). Plain agreement misleads when most outputs pass. A few dozen passes and a few dozen fails in the test part is the floor. Re-check when the judge model or the feature changes.
 - A different model as judge avoids self-preference; a validated judge matters more than which model it is.
+- **Keep the judge from drifting** (reported reasoning, not measured here): a judge is a measuring instrument, so treat it like one. Re-run a fixed reference batch with known human verdicts the same day as every real run and flag any change. Test it with inputs reversed in both orders (position bias). Changing the judge model or its prompt makes it a **new judge**: re-validate before comparing scores across the change. Fix the margin that counts as a real difference before you look at results, and let the judge answer "can't tell" instead of forcing a pick. Collect human labels before the labelers see the judge's verdict.
 
 Generic similarity scores (ROUGE, embedding cosine) say little about whether an answer is good. Keep them for retrieval and for measuring diversity.
 
@@ -59,6 +60,16 @@ Generic similarity scores (ROUGE, embedding cosine) say little about whether an 
 - Two suites: a **regression** set that should stay near 100% and runs on every prompt or model change, and a **capability** set that starts low and shows progress. A capability suite stuck at 100% has stopped telling you anything: add harder cases.
 - Track each criterion separately; a gain on one must not hide a drop on another.
 - In production, sample live traces (always some at random), run the judges that need no reference on them, and read a batch on a schedule. Every new failure becomes a case.
+
+## 8. A library of skills or instruction files
+A skill is a piece of context that costs tokens on every later turn, so evaluate it as a feature with a price, not as documentation (drawn from one large company's published practice with thousands of skills).
+- **Log each use**: which skill, which version, whether the agent chose it or a person invoked it, cost (difference between session cost before and after the call), latency, errors. Skills nobody uses or that always error are the first cuts.
+- **Replay real prompts with and without the skill** in an isolated environment and have a blind judge pick the better answer; report the share won with an interval, against the **noise band** (two identical runs compared). Without the band, small wins are noise.
+- **Mix of cases**: mostly real prompts (about four fifths, graded on the path taken as well as the result), a few fixed reference cases with mocked tools, and some cases the author judges by hand.
+- **Ablate**: test a partial skill and remove passages or even single instructions; with a stronger model, extra instructions can hurt. Keep what removal breaks.
+- **Biggest gains come from information the agent cannot reach alone** (internal docs, data queries); skills that restate what the model knows are the ones to trim.
+- **A pass rate of 70 to 90 percent is more informative than 100**: a perfect score often means the eval cannot tell versions apart.
+- **Run it away from your laptop**: a skill that passes where it was written can fail on a clean machine that lacks the path, cache or tool it silently relied on.
 
 ## Example recipes
 | Feature | Criterion | Grader |

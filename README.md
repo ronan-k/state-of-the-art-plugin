@@ -164,11 +164,11 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 
 | Skill | Domain | Version | Status | Updated | Next review |
 |---|---|---|---|---|---|
-| `claude-code-fundamentals` | 2a. Agent dev method: basics | 0.5 | active | 2026-12-10 | 2027-03-10 |
+| `claude-code-fundamentals` | 2a. Agent dev method: basics | 0.6 | active | 2026-12-10 | 2027-03-10 |
 | `anti-slop-ui` | 5a. Interfaces: visual identity | 0.5 | active | 2026-12-10 | 2027-03-10 |
 | `ai-motion-design` | 6. Motion, video and images | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `agent-patterns` | 7. AI features: architecture | 0.2 | active | 2026-12-08 | 2027-03-08 |
-| `llm-evals` | 8. AI features: quality | 0.2 | active | 2026-12-08 | 2027-03-08 |
+| `llm-evals` | 8. AI features: quality | 0.3 | active | 2026-12-10 | 2027-03-10 |
 | `e2e-testing` | 10a. Testing: scripted | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `web-app-security` | 11. Security | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `database-migrations` | 4. Architecture and data | 0.2 | active | 2026-12-08 | 2027-03-08 |
@@ -180,14 +180,14 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `accessibility` | 5f. Interfaces: accessibility | 0.3 | active | 2026-12-08 | 2027-03-08 |
 | `agent-harness` | 2b. Agent dev method: builder and judge | 0.3 | active | 2026-12-12 | 2027-03-12 |
 | `parallel-agents` | 2c. Agent dev method: parallel agents | 0.2 | active | 2026-12-08 | 2027-03-08 |
-| `persona-testing` | 10b. Testing: as real users | 0.2 | active | 2026-12-08 | 2027-03-08 |
+| `persona-testing` | 10b. Testing: as real users | 0.3 | active | 2026-12-10 | 2027-03-10 |
 | `agent-ux` | 5g. Interfaces: agent experiences | 0.2 | to verify | 2026-12-08 | 2027-01-07 |
 | `ux-challenge` | 5h. Interfaces: usability audit | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `challenge-audit` | 17. Review of written work | 0.3 | active | 2026-12-10 | 2027-03-10 |
 | `story-explainer` | 18a. Explaining a system | 0.1 | active | 2026-12-07 | 2027-03-07 |
 | `interactive-lesson` | 18b. Teaching a subject | 0.1 | to verify | 2026-12-10 | 2027-01-09 |
 | `review-policy` | 13. Code review and shipping | 0.1 | active | 2026-12-10 | 2027-03-10 |
-| `spatial-3d` | 19a. Spatial: 3D, plans and maps | 0.4 | to verify | 2026-12-12 | 2027-01-11 |
+| `spatial-3d` | 19a. Spatial: 3D, plans and maps | 0.5 | to verify | 2026-12-12 | 2027-01-11 |
 | `simulation-twin` | 19b. Spatial: simulated twins | 0.2 | to verify | 2026-12-12 | 2027-01-11 |
 
 ## 5. Backlog
@@ -249,3 +249,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-10 (owner request, from the watch): added `interactive-lesson` 0.1 on row 18b (Teaching a subject; row 18 split into 18a and 18b, no new domain). One question: how an agent builds a lesson app where the learner manipulates a model. The lesson is a record (inputs, actions, a pure solver, a state-driven explanation that covers faults, live maths, a diagram), tested on known values and on state coverage, with translation keyed by a hash of the source text. Overlap test (rule 1.5): `story-explainer` tells a fixed story people step through, this skill builds a model people manipulate; different questions, boundary written both ways. Source: the shipped client code of a public learning app, read in full by the watch (fields and structure, no code copied); the author's prompts and tooling are unknown, so the skill describes the result's format, and the checks and test rules are ours. Status `to verify`; no eval case run (rule 6.6). Library now holds 23 skills; the next addition should come with a merge.
 - 2026-12-12 (owner request, from the watch): added `simulation-twin` 0.1 on new row 19b (row 19 split into 19a and 19b, no new domain). One question: how an agent builds an operations simulator with a 3D view whose numbers can be tested and replayed. Core recipe: a headless seeded simulation separate from the renderer, one state contract shared by engine, view and copilot, long-run invariant tests (paths, collisions, conserved counts, no gridlock under compound failure), failures injected as data, what-if as a same-tick clone against a baseline with multi-seed ranges named as model variability, a copilot whose citations are checked against the state, and screenshots at a fixed seed and tick. Overlap test (rule 1.5): `spatial-3d` checks geometry of static models, this checks the behaviour of a running model; boundary written both ways, and `interactive-lesson` (one small solver) excluded. Sources: three public digital-twin demos (a warehouse fleet, a multi-site logistics set, a city-scale logistics scene) read in code, tests and documentation; the patterns are generalised, the checks and success criterion are ours, and nothing is copied. Status `to verify`: the recipe was read, not rebuilt end to end, and one eval case is written with no benchmark run (rule 6.6). Library now holds 25 skills; the map keeps one skill per row. Version 0.13.0.
 - 2026-12-12 (owner request, from the watch): three existing skills extended, no new skill. `spatial-3d` 0.4: a gated recipe for the one-prompt address-to-neighbourhood case (rules first, plan and place gates, one cached load, counts including guessed heights, attribution and a screenshot before "done"), in `references/from-maps.md`. `simulation-twin` 0.2: section 6b, the twin as a control surface (attention flags derived from state, typed actions, connected systems behind server-side tools, approvals as in `agent-ux`, tests for the whole loop). `agent-harness` 0.3: section 5b, a checker over parts made by different specialists (rounds with a findings log, rules from a source the producers did not write, stop on zero or cap, residue for human sign-off); one practitioner report, so framed as a pattern to test. Sources read in full: the pasted prompt and its post, the multi-agent run post (its linked article could not be opened); kept in the working copy.
+- 2026-12-10 (evening watch, enrichment only, no new skill): `llm-evals` 0.3 (new section 8, evaluating a library of skills: per-use logging and cost, replay with and without the skill against a noise band, case mix, ablation, a 70 to 90 percent pass rate; source: one company's engineering article, read in full; plus a judge-drift bullet from one post's reasoning, reported). `persona-testing` 0.3 (a protocol for performance claims: production build, median of runs, one change per commit, the command behind every number; one source, reported). `spatial-3d` 0.5 (code-CAD libraries in the tool table, name or intent instead of index, assert after a selection; library documentation read: their selectors are geometric and index picks depend on order). `claude-code-fundamentals` 0.6 (split work by cost of thinking: small-model worker subagents, scripts for deterministic steps, strongest model at gates; the first two from the same article, the third from one demo post). The per-model judge routing candidate stays in the backlog as a method: only a promotional demo supports it. Version 0.15.0.
