@@ -3,7 +3,7 @@ name: agent-harness
 description: Use when an agent build must reach a quality the agent cannot judge in its own work: a whole app or feature built autonomously over hours, a UI that must look and feel good rather than merely work, or any job where "the tests pass" is not the same as "it's done". Sets up planner, generator and a separate skeptical evaluator that clicks through the live result, a written done-contract (what "done" means) before any code (which also keeps fuzzy intent like "fluid" or "wow" from getting lost between agents), gradable criteria with hard thresholds, state kept in files across a long run, and tells you when the extra cost is worth it. Use it when a long autonomous build keeps coming back "half-finished", "not what I meant" or declared done while broken. Not for the visual design method itself (anti-slop-ui), LLM features inside your product (agent-patterns), for running several agents in parallel on one repo (parallel-agents), testing as real users would (persona-testing) nor validating the LLM judge of a product feature (llm-evals).
 ---
 
-Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
+Version 0.4 · Updated 2026-12-12 · Status: active · Next review: 2027-03-12
 
 # Agent harness: separate the builder from the judge
 
@@ -59,6 +59,18 @@ Weight **design quality and originality** above craft and functionality: models 
 - **Keep every round.** The last one is not always the best; let the owner pick between the top two.
 - Findings must be actionable without more digging: criterion, FAIL, what happened, where (file and line when known), expected behavior.
 
+## 5b. A checker over parts made by different specialists
+
+The role split above stays. One case calls for a closer look: an artifact assembled from parts that different agents produced in parallel, each in its own discipline (the systems of a building: air, water, power, fire protection; or the services of a backend). The failures that matter sit **between** the parts (a pipe through a duct, two services claiming one port), and no producer can see them.
+
+- **Add one checker whose only job is the combination.** It never produces; it gets the assembled result, a rule source it did not write (a published standard, an interface contract, a written list of clash types) and nothing of the producers' reasoning.
+- **Run it in rounds.** Producers fix what the checker lists, the checker runs again on the new combination. Keep a **findings log per round** with counts by type, so progress is visible (a first round with hundreds of findings dropping to zero over a handful of rounds is the shape to expect) and a round that does not shrink the count says the cause is upstream, in the contract.
+- **Stop on zero or a cap**, whichever comes first; a cap with findings left goes to a person, listed.
+- **Mind the residue.** The classes of problem that survive every round, or that come back in different runs, are the ones agents share a blind spot for. Record them as a standing list, and have a qualified person sign them off before the result is relied on. A clean checker is not a licence: it proves the rules it knows, not the design.
+- **Cost check first.** This is a heavier pattern than one builder and one evaluator; use it only when the parts are truly independent deliverables and the combination fails in ways a single agent working sequentially would not have caught.
+
+Evidence is one practitioner's report of a multi-agent run (five producers and one checker, six rounds); read it as a pattern worth testing on your own task, not as measured performance. Splitting work across agents safely: `parallel-agents`.
+
 ## 6. Tune the evaluator, not the generator
 Out of the box, a model is a weak QA agent: it finds a real problem, then talks itself into approving, and it tests the happy path only. Tune it like this:
 1. Read its logs on a realistic run.
@@ -79,6 +91,13 @@ Three failures to rule out in its instructions:
 - **State lives in files, not in the context.** A feature list where each item has a pass flag that only the evaluator may flip; a progress note and a git commit after every unit; and each new session starts by running the app and a smoke test before touching anything. Compaction is lossy: keep the full log on disk so the agent can reread what was dropped.
 - Spend effort where it pays: the generator can work at low or medium effort, the evaluator at high, since higher effort mostly buys edge-case testing and verification (see `claude-code-fundamentals`). This split is our own inference, not part of the reference experiment.
 - When a new model lands, remove one harness component at a time and measure. Every component encodes an assumption about what the model can't do, and those assumptions go stale.
+
+## 8. Agents that quit early or give in: stop rules and a measured target
+Two failures look alike from outside: the agent stops at the first obstacle and calls the job done, or it drops a correct answer as soon as it is challenged. Write the rules into the run's instructions:
+- **Change approach, don't stop** (from a vendor prompting guide, other model family, the principle carries): when something blocks the chosen route, try another route inside the task's scope and carry on, unless the instructions, a policy or a real dependency says stop. If only one part is blocked, finish the rest and report exactly what is missing and why. Ask before substituting a different result for the one requested.
+- **Defend or investigate, don't cave**: when challenged, weigh the challenge on its merits. If the reasoning holds, say so and keep it; if unsure, check; if wrong, name the specific mistake and fix it.
+- **A short progress note about every minute of work**, after a natural step (plan first, then findings and changes of direction), so a person can redirect early. Skip it when nothing changed.
+- **For a long task, give a measured target and forbid the shortcuts** (reported practice, one source). Example shape: "median build time under one minute and the slowest of twenty under two". List what does not count: removing retries, widening timeouts, skipping tests, caching what the real run will not have. Stop only when the target holds on three consecutive runs, and end with a before-and-after report with the command that produced each number. The shortcut list matters most: an agent given only a number will find the cheapest way to reach it.
 
 ## Success criterion
 No chunk is marked done by the agent that built it. Each chunk (or the whole build, when one contract covers it) has a written contract signed off before code, an evaluator report from the running product that lists the checks it ran with every criterion at or above its bar, criteria the evaluator can't perceive handed to a person, and the owner's original words carried in the contract.
