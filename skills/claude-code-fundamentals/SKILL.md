@@ -3,7 +3,7 @@ name: claude-code-fundamentals
 description: Use to start with Claude Code or improve how you work with it day to day. Covers the learning order (questions about the code first, then edits), plan before code, the verification loop, context (CLAUDE.md, skills, MCP), permission modes and rewind, shortcuts, non-interactive mode, choosing the effort level, writing CLAUDE.md and skills for current models, and keeping token use low. Not for the visual quality of interfaces (anti-slop-ui), running many agents on one repo (parallel-agents) separating builder and evaluator (agent-harness) nor auditing an existing CLAUDE.md or skill (challenge-audit).
 ---
 
-Version 0.6 · Updated 2026-12-10 · Status: active · Next review: 2027-03-10
+Version 0.7 · Updated 2026-12-12 · Status: active · Next review: 2027-03-10
 
 Commands, shortcuts and settings below were checked against the Claude Code documentation on 2026-12-07. The tool changes weekly: when a command here doesn't exist, trust the tool's own `/help`, not this page.
 
@@ -87,6 +87,7 @@ Recent models need far less instruction: the vendor removed most of its own syst
 - **Judgment over rules.** Replace absolute rules with the intent ("match the surrounding code's comment density" rather than "never write comments"). Conflicting rules across CLAUDE.md, skills and the request make the agent hesitate. Keep hard rules only where a mistake is costly.
 - **Design the interface rather than give examples.** Examples narrow what the agent explores. Make tools, scripts and file formats self-explanatory (named parameters, enumerated states).
 - **Progressive disclosure.** A skill is a light guide; split long ones into files loaded only when needed, rather than one big file of every practice.
+- **A rule that must hold goes in code, not in prose.** Instruction files are context, not enforced configuration (the vendor documentation says so): the agent may follow a line at the start of a session and drop it later. Convert each rule that must never be broken into something that fails: a linter or type rule, a test, a CI check, a pre-tool hook, or a deny rule in the settings. Keep prose for judgment calls. Then audit the file: delete plans that are finished, text that repeats what the code already says and lines the model follows by default; the built-in `/doctor prompt-audit` flags instructions written for older models, references to files or commands that no longer exist, and conflicts. Test the remaining lines blind: remove one, run an eval or a real task, and put it back only if the result gets worse.
 - **Say it once**, where it applies (tool instructions in the tool's description, not repeated elsewhere).
 - **Rich references beat descriptions.** A test suite, a function to port or an **HTML mockup** of a design gives better results than a written description or a screenshot. A rubric lets a verifier agent check taste.
 - **Encode what is yours.** The best skills carry opinions and knowledge specific to you, your team or your product, not what the model already knows.
