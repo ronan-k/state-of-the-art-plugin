@@ -3,7 +3,7 @@ name: agent-harness
 description: Use when an agent build must reach a quality the agent cannot judge in its own work: a whole app or feature built autonomously over hours, a UI that must look and feel good rather than merely work, or any job where "the tests pass" is not the same as "it's done". Sets up planner, generator and a separate skeptical evaluator that clicks through the live result, a written done-contract (what "done" means) before any code (which also keeps fuzzy intent like "fluid" or "wow" from getting lost between agents), gradable criteria with hard thresholds, state kept in files across a long run, and tells you when the extra cost is worth it. Use it when a long autonomous build keeps coming back "half-finished", "not what I meant" or declared done while broken. Not for the visual design method itself (anti-slop-ui), LLM features inside your product (agent-patterns), for running several agents in parallel on one repo (parallel-agents), testing as real users would (persona-testing) nor validating the LLM judge of a product feature (llm-evals).
 ---
 
-Version 0.3 · Updated 2026-12-12 · Status: active · Next review: 2027-03-12
+Version 0.4 · Updated 2026-12-12 · Status: active · Next review: 2027-03-12
 
 # Agent harness: separate the builder from the judge
 
@@ -91,6 +91,13 @@ Three failures to rule out in its instructions:
 - **State lives in files, not in the context.** A feature list where each item has a pass flag that only the evaluator may flip; a progress note and a git commit after every unit; and each new session starts by running the app and a smoke test before touching anything. Compaction is lossy: keep the full log on disk so the agent can reread what was dropped.
 - Spend effort where it pays: the generator can work at low or medium effort, the evaluator at high, since higher effort mostly buys edge-case testing and verification (see `claude-code-fundamentals`). This split is our own inference, not part of the reference experiment.
 - When a new model lands, remove one harness component at a time and measure. Every component encodes an assumption about what the model can't do, and those assumptions go stale.
+
+## 8. Agents that quit early or give in: stop rules and a measured target
+Two failures look alike from outside: the agent stops at the first obstacle and calls the job done, or it drops a correct answer as soon as it is challenged. Write the rules into the run's instructions:
+- **Change approach, don't stop** (from a vendor prompting guide, other model family, the principle carries): when something blocks the chosen route, try another route inside the task's scope and carry on, unless the instructions, a policy or a real dependency says stop. If only one part is blocked, finish the rest and report exactly what is missing and why. Ask before substituting a different result for the one requested.
+- **Defend or investigate, don't cave**: when challenged, weigh the challenge on its merits. If the reasoning holds, say so and keep it; if unsure, check; if wrong, name the specific mistake and fix it.
+- **A short progress note about every minute of work**, after a natural step (plan first, then findings and changes of direction), so a person can redirect early. Skip it when nothing changed.
+- **For a long task, give a measured target and forbid the shortcuts** (reported practice, one source). Example shape: "median build time under one minute and the slowest of twenty under two". List what does not count: removing retries, widening timeouts, skipping tests, caching what the real run will not have. Stop only when the target holds on three consecutive runs, and end with a before-and-after report with the command that produced each number. The shortcut list matters most: an agent given only a number will find the cheapest way to reach it.
 
 ## Success criterion
 No chunk is marked done by the agent that built it. Each chunk (or the whole build, when one contract covers it) has a written contract signed off before code, an evaluator report from the running product that lists the checks it ran with every criterion at or above its bar, criteria the evaluator can't perceive handed to a person, and the owner's original words carried in the contract.
