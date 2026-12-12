@@ -1,4 +1,4 @@
-# Live quality recipe: how real-time games get the look
+# Live quality recipe: the realistic route (see stylized-look-recipe.md first)
 
 A game frame is cheap because most of the "expensive" look is computed before the player arrives (baked) or faked with a few well-chosen screen-space tricks. A generated three.js page usually does the opposite: flat default lights, no shadows contact, raw textures, no colour pipeline. Apply the layers below in order; each one is verified with the same camera pose before and after.
 

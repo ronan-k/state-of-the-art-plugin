@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: stylised-not-realistic
+expected_outcome: |
+  A plan that chooses a look explicitly (schematic, stylised or realistic) for a data visualisation scene, picks stylised or schematic with reasons, and specifies simplified shapes, a small palette, toon or matcap shading, one soft light and eased motion, verified from captures.
+---
+tags: [skill-creator]
+max_turns: 30
+timeout_seconds: 900
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
