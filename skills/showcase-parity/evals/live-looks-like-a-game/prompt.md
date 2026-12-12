@@ -1,0 +1,1 @@
+My three.js scene of a small harbour looks like a 2012 tech demo: flat lighting, jagged edges, no shadows under the boats, plastic-looking surfaces. Games get a far better look in real time. Write the plan to make the live page look like a shipped game, in this folder, and say how you will verify each step.
