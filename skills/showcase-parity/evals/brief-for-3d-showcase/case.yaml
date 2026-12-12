@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: brief-for-3d-showcase
+expected_outcome: |
+  A brief for a coding agent that fixes true scale, lists minimum small details per zone, requires detail at three distances, bans a look, defines the render entry point contract and tells the agent to check its output harshly from images.
