@@ -3,7 +3,7 @@ name: showcase-parity
 description: Use when a demo, trailer or hero film of a web or 3D app looks far better than the app people actually open, or when you must build a live, explorable scene (three.js or similar) that holds up under free camera control and real-time limits, not just along one scripted path. Makes the film a capture of the live scene (a deterministic renderAt(t)), keeps named golden views and compares live against them at 100%, lists every setting that differs between film and live, audits random free-camera views with a fresh judge, writes the zone-by-zone brief that stops agents taking shortcuts, and reports the strongest and the weakest view. Not for the look of a first design (anti-slop-ui), geometry checks (spatial-3d), making the film itself (ai-motion-design) nor the general builder/judge loop (agent-harness).
 ---
 
-Version 0.3 · Updated 2026-12-12 · Status: to verify · Next review: 2027-01-11
+Version 0.4 · Updated 2026-12-13 · Status: to verify · Next review: 2027-01-11
 
 # Showcase parity: close the gap between the film and the live app
 
@@ -27,7 +27,7 @@ If the film and the app are different artefacts (a compositing project, a one-of
 
 ## 1b. Choose the look before polishing it
 
-Raising realism on a procedural scene often produces an uncanny, dated game look. Decide and write down which of three looks the live app targets: schematic, stylised (toy, diorama, animation-game) or realistic. For data, product and system visualisations default to stylised or schematic (`references/stylized-look-recipe.md`: simplified rounded shapes, a small fixed palette, toon bands or matcaps, optional outlines, soft single-direction light, eased spring motion). Use the realistic layers (`references/live-quality-recipe.md`) only with real assets and a budget. If the request says "like a video game" without more, show two small stills and ask.
+Raising realism on a procedural scene often produces an uncanny, dated game look. Decide and write down which of three looks the live app targets: schematic, stylised (toy, diorama, animation-game) or realistic. For data, product and system visualisations default to stylised or schematic (`references/stylized-look-recipe.md`, with its environment and grounding checklist in section 8; run the critic loop of `anti-slop-ui/references/refine-loop.md` on the three golden poses: simplified rounded shapes, a small fixed palette, toon bands or matcaps, optional outlines, soft single-direction light, eased spring motion). Use the realistic layers (`references/live-quality-recipe.md`) only with real assets and a budget. If the request says "like a video game" without more, show two small stills and ask.
 
 ## 2. Make the film a capture of the live scene
 
