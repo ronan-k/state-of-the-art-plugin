@@ -40,7 +40,7 @@ Shortlist two or three, then score each on facts you can check in an afternoon:
 - Never edit what a security update may overwrite without a note in the patch list.
 
 ## 4. The offer
-- **One niche per offer**, for example "the CRM for estate agents" rather than "a CRM". Support cost drops and you reuse the same template and playbooks.
+- **One niche per offer**, one profession and one job, not "a CRM for everyone". Support cost drops and you reuse the same template and playbooks.
 - **Sell the outcome** (faster lead reply, fewer missed appointments, one inbox), not the stack. The base's name is a detail in the contract.
 - Price on the value of the outcome, with setup, hosting and maintenance as separate lines. Hosting cost per client is small; do not price on it.
 - Keep a **template repository per niche**: configured base, seed data, the agent layer, a deployment recipe, a restore test.
