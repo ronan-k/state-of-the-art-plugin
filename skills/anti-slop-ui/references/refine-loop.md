@@ -44,6 +44,9 @@ Run them on the built page, from a script, before any critic call:
 - A decorative element added to fix one defect (a ripple ring on water) came out broken and visible. Look at the new element at 100% before the round counts.
 - Score ceiling: after round 1 both stayed at 6 out of 10 for "shipped, distinctive". Polish fixes cannot cross that line. The next gain needs a structural lever: one **signature element** the page or scene is built around (a live route map for a field-sales tool, a lit interior or animated water for a diorama), chosen in the target, not in the critique.
 
-## 6. Cost
+## 6. Reference duel (when a real reference image exists)
+Seen in shared agent builds, not yet benchmarked here: the critic gets the reference photo or screenshot and the capture, in random order, and answers "which is the reference, which is better, what is the main gap". The loop ends when the critic can no longer tell them apart or prefers the capture, or at 3 rounds. It names one gap per round, which keeps the fixes small. A first agent draft of a rich subject is usually a toy: put the required detail count in the brief (number of parts, props per zone) and check it by counting objects in the scene, not by eye.
+
+## 7. Cost
 - Builder: the mid-tier model; critic: the cheap model; one image per shot, not whole-page captures at 4x.
 - Cap images at the fixed shots. Cap rounds at 3. Cap the target scope: one place, one mechanic, one mood. A narrow target costs fewer rounds than any clever prompt.
