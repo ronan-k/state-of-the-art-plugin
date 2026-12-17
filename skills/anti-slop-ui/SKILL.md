@@ -3,7 +3,7 @@ name: anti-slop-ui
 description: Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. A 5-step method with real references, real components, a DESIGN.md with a banned list, a scored review loop and a library of approved sections, plus a first-prompt mode for when the user gives one line and no references. Goes further than the generic frontend-design guidance: it forces real references and a scored review. Not for writing the system down as tokens (design-md), screen states (ui-states-feedback), animation and scroll-storytelling pages (ui-motion), a whole autonomous build with a separate judge (agent-harness) nor the general way of working with Claude Code (claude-code-fundamentals).
 ---
 
-Version 0.5 · Updated 2026-12-10 · Status: active · Next review: 2027-03-10
+Version 0.6 · Updated 2026-12-13 · Status: active · Next review: 2027-03-10
 
 # Interfaces without "slop"
 
@@ -52,6 +52,7 @@ From the references, record the exact values (fonts, type scale, spacing, colors
 - Rebuild the page **one section at a time**, with the user's own content. Never reuse the reference's logo, copy or images.
 
 ### 4. Scored review loop
+Runnable version, with the critic prompt, mechanical default-look checks, round rules (best version kept, 3 rounds, repeated defect means the target is wrong) and measured results: [`references/refine-loop.md`](references/refine-loop.md). The orchestrator runs the critic as its own step; a builder told to "review yourself" skips it.
 This is the interface version of the principle "give the agent a way to check its own work" (see claude-code-fundamentals) and of the separate builder/evaluator method (see agent-harness) and the evaluator-optimizer pattern (see agent-patterns).
 1. Describe the layout in words, then build the section, then take a screenshot at desktop and phone widths next to the reference.
 2. A **fresh reviewer** scores the section from 1 to 10 on five criteria: type, spacing, color, layout, motion. The reviewer is a subagent or a new session, with none of the build context. It also lists **5 patterns** the section shares with a default AI-built page.
@@ -59,6 +60,8 @@ This is the interface version of the principle "give the agent a way to check it
 4. Stop when every score is 8 or higher and the list is empty, or after 8 rounds. Then report what still doesn't match.
 
 **3D variant** (three.js with React Three Fiber, drei and postprocessing): the reference is an image, a video frame or a URL. Render the scene from the reference's camera angle, put both side by side, and score shape, materials, lighting, scale and motion. Finish by checking that the scene runs smoothly on a phone.
+
+**Add a signature element to the target.** Fixing the defects of a competent template stops at about 6 out of 10. Before the first build, name the one element the page or scene is organised around (for example a live route map, an animated data object, lit windows and moving water) and build it first.
 
 ### 5. Keep the approved sections
 - Save every section that passes review in `/library/<section>`, with its code, the DESIGN.md it used and a screenshot.
@@ -68,6 +71,7 @@ This is the interface version of the principle "give the agent a way to check it
 ## Watch out
 - The method produces a **borrowed style**. If everyone draws from the same references, you end up with a new kind of slop. So change references from one project to the next.
 - A reviewer who saw the build judges too kindly. It must be fresh.
+- A critic that prescribes values swaps one default for another (cream serif for grey grotesk). It names defects; the builder fixes from the references.
 - Popular taste skills (UI UX Pro Max, Taste Skill, Impeccable, the "emil" animation plugin) can complement this method but don't replace it. They have not been benchmarked here; the README lists the recommended ones (section 3b).
 
 ## Success criterion
