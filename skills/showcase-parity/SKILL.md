@@ -3,7 +3,7 @@ name: showcase-parity
 description: Use when a demo, trailer or hero film of a web or 3D app looks far better than the app people actually open, or when you must build a live, explorable scene (three.js or similar) that holds up under free camera control and real-time limits, not just along one scripted path. Makes the film a capture of the live scene (a deterministic renderAt(t)), keeps named golden views and compares live against them at 100%, lists every setting that differs between film and live, audits random free-camera views with a fresh judge, writes the zone-by-zone brief that stops agents taking shortcuts, and reports the strongest and the weakest view. Not for the look of a first design (anti-slop-ui), geometry checks (spatial-3d), making the film itself (ai-motion-design) nor the general builder/judge loop (agent-harness).
 ---
 
-Version 0.4 · Updated 2026-12-13 · Status: to verify · Next review: 2027-01-11
+Version 0.5 · Updated 2026-12-13 · Status: to verify · Next review: 2027-01-12
 
 # Showcase parity: close the gap between the film and the live app
 
@@ -74,6 +74,8 @@ Also look for geometry-specific limits at close range: heightfield cliffs show v
 - Offer the golden views as hotkeys and a guided tour, so a visitor sees the strong frames before they wander.
 - Put something to see at every distance and everywhere the camera can look: a small action with a visible consequence (a foot breaking a reflection, a wake that rocks a moored boat, a calf that slips and recovers) beats a static prop. List these per zone in the brief (section 8).
 - Limit what the scene cannot support: a minimum zoom where the assets run out, a gentle fade, or a hint, rather than a blurry or empty close-up. State the limit instead of hiding it.
+
+When the scene carries live data (a digital twin, an infrastructure view), the first gap is usually legibility, not detail: always-on text cards, grey boxes, flat light, an empty background. See `references/dense-data-scene.md` for the causes, a fix and a check for each, and the questions to send back to the agent that built it.
 
 ## 7. Measure readiness and speed, do not assert them
 
