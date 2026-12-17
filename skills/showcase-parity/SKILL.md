@@ -3,7 +3,7 @@ name: showcase-parity
 description: Use when a demo, trailer or hero film of a web or 3D app looks far better than the app people actually open, or when you must build a live, explorable scene (three.js or similar) that holds up under free camera control and real-time limits, not just along one scripted path. Makes the film a capture of the live scene (a deterministic renderAt(t)), keeps named golden views and compares live against them at 100%, lists every setting that differs between film and live, audits random free-camera views with a fresh judge, writes the zone-by-zone brief that stops agents taking shortcuts, and reports the strongest and the weakest view. Not for the look of a first design (anti-slop-ui), geometry checks (spatial-3d), making the film itself (ai-motion-design) nor the general builder/judge loop (agent-harness).
 ---
 
-Version 0.2 · Updated 2026-12-12 · Status: to verify · Next review: 2027-01-11
+Version 0.5 · Updated 2026-12-13 · Status: to verify · Next review: 2027-01-12
 
 # Showcase parity: close the gap between the film and the live app
 
@@ -24,6 +24,10 @@ Before changing anything, name which of these apply. Each has a different fix.
 | Separate artefacts | the film came from a build script nobody reuses | the app drifted from it | section 2 |
 
 If the film and the app are different artefacts (a compositing project, a one-off render script, or a model's video), the gap cannot be closed, only narrowed. Move to section 2 first.
+
+## 1b. Choose the look before polishing it
+
+Raising realism on a procedural scene often produces an uncanny, dated game look. Decide and write down which of three looks the live app targets: schematic, stylised (toy, diorama, animation-game) or realistic. For data, product and system visualisations default to stylised or schematic (`references/stylized-look-recipe.md`, with its environment and grounding checklist in section 8; run the critic loop of `anti-slop-ui/references/refine-loop.md` on the three golden poses: simplified rounded shapes, a small fixed palette, toon bands or matcaps, optional outlines, soft single-direction light, eased spring motion). Use the realistic layers (`references/live-quality-recipe.md`) only with real assets and a budget. If the request says "like a video game" without more, show two small stills and ask.
 
 ## 2. Make the film a capture of the live scene
 
@@ -51,6 +55,7 @@ Make a table with one row per setting that differs: resolution and supersampling
 - Buy quality back with adaptive resolution (render lower while the camera moves, sharpen when it rests), distance-based detail that cross-fades instead of popping, and culling by spatial cells. Dynamic detail is the standard answer to "the film is 4K but the app must run at 40 fps".
 - A live-only fix (for example extra fill light near the camera so zooming into a shadowed wall does not go black) is fine if the table says so.
 - Verify that the browser uses the real GPU, not a software fallback, before measuring anything.
+- To raise a realistic live look to what real-time games do (colour pipeline and tone mapping, image-based light, baked light and ambient occlusion, shadows, a screen-space finish in the right order, asset and draw-call budgets), apply the layers in `references/live-quality-recipe.md`, one at a time, each verified on the same golden poses before and after.
 
 ## 5. Audit free-camera views, not just the path
 
