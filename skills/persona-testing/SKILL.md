@@ -3,7 +3,7 @@ name: persona-testing
 description: Use when you need to find what real users will hit that your own tests never imagined: agents that play realistic personas (low vision at 200% font, right-to-left language, flaky network, one hand on a train, impatient first-timer, small old phone, tablet) and use the running app or site like a newcomer, screenshot after every action, and report blockers with steps to reproduce; plus measuring what an agent can't feel (latency, jank, animation timing) with instruments instead of guessing. Use it before a release or when users report problems tests missed. Turns each confirmed bug into a scripted test. Not for fixing animations once measured (ui-motion), scripted end-to-end tests (e2e-testing), the WCAG checklist (accessibility) nor a heuristic usability audit (ux-challenge).
 ---
 
-Version 0.3 · Updated 2026-12-10 · Status: active · Next review: 2027-03-10
+Version 0.4 · Updated 2026-12-13 · Status: active · Next review: 2027-03-10
 
 # Testing like real users
 
@@ -52,12 +52,16 @@ Each persona writes `results/<persona>/report.md`:
 
 And `results/<persona>/findings.json` (`score`, `issues` with title, severity, screen, screenshots) so runs can be compared between versions.
 
+## 4b. The first-user journey, from nothing to the first result
+Passing component and contract checks does not show that a new user succeeds. Add one persona run that starts from an empty state (new account, no seed data, no prior session, production-like configuration) and goes through the interface alone to the first real outcome the product promises (first order placed, first report generated, first message delivered). Count it as done only when the run reached that outcome and the transcript with screenshots shows each step. Any step that needed a database edit, a flag or a developer's help is a blocker, whatever else is green.
+
 ## 5. Every bug becomes a test
 A persona that found a bug took a path no script had. Turn each confirmed path into a deterministic test (Playwright for web, Maestro or Compose tests for Android) that runs **without a model** in CI. The persona run finds; the scripted test guards.
 
 ## 6. When and how much
 - Run the full persona set before each release, and 2-3 personas on pull requests that touch a main flow.
 - Cost in public runs: reported at well under a dollar of model usage per device (the project's own figure, not checked here); GitHub's runners are free on public repos.
+- **An agent that drives a phone**: a simulator or emulator is the safe default (an iOS Simulator driven by a command-line tool, an Android emulator through adb or a UI-automation server). Keep a human confirmation on any step that sends, pays, deletes or changes an account; use test accounts only. If a phone-control server is exposed over a network, bind it to localhost or a private network and require authentication: several such tools were reported listening on the open Internet by default, which gives anyone control of the device. Check the listening address before first use. For a native Android driver app, the same run covers the poor-network and one-hand personas (`android-offline-first` for the app side).
 - A ready-made setup for mobile apps and mobile web exists: the open-source `mobile-agent-testers` project (MIT; a repository template with iOS Simulator and Android emulator runs on GitHub Actions and 20 personas). For web, Playwright device emulation with the rules above does the job.
 
 ## Success criterion

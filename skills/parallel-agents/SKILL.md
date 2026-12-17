@@ -3,7 +3,7 @@ name: parallel-agents
 description: Use when several coding agents work at the same time on one product or repository (for example console, mobile app, server and demo moving in parallel), or when deciding whether to: picking subagents vs separate sessions vs a scripted fan-out vs agent teams vs one machine per agent, isolating files, ports and databases, splitting ownership so agents never edit the same files, writing the shared interface contract (API, types, events) before they start, merge order, steering, and the cost of a multi-agent run. Use it when parallel agents overwrite each other, fight over a dev server or database, drift apart on an interface, or burn tokens. Not for agents inside your product and whether that feature needs several (agent-patterns), how to write a safe migration (database-migrations), the builder/evaluator split and its done-contract (agent-harness) nor for day-to-day basics and cost habits with one agent (claude-code-fundamentals).
 ---
 
-Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
+Version 0.3 · Updated 2026-12-13 · Status: active · Next review: 2027-03-08
 
 # Running agents in parallel
 
@@ -16,6 +16,8 @@ Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 | **Scripted fan-out** (a workflow script, or `/batch`, that launches many subagents, each unit in its own worktree) | The same job repeated over many independent units: migrate each module, review each file, research each question | High and fast: dozens of agents at once. Read the projected size before confirming |
 | **Agent team** (lead plus teammates, shared task list, direct messages) | Teammates must discuss, challenge each other or coordinate across layers | High: grows with each teammate. Still experimental and off by default in Claude Code (December 2026), interactive sessions only |
 | **One machine per agent** (a cloud session, or a container, with its own dev server and a preview URL) | A real stack where worktrees still collide on the database, ports or a dev server that runs in one place only | Infra cost, least mental clutter |
+
+A swarm of sub-agents working under one orchestrator on a single feature is the setup to avoid (one practitioner's view, consistent with the rule above): intent is lost at each hand-off, and no one holds the whole. Prefer one agent per independent deliverable, or one builder and an outside judge.
 
 Teams are best for research, review, new modules each owned by one teammate, and debugging with competing hypotheses. Start with review or research before parallel implementation.
 
