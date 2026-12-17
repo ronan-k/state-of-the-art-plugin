@@ -48,3 +48,12 @@ Animation makes a stylised scene feel like a product rather than a diagram.
 - Count materials and palette colours from the scene itself and compare to the brief; a palette that drifted is a defect.
 - Ask a fresh judge only: "does this look like one coherent illustration? name anything that breaks the style". Fix the named item.
 - Check frame time and draw calls as in `live-quality-recipe.md` section 6; stylised scenes should be well under budget, and if not, something realistic crept in.
+
+## 8. Environment and grounding (what a measured first run showed was missing)
+A stylised object on a flat plane reads as a clip-art render. In a one-round test, adding these moved a fresh judge from 4 to 6 out of 10; the object itself was unchanged.
+- **Horizon**: fade the sea or ground to the sky colour with scene fog (not a hard coloured edge); keep fog off the hero objects.
+- **Shadows**: no hard-edged blob on a flat ground. Use a soft shadow (PCF soft or VSM, wide radius) plus a small dark contact shadow under each object; the ground-contact shadow does most of the grounding.
+- **Rock, trunks, bases**: vertex-colour a dark-to-light ramp and add two or three stepped bands instead of a smooth cone; an overhang or a root at the tip.
+- **Water**: a waterline for every floating thing (hull sunk into the plane, a wake behind a moving boat). Do not add a decorative ring or halo to fake one: in the test it rendered as a broken arc and made the frame worse. Look at any added effect at 100% before keeping it.
+- **Light effects** (lighthouse beam): soft additive cone with a radial falloff, ending where it hits something.
+- Still open after that round (the 6 out of 10 ceiling): lit interior, animated water surface, repeated trees that vary in size and lean, clouds with depth. Pick one as the scene's signature element before the first build (`anti-slop-ui` step 4).
