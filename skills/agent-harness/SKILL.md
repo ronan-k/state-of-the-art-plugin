@@ -3,7 +3,7 @@ name: agent-harness
 description: Use when an agent build must reach a quality the agent cannot judge in its own work: a whole app or feature built autonomously over hours, a UI that must look and feel good rather than merely work, or any job where "the tests pass" is not the same as "it's done". Sets up planner, generator and a separate skeptical evaluator that clicks through the live result, a written done-contract (what "done" means) before any code (which also keeps fuzzy intent like "fluid" or "wow" from getting lost between agents), gradable criteria with hard thresholds, state kept in files across a long run, and tells you when the extra cost is worth it. Use it when a long autonomous build keeps coming back "half-finished", "not what I meant" or declared done while broken. Not for the visual design method itself (anti-slop-ui), LLM features inside your product (agent-patterns), for running several agents in parallel on one repo (parallel-agents), testing as real users would (persona-testing) nor validating the LLM judge of a product feature (llm-evals).
 ---
 
-Version 0.5 · Updated 2026-12-14 · Status: active · Next review: 2027-03-14
+Version 0.6 · Updated 2026-12-14 · Status: active · Next review: 2027-03-14
 
 # Agent harness: separate the builder from the judge
 
@@ -83,6 +83,7 @@ Making a separate evaluator skeptical is far easier than making a builder critic
 Three failures to rule out in its instructions:
 - **Early victory**: it runs one or two checks and passes the round. Say which checks must run every time (the whole suite, the negative cases, each criterion of the contract) and have it list what it ran.
 - **Matching instead of merit**: a builder graded against expected output learns to produce the output (copying a fixture into place) rather than the behaviour. Keep a human look at any fix that leaves the sandbox, and vary the evaluator's inputs.
+- **Every part green, the whole never run**: dozens of checks pass (units, contracts, linters) and nobody has walked the product as its first user from an empty state to the first real result. Make the end-to-end first-user journey (fresh account, no seed data, the main goal reached through the interface alone) a named criterion in the contract that the evaluator must run and narrate; a count of passing checks is not evidence for it (journey method: `persona-testing`). Reported by one practitioner (68 green checks, no first-user run); treat it as a pattern to test, not a measured rate.
 - **What it cannot perceive**: sound, and anything else its tools don't reach, passes by default. Route those criteria to a person, and say so in the report.
 
 ## 7. Long runs
@@ -99,7 +100,23 @@ Two failures look alike from outside: the agent stops at the first obstacle and 
 - **A short progress note about every minute of work**, after a natural step (plan first, then findings and changes of direction), so a person can redirect early. Skip it when nothing changed.
 - **For a long task, give a measured target and forbid the shortcuts** (reported practice, one source). Example shape: "median build time under one minute and the slowest of twenty under two". List what does not count: removing retries, widening timeouts, skipping tests, caching what the real run will not have. Stop only when the target holds on three consecutive runs, and end with a before-and-after report with the command that produced each number. The shortcut list matters most: an agent given only a number will find the cheapest way to reach it.
 
-## 9. Gate the "done" claim in code, with three verdicts
+## 9. Start a build in four passes, restart instead of repairing
+A sequence reported by one practitioner for building a product with an agent; use it as a default to test, not as proven.
+1. **Spec by interview**: give the idea and have the agent interview you until the unknowns (users, edge cases, what "done" looks like) are written down. Save it as the spec.
+2. **Mockups as HTML**: have it draw the main screens as static HTML you can open and mark up. A mockup the agent can read as code beats a prose description (why: `claude-code-fundamentals`, section 11).
+3. **Slices**: cut the work into small pieces, each with its own contract (section 3), built and checked one after another.
+4. **Restart when it drifts**: if the result moves away from the spec and each fix makes the code harder to follow, discard the branch and rebuild from the same spec and mockups with a fresh agent. Rebuilding from a good spec is cheaper than repairing a muddled build, and the spec survives.
+
+The same source calls swarms of sub-agents on one product an anti-pattern: a lead orchestrating many workers that all touch the same feature loses the intent between hand-offs. Parallel work belongs on independent deliverables with a committed contract (`parallel-agents`).
+
+## 10. A repeated mistake becomes a check in the repository
+When the same kind of defect comes back in several agent changes, do not add another sentence to the instructions; make the repository refuse it:
+1. **Audit read-only first**: have an agent read the git history (fixes, reverts, review comments) and list recurring defect classes, changing nothing.
+2. **One finding per class** with file and line of the latest occurrence, and the exact command that proves it (a grep, a test, a type check) so a person or another agent can reproduce it.
+3. **Then encode**: a test, linter rule, schema constraint or CI check that fails on the pattern (where each kind belongs: `claude-code-fundamentals`, section 11). Run it against the codebase and fix or list what it finds.
+4. Re-run the audit after a few weeks: a class that still recurs means its check is too narrow.
+
+## 11. Gate the "done" claim in code, with three verdicts
 A written rule such as "run the tests before you say done" is context, and agents skip it. Put the gate where the agent cannot talk past it (reported practice, two independent write-ups, small samples).
 - **Three verdicts, not two.** Every check ends as *confirmed* (with the evidence), *refuted* (with the evidence) or *not established* (the check did not run, timed out, was truncated, or only ran unrelated tests). Most setups fold "unknown" into "passed"; don't. Only a pass the tool output actually shows is recorded, and a "no callers found" from a name-matching search supports "not established", never "unused".
 - **A stop gate on the agent's end-of-turn event** (a Stop hook in Claude Code): if files changed, block the stop until the run log holds a fresh verification entry from the real command, not a line the agent can echo itself. Have the gate read the command's exit code or output file, and expect a few percent of false blocks: allow a documented override and log it.
@@ -109,7 +126,7 @@ A written rule such as "run the tests before you say done" is context, and agent
 - A verification step can be packaged as a skill and chained at the end of the skills that produce work, so it runs without being remembered; add team-wide gates only once the chain stops changing.
 
 ## Success criterion
-No chunk is marked done by the agent that built it, and a "done" without a confirmed, shown verification is blocked by code rather than by a reminder. Each chunk (or the whole build, when one contract covers it) has a written contract signed off before code, an evaluator report from the running product that lists the checks it ran with every criterion at or above its bar, criteria the evaluator can't perceive handed to a person, and the owner's original words carried in the contract.
+No chunk is marked done by the agent that built it, and a "done" without a confirmed, shown verification is blocked by code rather than by a reminder. Each chunk (or the whole build, when one contract covers it) has a written contract signed off before code, an evaluator report from the running product that lists the checks it ran with every criterion at or above its bar, criteria the evaluator can't perceive handed to a person, the owner's original words carried in the contract, and the first-user journey run end to end by the evaluator (not inferred from passing checks).
 
 ## Out of scope
 - Evaluator-optimizer loops inside your product's LLM features: see `agent-patterns`.
