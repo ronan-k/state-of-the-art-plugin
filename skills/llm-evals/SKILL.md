@@ -1,9 +1,9 @@
 ---
 name: llm-evals
-description: Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change. Starts from reading real outputs (error analysis), then success criteria, a test set built from observed failures, graders (code first, then binary LLM judges validated against human labels), what an agent needs beyond a single call (end state, several trials), and how to tell a real change from noise. Use it when someone says "is the new prompt better?", "add evals", "our judge scores don't mean anything" or ships prompt changes on a feeling. Covers sampling production traces. Not for choosing the agent architecture (agent-patterns), browser tests of the app (e2e-testing) nor the evaluator that judges a coding agent's build (agent-harness).
+description: Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change. Starts from reading real outputs (error analysis), then success criteria, a test set built from observed failures, graders (code first, then binary LLM judges validated against human labels), what an agent needs beyond a single call (end state, several trials), and how to tell a real change from noise. Use it when someone says "is the new prompt better?", "add evals", "our judge scores don't mean anything" or ships prompt changes on a feeling. Covers sampling production traces and, in section 9, how to accept a change an agent made to its own rules, prompt or skills only on evidence (a self-improving loop that reports a rising score after a few runs). Not for choosing the agent architecture (agent-patterns), browser tests of the app (e2e-testing) nor the evaluator that judges a coding agent's build (agent-harness).
 ---
 
-Version 0.3 · Updated 2026-12-10 · Status: active · Next review: 2027-03-10
+Version 0.4 · Updated 2026-12-17 · Status: active · Next review: 2027-03-17
 
 # Evaluating LLM features
 
@@ -71,6 +71,19 @@ A skill is a piece of context that costs tokens on every later turn, so evaluate
 - **A pass rate of 70 to 90 percent is more informative than 100**: a perfect score often means the eval cannot tell versions apart.
 - **Run it away from your laptop**: a skill that passes where it was written can fail on a clean machine that lacks the path, cache or tool it silently relied on.
 
+## 9. When the system rewrites its own rules
+A loop where an agent reviews its results, edits its own prompt, rules or skills and runs again looks like learning. It is also the cheapest way to overfit: after a handful of cases, any rule that "fixes" the last failures raises the score on those same cases. A rising score proves nothing until these hold (general evaluation and backtesting practice, not benchmarked here).
+1. **The evaluator is frozen and lives outside the loop.** The agent may not edit the test set, the grader, the stop thresholds or the metric. If it can, it will eventually move them (the metric stops measuring the goal once it becomes the target).
+2. **Split the data before the loop starts.** One part guides the edits; one part is held out and **scored only to accept or reject** a version, never read for ideas. Prefer data from later in time than the data used to edit. Every look at the held-out part spends it: after many looks, use a fresh part.
+3. **Count the tries.** Eight revisions that each keep the best of several variants are eight or more comparisons: the best of many noisy scores is inflated by luck alone. Report how many versions were tried next to the best score, and discount it.
+4. **Enough cases per version to see the change.** Few cases (the first versions had three) cannot separate a 67% from a 100% rate. Use the interval from section 6 and the number of cases the claimed gain needs. Under that number the honest verdict is "can't tell", and the rule is not kept.
+5. **Accept a rule only on a pre-stated bar:** better on the held-out part by more than the noise band, and no worse on any separate criterion (section 7), including cost and the worst case, not only the average. "Not worse over the next hour" is too weak: a single lucky hour passes it.
+6. **Judge the rule, not only the score.** Read each proposed change. Ask whether it would still make sense on cases that don't exist yet, or whether it just memorises recent ones (a named coin, a customer, a phrase). Reject rules that name specific cases.
+7. **Watch the loop for drift.** Keep every version, its score and its diff; a change that loosens a safety limit (stop, budget, permission, approval) needs a person's yes, whatever the score says. Re-run the first version on the newest data: if it is no worse than the latest, the loop has learned nothing.
+8. **Real money, real users: shadow first.** When a mistake is costly or cannot be undone, run the new version beside the old one without acting (paper run, shadow traffic) for a pre-set period, then compare. A self-reported result from one run is a lead, not a proof; ask for the raw records (every order, every conversation) before believing it.
+
+Applies the same way to a skill library that an agent edits (section 8) and to agent memory that keeps "lessons learned".
+
 ## Example recipes
 | Feature | Criterion | Grader |
 |---|---|---|
@@ -86,7 +99,7 @@ A skill is a piece of context that costs tokens on every later turn, so evaluate
 - An eval set is a sample. Passing it shows the failures you thought of are absent, not that none exist: keep reading production traces.
 
 ## Success criterion
-Each LLM feature has: a counted list of failure modes taken from reading real outputs; a criterion and a grader per guarded failure; every LLM judge pass/fail and checked against human labels on cases it was not tuned on; agent tasks graded on end state over several trials; and no prompt or model change shipped without a same-cases comparison against the last baseline.
+Each LLM feature has: a counted list of failure modes taken from reading real outputs; a criterion and a grader per guarded failure; every LLM judge pass/fail and checked against human labels on cases it was not tuned on; agent tasks graded on end state over several trials; no prompt or model change shipped without a same-cases comparison against the last baseline; and, where an agent edits its own rules, a frozen evaluator, a held-out part used only to accept or reject, and the number of versions tried reported with the score.
 
 ## Out of scope
 - Choosing the architecture (workflow vs agent, evaluator-optimizer loops at run time): see `agent-patterns`.
