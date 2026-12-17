@@ -3,7 +3,7 @@ name: persona-testing
 description: Use when you need to find what real users will hit that your own tests never imagined: agents that play realistic personas (low vision at 200% font, right-to-left language, flaky network, one hand on a train, impatient first-timer, small old phone, tablet) and use the running app or site like a newcomer, screenshot after every action, and report blockers with steps to reproduce; plus measuring what an agent can't feel (latency, jank, animation timing) with instruments instead of guessing. Use it before a release or when users report problems tests missed. Turns each confirmed bug into a scripted test. Not for fixing animations once measured (ui-motion), scripted end-to-end tests (e2e-testing), the WCAG checklist (accessibility) nor a heuristic usability audit (ux-challenge).
 ---
 
-Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
+Version 0.3 · Updated 2026-12-10 · Status: active · Next review: 2027-03-10
 
 # Testing like real users
 
@@ -40,6 +40,7 @@ An agent doesn't sense time, so give it instruments and thresholds:
 - **Responsiveness**: measure Interaction to Next Paint on the key interactions (good: 200 ms or less) and layout shift on load (good: 0.1 or less), with the browser's performance tools or the `web-vitals` library. Those thresholds are defined on real users' data (75th percentile); a throttled lab run is a stand-in, so leave a margin.
 - **Animation**: record a video of the interaction (Playwright `recordVideo`) or slow the animation down in code, then check frames: start state, end state, nothing jumps, nothing animates from `scale(0)`. Timing rules live in `ui-motion`.
 - **Give the agent the instruments directly**: the Chrome DevTools MCP server lets a coding agent open real Chrome, throttle CPU and network, record a **performance trace** (this is where the responsiveness numbers come from), inspect network requests and read console errors, then fix and re-test until the thresholds pass. Its Lighthouse tool covers accessibility, SEO and best practices, not performance. On Android, the Android CLI and the Maestro MCP server give an agent screenshots and taps on an emulator.
+- **A performance claim needs a protocol** (reported practice, one source): measure on a **production build** run locally, not the dev server; take the **median of about five runs**; change **one thing per commit** and revert any change that does not improve the number; diff a screenshot after each fix to catch visual regressions; and write down the **command that produced each figure**. Never report "300% faster" without the command, the build and the before and after medians.
 - **Sound or voice**: the agent can't hear; flag anything audio for a human check rather than guessing.
 
 ## 4. The report

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: film-vs-live-gap
+expected_outcome: |
+  A plan or build that makes the showcase film a capture of the live page's own render entry point, keeps golden camera views compared at full size, lists the settings that differ between film and live, audits random free-camera views with a fresh judge and reports the strongest and weakest view.

@@ -1,9 +1,9 @@
 ---
 name: spatial-3d
-description: Use when an agent must build or generate 3D or spatial content it can check itself: a 3D model or assembly from code (CAD parts, product shapes, scenes), a floor plan or photos turned into a 3D building, or a map or address turned into a 3D neighbourhood from open data, or a scene a language model generates inside an app from the user's words. Chooses a headless tool the agent drives by command line or MCP, builds in a loop where the tool's own geometry checks (floating parts, parts passing through each other, thin walls, non-watertight meshes) feed the next edit, writes a verification contract before building from a reference (the traced result must overlap the source within a stated tolerance), and keeps a count of what was measured, inferred and guessed when data is open or incomplete, and, when the model itself emits the scene, constrains it to a typed scene contract that code validates (ground rule, bounds, defaults) instead of a prose rule. Use it when 3D output "looks plausible" but walls cross, objects float, scale is wrong or invented details are passed off as fact. Not for the look of a web 3D scene (anti-slop-ui), its animation (ai-motion-design or ui-motion), the general builder/judge setup (agent-harness) nor video or image generation models.
+description: Use when an agent must build or generate 3D or spatial content it can check itself: a 3D model or assembly from code (CAD parts, product shapes, scenes), a floor plan or photos turned into a 3D building, or a map or address turned into a 3D neighbourhood from open data, or a scene a language model generates inside an app from the user's words. Chooses a headless tool the agent drives by command line or MCP, builds in a loop where the tool's own geometry checks (floating parts, parts passing through each other, thin walls, non-watertight meshes) feed the next edit, writes a verification contract before building from a reference (the traced result must overlap the source within a stated tolerance), and keeps a count of what was measured, inferred and guessed when data is open or incomplete, and, when the model itself emits the scene, constrains it to a typed scene contract that code validates (ground rule, bounds, defaults) instead of a prose rule. Use it when 3D output "looks plausible" but walls cross, objects float, scale is wrong or invented details are passed off as fact. Not for the look of a web 3D scene (anti-slop-ui), its animation (ai-motion-design or ui-motion), the general builder/judge setup (agent-harness) a running operations simulation (simulation-twin) nor video or image generation models.
 ---
 
-Version 0.3 · Updated 2026-12-10 · Status: to verify · Next review: 2027-01-09
+Version 0.6 · Updated 2026-12-12 · Status: to verify · Next review: 2027-01-11
 
 # Spatial 3D: build what the agent can measure
 
@@ -16,6 +16,7 @@ The test is not "which tool is best for a person", it is: **can the agent run it
 | Need | Prefer | Why |
 |---|---|---|
 | Solid parts, assemblies, CAD export, product shapes | A **headless modelling engine** with a command line or MCP server, a compact script language, rollback and a geometry linter | Text in, text out: the agent edits a script, not a mouse. Typical engines also render a preview and export mesh or CAD formats in one call. |
+| Solid parts as Python code (code-CAD libraries such as CadQuery or build123d) | Script the part in a library the model already knows well, run it headless, export STEP or mesh | Large training coverage and a plain-text script; selection is by geometry (direction, position), so see the naming rule in section 2 |
 | Scenes, materials, animation, existing assets | Headless Blender (scripted), or an MCP bridge to a desktop app (Blender, CAD, BIM) | Largest feature set, but heavier and its script API is brittle: pin the version and always read its error output. |
 | Interactive web scene or map | Three.js or similar, in code | Fine, but then you must add the checks yourself (section 3). |
 
@@ -25,13 +26,14 @@ Check before adopting any such tool: it is actively maintained and its licence f
 - **Report four numbers per tool**: pass rate on the first try and within three tries, completion tokens (what the agent writes: shorter scripts cost less and fail less), cold start plus export time, and footprint (install size, memory).
 - **Read the trade-off, not one column.** One tool can be cheaper and faster yet less reliable on your hardest task, or the reverse. Decide on the numbers that matter for your use and keep the other tool as a fallback.
 Run one small build you can verify by hand first, before the head-to-head.
+A short worked session (build, modify, lint, render through a command line and an MCP server, with its limits) is in `references/headless-engine-session.md`.
 
 Keep the tool's tool-schema small: an MCP server that exposes four well-designed tools costs far less context than thirty. When you pick between servers, count the tokens of their tool descriptions.
 
 ## 2. The build loop
 
 1. **State dimensions and units first** (a real-world scale, the origin, the up axis). Most "wrong-looking" scenes are scale or axis errors.
-2. **Build parametrically**: named parts, named variables, no magic numbers inline. A change then touches one value, not forty.
+2. **Build parametrically**: named parts, named variables, no magic numbers inline. A change then touches one value, not forty. Refer to features by **name or by geometric intent** (the top rim, the face nearest the +Z side), never by position in a list: index picks depend on the order geometry happens to be in and silently point at a different face after an edit. After each selection, assert what you expect (how many faces, which bounding box) so a wrong pick fails loudly.
 3. **Build strict**: use the tool's strict mode so that an invalid result (non-watertight, non-manifold) is rolled back instead of silently kept.
 4. **Run the lint after every meaningful edit**, not only at the end. Typical findings and what to do:
    - *Floating or disjoint part*: it touches nothing. Decide whether it should rest on something (move it) or is truly separate (name it so).
@@ -67,7 +69,7 @@ Keep a **provenance ledger** while building, and show it in the output:
 
 Report the counts (for example "412 buildings: 96 measured, 140 inferred, 176 guessed") in the UI or the export, and style guessed objects differently (lighter, hatched) so a viewer never mistakes them for facts. Also: show the data licence and its required attribution wherever the result is displayed, cache the data instead of hammering a public service, and keep addresses and coordinates of real people's homes out of anything published.
 
-Detail (queries, coordinate handling, heights, rendering): `references/from-maps.md`.
+Detail (queries, coordinate handling, heights, rendering): `references/from-maps.md`. For the case where one pasted prompt must take an address to a finished 3D page, the same file gives a **gated recipe**: the agent states its plan and its exact web requests first, confirms the place it found before loading anything, and reports the guessed-height count before it draws.
 
 ## 4b. A model that generates the scene: constrain it with a contract
 
@@ -109,4 +111,5 @@ A reviewer can check all of these without trusting the agent:
 - Animating a scene or a camera move: `ui-motion` (in an app), `ai-motion-design` (a film).
 - Setting up a builder and a separate judge for a long autonomous run: `agent-harness`. This skill only supplies the geometry checks it can use.
 - Writing an MCP server for such a tool: the `mcp-builder` skill.
+- A running simulation (robots, queues, failures, what-if) behind a 3D view: `simulation-twin`.
 - Image or video generation models.
