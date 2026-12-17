@@ -61,6 +61,7 @@ Outside those, each hand-off loses what the previous agent knew, and the run cos
 - **Shape tools around what the user wants done**, not one tool per API endpoint: a tool that returns the answer beats three the model must chain.
 - **Few tools in view.** Choice gets worse as definitions pile up (past a few dozen). Load definitions on demand through a tool-search step, and group rarely used ones behind a skill.
 - **Let the model write code that calls the tools** when a task moves a lot of data between them: the intermediate results stay in the sandbox and only the outcome enters the context.
+- **Search tools: ask for the question, not a guessed answer.** Agents tend to put an assumed fact in a search query (a made-up price, version or date), which biases the results toward it. One practitioner measured this in about a third of low-effort runs and fixed most of it with two sentences in the prompt: "write queries from what you do not know yet; never put a value you have not read in a source into a query". Check your own agent by reading a sample of its queries.
 - **Put the permission and precondition checks inside the tool**, and return a refusal the model can read and act on, rather than hoping the prompt prevents the call.
 
 ## Untrusted content: the rule of two
