@@ -210,7 +210,7 @@ export class VgKineticScene extends VgElement {
     [data-world="atlas"] .amount { padding: 6px 10px 2px; font-size: 36px; letter-spacing: 0.02em; }
     [data-world="atlas"] .receipt .big { padding: 7px 12px 3px; letter-spacing: 0.02em; }
     [data-world="atlas"] .item .found { border-radius: 8px; }
-    [data-world="atlas"] .sticker { top: -14px; right: 92px; padding: 5px 10px 4px 20px; border-radius: 3px 10px 10px 3px; color: var(--vg-flap); letter-spacing: 0.1em;
+    [data-world="atlas"] .sticker { top: 7px; right: 84px; padding: 5px 10px 4px 20px; border-radius: 3px 10px 10px 3px; color: var(--vg-flap); letter-spacing: 0.1em;
       background: radial-gradient(circle at 9px 50%, var(--vg-surface) 0 3px, var(--vg-flap) 3.2px 4.4px, transparent 4.6px), var(--vg-signal);
       font: 700 14px / 1.1 var(--vg-font-display); box-shadow: 0 3px 0 rgb(6 22 51 / 0.3); }
     [data-world="atlas"] .courier { border: 0; border-radius: 6px; background: var(--vg-flap); color: #fff; }
