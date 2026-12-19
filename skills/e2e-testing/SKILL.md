@@ -3,7 +3,7 @@ name: e2e-testing
 description: Use when writing, fixing or setting up end-to-end browser tests for a web app (Playwright), including what to test, resilient locators, web-first assertions, isolation, mocking third parties, debugging flaky tests, running them in CI, and the rules for tests that a coding agent writes and repairs (seed test, plan, no weakened assertions). Not for running browser checks on a specific PR (use the ce-test-browser skill), exploring the app as real users to find what scripts miss (persona-testing) nor the security release gate (web-app-security). Web only: unit, API and mobile tests are not covered.
 ---
 
-Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
+Version 0.3 · Updated 2026-12-19 · Status: active · Next review: 2027-03-19
 
 # End-to-end testing with Playwright
 
@@ -67,11 +67,14 @@ Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 A failing trace remains the best bug report to hand back to the agent.
 
+## 8. Running only what a change affects
+
+For a branch or PR, map the changed files to the pages and flows they can affect (routes, shared components, API endpoints they call), run the tests that cover those first, and report which affected pages have no test at all. A browser check of each affected page in the dev server (console clean, main flow works) catches what has no test yet; turn anything found into a test (section 7). Run the full suite before merge.
+
 ## Success criterion
 The critical journeys are covered, the suite passes `--repeat-each 3 --retries 0`, CI runs it on every pull request with traces on first retry and fails on flaky tests, and no agent repair changed an expected value, a matcher, a skip or a timeout without a person agreeing.
 
 ## Out of scope
-- Running browser checks for one PR's changed pages: use the `ce-test-browser` skill.
 - The security release gate and its misuse-case tests: see `web-app-security`.
 - Finding bugs no script anticipated, by using the app as constrained personas: see `persona-testing`; the bugs it finds come back here as tests.
 - Unit, integration, API and native mobile tests: not covered by this library.

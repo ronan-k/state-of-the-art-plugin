@@ -98,7 +98,7 @@ A new session in the repository makes a correct change without the project being
 ## Out of scope
 - The visual quality of interfaces: see `anti-slop-ui`.
 - Several agents on one repository, scripted fan-outs and agent teams: see `parallel-agents`. A separate judge for work the agent can't grade: see `agent-harness`.
-- Auditing a CLAUDE.md or a skill that already exists: `challenge-audit`. Building and testing a skill step by step: the external `skill-creator`. Architecture of an LLM feature in your product: `agent-patterns`.
-- A full plan, work and debug workflow with its own commands: the external `ce-plan`, `ce-work` and `ce-debug`.
+- Auditing a CLAUDE.md or a skill that already exists: `challenge-audit`. Building and testing a skill step by step: `write-skill`. Architecture of an LLM feature in your product: `agent-patterns`.
+- The full workflow, one skill per step: `brainstorm`, `plan`, `execute-plan`, `debug`, `verify-before-done`, `review-diff`, `commit-and-pr`; `workflow-map` says which one is next.
 - Prompts inside a product's own LLM features: not covered by this library (map row 3).
 
