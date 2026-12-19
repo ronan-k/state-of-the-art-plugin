@@ -11,7 +11,7 @@ Contents: 1. Parts. 2. Chapter. 3. The grid. 4. Entities. 5. Zones. 6. Links.
 
 ```js
 export const PARTS = [
-  { title: L('01. The big picture', "01. Vue d'ensemble"), tone: 'poppy', items: [
+  { title: L('01. The big picture', "01. Vue d'ensemble"), tone: 'brand', items: [
     { id: 'question-journey', title: L('How a question travels', "Le parcours d'une question") },
     { id: 'one-core', title: L('One core, many teams', 'Un socle, plusieurs équipes') }, // no data yet: shown as "soon"
   ] },
@@ -52,7 +52,7 @@ down-left, `h` (height) is in pixels. The projection is `P(x, y, z) = [(x - y) *
 ## 4. Entities
 
 ```js
-{ id: 'helper', x: 5.4, y: 8, w: 2, d: 2, h: 40, tone: 'poppy', icon: 'bolt',
+{ id: 'helper', x: 5.4, y: 8, w: 2, d: 2, h: 40, tone: 'brand', icon: 'bolt',
   label: L('Expense helper', 'Assistant frais'), sub: L('model + read-only tools', 'modèle, lecture seule'),
   labelAt: [-40, 0] }
 ```
@@ -83,7 +83,7 @@ Icons (`icon`): `shield`, `bolt`, `chat`, `cards`, `check`, `ticket`, `globe`, `
 A dashed floor area with its name written flat along one edge.
 
 ```js
-{ id: 'z-svc', x0: 3.9, y0: 6.5, x1: 7.0, y1: 9.6, tone: 'poppy', label: L('Helper service', 'Service assistant'), labelFrom: 0.4 }
+{ id: 'z-svc', x0: 3.9, y0: 6.5, x1: 7.0, y1: 9.6, tone: 'brand', label: L('Helper service', 'Service assistant'), labelFrom: 0.4 }
 ```
 
 The name runs along the lower-left edge by default; `labelEdge: 'left'` puts it along
@@ -169,7 +169,7 @@ Keep these steady, so a colour means the same thing in every chapter.
 
 | Tone | Meaning |
 |---|---|
-| `poppy` (Red Poppy) | The main actor of the project (the agent, the helper) and its zone |
+| `brand` (Brand) | The main actor of the project (the agent, the helper) and its zone |
 | `steel` | Channels and the apps people use |
 | `violet` | Knowledge and stores |
 | `amber` | Tickets, requests, queues, other teams' systems |

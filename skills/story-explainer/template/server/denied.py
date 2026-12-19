@@ -72,7 +72,7 @@ PAGE = """<!doctype html>
 <style>
 :root {{
   --font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --poppy: #f8485e; --poppy-light: #fca2ae; --poppy-lighter: #fddade;
+  --brand: #4f5bd5; --brand-light: #a9b0ec; --brand-lighter: #e3e6fa;
   --paper: #efeeee; --panel: #ffffff; --ink: #3c3c3a; --ink-2: #51514e; --muted: #77756f;
   --line: #dddbdb; --outline: #3c3c3a; --edge: #3c3c3a; --base: #2b2b29;
   --stage-a: #fcfdfe; --stage-b: #dce5ee; --grid: rgba(60, 60, 58, .085);
@@ -104,7 +104,7 @@ main {{ flex: 1; display: grid; place-items: center; padding: 28px 16px; }}
   display: grid; place-items: center; padding: 18px 0 8px; }}
 .stage svg {{ width: 230px; height: auto; display: block; }}
 .grid {{ fill: none; stroke: var(--grid); stroke-width: 1; }}
-.tile {{ fill: var(--poppy); fill-opacity: .12; stroke: var(--poppy); stroke-width: 2.2; animation: tile 2s ease-in-out infinite; }}
+.tile {{ fill: var(--brand); fill-opacity: .12; stroke: var(--brand); stroke-width: 2.2; animation: tile 2s ease-in-out infinite; }}
 .b-base {{ fill: var(--base); }}
 .b-edge {{ fill: none; stroke: var(--edge); stroke-width: 1.8; stroke-linejoin: round; }}
 .b-shine {{ fill: none; stroke: #fff; stroke-width: 1.7; opacity: .55; stroke-linejoin: round; }}
@@ -115,17 +115,17 @@ main {{ flex: 1; display: grid; place-items: center; padding: 28px 16px; }}
 @media (prefers-reduced-motion: reduce) {{ .tile, .float {{ animation: none; }} }}
 .body {{ padding: 22px 26px 26px; }}
 .kicker {{ display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  background: var(--poppy-lighter); color: #3c3c3a; border: 1.5px solid var(--outline); border-radius: 999px; padding: 1px 10px; }}
+  background: var(--brand-lighter); color: #3c3c3a; border: 1.5px solid var(--outline); border-radius: 999px; padding: 1px 10px; }}
 h1 {{ font-size: 24px; line-height: 1.25; margin: 12px 0 0; font-weight: 800; }}
-h1::after {{ content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--poppy); margin-top: 10px; }}
+h1::after {{ content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--brand); margin-top: 10px; }}
 p {{ margin: 14px 0 0; color: var(--ink-2); }}
 .signed {{ margin-top: 16px; padding: 9px 12px; border: 1.5px dashed var(--line); border-radius: 10px; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }}
 .signed b {{ color: var(--ink); }}
-.cta {{ display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; padding: 10px 16px; background: var(--poppy); color: #fff;
+.cta {{ display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; padding: 10px 16px; background: var(--brand); color: #fff;
   font-weight: 800; text-decoration: none; border: 1.5px solid var(--outline); border-radius: 10px; box-shadow: var(--pop); transition: transform .08s; }}
 .cta:hover {{ transform: translate(-1px, -1px); }}
 .cta:active {{ transform: translate(2px, 3px); box-shadow: none; }}
-.cta:focus-visible {{ outline: 2px solid var(--poppy); outline-offset: 3px; }}
+.cta:focus-visible {{ outline: 2px solid var(--brand); outline-offset: 3px; }}
 .cta svg {{ width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }}
 .how {{ font-size: 12.5px; color: var(--muted); }}
 .how a {{ color: var(--ink); font-weight: 700; }}

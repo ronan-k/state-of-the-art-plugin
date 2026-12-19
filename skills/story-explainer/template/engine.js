@@ -81,7 +81,7 @@ const ICONS = {
 /** Inline interface icon (HTML string). */
 const ico = (name, size = 14) => `<svg class="ico" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path d="${ICONS[name] || ''}"/></svg>`;
 
-const PEOPLE_TONES = ['poppy', 'steel', 'violet', 'amber', 'green', 'mist'];
+const PEOPLE_TONES = ['brand', 'steel', 'violet', 'amber', 'green', 'mist'];
 
 // ── Entity recipes ───────────────────────────────────────────────────────────
 
@@ -641,8 +641,8 @@ export class Player {
   applyLang() {
     document.documentElement.lang = this.lang;
     this.q('.brand-name').textContent = this.tr(this.site.name) || '';
-    this.q('.tag-c2').textContent = this.tr(this.site.tag) || '';
-    this.q('.tag-c2').hidden = !this.site.tag;
+    this.q('.tag-class').textContent = this.tr(this.site.tag) || '';
+    this.q('.tag-class').hidden = !this.site.tag;
     this.root.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = this.s(n.dataset.i18n); });
     this.q('.lang-code').textContent = this.lang.toUpperCase();
     this.q('[data-act=lang]').setAttribute('aria-label', this.s('langLabel'));

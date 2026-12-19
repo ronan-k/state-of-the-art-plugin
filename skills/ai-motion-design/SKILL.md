@@ -11,7 +11,7 @@ Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
 
 Without a reference, an agent animates only the obvious thing, like text typing into a box, and calls it done. A real launch film builds a full composition around that moment. A video can pass every technical check and still look generic. The fix: learn motion from **frames of real references**, turn that into **rules**, approve the **story** before anything moves, and judge with a **blind** critic.
 
-Claude Opus and Codex-class agents both handle this workflow.
+Any strong coding agent can run this workflow.
 
 ## The method
 
