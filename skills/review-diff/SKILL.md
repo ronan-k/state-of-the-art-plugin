@@ -1,6 +1,6 @@
 ---
 name: review-diff
-description: Use when a diff, branch or pull request must be reviewed before it lands (your own work before a PR, a teammate's or an agent's PR, or when a shipping step needs a review record): scope the review to the change, read it through risk lenses (correctness, regressions, tests, security, data, performance, standards), verify each finding before reporting, rank by severity with a concrete failure scenario, and optionally apply the fixes. Not for deciding who must review which change (review-policy), answering comments already left on a PR (address-review-feedback), challenging a document or plan (challenge-audit) nor a full security baseline of the app (web-app-security).
+description: "Use when a diff, branch or pull request must be reviewed before it lands (your own work before a PR, a teammate's or an agent's PR, or when a shipping step needs a review record): scope the review to the change, read it through risk lenses (correctness, regressions, tests, security, data, performance, standards), verify each finding before reporting, rank by severity with a concrete failure scenario, and optionally apply the fixes. Not for deciding who must review which change (review-policy), answering comments already left on a PR (address-review-feedback), challenging a document or plan (challenge-audit) nor a full security baseline of the app (web-app-security)."
 ---
 
 Version 0.1 · Updated 2026-12-19 · Status: to verify · Next review: 2027-01-18

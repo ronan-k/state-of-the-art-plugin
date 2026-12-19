@@ -1,6 +1,6 @@
 ---
 name: address-review-feedback
-description: Use when review feedback arrives on your work (comments on a pull request, a reviewer's list, a bot's findings, a colleague's message) and before changing anything: read all of it, check each point against the code, push back with evidence when a point is wrong, apply the valid ones one at a time with tests, and close every thread with what was done. Not for reviewing someone else's diff (review-diff), deciding review policy (review-policy) nor challenging a document you were sent (challenge-audit).
+description: "Use when review feedback arrives on your work (comments on a pull request, a reviewer's list, a bot's findings, a colleague's message) and before changing anything: read all of it, check each point against the code, push back with evidence when a point is wrong, apply the valid ones one at a time with tests, and close every thread with what was done. Not for reviewing someone else's diff (review-diff), deciding review policy (review-policy) nor challenging a document you were sent (challenge-audit)."
 ---
 
 Version 0.1 · Updated 2026-12-19 · Status: to verify · Next review: 2027-01-18

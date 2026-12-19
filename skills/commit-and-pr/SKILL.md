@@ -1,6 +1,6 @@
 ---
 name: commit-and-pr
-description: Use when work must be saved and shared through git: writing a commit message that explains why, choosing what goes in each commit, opening or updating a pull request with a body a reviewer can act on, and deciding how a finished branch is integrated (merge, PR, keep, discard) once its checks pass. Not for reviewing the diff (review-diff), answering PR comments (address-review-feedback), watching a PR until merge (the built-in steward command) nor deciding who reviews (review-policy).
+description: "Use when work must be saved and shared through git: writing a commit message that explains why, choosing what goes in each commit, opening or updating a pull request with a body a reviewer can act on, and deciding how a finished branch is integrated (merge, PR, keep, discard) once its checks pass. Not for reviewing the diff (review-diff), answering PR comments (address-review-feedback), watching a PR until merge (the built-in steward command) nor deciding who reviews (review-policy)."
 ---
 
 Version 0.1 · Updated 2026-12-19 · Status: to verify · Next review: 2027-01-18

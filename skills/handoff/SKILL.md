@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Use when work must continue in another session, agent, machine or person that will not have this conversation (a context limit is near, a usage limit is coming, the work moves to a teammate, a background agent takes over), or when resuming from such a handoff: write a self-contained continuity record (goal, decisions, state, evidence, next step, traps) in a durable place, and on resume read it, verify it against reality, and continue without re-planning. Not for lessons meant to last beyond this piece of work (capture-learning) nor for the plan itself (plan).
+description: "Use when work must continue in another session, agent, machine or person that will not have this conversation (a context limit is near, a usage limit is coming, the work moves to a teammate, a background agent takes over), or when resuming from such a handoff: write a self-contained continuity record (goal, decisions, state, evidence, next step, traps) in a durable place, and on resume read it, verify it against reality, and continue without re-planning. Not for lessons meant to last beyond this piece of work (capture-learning) nor for the plan itself (plan)."
 ---
 
 Version 0.1 · Updated 2026-12-19 · Status: to verify · Next review: 2027-01-18

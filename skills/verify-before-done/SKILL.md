@@ -1,6 +1,6 @@
 ---
 name: verify-before-done
-description: Use whenever you are about to say work is done, fixed, passing, deployed or ready (in a message, a commit, a PR, a ticket or a report): run the command or observe the behaviour that proves the claim in this session, read the actual output, and report exactly what was and was not verified. Not for building a separate judge for work the agent cannot grade itself (agent-harness), the testing method itself (test-first, e2e-testing) nor reviewing someone's diff (review-diff).
+description: "Use whenever you are about to say work is done, fixed, passing, deployed or ready (in a message, a commit, a PR, a ticket or a report): run the command or observe the behaviour that proves the claim in this session, read the actual output, and report exactly what was and was not verified. Not for building a separate judge for work the agent cannot grade itself (agent-harness), the testing method itself (test-first, e2e-testing) nor reviewing someone's diff (review-diff)."
 ---
 
 Version 0.1 · Updated 2026-12-19 · Status: to verify · Next review: 2027-01-18

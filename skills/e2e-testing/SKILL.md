@@ -1,6 +1,6 @@
 ---
 name: e2e-testing
-description: Use when writing, fixing or setting up end-to-end browser tests for a web app (Playwright), including what to test, resilient locators, web-first assertions, isolation, mocking third parties, debugging flaky tests, running them in CI, and the rules for tests that a coding agent writes and repairs (seed test, plan, no weakened assertions). Not for running browser checks on a specific PR (use the ce-test-browser skill), exploring the app as real users to find what scripts miss (persona-testing) nor the security release gate (web-app-security). Web only: unit, API and mobile tests are not covered.
+description: "Use when writing, fixing or setting up end-to-end browser tests for a web app (Playwright), including what to test, resilient locators, web-first assertions, isolation, mocking third parties, debugging flaky tests, running them in CI, and the rules for tests that a coding agent writes and repairs (seed test, plan, no weakened assertions). Not for running browser checks on a specific PR (use the ce-test-browser skill), exploring the app as real users to find what scripts miss (persona-testing) nor the security release gate (web-app-security). Web only: unit, API and mobile tests are not covered."
 ---
 
 Version 0.3 · Updated 2026-12-19 · Status: active · Next review: 2027-03-19

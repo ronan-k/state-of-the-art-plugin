@@ -1,6 +1,6 @@
 ---
 name: office-documents
-description: Use whenever a task reads, creates or edits a Word document (.docx), a spreadsheet (.xlsx, .csv), a slide deck (.pptx) or a PDF, including filling PDF forms, extracting text or tables, tracked changes and comments, formulas that must recalculate, merging or splitting PDFs, and converting between formats: pick the right library or tool per format, keep the file valid and faithful to its template, never ship hard-coded numbers where formulas belong, and check the result by rendering it. Not for designing the content of a presentation or report (plain-writing, challenge-audit), charts as a visual discipline nor interactive web pages.
+description: "Use whenever a task reads, creates or edits a Word document (.docx), a spreadsheet (.xlsx, .csv), a slide deck (.pptx) or a PDF, including filling PDF forms, extracting text or tables, tracked changes and comments, formulas that must recalculate, merging or splitting PDFs, and converting between formats: pick the right library or tool per format, keep the file valid and faithful to its template, never ship hard-coded numbers where formulas belong, and check the result by rendering it. Not for designing the content of a presentation or report (plain-writing, challenge-audit), charts as a visual discipline nor interactive web pages."
 ---
 
 Version 0.1 · Updated 2026-12-19 · Status: to verify · Next review: 2027-01-18
