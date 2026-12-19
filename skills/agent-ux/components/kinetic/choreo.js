@@ -255,7 +255,7 @@ const travel = {
     // A thread is drawn from the word to its place, slowly, like a pen lifting off the page.
     const c1 = { x: a.x + (b.x - a.x) * 0.25, y: Math.min(a.y, b.y) - 90 };
     const c2 = { x: a.x + (b.x - a.x) * 0.75, y: Math.max(a.y, b.y) + 40 };
-    const { path, len } = svgPath(s, `M ${r2(a.x)} ${r2(a.y + a.h * 0.45)} C ${r2(c1.x)} ${r2(c1.y)}, ${r2(c2.x)} ${r2(c2.y)}, ${r2(b.x)} ${r2(b.y + b.h * 0.5)}`, tier, 'trace thread');
+    const { path, len } = svgPath(s, `M ${r2(a.x)} ${r2(a.top - 6)} C ${r2(c1.x)} ${r2(c1.y)}, ${r2(c2.x)} ${r2(c2.y)}, ${r2(b.x)} ${r2(b.y + b.h * 0.5)}`, tier, 'trace thread');
     const dur = Math.round(p.flight * 1.25);
     const th = s._a(path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: dur, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' });
     await th.finished;
