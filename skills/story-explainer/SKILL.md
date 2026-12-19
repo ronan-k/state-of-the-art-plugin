@@ -45,11 +45,11 @@ Ask only what you cannot find in the project folder:
 - What is the project, and who will watch (team, developers, sponsor)?
 - Which documents are the **sources** (architecture notes, reviews, decks, code)? The
   site only says what the sources say.
-- Site name, the classification tag (for example "C2 internal · Group IT"), and the
+- Site name, the classification tag (for example "Internal"), and the
   contact email for access requests.
 - Languages: English and French by default.
 
-Classification: an explainer shows internal design, so it is usually C2. Say so to the
+Classification: an explainer shows internal design, so treat it as internal and tell the
 user. Never put secrets, tokens, client data, ticket rows, user questions or personal
 names in the story; use roles ("the tech lead", "the agent developer").
 
@@ -57,8 +57,8 @@ names in the story; use roles ("the tech lead", "the agent developer").
 
 ```bash
 uv run --no-project python <skill>/scripts/new_site.py <project>/explainer \
-  --name "Expense Helper" --contact team@devoteam.com \
-  --tag-en "C2 internal · Group IT" --tag-fr "C2 interne · Group IT"
+  --name "Expense Helper" --contact team@example.com \
+  --tag-en "Internal" --tag-fr "Interne"
 ```
 
 Preview with any static server on the folder (no build step):
@@ -106,7 +106,7 @@ The point of the skill is that every explainer looks the same, so people recogni
 
 - Do not change the tokens, fonts, sizes, shadows or animations in `index.html`, or the
   drawing code in `engine.js`. Change content, not style.
-- Colours inside the scene come from the seven tones (`poppy`, `steel`, `mist`, `ink`,
+- Colours inside the scene come from the seven tones (`brand`, `steel`, `mist`, `ink`,
   `violet`, `amber`, `green`) and the five dot kinds (`req`, `data`, `ok`, `draft`,
   `ticket`). Keep their meaning steady across chapters (see the format reference).
 - Need an icon that is missing? Add one 24x24 stroke path to `ICONS` in `engine.js`,

@@ -49,7 +49,7 @@ variable "image" {
 variable "access_domain" {
   description = "First lock (IAP): only accounts of this Google Workspace domain can sign in."
   type        = string
-  default     = "devoteam.com"
+  default     = "example.com"
 }
 
 variable "viewers" {

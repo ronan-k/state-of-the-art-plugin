@@ -3,8 +3,8 @@
 Usage (from anywhere):
 
     uv run --no-project python <skill>/scripts/new_site.py <dest> --name "Expense Helper" \
-        --contact team@devoteam.com [--tag-en "C2 internal · Group IT"] [--tag-fr "..."] \
-        [--team-en "the project team"] [--team-fr "l'équipe projet"] [--footer "Devoteam Group IT"]
+        --contact team@example.com [--tag-en "Internal"] [--tag-fr "..."] \
+        [--team-en "the project team"] [--team-fr "l'équipe projet"] [--footer "Project team"]
 
 It copies the template (site, server, Dockerfile, Terraform) into <dest>, writes
 site.json, and never overwrites a folder that already has files in it.
@@ -26,11 +26,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("dest", type=Path)
     ap.add_argument("--name", required=True, help="Shown in the top bar, the tab title and the no-access page")
     ap.add_argument("--contact", required=True, help="Email that people write to for access")
-    ap.add_argument("--tag-en", default="C2 internal")
-    ap.add_argument("--tag-fr", default="C2 interne")
+    ap.add_argument("--tag-en", default="Internal")
+    ap.add_argument("--tag-fr", default="Interne")
     ap.add_argument("--team-en", default="the project team")
     ap.add_argument("--team-fr", default="l'équipe projet")
-    ap.add_argument("--footer", default="Devoteam")
+    ap.add_argument("--footer", default="Project team")
     a = ap.parse_args(argv)
 
     dest: Path = a.dest.resolve()

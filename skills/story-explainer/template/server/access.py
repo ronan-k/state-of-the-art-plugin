@@ -1,11 +1,11 @@
 """Who is looking: the identity IAP signed, checked against the named viewers.
 
-The site sits behind IAP, which only lets Devoteam accounts through. This is the
+The site sits behind IAP, which only lets accounts of the organisation domain through. This is the
 second lock: the named list. The identity comes ONLY from IAP's signed header
 (X-Goog-IAP-JWT-Assertion), verified against Google's IAP keys and this service's
 audience. It never comes from an unsigned header or a query parameter.
 
-A Devoteam account that is not on the list gets a friendly "no access" page, so
+An account of that domain that is not on the list gets a friendly "no access" page, so
 we keep the email (to show "signed in as") even when access is refused.
 """
 
