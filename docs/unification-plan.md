@@ -1,0 +1,42 @@
+# Unification plan: one plugin, MECE
+
+Goal: absorb the useful workflow, review and authoring skills from widely used public skill packs into this plugin, rewritten in our own words (rule 2.2), with no mention of origins in any skill. One question per skill; extend an existing skill when the question is the same (rule 1.5).
+
+Licence rule (decided 2026-12-19): pure rewrite everywhere, no copied text or scripts, so no third-party notice is needed. Proprietary office-document skills are rebuilt from the file formats themselves, never from their text.
+
+## Target map
+
+| Skill | Status | Notes |
+|---|---|---|
+| `brainstorm` | written (to verify) | what to build, approved description sized to the work |
+| `plan` | written (to verify) | decisions an implementer cannot make alone |
+| `execute-plan` | wave 1 | inline vs fresh agent per task with review between tasks |
+| `debug` | wave 1 | root cause before fix, reproduce, one hypothesis at a time |
+| `test-first` | wave 1 | red, green, refactor; tests that pin behaviour |
+| `verify-before-done` | wave 1 | evidence before any "done" claim; boundary with `agent-harness` |
+| `review-diff` | wave 1 | review a diff or PR by risk lens |
+| `address-review-feedback` | wave 1 | judge feedback before applying, close threads |
+| `commit-and-pr` | wave 1 | commit message, PR body, branch integration choices |
+| `capture-learning` | wave 1 | lesson into its cheapest durable form (test, lint, standard, note) |
+| `lfg` | wave 1 | end-to-end autonomous chain to an open PR |
+| `workflow-map` | wave 1 | router: which skill next on the loop |
+| `ideate` | wave 2 | many grounded ideas, then filter |
+| `prototype` | wave 2 | throwaway build to learn; competing builds compared |
+| `handoff` | wave 2 | continue work in another session or agent |
+| `session-retro` | wave 2 | why a session went wrong, fix the environment |
+| `explain` | wave 2 | how and why code has its shape, in plain words |
+| `plain-writing` | wave 2 | prose with no AI tells |
+| `optimize-metric` | wave 2 | measured improvement loop (fills domain 12) |
+| `write-skill` | wave 2 | author and test skills (fills domain 14) |
+| `product-strategy` | wave 3 | strategy doc and roadmap (fills domain 1) |
+| office documents | wave 3 | docx, xlsx, pptx, pdf from the formats |
+| `challenge-audit` | extend, wave 2 | add document-review lenses and adoption verdict mode |
+| `parallel-agents` | extend, wave 2 | add dispatching independent tasks, worktrees |
+| `e2e-testing` | extend, wave 2 | run tests affected by the current branch |
+| `persona-testing` | extend, wave 2 | diff-scoped exploratory QA with fixes |
+
+Not absorbed (tool-specific, or covered by Claude Code built-ins): setup and help for a specific plugin runtime, publishing to a specific doc app, feedback sweeps of specific services, product pulse reports, recording analysis, corpus retuning, scheduled autonomous mode, launch copy, live polish, code simplification (built-in `simplify`), PR babysitting (built-in `steward`), the meta skill that forces skill use.
+
+## After all waves
+
+README: rewrite rule 1.7 (workflow packs no longer count as external coverage), update the domain map, index, skills table and badge count, changelog line per wave, bump plugin version.
