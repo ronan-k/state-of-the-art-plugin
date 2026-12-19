@@ -285,7 +285,8 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
         font: var(--vg-btn-weight, 650) var(--vg-text-lg) / 1 var(--vg-btn-font, var(--vg-font-sans)); text-transform: var(--vg-btn-transform, none);
         letter-spacing: var(--vg-btn-tracking, 0); opacity: 0; transform: translateY(24px); }
       .hold:focus-visible { outline: 3px solid var(--vg-costly); outline-offset: 3px; }
-      .hold .fill { position: absolute; inset: 0; background: var(--vg-costly); transform: scaleX(0); transform-origin: left; }
+      .hold .fill { position: absolute; inset: 0; background: var(--vg-costly); clip-path: inset(0 100% 0 0); display: grid; place-items: center; color: var(--vg-on-costly, #fff); }
+      .hold .fill .lbl { position: static; }
       .hold .lbl { position: relative; display: grid; justify-items: center; gap: 5px; }
       .hold .lbl b { display: inline-flex; align-items: center; gap: 8px; font-weight: inherit; }
       .hold .lbl small { font: 500 var(--vg-text-xs) / 1 var(--vg-font-sans); opacity: 0.8; text-transform: none; letter-spacing: 0; }
@@ -523,8 +524,8 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
               </li>`)}</ol>
             <div class="dock">
               <button class="hold" type="button" data-hold aria-label="Hold to ${w.verb} ${money(w.amount)}, or say yes">
-                <i class="fill"></i>
                 <span class="lbl"><b>${raw(icon('hand', 18))} Hold to ${w.verb} ${money(w.amount)}</b><small>or just say “yes”</small></span>
+                <i class="fill" aria-hidden="true"><span class="lbl"><b>${raw(icon('hand', 18))} Hold to ${w.verb} ${money(w.amount)}</b><small>or just say “yes”</small></span></i>
                 <span class="lbl done"><b>${raw(icon('check', 18))} <span data-approved>Approved</span></b><small>${w.card}</small></span>
               </button>
               <div class="receipt" role="status">
@@ -787,7 +788,7 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
       this.$$('.orb .ring').forEach((r) => r.getAnimations().forEach((a) => a.cancel()));
       this._group();
       this.$('[data-approved]').textContent = how === 'voice' ? 'Approved by voice' : 'Approved';
-      this._a(hold.querySelector('.lbl:not(.done)'), [{ opacity: 1 }, { opacity: 0 }], { duration: dur2 });
+      hold.querySelectorAll('.lbl:not(.done)').forEach((l) => this._a(l, [{ opacity: 1 }, { opacity: 0 }], { duration: dur2 }));
       this._a(hold.querySelector('.lbl.done'), [{ opacity: 0, transform: 'scale(0.7)' }, { opacity: 1, transform: 'none' }], { duration: dur3, easing: this._t.spring });
       this._a(hold, landingFrames(p.squash * 0.5), { duration: dur3 + 100, composite: 'add' });
       this._a(card('pay').querySelector('.lock'), [{ opacity: 1 }, { opacity: 0, transform: 'scale(0.8)' }], { duration: dur2 });
@@ -855,7 +856,7 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
       this._condense(toks, tl.words);
       await this._wait(tl.total + 260, run);
       this._mode('wait');
-      const f = this._a(this.$('.hold .fill'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 620, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' });
+      const f = this._a(this.$('.hold .fill'), [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: 620, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' });
       await f.finished;
       return 'voice';
     }
@@ -872,7 +873,7 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
             if (done || this._run !== run) return;
             this._holding = true;
             if (this._m === 'wait' || this._m === 'idle') this._mode('wait');
-            anim = this._a(this.$('.hold .fill'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1100, easing: 'linear' });
+            anim = this._a(this.$('.hold .fill'), [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: 1100, easing: 'linear' });
             this._a(this.$('[data-hold]'), [{ transform: 'scale(1)' }, { transform: 'scale(0.97)' }], { duration: 1100, easing: 'ease-out', composite: 'add' });
             const mine = anim;
             mine.finished.then(() => { if (this._holding && anim === mine && mine.playbackRate > 0) finish('hand'); }).catch(() => {});

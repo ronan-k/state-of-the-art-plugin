@@ -183,7 +183,7 @@ export class VgKineticScene extends VgElement {
        split-flap numbers, a luggage-tag sticker, a passport visa stamp. */
     .stage[data-world="atlas"] {
       background: radial-gradient(circle, color-mix(in srgb, var(--vg-fg) 10%, transparent) 0 1.3px, transparent 1.8px) 0 0 / 18px 18px, var(--vg-bg); }
-    [data-world="atlas"] .utterance { letter-spacing: 0.01em; line-height: 1.32; text-transform: uppercase; max-width: 17ch; font-size: clamp(28px, 6cqi, 76px); }
+    [data-world="atlas"] .utterance { letter-spacing: 0.01em; line-height: 1.32; text-transform: uppercase; max-width: 21ch; font-size: clamp(28px, 5.4cqi, 70px); }
     [data-world="atlas"] .tok .mark { height: 0.07em; bottom: 0.06em; border-radius: 0; background: repeating-linear-gradient(90deg, var(--vg-ink) 0 0.42em, transparent 0.42em 0.62em); }
     [data-world="atlas"] .brandbar { margin: calc(var(--vg-s-4) * -1) calc(var(--vg-s-5) * -1) 0; padding: 12px var(--vg-s-5); background: var(--vg-flap); color: var(--vg-signal); }
     [data-world="atlas"] .brandbar b { color: #fff; letter-spacing: 0.1em; }
