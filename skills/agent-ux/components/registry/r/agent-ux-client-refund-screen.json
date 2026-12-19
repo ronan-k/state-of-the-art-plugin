@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-ux-client-refund-screen",
+  "type": "registry:block",
+  "title": "Client refund screen",
+  "description": "What an end customer sees when an agent refunds for them, in a phone frame: a plain-language permission question, then the receipt they keep.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://agent-ux.example/registry/r/agent-ux-phone.json",
+    "https://agent-ux.example/registry/r/agent-ux-permission-ask.json",
+    "https://agent-ux.example/registry/r/agent-ux-customer-receipt.json"
+  ],
+  "files": [
+    {
+      "path": "registry/react/client-refund-screen.tsx",
+      "content": "\"use client\";\n// Block: what the end customer sees when an agent acts for them, inside a phone frame:\n// a plain-language question first, then the receipt they keep. UNTESTED in a React app (see registry/README.md).\nimport { VgPhone } from \"./phone\";\nimport { VgPermissionAsk } from \"./permission-ask\";\nimport { VgCustomerReceipt } from \"./customer-receipt\";\nimport type { VgBrand } from \"./ux-react\";\n\nexport interface ClientRefundScreenProps {\n  brand?: VgBrand;\n  amount: number;\n  currency?: string;\n  method: string;\n  /** \"asking\" shows the question; \"done\" shows the receipt. */\n  stage: \"asking\" | \"done\";\n  reference?: string;\n  undoUntil?: number;\n  onApprove: () => void;\n  onDecline: () => void;\n  onUndo: () => void;\n}\n\nexport function ClientRefundScreen(p: ClientRefundScreenProps) {\n  return (\n    <VgPhone brand={p.brand ?? \"base\"} label=\"Refund request\">\n      {p.stage === \"asking\" ? (\n        <VgPermissionAsk\n          heading=\"Refund your order?\"\n          amount={p.amount}\n          currency={p.currency}\n          what=\"We send the money back to the card you paid with\"\n          to={p.method}\n          undo=\"You can undo it for 30 minutes\"\n          onApprove={p.onApprove}\n          onDecline={p.onDecline}\n        />\n      ) : (\n        <VgCustomerReceipt\n          heading=\"Refund sent\"\n          amount={p.amount}\n          currency={p.currency}\n          reference={p.reference}\n          method={p.method}\n          undoUntil={p.undoUntil}\n          onUndo={p.onUndo}\n        />\n      )}\n    </VgPhone>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-ux/client-refund-screen.tsx"
+    }
+  ]
+}

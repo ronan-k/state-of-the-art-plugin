@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client screens: what the customer sees</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../themes/scoped.css">
+<style>
+  :root {
+    --stage: #0f0f12; --on-stage: #f4f3ef; --on-stage-2: #a3a29c; --on-stage-3: #77766f; --rule: #2a2a2f;
+    --signal: #8d9bff;
+    --display: "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "SF Mono", ui-monospace, Menlo, monospace;
+    --pad: clamp(20px, 4vw, 64px);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--stage); }
+  body { margin: 0; overflow-x: hidden; background: var(--stage); color: var(--on-stage); font: 17px/1.5 system-ui, -apple-system, "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--signal); }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+  .label { font: 500 11.5px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-stage-2); margin: 0; }
+
+  header.grid { padding-top: clamp(40px, 7vw, 112px); padding-bottom: clamp(48px, 7vw, 120px); row-gap: 28px; align-items: end; }
+  header .top { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--rule); padding-top: 14px; }
+  h1 {
+    grid-column: 1 / span 9; margin: 0;
+    font: 800 clamp(44px, 7.4vw, 116px)/0.92 var(--display); letter-spacing: -0.035em; text-wrap: balance;
+  }
+  h1 em { font-style: normal; color: var(--on-stage-3); }
+  header .lede { grid-column: 1 / span 5; margin: 0; color: var(--on-stage-2); max-width: 34em; }
+  header .legend { grid-column: 8 / span 5; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0; align-self: end; }
+  header .legend dt { font: 500 11.5px/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-stage-3); }
+  header .legend dd { margin: 0; font-size: 15px; color: var(--on-stage-2); }
+
+  .row { padding-bottom: clamp(64px, 8vw, 128px); align-items: start; }
+  figure { margin: 0; display: grid; justify-items: start; gap: 22px; grid-column: span 4; }
+  figure .ph { width: 100%; display: flex; justify-content: center; }
+  figcaption { width: 100%; max-width: 344px; justify-self: center; display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 12px; }
+  figcaption p:last-child { margin: 0; font-size: 15px; line-height: 1.45; color: var(--on-stage-2); text-wrap: pretty; }
+  figcaption .label b { color: var(--on-stage); font-weight: 600; }
+
+  .statement { margin: 0; align-self: center; }
+  .statement h2 { margin: 0 0 18px; font: 800 clamp(36px, 4.6vw, 72px)/0.95 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
+  .statement h2 span { color: var(--on-stage-3); }
+  .statement p:not(.label) { margin: 0; color: var(--on-stage-2); max-width: 30em; }
+  .statement .label { margin-bottom: 18px; }
+
+  footer.grid { border-top: 1px solid var(--rule); padding-top: 18px; padding-bottom: 48px; }
+  footer p { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  /* Enter once, as each object scrolls in */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 480ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  /* Headless captures (tools/shot.sh) or ?still: the final frame of every entrance, no transitions */
+  .still .reveal { opacity: 1; transform: none; transition: none; }
+  .still vg-phone { --vg-dur-1: 0ms; --vg-dur-2: 0ms; --vg-dur-3: 0ms; --vg-spring-snappy-dur: 0ms; --vg-spring-gentle-dur: 0ms; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 1100px) {
+    figure { grid-column: span 6 !important; margin-top: 0 !important; }
+    .row > .statement { grid-column: 1 / -1 !important; margin-bottom: 48px; }
+    h1 { grid-column: 1 / -1; }
+    header .lede { grid-column: 1 / -1; }
+    header .legend { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    .grid { column-gap: 0; }
+    h1 { font-size: clamp(36px, 11.5vw, 64px); }
+    header .top { flex-wrap: wrap; }
+    header .legend { grid-template-columns: 64px 1fr; }
+    .statement h2 { font-size: clamp(32px, 10vw, 48px); }
+    figure { grid-column: 1 / -1 !important; margin-bottom: 56px; }
+    .row { padding-bottom: 8px; }
+    figure .ph { justify-content: flex-start; }
+    figcaption { justify-self: start; }
+  }
+</style>
+</head>
+<body>
+<header class="grid">
+  <div class="top"><p class="label">Client kit</p><p class="label">11 screens · 6 brands · 2026</p></div>
+  <h1>What the customer sees <em>when an assistant acts for them.</em></h1>
+  <p class="lede">Your words become actions you can watch, stop and take back. On the phone in the customer's hand that means one thing per screen: what will happen, a question before anything costs, and proof afterwards.</p>
+  <dl class="legend">
+    <dt>Ask</dt><dd>Nothing costly happens without a yes.</dd>
+    <dt>Show</dt><dd>Every action leaves a receipt.</dd>
+    <dt>Undo</dt><dd>Offered for as long as it still works.</dd>
+    <dt>Doubt</dt><dd>The assistant says when it is not sure.</dd>
+  </dl>
+</header>
+
+<main id="stage"></main>
+
+<footer class="grid">
+  <p class="label"><span>Client kit · dependency-free web components</span><span>Brands are fictional</span></p>
+</footer>
+
+<script type="module">
+  import { screens } from './screens.js';
+  import './phone.js';
+  import { brandInfo } from '../themes/brand.js';
+
+  // Hand-placed composition: column start and a vertical offset per object (desktop only).
+  const LAYOUT = [
+    [{ s: 0, col: 1, mt: 0 }, { s: 1, col: 5, mt: 180 }, { s: 2, col: 9, mt: 60 }],
+    [{ s: 3, col: 2, mt: 0 }, { text: 1, col: 6, span: 3, mt: 300 }, { s: 4, col: 9, mt: 120 }],
+    [{ s: 5, col: 1, mt: 140 }, { s: 6, col: 5, mt: 0 }, { text: 0, col: 9, span: 4, mt: 320 }],
+    [{ s: 7, col: 1, mt: 0 }, { s: 8, col: 5, mt: 180 }, { s: 9, col: 9, mt: 60 }],
+    [{ text: 2, col: 1, span: 6, mt: 200 }, { s: 10, col: 8, mt: 0 }],
+  ];
+  const TEXT = [
+    { label: 'Principle 01', h: 'Nothing costly <span>without a yes.</span>', p: 'The assistant can look things up and fill things in on its own. The moment money moves or something cannot be taken back, it stops and asks, in plain words.' },
+    { label: 'Principle 02', h: 'Proof, <span>then undo.</span>', p: 'Every action is written down as a sentence a person would say, with a receipt behind it.' },
+    { label: 'Principle 03', h: 'Not sure? <span>It says so.</span>', p: 'When a request could mean two things, the assistant shows what it understood and lets the customer choose, or hands over to a person who already knows the story.' },
+  ];
+
+  if (/HeadlessChrome/.test(navigator.userAgent) || new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');
+  const stage = document.getElementById('stage');
+  const live = new Map();
+  const pad = (n) => String(n).padStart(2, '0');
+
+  function fitScale() {
+    const w = window.innerWidth;
+    if (w <= 720) return Math.min(0.86, (w - 40) / 410);
+    if (w <= 1100) return Math.min(0.8, ((w - 80) / 2 - 24) / 410);
+    return Math.min(0.84, ((Math.min(w, 1440) - 128 - 11 * 24) / 12 * 4 + 3 * 24) / 410);
+  }
+
+  for (const row of LAYOUT) {
+    const r = document.createElement('section');
+    r.className = 'grid row';
+    for (const item of row) {
+      if (item.text != null) {
+        const t = TEXT[item.text];
+        const d = document.createElement('div');
+        d.className = 'statement reveal';
+        d.style.gridColumn = `${item.col} / span ${item.span}`;
+        if (item.mt) d.style.marginTop = item.mt + 'px';
+        d.innerHTML = `<p class="label">${t.label}</p><h2>${t.h}</h2><p>${t.p}</p>`;
+        r.append(d);
+        continue;
+      }
+      const sc = screens[item.s];
+      const fig = document.createElement('figure');
+      fig.className = 'reveal';
+      fig.style.gridColumn = `${item.col} / span 4`;
+      fig.style.marginTop = item.mt + 'px';
+      const ph = document.createElement('div');
+      ph.className = 'ph';
+      const phone = document.createElement('vg-phone');
+      phone.brand = sc.brand; phone.theme = sc.theme; phone.time = sc.time;
+      phone.label = `${brandInfo(sc.brand).name} app: ${sc.title}`;
+      ph.append(phone);
+      const cap = document.createElement('figcaption');
+      cap.innerHTML = `<p class="label">Fig. ${pad(item.s + 1)} · <b>${sc.title}</b> · ${brandInfo(sc.brand).name} · ${sc.theme}</p><p></p>`;
+      cap.lastChild.textContent = sc.caption;
+      fig.append(ph, cap);
+      fig.dataset.screen = item.s;
+      r.append(fig);
+    }
+    stage.append(r);
+  }
+
+  const phones = () => document.querySelectorAll('vg-phone');
+  const applyScale = () => { const s = fitScale(); phones().forEach((p) => { p.scale = s; }); };
+  applyScale();
+  addEventListener('resize', applyScale);
+
+  // Objects enter once; a screen's live demo starts each time its phone comes into view.
+  function show(fig) {
+    const i = Number(fig.dataset.screen);
+    fig.classList.add('in');
+    if (Number.isFinite(i) && !live.has(i)) {
+      const phone = fig.querySelector('vg-phone');
+      live.set(i, screens[i].render(phone) || null);
+    }
+  }
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const fig = e.target;
+      const i = Number(fig.dataset.screen);
+      if (e.isIntersecting) show(fig);
+      else if (Number.isFinite(i) && live.has(i) && e.intersectionRatio === 0) {
+        live.get(i)?.stop?.();
+        live.delete(i);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: [0, 0.15] });
+  document.querySelectorAll('.reveal').forEach((n) => io.observe(n));
+  // First pass without waiting for the observer: whatever is already on screen shows at once.
+  setTimeout(() => document.querySelectorAll('.reveal').forEach((n) => { if (n.getBoundingClientRect().top < innerHeight) show(n); }), 0);
+</script>
+</body>
+</html>

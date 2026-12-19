@@ -1,0 +1,87 @@
+/* Brand board layout. Tokens only, and no selector names a brand: what differs from one
+   brand to the next comes from themes/<id>.css. */
+*, *::before, *::after { box-sizing: border-box; }
+.bd { min-height: 100vh; }
+
+.bd-top {
+  display: flex; align-items: center; gap: var(--vg-s-5) var(--vg-s-6); flex-wrap: wrap;
+  padding: var(--vg-s-5) var(--vg-s-8);
+  background: var(--vg-surface); border-bottom: var(--vg-border);
+}
+.bd-lockup { display: inline-flex; align-items: center; gap: var(--vg-s-4); color: var(--vg-fg); text-decoration: none; }
+.bd-lockup:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 3px; }
+.bd-mark { display: grid; color: var(--vg-ink); }
+.bd-mark svg { width: 28px; height: 28px; display: block; }
+.bd-name {
+  font: var(--vg-heading-weight, 650) var(--vg-text-xl) / 1 var(--vg-font-display);
+  letter-spacing: var(--vg-heading-tracking, -0.01em); text-transform: var(--vg-heading-transform, none);
+}
+.bd-desk {
+  font-family: var(--vg-caps-font, inherit);
+  font-size: var(--vg-text-2xs); font-weight: var(--vg-caps-weight, 600); letter-spacing: var(--vg-tracking-caps);
+  text-transform: var(--vg-caps-transform, uppercase); color: var(--vg-fg-3);
+  padding-left: var(--vg-s-6); border-left: var(--vg-border);
+}
+.bd-badge { margin-left: auto; }
+
+.bd-grid {
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: var(--vg-s-8); align-items: start;
+  max-width: 1180px; margin: 0 auto; padding: var(--vg-s-8) var(--vg-s-8) var(--vg-s-9);
+}
+.bd-case, .bd-side { display: grid; gap: var(--vg-s-6); min-width: 0; align-content: start; }
+
+.bd-kicker {
+  margin: 0; font-family: var(--vg-caps-font, inherit);
+  font-size: var(--vg-text-2xs); font-weight: var(--vg-caps-weight, 600); letter-spacing: var(--vg-tracking-caps);
+  text-transform: var(--vg-caps-transform, uppercase); color: var(--vg-fg-3);
+}
+.bd-title {
+  margin: calc(var(--vg-s-4) * -1) 0 0; max-width: 18ch; text-wrap: balance;
+  font: var(--vg-heading-weight, 650) var(--vg-text-2xl) / var(--vg-leading-tight) var(--vg-font-display);
+  letter-spacing: var(--vg-heading-tracking, -0.015em); text-transform: var(--vg-heading-transform, none);
+  text-shadow: var(--vg-heading-shadow, none);
+}
+.bd-lede { margin: calc(var(--vg-s-3) * -1) 0 var(--vg-s-3); max-width: 58ch; font-size: var(--vg-text-lg); color: var(--vg-fg-2); }
+.bd-h {
+  margin: var(--vg-s-4) 0 calc(var(--vg-s-3) * -1);
+  font: var(--vg-heading-weight, 650) var(--vg-text-lg) / var(--vg-leading-tight) var(--vg-font-display);
+  letter-spacing: var(--vg-heading-tracking, normal); text-transform: var(--vg-heading-transform, none);
+}
+.bd-stack { display: grid; gap: var(--vg-s-4); }
+
+/* Page-owned panels. Components bring their own frame; --vg-raise-filter lets a brand give
+   those frames the same lift from outside (a filter on the host follows the frame's outline). */
+.bd-panel {
+  display: block; min-width: 0; padding: var(--vg-s-6);
+  background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius);
+  box-shadow: var(--vg-shadow-raised, none);
+}
+.bd-raise { filter: var(--vg-raise-filter, none); }
+.bd-motion { grid-column: 1 / -1; }
+
+.bd-foot {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--vg-s-3) var(--vg-s-7);
+  max-width: 1180px; margin: 0 auto; padding: 0 var(--vg-s-8) var(--vg-s-8);
+  font-size: var(--vg-text-xs); color: var(--vg-fg-3);
+}
+.bd-foot nav { display: flex; flex-wrap: wrap; gap: var(--vg-s-2) var(--vg-s-5); }
+.bd-foot a { color: var(--vg-fg-2); text-underline-offset: 3px; }
+.bd-foot a[aria-current] { color: var(--vg-ink); font-weight: 600; text-decoration: none; }
+.bd-foot a:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }
+
+/* Embedded in docs/themes.html: no footer; the motion strip can stand alone. */
+:root[data-embed] .bd-foot { display: none; }
+:root[data-embed] .bd { min-height: 0; }
+:root[data-part="motion"] .bd-top, :root[data-part="motion"] .bd-case, :root[data-part="motion"] .bd-side, :root[data-part="motion"] .bd-foot { display: none; }
+:root[data-part="motion"] .bd-grid { padding: var(--vg-s-5); max-width: none; display: block; }
+:root[data-part="motion"] .bd { min-height: 0; }
+:root[data-part="motion"] .bd-motion { box-shadow: none; }
+:root[data-part="screen"] .bd-motion { display: none; }
+
+@media (max-width: 860px) {
+  .bd-grid { grid-template-columns: minmax(0, 1fr); padding: var(--vg-s-6) var(--vg-s-5) var(--vg-s-8); gap: var(--vg-s-6); }
+  .bd-top { padding: var(--vg-s-5); }
+  .bd-desk { display: none; }
+  .bd-foot { padding: 0 var(--vg-s-5) var(--vg-s-7); }
+}

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Motion: browser checks</title>
+<!-- Open in a browser with motion enabled: each line is one behaviour checked on the real components
+     (interruption, ghosts after rapid add/remove, reduced motion, cleanup). Results also go to the console. -->
+<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="motion.css">
+<style>body { margin: 20px; font: 14px system-ui; } [hidden] { display: none !important; } .box { height: 120px; overflow: auto; } .tall { height: 90px; }</style>
+</head>
+<body>
+<button id="c-btn" aria-controls="c1">Toggle</button>
+<vg-collapse id="c1"><p style="margin:0;padding:20px">Inside <a href="#x" id="c-link">link</a></p></vg-collapse>
+
+<button id="s-btn"><vg-swap id="s1" value="a"><span data-value="a">Save reply to Camille</span><span data-value="b">Saved</span></vg-swap></button>
+
+<p><vg-number id="n1" value="1284.5" format="currency" currency="EUR" locale="en-IE"></vg-number></p>
+
+<vg-presence-list id="p1"><div class="it" data-k="1">one</div><div class="it" data-k="2">two</div><div class="it" data-k="3">three</div></vg-presence-list>
+
+<vg-stream-text id="t1"></vg-stream-text>
+
+<div class="box" id="rbox">
+  <vg-reveal id="r1"><div class="tall">r1</div></vg-reveal>
+  <vg-reveal id="r2"><div class="tall">r2</div></vg-reveal>
+  <vg-reveal id="r3"><div class="tall">r3</div></vg-reveal>
+  <vg-reveal id="r4"><div class="tall">r4</div></vg-reveal>
+</div>
+
+<div id="vt-a" style="width:200px;height:30px;background:#ccc">row</div>
+<div id="vt-b" hidden style="width:400px;height:120px;background:#ccc">panel</div>
+
+<vg-motion-lab id="lab"></vg-motion-lab>
+
+<script type="module">
+import * as M from './index.js';
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
+let fails = 0;
+const report = document.createElement('pre');
+report.setAttribute('aria-live', 'polite');
+document.body.prepend(report);
+const ok = (cond, msg) => {
+  report.textContent += (cond ? 'ok    ' : 'FAIL  ') + msg + '\n';
+  if (cond) console.log('PROBE ok   ' + msg); else { fails++; console.error('PROBE FAIL ' + msg); }
+};
+const $ = (id) => document.getElementById(id);
+
+try {
+  await customElements.whenDefined('vg-motion-lab');
+  await wait(50);
+  const root = document.documentElement;
+  const cs = () => getComputedStyle(root);
+
+  // platform
+  console.log('PROBE info linear()=' + M.supports.linear + ' viewTransitions=' + M.supports.viewTransitions + ' startingStyle=' + M.supports.startingStyle + ' scrollTimeline=' + M.supports.scrollTimeline);
+  ok(cs().getPropertyValue('--vg-spring-snappy').trim().startsWith(M.supports.linear ? 'linear(' : 'cubic-bezier('), 'spring token resolves through @supports');
+  ok(M.motionOff() === false, 'motion is on by default in this run');
+
+  // collapse
+  const c1 = $('c1'); const clip = c1.shadowRoot.querySelector('.clip');
+  ok(clip.hasAttribute('inert') && getComputedStyle(clip).visibility === 'hidden', 'collapse closed: inert and visibility hidden');
+  ok($('c-btn').getAttribute('aria-expanded') === 'false', 'collapse sets aria-expanded=false on its controller');
+  ok(c1.getBoundingClientRect().height === 0, 'collapse closed: zero height');
+  $('c-btn').click(); await frame(); await frame();
+  ok(c1.open && $('c-btn').getAttribute('aria-expanded') === 'true' && !clip.hasAttribute('inert'), 'collapse opens from a button with aria-controls');
+  await wait(60);
+  const mid = c1.getBoundingClientRect().height;
+  ok(mid > 0 && mid < 58, 'collapse is mid-way at 60 ms (height ' + mid.toFixed(1) + ')');
+  $('c-btn').click(); await frame(); await frame();
+  const back = c1.getBoundingClientRect().height;
+  ok(!c1.open && back <= mid + 1, 'collapse interrupted mid-way turns around from where it is (' + back.toFixed(1) + ')');
+  await wait(400);
+  ok(c1.getBoundingClientRect().height === 0 && getComputedStyle(clip).visibility === 'hidden', 'collapse closed again and hidden');
+  c1.addEventListener('vg-toggle', (e) => e.preventDefault(), { once: true });
+  $('c-btn').click(); await frame();
+  ok(!c1.open, 'vg-toggle preventDefault keeps it closed');
+  $('c-btn').click(); await wait(400);
+  ok(c1.getBoundingClientRect().height > 50, 'collapse fully open: ' + c1.getBoundingClientRect().height);
+
+  // swap
+  const s1 = $('s1'); const w0 = s1.getBoundingClientRect().width;
+  const [sa, sb] = s1.children;
+  ok(Math.abs(w0 - sa.getBoundingClientRect().width) < 1, 'swap reserves the widest state (' + w0.toFixed(1) + ')');
+  ok(getComputedStyle(sb).visibility === 'hidden', 'swap: inactive state is hidden from AT');
+  s1.value = 'b'; await frame(); await frame();
+  ok(sb.hasAttribute('data-active') && sa.hasAttribute('data-leaving'), 'swap: new state active, old one leaving');
+  await wait(400);
+  ok(!sa.hasAttribute('data-leaving') && getComputedStyle(sa).visibility === 'hidden' && getComputedStyle(sb).opacity === '1', 'swap settled');
+  ok(Math.abs(s1.getBoundingClientRect().width - w0) < 0.5, 'swap: box width unchanged');
+
+  // number
+  const n1 = $('n1'); const sr = () => n1.shadowRoot.querySelector('.sr-only').textContent; const viz = n1.shadowRoot.querySelector('.viz');
+  ok(sr() === '€1,284.50' && viz.textContent === '€1,284.50' && viz.getAttribute('aria-hidden') === 'true', 'number: text for AT and aria-hidden digits');
+  n1.value = 1368.5; await Promise.resolve(); await Promise.resolve();
+  ok(sr() === '€1,368.50', 'number: AT text is final in the same task');
+  await wait(40);
+  ok(viz.querySelectorAll('.col').length === 3 && viz.querySelectorAll('.out').length === 3, 'number: the three changed digits are rolling at 40 ms');
+  const t0 = performance.now();
+  await Promise.all(n1._anims.map((a) => a.finished));
+  ok(performance.now() - t0 < 320, 'number: roll finished within 320 ms of the change');
+  await frame();
+  ok(viz.querySelectorAll('.out').length === 0 && viz.textContent === '€1,368.50', 'number: outgoing digits removed');
+  for (const v of [1400, 1200, 99.5, 100.5, 12345.67]) { n1.value = v; await wait(15); }
+  await wait(450);
+  ok(sr() === '€12,345.67' && viz.textContent === '€12,345.67' && !viz.querySelector('.out'), 'number: rapid changes end on the last value, no leftovers');
+
+  // presence list
+  const p1 = $('p1'); const kids = () => [...p1.children].map((c) => c.dataset.k).join(',');
+  const first = p1.children[0];
+  first.remove(); await Promise.resolve(); await frame();
+  ok(first.parentNode === p1 && first.hasAttribute('data-vg-exiting') && first.inert && first.getAttribute('aria-hidden') === 'true', 'list: removed child plays an exit, inert and hidden from AT');
+  ok(p1.items.length === 2, 'list.items excludes the leaving child');
+  ok(p1.children[1].getAnimations().length > 0 || p1.children[2].getAnimations().length > 0, 'list: siblings FLIP');
+  await wait(300);
+  ok(first.parentNode === null && kids() === '2,3' && first.getAttribute('style') === null && !first.inert && !first.hasAttribute('aria-hidden'), 'list: exit ended, node gone and restored');
+  const mk = (k) => { const d = document.createElement('div'); d.className = 'it'; d.dataset.k = k; d.textContent = k; return d; };
+  const n4 = mk('4'); p1.prepend(n4); await Promise.resolve(); await frame();
+  ok(n4.getAnimations().length === 1, 'list: added child enters');
+  // reorder
+  p1.append(p1.children[0]); await Promise.resolve(); await frame();
+  ok(kids() === '2,3,4' && [...p1.children].some((c) => c.getAnimations().length > 0) && !p1.querySelector('[data-vg-exiting]'), 'list: reorder is a move, not an exit');
+  // re-add during exit
+  const two = p1.children[0]; two.remove(); await Promise.resolve(); await frame();
+  p1.append(two); await Promise.resolve(); await frame();
+  ok(two.parentNode === p1 && !two.hasAttribute('data-vg-exiting') && !two.inert && two.getAttribute('style') === null, 'list: re-added during its exit, it is a member again');
+  await wait(300);
+  ok(two.parentNode === p1 && kids() === '3,4,2', 'list: re-added node stays (' + kids() + ')');
+  // storm
+  const made = [];
+  for (let i = 0; i < 30; i++) {
+    const d = mk('s' + i); made.push(d); p1.prepend(d);
+    if (i % 3 === 0) await wait(7);
+    if (i % 2 === 1) made[i - 1].remove();
+    if (i % 5 === 0 && p1.items.length > 2) p1.append(p1.items[0]);
+  }
+  await wait(700);
+  ok(p1.children.length === 3 + 15 && !p1.querySelector('[data-vg-exiting]') && !p1.querySelector('[inert]') && ![...p1.children].some((c) => c.style.position), 'list: 30 rapid adds, 15 removes, moves: ' + p1.children.length + ' children, no ghosts');
+  ok([...p1.children].every((c) => c.getAnimations().length === 0), 'list: nothing still animating');
+  // host removes while leaving
+  const g = p1.children[0]; g.remove(); await Promise.resolve(); await frame();
+  p1.replaceChildren(); await Promise.resolve(); await wait(300);
+  ok(p1.children.length === 0 && g.parentNode === null && g.getAttribute('style') === null, 'list: cleared while a child was leaving, empty and clean');
+
+  // stream text
+  const t1 = $('t1'); const tt = t1.shadowRoot.querySelector('.t');
+  t1.append('Refun'); t1.append('ded <b>order</b>'); t1.append(' #4821\nto  Zoë');
+  ok(tt.childNodes.length === 0, 'stream: nothing written before the frame (batched)');
+  await frame(); await frame();
+  ok(tt.textContent === 'Refunded <b>order</b> #4821\nto  Zoë' && !tt.querySelector('b'), 'stream: text exact, markup not parsed');
+  ok(tt.querySelectorAll('.w').length === 5 && t1.getAttribute('aria-busy') === 'true', 'stream: one span per word in the batch (' + tt.querySelectorAll('.w').length + ')');
+  const firstSpan = tt.querySelector('.w');
+  await wait(300);
+  t1.append(' now'); await frame(); await frame();
+  ok(!firstSpan.isConnected && tt.querySelectorAll('.w').length === 1, 'stream: finished words folded into text, earlier words not re-created as spans');
+  t1.settled = true; await wait(400);
+  ok(tt.childNodes.length === 1 && tt.firstChild.nodeType === 3 && tt.textContent.endsWith(' now') && !t1.hasAttribute('aria-busy'), 'stream: settled leaves one text node');
+  t1.text = 'Refunded <b>order</b> #4821\nto  Zoë now and more'; await frame(); await frame();
+  ok(tt.textContent.endsWith('and more') && tt.querySelectorAll('.w').length === 0, 'stream: text prop appends the difference; settled text does not animate');
+  t1.text = 'New line'; await frame(); await frame();
+  ok(tt.textContent === 'New line', 'stream: non-continuing text starts over');
+
+  // reveal
+  const r = ['r1', 'r2', 'r3', 'r4'].map($);
+  await wait(100);
+  ok(r[0].revealed && !r[0].hasAttribute('data-armed'), 'reveal: content on screen is left alone');
+  ok(r[2].hasAttribute('data-armed') && r[3].hasAttribute('data-armed') && getComputedStyle(r[3]).opacity === '0', 'reveal: content further down the box is armed');
+  $('rbox').scrollTop = 400; await wait(100);
+  ok(r[3].revealed && !r[3].hasAttribute('data-armed'), 'reveal: revealed when scrolled into view');
+  await wait(500);
+  ok(getComputedStyle(r[3]).opacity === '1' && !r[3].hasAttribute('data-playing'), 'reveal: fully visible, attributes cleaned');
+  $('rbox').scrollTop = 0; await wait(100); $('rbox').scrollTop = 400; await wait(100);
+  ok(!r[3].hasAttribute('data-armed'), 'reveal: does not replay');
+
+  // view transition
+  const a = $('vt-a'); const b = $('vt-b');
+  const t = M.morph(a, () => b, () => { a.hidden = true; b.hidden = false; }, { name: 'probe' });
+  ok(t.animated === M.supports.viewTransitions, 'transition: animated=' + t.animated);
+  await t.ready;
+  ok(a.hidden && !b.hidden, 'transition: update ran');
+  ok(!t.animated || (b.style.viewTransitionName !== '' && root.dataset.vgTransition === 'probe'), 'transition: target named during the transition');
+  await t.finished;
+  ok(a.style.viewTransitionName === '' && b.style.viewTransitionName === '' && !root.dataset.vgTransition, 'transition: names cleaned up after');
+
+  // lab switches
+  const lab = $('lab');
+  M.setMotionSpeed(0.25);
+  ok(cs().getPropertyValue('--vg-dur-2').trim() === '800ms' && cs().getPropertyValue('--vg-spring-snappy-dur').trim() === '908ms', 'slow motion x0.25 scales the tokens on :root');
+  await wait(20);
+  ok(lab.shadowRoot.querySelector('.big').textContent.trim() === '908 ms', 'lab readout follows: ' + lab.shadowRoot.querySelector('.big').textContent.trim());
+  M.setReducedMotion(true);
+  ok(cs().getPropertyValue('--vg-dur-2').trim() === '0ms' && M.motionOff(n1) && M.motionOff(), 'data-reduce-motion zeroes durations, also over the slow-motion override');
+  n1.value = 5; await wait(20);
+  ok(!viz.querySelector('.col') && viz.textContent === '€5.00', 'number under reduced motion: set, not rolled');
+  const z = mk('z'); p1.append(z, mk('y')); await Promise.resolve(); await frame();
+  z.remove(); await Promise.resolve();
+  ok(z.parentNode === null && p1.children.length === 1 && p1.children[0].getAnimations().length === 0, 'list under reduced motion: instant, nothing deferred');
+  t1.reset(); t1.append('plain words'); await frame(); await frame();
+  ok(tt.querySelectorAll('.w').length === 0 && tt.textContent === 'plain words', 'stream under reduced motion: no spans');
+  const t2 = M.transition(() => { b.hidden = true; });
+  ok(t2.animated === false, 'transition under reduced motion: plain call');
+  await t2.finished; ok(b.hidden, 'transition fallback ran the update');
+  M.setReducedMotion(false); M.setMotionSpeed(1);
+  ok(cs().getPropertyValue('--vg-dur-2').trim() === '200ms' && root.style.length === 0, 'switches restored: no inline override left');
+  lab.shadowRoot.querySelector('input[value="playful"]').click(); await wait(30);
+  ok(lab.curve === 'playful' && lab.shadowRoot.querySelector('.note'), 'lab: curve picked with the native radio');
+} catch (e) {
+  fails++;
+  console.error('PROBE FAIL threw: ' + (e && e.stack || e));
+}
+report.textContent += '\n' + (fails ? fails + ' FAILED' : 'All checks passed') + '\n';
+console.log('PROBE done, failures: ' + fails);
+</script>
+</body></html>

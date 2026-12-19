@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en" data-vg-locale="fr-FR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>States · Agent UX components</title>
+<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="docs.css">
+<script type="module" src="docs.js"></script>
+<script type="module" src="../states/index.js"></script>
+<style>
+  /* Page-only styles for the demos (light DOM). Tokens only. */
+  /* Before the modules load, don't flash every slot of a region at once. */
+  vg-async:not(:defined) > [slot]:not([slot="ready"]), vg-confirm:not(:defined), vg-banner:not(:defined) { display: none; }
+  .d-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--vg-s-3);
+    height: var(--vg-control-h); padding: 0 var(--vg-s-5); border: 1px solid var(--vg-line-strong); border-radius: var(--vg-radius);
+    background: var(--vg-surface); color: var(--vg-fg); font: 550 var(--vg-text-sm) / 1 var(--vg-font-sans); white-space: nowrap; cursor: pointer;
+  }
+  .d-btn:hover { background: var(--vg-surface-2); }
+  .d-btn:focus-visible, .d-field:focus-visible, .d-check input:focus-visible, .d-range:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }
+  .d-btn-sm { height: var(--vg-control-h-sm); padding: 0 var(--vg-s-4); font-size: var(--vg-text-xs); }
+  .d-btn-icon { width: var(--vg-control-h-sm); padding: 0; border-color: transparent; background: none; color: var(--vg-fg-2); }
+  .d-btn-danger { color: var(--vg-costly); }
+  .d-field {
+    height: var(--vg-control-h); padding: 0 var(--vg-s-4); border: 1px solid var(--vg-line-strong); border-radius: var(--vg-radius);
+    background: var(--vg-surface); color: var(--vg-fg); font: var(--vg-text-sm) var(--vg-font-sans); min-width: 0;
+  }
+  .d-field-sm { height: var(--vg-control-h-sm); font-size: var(--vg-text-xs); }
+  .d-check { display: inline-flex; align-items: center; gap: var(--vg-s-3); font-size: var(--vg-text-xs); color: var(--vg-fg-2); min-height: 24px; cursor: pointer; }
+  .d-check input { accent-color: var(--vg-ink); width: 14px; height: 14px; margin: 0; }
+  .d-cap { font-size: var(--vg-text-2xs); font-weight: 600; letter-spacing: var(--vg-tracking-caps); text-transform: uppercase; color: var(--vg-fg-3); }
+  .d-hint { font-size: var(--vg-text-xs); color: var(--vg-fg-2); max-width: 70ch; margin: 0; }
+  .d-hint kbd { font: var(--vg-text-2xs) var(--vg-font-mono); padding: 1px 5px; border: var(--vg-border); border-bottom-width: 2px; border-radius: var(--vg-radius-sm); background: var(--vg-surface); }
+
+  /* Dev tooling bar: dashed, like the state switcher, so it never reads as product UI */
+  .d-sim {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-3) var(--vg-s-6);
+    padding: var(--vg-s-3) var(--vg-s-4) var(--vg-s-3) var(--vg-s-5); margin-bottom: var(--vg-s-3);
+    border: 1px dashed var(--vg-line-strong); border-radius: var(--vg-radius); font-size: var(--vg-text-xs); color: var(--vg-fg-2);
+  }
+  .d-sim label { display: inline-flex; align-items: center; gap: var(--vg-s-3); }
+  .d-sim output { font: var(--vg-text-xs) var(--vg-font-mono); min-width: 7ch; color: var(--vg-fg); }
+  .d-range { accent-color: var(--vg-ink); width: 120px; }
+  .d-sim .d-btn { margin-left: auto; }
+
+  /* Variant rows: caption on the left, the thing on the right */
+  .d-spec { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: var(--vg-s-7) var(--vg-s-6); align-items: start; }
+  .d-spec > .d-cap { padding-top: var(--vg-s-2); line-height: var(--vg-leading); }
+  .d-spec > .d-cap small { display: block; margin-top: var(--vg-s-2); font-size: var(--vg-text-xs); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--vg-fg-2); }
+  .d-panel { background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); min-width: 0; }
+  .d-panel-pad { padding: var(--vg-s-6); }
+  .d-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-4); }
+  .d-stack { display: grid; gap: var(--vg-s-5); min-width: 0; }
+  @media (max-width: 720px) { .d-spec { grid-template-columns: minmax(0, 1fr); gap: var(--vg-s-3); } .d-spec > .d-cap:not(:first-child) { margin-top: var(--vg-s-6); } }
+
+  /* The refund requests list */
+  .rq { container-type: inline-size; }
+  .rq-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-4) var(--vg-s-5); padding: var(--vg-s-5) var(--vg-s-6); border-bottom: var(--vg-border); }
+  .rq-title { font: 600 var(--vg-text-lg) / var(--vg-leading-tight) var(--vg-font-display); margin: 0; }
+  .rq-count { font-size: var(--vg-text-xs); color: var(--vg-fg-2); font-variant-numeric: tabular-nums; margin-right: auto; }
+  .rq-filters { display: flex; flex-wrap: wrap; gap: var(--vg-s-3); }
+  .rq-filters .d-field { width: 200px; }
+  .rq-filters select.d-field { width: auto; }
+  .rq-cols, .rq-row { display: grid; grid-template-columns: minmax(0, 2.200fr) 76px minmax(0, 1.400fr) 92px 132px; gap: var(--vg-s-5); align-items: center; padding: 0 var(--vg-s-6); }
+  .rq-cols { height: 32px; border-bottom: var(--vg-border); background: var(--vg-bg); }
+  .rq-cols span:nth-child(4), .rq-amt { text-align: right; }
+  /* Eight whole rows (56px each, rule included): the box ends on a rule, and .rq-more says the list goes on. */
+  .rq-list { list-style: none; margin: 0; padding: 0; max-height: 448px; overflow: auto; overscroll-behavior: contain; }
+  .rq-row { min-height: 56px; border-bottom: var(--vg-border); }
+  .rq-row:last-child { border-bottom: 0; }
+  .rq-who { min-width: 0; display: grid; }
+  .rq-name { font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rq-mail { font-size: var(--vg-text-xs); color: var(--vg-fg-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rq-order { font: var(--vg-text-xs) var(--vg-font-mono); color: var(--vg-fg-2); }
+  .rq-reason { font-size: var(--vg-text-sm); color: var(--vg-fg-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rq-amt { font-variant-numeric: tabular-nums; font-weight: 550; white-space: nowrap; }
+  .rq-acts { display: flex; justify-content: flex-end; align-items: center; gap: var(--vg-s-2); }
+  .rq-partial { padding: var(--vg-s-4) var(--vg-s-6); border-bottom: var(--vg-border); background: var(--vg-fail-soft); }
+  .rq-pad { padding: var(--vg-s-5) var(--vg-s-6); }
+  @container (max-width: 640px) {
+    .rq-cols { display: none; }
+    .rq-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who amt" "meta acts"; gap: var(--vg-s-1) var(--vg-s-5); padding: var(--vg-s-4) var(--vg-s-5); }
+    .rq-who { grid-area: who; } .rq-amt { grid-area: amt; } .rq-acts { grid-area: acts; }
+    .rq-order { grid-area: meta; } .rq-reason { display: none; }
+    .rq-name { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .rq-head { padding: var(--vg-s-5); }
+    .rq-filters, .rq-filters .d-field { width: 100%; }
+    .rq-pad { padding: var(--vg-s-5); }
+  }
+
+  /* A customer record, set like a ledger entry: a name line, then labelled lines of unequal weight. */
+  .rec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--vg-s-1) var(--vg-s-5); padding-bottom: var(--vg-s-4); border-bottom: var(--vg-border); }
+  .rec-name { font-weight: 600; }
+  .rec-sub { font-size: var(--vg-text-xs); color: var(--vg-fg-2); overflow-wrap: anywhere; }
+  .rec-id { font: var(--vg-text-xs) var(--vg-font-mono); color: var(--vg-fg-3); }
+  .rec-facts { display: grid; grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); gap: var(--vg-s-3) var(--vg-s-6); margin: var(--vg-s-4) 0 0; font-size: var(--vg-text-sm); }
+  .rec-facts dt { color: var(--vg-fg-2); }
+  .rec-facts dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .rec-facts dd small { color: var(--vg-fg-2); font-size: inherit; }
+  .rq-more { display: flex; align-items: center; gap: var(--vg-s-3); margin: 0; padding: var(--vg-s-3) var(--vg-s-6); border-top: 2px solid var(--vg-line-strong); font-size: var(--vg-text-xs); color: var(--vg-fg-2); font-variant-numeric: tabular-nums; }
+  .rq-more[hidden] { display: none; }
+  .form-row { display: grid; gap: var(--vg-s-3); max-width: 320px; }
+  .form-row label { font-size: var(--vg-text-sm); font-weight: 550; }
+  .page-frame { min-height: 260px; }
+</style>
+<script>
+  /* No flash of the default brand: the pack and the saved theme are on before the first paint. */
+  (function () { try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    var b = new URLSearchParams(location.search).get('brand') || localStorage.getItem('vg-brand');
+    if (b && /^[a-z][a-z0-9-]*$/.test(b) && b !== 'base') { document.documentElement.dataset.brand = b;
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../themes/' + b + '.css';
+      l.setAttribute('data-vg-brand', b); l.setAttribute('blocking', 'render'); document.head.appendChild(l); } } catch (e) {} })();
+</script>
+</head>
+<body class="vg-page" data-docs>
+<main class="docs-main">
+<header>
+  <p class="docs-kicker">Library</p>
+  <h1>States: everything besides the happy path</h1>
+  <p class="docs-lede">Loading, nothing yet, too much, partly failed, offline, saved, not saved. Each one is a designed state with words, a next step and a spoken announcement, and each can be forced from a toolbar so none ships unseen.</p>
+  <div data-toc></div>
+</header>
+
+<h2>One list, every state</h2>
+<p>A refund desk queue wired to a simulated server. Change the latency, fail the next request, swap the data for 0, 1 or 200 rows, or force any state from the dashed toolbar. Approve and delete use Undo instead of a confirmation.</p>
+
+<vg-specimen name="Async region" tag="vg-async" note="Slots for loading, empty, error, partial and ready. Given a load function it runs the state machine: no skeleton for answers under 150 ms, a skeleton that stays at least 400 ms once shown, the latest request wins, and the result is announced (“Loaded 14 refund requests”).">
+  <div class="rq">
+    <div class="d-sim" data-nocode>
+      <span class="d-cap">Simulated server</span>
+      <label>Data
+        <select id="sim-data" class="d-field d-field-sm">
+          <option value="14">14 requests</option>
+          <option value="0">0 requests</option>
+          <option value="1">1 request</option>
+          <option value="200">200 requests</option>
+          <option value="long">Very long names</option>
+          <option value="partial">11 loaded, 3 failed</option>
+        </select>
+      </label>
+      <label>Latency <input id="sim-latency" class="d-range" type="range" min="0" max="4000" step="50" value="600"> <output id="sim-latency-out">600 ms</output></label>
+      <label class="d-check"><input id="sim-fail" type="checkbox"> Fail next request</label>
+      <button id="sim-reload" class="d-btn d-btn-sm" type="button">Reload</button>
+    </div>
+
+    <vg-state-switcher id="rq-switch">
+      <section class="d-panel" aria-labelledby="rq-title">
+        <div class="rq-head">
+          <h3 class="rq-title" id="rq-title">Refund requests</h3>
+          <span class="rq-count" id="rq-count"></span>
+          <div class="rq-filters">
+            <input id="rq-q" class="d-field" type="search" placeholder="Customer or order" aria-label="Filter by customer or order">
+            <select id="rq-reason" class="d-field" aria-label="Filter by reason">
+              <option value="">Any reason</option>
+              <option>Damaged item</option><option>Arrived late</option><option>Wrong size</option><option>Charged twice</option>
+            </select>
+          </div>
+        </div>
+        <vg-async id="rq" label="refund requests" label-one="refund request">
+          <div slot="loading">
+            <div class="rq-cols" aria-hidden="true"><span class="d-cap">Customer</span><span class="d-cap">Order</span><span class="d-cap">Reason</span><span class="d-cap">Amount</span><span></span></div>
+            <vg-skeleton variant="table" rows="6" row-height="57" columns="minmax(0,2.2fr) 76px minmax(0,1.4fr) 92px 132px" style="--vg-skeleton-pad:var(--vg-s-6)"></vg-skeleton>
+          </div>
+          <vg-empty slot="empty" id="rq-empty"></vg-empty>
+          <div slot="error" class="rq-pad">
+            <vg-error id="rq-error" heading="Couldn’t load refund requests"
+              message="The refund service didn’t answer. Nothing was changed, and requests customers file meanwhile are still recorded."
+              alt-label="Open this morning’s export"
+              detail="GET /api/refunds?status=open → 503 Service Unavailable&#10;upstream: payments-gateway timed out after 8000 ms"
+              reference="REQ-7F3A-19C2"></vg-error>
+          </div>
+          <div slot="partial" class="rq-partial">
+            <vg-error id="rq-partial" variant="inline" heading="3 requests couldn’t be loaded." message="The 11 below are up to date." retry-label="Load the other 3"></vg-error>
+          </div>
+          <div slot="ready">
+            <div class="rq-cols"><span class="d-cap">Customer</span><span class="d-cap">Order</span><span class="d-cap">Reason</span><span class="d-cap">Amount</span><span class="d-cap" style="text-align:right">Decide</span></div>
+            <ul class="rq-list" id="rq-list" aria-labelledby="rq-title" tabindex="0"></ul>
+            <p class="rq-more" id="rq-more" hidden></p>
+          </div>
+        </vg-async>
+      </section>
+    </vg-state-switcher>
+  </div>
+
+  <script type="module">
+    import { toast, undoable } from '../states/toaster.js';
+    import { icon } from '../core/icons.js';
+
+    const $ = (id) => document.getElementById(id);
+    const rq = $('rq'), list = $('rq-list'), empty = $('rq-empty'), sw = $('rq-switch');
+    const dataSel = $('sim-data'), latency = $('sim-latency'), failBox = $('sim-fail');
+    const q = $('rq-q'), reasonSel = $('rq-reason');
+    const money = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const PEOPLE = ['Camille Durand', 'Bo Lindqvist', 'Ana Ferreira', 'Cy Okafor', 'Mei-Ling Zhou', 'Tomás Echeverría', 'Priya Raman', 'Jonas Weiß', 'Fatima El Amrani', 'Søren Kjær', 'Aiko Tanaka', 'Luca Moretti', 'Noor Haddad', 'Wanjiru Kamau'];
+    const REASONS = ['Damaged item', 'Arrived late', 'Wrong size', 'Charged twice'];
+    const LONG = [
+      { name: 'Maximiliane-Friederike von Hohenlohe-Waldenburg-Schillingsfürst', mail: 'maximiliane.friederike.von.hohenlohe-waldenburg@schillingsfuerst-familienstiftung.example', reason: 'Arrived late, then the replacement arrived damaged, then the second replacement was the wrong size' },
+      { name: 'Ø', mail: '', reason: 'Wrong size' },
+      { name: 'نور الهدى حداد', mail: 'noor@example.com', reason: 'Charged twice' },
+      { name: 'Wolfeschlegelsteinhausenbergerdorff', mail: 'w@example.com', reason: 'Damaged item' },
+      { name: 'Ana Ferreira', mail: 'ana.ferreira+refunds-and-returns-department-shared-inbox@example.com', reason: 'Arrived late' },
+      { name: 'Dr. Aleksandra Wiśniewska-Kowalczyk (purchasing, Warsaw office)', mail: 'aleksandra@example.com', reason: 'Damaged item' },
+    ];
+    const mail = (n) => n.toLowerCase().replace('ß', 'ss').replace('ø', 'o').replace('æ', 'ae').normalize('NFD').replace(/[^a-z ]/g, '').trim().replace(/ +/g, '.') + '@example.com';
+    function make(kind) {
+      if (kind === 'long') return LONG.map((p, i) => ({ id: 'L' + i, ...p, order: '#' + (99100221 + i * 7919), amount: [1284950.5, 0.5, 84, 12, 349.9, 7][i] }));
+      const n = kind === 'partial' ? 11 : Number(kind);
+      return Array.from({ length: n }, (_, i) => {
+        const name = PEOPLE[i % PEOPLE.length];
+        return { id: 'R' + i, name: i < PEOPLE.length ? name : `${name} (${Math.floor(i / PEOPLE.length) + 1})`, mail: mail(name), order: '#' + (4821 + i * 9), reason: REASONS[(i * 3 + 1) % REASONS.length], amount: [84, 129.5, 19.9, 240, 56, 12.5, 310][i % 7] };
+      });
+    }
+
+    // The "server": holds the rows, answers after the chosen latency, fails when asked to.
+    let server = make('14');
+    const sleep = (ms, signal) => new Promise((res, rej) => {
+      const t = setTimeout(res, ms);
+      signal?.addEventListener('abort', () => { clearTimeout(t); rej(new DOMException('Aborted', 'AbortError')); });
+    });
+    async function fetchRefunds({ signal }) {
+      await sleep(Number(latency.value), signal);
+      if (failBox.checked) { failBox.checked = false; throw new Error('503 Service Unavailable'); }
+      return dataSel.value === 'partial' ? { items: server.slice(), failed: ['#4920', '#4929', '#4938'] } : server.slice();
+    }
+
+    // The screen: a local copy, so approve/delete are instant and can be undone.
+    let items = [], handled = 0, loaded = false;
+    const FORCED = ['loading', 'empty', 'error', 'partial', 'ready'];
+    const filtered = () => items.filter((r) =>
+      (!reasonSel.value || r.reason.startsWith(reasonSel.value)) &&
+      (!q.value.trim() || (r.name + ' ' + r.order).toLowerCase().includes(q.value.trim().toLowerCase())));
+
+    function paintEmpty() {
+      const filters = [];
+      if (q.value.trim()) filters.push({ id: 'q', label: 'Search', value: q.value.trim() });
+      if (reasonSel.value) filters.push({ id: 'reason', label: 'Reason', value: reasonSel.value });
+      if (filters.length && items.length) {
+        Object.assign(empty, { variant: 'no-results', heading: `None of the ${items.length} refund requests match`, message: 'Check the spelling, or remove a filter to widen the list.', filters, actionLabel: '', secondaryLabel: '' });
+      } else if (handled > 0 && !items.length) {
+        Object.assign(empty, { variant: 'cleared', heading: `All ${handled} refund ${handled === 1 ? 'request' : 'requests'} handled`, message: 'New requests appear here as customers file them. Nothing else needs you right now.', filters: [], actionLabel: '', secondaryLabel: 'Check for new requests' });
+      } else {
+        Object.assign(empty, { variant: 'first-use', heading: 'No refund requests yet', message: 'When a customer asks for their money back, the request lands here for you to approve or decline. You can also bring in the ones waiting in your help desk.', filters: [], actionLabel: 'Import from help desk', secondaryLabel: 'See how requests arrive' });
+      }
+    }
+
+    function paint() {
+      const rows = filtered();
+      const total = items.reduce((s, r) => s + r.amount, 0);
+      $('rq-count').textContent = loaded ? `${items.length} open · ${money.format(total)} to decide` : '';
+      list.innerHTML = rows.map((r) => `
+        <li class="rq-row" data-id="${r.id}">
+          <div class="rq-who"><span class="rq-name" dir="auto" title="${esc(r.name)}">${esc(r.name)}</span><span class="rq-mail" title="${esc(r.mail)}">${esc(r.mail || 'No email on file')}</span></div>
+          <span class="rq-order">${esc(r.order)}</span>
+          <span class="rq-reason" title="${esc(r.reason)}">${esc(r.reason)}</span>
+          <span class="rq-amt">${money.format(r.amount)}</span>
+          <span class="rq-acts">
+            <button type="button" class="d-btn d-btn-sm" data-act="approve" aria-label="Approve ${money.format(r.amount)} for ${esc(r.name)}">Approve</button>
+            <button type="button" class="d-btn d-btn-sm d-btn-icon" data-act="delete" aria-label="Delete request from ${esc(r.name)}">${icon('trash', 14)}</button>
+          </span>
+        </li>`).join('');
+      paintEmpty();
+      // No rows to show (filtered out, or all handled) is an empty state too, unless a state is being forced.
+      if (!FORCED.includes(sw.value)) rq.state = loaded && !['error', 'loading', 'idle'].includes(rq.machine?.status) && !rows.length ? 'empty' : '';
+      rq.count = rows.length;
+      requestAnimationFrame(more);
+    }
+
+    // The list scrolls in its own box: say which rows are in view and that there are more.
+    function more() {
+      const el = $('rq-more'), n = list.children.length;
+      const cut = list.scrollHeight > list.clientHeight + 1;
+      el.hidden = !cut;
+      if (!cut) return;
+      const top = list.getBoundingClientRect().top, bottom = top + list.clientHeight;
+      const seen = [...list.children].map((li, i) => ({ i, r: li.getBoundingClientRect() })).filter(({ r }) => r.bottom > top + 12 && r.top < bottom - 12);
+      const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+      el.textContent = `Requests ${seen[0].i + 1} to ${seen[seen.length - 1].i + 1} of ${n}${atEnd ? '' : ': scroll for more'}`;
+    }
+    list.addEventListener('scroll', more, { passive: true });
+
+    rq.addEventListener('vg-async-settled', (e) => {
+      const { status, data } = e.detail;
+      if (status === 'error') { $('rq-error').attempt = rq.machine.attempt + 1; return paint(); }
+      items = Array.isArray(data) ? data.slice() : data.items.slice();
+      loaded = true;
+      paint();
+    });
+    rq.load = fetchRefunds;
+
+    function reload(kind) {
+      if (kind) { dataSel.value = kind; server = make(kind); handled = 0; }
+      rq.run();
+    }
+
+    function decide(id, act, from) {
+      const at = items.findIndex((r) => r.id === id);
+      const row = items[at];
+      if (!row) return;
+      const li = from.closest('li');
+      const nextId = (li.nextElementSibling || li.previousElementSibling)?.dataset.id;
+      undoable({
+        do() {
+          items.splice(at, 1); handled++; paint();
+          // Keep the keyboard position: the same action on the neighbouring row, else the filter field.
+          (list.querySelector(`[data-id="${nextId}"] [data-act="${act}"]`) || q).focus();
+        },
+        undo() { items.splice(Math.min(at, items.length), 0, row); handled--; paint(); },
+        commit() { server = server.filter((r) => r.id !== id); },
+        message: act === 'approve' ? `Approved ${money.format(row.amount)} for ${row.name}` : `Deleted the request from ${row.name}`,
+        window: 6000,
+      });
+    }
+
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-act]');
+      if (b) decide(b.closest('li').dataset.id, b.dataset.act, b);
+    });
+    q.addEventListener('input', paint);
+    reasonSel.addEventListener('change', paint);
+    empty.addEventListener('vg-clear-filters', () => { q.value = ''; reasonSel.value = ''; paint(); q.focus(); });
+    empty.addEventListener('vg-remove-filter', (e) => { if (e.detail.filter.id === 'q') q.value = ''; else reasonSel.value = ''; paint(); q.focus(); });
+    empty.addEventListener('vg-action', () => { sw.value = 'live'; reload('14'); });
+    empty.addEventListener('vg-secondary', () => {
+      if (empty.variant === 'cleared') { sw.value = 'live'; reload('14'); }
+      else toast({ message: 'Requests arrive from the order page, by email, and from the help desk.' });
+    });
+    $('rq-error').addEventListener('vg-alt', () => toast({ message: "Opened this morning’s export (08:00, 14 requests)", tone: 'success' }));
+
+    $('sim-reload').addEventListener('click', () => reload());
+    dataSel.addEventListener('change', () => { sw.value = 'live'; reload(dataSel.value); });
+    latency.addEventListener('input', () => { $('sim-latency-out').textContent = `${latency.value} ms`; });
+    sw.addEventListener('vg-force-state', (e) => {
+      const s = e.detail.state;
+      if (s === 'long') reload('long');
+      else if (s === 'slow') { latency.value = 3000; latency.dispatchEvent(new Event('input')); rq.run(); }
+      else if (s === 'live') rq.run();
+      else paint();
+    });
+
+    // Deep links for review and screenshots: ?state=error  ?data=long  ?latency=0
+    const url = new URLSearchParams(location.search);
+    if (url.has('latency')) { latency.value = url.get('latency'); latency.dispatchEvent(new Event('input')); }
+    if (url.has('data')) reload(url.get('data'));
+    if (url.has('q')) { q.value = url.get('q'); }
+    if (url.has('state')) { sw.value = url.get('state'); paint(); }
+  </script>
+</vg-specimen>
+
+<vg-specimen name="State switcher" tag="vg-state-switcher" note="A development aid: wrap any vg-async and force each of its states. Choose which states to offer with the states attribute. It emits vg-force-state for the two it cannot fake alone, long content and slow network, so the host swaps data or delays the request.">
+  <vg-state-switcher states='["ready","loading","empty","error"]' value="ready" label="Customer record">
+    <div class="d-panel d-panel-pad" style="max-width:440px">
+      <vg-async label="customer details" state="ready">
+        <vg-skeleton slot="loading" variant="text" lines="5"></vg-skeleton>
+        <vg-empty slot="empty" variant="no-access" heading="Customer details are restricted" message="Only the Billing team can see who placed order #4821. Ask Priya Raman for access." style="margin:calc(-1 * var(--vg-s-6))"></vg-empty>
+        <vg-error slot="error" variant="inline" heading="Couldn’t load this customer." message="The order is still shown below."></vg-error>
+        <div slot="ready">
+          <div class="rec-head">
+            <div><div class="rec-name">Camille Durand</div><div class="rec-sub">camille.durand@example.com</div></div>
+            <span class="rec-id">C-20418</span>
+          </div>
+          <dl class="rec-facts">
+            <dt>Customer since</dt><dd>March 2021</dd>
+            <dt>Orders</dt><dd>14 <small>· last one on 2 December</small></dd>
+            <dt>Refunded</dt><dd>2 of 14 <small>· 129,50 € in all</small></dd>
+            <dt>Open now</dt><dd>Order #4821 <small>· 84,00 €, damaged on arrival</small></dd>
+          </dl>
+        </div>
+      </vg-async>
+    </div>
+  </vg-state-switcher>
+</vg-specimen>
+
+<h2>Waiting</h2>
+<p>Nothing for waits under a second. A skeleton in the shape of what is coming for a few seconds. A labelled bar with numbers for anything longer, or for a process.</p>
+
+<vg-specimen name="Skeleton" tag="vg-skeleton" note="Shaped like the content it replaces so nothing jumps when the content lands. Hidden from assistive tech; the container announces “Loading…” once. The sweep stops under reduced motion.">
+  <div class="d-spec">
+    <div class="d-cap">Line</div>
+    <div class="d-panel d-panel-pad"><vg-skeleton variant="line" width="38%"></vg-skeleton></div>
+    <div class="d-cap">Text block<small>Ragged edge, short last line</small></div>
+    <div class="d-panel d-panel-pad"><vg-skeleton variant="text" lines="4"></vg-skeleton></div>
+    <div class="d-cap">Rows<small>Avatar and two lines</small></div>
+    <div class="d-panel"><vg-skeleton variant="row" rows="3" row-height="56"></vg-skeleton></div>
+    <div class="d-cap">Table<small>Columns take the real grid tracks</small></div>
+    <div class="d-panel"><vg-skeleton variant="table" rows="4" row-height="44" columns="2fr 80px 1.4fr 92px"></vg-skeleton></div>
+    <div class="d-cap">Shape slot<small>Your own layout, built from bones</small></div>
+    <div class="d-panel d-panel-pad" style="max-width:440px">
+      <vg-skeleton>
+        <div slot="shape" style="display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start">
+          <vg-skeleton variant="box" height="96px"></vg-skeleton>
+          <div style="display:grid;gap:4px"><vg-skeleton width="70%" style="font-size:16px"></vg-skeleton><vg-skeleton variant="text" lines="3"></vg-skeleton></div>
+        </div>
+      </vg-skeleton>
+    </div>
+  </div>
+</vg-specimen>
+
+<vg-specimen name="Progress" tag="vg-progress" note="Always a label and numbers. When the length is unknown it shows elapsed time, never a bare spinner. Ends in a done or failed state that says where it stopped.">
+  <div class="d-spec">
+    <div class="d-cap">Determinate<small><button id="pg-run" class="d-btn d-btn-sm" type="button">Run again</button></small></div>
+    <vg-progress id="pg-bar" label="Sending refunds" value="7" max="12" unit="refund" note="Now: 129,50 € to Bo Lindqvist"></vg-progress>
+    <div class="d-cap">Unknown length</div>
+    <vg-progress id="pg-ind" variant="indeterminate" label="Exporting the March refund report" note="Large exports can take a few minutes. You can keep working."></vg-progress>
+    <div class="d-cap">Steps<small><button id="pg-next" class="d-btn d-btn-sm" type="button">Next step</button></small></div>
+    <vg-progress id="pg-steps" variant="steps" label="Refund order #4821" step="2" steps='["Check the order","Check the balance","Send 84,00 €","Email Camille"]'></vg-progress>
+    <div class="d-cap">Done</div>
+    <vg-progress label="Sent refunds" value="12" max="12" unit="refund" state="done"></vg-progress>
+    <div class="d-cap">Failed</div>
+    <vg-progress label="Sending refunds" value="7" max="12" unit="refund" state="failed" note="The payments provider stopped answering. 7 refunds were sent; the other 5 were not charged and are still in the queue."></vg-progress>
+  </div>
+  <script type="module">
+    const bar = document.getElementById('pg-bar');
+    const names = ['Camille Durand', 'Bo Lindqvist', 'Ana Ferreira', 'Cy Okafor', 'Mei-Ling Zhou', 'Tomás Echeverría', 'Priya Raman', 'Jonas Weiß', 'Fatima El Amrani', 'Søren Kjær', 'Aiko Tanaka', 'Luca Moretti'];
+    let t;
+    document.getElementById('pg-run').addEventListener('click', () => {
+      clearInterval(t);
+      Object.assign(bar, { value: 0, state: 'running', label: 'Sending refunds', note: `Now: ${names[0]}` });
+      t = setInterval(() => {
+        bar.value++;
+        if (bar.value >= bar.max) { clearInterval(t); Object.assign(bar, { state: 'done', label: 'Sent refunds', note: '' }); }
+        else bar.note = `Now: ${names[bar.value]}`;
+      }, 450);
+    });
+    const steps = document.getElementById('pg-steps');
+    document.getElementById('pg-next').addEventListener('click', () => {
+      if (steps.state === 'done') Object.assign(steps, { state: 'running', step: 1 });
+      else if (steps.step >= steps.steps.length) steps.state = 'done';
+      else steps.step++;
+    });
+  </script>
+</vg-specimen>
+
+<h2>Nothing here</h2>
+<p>An empty area never stays blank: it says why it is empty and offers the next step. Text is left-aligned. Only a list nobody has used yet gets a drawing; the other reasons are quieter, because an emptied queue or a search with no match is not an event.</p>
+
+<vg-specimen name="Empty state" tag="vg-empty" note="Four reasons a list can be empty, and four shapes. First use: a drawing, what will appear and a way to start. No results: no drawing, the filters in force are the content and each can be removed. Cleared: one line with a check. No access: a lock at the heading and who can fix it.">
+  <div class="d-spec">
+    <div class="d-cap">First use<small>What will appear, and a way to start</small></div>
+    <vg-empty class="d-panel" variant="first-use" heading="No refund requests yet"
+      message="When a customer asks for their money back, the request lands here for you to approve or decline."
+      action-label="Import from help desk" secondary-label="See how requests arrive"></vg-empty>
+    <div class="d-cap">No results<small>The filters are the content</small></div>
+    <vg-empty class="d-panel" id="em-filters" variant="no-results" heading="None of the 14 refund requests match"
+      filters='[{"id":"q","label":"Search","value":"durnad"},{"id":"reason","label":"Reason","value":"Charged twice"},{"id":"min","label":"Over","value":"200,00 €"}]'></vg-empty>
+    <div class="d-cap">Cleared<small>The good kind of empty: one line</small></div>
+    <vg-empty class="d-panel" variant="cleared" heading="All 14 refund requests handled"
+      message="11 approved, 3 declined. New requests appear here as customers file them." secondary-label="View today’s decisions"></vg-empty>
+    <div class="d-cap">No access<small>Who can fix it</small></div>
+    <vg-empty class="d-panel" variant="no-access" heading="You can’t see refunds over 500,00 €"
+      message="Large refunds are reviewed by Finance. Ask Priya Raman if you need to work on them." action-label="Ask for access"></vg-empty>
+  </div>
+  <script type="module">
+    import { toast } from '../states/toaster.js';
+    const em = document.getElementById('em-filters');
+    const all = em.filters;
+    em.addEventListener('vg-remove-filter', (e) => { em.filters = em.filters.filter((f) => f.id !== e.detail.filter.id); });
+    em.addEventListener('vg-clear-filters', () => {
+      em.filters = [];
+      toast({ message: 'Filters cleared', action: { label: 'Undo', onAction: () => { em.filters = all; } } });
+    });
+    document.querySelector('vg-empty[variant="no-access"]').addEventListener('vg-action', () => toast({ message: 'Access request sent to Priya Raman', tone: 'success' }));
+  </script>
+</vg-specimen>
+
+<h2>Something went wrong</h2>
+<p>What happened in plain words, what is safe and what is not, and what to do now. The raw error and a reference id are one click away for whoever has to debug it.</p>
+
+<vg-specimen name="Error state" tag="vg-error" note="Three sizes. The block retries by itself with a visible countdown and backs off after each failure (1 s, 2 s, 4 s); the fourth try works. It is a live alert only when alert is set, for errors caused by something the user just did.">
+  <div class="d-spec">
+    <div class="d-cap">Inline<small>Under a field or inside a row</small></div>
+    <div class="form-row">
+      <label for="er-amount">Refund amount</label>
+      <input id="er-amount" class="d-field" value="84,00 €">
+      <vg-error id="er-inline" variant="inline" heading="Not saved." message="Bo changed this order 2 minutes ago." retry-label="Save again"></vg-error>
+    </div>
+    <div class="d-cap">Block<small>A region failed<br><button id="er-reset" class="d-btn d-btn-sm" type="button" style="margin-top:8px">Fail again</button></small></div>
+    <div class="d-stack">
+      <vg-error id="er-block" heading="2 of 5 refunds weren’t sent"
+        message="The payments provider stopped answering partway through. No customer was charged twice."
+        saved="3 refunds went out: #4821, #4830, #4839"
+        not-saved="2 are still in your queue: #4848, #4857"
+        auto-retry attempt="1" max-attempts="5" retry-label="Send the 2 again" alt-label="Leave them for later"
+        detail="POST /api/refunds/batch → 504 Gateway Timeout&#10;batch: b_20261218_0931, sent 3/5&#10;idempotency-key: 6f1e9c2a (safe to retry)"
+        reference="REQ-7F3A-19C2"></vg-error>
+      <p class="d-hint" id="er-done" hidden>Both remaining refunds were sent on the fourth try.</p>
+    </div>
+    <div class="d-cap">Page<small>Nothing the user can fix</small></div>
+    <div class="d-panel page-frame">
+      <vg-error variant="page" heading="The refund desk can’t reach the payments provider"
+        message="You can still read requests and add notes. Approving and sending refunds is paused until the connection is back, usually within a few minutes."
+        retry-label="Check again" alt-label="See provider status" alt-href="#vg-error" reference="INC-2291"></vg-error>
+    </div>
+  </div>
+  <script type="module">
+    import { toast } from '../states/toaster.js';
+    const block = document.getElementById('er-block'), done = document.getElementById('er-done');
+    block.addEventListener('vg-retry', () => {
+      block.retrying = true;
+      setTimeout(() => {
+        block.retrying = false;
+        if (block.attempt >= 3) { block.hidden = true; done.hidden = false; toast({ message: 'Sent the 2 remaining refunds', tone: 'success' }); }
+        else block.attempt++;
+      }, 900);
+    });
+    document.getElementById('er-reset').addEventListener('click', () => { done.hidden = true; block.hidden = false; block.attempt = 0; block.attempt = 1; });
+    const inline = document.getElementById('er-inline');
+    inline.addEventListener('vg-retry', () => {
+      inline.retrying = true;
+      setTimeout(() => { inline.retrying = false; inline.hidden = true; toast({ message: 'Refund amount saved', tone: 'success' }); setTimeout(() => { inline.hidden = false; }, 4000); }, 700);
+    });
+  </script>
+</vg-specimen>
+
+<h2>Feedback and recovery</h2>
+<p>Every action is acknowledged at once. Reversible actions get Undo, not a question. The few that cannot be undone get a confirmation that names what will be lost.</p>
+
+<vg-specimen name="Toasts and Undo" tag="vg-toaster" note="toast() for feedback that must not block, undoable() for the delete-then-Undo pattern. Three visible at most, the rest wait. Timers pause on hover, on focus and while the tab is hidden. Errors stay until dismissed.">
+  <div class="d-stack">
+    <div class="d-row">
+      <button id="to-save" class="d-btn" type="button">Save a note</button>
+      <button id="to-undo" class="d-btn" type="button">Decline 3 requests</button>
+      <button id="to-fail" class="d-btn" type="button">Send an email that fails</button>
+      <button id="to-many" class="d-btn" type="button">Add 5 at once</button>
+    </div>
+    <p class="d-hint" id="to-count">14 refund requests in the queue.</p>
+    <div class="d-row" data-nocode>
+      <label class="d-check" for="to-place" style="cursor:default">Placement</label>
+      <select id="to-place" class="d-field d-field-sm">
+        <option>bottom-end</option><option>bottom-start</option><option>bottom-center</option><option>top-end</option><option>top-start</option><option>top-center</option>
+      </select>
+      <label class="d-check"><input id="to-offset" type="checkbox"> Keep clear of a 64 px bar (<code>--vg-toaster-offset-block</code>)</label>
+    </div>
+    <p class="d-hint">The stack sits bottom-end by default. Put <code>&lt;vg-toaster placement="top-end"&gt;</code> in the page to move it, and set <code>--vg-toaster-offset-block</code> / <code>--vg-toaster-offset-inline</code> (or <code>--vg-toaster-offset</code> for both) on it or on <code>:root</code> so it never covers a sticky bar or the controls in that corner.</p>
+    <p class="d-hint"><kbd>F6</kbd> moves focus to the newest toast and back. <kbd>Esc</kbd> dismisses the focused toast. On touch, swipe a toast sideways. Toasts never take focus on their own; they are announced politely.</p>
+  </div>
+  <script type="module">
+    import { toast, undoable } from '../states/toaster.js';
+    const $ = (id) => document.getElementById(id);
+    let queue = 14;
+    const show = () => { $('to-count').textContent = `${queue} refund ${queue === 1 ? 'request' : 'requests'} in the queue.`; };
+    $('to-save').addEventListener('click', () => toast({ message: 'Note saved on order #4821', tone: 'success' }));
+    $('to-undo').addEventListener('click', () => {
+      if (queue < 3) queue = 14;
+      undoable({ do: () => { queue -= 3; show(); }, undo: () => { queue += 3; show(); }, message: 'Declined 3 refund requests', window: 8000 });
+    });
+    $('to-fail').addEventListener('click', () => toast({
+      tone: 'error', message: "Couldn’t email Camille Durand", detail: 'The refund itself went through. Only the confirmation email failed.',
+      action: { label: 'Send again', onAction: () => toast({ message: 'Confirmation email sent to Camille Durand', tone: 'success' }) },
+    }));
+    $('to-many').addEventListener('click', () => {
+      ['Ana Ferreira', 'Cy Okafor', 'Mei-Ling Zhou', 'Tomás Echeverría', 'Priya Raman'].forEach((n) => toast({ message: `Approved refund for ${n}`, tone: 'success' }));
+    });
+    // Placement and offset are set on the page's one toaster (created on first use).
+    const toaster = () => document.querySelector('vg-toaster') || document.body.appendChild(document.createElement('vg-toaster'));
+    $('to-place').addEventListener('change', (e) => { toaster().placement = e.target.value; });
+    $('to-offset').addEventListener('change', (e) => { toaster().style.setProperty('--vg-toaster-offset-block', e.target.checked ? '88px' : ''); if (!e.target.checked) toaster().style.removeProperty('--vg-toaster-offset-block'); });
+    const place = new URLSearchParams(location.search).get('placement');
+    if (place) { $('to-place').value = place; toaster().placement = place; }
+    const p = new URLSearchParams(location.search).get('toasts');
+    if (p) { $('to-fail').click(); $('to-undo').click(); $('to-many').click(); }
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Inline edit" tag="vg-inline-edit" note="One field, saved in place. The new value shows immediately, then Saving…, then Saved for two seconds. If the save fails the field reopens with what was typed, says why, and offers Retry. Enter saves, Escape cancels.">
+  <div class="d-stack" style="max-width:520px">
+    <label class="d-check" data-nocode><input id="ie-fail" type="checkbox" checked> Fail the next save</label>
+    <div class="d-panel d-panel-pad d-stack">
+      <vg-inline-edit id="ie-note" label="Internal note" value="Customer sent photos of the damage" placeholder="Add a note"></vg-inline-edit>
+      <vg-inline-edit id="ie-ref" label="Carrier claim number" value="" placeholder="Add a claim number" maxlength="24"></vg-inline-edit>
+    </div>
+  </div>
+  <script type="module">
+    const fail = document.getElementById('ie-fail');
+    const save = async () => {
+      await new Promise((r) => setTimeout(r, 900));
+      if (fail.checked) { fail.checked = false; throw new Error('Order #4821 is locked while Finance reviews it.'); }
+    };
+    document.getElementById('ie-note').save = save;
+    document.getElementById('ie-ref').save = save;
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Confirmation" tag="vg-confirm" note="Only where Undo cannot exist. It opens in place, names the exact object and what goes with it, and the button carries the verb. High stakes add a typed name. The modal variant uses the platform dialog: the page behind is inert, Escape cancels, and focus returns to the button that opened it.">
+  <div class="d-spec">
+    <div class="d-cap">Inline</div>
+    <div class="d-stack">
+      <div class="d-row"><button class="d-btn d-btn-danger" type="button" data-open="cf-inline">Decline and notify Camille…</button></div>
+      <vg-confirm id="cf-inline" open heading="Decline Camille Durand’s refund of 84,00 €?"
+        consequence="Camille gets an email saying the request for order #4821 was declined. A sent email can’t be recalled."
+        confirm-label="Decline and send email" cancel-label="Keep the request"></vg-confirm>
+    </div>
+    <div class="d-cap">Typed name<small>For the highest stakes</small></div>
+    <div class="d-stack">
+      <div class="d-row"><button class="d-btn d-btn-danger" type="button" data-open="cf-typed">Delete customer record…</button></div>
+      <vg-confirm id="cf-typed" heading="Delete the customer record for Camille Durand?"
+        consequence="Her 14 orders, 2 refunds and all notes are erased for everyone on the team."
+        typed="Camille Durand" confirm-label="Delete Camille Durand’s record" cancel-label="Keep the record"></vg-confirm>
+    </div>
+    <div class="d-cap">Modal<small>When the page must wait</small></div>
+    <div class="d-stack">
+      <div class="d-row"><button class="d-btn d-btn-danger" type="button" data-open="cf-modal">Close the refund desk for today…</button></div>
+      <vg-confirm id="cf-modal" modal heading="Close the refund desk for today?"
+        consequence="6 open requests move to tomorrow and their customers are told to expect an answer by Monday 10:00."
+        confirm-label="Close desk and notify 6 customers" cancel-label="Stay open"></vg-confirm>
+    </div>
+  </div>
+  <script type="module">
+    import { toast } from '../states/toaster.js';
+    for (const b of document.querySelectorAll('[data-open]')) {
+      b.addEventListener('click', () => document.getElementById(b.dataset.open).show());
+    }
+    const said = { 'cf-inline': 'Declined. Email sent to Camille Durand', 'cf-typed': "Deleted Camille Durand’s record", 'cf-modal': 'Refund desk closed. 6 customers notified' };
+    for (const [id, message] of Object.entries(said)) {
+      document.getElementById(id).addEventListener('vg-confirm', () => toast({ message, tone: 'success' }));
+    }
+    if (new URLSearchParams(location.search).get('confirm') === 'modal') document.getElementById('cf-modal').show();
+    if (new URLSearchParams(location.search).get('confirm') === 'typed') document.getElementById('cf-typed').show();
+  </script>
+</vg-specimen>
+
+<h2>Page-level conditions</h2>
+<p>A banner describes a condition that holds for the whole page and stays for as long as it does. Only conditions that are safe to forget can be dismissed.</p>
+
+<vg-specimen name="Banner" tag="vg-banner" stage="flush" note="Offline follows the browser’s online and offline events and says what happens to changes. Degraded service can be dismissed. Read-only and session expiry cannot: closing them would hide a state that still applies.">
+  <div class="d-sim" data-nocode style="margin:16px 16px 12px">
+    <span class="d-cap">Simulate</span>
+    <label class="d-check"><input id="bn-off" type="checkbox" checked> Offline</label>
+    <button id="bn-end" class="d-btn d-btn-sm" type="button" style="margin-left:0">End the session now</button>
+    <button id="bn-back" class="d-btn d-btn-sm" type="button" style="margin-left:0">Bring back the dismissed banner</button>
+  </div>
+  <vg-banner id="bn-offline" kind="offline" auto offline pending="3"></vg-banner>
+  <vg-banner id="bn-slow" kind="degraded" dismissible lead="Refunds are taking longer than usual." message="The payments provider is slow. Approvals still go through, in about 2 minutes instead of seconds."></vg-banner>
+  <vg-banner kind="read-only" lead="Read-only until 14:00." message="Finance is closing the month. You can read requests and add notes; approving is switched off."></vg-banner>
+  <vg-banner id="bn-session" kind="session"></vg-banner>
+  <script type="module">
+    import { toast } from '../states/toaster.js';
+    const $ = (id) => document.getElementById(id);
+    const session = $('bn-session');
+    session.expiresAt = Date.now() + 272000;
+    session.addEventListener('vg-stay', () => { session.expiresAt = Date.now() + 272000; toast({ message: 'Signed in for another 30 minutes', tone: 'success' }); });
+    session.addEventListener('vg-signin', () => { session.expiresAt = Date.now() + 272000; });
+    $('bn-end').addEventListener('click', () => { session.expiresAt = Date.now() - 1; });
+    $('bn-off').addEventListener('change', (e) => { $('bn-offline').offline = e.target.checked; });
+    $('bn-back').addEventListener('click', () => { $('bn-slow').kind = 'info'; $('bn-slow').kind = 'degraded'; });
+  </script>
+</vg-specimen>
+
+</main>
+<script type="module">
+  // Behaviour smoke test: ?selftest=1 logs one line per check to the console.
+  if (new URLSearchParams(location.search).has('selftest')) (await import('../states/_selftest.js')).run();
+  // Review mode for screenshots: ?review=1 drives a few components into states that otherwise need a click.
+  if (new URLSearchParams(location.search).has('review')) {
+    await customElements.whenDefined('vg-inline-edit');
+    const mode = new URLSearchParams(location.search).get('review');
+    const note = document.getElementById('ie-note');
+    if (mode !== 'banners') {
+      note.edit();
+      await new Promise((r) => setTimeout(r, 50));
+      note.shadowRoot.querySelector('#f').value = 'Customer sent photos; carrier accepted the claim';
+      note.submit();
+    }
+    document.getElementById('bn-end').click();
+    document.getElementById('pg-next').click();
+    if (mode !== 'edit') setTimeout(() => { const c = document.getElementById('bn-off'); c.checked = false; c.dispatchEvent(new Event('change')); }, 2500);
+  }
+</script>
+</body></html>

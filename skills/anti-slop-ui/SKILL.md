@@ -3,7 +3,7 @@ name: anti-slop-ui
 description: Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. A 5-step method with real references, real components, a DESIGN.md with a banned list, a scored review loop and a library of approved sections, plus a first-prompt mode for when the user gives one line and no references. Goes further than the generic frontend-design guidance: it forces real references and a scored review. Not for writing the system down as tokens (design-md), screen states (ui-states-feedback), animation and scroll-storytelling pages (ui-motion), a whole autonomous build with a separate judge (agent-harness) nor the general way of working with Claude Code (claude-code-fundamentals).
 ---
 
-Version 0.6 · Updated 2026-12-13 · Status: active · Next review: 2027-03-10
+Version 0.7 · Updated 2026-12-19 · Status: active · Next review: 2027-03-10
 
 # Interfaces without "slop"
 
@@ -81,7 +81,7 @@ A fresh reviewer scores every section 8 or higher on the five criteria and finds
 - How to work with Claude Code in general (context, planning, permissions, parallel sessions): see `claude-code-fundamentals`.
 - Writing, linting and exporting the design system file: `design-md`. States, motion and polish once the look is set: `ui-states-feedback`, `ui-motion`.
 - Builder and judge over a whole autonomous build: `agent-harness`. Accessible behaviour of the components you pick: `accessibility`.
-- How an agent's work shows up on screen (plan, approvals, activity, receipts, generative UI): `agent-ux`.
+- How an agent's work shows up on screen (plan, approvals, activity, receipts, generative UI): `agent-ux`, which also ships a component library in eight brands (`agent-ux/components/`) worth checking before step 2 when the interface is an agent that acts. Its brands are a worked example of identity carried by layout and motion, not only colour.
 - Critique and polish of a finished screen from screenshots: the external `impeccable`; a first distinctive draft with no references: the external `frontend-design`.
 - Scroll storytelling and cinematic landing pages: `ui-motion` and its `cinematic-scroll.md`.
 

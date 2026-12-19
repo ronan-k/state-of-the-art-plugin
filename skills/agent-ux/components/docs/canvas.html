@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en" data-vg-locale="fr-FR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas: the work surface · Agent UX components</title>
+<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="docs.css">
+<script type="module" src="docs.js"></script>
+<script type="module" src="../canvas/index.js"></script>
+<script type="module" src="../agent/receipt.js"></script>
+<style>
+  /* Page-only helpers for the specimens (tokens only) */
+  .demo-log {
+    margin: var(--vg-s-5) 0 0; padding: var(--vg-s-4) var(--vg-s-5); min-height: 2.6em; max-height: 220px; overflow: auto;
+    border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface);
+    font: var(--vg-text-xs) / 1.6 var(--vg-font-mono); color: var(--vg-fg-2); white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .demo-log:empty::before { content: "Events appear here"; color: var(--vg-fg-3); }
+  .demo-log b { color: var(--vg-fg); font-weight: 600; }
+  .demo-label { font-size: var(--vg-text-2xs); font-weight: 600; letter-spacing: var(--vg-tracking-caps); text-transform: uppercase; color: var(--vg-fg-3); margin: var(--vg-s-7) 0 var(--vg-s-4); }
+  .demo-label:first-child { margin-top: 0; }
+  .demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-3); margin-bottom: var(--vg-s-5); }
+  .demo-bar > span { font-size: var(--vg-text-xs); color: var(--vg-fg-3); margin-right: var(--vg-s-2); }
+  .demo-bar button, .cv button, .pane-demo button {
+    min-height: var(--vg-control-h-sm); padding: 0 var(--vg-s-4); border: 1px solid var(--vg-line-strong); border-radius: var(--vg-radius);
+    background: var(--vg-surface); color: var(--vg-fg-2); font: 550 var(--vg-text-xs) var(--vg-font-sans); cursor: pointer;
+  }
+  .demo-bar button:hover, .cv button:hover, .pane-demo button:hover { background: var(--vg-surface-2); color: var(--vg-fg); }
+  .demo-bar button:focus-visible, .cv button:focus-visible, .pane-demo button:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }
+  .demo-bar button[aria-pressed="true"] { background: var(--vg-ink-soft); border-color: var(--vg-ink); color: var(--vg-ink); }
+  .demo-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--vg-s-6); align-items: start; }
+  .demo-narrow { max-width: 360px; }
+  .demo-frame { border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); overflow: clip; }
+  .demo-grid-2 { margin-top: var(--vg-s-6); }
+  .demo-grid-2 .demo-label { margin-top: 0; }
+
+  /* The composed specimen: a short conversation beside the artifact */
+  .cx { height: 820px; border-bottom: var(--vg-border); }
+  .cx-foot { padding: var(--vg-s-5) var(--vg-s-6) var(--vg-s-6); }
+  .cx-foot .demo-bar { margin-bottom: 0; }
+  .cx-foot .demo-log { margin-top: var(--vg-s-4); }
+  .cv { display: flex; flex-direction: column; gap: var(--vg-s-6); padding: var(--vg-s-6); min-height: 100%; background: var(--vg-surface); }
+  .cv h4 { margin: 0; font: 600 var(--vg-text-2xs) var(--vg-font-sans); letter-spacing: var(--vg-tracking-caps); text-transform: uppercase; color: var(--vg-fg-3); }
+  .cv .turn { display: grid; gap: var(--vg-s-2); }
+  .cv .turn p { margin: 0; font-size: var(--vg-text-md); max-width: 46ch; }
+  .cv .turn[data-role="you"] p { padding: var(--vg-s-4) var(--vg-s-5); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-bg); }
+  .cv .turn .acts { display: flex; flex-wrap: wrap; gap: var(--vg-s-3); margin-top: var(--vg-s-2); }
+  .cv .turn small { font-size: var(--vg-text-xs); color: var(--vg-fg-3); }
+  .cx-art { padding: var(--vg-s-5); height: 100%; }
+  .cx-art vg-artifact { height: 100%; }
+  .pane-demo { padding: var(--vg-s-6); }
+  .pane-demo p { margin: 0 0 var(--vg-s-4); max-width: 52ch; }
+  .lay { height: 250px; border: var(--vg-border); border-radius: var(--vg-radius); overflow: hidden; }
+
+  /* Artifact bodies made of plain markup */
+  .doc { padding: var(--vg-s-7) var(--vg-s-7) var(--vg-s-8); font: var(--vg-text-lg) / 1.64 var(--vg-font-sans); max-width: 70ch; text-wrap: pretty; }
+  .doc p { margin: 0 0 0.9em; }
+  .doc p:last-child { margin-bottom: 0; }
+  .doc label { display: block; margin: var(--vg-s-6) 0 var(--vg-s-2); font-size: var(--vg-text-xs); font-weight: 550; color: var(--vg-fg-2); }
+  .doc input {
+    width: 100%; height: var(--vg-control-h); padding: 0 var(--vg-s-4); border: 1px solid var(--vg-line-strong); border-radius: var(--vg-radius);
+    background: var(--vg-surface); color: var(--vg-fg); font: var(--vg-text-sm) var(--vg-font-sans);
+  }
+  .doc input:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 1px; }
+  .orders { width: 100%; border-collapse: collapse; font-size: var(--vg-text-sm); }
+  .orders th, .orders td { padding: var(--vg-s-3) var(--vg-s-5); border-bottom: var(--vg-border); text-align: left; }
+  .orders th { font-size: var(--vg-text-2xs); letter-spacing: var(--vg-tracking-caps); text-transform: uppercase; color: var(--vg-fg-3); }
+  .orders td.n { font-family: var(--vg-font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+  .orders th.n { text-align: right; }
+  .orders tr:last-child td { border-bottom: 0; }
+  @media (max-width: 700px) { .cx { height: 720px; } .doc { padding: var(--vg-s-6) var(--vg-s-5); font-size: var(--vg-text-md); } }
+</style>
+<script>
+  /* No flash of the default brand: the pack and the saved theme are on before the first paint. */
+  (function () { try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    var b = new URLSearchParams(location.search).get('brand') || localStorage.getItem('vg-brand');
+    if (b && /^[a-z][a-z0-9-]*$/.test(b) && b !== 'base') { document.documentElement.dataset.brand = b;
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../themes/' + b + '.css';
+      l.setAttribute('data-vg-brand', b); l.setAttribute('blocking', 'render'); document.head.appendChild(l); } } catch (e) {} })();
+</script>
+</head>
+<body class="vg-page" data-docs>
+<main class="docs-main">
+<header>
+  <p class="docs-kicker">Library</p>
+  <h1>Canvas: the work beside the conversation</h1>
+  <p class="docs-lede">What the agent produces should not scroll away as text. It lives here as an artifact with a state, a history and a footer that says what sending it will do; a person reads it, corrects a sentence, accepts or rejects each proposed edit, and only then lets it leave.</p>
+  <div data-toc></div>
+</header>
+
+<script type="module">
+  // One scenario for the whole page: the refund desk answers Camille Durand, whose kettle arrived cracked.
+  const draftBody = `Hello Camille,
+
+Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery. That is not the condition anything should leave our workshop in.
+
+We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.
+
+You do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.
+
+Best regards,
+The refund desk`;
+  const long = 'Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.';
+  const short = 'Thank you for the photos. We are sorry your Lune kettle arrived with a cracked lid.';
+  globalThis.refund = {
+    agent: 'Refund agent',
+    draftBody, long, short,
+    draft: {
+      to: ['Camille Durand <camille.durand@example.com>'], cc: [], subject: 'Your refund for order #4821', body: draftBody,
+      attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }],
+    },
+    // Proposed edits are given by the words they replace; ranges are computed against the text at hand.
+    edits: [
+      { id: 'workshop', find: 'That is not the condition anything should leave our workshop in.', replacement: 'That is not how anything should leave our workshop.', reason: 'Plainer sentence, same meaning.', tier: 'write' },
+      { id: 'days', find: 'in 5 days', replacement: 'within 5 working days', reason: 'The refund policy (R-12) promises working days, not calendar days.', tier: 'costly' },
+      { id: 'sign', find: 'The refund desk', replacement: 'Inès Morel, refund desk', reason: 'You sign customer emails with your own name.', tier: 'write' },
+    ],
+    suggestionsFor(text, edits = this.edits) {
+      return edits.map((e) => {
+        const start = text.indexOf(e.find);
+        return start < 0 ? null : { id: e.id, range: { start, end: start + e.find.length }, replacement: e.replacement, reason: e.reason, tier: e.tier };
+      }).filter(Boolean);
+    },
+    // A stand-in for the agent's reply to an inline ask. A real host calls its model here.
+    reply({ text, action, question }) {
+      if (action === 'explain') return { answer: 'This tells Camille what was done and when the money arrives. The amount and the order number come from the refund receipt; the delay comes from policy R-12.' };
+      if (action === 'translate') return { error: 'The translation tool did not answer. Nothing was changed; try again in a moment.' };
+      if (text.includes(long)) return { replacement: text.replace(long, short) };
+      let out = text;
+      if (action === 'shorten') out = out.replace(/\b(very|really|sincerely|truly|full) /g, '').replace(/, and we /g, '. We ').replace(/ after such a long wait for the delivery/g, '');
+      else if (action === 'friendlier') out = out.replace(/^We have /, 'Good news: we have ').replace(/You do not need/g, 'There is no need for you').replace(/Best regards/g, 'Warm regards');
+      else if (question) out = /working days/i.test(question) ? out.replace(/in 5 days/g, 'within 5 working days') : out;
+      return out === text ? { answer: `Refund agent would leave this as it is${question ? ` (you asked: “${question}”)` : ''}. Select a longer passage to give it more to work with.` } : { replacement: out };
+    },
+    log(el, name, detail) {
+      const line = document.createElement('div');
+      const b = document.createElement('b'); b.textContent = name;
+      line.append(b, ' ', typeof detail === 'string' ? detail : JSON.stringify(detail));
+      el.prepend(line);
+    },
+  };
+</script>
+
+<vg-specimen name="One reply, start to send" tag="vg-canvas-layout" stage="flush" note="The refund desk agent drafts the email to Camille Durand beside a short conversation. Select a sentence in the message to ask for it to be shortened, review the three suggestions, then press Send: the page shows the event a host would gate behind an approval. Nothing is sent. The agent's replies are canned.">
+  <div class="cx">
+    <vg-canvas-layout id="cx" split="0.36" min-conversation="300" min-artifact="420" conversation-label="Conversation" artifact-label="Email draft" remember="vg-docs-canvas-split">
+      <div slot="conversation" class="cv" id="cx-cv">
+        <h4>Ticket #9912 · damaged item</h4>
+        <div class="turn" data-role="you"><small>You · 14:02</small><p>Camille Durand's kettle arrived cracked, order #4821. Refund her and draft the email.</p></div>
+        <div class="turn" data-role="agent"><small>Refund agent · 14:02</small>
+          <vg-receipt action="Refunded order #4821" target="Camille Durand · 84,00 € to Visa ··42" tier="costly" agent="Refund agent" no-undo-reason="Reversed by Finance only" id="cx-receipt"></vg-receipt>
+          <p id="cx-status">Refund done. I am writing the email in the panel beside this conversation.</p>
+          <div class="acts" id="cx-acts" hidden><button type="button" id="cx-review">Review 3 suggestions</button></div>
+        </div>
+      </div>
+      <div slot="artifact" class="cx-art">
+        <vg-artifact id="cx-art" heading="Reply to Camille Durand" kind="email" status="drafting" agent="Refund agent">
+          <vg-inline-ask id="cx-ask" agent="Refund agent" hint="Select text in the message to ask Refund agent for a change">
+            <vg-email-draft id="cx-mail" agent="Refund agent" from="refunds@maison-lune.example" busy></vg-email-draft>
+          </vg-inline-ask>
+        </vg-artifact>
+      </div>
+    </vg-canvas-layout>
+  </div>
+  <div class="cx-foot" data-nocode>
+    <div class="demo-bar"><span>Jump to</span>
+      <button type="button" data-step="draft">1 · Draft ready</button>
+      <button type="button" data-step="ask">2 · Ask to shorten</button>
+      <button type="button" data-step="review">3 · Review suggestions</button>
+      <button type="button" data-step="send">4 · Press Send</button>
+      <button type="button" data-step="restart">Start over</button>
+    </div>
+    <div class="demo-log" id="cx-log" aria-label="Events the host receives" role="log"></div>
+  </div>
+  <script type="module">
+    const R = globalThis.refund;
+    const $ = (id) => document.getElementById(id);
+    const layout = $('cx'), art = $('cx-art'), ask = $('cx-ask'), mail = $('cx-mail'), cv = $('cx-cv'), logEl = $('cx-log');
+    const say = (text) => {
+      const t = document.createElement('div');
+      t.className = 'turn'; t.dataset.role = 'agent'; t.dataset.added = '';
+      const s = document.createElement('small'); s.textContent = 'Refund agent';
+      const p = document.createElement('p'); p.textContent = text;
+      t.append(s, p); cv.append(t);
+      t.scrollIntoView?.({ block: 'nearest' });
+    };
+    let timer, versions = 1;
+    const setVersion = (note) => { art.versionCount = versions; art.version = versions; art.versionNote = note; };
+    art.actions = [{ id: 'copy', label: 'Copy', icon: 'copy', tier: 'read' }];
+    $('cx-receipt').at = Date.now() - 60000;
+
+    function start(instant = false) {
+      clearInterval(timer);
+      cv.querySelectorAll('[data-added]').forEach((n) => n.remove());
+      logEl.textContent = '';
+      versions = 1; setVersion('');
+      ask.dismiss();
+      mail.status = 'draft'; mail.suggestions = [];
+      mail.reset();
+      $('cx-acts').hidden = true;
+      $('cx-status').textContent = 'Refund done. I am writing the email in the panel beside this conversation.';
+      art.status = 'drafting'; mail.busy = true;
+      const words = R.draftBody.split(/(?<=\s)/);
+      let i = instant ? words.length : 0;
+      const tick = () => {
+        i = Math.min(words.length, i + 6);
+        mail.draft = { ...R.draft, body: words.slice(0, i).join('') };
+        if (i < words.length) return;
+        clearInterval(timer);
+        mail.busy = false; art.status = 'ready'; art.changedBy = R.agent; art.changedAt = String(Date.now());
+        setVersion('written by Refund agent');
+        $('cx-status').textContent = 'The draft is ready. Select any sentence in it to ask me for a change. I also have 3 suggestions of my own.';
+        $('cx-acts').hidden = false;
+      };
+      if (instant) tick(); else timer = setInterval(tick, 60);
+    }
+
+    ask.addEventListener('vg-inline-ask', (e) => {
+      R.log(logEl, 'vg-inline-ask', e.detail);
+      setTimeout(() => ask.propose(R.reply(e.detail)), 700);
+    });
+    ask.addEventListener('vg-inline-accept', (e) => {
+      R.log(logEl, 'vg-inline-accept', { action: e.detail.action, replacement: e.detail.replacement });
+      say('Shortened as you asked. The message is marked “edited by you”.');
+    });
+    mail.addEventListener('vg-email-change', (e) => {
+      if (mail.busy) return;
+      versions = Math.max(2, versions); setVersion('edited by you');
+    });
+    $('cx-review').addEventListener('click', () => review());
+    function review() {
+      const s = R.suggestionsFor(mail.value.body);
+      mail.suggestions = s;
+      say(`${s.length} suggestions are marked in the message. The one about working days changes a fact, so “Accept all” leaves it for you.`);
+      $('cx-acts').hidden = true;
+    }
+    mail.addEventListener('vg-suggestion-resolve', (e) => R.log(logEl, 'vg-suggestion-resolve', { ids: e.detail.ids, status: e.detail.status, edited: e.detail.edited }));
+    mail.addEventListener('vg-doc-change', (e) => { if (e.detail.pending === 0 && e.detail.status !== 'undone') say('All suggestions reviewed. Send when you are ready: you will be asked to approve.'); });
+    mail.addEventListener('vg-email-send', (e) => {
+      // A real host opens its approval here (see <vg-approval>) and sets status="sent" only once approved.
+      const { body, ...rest } = e.detail;
+      R.log(logEl, 'vg-email-send', { ...rest, body: body.slice(0, 60) + '…' });
+      R.log(logEl, 'host', 'would now open an approval for this costly action. The demo stops here: nothing was sent.');
+      say('Send requested. I am waiting for your approval before anything leaves.');
+    });
+    art.addEventListener('vg-artifact-action', (e) => R.log(logEl, 'vg-artifact-action', { id: e.detail.id, tier: e.detail.tier }));
+    art.addEventListener('vg-artifact-version', (e) => R.log(logEl, 'vg-artifact-version', e.detail));
+
+    const selectLong = () => {
+      const ta = mail.shadowRoot.querySelector('#body');
+      const at = ta ? ta.value.indexOf(R.long) : -1;
+      if (at < 0) return false;
+      ta.focus({ preventScroll: true }); ta.setSelectionRange(at, at + R.long.length);
+      ask.readSelection();
+      return true;
+    };
+    const steps = {
+      restart: () => start(false),
+      draft: () => start(true),
+      ask: () => { start(true); mail.update(); if (selectLong()) { ask.ask({ action: ask.actions[0] }); } },
+      review: () => { start(true); mail.setBody(mail.value.body.replace(R.long, R.short)); review(); },
+      send: () => { steps.review(); mail.update(); const sd = mail.shadowRoot.querySelector('vg-suggest-doc'); sd.onSuggestAcceptAll(); sd.resolve('days', 'accepted'); mail.update(); mail.shadowRoot.querySelector('button[type="submit"]').click(); },
+    };
+    document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => steps[b.dataset.step]()));
+    const wanted = new URLSearchParams(location.search).get('step');
+    customElements.whenDefined('vg-email-draft').then(() => (steps[wanted] || steps.restart)());
+  </script>
+</vg-specimen>
+
+<h2>The frame</h2>
+<p>An artifact is one thing with one state. The frame says what it is, who last touched it and which version is on screen, offers at most two actions, and ends with a sentence on what the main one will do.</p>
+
+<vg-specimen name="Artifact" tag="vg-artifact" note="Statuses: drafting (the body is busy and your edits are held, not lost), ready, edited by you, accepted, sent, not sent. A costly action such as Send only emits vg-artifact-action with needsApproval: true. The square button opens the full view: focus stays inside and Escape leaves.">
+  <div class="demo-bar" data-nocode><span>Status</span>
+    <button type="button" data-st="drafting">Drafting</button><button type="button" data-st="ready">Ready</button><button type="button" data-st="edited">Edited by you</button>
+    <button type="button" data-st="accepted">Accepted</button><button type="button" data-st="sent">Sent</button><button type="button" data-st="failed">Not sent</button>
+  </div>
+  <vg-artifact id="a1" heading="Internal note on ticket #9912" kind="document" status="drafting" agent="Refund agent"
+    version="3" version-count="5" version-note="edited by you"
+    consequence="Send posts this note to ticket #9912, where the whole support team can read it. It can be edited afterwards, not unposted.">
+    <div class="doc">
+      <p>Camille Durand reported on 14 March that the Lune kettle from order #4821 arrived with a cracked lid. She sent two photos; both show the crack along the hinge.</p>
+      <p>The order was inside the 30-day window, so the full 84,00 € was refunded to her Visa. No return was requested: the carrier's damage report covers the item.</p>
+      <label for="a1-tag">Tag for the ticket (type here while the agent is still writing)</label>
+      <input id="a1-tag" name="tag" value="Damaged item" autocomplete="off">
+    </div>
+  </vg-artifact>
+  <p class="demo-label">Long title, a table, one version, no actions</p>
+  <vg-artifact heading="Orders from Camille Durand in the last 12 months, with refunds, replacements and delivery incidents" kind="table" status="accepted" changed-by="you" id="a2" no-expand>
+    <table class="orders">
+      <thead><tr><th>Order</th><th>Item</th><th>Outcome</th><th class="n">Total</th></tr></thead>
+      <tbody>
+        <tr><td>#4821</td><td>Lune kettle, 1.2 l</td><td>Refunded, damaged</td><td class="n">84,00 €</td></tr>
+        <tr><td>#4410</td><td>Filter papers ×3</td><td>Delivered</td><td class="n">12,60 €</td></tr>
+        <tr><td>#3987</td><td>Pour-over stand</td><td>Replaced, late delivery</td><td class="n">39,00 €</td></tr>
+      </tbody>
+    </table>
+  </vg-artifact>
+  <p class="demo-label">Nothing written yet</p>
+  <vg-artifact heading="Reply to Jonas Weber" kind="email" status="drafting" agent="Refund agent" no-expand></vg-artifact>
+  <div class="demo-log" id="a-log" role="log" aria-label="Artifact events"></div>
+  <script type="module">
+    const R = globalThis.refund, a1 = document.getElementById('a1'), log = document.getElementById('a-log');
+    a1.actions = [
+      { id: 'send', label: 'Send to ticket', icon: 'send', tier: 'costly', primary: true },
+      { id: 'copy', label: 'Copy', icon: 'copy', tier: 'read' },
+      { id: 'download', label: 'Download as text', tier: 'read' },
+      { id: 'discard', label: 'Discard draft', tier: 'write' },
+    ];
+    document.getElementById('a2').changedAt = Date.now() - 4 * 60000;
+    const paint = () => document.querySelectorAll('[data-st]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.st === a1.status)));
+    document.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => {
+      a1.status = b.dataset.st;
+      a1.changedBy = b.dataset.st === 'edited' ? 'you' : R.agent; a1.changedAt = String(Date.now());
+      paint();
+    }));
+    paint();
+    for (const name of ['vg-artifact-action', 'vg-artifact-version', 'vg-artifact-flush', 'vg-artifact-edited', 'vg-artifact-expand']) {
+      a1.addEventListener(name, (e) => { R.log(log, name, name === 'vg-artifact-action' ? { id: e.detail.id, tier: e.detail.tier, needsApproval: e.detail.needsApproval } : e.detail); queueMicrotask(paint); });
+    }
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Canvas layout" tag="vg-canvas-layout" note="Drag the separator, or focus it and use the arrow keys (Shift for bigger steps, Home and End for the limits, Enter or a double-click to reset). Neither pane goes under its minimum. When both minimums no longer fit, one pane shows at a time with a single switch. Opening an artifact moves focus to it.">
+  <div class="demo-bar" data-nocode>
+    <button type="button" id="l-open">Open the artifact</button><button type="button" id="l-close">Close it</button>
+  </div>
+  <div class="lay">
+    <vg-canvas-layout id="l1" split="0.42" min-conversation="240" min-artifact="300" artifact-label="Case checklist">
+      <div slot="conversation" class="cv">
+        <div class="turn" data-role="you"><small>You</small><p>What is left on Camille's case?</p></div>
+        <div class="turn" data-role="agent"><small>Refund agent</small><p>Two things: the email is waiting for your approval, and the ticket closes once it is sent. The list is beside this conversation.</p></div>
+      </div>
+      <div slot="artifact" class="pane-demo">
+        <p><strong>Case checklist</strong></p>
+        <p>Refund issued. Email drafted. Ticket #9912 still open.</p>
+        <button type="button">A focusable thing inside the artifact</button>
+      </div>
+    </vg-canvas-layout>
+  </div>
+  <p class="demo-label">At 340px wide: one pane and a switch</p>
+  <div class="lay demo-narrow">
+    <vg-canvas-layout id="l2" active="artifact" artifact-label="Case checklist">
+      <div slot="conversation" class="cv"><div class="turn" data-role="agent"><small>Refund agent</small><p>The list is in the other pane.</p></div></div>
+      <div slot="artifact" class="pane-demo"><p><strong>Case checklist</strong></p><p>Refund issued. Email drafted. Ticket #9912 still open.</p></div>
+    </vg-canvas-layout>
+  </div>
+  <div class="demo-log" id="l-log" role="log" aria-label="Layout events"></div>
+  <script type="module">
+    const R = globalThis.refund, l1 = document.getElementById('l1'), log = document.getElementById('l-log');
+    document.getElementById('l-open').addEventListener('click', () => l1.focusArtifact());
+    document.getElementById('l-close').addEventListener('click', () => l1.closeArtifact());
+    for (const el of [l1, document.getElementById('l2')]) for (const name of ['vg-split-change', 'vg-pane-change']) el.addEventListener(name, (e) => R.log(log, name, e.detail));
+  </script>
+</vg-specimen>
+
+<h2>Reading what changed</h2>
+<p>A change is shown where it happened, with a sign and a spoken label as well as a tint, and each one can be taken or refused on its own.</p>
+
+<vg-specimen name="Diff" tag="vg-diff" note="Press n and p to move between changes, a to accept, r to reject, u to undo a decision. Prose is set in proportional type with the changed words marked inside the paragraph; code and data are monospace, line by line, and can go side by side. Unchanged stretches fold away.">
+  <p class="demo-label">Prose, by word: the email before and after review</p>
+  <vg-diff id="d1" prose></vg-diff>
+  <div class="demo-log" id="d-log" role="log" aria-label="Diff events"></div>
+  <p class="demo-label">Code, side by side: the refund rules the agent wants to change</p>
+  <vg-diff id="d2" mode="split" context="2"></vg-diff>
+  <p class="demo-label">Line granularity, and a long line that has to wrap</p>
+  <vg-diff id="d3" granularity="line" context="1"></vg-diff>
+  <div class="demo-grid-2">
+    <div><p class="demo-label">Identical texts</p><vg-diff before="Refund 84,00 € to Visa ··42" after="Refund 84,00 € to Visa ··42"></vg-diff></div>
+    <div><p class="demo-label">Nothing to compare yet</p><vg-diff></vg-diff></div>
+  </div>
+  <script type="module">
+    const R = globalThis.refund, log = document.getElementById('d-log');
+    const d1 = document.getElementById('d1');
+    d1.before = R.draftBody;
+    d1.after = R.draftBody.replace(R.long, R.short).replace('in 5 days', 'within 5 working days').replace('The refund desk', 'Inès Morel, refund desk')
+      .replace('Best regards,', 'P.S. The receipt for the refund is attached.\n\nBest regards,');
+    d1.addEventListener('vg-diff-accept', (e) => R.log(log, 'vg-diff-accept', { hunks: e.detail.hunks, all: e.detail.all }));
+    d1.addEventListener('vg-diff-reject', (e) => R.log(log, 'vg-diff-reject', { hunks: e.detail.hunks, all: e.detail.all }));
+    d1.addEventListener('vg-diff-change', (e) => R.log(log, 'vg-diff-change', { pending: e.detail.pending, decisions: e.detail.decisions, chars: e.detail.text.length }));
+
+    const rules = `# refund-rules.yaml
+version: 12
+currency: EUR
+
+auto_approve:
+  max_amount: 50.00
+  window_days: 30
+  reasons:
+    - damaged_item
+    - wrong_item
+
+needs_approval:
+  above_amount: 50.00
+  approvers:
+    - role: support_lead
+    - role: finance
+  expires_after_minutes: 30
+
+notify:
+  customer: true
+  template: refund_confirmed
+  channels:
+    - email
+
+returns:
+  required: true
+  label: prepaid
+  skip_when:
+    - carrier_damage_report
+`;
+    const d2 = document.getElementById('d2');
+    d2.before = rules;
+    d2.after = rules.replace('version: 12', 'version: 13').replace('max_amount: 50.00', 'max_amount: 100.00').replace('    - wrong_item\n', '    - wrong_item\n    - late_delivery\n')
+      .replace('above_amount: 50.00', 'above_amount: 100.00').replace('    - role: finance\n', '').replace('    - email\n', '    - email\n    - sms\n');
+    const d3 = document.getElementById('d3');
+    d3.before = 'order_id,customer,reason,amount\n4821,Camille Durand,damaged_item,84.00\n4410,Camille Durand,none,12.60\n3987,Camille Durand,late_delivery,39.00\n';
+    d3.after = 'order_id,customer,reason,amount,note\n4821,Camille Durand,damaged_item,84.00,"Carrier damage report CD-2291 attached; two photos from the customer show the crack along the hinge of the lid; no return requested"\n4410,Camille Durand,none,12.60,\n3987,Camille Durand,late_delivery,39.00,\n';
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Record diff" tag="vg-record-diff" note="For a write to a structured record. Applied mode pairs with a receipt: the agent already wrote, and each field can be reverted on its own. Proposed mode asks first. Unchanged fields are folded; long text falls back to a word diff; nested objects are flattened to dotted paths with readable labels.">
+  <p class="demo-label">Applied: the agent updated the contact (the receipt's Undo reverts everything)</p>
+  <div class="docs-stack">
+    <vg-receipt id="r-rec" action="Updated contact after refund" target="Camille Durand · 7 fields" tier="write" agent="Refund agent"></vg-receipt>
+    <vg-record-diff id="r1" heading="Contact · Camille Durand" agent="Refund agent"></vg-record-diff>
+  </div>
+  <p class="demo-label">Proposed: nothing is written until each field is accepted</p>
+  <vg-record-diff id="r2" mode="proposed" heading="Order #4821" agent="Refund agent"></vg-record-diff>
+  <div class="demo-grid-2">
+    <div><p class="demo-label">Nothing changed</p><vg-record-diff id="r3" heading="Ticket #9912" agent="Refund agent"></vg-record-diff></div>
+    <div><p class="demo-label">No record yet</p><vg-record-diff agent="Refund agent"></vg-record-diff></div>
+  </div>
+  <div class="demo-log" id="r-log" role="log" aria-label="Record events"></div>
+  <script type="module">
+    const R = globalThis.refund, log = document.getElementById('r-log');
+    const before = {
+      name: 'Camille Durand', email: 'camille.durand@example.com', phone: '+33 6 12 34 56 78', language: 'French', segment: 'Returning customer',
+      status: 'Open case', lifetimeValue: 135.6, ordersCount: 3, lastOrder: '#4821', marketingOptIn: true, owner: 'Inès Morel', createdAt: '2023-11-02', source: 'Web shop',
+      address: { street: '14 rue des Tanneurs', city: 'Lyon', postalCode: '69003', country: 'France' },
+      tags: ['coffee', 'newsletter'], preferredContact: 'Email', timezone: 'Europe/Paris', vatNumber: '',
+      notes: 'Prefers email over phone.\nAsked in January for delivery to a pickup point.',
+    };
+    const after = {
+      ...before, status: 'Refunded', lifetimeValue: 51.6, tags: ['coffee', 'newsletter', 'damaged-item'],
+      address: { ...before.address, postalCode: '69007' },
+      notes: 'Prefers email over phone.\nAsked in January for delivery to a pickup point.\nKettle from order #4821 arrived cracked on 14 March; refunded 84,00 € in full, no return requested (carrier damage report CD-2291).',
+      lastRefund: { amount: '84,00 €', date: '2026-03-14' },
+    };
+    delete after.phone;
+    const r1 = document.getElementById('r1');
+    r1.before = before; r1.after = after;
+    r1.labels = { lifetimeValue: 'Lifetime value (€)', 'address.postalCode': 'Postal code', lastOrder: 'Last order' };
+    const rec = document.getElementById('r-rec'); rec.at = Date.now() - 30000; rec.undoUntil = Date.now() + 10 * 60000;
+    rec.addEventListener('vg-undo', () => { r1.onRecordRejectAll(); R.log(log, 'vg-undo', 'the receipt reverted every field'); });
+    const r2 = document.getElementById('r2');
+    r2.before = { status: 'Delivered', refund: { amount: 0, method: '' }, returnRequired: true, internalNote: '' };
+    r2.after = { status: 'Refunded', refund: { amount: 84, method: 'Visa ··42' }, returnRequired: false, internalNote: 'Damaged in transit. Carrier report CD-2291.' };
+    const r3 = document.getElementById('r3');
+    r3.before = { subject: 'Kettle arrived cracked', priority: 'Normal', assignee: 'Inès Morel' }; r3.after = { ...r3.before };
+    for (const el of [r1, r2]) for (const name of ['vg-record-accept', 'vg-record-revert', 'vg-record-change']) {
+      el.addEventListener(name, (e) => R.log(log, name, name === 'vg-record-change' ? { pending: e.detail.pending, decisions: e.detail.decisions } : { paths: e.detail.paths, all: e.detail.all }));
+    }
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Version history" tag="vg-version-history" note="Each stop on the line is a version: who, when, and what changed, computed from the diff. Restore asks once, in place, and adds the old text as a new version, so nothing is ever deleted. Tick two versions to compare them.">
+  <vg-version-history id="v1"></vg-version-history>
+  <p class="demo-label">One version, and none</p>
+  <div class="demo-grid-2">
+    <vg-version-history id="v2"></vg-version-history>
+    <vg-version-history></vg-version-history>
+  </div>
+  <div class="demo-log" id="v-log" role="log" aria-label="Version events"></div>
+  <script type="module">
+    const R = globalThis.refund, log = document.getElementById('v-log'), t = Date.now();
+    const first = R.draftBody.split('\n\n').slice(0, 3).join('\n\n');
+    const v3 = R.draftBody.replace(R.long, R.short);
+    const v1 = document.getElementById('v1');
+    v1.versions = [
+      { text: first, author: R.agent, at: t - 9 * 60000 },
+      { text: R.draftBody, author: R.agent, at: t - 8 * 60000, label: 'Added the no-return paragraph and a sign-off' },
+      { text: v3, author: 'you', at: t - 5 * 60000, label: 'Shortened the opening' },
+      { text: v3.replace('in 5 days', 'within 5 working days'), author: R.agent, at: t - 4 * 60000, label: 'Working days, per policy R-12' },
+      { text: v3.replace('in 5 days', 'within 5 working days').replace('The refund desk', 'Inès Morel, refund desk'), author: 'you', at: t - 60000 },
+    ];
+    document.getElementById('v2').versions = [{ text: first, author: R.agent, at: t - 9 * 60000 }];
+    for (const name of ['vg-version-restore', 'vg-version-change', 'vg-version-compare', 'vg-version-select']) {
+      v1.addEventListener(name, (e) => R.log(log, name, name === 'vg-version-change' ? { current: e.detail.current, restoredFrom: e.detail.restoredFrom, versions: e.detail.versions.length } : name === 'vg-version-compare' ? e.detail : { id: e.detail.id }));
+    }
+  </script>
+</vg-specimen>
+
+<h2>Correcting it</h2>
+<p>The person edits the artifact itself. The agent's proposals are marks on the text, never a second copy to reconcile by hand.</p>
+
+<vg-specimen name="Suggested edits" tag="vg-suggest-doc" note="Tab or j / k moves between suggestions, Enter accepts, Delete rejects, e opens “Edit instead” for your own wording, Escape closes the card. “Accept all” takes wording and formatting only: edits that change a fact, and edits that overlap, wait to be read one by one. Every bulk action can be undone from the bar that follows it, or with Ctrl/Cmd+Z.">
+  <vg-suggest-doc id="s1" agent="Refund agent"></vg-suggest-doc>
+  <div class="demo-log" id="s-log" role="log" aria-label="Suggestion events"></div>
+  <p class="demo-label">No suggestions, and a document the agent is still writing</p>
+  <div class="demo-grid-2">
+    <vg-suggest-doc id="s2" agent="Refund agent"></vg-suggest-doc>
+    <vg-suggest-doc id="s3" agent="Refund agent" busy></vg-suggest-doc>
+  </div>
+  <script type="module">
+    const R = globalThis.refund, log = document.getElementById('s-log');
+    const macro = `Macro: damaged item, refund without return
+
+Hello {first name},
+
+Thank you for getting in touch, and please accept our apologies for the state your order arrived in. We know how disappointing it is to wait for a parcel and open it to find something broken.
+
+We have refunded the full amount of {amount} to the payment method you used. Refunds usually reach your account in 5 days, depending on your bank. You will receive a separate confirmation from our payment provider.
+
+You do not need to return the item. Please dispose of it safely, as broken ceramic and glass can have sharp edges.
+
+If you would prefer a replacement instead of a refund, reply to this email in the next 14 days and we will send one out free of charge, with tracked delivery.
+
+Best regards,
+The refund desk`;
+    const s1 = document.getElementById('s1');
+    s1.text = macro;
+    s1.suggestions = R.suggestionsFor(macro, [
+      { id: 'm1', find: 'Thank you for getting in touch, and please accept our apologies', replacement: 'Thank you for writing, and we are sorry', reason: 'You asked for a plainer tone in macros.', tier: 'write' },
+      { id: 'm2', find: 'We know how disappointing it is to wait for a parcel and open it to find something broken.', replacement: '', reason: 'Customers skim this sentence; the apology above already covers it.', tier: 'write' },
+      { id: 'm3', find: 'the full amount of {amount}', replacement: '{amount} in full', reason: 'Shorter, same meaning.', tier: 'write' },
+      { id: 'm4', find: 'in 5 days', replacement: 'within 5 working days', reason: 'Policy R-12 promises working days, not calendar days.', tier: 'costly' },
+      { id: 'm5', find: 'reach your account in 5 days, depending on your bank', replacement: 'reach your account within a week', reason: 'An alternative that avoids naming a number of days.', tier: 'costly' },
+      { id: 'm6', find: 'You do not need to return the item.', replacement: 'There is no need to send the item back.', reason: 'Friendlier.', tier: 'write' },
+      { id: 'm7', find: 'ceramic and glass', replacement: 'ceramic or glass', reason: 'Either material, not both.', tier: 'read' },
+      { id: 'm8', find: 'in the next 14 days', replacement: 'within 30 days', reason: 'The replacement window was extended to 30 days on 1 March.', tier: 'costly' },
+      { id: 'm9', find: 'The refund desk', replacement: '{agent name}, refund desk', reason: 'Macros are signed by the person who sends them.', tier: 'write' },
+    ]);
+    s1.addEventListener('vg-suggestion-resolve', (e) => R.log(log, 'vg-suggestion-resolve', { ids: e.detail.ids, status: e.detail.status, edited: e.detail.edited, replacement: e.detail.replacement }));
+    s1.addEventListener('vg-doc-change', (e) => R.log(log, 'vg-doc-change', { pending: e.detail.pending, chars: e.detail.text.length }));
+    document.getElementById('s2').text = 'Hello Camille,\n\nYour refund of 84,00 € for order #4821 was issued today.';
+    const s3 = document.getElementById('s3');
+    s3.text = 'Hello Jonas,\n\nThank you for your patience while we looked into order #5077. We have';
+    s3.suggestions = R.suggestionsFor(s3.text, [{ id: 'j1', find: 'Thank you for your patience', replacement: 'Thanks for waiting', reason: 'Shorter.', tier: 'write' }]);
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Inline ask" tag="vg-inline-ask" note="Select text in the passage below. A small bar offers quick actions and a free question, with the selection quoted; the reply comes back in place as a diff to accept or reject. Selecting and copying work as usual. By keyboard, the “Ask about selection” button after the content opens the same bar, and Escape dismisses it. Here “Translate” fails on purpose to show the error reply.">
+  <div class="demo-frame">
+  <vg-inline-ask id="i1" agent="Refund agent">
+    <div class="doc" id="i1-doc">
+      <p>We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.</p>
+      <p>You do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
+    </div>
+  </vg-inline-ask>
+  </div>
+  <div class="demo-log" id="i-log" role="log" aria-label="Inline ask events"></div>
+  <script type="module">
+    const R = globalThis.refund, i1 = document.getElementById('i1'), log = document.getElementById('i-log');
+    i1.actions = [
+      { id: 'shorten', label: 'Shorten', doing: 'Shortening' },
+      { id: 'friendlier', label: 'Make friendlier', doing: 'Rewording' },
+      { id: 'explain', label: 'Explain', doing: 'Explaining' },
+      { id: 'translate', label: 'Translate', doing: 'Translating' },
+    ];
+    i1.addEventListener('vg-inline-ask', (e) => { R.log(log, 'vg-inline-ask', e.detail); setTimeout(() => i1.propose(R.reply(e.detail)), 600); });
+    for (const name of ['vg-inline-accept', 'vg-inline-reject', 'vg-inline-cancel']) i1.addEventListener(name, (e) => R.log(log, name, e.detail));
+    const step = new URLSearchParams(location.search).get('ask');
+    if (step) customElements.whenDefined('vg-inline-ask').then(() => {
+      const node = document.querySelector('#i1-doc p').firstChild, at = node.data.indexOf('We have refunded the full');
+      const range = document.createRange(); range.setStart(node, at); range.setEnd(node, node.data.indexOf('.', at) + 1);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      i1.readSelection();
+      if (step !== 'bar') { i1.ask({ action: i1.actions.find((a) => a.id === step) }); }
+    });
+  </script>
+</vg-specimen>
+
+<h2>Artifacts with a shape</h2>
+<p>Some artifacts are not free text. An email has recipients and a point of no return; a checklist has owners.</p>
+
+<vg-specimen name="Email draft" tag="vg-email-draft" note="Recipients are chips with validation; anything you change is marked “edited by you” with a way back to the agent's version. The send row names the real addresses. Pressing Send only emits vg-email-send, cancelable, for the host to route through an approval: the component never sends and never marks itself sent.">
+  <p class="demo-label">Draft, with a subject you changed</p>
+  <div class="demo-frame"><vg-email-draft id="e1" agent="Refund agent" from="refunds@maison-lune.example"></vg-email-draft></div>
+  <div class="demo-log" id="e-log" role="log" aria-label="Email events"></div>
+  <p class="demo-label">Not sent: an invalid address, many recipients, a long attachment name. The draft is kept.</p>
+  <div class="demo-frame"><vg-email-draft id="e2" agent="Refund agent" status="failed" error="The mail server refused the message (550: mailbox unavailable for finance-approvals@maison-lune.example)."></vg-email-draft></div>
+  <div class="demo-grid-2">
+    <div><p class="demo-label">Sent: read-only, with the time</p><div class="demo-frame"><vg-email-draft id="e3" agent="Refund agent" status="sent"></vg-email-draft></div></div>
+    <div><p class="demo-label">The agent is still writing</p><div class="demo-frame"><vg-email-draft id="e4" agent="Refund agent" busy></vg-email-draft></div></div>
+  </div>
+  <script type="module">
+    const R = globalThis.refund, log = document.getElementById('e-log');
+    await customElements.whenDefined('vg-email-draft');
+    const e1 = document.getElementById('e1');
+    e1.draft = R.draft;
+    e1.edit('subject', 'Your refund of 84,00 € for order #4821');
+    e1.addEventListener('vg-email-change', (e) => R.log(log, 'vg-email-change', { field: e.detail.field, edited: e.detail.edited }));
+    e1.addEventListener('vg-email-send', (e) => R.log(log, 'vg-email-send', { summary: e.detail.summary, recipients: e.detail.recipients, edited: e.detail.edited, tier: e.detail.tier }));
+    const e2 = document.getElementById('e2');
+    e2.draft = {
+      to: ['Camille Durand <camille.durand@example.com>', 'finance-approvals@maison-lune.example', 'jonas.weber@example'],
+      cc: ['ines.morel@maison-lune.example', 'support-leads@maison-lune.example'],
+      subject: 'Refund confirmation and carrier damage report for order #4821 (Lune kettle, cracked lid, delivered 13 March)',
+      body: 'Hello Camille,\n\nPlease find attached the refund receipt and the carrier damage report for your records.\n\nBest regards,\nInès Morel, refund desk',
+      attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }, { name: 'carrier-damage-report-CD-2291-lyon-depot-photos-and-signature-2026-03-13.pdf', size: 2411724 }],
+    };
+    e2.addEventListener('vg-email-send', (e) => R.log(log, 'vg-email-send', { retry: e.detail.retry, summary: e.detail.summary }));
+    const e3 = document.getElementById('e3');
+    e3.draft = { ...R.draft, body: R.draftBody.replace(R.long, R.short).replace('in 5 days', 'within 5 working days') };
+    e3.sentAt = String(Date.now() - 12 * 60000);
+    document.getElementById('e4').draft = { to: ['jonas.weber@example.com'], cc: [], subject: 'About your order #5077', body: 'Hello Jonas,\n\nThank you for your patience while we looked into', attachments: [] };
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Checklist" tag="vg-checklist-artifact" note="A list the agent keeps up to date. Tick an item, hand it to the agent or take it over, add one. Items the agent changed since you last looked carry a mark that clears once the pointer or the focus has been on them.">
+  <div class="demo-bar" data-nocode><button type="button" id="c-sim">Simulate the agent finishing an item</button></div>
+  <vg-checklist-artifact id="c1" agent="Refund agent"></vg-checklist-artifact>
+  <div class="demo-log" id="c-log" role="log" aria-label="Checklist events"></div>
+  <p class="demo-label">Empty, and read-only</p>
+  <div class="demo-grid-2">
+    <vg-checklist-artifact agent="Refund agent"></vg-checklist-artifact>
+    <vg-checklist-artifact id="c3" agent="Refund agent" readonly></vg-checklist-artifact>
+  </div>
+  <script type="module">
+    const R = globalThis.refund, c1 = document.getElementById('c1'), log = document.getElementById('c-log'), t = Date.now();
+    c1.lastSeen = String(t - 20 * 60000);
+    c1.items = [
+      { id: 'photos', label: 'Check the two photos against the order', owner: 'agent', status: 'done', evidence: { label: 'Photo check, 2 of 2 match', href: '#photos' }, changedBy: R.agent, changedAt: t - 40 * 60000 },
+      { id: 'refund', label: 'Refund 84,00 € to Visa ··42', owner: 'agent', status: 'done', evidence: { label: 'Receipt #R-4821', href: '#receipt' }, changedBy: R.agent, changedAt: t - 12 * 60000 },
+      { id: 'email', label: 'Send the confirmation email to camille.durand@example.com', owner: 'you', status: 'todo', note: 'waiting for your approval', changedBy: R.agent, changedAt: t - 9 * 60000 },
+      { id: 'carrier', label: 'File the damage claim with the carrier, including the depot scan, both photos and the signed delivery note', owner: 'agent', status: 'blocked', note: 'the carrier portal asks for a login the agent does not have', changedBy: R.agent, changedAt: t - 6 * 60000 },
+      { id: 'stock', label: 'Flag the batch of Lune kettles for a packaging check', owner: 'agent', status: 'doing', changedBy: R.agent, changedAt: t - 30 * 60000 },
+      { id: 'close', label: 'Close ticket #9912', owner: 'you', status: 'todo', changedBy: 'you', changedAt: t - 50 * 60000 },
+    ];
+    document.getElementById('c3').items = c1.items.slice(0, 3);
+    for (const name of ['vg-checklist-change', 'vg-checklist-seen']) c1.addEventListener(name, (e) => R.log(log, name, name === 'vg-checklist-seen' ? e.detail : { id: e.detail.id, change: e.detail.change, status: e.detail.status, owner: e.detail.owner }));
+    document.getElementById('c-sim').addEventListener('click', () => {
+      c1.lastSeen = String(Date.now() - 1000);
+      c1.items = c1.items.map((i) => (i.id === 'stock' ? { ...i, status: 'done', evidence: { label: 'Batch L-0312 flagged', href: '#batch' }, changedBy: R.agent, changedAt: Date.now() } : i));
+    });
+  </script>
+</vg-specimen>
+
+</main>
+</body></html>

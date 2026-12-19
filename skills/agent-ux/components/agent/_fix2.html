@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-vg-locale="fr-FR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>temp review page</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<script type="module" src="./index.js"></script>
+<style>
+  body { margin: 0; padding: 16px; background: var(--vg-bg); }
+  section { display: none; }
+  section.on { display: grid; gap: 14px; }
+  h6 { margin: 8px 0 0; font: 600 11px system-ui; color: var(--vg-fg-3); }
+  .w530 { max-width: 530px; } .w320 { max-width: 320px; } .w400 { max-width: 400px; }
+  .round { --vg-radius-sm: 14px; --vg-radius: 22px; --vg-tier-radius: 999px; --vg-btn-radius: 999px; }
+</style>
+</head>
+<body class="vg-page">
+<section id="rc">
+  <vg-run-controls id="rc-run" label="Refund for order #4821"></vg-run-controls>
+  <vg-run-controls status="waiting" waiting-on="approval" label="Refund for order #4821" elapsed="11000"></vg-run-controls>
+  <vg-run-controls status="waiting" waiting-on="Léa Martin in Finance has to release the payment" label="Refund for order #4907"></vg-run-controls>
+  <vg-run-controls status="waiting" label="Refund for order #4830"></vg-run-controls>
+  <vg-run-controls status="paused" label="Weekly refund batch, 14 orders" elapsed="252000"></vg-run-controls>
+  <vg-run-controls status="finished" label="Refund for order #4655" elapsed="41000"></vg-run-controls>
+  <div class="w320"><vg-run-controls status="waiting" waiting-on="approval" label="Refund for order #4821"></vg-run-controls></div>
+  <div class="round"><vg-run-controls status="waiting" waiting-on="plan" label="Brand pack with large radii"></vg-run-controls></div>
+</section>
+<section id="track">
+  <h6>approved, running (step.approval)</h6>
+  <vg-run-track id="t1"></vg-run-track>
+  <h6>530 waiting</h6>
+  <div class="w530"><vg-run-track id="t2"></vg-run-track></div>
+  <h6>530 plan</h6>
+  <div class="w530"><vg-run-track id="t3" blocked="plan"></vg-run-track></div>
+  <h6>530 running last, approvals prop</h6>
+  <div class="w530"><vg-run-track id="t6"></vg-run-track></div>
+  <h6>320</h6>
+  <div class="w320"><vg-run-track id="t4"></vg-run-track></div>
+  <h6>large radii brand</h6>
+  <div class="round"><vg-run-track id="t5"></vg-run-track></div>
+  <h6>14 steps</h6>
+  <vg-run-track id="t7"></vg-run-track>
+  <h6>skipped</h6>
+  <vg-run-track id="t8" selected="k5"></vg-run-track>
+</section>
+<section id="steps">
+  <vg-steps id="s1"></vg-steps>
+  <vg-steps id="s2"></vg-steps>
+  <div class="w400"><vg-steps id="s3"></vg-steps></div>
+</section>
+<section id="tl">
+  <vg-timeline id="tl1" label="Order #4821"></vg-timeline>
+  <div class="w320"><vg-timeline id="tl2" label="Order #4821"></vg-timeline></div>
+  <vg-timeline id="tl3" label="Refund desk activity"></vg-timeline>
+  <vg-timeline id="tl4" label="Returns agent activity"></vg-timeline>
+</section>
+<section id="fail">
+  <vg-failure id="f1"></vg-failure>
+  <vg-failure id="f2"></vg-failure>
+  <div class="w400"><vg-failure id="f3"></vg-failure></div>
+</section>
+<section id="misc">
+  <vg-budget spent='{"ms":7000,"cost":0.04}' limit='{"cost":2}'></vg-budget>
+  <vg-budget spent='{"ms":7000,"cost":0.04}'></vg-budget>
+  <vg-budget finished spent='{"ms":33000,"cost":0.04}'></vg-budget>
+  <vg-budget spent='{"ms":132000,"cost":1.64}' limit='{"ms":300000,"cost":2}'></vg-budget>
+  <div class="w400"><vg-budget spent='{"ms":7000,"cost":0.04}' limit='{"cost":2}'></vg-budget></div>
+  <vg-approval id="ap" enforced-by="Finance API" approve-label="Approve refund"></vg-approval>
+  <div class="w320"><vg-approval id="ap2"></vg-approval></div>
+  <vg-approval id="ap3"></vg-approval>
+  <vg-plan id="plan"></vg-plan>
+  <p style="max-width:60ch;font-size:14px">Camille Durand reported the damage two days after delivery<vg-citation id="c1" index="1"></vg-citation>, inside the 14 days the policy allows<vg-citation id="c2" index="2"></vg-citation>. The order is under 100 €, so nothing has to be sent back<vg-citation id="c3" index="12"></vg-citation>. And one more line of text to see the line height stay even across lines with and without markers in them.</p>
+  <vg-tool-call label="Search order history" tool="orders.search" tier="read" status="done" id="tc"></vg-tool-call>
+</section>
+<script type="module">
+  const want = new URLSearchParams(location.search).get('s') || 'rc';
+  document.getElementById(want).classList.add('on');
+  const $ = (id) => document.getElementById(id);
+  const now = Date.now(), min = 60000;
+  $('rc-run').startedAt = String(now - 33000);
+  const base = [
+    { id: 'a', label: 'Read order history', tier: 'read', targets: ['Camille Durand'] }, { id: 'b', label: 'Check the refund policy', tier: 'read' },
+    { id: 'c', label: 'Label the ticket', tier: 'write' }, { id: 'd', label: 'Refund 84,00 € to the original card', tier: 'costly', targets: ['order #4821'] },
+    { id: 'e', label: 'Email the customer', tier: 'costly' },
+  ];
+  const at = (n, st, extra = {}) => base.map((s, i) => ({ ...s, status: i < n ? 'done' : i === n ? st : 'pending', durationMs: i < n ? [2000, 33000, 600, 1100][i] : undefined, ...(i === n ? extra : {}) }));
+  $('t1').steps = at(3, 'running', { startedAt: now - 4000, approval: 'approved' });
+  $('t2').steps = at(3, 'waiting');
+  $('t3').steps = at(0, 'pending');
+  $('t6').steps = at(4, 'running', { startedAt: now - 2000 });
+  $('t6').approvals = { byId: { x1: { id: 'x1', stepId: 'e', status: 'edited' } }, order: ['x1'] };
+  $('t4').steps = at(3, 'waiting');
+  $('t5').steps = at(3, 'waiting');
+  $('t7').steps = Array.from({ length: 14 }, (_, n) => ({ id: 'b' + n, label: 'Refund order #' + (4790 + n), tier: ['read', 'write', 'costly'][n % 3], status: n < 7 ? 'done' : n === 7 ? 'failed' : 'pending', durationMs: n < 7 ? 1200 : undefined }));
+  const skipped = [
+    { id: 'k1', label: 'Read order history', tier: 'read', status: 'done', durationMs: 1200 },
+    { id: 'k3', label: 'Label the ticket', tier: 'write', status: 'done', durationMs: 600 },
+    { id: 'k4', label: 'Refund 84,00 € to the original card', tier: 'costly', status: 'failed', error: 'The Finance API did not answer in time.' },
+    { id: 'k5', label: 'Email the confirmation', tier: 'costly', status: 'skipped' },
+  ];
+  $('t8').steps = skipped;
+  $('s1').steps = at(3, 'running', { startedAt: now - 4000, approval: 'approved', reason: 'policy version 7 allows it.' });
+  $('s2').steps = skipped;
+  $('s3').steps = at(3, 'waiting');
+  const one = [{ id: 'c1', action: 'Labelled ticket as “Damaged item”', target: 'Ticket #9912 · Camille Durand', tier: 'write', status: 'done', at: now - 9 * min, agent: 'Refund agent', undoUntil: now + 10 * min }];
+  $('tl1').receipts = one;
+  $('tl1').pending = [{ kind: 'plan', label: 'Camille Durand: plan to review' }];
+  $('tl2').receipts = [...one,
+    { id: 'c2', action: 'Refunded order #4821', target: 'Camille Durand · 84,00 €', tier: 'costly', status: 'done', at: now - 7 * min, agent: 'Refund agent', noUndoReason: 'Refunds can be reversed by Finance only' },
+    { id: 'c3', action: 'Refunded order #4907', attempted: 'Refund order #4907: refused, the card has expired', target: 'Bastien Leroy · 212,50 €', tier: 'costly', status: 'failed', at: now - 6 * min, agent: 'Refund agent' }];
+  $('tl3').receipts = [...$('tl2').receipts, { id: 'c4', action: 'Matching 14 bank refunds', target: 'Stripe payout', tier: 'read', status: 'running', at: now - min, agent: 'Refund agent' }];
+  $('tl3').pending = [{ kind: 'approval', label: 'Refund 212,50 € to Bastien Leroy by bank transfer' }, { kind: 'question', label: 'Nadia Benali: replacement or refund?' }];
+  $('tl4').pending = [{ kind: 'plan', label: 'Hugo Marchand: plan to review' }];
+  const fk = {
+    title: 'The refund for order #4821 did not go through',
+    error: { message: 'The Finance API did not answer in time.', code: 'FIN-504', detail: 'payments.refund → 504 Gateway Timeout' },
+    uncertain: 'whether the refund of 84,00 € reached the card. The request was sent and no answer came back, so check the order in Finance before retrying.',
+    done: ['Read order history', 'Checked the refund policy', 'Labelled the ticket'], notDone: ['Refund 84,00 € to the original card', 'Email the confirmation'],
+    canResume: false, canRetry: true,
+  };
+  $('f1').failure = fk;
+  $('f2').failure = { ...fk, uncertain: undefined, canResume: true };
+  $('f3').failure = fk;
+  const refund = { id: 'apr_7f3k', title: 'Refund 84,00 € to Camille Durand', tier: 'costly', tool: 'refunds.create', args: { order: '#4821', amount: 84 }, expiresAt: Date.now() + 85000, status: 'pending' };
+  $('ap').approval = refund; $('ap2').approval = { ...refund, id: 'x2' }; $('ap3').approval = { ...refund, id: 'x3', status: 'expired' };
+  $('plan').plan = { id: 'p', goal: 'Refund Camille Durand for the desk lamp', estimate: { ms: 40000, cost: 0.04, currency: 'EUR' }, steps: base };
+  const src = { id: 't', kind: 'web', title: 'Colissimo tracking', snippet: 'Delivered 9 Dec.' };
+  $('c1').source = src; $('c2').source = src; $('c3').source = src;
+  $('tc').call = { id: 't1', label: 'Search order history', tool: 'orders.search', tier: 'read', status: 'done', durationMs: 33000 };
+</script>
+</body></html>

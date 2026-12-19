@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-vg-locale="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent UX components: libraries for agents that act</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="docs.css">
+<script type="module" src="docs.js"></script>
+<script type="module" src="../agent/index.js"></script>
+<script type="module" src="../presence/index.js"></script>
+<style>
+  .ov-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--vg-s-9); align-items: start; }
+  .ov-live { border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); padding: var(--vg-s-6); display: grid; gap: var(--vg-s-5); }
+  .ov-live-head { display: flex; align-items: center; gap: var(--vg-s-4); font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
+  .ov-live-head strong { color: var(--vg-fg); font-weight: 600; }
+  .ov-tiers { width: 100%; border-collapse: collapse; }
+  .ov-tiers th, .ov-tiers td { text-align: left; vertical-align: top; padding: var(--vg-s-5) var(--vg-s-6) var(--vg-s-5) 0; border-bottom: var(--vg-border); }
+  .ov-tiers thead th { font-size: var(--vg-text-2xs); letter-spacing: var(--vg-tracking-caps); text-transform: uppercase; color: var(--vg-fg-3); font-weight: 600; }
+  .ov-tiers tbody th { font-weight: 600; white-space: nowrap; padding-left: var(--vg-s-5); border-left: 4px solid var(--vg-read); }
+  .ov-tiers tbody tr[data-tier="write"] th { border-left-color: var(--vg-write); }
+  .ov-tiers tbody tr[data-tier="costly"] th { border-left-color: var(--vg-costly); }
+  .ov-tiers td { color: var(--vg-fg-2); }
+  .ov-tiers td code { white-space: nowrap; }
+  .ov-libs { list-style: none; margin: 0; padding: 0; border-top: var(--vg-border); }
+  .ov-libs li { display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; gap: var(--vg-s-6); align-items: baseline; padding: var(--vg-s-5) 0; border-bottom: var(--vg-border); }
+  .ov-libs a.name { font: 650 var(--vg-text-lg) var(--vg-font-display); color: var(--vg-fg); text-decoration: none; }
+  .ov-libs a.name:hover { color: var(--vg-ink); }
+  .ov-libs p { margin: 0; color: var(--vg-fg-2); }
+  .ov-libs p span { display: block; margin-top: var(--vg-s-2); font: var(--vg-text-xs) var(--vg-font-mono); color: var(--vg-fg-3); }
+  .ov-libs p span i { font-style: normal; white-space: nowrap; color: var(--vg-fg-2); }
+  .ov-libs .count { font: var(--vg-text-sm) var(--vg-font-mono); color: var(--vg-fg-3); white-space: nowrap; }
+  .ov-code { margin: 0; padding: var(--vg-s-6); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); font: var(--vg-text-sm) / 1.65 var(--vg-font-mono); overflow: auto; color: var(--vg-fg-2); }
+  .ov-cta { display: inline-flex; align-items: center; gap: var(--vg-s-4); margin-top: var(--vg-s-7); height: 40px; padding: 0 var(--vg-s-6); border-radius: var(--vg-radius); background: var(--vg-ink); color: var(--vg-on-ink); font-weight: 600; text-decoration: none; }
+  .ov-cta:hover { background: var(--vg-ink-hover); }
+  .ov-cta:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }
+  @media (max-width: 980px) { .ov-hero { grid-template-columns: 1fr; gap: var(--vg-s-7); } .ov-libs li { grid-template-columns: 1fr; gap: var(--vg-s-2); } }
+</style>
+<script>
+  /* No flash of the default brand: the pack and the saved theme are on before the first paint. */
+  (function () { try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    var b = new URLSearchParams(location.search).get('brand') || localStorage.getItem('vg-brand');
+    if (b && /^[a-z][a-z0-9-]*$/.test(b) && b !== 'base') { document.documentElement.dataset.brand = b;
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../themes/' + b + '.css';
+      l.setAttribute('data-vg-brand', b); l.setAttribute('blocking', 'render'); document.head.appendChild(l); } } catch (e) {} })();
+</script>
+</head>
+<body class="vg-page" data-docs>
+<main class="docs-main">
+  <header class="ov-hero">
+    <div>
+      <p class="docs-kicker">0.1 · Web Components · no dependencies</p>
+      <h1>The control surface for agents that act</h1>
+      <p class="docs-lede">An agent that answers can be wrong and you ask again. An agent that sends, pays or deletes needs a plan you can approve, steps you can watch, a stop that works and a receipt you can undo. This kit is twelve libraries of parts for that screen, and for the customer on the other side.</p>
+      <a class="ov-cta" href="../demo/index.html">Open the live refund desk</a>
+    </div>
+    <div class="ov-live" aria-label="A run in progress, replayed">
+      <div class="ov-live-head"><vg-presence id="ov-mark" size="24" state="acting"></vg-presence><span><strong>Refund agent</strong> · order #4821</span></div>
+      <vg-run-track id="ov-track"></vg-run-track>
+      <div id="ov-receipts" class="docs-stack"></div>
+    </div>
+  </header>
+
+  <h2>One rule decides the shape of the screen</h2>
+  <p>List every tool the agent can call and give each a risk tier. The tier, not the designer's mood, decides what the interface owes the user. Every part takes a <code>tier</code>.</p>
+  <table class="ov-tiers">
+    <thead><tr><th scope="col">Tier</th><th scope="col">Examples</th><th scope="col">What the screen owes</th><th scope="col">Parts</th></tr></thead>
+    <tbody>
+      <tr data-tier="read"><th scope="row">Read only</th><td>search, fetch, summarise</td><td>A visible step and its sources</td><td><code>vg-steps</code> <code>vg-tool-call</code> <code>vg-evidence</code></td></tr>
+      <tr data-tier="write"><th scope="row">Reversible</th><td>draft, label, move, edit a record</td><td>A receipt with Undo, and when undo expires</td><td><code>vg-receipt</code> <code>vg-timeline</code> <code>vg-checkpoint</code></td></tr>
+      <tr data-tier="costly"><th scope="row">Needs approval</th><td>send, pay, delete, change permissions</td><td>A plan approved before it runs, enforced by the server, then a receipt</td><td><code>vg-plan</code> <code>vg-approval</code> <code>vg-autonomy</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Twelve libraries</h2>
+  <p>Each is a folder of ES modules. Import one file and the tags exist. They share one base class, one token file and one data contract, so a plan, a step and a receipt mean the same thing everywhere.</p>
+  <ul class="ov-libs" id="ov-libs"></ul>
+
+  <h2>Use it</h2>
+  <p>No build, no package manager. Copy the folder, link the tokens, import a library. It runs in plain HTML, inside React, Vue or Lightning Web Components, and inside a sandboxed card in someone else's assistant.</p>
+  <pre class="ov-code"><code>&lt;link rel="stylesheet" href="components/tokens/tokens.css"&gt;
+&lt;script type="module" src="components/agent/index.js"&gt;&lt;/script&gt;
+
+&lt;vg-receipt action="Refunded order #4821" target="Camille Durand · 84,00 €"
+            tier="costly" agent="Refund agent"&gt;&lt;/vg-receipt&gt;
+
+&lt;script type="module"&gt;
+  import { createRunStore } from './components/genui/index.js';
+  const store = createRunStore();
+  store.subscribe((run) =&gt; {
+    document.querySelector('vg-run-track').steps = run.steps;
+    document.querySelector('vg-timeline').receipts = run.receipts;
+  });
+  // feed it your agent's event stream: store.dispatch(event)
+&lt;/script&gt;</code></pre>
+
+  <h2>What it was built from</h2>
+  <p>The patterns come from published agent-UX work (plan preview, autonomy levels, receipts with undo, activity timeline, evidence, safe failure, budgets, stable streaming) and the vendor rules for cards inside a host assistant. The look comes from outside web UI: flight progress strips, station departure boards, lab notebooks and railway line diagrams. Details are in <code>DESIGN.md</code>.</p>
+</main>
+
+<script type="module">
+  const LIBS = [
+    { href: 'agent-live.html', name: 'Agent · live', text: 'The control surface before and while the agent acts: plan, approval, autonomy, the run track, steps, budget, stop.', tags: 'vg-plan vg-approval vg-autonomy vg-scope vg-run-track vg-steps vg-tool-call vg-run-controls vg-budget vg-clarify vg-rationale' },
+    { href: 'agent-after.html', name: 'Agent · after', text: 'What an action leaves behind, outside the transcript: receipts with undo, the activity timeline, evidence, failure as a state, tasks.', tags: 'vg-receipt vg-timeline vg-evidence vg-citation vg-failure vg-taskboard vg-checkpoint vg-subagent vg-queue vg-context-meter vg-trust-metrics vg-handoff' },
+    { href: '../kinetic/stage.html', name: 'Kinetic', text: 'Words become actions you can watch: key words fly to what they act on, costly ones wait at a gate, undo plays it backward.', tags: 'vg-kinetic-scene flightFrames personality' },
+    { href: '../client/gallery.html', name: 'Client', text: 'The customer on the other side, on a phone: permission in plain words, a form filled in front of you, voice, receipts, a person when needed.', tags: 'vg-phone vg-permission-ask vg-agent-fill vg-voice-mode vg-did-for-you vg-customer-receipt …' },
+    { href: 'chat.html', name: 'Chat', text: 'Conversation as the input, not the product. Markdown that streams without snapping, a scroller that never fights the reader.', tags: 'vg-thread vg-message vg-markdown vg-prompt-input vg-code-block …' },
+    { href: 'genui.html', name: 'GenUI', text: 'The protocol layer: a run store over an event stream, a mock agent that enforces approvals, and a renderer for UI the agent describes.', tags: 'createRunStore createMockAgent vg-surface vg-data-table vg-host-card …' },
+    { href: 'canvas.html', name: 'Canvas', text: 'The work surface beside the conversation: artifacts, diffs, tracked suggestions, a draft to approve, record changes, versions.', tags: 'vg-artifact vg-diff vg-suggest-doc vg-email-draft vg-record-diff vg-versions vg-split' },
+    { href: 'observe.html', name: 'Observe', text: 'After the fact and across runs: the trace of one run, cost and latency, evals, feedback to triage, an audit log that shows tampering.', tags: 'vg-trace vg-run-table vg-cost vg-latency vg-eval-scorecard vg-compare vg-feedback-inbox vg-audit-log' },
+    { href: 'presence.html', name: 'Presence', text: 'How an agent with a face or a voice shows its state. A precise mark, driven by real events.', tags: 'vg-presence vg-waveform vg-voice-bar vg-activity vg-agent-badge …' },
+    { href: 'states.html', name: 'States', text: 'Everything a screen is besides the happy path: loading without flicker, empty, error, offline, undo instead of “Are you sure?”.', tags: 'vg-async vg-skeleton vg-empty vg-error vg-toaster vg-banner …' },
+    { href: 'motion.html', name: 'Motion', text: 'Small primitives where motion only ever marks a state change.', tags: 'vg-collapse vg-swap vg-number vg-presence-list vg-stream-text …' },
+    { href: 'themes.html', name: 'Themes', text: 'One kit, several characters. A brand pack changes colour, type, shape and how things move, and nothing else.', tags: 'themes/&lt;brand&gt;.css vg-brand-switcher setBrand()' },
+  ];
+  const counts = window.__vgCounts || {};
+  document.getElementById('ov-libs').innerHTML = LIBS.map((l) => `
+    <li><a class="name" href="${l.href}">${l.name}</a><p>${l.text}<span>${l.tags.split(' ').map((t) => `<i>${t}</i>`).join(' ')}</span></p><span class="count">${counts[l.name] ? counts[l.name] + ' parts' : ''}</span></li>`).join('');
+
+  // A small replayed run, so the first screen shows the kit working rather than describing it.
+  const steps = () => [
+    { id: 's1', label: 'Read order history', tool: 'orders.search', tier: 'read', status: 'pending' },
+    { id: 's2', label: 'Check refund policy', tool: 'policy.lookup', tier: 'read', status: 'pending' },
+    { id: 's3', label: 'Label ticket', tool: 'tickets.label', tier: 'write', status: 'pending' },
+    { id: 's4', label: 'Refund 84,00 €', tool: 'payments.refund', tier: 'costly', status: 'pending' },
+    { id: 's5', label: 'Email customer', tool: 'mail.send', tier: 'costly', status: 'pending' },
+  ];
+  const RECEIPTS = {
+    s3: { action: 'Labelled ticket “Damaged item”', target: 'Ticket #9912', tier: 'write', undo: 600000 },
+    s4: { action: 'Refunded order #4821', target: 'Camille Durand · 84,00 €', tier: 'costly', why: 'Reversible by Finance only' },
+  };
+  const track = document.getElementById('ov-track');
+  const mark = document.getElementById('ov-mark');
+  const list = document.getElementById('ov-receipts');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
+
+  async function play() {
+    let s = steps();
+    list.replaceChildren();
+    for (let i = 0; i < s.length; i++) {
+      s = s.map((x, j) => (j === i ? { ...x, status: x.tier === 'costly' ? 'waiting' : 'running', startedAt: Date.now() } : x));
+      track.steps = s;
+      if (mark) mark.state = s[i].tier === 'costly' ? 'waiting' : 'acting';
+      await wait(s[i].tier === 'costly' ? 1500 : 1100);
+      if (s[i].tier === 'costly') {
+        s = s.map((x, j) => (j === i ? { ...x, status: 'running' } : x));
+        track.steps = s;
+        if (mark) mark.state = 'acting';
+        await wait(800);
+      }
+      s = s.map((x, j) => (j === i ? { ...x, status: 'done' } : x));
+      track.steps = s;
+      const r = RECEIPTS[s[i].id];
+      if (r) {
+        const el = document.createElement('vg-receipt');
+        Object.assign(el, { action: r.action, target: r.target, tier: r.tier, agent: 'Refund agent', at: Date.now() });
+        if (r.undo) el.undoUntil = Date.now() + r.undo;
+        if (r.why) el.noUndoReason = r.why;
+        list.prepend(el);
+      }
+    }
+    if (mark) mark.state = 'idle';
+    if (!reduced) { await wait(6000); play(); }
+  }
+  play();
+</script>
+</body>
+</html>

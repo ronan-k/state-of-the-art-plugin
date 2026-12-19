@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" data-vg-locale="fr-FR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observe: traces, evals, cost · Agent UX components</title>
+<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="docs.css">
+<script type="module" src="docs.js"></script>
+<script type="module" src="../observe/index.js"></script>
+<style>
+  /* Page-only helpers for the specimens (tokens only) */
+  .demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-3); margin-bottom: var(--vg-s-5); }
+  .demo-bar button {
+    height: var(--vg-control-h-sm); padding: 0 var(--vg-s-4); border: var(--vg-border-w, 1px) solid var(--vg-line-strong); border-radius: var(--vg-radius);
+    background: var(--vg-surface); color: var(--vg-fg-2); font: 550 var(--vg-text-xs) var(--vg-font-sans); cursor: pointer;
+  }
+  .demo-bar button:hover { background: var(--vg-surface-2); color: var(--vg-fg); }
+  .demo-bar button[aria-pressed="true"] { background: var(--vg-ink-soft); border-color: var(--vg-ink); color: var(--vg-ink); }
+  .demo-bar button:focus-visible, .demo-log a:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }
+  .demo-bar span { font-size: var(--vg-text-xs); color: var(--vg-fg-3); margin-right: var(--vg-s-2); }
+  .demo-log { margin: var(--vg-s-5) 0 0; font: var(--vg-text-xs) / 1.6 var(--vg-font-mono); color: var(--vg-fg-2); min-height: 1.6em; overflow-wrap: anywhere; }
+  .demo-log::before { content: "event  "; color: var(--vg-fg-3); }
+  .demo-log a { color: var(--vg-ink); }
+  .demo-stack { display: grid; gap: var(--vg-s-7); }
+  /* On a phone the specimen frame would cost the components a fifth of the screen: let them use its padding. */
+  @media (max-width: 600px) { vg-specimen > * { margin-inline: calc(var(--vg-s-6) * -1); } }
+</style>
+<script>
+  /* No flash of the default brand: the pack and the saved theme are on before the first paint. */
+  (function () { try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    var b = new URLSearchParams(location.search).get('brand') || localStorage.getItem('vg-brand');
+    if (b && /^[a-z][a-z0-9-]*$/.test(b) && b !== 'base') { document.documentElement.dataset.brand = b;
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../themes/' + b + '.css';
+      l.setAttribute('data-vg-brand', b); l.setAttribute('blocking', 'render'); document.head.appendChild(l); } } catch (e) {} })();
+</script>
+</head>
+<body class="vg-page" data-docs>
+<main class="docs-main">
+<header>
+  <p class="docs-kicker">Library</p>
+  <h1>Observe: what the agent did, across every run</h1>
+  <p class="docs-lede">The agent library is the supervisor's live view. This one is for afterwards: the operator who asks where a run spent its time, and the builder who asks whether the new version is better. Every chart is hand-drawn SVG with a table behind it; every figure comes from one seeded refund-desk dataset of <span data-run-count>a few hundred</span> runs over thirty days.</p>
+  <div data-toc></div>
+</header>
+
+<h2 id="one-run">One run, dissected</h2>
+<p>Camille Durand's cracked desk lamp, order #4821, from goal to email. The hatched spans are the thing an agent trace has that a server trace does not: the run standing still while it waits for a person.</p>
+
+<vg-specimen name="Trace" tag="vg-trace" note="A waterfall of nested spans: run, steps, model calls, tool calls coloured by risk tier, and the time spent waiting for you. This run waited for a person three quarters of the time, so the waits are cut short and the axis says so; “Cut waits short” puts them back to scale. Rows are a treegrid; select one to see what went in and what came out. The refund call timed out once and was retried: look for the dashed bar.">
+  <div class="demo-bar" data-nocode>
+    <span>Source</span>
+    <button type="button" id="tr-rich" aria-pressed="true">Tracing backend</button>
+    <button type="button" id="tr-log" aria-pressed="false">kit event log, through traceFromRun()</button>
+    <button type="button" id="tr-fail" aria-pressed="false">A run that failed</button>
+    <button type="button" id="tr-empty" aria-pressed="false">No trace</button>
+  </div>
+  <vg-trace id="trace"></vg-trace>
+  <p class="demo-log" id="trace-log" data-nocode>select a span</p>
+</vg-specimen>
+
+<h2 id="many-runs">Many runs</h2>
+<p>Thirty days of the refund desk. Select a run to load its trace above; select a bar of the spend chart to see only the runs of that day.</p>
+
+<vg-specimen name="Run table" tag="vg-run-table" note="Past runs with what an operator scans for: how it ended, how long it took, how often a person stepped in, what it cost. Sort by any column, filter by status or text. Rows arrive in chunks, so 500 runs open as fast as 50.">
+  <div class="demo-bar" data-nocode>
+    <span>State</span>
+    <button type="button" data-rt="sample" aria-pressed="true">All <span data-run-count></span> runs</button>
+    <button type="button" data-rt="compact" aria-pressed="false">Compact</button>
+    <button type="button" data-rt="nomatch" aria-pressed="false">No match</button>
+    <button type="button" data-rt="empty" aria-pressed="false">No runs</button>
+  </div>
+  <vg-run-table id="runs"></vg-run-table>
+  <p class="demo-log" id="runs-log" data-nocode>select a run</p>
+</vg-specimen>
+
+<vg-specimen name="Cost chart" tag="vg-cost-chart" note="Spend per day or week, stacked by model and tools or by agent, against the budget. The axis starts at zero and a quiet weekend is drawn as a quiet weekend. Bars are grey; the one you select turns to ink.">
+  <vg-cost-chart id="cost"></vg-cost-chart>
+  <p class="demo-log" id="cost-log" data-nocode>select a bar to filter the run table</p>
+</vg-specimen>
+
+<vg-specimen name="Latency chart" tag="vg-latency-chart" note="The distribution of working time per run, with the median and the 95th percentile marked and written out, then one small histogram per tool on a shared log scale. The payment gateway's timeouts are the lump at 30 s.">
+  <vg-latency-chart id="latency"></vg-latency-chart>
+</vg-specimen>
+
+<vg-specimen name="Tool health" tag="vg-tool-health" note="One row per tool. The sentence under payments.refund is the point: when people keep changing what the agent proposes, the proposal is what needs fixing.">
+  <vg-tool-health id="tools"></vg-tool-health>
+</vg-specimen>
+
+<h2 id="better">Is it getting better?</h2>
+<p>Version 1.4 of the refund agent against 1.3, on the same twenty cases. Open a cell for the grader's reason, compare the two outputs, and turn what people complained about into the next cases.</p>
+
+<vg-specimen name="Eval scorecard" tag="vg-eval-scorecard" note="Cases by graders, each grade pass or fail with a written reason. Regressions and fixes against the baseline are listed by name, because “87%” does not tell you which customer gets the wrong refund.">
+  <div class="demo-bar" data-nocode>
+    <span>State</span>
+    <button type="button" data-ev="vs" aria-pressed="true">v1.4 against v1.3</button>
+    <button type="button" data-ev="alone" aria-pressed="false">v1.4 alone</button>
+    <button type="button" data-ev="none" aria-pressed="false">Not run yet</button>
+  </div>
+  <vg-eval-scorecard id="evals"></vg-eval-scorecard>
+  <p class="demo-log" id="evals-log" data-nocode>select a cell</p>
+</vg-specimen>
+
+<vg-specimen name="Compare" tag="vg-compare" note="Two outputs for one case with the words that differ marked on each side, and a verdict. The marks are neutral: struck through means only in A, underlined means only in B, and neither means better. Keys 1, 2 and 3 choose while focus is inside; D switches the marking. “Blind” hides which version is which until you have chosen.">
+  <div class="demo-bar" data-nocode>
+    <span>Case</span>
+    <button type="button" data-cmp="case-16" aria-pressed="true">Discount code</button>
+    <button type="button" data-cmp="case-09" aria-pressed="false">Third contact</button>
+    <button type="button" data-cmp="case-06" aria-pressed="false">Over €200</button>
+    <button type="button" data-cmp="same" aria-pressed="false">Same output</button>
+    <button type="button" id="cmp-blind" aria-pressed="false">Blind</button>
+  </div>
+  <vg-compare id="compare"></vg-compare>
+  <p class="demo-log" id="compare-log" data-nocode>choose a verdict</p>
+</vg-specimen>
+
+<vg-specimen name="Feedback inbox" tag="vg-feedback-inbox" note="Thumbs down, “why did it do that?” and undone actions, grouped by reason. Each links to its run, and each can become an eval case, which is how a complaint turns into a test the next version must pass.">
+  <vg-feedback-inbox id="feedback"></vg-feedback-inbox>
+  <p class="demo-log" id="feedback-log" data-nocode>turn an item into an eval case, or open its run</p>
+</vg-specimen>
+
+<h2 id="who-decided">Who decided what</h2>
+<p>Trust has a paper trail: who gave the agent more room or less, on what evidence, and every consequential action with the person who approved it.</p>
+
+<vg-specimen name="Autonomy ledger" tag="vg-autonomy-ledger" note="One step line per task type, then the same changes as a table with the evidence at the time. Labelling was pulled back after a third of its labels were undone, and given back once the rules were fixed.">
+  <vg-autonomy-ledger id="ledger"></vg-autonomy-ledger>
+</vg-specimen>
+
+<vg-specimen name="Audit log" tag="vg-audit-log" note="Append-only: who approved what, the arguments before and after an edit, the agent, the receipt. Each entry's hash is built from the one before, so a later change shows as a broken link. Try it, then export what is filtered as CSV or JSON.">
+  <div class="demo-bar" data-nocode>
+    <span>Try</span>
+    <button type="button" id="au-tamper" aria-pressed="false">Change an old entry's amount</button>
+    <button type="button" id="au-edited">Show only edited approvals</button>
+    <button type="button" id="au-empty" aria-pressed="false">Empty log</button>
+  </div>
+  <vg-audit-log id="audit"></vg-audit-log>
+  <p class="demo-log" id="audit-log" data-nocode>export, or open a run</p>
+</vg-specimen>
+
+<script type="module">
+  import { makeDataset, featuredEvents } from '../observe/sample-data.js';
+  import { traceFromRun } from '../observe/trace-from-run.js';
+  import { fmtCost, fmtPrice } from '../observe/_base.js';
+
+  // One dataset, written in the kit's locale: prices keep their cents ("84,00 €"), like the other pages.
+  const price = (amount, cents) => (cents ? fmtPrice(amount) : fmtCost(amount));
+  const data = makeDataset(undefined, { price });
+  for (const el of document.querySelectorAll('[data-run-count]')) el.textContent = data.runs.length;
+  const $ = (id) => document.getElementById(id);
+  const log = (id, html) => { $(id).innerHTML = html; };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const press = (buttons, on) => buttons.forEach((b) => b.setAttribute('aria-pressed', b === on ? 'true' : 'false'));
+
+  /* ---- one run ---- */
+  const trace = $('trace');
+  const sources = [$('tr-rich'), $('tr-log'), $('tr-fail'), $('tr-empty')];
+  function showTrace(t, selected = '') {
+    trace.trace = t;
+    trace.selected = selected;
+  }
+  function showRun(id, from) {
+    const t = data.traceOf(id);
+    if (!t) return;
+    press(sources, id === data.featuredRunId ? sources[0] : null);
+    showTrace(t);
+    runs.selected = id;
+    log('trace-log', `showing ${esc(id)}, opened from the ${esc(from)}`);
+  }
+  showTrace(data.traceOf(data.featuredRunId), `${data.featuredRunId}.s15`);
+  $('tr-rich').onclick = () => { press(sources, $('tr-rich')); showTrace(data.traceOf(data.featuredRunId), `${data.featuredRunId}.s15`); };
+  $('tr-log').onclick = () => { press(sources, $('tr-log')); showTrace(traceFromRun(featuredEvents({ price })), 'wait-approval-ap-1'); };
+  $('tr-fail').onclick = () => {
+    press(sources, $('tr-fail'));
+    const failed = data.runs.filter((r) => r.status === 'timeout' || r.status === 'failed').pop();
+    const t = data.traceOf(failed.id);
+    showTrace(t, t.spans.filter((s) => s.status === 'failed' && s.kind === 'tool').pop()?.id || '');
+  };
+  $('tr-empty').onclick = () => { press(sources, $('tr-empty')); showTrace({ id: 'run-0000', spans: [] }); };
+  trace.addEventListener('vg-span-select', (e) => {
+    const s = e.detail.span;
+    log('trace-log', s ? `vg-span-select { id: "${esc(s.id)}", kind: "${esc(s.kind)}", status: "${esc(s.status)}" }` : 'vg-span-select { id: null }');
+  });
+
+  /* ---- many runs ---- */
+  const runs = $('runs');
+  runs.runs = data.runs;
+  runs.selected = data.featuredRunId;
+  const rtButtons = [...document.querySelectorAll('[data-rt]')];
+  rtButtons.forEach((b) => b.onclick = () => {
+    press(rtButtons, b);
+    const mode = b.dataset.rt;
+    runs.runs = mode === 'empty' ? [] : data.runs;
+    runs.compact = mode === 'compact';
+    runs.query = mode === 'nomatch' ? 'trampoline' : '';
+    runs.status = mode === 'nomatch' ? 'failed' : 'all';
+    runs.range = null;
+    cost.selected = 0;
+  });
+  runs.addEventListener('vg-run-select', (e) => {
+    showRun(e.detail.id, 'run table');
+    log('runs-log', `vg-run-select { id: "${esc(e.detail.id)}" } · <a href="#vg-trace">its trace is loaded above</a>`);
+  });
+
+  const cost = $('cost');
+  cost.runs = data.runs;
+  cost.budget = data.budget.perDay;
+  cost.now = data.now;
+  cost.addEventListener('vg-cost-bucket', (e) => {
+    press(rtButtons, rtButtons[0]);
+    Object.assign(runs, { runs: data.runs, query: '', status: 'all', range: { start: e.detail.start, end: e.detail.end, label: e.detail.label } });
+    log('cost-log', `vg-cost-bucket { label: "${esc(e.detail.label)}", runs: ${e.detail.runs} } · <a href="#vg-run-table">the run table now shows that period</a>`);
+  });
+
+  // Clearing the period filter in the table also releases the selected bar.
+  runs.addEventListener('vg-run-filter', (e) => { if (!e.detail.range) cost.selected = 0; });
+
+  const latency = $('latency');
+  latency.heading = 'Working time per run';
+  latency.note = 'Time waiting for a person is left out';
+  latency.values = data.runs.map((r) => r.activeMs);
+  const toolTier = Object.fromEntries(data.calls.map((c) => [c.tool, c.tier]));
+  latency.groups = Object.keys(toolTier).map((tool) => ({ id: tool, label: tool, tier: toolTier[tool], values: data.calls.filter((c) => c.tool === tool && c.called !== false).map((c) => c.ms) }));
+
+  $('tools').calls = data.calls;
+
+  /* ---- is it getting better ---- */
+  const evals = $('evals');
+  const suite = data.evalSuite;
+  Object.assign(evals, { suite, version: 'v1.4', baseline: 'v1.3', cell: 'case-16:amount' });
+  const evButtons = [...document.querySelectorAll('[data-ev]')];
+  evButtons.forEach((b) => b.onclick = () => {
+    press(evButtons, b);
+    const m = b.dataset.ev;
+    Object.assign(evals, { version: m === 'none' ? 'v1.5' : 'v1.4', baseline: m === 'vs' ? 'v1.3' : '', cell: '' });
+  });
+
+  const compare = $('compare');
+  const cmpButtons = [...document.querySelectorAll('[data-cmp]')];
+  function loadCompare(caseId) {
+    const c = suite.cases.find((x) => x.id === (caseId === 'same' ? 'case-01' : caseId));
+    Object.assign(compare, {
+      caseId: c.id, caseTitle: c.title, input: c.input, verdict: '',
+      a: { label: 'v1.3', text: suite.results['v1.3'][c.id].output },
+      b: { label: 'v1.4', text: suite.results['v1.4'][c.id].output },
+    });
+    press(cmpButtons, cmpButtons.find((b) => b.dataset.cmp === caseId) || null);
+  }
+  loadCompare('case-16');
+  cmpButtons.forEach((b) => b.onclick = () => loadCompare(b.dataset.cmp));
+  $('cmp-blind').onclick = (e) => {
+    compare.blind = !compare.blind;
+    e.currentTarget.setAttribute('aria-pressed', String(compare.blind));
+  };
+  compare.addEventListener('vg-compare-verdict', (e) => log('compare-log', `vg-compare-verdict { caseId: "${esc(e.detail.caseId)}", verdict: "${esc(e.detail.verdict)}" }`));
+  evals.addEventListener('vg-eval-cell', (e) => log('evals-log', `vg-eval-cell { caseId: "${esc(e.detail.caseId)}", graderId: "${esc(e.detail.graderId)}", pass: ${e.detail.pass} }`));
+  evals.addEventListener('vg-eval-compare', (e) => {
+    loadCompare(e.detail.caseId);
+    log('evals-log', `vg-eval-compare { caseId: "${esc(e.detail.caseId)}" } · <a href="#vg-compare">both outputs are loaded in Compare</a>`);
+  });
+
+  const feedback = $('feedback');
+  feedback.items = data.feedback;
+  feedback.addEventListener('vg-feedback-to-eval', (e) => log('feedback-log', `vg-feedback-to-eval { id: "${esc(e.detail.item.id)}", reason: "${esc(e.detail.item.reason)}" }`));
+  feedback.addEventListener('vg-feedback-open', (e) => {
+    e.preventDefault();
+    showRun(e.detail.runId, 'feedback inbox');
+    if (e.detail.spanId) trace.selected = e.detail.spanId;
+    log('feedback-log', `vg-feedback-open { runId: "${esc(e.detail.runId)}" } · <a href="#vg-trace">its trace is loaded above</a>`);
+  });
+
+  /* ---- who decided what ---- */
+  Object.assign($('ledger'), { entries: data.autonomy.entries, taskTypes: data.autonomy.taskTypes, from: data.now - 30 * 86_400_000, to: data.now });
+
+  const audit = $('audit');
+  audit.entries = data.audit;
+  $('au-tamper').onclick = (e) => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    $('au-empty').setAttribute('aria-pressed', 'false');
+    if (!on) { audit.entries = data.audit; return; }
+    // Rewrite one refund from twelve entries back without recomputing its hash: what tampering looks like.
+    const refunds = data.audit.filter((x) => x.tool === 'payments.refund' && x.outcome === 'done');
+    const target = refunds[refunds.length - 4];
+    audit.entries = data.audit.map((x) => (x === target ? { ...x, argsBefore: { ...x.argsBefore, amount: x.argsBefore.amount * 10 } } : x));
+    Object.assign(audit, { decision: 'all', tool: 'all', query: '' });
+  };
+  $('au-edited').onclick = () => Object.assign(audit, { decision: 'edited', tool: 'all', query: '' });
+  $('au-empty').onclick = (e) => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    $('au-tamper').setAttribute('aria-pressed', 'false');
+    audit.entries = on ? [] : data.audit;
+  };
+  audit.addEventListener('vg-audit-export', (e) => log('audit-log', `vg-audit-export { format: "${esc(e.detail.format)}", filename: "${esc(e.detail.filename)}", count: ${e.detail.count} } · ${e.detail.text.length.toLocaleString('en')} characters, downloaded from a local Blob`));
+  audit.addEventListener('vg-audit-open', (e) => {
+    e.preventDefault();
+    showRun(e.detail.runId, 'audit log');
+    if (e.detail.spanId) trace.selected = e.detail.spanId;
+    log('audit-log', `vg-audit-open { runId: "${esc(e.detail.runId)}" } · <a href="#vg-trace">its trace is loaded above</a>`);
+  });
+</script>
+</main>
+</body></html>

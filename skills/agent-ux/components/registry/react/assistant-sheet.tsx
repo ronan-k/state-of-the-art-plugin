@@ -1,0 +1,39 @@
+"use client";
+// <vg-assistant-sheet> for React: Assistant sheet. UNTESTED in a React app (see registry/README.md).
+// Source element: client/assistant-sheet.js. Example:
+//   <VgAssistantSheet heading="Bonk assistant" messages={messages} suggestions={["Refund me"]} onSend={(e) => ask(e.detail.text)} />
+import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";
+
+export interface VgAssistantMessage {
+  role: "user" | "agent";
+  text: string;
+}
+
+export interface VgAssistantSheetOwn {
+  /** Name shown on the sheet. Default "Assistant". */
+  heading?: string;
+  /** Oldest first. */
+  messages?: VgAssistantMessage[];
+  /** Short replies the customer can tap. */
+  suggestions?: string[];
+  /** Placeholder of the text field. Default "Message". */
+  placeholder?: string;
+  /** What the assistant is doing now. Default "idle". */
+  state?: "idle" | "listening" | "thinking";
+  /** Event `vg-send`. Cancelable. source tells typed from tapped or spoken. */
+  onSend?: VgEventHandler<{ text: string; source: string }>;
+  /** Event `vg-mic`. Cancelable. Start or stop your speech recognition here. */
+  onMic?: VgEventHandler<{ listening: boolean }>;
+}
+export type VgAssistantSheetProps = VgHostProps<VgAssistantSheetOwn>;
+
+const spec = {
+  tag: "vg-assistant-sheet",
+  load: () => import("./kit/client/assistant-sheet.js"),
+  events: { onSend: "vg-send", onMic: "vg-mic" },
+  properties: ["messages", "suggestions"],
+} as const;
+
+export function VgAssistantSheet(props: VgAssistantSheetProps) {
+  return <VgHost spec={spec} {...props} />;
+}

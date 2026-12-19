@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-ux-agent-run-panel",
+  "type": "registry:block",
+  "title": "Agent run panel",
+  "description": "One agent run, operator side: plan preview, approval gate, run controls and an activity timeline with undo, wired in the order the user decides things.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://agent-ux.example/registry/r/agent-ux-plan.json",
+    "https://agent-ux.example/registry/r/agent-ux-approval.json",
+    "https://agent-ux.example/registry/r/agent-ux-run-controls.json",
+    "https://agent-ux.example/registry/r/agent-ux-timeline.json"
+  ],
+  "files": [
+    {
+      "path": "registry/react/agent-run-panel.tsx",
+      "content": "\"use client\";\n// Block: the operator side of one agent run, in the order the user decides things:\n// plan before work, a gate before the costly step, controls while it runs, receipts with undo after.\n// UNTESTED in a React app (see registry/README.md). Pass your own state in; nothing here calls a server.\nimport { VgPlan, type VgPlanData } from \"./plan\";\nimport { VgApproval, type VgApprovalData } from \"./approval\";\nimport { VgRunControls, type VgRunStatus } from \"./run-controls\";\nimport { VgTimeline, type VgReceiptData } from \"./timeline\";\n\nexport interface AgentRunPanelProps {\n  plan: VgPlanData;\n  approval?: VgApprovalData;\n  status: VgRunStatus;\n  receipts: VgReceiptData[];\n  onStart: (plan: VgPlanData) => void;\n  /** Enforce the decision on your server as well: the gate in the UI is a request, not a permission. */\n  onResolve: (id: string, decision: string, args: Record<string, unknown>) => void;\n  onPause: () => void;\n  onResume: () => void;\n  onStop: () => void;\n  onUndo: (receipt: { action: string; target: string }) => void;\n}\n\nexport function AgentRunPanel(p: AgentRunPanelProps) {\n  return (\n    <div className=\"grid gap-4\">\n      <VgPlan plan={p.plan} onDecide={(e) => e.detail.decision === \"go\" && p.onStart(e.detail.plan)} />\n      {p.approval && (\n        <VgApproval approval={p.approval} onResolve={(e) => p.onResolve(e.detail.id, e.detail.decision, e.detail.args)} />\n      )}\n      <VgRunControls status={p.status} label={p.plan.goal} onPause={p.onPause} onResume={p.onResume} onStop={p.onStop} />\n      <VgTimeline receipts={p.receipts} onUndo={(e) => p.onUndo(e.detail)} />\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-ux/agent-run-panel.tsx"
+    }
+  ]
+}

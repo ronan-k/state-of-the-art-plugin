@@ -1,0 +1,104 @@
+"use client";
+// For React: the one helper every wrapper uses. UNTESTED in a React app (see registry/README.md).
+//
+// What it does, and why it is not just <vg-thing {...props}/>:
+//  - loads the element's module on the client (a dynamic import), because the kit touches
+//    HTMLElement and CSSStyleSheet at load and would crash a server render (Next.js, Remix);
+//  - sends strings and numbers as attributes (kebab-case), so the first paint and SSR output are right;
+//  - sends objects, arrays and booleans that default to true as DOM properties, through the ref;
+//  - turns `vg-*` CustomEvents into onXxx props (React cannot subscribe to custom event names by itself);
+//  - leaves className, style, id, slot, aria-*, data-* and ordinary React handlers alone.
+import * as React from "react";
+
+export type VgBrand = "base" | "bonk" | "fern" | "orvelle" | "overprint" | "segfault";
+export type VgTier = "read" | "write" | "costly";
+
+/** Handler for a `vg-*` CustomEvent. Events are cancelable where the host may refuse the change: call event.preventDefault(). */
+export type VgEventHandler<Detail = unknown> = (event: CustomEvent<Detail>) => void;
+
+/** Props every wrapper accepts: the usual HTML attributes of the host element, plus a ref to it. */
+export type VgHostProps<Own> = Own &
+  Omit<React.HTMLAttributes<HTMLElement>, keyof Own> & {
+    ref?: React.Ref<HTMLElement>;
+    children?: React.ReactNode;
+  };
+
+export interface VgSpec {
+  /** The custom element's tag, for example "vg-receipt". */
+  tag: string;
+  /** Imports the element's module for its side effect (it calls define()). */
+  load: () => Promise<unknown>;
+  /** React prop name to DOM event name: { onUndo: "vg-undo" }. */
+  events?: Readonly<Record<string, string>>;
+  /** React props that must be set as DOM properties: objects, arrays, booleans that default to true. */
+  properties?: readonly string[];
+}
+
+const PASS_THROUGH = new Set([
+  "className", "style", "id", "slot", "hidden", "role", "tabIndex", "title", "lang", "dir", "key", "children", "ref",
+]);
+
+const kebab = (name: string) => name.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+
+export function VgHost({
+  spec,
+  ref,
+  children,
+  ...props
+}: { spec: VgSpec; ref?: React.Ref<HTMLElement>; children?: React.ReactNode } & Record<string, unknown>) {
+  const el = React.useRef<HTMLElement | null>(null);
+  const handlers = React.useRef<Record<string, unknown>>({});
+  const events = spec.events ?? {};
+  const properties = spec.properties ?? [];
+
+  // Load the element's module once, on the client.
+  React.useEffect(() => {
+    void spec.load();
+  }, [spec]);
+
+  // Latest handlers, read by the listeners below (so a new function each render does not resubscribe).
+  for (const prop of Object.keys(events)) handlers.current[prop] = props[prop];
+
+  // One listener per event name, for the life of the element.
+  React.useEffect(() => {
+    const node = el.current;
+    if (!node) return;
+    const off: Array<() => void> = [];
+    for (const [prop, type] of Object.entries(events)) {
+      const listener = (e: Event) => (handlers.current[prop] as VgEventHandler | undefined)?.(e as CustomEvent);
+      node.addEventListener(type, listener);
+      off.push(() => node.removeEventListener(type, listener));
+    }
+    return () => off.forEach((f) => f());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spec]);
+
+  // Properties: assigned after every render, only when the value changed (the kit renders on assignment).
+  React.useLayoutEffect(() => {
+    const node = el.current as (HTMLElement & Record<string, unknown>) | null;
+    if (!node) return;
+    for (const name of properties) {
+      const value = props[name];
+      if (value !== undefined && node[name] !== value) node[name] = value;
+    }
+  });
+
+  const attrs: Record<string, unknown> = {
+    ref: (node: HTMLElement | null) => {
+      el.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) (ref as React.RefObject<HTMLElement | null>).current = node;
+    },
+  };
+  for (const [key, value] of Object.entries(props)) {
+    if (key in events || properties.includes(key) || value === undefined || value === null) continue;
+    if (PASS_THROUGH.has(key) || key.startsWith("aria-") || key.startsWith("data-") || /^on[A-Z]/.test(key)) {
+      attrs[key] = value;
+    } else if (typeof value === "boolean") {
+      if (value) attrs[kebab(key)] = "";
+    } else {
+      attrs[kebab(key)] = String(value);
+    }
+  }
+  return React.createElement(spec.tag, attrs, children);
+}
