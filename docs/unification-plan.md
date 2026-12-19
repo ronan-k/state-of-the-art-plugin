@@ -10,16 +10,16 @@ Licence rule (decided 2026-12-19): pure rewrite everywhere, no copied text or sc
 |---|---|---|
 | `brainstorm` | written (to verify) | what to build, approved description sized to the work |
 | `plan` | written (to verify) | decisions an implementer cannot make alone |
-| `execute-plan` | wave 1 | inline vs fresh agent per task with review between tasks |
-| `debug` | wave 1 | root cause before fix, reproduce, one hypothesis at a time |
-| `test-first` | wave 1 | red, green, refactor; tests that pin behaviour |
-| `verify-before-done` | wave 1 | evidence before any "done" claim; boundary with `agent-harness` |
-| `review-diff` | wave 1 | review a diff or PR by risk lens |
-| `address-review-feedback` | wave 1 | judge feedback before applying, close threads |
-| `commit-and-pr` | wave 1 | commit message, PR body, branch integration choices |
-| `capture-learning` | wave 1 | lesson into its cheapest durable form (test, lint, standard, note) |
-| `lfg` | wave 1 | end-to-end autonomous chain to an open PR |
-| `workflow-map` | wave 1 | router: which skill next on the loop |
+| `execute-plan` | written (to verify) | inline vs fresh agent per task with review between tasks |
+| `debug` | written (to verify) | root cause before fix, reproduce, one hypothesis at a time |
+| `test-first` | written (to verify) | red, green, refactor; tests that pin behaviour |
+| `verify-before-done` | written (to verify) | evidence before any "done" claim; boundary with `agent-harness` |
+| `review-diff` | written (to verify) | review a diff or PR by risk lens |
+| `address-review-feedback` | written (to verify) | judge feedback before applying, close threads |
+| `commit-and-pr` | written (to verify) | commit message, PR body, branch integration choices |
+| `capture-learning` | written (to verify) | lesson into its cheapest durable form (test, lint, standard, note) |
+| `lfg` | written (to verify) | end-to-end autonomous chain to an open PR |
+| `workflow-map` | written | router: which skill next on the loop |
 | `ideate` | wave 2 | many grounded ideas, then filter |
 | `prototype` | wave 2 | throwaway build to learn; competing builds compared |
 | `handoff` | wave 2 | continue work in another session or agent |
