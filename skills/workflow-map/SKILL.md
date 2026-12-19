@@ -1,6 +1,6 @@
 ---
 name: workflow-map
-description: Use when unsure which skill of this plugin fits the current moment, when asked "what next?", "where am I?" or "which skill should I use", or at the start of non-trivial work: places the work on the build loop (understand, plan, build, prove, review, ship, learn) and names the one skill to run next, with the closest alternative and why not. Recommends only; it does not run the next skill. Not a skill to load for doing the work itself.
+description: "Use when unsure which skill of this plugin fits the current moment, when asked \"what next?\", \"where am I?\" or \"which skill should I use\", or at the start of non-trivial work: places the work on the build loop (understand, plan, build, prove, review, ship, learn) and names the one skill to run next, with the closest alternative and why not. Recommends only; it does not run the next skill. Not a skill to load for doing the work itself."
 ---
 
 Version 0.1 · Updated 2026-12-19 · Status: active · Next review: 2027-03-19

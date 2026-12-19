@@ -1,6 +1,6 @@
 ---
 name: design-md
-description: Use whenever a project needs its visual system written down so coding agents follow it consistently: colors, typography, spacing, radius, elevation, motion tokens, voice and copy rules, component states, do's and don'ts, in a DESIGN.md file (the open format coding agents read), linted for contrast and broken references, diffed for regressions before a change merges, and exported to Tailwind or W3C design-token JSON. Use it when starting a UI, when an agent keeps drifting off-brand, when someone mentions design tokens, a design system, a style guide, or "make it consistent". Not for choosing the look itself from references (anti-slop-ui) nor for animation rules (ui-motion).
+description: "Use whenever a project needs its visual system written down so coding agents follow it consistently: colors, typography, spacing, radius, elevation, motion tokens, voice and copy rules, component states, do's and don'ts, in a DESIGN.md file (the open format coding agents read), linted for contrast and broken references, diffed for regressions before a change merges, and exported to Tailwind or W3C design-token JSON. Use it when starting a UI, when an agent keeps drifting off-brand, when someone mentions design tokens, a design system, a style guide, or \"make it consistent\". Not for choosing the look itself from references (anti-slop-ui) nor for animation rules (ui-motion)."
 ---
 
 Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08

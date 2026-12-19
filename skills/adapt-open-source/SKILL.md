@@ -1,6 +1,6 @@
 ---
 name: adapt-open-source
-description: Use when you must deliver a business application (CRM, helpdesk, booking, e-commerce, ERP, inventory, HR, invoicing) for a client by adapting an existing open-source platform instead of writing it from scratch: choosing the base by licence and fit, what each licence lets you sell, forking vs configuring vs plugin, the niche-and-outcome offer, white-label and multi-tenant limits, and wiring agents (API, webhooks, MCP) into the base. Not for choosing a database schema change (see database-migrations), for self-hosting and deployment of your own app, nor for building agent features from zero (see agent-patterns).
+description: "Use when you must deliver a business application (CRM, helpdesk, booking, e-commerce, ERP, inventory, HR, invoicing) for a client by adapting an existing open-source platform instead of writing it from scratch: choosing the base by licence and fit, what each licence lets you sell, forking vs configuring vs plugin, the niche-and-outcome offer, white-label and multi-tenant limits, and wiring agents (API, webhooks, MCP) into the base. Not for choosing a database schema change (see database-migrations), for self-hosting and deployment of your own app, nor for building agent features from zero (see agent-patterns)."
 ---
 
 Version 0.1 · Updated 2026-12-13 · Status: to verify · Next review: 2027-01-12

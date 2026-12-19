@@ -1,6 +1,6 @@
 ---
 name: web-app-security
-description: Use when designing, building or hardening a web app or API so it meets a current security baseline before release: access control, configuration, supply chain, crypto, injection, secure design, authentication, integrity, logging and alerting, error handling (OWASP Top 10:2025). Gives a build-time checklist, the mistakes apps written by coding agents make most (authorization only in the UI, open backend-as-a-service tables, secrets in the client bundle, invented package names), and a pre-release gate. Not for reviewing a specific diff for vulnerabilities (use the built-in security-review), end-to-end tests of the app (e2e-testing) nor the design of agents that read untrusted content (agent-patterns).
+description: "Use when designing, building or hardening a web app or API so it meets a current security baseline before release: access control, configuration, supply chain, crypto, injection, secure design, authentication, integrity, logging and alerting, error handling (OWASP Top 10:2025). Gives a build-time checklist, the mistakes apps written by coding agents make most (authorization only in the UI, open backend-as-a-service tables, secrets in the client bundle, invented package names), and a pre-release gate. Not for reviewing a specific diff for vulnerabilities (use the built-in security-review), end-to-end tests of the app (e2e-testing) nor the design of agents that read untrusted content (agent-patterns)."
 ---
 
 Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08

@@ -1,6 +1,6 @@
 ---
 name: plain-writing
-description: Use when writing, rewriting or checking prose that people will read (a message, an email, a PR body, docs, a report, a post, a skill) so it reads plainly on the first read, carries no machine-writing tells, and keeps every source fact: lead with the point, short concrete sentences, no filler, no hype, no tricolons, no fake contrasts. Not for structure, argument and delivery of a document (challenge-audit), explaining a technical subject (explain) nor visual identity of an interface (anti-slop-ui).
+description: "Use when writing, rewriting or checking prose that people will read (a message, an email, a PR body, docs, a report, a post, a skill) so it reads plainly on the first read, carries no machine-writing tells, and keeps every source fact: lead with the point, short concrete sentences, no filler, no hype, no tricolons, no fake contrasts. Not for structure, argument and delivery of a document (challenge-audit), explaining a technical subject (explain) nor visual identity of an interface (anti-slop-ui)."
 ---
 
 Version 0.1 · Updated 2026-12-19 · Status: to verify · Next review: 2027-01-18

@@ -1,6 +1,6 @@
 ---
 name: execute-plan
-description: Use when a plan, spec or concrete build request exists and must be carried out end to end in this session: choosing inline execution or a fresh agent per task with a review gate between tasks, keeping the plan as the live checklist, handling a step that turns out wrong, committing at green boundaries, and stopping at the right point (local verification, or hand over to shipping). Not for writing the plan (plan), open-ended bugs (debug), several agents on separate parts at the same time (parallel-agents) nor work the agent cannot judge itself, such as taste or a long autonomous build (agent-harness).
+description: "Use when a plan, spec or concrete build request exists and must be carried out end to end in this session: choosing inline execution or a fresh agent per task with a review gate between tasks, keeping the plan as the live checklist, handling a step that turns out wrong, committing at green boundaries, and stopping at the right point (local verification, or hand over to shipping). Not for writing the plan (plan), open-ended bugs (debug), several agents on separate parts at the same time (parallel-agents) nor work the agent cannot judge itself, such as taste or a long autonomous build (agent-harness)."
 ---
 
 Version 0.1 · Updated 2026-12-19 · Status: to verify · Next review: 2027-01-18

@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Use when work is agreed (a brief, a design, a ticket, a clear request) and has several steps, before touching code, or when asked to plan, break down, sequence or deepen an existing plan, in software or outside it. Produces a plan sized to the work (a few lines in chat up to a durable plan file) that records the decisions an implementer cannot make alone: files, interfaces, exact values, the test that proves each task, order, risks and how to check the whole. Not for discovering what to build (brainstorm), executing the plan (execute-plan), reviewing the plan document (challenge-audit) nor coordinating several agents at once (parallel-agents).
+description: "Use when work is agreed (a brief, a design, a ticket, a clear request) and has several steps, before touching code, or when asked to plan, break down, sequence or deepen an existing plan, in software or outside it. Produces a plan sized to the work (a few lines in chat up to a durable plan file) that records the decisions an implementer cannot make alone: files, interfaces, exact values, the test that proves each task, order, risks and how to check the whole. Not for discovering what to build (brainstorm), executing the plan (execute-plan), reviewing the plan document (challenge-audit) nor coordinating several agents at once (parallel-agents)."
 ---
 
 Version 0.1 · Updated 2026-12-19 · Status: to verify · Next review: 2027-01-18
