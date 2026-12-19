@@ -1,10 +1,10 @@
 ---
 name: challenge-audit
-description: "Use when reviewing, auditing, or challenging any written artifact, plan, decision, or reasoning: a spec, proposal, strategy, RFC, email, PR description, or a skill or agent instruction file. Use when the user says 'audit this', 'challenge this', 'review my doc', 'poke holes', 'stress-test this', 'what am I missing', or presents work for critical feedback. Also use when another skill needs a quality/logic check on its output. Not for the usability of an interface (ux-challenge), a code diff (the installed code-review skills), judging a built app against its done-contract (agent-harness) nor how to write a CLAUDE.md or a skill in the first place (claude-code-fundamentals)."
+description: "Use when reviewing, auditing, or challenging any written artifact, plan, decision, or reasoning: a spec, proposal, strategy, RFC, email, PR description, or a skill or agent instruction file. Use when the user says 'audit this', 'challenge this', 'review my doc', 'poke holes', 'stress-test this', 'what am I missing', or presents work for critical feedback. Also use when another skill needs a quality/logic check on its output. Not for the usability of an interface (ux-challenge), a code diff (review-diff), judging a built app against its done-contract (agent-harness) nor how to write a CLAUDE.md or a skill in the first place (claude-code-fundamentals)."
 argument-hint: "[intensity: quick-check | full-audit | red-team] [format: questions | findings | narrative | all]"
 ---
 
-Version 0.4 · Updated 2026-12-12 · Status: active · Next review: 2027-03-10
+Version 0.5 · Updated 2026-12-19 · Status: active · Next review: 2027-03-19
 
 # Challenge Audit
 
@@ -75,6 +75,14 @@ This skill and the skills beside it are written artifacts, so they are audited t
 
 Adapt output to the user's language. If the artifact is in French, audit in French. If in English, audit in English.
 
+## Planning documents: role lenses and readiness
+
+For requirements, plans and specs headed into implementation, add role lenses on top of the four layers, each read independently (ideally by separate reviewers so one view does not crowd out another): the **builder** (could I implement this without asking?), the **tester** (how would I prove each requirement?), the **operator** (deploy, rollback, monitoring, data), the **security reviewer** (trust boundaries, data, permissions), the **product owner** (does it solve the stated problem; is scope creeping?), and the **skeptic** (what assumption, if false, sinks it?). Finish with a readiness verdict: ready, ready after the listed P0/P1 fixes, or not ready, and fold the P0/P1 findings into the document before any work starts.
+
+## Adoption verdicts
+
+When the subject is "should we adopt X" (a library, vendor, method, pattern, an outside recommendation), judge it against this project's own evidence and constraints, not in general: what problem it solves here, what it costs to adopt and to leave, what it conflicts with in the current code and decisions, and the cheapest test that would settle it. Give a clear verdict (adopt, trial on a bounded scope, reject) with the evidence, and what would change the verdict.
+
 ## Success criterion
 
 Each finding names its evidence in the artifact, the gap and a recommendation; the findings are ordered by how much they weaken the work; a structural failure is reported once as a root cause rather than repeated per layer; and the author can tell from the output what to change first, or that nothing needs changing.
@@ -82,5 +90,5 @@ Each finding names its evidence in the artifact, the gap and a recommendation; t
 ## Out of scope
 
 - Usability of an interface, screen or flow: `ux-challenge`.
-- A code diff: the installed code-review skills. A built app judged against its done-contract: `agent-harness`.
+- A code diff: `review-diff`. Making prose plainer: `plain-writing`. Generating options: `ideate`. A built app judged against its done-contract: `agent-harness`.
 - Measuring an LLM feature's output quality over a test set: `llm-evals`.

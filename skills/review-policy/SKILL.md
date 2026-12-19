@@ -62,6 +62,6 @@ Reading every diff does not scale, and reading diffs does not rebuild understand
 - Small teams do not need a model: a two-line written rule (which folders need two people) is the same policy.
 
 ## Out of scope
-- Reading and judging a diff: the external `ce-code-review` and `code-review` skills. Committing and opening PRs: `ce-commit-push-pr`.
+- Reading and judging a diff: `review-diff`. Committing and opening PRs: `commit-and-pr`. Answering review comments: `address-review-feedback`.
 - The security content of a review: `web-app-security`. Judging an agent's work inside a build: `agent-harness`.
 - Several agents on one repo and merge order: `parallel-agents`. Challenging a document or plan: `challenge-audit`.

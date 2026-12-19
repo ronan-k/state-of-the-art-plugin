@@ -3,7 +3,7 @@ name: parallel-agents
 description: Use when several coding agents work at the same time on one product or repository (for example console, mobile app, server and demo moving in parallel), or when deciding whether to: picking subagents vs separate sessions vs a scripted fan-out vs agent teams vs one machine per agent, isolating files, ports and databases, splitting ownership so agents never edit the same files, writing the shared interface contract (API, types, events) before they start, merge order, steering, and the cost of a multi-agent run. Use it when parallel agents overwrite each other, fight over a dev server or database, drift apart on an interface, or burn tokens. Not for agents inside your product and whether that feature needs several (agent-patterns), how to write a safe migration (database-migrations), the builder/evaluator split and its done-contract (agent-harness) nor for day-to-day basics and cost habits with one agent (claude-code-fundamentals).
 ---
 
-Version 0.3 · Updated 2026-12-13 · Status: active · Next review: 2027-03-08
+Version 0.4 · Updated 2026-12-19 · Status: active · Next review: 2027-03-19
 
 # Running agents in parallel
 
@@ -64,6 +64,14 @@ Small, single-purpose diffs land faster and conflict less.
 - Prefer subagents over a team when only the result matters.
 - A scripted fan-out has no natural brake: set its agent cap, and try it on three units before three hundred.
 - The single-session cost habits (`/usage`, `/clear`, context size) are in `claude-code-fundamentals`.
+
+## 8. Dispatching independent tasks
+
+When two or more tasks share no state and no files (separate failing tests in different subsystems, separate research questions, separate modules), give each to its own agent at once instead of doing them in sequence. Each brief is self-contained: the goal, the exact files and scope, what was already ruled out, the constraints, and the shape of the answer to return. Agents do not see each other or the conversation. When they return, read each result (a summary is a claim, not evidence), check for overlapping edits, and run the full checks once on the combined result. Do not parallelise tasks that touch the same files or depend on each other's output: the merge costs more than the time saved.
+
+## 9. Worktrees for isolation
+
+One git worktree per agent or per piece of fresh work gives each its own branch and working directory on the same repository: no stepping on uncommitted changes, no switching branches under another agent. Create it from the right base (the default branch for new work, the PR branch for follow-ups), keep it out of version control (a dedicated folder ignored by git), install dependencies and confirm a green baseline inside it before starting, and remove it after the branch is merged or discarded. The stash is shared across worktrees: set work aside with a commit, not a bare stash.
 
 ## Success criterion
 No two agents ever edit the same file, each has its own ports and database, the contract was on main before any agent started, every merge was followed by a green full-suite run, and each agent handed back checkable evidence.
