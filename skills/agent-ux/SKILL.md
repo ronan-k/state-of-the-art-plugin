@@ -1,9 +1,9 @@
 ---
 name: agent-ux
-description: Use whenever you design or build the screen of a product where an AI agent acts for the user (copilot panel, agent console, chat with tool calls, background agent, a card inside another assistant): what to show before it acts (plan, autonomy level, approvals), while it works (steps, tool calls, stop and pause, streaming that stays stable), and after (receipts, undo, evidence, escalation), which trust signals to measure, plus which ready-made components and generative-UI protocols to build it from. Use it when someone asks for "a chat UI for our agent", "show what the agent is doing", "human approval", "agent activity log" or says users don't trust the agent. Not for choosing the agent's architecture or where checkpoints go in the workflow (agent-patterns), general loading, empty and error states (ui-states-feedback), animation timing (ui-motion) nor the visual identity (anti-slop-ui).
+description: Use whenever you design or build the screen of a product where an AI agent acts for the user (copilot panel, agent console, chat with tool calls, background agent, a card inside another assistant): what to show before it acts (plan, autonomy level, approvals), while it works (steps, tool calls, stop and pause, streaming that stays stable), and after (receipts, undo, evidence, escalation), which trust signals to measure, plus which ready-made components and generative-UI protocols to build it from, including the library of 96 parts shipped in this skill's `components/` folder (customer and operator screens, brands, words that visibly become actions, voice mode). Use it when someone asks for "a chat UI for our agent", "show what the agent is doing", "human approval", "agent activity log" or says users don't trust the agent. Not for choosing the agent's architecture or where checkpoints go in the workflow (agent-patterns), general loading, empty and error states (ui-states-feedback), animation timing (ui-motion) nor the visual identity (anti-slop-ui).
 ---
 
-Version 0.2 · Updated 2026-12-08 · Status: to verify · Next review: 2027-01-07
+Version 0.3 · Updated 2026-12-19 · Status: to verify · Next review: 2027-01-18
 
 # Agent UX: the control surface, not the chat box
 
@@ -54,6 +54,8 @@ When your interface is a card **inside someone else's assistant** (an MCP App in
 
 ## 6. Build from existing parts
 Don't hand-draw a chat. Start from component sets made for this, then restyle them with the project's tokens (`design-md`): plan, task, tool call, confirmation, reasoning, sources, checkpoint and prompt-input patterns exist ready-made. Names, protocols for agent-driven UI (MCP Apps, A2UI, AG-UI, which combine rather than compete) and pattern catalogs to study are in [`resources.md`](resources.md). This field moves monthly: check the current docs before choosing.
+
+**A library ships with this skill** in [`components/`](components/): 96 dependency-free Web Components for both sides of an agent that acts (the customer's phone screens and the operator desk), eight brands that change layout and motion as well as colour, a scene where the user's words fly to what they act on and halt at a gate for costly steps, moods that change tempo and wording, voice mode, a refund-desk demo and a React registry in the shadcn format (untested in React). When to use it rather than build, how to install it, the motion grammar and what was not tested: [`components.md`](components.md). Every part is listed in [`components-catalogue.md`](components-catalogue.md), and each brand's motion is described in plain words for other stacks in [`components-motion.md`](components-motion.md). Nothing in it runs unless you serve it.
 
 ## 7. Measure trust, not just task success
 Track with the product's own analytics: plans accepted without edits, share of actions undone (a task type undone often should lose its autonomy), how often the agent escalates and whether the task then succeeds, stops mid-run, and "why did it do that?" support requests. Tie these to the eval set of the feature (`llm-evals`).

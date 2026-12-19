@@ -3,7 +3,7 @@ name: ui-motion
 description: Use whenever you add, tune or review animations and transitions inside an app or website (button press, hover, dropdown, popover, tooltip, modal, drawer, toast, list enter/exit, page transition, scroll or gesture motion), on web or Android. Gives the decision order practitioners use: should it animate at all, purpose, easing, duration, then the details (origin, interruptibility, reduced motion, performance), the lightest tool that does the job (CSS, view transitions, scroll-driven animations, Motion, GSAP, Rive) and a review checklist, with a companion method for "cinematic" scroll-storytelling pages. Use it when someone says the animations feel "slow", "janky", "cheap" or "too much". Not for producing standalone animated assets such as promo videos or animated logos (ai-motion-design), choosing loading indicators (ui-states-feedback) nor measuring latency and jank (persona-testing).
 ---
 
-Version 0.4 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
+Version 0.5 · Updated 2026-12-19 · Status: active · Next review: 2027-03-08
 
 # Motion in interfaces
 
@@ -76,6 +76,6 @@ Every animation has a purpose and passes the review checklist, none on keyboard 
 ## Out of scope
 - Motion-graphics videos and promos: `ai-motion-design`. A click-through site that explains a system's design scene by scene: `story-explainer`.
 - Measuring responsiveness and jank on a device: `persona-testing`. WCAG limits on motion: `accessibility`. Storing curves and durations as tokens: `design-md`.
-- Which loading indicator to show: `ui-states-feedback`. What an agent's working states should communicate: `agent-ux`.
+- Which loading indicator to show: `ui-states-feedback`. What an agent's working states should communicate: `agent-ux`. Motion that shows a user's words becoming actions (per-brand choreographies, moods that change tempo, an Undo that plays the motion backward, a reduced-motion form for each): `agent-ux/components-motion.md`, with working code in `agent-ux/components/kinetic/`.
 - Deep, component-by-component animation work: if the "emil" plugin is installed, its `animate`, `choreograph`, `gestures` and `review-animations` skills go further.
 

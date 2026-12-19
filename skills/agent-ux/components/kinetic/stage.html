@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-vg-locale="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetic intent · Agent UX components</title>
+<script>if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still'); // screenshots: the finished frame</script>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../themes/scoped.css">
+<style>
+  body { margin: 0; background: #0f0f12; color: #f4f3ef; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1320px; margin: 0 auto; padding: 40px 32px 72px; display: grid; gap: 20px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav button { font: 600 13px/1 system-ui; padding: 10px 14px; border-radius: 999px; border: 1px solid #3a3a3f; background: transparent; color: inherit; cursor: pointer; }
+  nav button[aria-pressed="true"] { background: #f4f3ef; color: #0f0f12; }
+  nav button[data-t] { margin-left: auto; }
+  .moods { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .moods > span { font: 600 13px/1 system-ui; color: #a9a7a0; margin-right: 6px; }
+  .moods button { font: 600 13px/1 system-ui; padding: 9px 13px; border-radius: 999px; border: 1px solid #3a3a3f; background: transparent; color: inherit; cursor: pointer; }
+  .moods button small { font-weight: 500; color: #a9a7a0; margin-left: 6px; }
+  .moods button[aria-pressed="true"] { background: #d63a17; border-color: #d63a17; color: #fff; }
+  .moods button[aria-pressed="true"] small { color: #ffe3da; }
+  .vg-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  form.say { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  form.say input { flex: 1 1 420px; font: 500 15px/1.2 system-ui; padding: 12px 16px; border-radius: 999px; border: 1px solid #3a3a3f; background: #17171b; color: inherit; }
+  form.say input:focus-visible { outline: 2px solid #d63a17; outline-offset: 2px; }
+  form.say button { font: 600 14px/1 system-ui; padding: 12px 18px; border-radius: 999px; border: 0; background: #f4f3ef; color: #0f0f12; cursor: pointer; }
+  form.say output { flex-basis: 100%; font: 500 13px/1.4 system-ui; color: #c9c7c0; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Brand"></nav>
+  <div class="moods" role="group" aria-label="How the customer feels"></div>
+  <div class="moods cases" role="group" aria-label="What the customer wants"></div>
+  <form class="say" autocomplete="off">
+    <label class="vg-sr-only" for="say-in">Say it your way</label>
+    <input id="say-in" name="say" placeholder="Say it your way, e.g. “The Chili Puffs came squashed AGAIN. Refund me now!”">
+    <button type="submit">Read my mood</button>
+    <output for="say-in" aria-live="polite"></output>
+  </form>
+  <div id="stage" data-vg-brand="bonk" data-vg-theme="light" style="background: transparent">
+    <vg-kinetic-scene></vg-kinetic-scene>
+  </div>
+</main>
+<script type="module">
+  import '../kinetic/index.js';
+  import { brands } from '../themes/brand.js';
+  import { MOODS, readMood } from '../kinetic/moods.js';
+  import { casesFor } from '../kinetic/cases.js';
+  const q = new URLSearchParams(location.search);
+  const stage = document.getElementById('stage');
+  if (q.get('brand')) stage.dataset.vgBrand = q.get('brand');
+  if (q.get('theme')) stage.dataset.vgTheme = q.get('theme');
+  const scene = document.querySelector('vg-kinetic-scene');
+  if (q.get('mood')) scene.mood = q.get('mood');
+  const moods = document.querySelector('.moods');
+  const drawMoods = () => moods.innerHTML = '<span>The customer sounds</span>' + Object.entries(MOODS).map(([id, m]) =>
+    `<button type="button" data-m="${id}" aria-pressed="${(scene.mood || 'relaxed') === id}">${m.label}<small>${m.feel}</small></button>`).join('');
+  drawMoods();
+  moods.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-m]'); if (!b) return;
+    scene.mood = b.dataset.m === 'relaxed' ? '' : b.dataset.m;
+    drawMoods();
+  });
+  if (q.get('case')) scene.usecase = q.get('case');
+  const casesEl = document.querySelector('.cases');
+  const drawCases = () => casesEl.innerHTML = '<span>The customer wants to</span>' + casesFor(stage.dataset.vgBrand).map((c) =>
+    `<button type="button" data-c="${c.id}" aria-pressed="${(scene.usecase || '') === c.id}">${c.label}</button>`).join('');
+  drawCases();
+  casesEl.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-c]'); if (!b) return;
+    scene.usecase = b.dataset.c; drawCases();
+  });
+  const say = document.querySelector('form.say');
+  say.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = say.say.value.trim(); if (!text) return;
+    const r = readMood(text);
+    scene.mood = r.id === 'relaxed' ? '' : r.id;
+    drawMoods();
+    say.querySelector('output').textContent = `Read as ${MOODS[r.id].label.toLowerCase()}, so the reply moves ${MOODS[r.id].feel}` + (r.cues.length ? `: you ${r.cues.join(', ')}.` : '.');
+  });
+  const nav = document.querySelector('nav');
+  const draw = () => nav.innerHTML = brands.map((b) => `<button type="button" data-b="${b.id}" aria-pressed="${b.id === stage.dataset.vgBrand}">${b.name}</button>`).join('')
+    + `<button type="button" data-t aria-label="Switch to ${stage.dataset.vgTheme === 'dark' ? 'light' : 'dark'} mode">${stage.dataset.vgTheme === 'dark' ? '☀ Light mode' : '☾ Dark mode'}</button>`;
+  draw();
+  nav.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.b) { stage.dataset.vgBrand = b.dataset.b; scene.usecase = ''; drawCases(); }
+    if ('t' in b.dataset) stage.dataset.vgTheme = stage.dataset.vgTheme === 'dark' ? 'light' : 'dark';
+    draw();
+  });
+</script>
+</body>
+</html>

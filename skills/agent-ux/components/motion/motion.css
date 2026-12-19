@@ -1,0 +1,139 @@
+/* Motion tokens and utilities. Load after tokens/tokens.css:
+     <link rel="stylesheet" href="tokens/tokens.css">
+     <link rel="stylesheet" href="motion/motion.css">
+   tokens.css keeps the three durations and two easings; this file adds what the motion
+   library needs on top. Components fall back to --vg-ease-out and --vg-dur-* when this file
+   is not loaded, so it is an enhancement, not a requirement.
+
+   Spring easings are linear() curves produced by springLinear() in motion/spring.js
+   (regenerate with `node motion/_gen-tokens.mjs`; a test fails if they drift). A linear()
+   curve has no duration of its own: always pair --vg-spring-x with --vg-spring-x-dur.
+
+   How this squares with DESIGN.md ("120 / 200 / 320 ms", "no bouncing"):
+   - 120 / 200 / 320 ms are the durations of the fixed curves (--vg-dur-1/2/3). A spring is
+     not given a duration, it settles by physics, so the rule for a spring is a ceiling:
+     the *-dur token is its settle time (within 0.1% of the target) and is never above 320 ms.
+   - What the eye reads as "the move" is shorter than the settle time: the three UI springs
+     cover 95% of the travel in 96 / 159 / 105 ms, inside the 120 to 200 ms band.
+   - "No bouncing" is overshoot of 2% at most: snappy 0.6%, gentle 0, firm 0.
+   - The one curve that overshoots is a brand knob, --vg-brand-overshoot (about 14%, settles
+     in 284 ms). It is off by default: --vg-spring-playful resolves to the gentle curve. */
+
+:root {
+  /* Fallback for engines without linear(): a cubic-bezier of the same character. */
+  --vg-spring-snappy: cubic-bezier(0.22, 0.9, 0.3, 1);
+  --vg-spring-gentle: cubic-bezier(0.25, 0.8, 0.3, 1);
+  --vg-spring-firm: cubic-bezier(0.2, 0.85, 0.25, 1);
+  --vg-brand-overshoot: cubic-bezier(0.3, 1.4, 0.45, 1);
+
+  /* Settle time of each spring (within 0.1% of the target). All inside the 320 ms ceiling. */
+  --vg-spring-snappy-dur: 227ms;
+  --vg-spring-gentle-dur: 308ms;
+  --vg-spring-firm-dur: 219ms;
+  --vg-brand-overshoot-dur: 284ms;
+
+  /* The playful pair keeps its name for the packs that set it, but by default it does not
+     bounce: it is the gentle curve. A brand that wants the overshoot says so, either with
+     data-overshoot (below) or in its own pack:
+       :root[data-brand="x"] { --vg-spring-playful: var(--vg-brand-overshoot);
+                               --vg-spring-playful-dur: var(--vg-brand-overshoot-dur); } */
+  --vg-spring-playful: var(--vg-spring-gentle);
+  --vg-spring-playful-dur: var(--vg-spring-gentle-dur);
+
+  /* Stagger: delay per item, and the cap on the whole group. 120 ms of stagger plus the
+     200 ms enter (--vg-dur-2) keeps the last item of any group inside the 320 ms ceiling. */
+  --vg-stagger-step: 40ms;
+  --vg-stagger-max: 120ms;
+
+  /* Distances: how far an entering or leaving element travels */
+  --vg-enter-distance: 8px;
+  --vg-exit-distance: 4px;
+  --vg-swap-distance: 6px;
+
+  /* Press feedback */
+  --vg-press-scale: 0.97;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --vg-spring-snappy: linear(0, 0.0028 0.88%, 0.0235 2.63%, 0.0597 4.39%, 0.1072 6.14%, 0.1919 8.77%, 0.4093 14.91%, 0.5265 18.42%, 0.6305 21.93%, 0.6984 24.56%, 0.7575 27.19%, 0.823 30.7%, 0.8748 34.21%, 0.9146 37.72%, 0.9444 41.23%, 0.9704 45.61%, 0.9896 50.88%, 0.9998 56.14%, 1.006 68.42%, 1);
+    --vg-spring-gentle: linear(0, 0.0066 1.3%, 0.0246 2.6%, 0.0842 5.19%, 0.1628 7.79%, 0.4621 16.88%, 0.5548 20.13%, 0.6356 23.38%, 0.7044 26.62%, 0.762 29.87%, 0.8181 33.77%, 0.862 37.66%, 0.9008 42.21%, 0.9292 46.75%, 0.9523 51.95%, 0.9711 58.44%, 0.9912 73.38%, 1);
+    --vg-spring-firm: linear(0, 0.0048 0.91%, 0.0178 1.82%, 0.062 3.64%, 0.155 6.36%, 0.3646 11.82%, 0.4617 14.55%, 0.5483 17.27%, 0.6236 20%, 0.6881 22.73%, 0.7587 26.36%, 0.8142 30%, 0.8667 34.55%, 0.9047 39.09%, 0.932 43.64%, 0.9548 49.09%, 0.9738 56.36%, 0.9918 71.82%, 1);
+    --vg-brand-overshoot: linear(0, 0.0039 0.7%, 0.0326 2.11%, 0.056 2.82%, 0.1172 4.23%, 0.1933 5.63%, 0.2796 7.04%, 0.5593 11.27%, 0.6921 13.38%, 0.8108 15.49%, 0.9115 17.61%, 0.9678 19.01%, 1.0355 21.13%, 1.0841 23.24%, 1.1153 25.35%, 1.1341 28.17%, 1.1301 31.69%, 1.1073 35.21%, 1.0191 45.77%, 0.9969 50%, 0.9851 54.23%, 0.9825 61.27%, 1.0017 82.39%, 1);
+  }
+}
+
+/* Brand opt-in: on :root or any subtree, the playful pair becomes the overshooting curve. */
+[data-overshoot]:not([data-overshoot="false"]) {
+  --vg-spring-playful: var(--vg-brand-overshoot);
+  --vg-spring-playful-dur: var(--vg-brand-overshoot-dur);
+}
+
+/* Reduced motion: nothing travels and nothing waits. tokens.css already zeroes --vg-dur-*. */
+@media (prefers-reduced-motion: reduce) {
+  :root, [data-overshoot] {
+    --vg-spring-snappy-dur: 0ms;
+    --vg-spring-gentle-dur: 0ms;
+    --vg-spring-firm-dur: 0ms;
+    --vg-spring-playful-dur: 0ms;
+    --vg-brand-overshoot-dur: 0ms;
+    --vg-stagger-step: 0ms;
+    --vg-stagger-max: 0ms;
+    --vg-enter-distance: 0px;
+    --vg-exit-distance: 0px;
+    --vg-swap-distance: 0px;
+    --vg-press-scale: 1;
+  }
+}
+
+/* The same, simulated: put data-reduce-motion on :root (or on any subtree) to switch the kit
+   motion off there. Custom properties inherit into shadow roots, so every component follows.
+   !important so it also wins over the slow-motion override set inline by <vg-motion-lab>. */
+[data-reduce-motion]:not([data-reduce-motion="false"]) {
+  --vg-dur-1: 0ms !important;
+  --vg-dur-2: 0ms !important;
+  --vg-dur-3: 0ms !important;
+  --vg-spring-snappy-dur: 0ms !important;
+  --vg-spring-gentle-dur: 0ms !important;
+  --vg-spring-firm-dur: 0ms !important;
+  --vg-spring-playful-dur: 0ms !important;
+  --vg-brand-overshoot-dur: 0ms !important;
+  --vg-stagger-step: 0ms !important;
+  --vg-stagger-max: 0ms !important;
+  --vg-enter-distance: 0px !important;
+  --vg-exit-distance: 0px !important;
+  --vg-swap-distance: 0px !important;
+  --vg-press-scale: 1 !important;
+}
+
+/* ---------- .vg-pressable: one press and hover feedback for anything clickable ----------
+   Put it on a real <button> or <a>. Press: scale to 0.97 in 120 ms, released with the same
+   curve. Hover: a background tint, only where a pointer can hover. Keyboard activation gets
+   no scale (actions started from the keyboard repeat too often to animate).
+   Inside a shadow root, adopt `pressStyles` from motion/press.js instead. */
+.vg-pressable {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--vg-dur-1) var(--vg-ease-out),
+    background-color var(--vg-dur-1) var(--vg-ease-out),
+    border-color var(--vg-dur-1) var(--vg-ease-out);
+}
+.vg-pressable:active { transform: scale(var(--vg-press-scale, 0.97)); }
+.vg-pressable:disabled, .vg-pressable[aria-disabled="true"] { cursor: not-allowed; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .vg-pressable:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--vg-press-hover, var(--vg-surface-2)); }
+}
+
+/* ---------- view transitions (motion/view-transition.js) ----------
+   Timing comes from tokens, so slow motion and reduced motion apply here too. */
+::view-transition-group(*) {
+  animation-duration: var(--vg-dur-3);
+  animation-timing-function: var(--vg-ease-in-out);
+}
+::view-transition-old(*), ::view-transition-new(*) {
+  animation-duration: var(--vg-dur-2);
+  animation-timing-function: var(--vg-ease-out);
+}
+/* A morphing box: old and new are stretched to the moving group, so text does not jump. */
+::view-transition-old(.vg-morph), ::view-transition-new(.vg-morph) { height: 100%; width: 100%; object-fit: none; object-position: 0 0; overflow: clip; }

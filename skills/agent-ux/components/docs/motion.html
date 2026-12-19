@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en" data-vg-locale="fr-FR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion · Agent UX components</title>
+<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="../motion/motion.css"><link rel="stylesheet" href="docs.css">
+<script type="module" src="docs.js"></script>
+<script type="module" src="../motion/index.js"></script>
+<script type="module" src="../agent/receipt.js"></script>
+<style>
+  /* Page-only styles for the specimens. Tokens only. */
+  [hidden] { display: none !important; }
+  .docs-main { min-width: 0; } /* let wide tables and code scroll inside the page instead of widening it */
+  .d-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--vg-s-3);
+    min-height: var(--vg-control-h); padding: 0 var(--vg-s-5);
+    border: 1px solid var(--vg-line-strong); border-radius: var(--vg-radius);
+    background: var(--vg-surface); color: var(--vg-fg);
+    font: 550 var(--vg-text-sm) / 1 var(--vg-font-sans); white-space: nowrap;
+  }
+  .d-btn:focus-visible, .d-row:focus-visible, .vt-row:focus-visible, .d-scroll:focus-visible, .vt-panel:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }
+  .d-btn:disabled { opacity: 0.5; }
+  .d-btn.primary { background: var(--vg-ink); border-color: var(--vg-ink); color: var(--vg-on-ink); --vg-press-hover: var(--vg-ink-hover); }
+  .d-btn.quiet { border-color: transparent; background: transparent; color: var(--vg-fg-2); }
+  .d-btn.icon { width: var(--vg-control-h); padding: 0; }
+  .d-bar { display: flex; flex-wrap: wrap; gap: var(--vg-s-4); align-items: center; }
+  .d-bar + *, * + .d-bar { margin-top: var(--vg-s-6); }
+  .d-hint { font-size: var(--vg-text-xs); color: var(--vg-fg-3); margin: var(--vg-s-4) 0 0; }
+  .d-label { font-size: var(--vg-text-2xs); font-weight: 600; letter-spacing: var(--vg-tracking-caps); text-transform: uppercase; color: var(--vg-fg-3); margin: 0 0 var(--vg-s-3); }
+  .d-sheet { background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }
+  .mono { font-family: var(--vg-font-mono); font-variant-numeric: tabular-nums; }
+
+  /* rules */
+  .rules td:nth-child(3), .rules td:nth-child(4) { white-space: nowrap; }
+  .rules .docs-table { min-width: 720px; }
+  #token-table { min-width: 520px; }
+  .table-scroll:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }
+  .rules .docs-table td:first-child { font-weight: 550; }
+  .rules .d-label { margin-top: var(--vg-s-8); }
+  /* Term on the left, explanation on the right: one ruled list, rows as long as they need to be. */
+  .terms { margin: 0; display: grid; grid-template-columns: minmax(120px, 214px) minmax(0, 72ch); gap: 0; border-top: var(--vg-border); font-size: var(--vg-text-sm); }
+  .terms dt, .terms dd { margin: 0; padding: var(--vg-s-4) 0; border-bottom: var(--vg-border); }
+  .terms dt { font-weight: 550; }
+  .terms dd { color: var(--vg-fg-2); padding-left: var(--vg-s-6); }
+  .terms dd b { color: var(--vg-fg); font-weight: 550; }
+  .terms.never dt { padding-left: var(--vg-s-6); position: relative; }
+  .terms.never dt::before { content: ""; position: absolute; left: 0; top: 1.25em; width: 8px; height: 2px; background: var(--vg-fg-3); }
+  @media (max-width: 640px) { .terms { grid-template-columns: 1fr; } .terms dt { border-bottom: 0; padding-bottom: 0; } .terms dd { padding-top: var(--vg-s-1); padding-left: 0; } .terms.never dd { padding-left: var(--vg-s-6); } }
+  .table-scroll { overflow-x: auto; }
+
+  /* collapse */
+  .d-row {
+    display: grid; grid-template-columns: auto 1fr auto; gap: var(--vg-s-5); align-items: center; width: 100%;
+    padding: var(--vg-s-5) var(--vg-s-6); border: 0; background: transparent; color: var(--vg-fg);
+    font: var(--vg-text-md) / var(--vg-leading-tight) var(--vg-font-sans); text-align: left; border-radius: var(--vg-radius);
+  }
+  .d-row b { font-weight: 550; display: block; }
+  .d-row small { color: var(--vg-fg-2); font-size: var(--vg-text-xs); }
+  .d-row .chev { transition: transform var(--vg-dur-2) var(--vg-ease-out); color: var(--vg-fg-3); }
+  .d-row[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  .d-row .amt { font-family: var(--vg-font-mono); font-size: var(--vg-text-sm); }
+  .d-sheet > .d-row + vg-collapse + .d-row, .d-sheet > vg-collapse + .d-row { border-top: var(--vg-border); border-radius: 0; }
+  .why { padding: 0 var(--vg-s-6) var(--vg-s-6) calc(var(--vg-s-6) + 16px + var(--vg-s-5)); font-size: var(--vg-text-sm); color: var(--vg-fg-2); max-width: 68ch; }
+  .why ol { margin: 0 0 var(--vg-s-4); padding-left: 1.2em; }
+  .why li { margin-bottom: var(--vg-s-2); }
+  .why a { color: var(--vg-ink); }
+
+  /* swap */
+  .swap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--vg-s-7) var(--vg-s-8); align-items: start; }
+  .order-ref { display: inline-flex; align-items: center; gap: var(--vg-s-4); padding: var(--vg-s-2) var(--vg-s-2) var(--vg-s-2) var(--vg-s-5); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); }
+  .ok { color: var(--vg-ok); }
+  .state { display: inline-flex; align-items: center; gap: var(--vg-s-3); font-weight: 550; line-height: var(--vg-leading-tight); }
+  .state svg { flex: none; }
+  .ticket vg-swap { flex: 1 1 0; min-width: 0; }
+  .state.done { color: var(--vg-ok); } .state.fail { color: var(--vg-fail); } .state.run { color: var(--vg-ink); }
+  .ticket { display: flex; align-items: center; gap: var(--vg-s-5); padding: var(--vg-s-4) var(--vg-s-5); }
+  .ticket select { font: inherit; font-size: var(--vg-text-sm); height: var(--vg-control-h); border: 1px solid var(--vg-line-strong); border-radius: var(--vg-radius); background: var(--vg-surface); color: var(--vg-fg); padding: 0 var(--vg-s-4); }
+
+  /* number */
+  /* A departure board, not tiles: one row per figure, the figures in one right-aligned mono column. */
+  .board { width: 100%; max-width: 640px; border-collapse: collapse; font-size: var(--vg-text-sm); }
+  .board caption { text-align: left; padding: var(--vg-s-4) var(--vg-s-6) var(--vg-s-3); }
+  .board th, .board td { padding: var(--vg-s-3) var(--vg-s-6); border-top: var(--vg-border); text-align: left; font-weight: 400; vertical-align: baseline; }
+  .board th { color: var(--vg-fg-2); white-space: nowrap; width: 1%; }
+  .board .fig { text-align: right; white-space: nowrap; width: 1%; font: 600 var(--vg-text-md) / var(--vg-leading-tight) var(--vg-font-mono); }
+  .board tr:first-child .fig { font-size: var(--vg-text-lg); }
+  .board td:last-child { color: var(--vg-fg-3); font-size: var(--vg-text-xs); }
+  @media (max-width: 520px) { .board td:last-child { display: none; } .board th, .board td { padding: var(--vg-s-3) var(--vg-s-5); } }
+
+  /* list */
+  .empty-line { margin: 0; padding: var(--vg-s-5) 0; color: var(--vg-fg-3); font-size: var(--vg-text-sm); border-top: var(--vg-border); border-bottom: var(--vg-border); }
+  .count { font-size: var(--vg-text-xs); color: var(--vg-fg-3); margin-left: auto; }
+
+  /* stream */
+  .status-line { display: flex; gap: var(--vg-s-4); align-items: flex-start; padding: var(--vg-s-5) var(--vg-s-6); min-height: 4.6em; }
+  .status-line svg { color: var(--vg-ink); margin-top: 2px; flex: none; }
+  .answer { padding: var(--vg-s-5) var(--vg-s-6); min-height: 9.5em; }
+  .answer vg-stream-text { max-width: 72ch; }
+
+  /* view transition */
+  .vt { max-width: 720px; }
+  .vt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--vg-s-3); }
+  .vt-row {
+    display: grid; grid-template-columns: 5ch 1fr auto auto; gap: var(--vg-s-5); align-items: center; width: 100%;
+    padding: var(--vg-s-5) var(--vg-s-6); text-align: left; color: var(--vg-fg);
+    font: var(--vg-text-md) / var(--vg-leading-tight) var(--vg-font-sans);
+    background: var(--vg-surface); border: var(--vg-border); border-left: 4px solid var(--vg-write); border-radius: var(--vg-radius);
+  }
+  .vt-row[data-tier="costly"], .vt-panel[data-tier="costly"] { border-left-color: var(--vg-costly); }
+  .vt-row[data-tier="read"], .vt-panel[data-tier="read"] { border-left-color: var(--vg-read); }
+  .vt-row time, .vt-panel time { color: var(--vg-fg-3); font-size: var(--vg-text-xs); }
+  .vt-row b { font-weight: 550; }
+  .vt-row .who { color: var(--vg-fg-2); font-size: var(--vg-text-xs); }
+  .vt-row svg { color: var(--vg-fg-3); }
+  .vt-panel { background: var(--vg-surface); border: var(--vg-border); border-left: 4px solid var(--vg-write); border-radius: var(--vg-radius); padding: var(--vg-s-6); }
+  .vt-panel h4 { margin: var(--vg-s-5) 0 var(--vg-s-2); font: 600 var(--vg-text-lg) / var(--vg-leading-tight) var(--vg-font-display); }
+  .vt-panel dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--vg-s-3) var(--vg-s-7); margin: var(--vg-s-5) 0 0; font-size: var(--vg-text-sm); }
+  .vt-panel dt { color: var(--vg-fg-3); } .vt-panel dd { margin: 0; }
+  @media (max-width: 560px) { .vt-row { grid-template-columns: 1fr auto; } .vt-row time, .vt-row .who { display: none; } }
+
+  /* reveal */
+  .d-scroll { height: 264px; overflow: auto; padding: var(--vg-s-6); }
+  .note-item { display: grid; grid-template-columns: 9ch 1fr; gap: var(--vg-s-5); padding: var(--vg-s-5) 0; border-bottom: var(--vg-border); font-size: var(--vg-text-sm); }
+  .note-item time { color: var(--vg-fg-3); font-size: var(--vg-text-xs); padding-top: 2px; }
+  .note-item b { font-weight: 550; display: block; }
+  .note-item span { color: var(--vg-fg-2); }
+
+  /* press */
+  .press-row { display: grid; grid-template-columns: 1fr auto; gap: var(--vg-s-5); align-items: center; width: 100%; padding: var(--vg-s-5) var(--vg-s-6); border: 0; border-radius: var(--vg-radius); background: var(--vg-surface); color: var(--vg-fg); font: var(--vg-text-md) / var(--vg-leading-tight) var(--vg-font-sans); text-align: left; text-decoration: none; }
+  .press-row small { display: block; color: var(--vg-fg-2); font-size: var(--vg-text-xs); margin-top: var(--vg-s-1); }
+  .press-row svg { color: var(--vg-fg-3); }
+
+  /* follower */
+  .meter { height: 10px; background: var(--vg-surface-2); border-radius: var(--vg-radius-sm); overflow: hidden; position: relative; }
+  .meter i { position: absolute; inset: 0; background: var(--vg-ink); transform-origin: 0 50%; transform: scaleX(0); }
+  .meter i[data-over] { background: var(--vg-costly); }
+  .meter-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--vg-s-5); margin-bottom: var(--vg-s-3); font-size: var(--vg-text-sm); }
+  .meter-head output { font-family: var(--vg-font-mono); font-variant-numeric: tabular-nums; }
+
+  .docs-pre { margin: 0; padding: var(--vg-s-5); overflow: auto; border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); font: var(--vg-text-xs) / 1.6 var(--vg-font-mono); color: var(--vg-fg-2); tab-size: 2; }
+</style>
+<script>
+  /* No flash of the default brand: the pack and the saved theme are on before the first paint. */
+  (function () { try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    var b = new URLSearchParams(location.search).get('brand') || localStorage.getItem('vg-brand');
+    if (b && /^[a-z][a-z0-9-]*$/.test(b) && b !== 'base') { document.documentElement.dataset.brand = b;
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../themes/' + b + '.css';
+      l.setAttribute('data-vg-brand', b); l.setAttribute('blocking', 'render'); document.head.appendChild(l); } } catch (e) {} })();
+</script>
+</head>
+<body class="vg-page" data-docs>
+<main class="docs-main">
+<header>
+  <p class="docs-kicker">Library</p>
+  <h1>Motion that only shows a change of state</h1>
+  <p class="docs-lede">Small primitives for agent interfaces: a row that opens, a number that moves, a receipt that arrives or leaves, text that streams in. Nothing here moves to decorate. Every duration and curve is a token, so one switch slows the whole page down for review and another turns it off.</p>
+  <div data-toc></div>
+</header>
+
+<h2 id="rules">Rules</h2>
+<p>What moves, on which curve, and when it is over. Exits are faster than entrances. Nothing a person is waiting on is still moving after 320 ms.</p>
+<div class="rules">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Motion rules">
+  <table class="docs-table">
+    <thead><tr><th>What changes</th><th>Curve</th><th>Reads as</th><th>Over by</th><th>With</th></tr></thead>
+    <tbody>
+      <tr><td>Press</td><td>ease-out</td><td class="mono">120 ms</td><td class="mono">120 ms</td><td><code>.vg-pressable</code></td></tr>
+      <tr><td>One state replaces another</td><td>out: ease-out; in: snappy spring, opacity ease-out</td><td class="mono">120 out, 96 in</td><td class="mono">227 ms</td><td><code>vg-swap</code></td></tr>
+      <tr><td>A number changes</td><td>snappy spring per digit, units first</td><td class="mono">96 ms a digit</td><td class="mono">320 ms</td><td><code>vg-number</code></td></tr>
+      <tr><td>Content opens or closes</td><td>ease-out</td><td class="mono">200 ms</td><td class="mono">200 ms</td><td><code>vg-collapse</code></td></tr>
+      <tr><td>An item joins a list</td><td>ease-out, +40 ms an item</td><td class="mono">200 ms</td><td class="mono">320 ms, whole group</td><td rowspan="3"><code>vg-presence-list</code></td></tr>
+      <tr><td>An item leaves a list</td><td>ease-out</td><td class="mono">120 ms</td><td class="mono">120 ms</td></tr>
+      <tr><td>Items change place</td><td>gentle spring</td><td class="mono">159 ms</td><td class="mono">308 ms</td></tr>
+      <tr><td>Streamed words appear</td><td>ease-out, opacity only</td><td class="mono">200 ms a word</td><td class="mono">200 ms</td><td><code>vg-stream-text</code></td></tr>
+      <tr><td>One view becomes another</td><td>ease-in-out</td><td class="mono">320 ms</td><td class="mono">320 ms</td><td><code>transition()</code></td></tr>
+      <tr><td>Content scrolls into view</td><td>ease-out, once</td><td class="mono">320 ms</td><td class="mono">320 ms, +120 for a group</td><td><code>vg-reveal</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="d-label">How to read the two time columns</p>
+  <dl class="terms">
+    <dt>Fixed curves</dt>
+    <dd>Ease-out and ease-in-out run for one of three durations, <span class="mono">120 / 200 / 320 ms</span> (<code>--vg-dur-1/2/3</code>). The two columns are the same number.</dd>
+    <dt>Springs</dt>
+    <dd>A spring is not given a duration; it settles by physics. <b>Reads as</b> is the time to cover 95% of the travel, which is what the eye takes for the move: <span class="mono">96 / 159 / 105 ms</span> for snappy, gentle and firm. <b>Over by</b> is the settle time, when the value stays within 0.1% of its target: <span class="mono">227 / 308 / 219 ms</span>. That figure is what the <code>-dur</code> token holds and what the 320 ms ceiling applies to; a test fails if a preset goes over.</dd>
+    <dt>No bouncing</dt>
+    <dd>In numbers: a UI spring passes its target by 2% at most. Snappy passes by 0.6% (a twentieth of a pixel on a 6 px swap), gentle and firm by nothing.</dd>
+    <dt>Overshoot is a brand knob</dt>
+    <dd>One curve does bounce, by about 14%, and still settles in 284 ms: <code>--vg-brand-overshoot</code>. It is off by default and no component uses it. <code>--vg-spring-playful</code> resolves to the gentle curve until a brand pack points it at the knob, or a host sets <code>data-overshoot</code> on <code>:root</code> or a subtree.</dd>
+    <dt>Groups</dt>
+    <dd>Items that arrive together are 40 ms apart, and the spread is capped at 120 ms (<code>--vg-stagger-max</code>), so the last of a hundred receipts has landed by 320 ms. Content revealed by scrolling is the one case that may end later: nobody is waiting on it.</dd>
+  </dl>
+
+  <p class="d-label">What never animates</p>
+  <dl class="terms never">
+    <dt>Layout properties</dt><dd>Only <code>transform</code> and <code>opacity</code> move. The one exception is the grid row of a collapse.</dd>
+    <dt>Opacity on a spring</dt><dd>Any overshoot on opacity flickers, so fades always use ease-out.</dd>
+    <dt>Anything on a loop</dt><dd>Or for decoration: no glow, no bounce, no shimmer. A running indicator is the single loop, and it stops under reduced motion.</dd>
+    <dt>The first paint</dt><dd>What is on screen at load is not a change.</dd>
+    <dt>Content behind a script</dt><dd>Everything is visible without JavaScript and with reduced motion.</dd>
+    <dt>Scrolling</dt><dd>The page scrolls the way the reader scrolls it.</dd>
+  </dl>
+</div>
+
+<h2>Review tool</h2>
+<p>Pick a curve to see it drawn and played. The two switches in the top bar act on this whole page: slow motion scales the duration tokens on <code>:root</code>, and reduced motion sets <code>data-reduce-motion</code>, which the kit honours exactly like the system preference. Set ×0.1, then try the specimens below.</p>
+
+<vg-specimen name="Motion lab" tag="vg-motion-lab" stage="flush" note="Plots the spring presets and the token easings, plays the selected one on a ball, and reads out how long it takes at the current page speed.">
+  <vg-motion-lab curve="snappy"></vg-motion-lab>
+</vg-specimen>
+
+<h2>One thing changes in place</h2>
+<p>A disclosure, a control that confirms what it just did, a number that moved. The box never jumps: space is either reserved or pushed naturally.</p>
+
+<vg-specimen name="Collapse" tag="vg-collapse" note="Content of unknown height opens under the button that controls it. Any button with aria-controls pointing at the collapse toggles it and gets aria-expanded. Closed content is inert: Tab skips the links inside. Click twice quickly: it turns around mid-way.">
+  <div class="d-sheet">
+    <button class="d-row vg-pressable" aria-controls="why-4821" aria-expanded="false">
+      <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+      <span><b>Refund order #4821 to Camille Durand</b><small>Why the agent proposes a full refund</small></span>
+      <span class="amt">84,00 €</span>
+    </button>
+    <vg-collapse id="why-4821">
+      <div class="why">
+        <ol>
+          <li>The parcel was delivered 6 days ago, inside the 30-day window.</li>
+          <li>Camille sent two photos of a cracked lid; the carrier logged damage at the depot.</li>
+          <li>84,00 € is under the 150,00 € limit for refunds without a return.</li>
+        </ol>
+        <a href="#rules">Read the refund policy, section 4.2</a>
+      </div>
+    </vg-collapse>
+    <button class="d-row vg-pressable" aria-controls="why-4790" aria-expanded="true">
+      <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+      <span><b>Decline refund on order #4790 for Idris Okonkwo-Fairweather, second request this month</b><small>Open by default; long content</small></span>
+      <span class="amt">312,40 €</span>
+    </button>
+    <vg-collapse id="why-4790" open>
+      <div class="why">
+        <ol>
+          <li>The order was delivered 47 days ago, outside the 30-day window.</li>
+          <li>312,40 € is over the 150,00 € limit, so a person on the desk has to approve it.</li>
+          <li>The first request on 2 March was declined for the same reason and Idris was offered a repair.</li>
+          <li>No photos or carrier report are attached to ticket #9920.</li>
+          <li>The repair offer is still open until 30 April; the agent proposes to send it again rather than refund.</li>
+        </ol>
+        <a href="#rules">Open ticket #9920</a>
+      </div>
+    </vg-collapse>
+  </div>
+</vg-specimen>
+
+<vg-specimen name="Swap" tag="vg-swap" note="Two or more states share one grid cell, so the control is as wide as its widest state from the start. The swap says nothing to assistive tech; here the page announces “Copied” and “Reply saved” itself.">
+  <div class="swap-grid">
+    <div>
+      <p class="d-label">Icon to check, after a copy</p>
+      <span class="order-ref"><span class="mono">ORD-4821-FR</span>
+        <button class="d-btn icon quiet vg-pressable" id="copy" aria-label="Copy order number ORD-4821-FR">
+          <vg-swap id="copy-swap" value="idle" style="--vg-swap-justify: center">
+            <span data-value="idle" data-icon="copy"></span>
+            <span data-value="done" data-icon="check" class="ok"></span>
+          </vg-swap>
+        </button>
+      </span>
+    </div>
+    <div>
+      <p class="d-label">Label through three states</p>
+      <button class="d-btn primary vg-pressable" id="save">
+        <vg-swap id="save-swap" value="idle" style="--vg-swap-justify: center">
+          <span data-value="idle">Save reply to Camille</span>
+          <span data-value="busy">Saving</span>
+          <span data-value="done">Saved</span>
+        </vg-swap>
+      </button>
+    </div>
+    <div>
+      <p class="d-label">Status word, fade only</p>
+      <div class="ticket d-sheet">
+        <vg-swap id="status-swap" value="running" effect="fade">
+          <span data-value="running" class="state run" data-icon="circle-dot">Refund running</span>
+          <span data-value="done" class="state done" data-icon="circle-check">Refunded</span>
+          <span data-value="failed" class="state fail" data-icon="circle-x">Bank declined the refund</span>
+        </vg-swap>
+        <select id="status-pick" aria-label="Set the status of ticket #9912">
+          <option value="running">Running</option><option value="done">Done</option><option value="failed">Failed</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { icon } from '../core/icons.js';
+    import { announce } from '../core/element.js';
+    for (const el of document.querySelectorAll('[data-icon]')) el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon, 16));
+    const copySwap = document.getElementById('copy-swap');
+    let copyTimer;
+    document.getElementById('copy').addEventListener('click', () => {
+      navigator.clipboard?.writeText('ORD-4821-FR').catch(() => {});
+      copySwap.value = 'done';
+      announce('Copied order number ORD-4821-FR');
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { copySwap.value = 'idle'; }, 1600);
+    });
+    const saveSwap = document.getElementById('save-swap');
+    let saveTimers = [];
+    document.getElementById('save').addEventListener('click', () => {
+      saveTimers.forEach(clearTimeout);
+      saveSwap.value = 'busy';
+      saveTimers = [
+        setTimeout(() => { saveSwap.value = 'done'; announce('Reply saved'); }, 700),
+        setTimeout(() => { saveSwap.value = 'idle'; }, 2600),
+      ];
+    });
+    document.getElementById('status-pick').addEventListener('change', (e) => {
+      document.getElementById('status-swap').value = e.target.value;
+    });
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Number" tag="vg-number" note="Only the digits that changed roll: up when the number grows, down when it shrinks, units first, all done within 320 ms. Screen readers get the final value as text at once; the rolling digits are aria-hidden. The last figure uses count mode, which runs through the values in between.">
+  <table class="board d-sheet">
+    <caption class="d-label">Refund desk, today</caption>
+    <tbody>
+      <tr><th scope="row">Refunded</th><td class="fig"><vg-number id="n-spent" value="1284.5" format="currency" currency="EUR" locale="fr-FR"></vg-number></td><td>of a 2 000,00 € daily limit</td></tr>
+      <tr><th scope="row">Limit used</th><td class="fig"><vg-number id="n-used" value="0.64225" format="percent" digits="1" locale="fr-FR"></vg-number></td><td>resets at midnight</td></tr>
+      <tr><th scope="row">Tickets closed</th><td class="fig"><vg-number id="n-closed" value="98" locale="fr-FR"></vg-number></td><td>since 08:00</td></tr>
+      <tr><th scope="row">Tokens spent</th><td class="fig"><vg-number id="n-tokens" value="48200" format="compact" digits="1" min-digits="1" mode="count" locale="fr-FR"></vg-number></td><td>count mode: runs through the values in between</td></tr>
+    </tbody>
+  </table>
+  <div class="d-bar">
+    <button class="d-btn primary vg-pressable" id="n-refund">Refund 84,00 €</button>
+    <button class="d-btn vg-pressable" id="n-undo">Undo last refund</button>
+    <button class="d-btn vg-pressable" id="n-busy">Jump to a busy day</button>
+    <button class="d-btn quiet vg-pressable" id="n-reset">Reset</button>
+  </div>
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const start = { spent: 1284.5, closed: 98, tokens: 48200 };
+    let s = { ...start };
+    const paint = () => {
+      $('n-spent').value = s.spent;
+      $('n-closed').value = s.closed;
+      $('n-used').value = s.spent / 2000;
+      $('n-tokens').value = s.tokens;
+    };
+    $('n-refund').addEventListener('click', () => { s.spent += 84; s.closed += 1; s.tokens += 3150; paint(); });
+    $('n-undo').addEventListener('click', () => { s.spent = Math.max(0, s.spent - 84); s.closed = Math.max(0, s.closed - 1); s.tokens += 420; paint(); });
+    $('n-busy').addEventListener('click', () => { s = { spent: 11962.75, closed: 1204, tokens: 2310000 }; paint(); });
+    $('n-reset').addEventListener('click', () => { s = { ...start }; paint(); });
+  </script>
+</vg-specimen>
+
+<h2>Things arrive, leave and move</h2>
+<p>Receipts, toasts and steps come and go while the agent works. A new one fades in, a removed one fades out before it leaves the DOM, and the others slide to their new place instead of jumping.</p>
+
+<vg-specimen name="Presence list" tag="vg-presence-list" note="Plain DOM calls drive it: append, remove, insertBefore. Works with any children. Click fast, or use ×0.1 in the lab and remove a receipt while others are still moving: nothing is left behind.">
+  <div class="d-bar" style="margin-bottom: var(--vg-s-6)">
+    <button class="d-btn primary vg-pressable" id="pl-add">Add a receipt</button>
+    <button class="d-btn vg-pressable" id="pl-add3">Add three</button>
+    <button class="d-btn vg-pressable" id="pl-remove">Remove the first</button>
+    <button class="d-btn vg-pressable" id="pl-newest">Sort by time</button>
+    <button class="d-btn vg-pressable" id="pl-shuffle">Shuffle</button>
+    <button class="d-btn quiet vg-pressable" id="pl-clear">Clear</button>
+    <span class="count" id="pl-count" aria-live="polite"></span>
+  </div>
+  <vg-presence-list id="pl" role="list" aria-label="Actions taken on ticket #9912">
+    <vg-receipt role="listitem" data-t="3" action="Refunded order #4821" target="Camille Durand · 84,00 €" tier="costly" agent="Refund agent" no-undo-reason="Refunds are reversed by Finance only"></vg-receipt>
+    <vg-receipt role="listitem" data-t="2" action="Labelled ticket as “Damaged item”" target="Ticket #9912" tier="write" agent="Refund agent"></vg-receipt>
+    <vg-receipt role="listitem" data-t="1" action="Read order history" target="12 orders" tier="read" agent="Refund agent"></vg-receipt>
+  </vg-presence-list>
+  <p class="empty-line" id="pl-empty" hidden>No actions on this ticket yet.</p>
+  <script type="module">
+    const list = document.getElementById('pl');
+    const POOL = [
+      ['Emailed Camille Durand: “Your refund is on its way”', 'camille.durand@example.com', 'costly', 'Sent emails can’t be recalled'],
+      ['Added an internal note to ticket #9912', 'Ticket #9912', 'write', ''],
+      ['Checked the carrier’s damage report', 'Colissimo 8R41920034', 'read', ''],
+      ['Issued a 10,00 € goodwill voucher', 'Camille Durand', 'write', ''],
+      ['Closed ticket #9912', 'Ticket #9912', 'write', ''],
+      ['Looked up the refund policy, section 4.2', 'Policy handbook', 'read', ''],
+      ['Flagged order #4790 for a person to review: over the 150,00 € limit and outside the 30-day window', 'Idris Okonkwo-Fairweather · 312,40 €', 'costly', 'Waiting for a person'],
+    ];
+    let n = 3;
+    const make = () => {
+      const [action, target, tier, why] = POOL[n % POOL.length];
+      const r = document.createElement('vg-receipt');
+      r.setAttribute('role', 'listitem');
+      r.dataset.t = String(++n);
+      Object.assign(r, { action, target, tier, agent: 'Refund agent', at: Date.now() });
+      if (why) r.noUndoReason = why; else if (tier === 'write') r.undoUntil = Date.now() + 90000;
+      return r;
+    };
+    const refresh = () => {
+      const count = list.items.length;
+      document.getElementById('pl-empty').hidden = count > 0;
+      document.getElementById('pl-count').textContent = `${count} ${count === 1 ? 'receipt' : 'receipts'}`;
+    };
+    const on = (id, fn) => document.getElementById(id).addEventListener('click', () => { fn(); refresh(); });
+    on('pl-add', () => list.prepend(make()));
+    on('pl-add3', () => list.prepend(make(), make(), make()));
+    on('pl-remove', () => list.items[0]?.remove());
+    on('pl-newest', () => list.append(...list.items.sort((a, b) => b.dataset.t - a.dataset.t)));
+    on('pl-shuffle', () => {
+      const items = list.items;
+      if (items.length < 2) return;
+      const before = items.map((el) => el.dataset.t).join();
+      do {
+        for (let i = items.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [items[i], items[j]] = [items[j], items[i]];
+        }
+      } while (items.map((el) => el.dataset.t).join() === before);
+      list.append(...items);
+    });
+    on('pl-clear', () => list.items.forEach((el) => el.remove()));
+    for (const r of list.children) r.at = Date.now() - 60000 * (4 - r.dataset.t);
+    customElements.whenDefined('vg-presence-list').then(refresh);
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Stream text" tag="vg-stream-text" note="For short status lines and plain-text answers. Each new word fades in once; earlier words are not touched and nothing shifts, because only opacity changes. Tokens are batched per frame and inserted as text, so markup in a token is shown, not parsed. When the stream ends, the per-word spans are folded into one text node. Markdown streaming belongs to chat/.">
+  <p class="d-label">Status line</p>
+  <div class="status-line d-sheet">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="10" height="8" rx="1.5"/><path d="M8 5V2.5M6 8.500v1M10 8.500v1"/></svg>
+    <vg-stream-text id="st-status" text="Checking order #4821 against the refund policy."><span slot="empty">Waiting for the agent.</span></vg-stream-text>
+  </div>
+  <p class="d-label" style="margin-top: var(--vg-s-6)">Plain-text answer</p>
+  <div class="answer d-sheet"><vg-stream-text id="st-answer"><span slot="empty">No answer yet. Press “Stream an answer”.</span></vg-stream-text></div>
+  <div class="d-bar">
+    <button class="d-btn primary vg-pressable" id="st-go">Stream an answer</button>
+    <button class="d-btn vg-pressable" id="st-next">Next status</button>
+    <button class="d-btn vg-pressable" id="st-fail">Stream, then fail</button>
+    <button class="d-btn quiet vg-pressable" id="st-reset">Clear</button>
+    <span class="count mono" id="st-nodes"></span>
+  </div>
+  <script type="module">
+    const status = document.getElementById('st-status');
+    const answer = document.getElementById('st-answer');
+    const nodes = document.getElementById('st-nodes');
+    const STATUSES = [
+      'Checking order #4821 against the refund policy.',
+      'Reading the carrier’s damage report for parcel 8R41920034.',
+      'Refunding 84,00 € to the card ending 4417.',
+      'Done. 84,00 € refunded to Camille Durand; she has been emailed.',
+    ];
+    const ANSWER = 'Camille is eligible for a full refund of 84,00 €.\n\nThe parcel arrived 6 days ago with a cracked lid, which the carrier logged at the depot, and the amount is under the 150,00 € limit for refunds without a return. I have not sent anything yet: the refund and the email <to Camille> are waiting for your approval.\n\n返金の準備ができました。';
+    let timer;
+    let si = 0;
+    const count = () => {
+      const t = answer.shadowRoot.querySelector('.t');
+      nodes.textContent = t ? `${t.querySelectorAll('.w').length} word spans, ${t.childNodes.length} nodes` : '';
+    };
+    setInterval(count, 150);
+    const stream = (text, { failAt = Infinity } = {}) => {
+      clearInterval(timer);
+      answer.reset();
+      // tokens of uneven size, a few per tick, like a model stream
+      const tokens = text.match(/[\s\S]{1,7}/g);
+      let i = 0;
+      timer = setInterval(() => {
+        const burst = 1 + Math.floor(Math.random() * 3);
+        for (let k = 0; k < burst && i < tokens.length; k++) answer.append(tokens[i++]);
+        if (i >= failAt) { clearInterval(timer); answer.append('\n\nThe connection dropped. This answer is incomplete.'); answer.settled = true; }
+        else if (i >= tokens.length) { clearInterval(timer); answer.settled = true; }
+      }, 55);
+    };
+    document.getElementById('st-go').addEventListener('click', () => stream(ANSWER));
+    document.getElementById('st-fail').addEventListener('click', () => stream(ANSWER, { failAt: 14 }));
+    document.getElementById('st-next').addEventListener('click', () => { si = (si + 1) % STATUSES.length; status.text = STATUSES[si]; });
+    document.getElementById('st-reset').addEventListener('click', () => { clearInterval(timer); answer.reset(); status.reset(); });
+  </script>
+</vg-specimen>
+
+<h2>One view becomes another</h2>
+<p>When a row opens into its detail, the row itself should travel there. <code>transition()</code> wraps <code>document.startViewTransition</code>; where the API is missing, or motion is off, the update simply runs.</p>
+
+<vg-specimen name="View transition" tag="view-transition.js" note="Click a receipt: the row grows into the detail panel, and goes back to its place when you close it. morph(from, to, update) gives both elements the same view-transition-name for the length of one transition and removes it afterwards. Focus moves to the panel and returns to the row.">
+  <div class="vt" id="vt">
+    <ul class="vt-list" id="vt-list" aria-label="Receipts for ticket #9912">
+      <li><button class="vt-row vg-pressable" data-id="a" data-tier="costly"><time class="mono">14:02</time><span><b>Refunded order #4821</b></span><span class="who">Camille Durand · 84,00 €</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button></li>
+      <li><button class="vt-row vg-pressable" data-id="b" data-tier="write"><time class="mono">14:01</time><span><b>Labelled ticket as “Damaged item”</b></span><span class="who">Ticket #9912</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button></li>
+      <li><button class="vt-row vg-pressable" data-id="c" data-tier="read"><time class="mono">14:00</time><span><b>Read order history</b></span><span class="who">12 orders</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button></li>
+      <li><button class="vt-row vg-pressable" data-id="d" data-tier="read"><time class="mono">13:59</time><span><b>Read the two photos on the ticket</b></span><span class="who">Ticket #9912</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button></li>
+    </ul>
+    <article class="vt-panel" id="vt-panel" hidden tabindex="-1" aria-labelledby="vt-title">
+      <button class="d-btn vg-pressable" id="vt-back">Back to all receipts</button>
+      <h4 id="vt-title"></h4>
+      <time class="mono" id="vt-time"></time>
+      <dl id="vt-dl"></dl>
+    </article>
+  </div>
+  <p class="d-hint" id="vt-support"></p>
+  <script type="module">
+    import { morph, supports } from '../motion/index.js';
+    const DETAIL = {
+      a: { title: 'Refunded order #4821', time: '14:02', rows: [['Customer', 'Camille Durand'], ['Amount', '84,00 € to the card ending 4417'], ['Tool', 'payments.refund'], ['Why', 'Damaged on arrival, inside 30 days, under the 150,00 € limit'], ['Undo', 'Refunds are reversed by Finance only']] },
+      b: { title: 'Labelled ticket as “Damaged item”', time: '14:01', rows: [['Ticket', '#9912'], ['Tool', 'tickets.label'], ['Why', 'Two photos show a cracked lid'], ['Undo', 'Available for 90 seconds after the action']] },
+      d: { title: 'Read the two photos on the ticket', time: '13:59', rows: [['Ticket', '#9912'], ['Result', 'A cracked lid, visible in both photos'], ['Tool', 'tickets.attachments'], ['Undo', 'Nothing to undo: read only']] },
+      c: { title: 'Read order history', time: '14:00', rows: [['Customer', 'Camille Durand'], ['Result', '12 orders since 2023, no earlier refund'], ['Tool', 'orders.search'], ['Undo', 'Nothing to undo: read only']] },
+    };
+    const list = document.getElementById('vt-list');
+    const panel = document.getElementById('vt-panel');
+    let opener = null;
+    list.addEventListener('click', async (e) => {
+      const row = e.target.closest('.vt-row');
+      if (!row) return;
+      opener = row;
+      const d = DETAIL[row.dataset.id];
+      await morph(row, () => panel, () => {
+        document.getElementById('vt-title').textContent = d.title;
+        document.getElementById('vt-time').textContent = d.time;
+        const dl = document.getElementById('vt-dl');
+        dl.replaceChildren(...d.rows.flatMap(([k, v]) => {
+          const dt = document.createElement('dt'); dt.textContent = k;
+          const dd = document.createElement('dd'); dd.textContent = v;
+          return [dt, dd];
+        }));
+        panel.dataset.tier = row.dataset.tier;
+        list.hidden = true;
+        panel.hidden = false;
+      }, { name: 'open-receipt' }).ready;
+      panel.focus({ preventScroll: true });
+    });
+    document.getElementById('vt-back').addEventListener('click', async () => {
+      const row = opener;
+      await morph(panel, () => row, () => { panel.hidden = true; list.hidden = false; }, { name: 'close-receipt' }).ready;
+      row?.focus({ preventScroll: true });
+    });
+    panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('vt-back').click(); });
+    document.getElementById('vt-support').textContent = supports.viewTransitions
+      ? 'This browser supports view transitions: the row morphs.'
+      : 'This browser has no view transitions: the panel replaces the list at once.';
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Reveal" tag="vg-reveal" note="A one-time enter for content coming into view, here inside a scrolling box. The content is visible by default: it is hidden and revealed only once IntersectionObserver has reported that it is not on screen yet and motion is on. Scroll the box; entries you have seen do not replay.">
+  <div class="d-scroll d-sheet" tabindex="0" role="region" aria-label="History for Camille Durand">
+    <vg-reveal><div class="note-item"><time class="mono">12 Apr</time><div><b>Parcel delivered damaged</b><span>Camille wrote in with two photos of a cracked lid on order #4821.</span></div></div></vg-reveal>
+    <vg-reveal><div class="note-item"><time class="mono">12 Apr</time><div><b>Refund of 84,00 € approved by Noor</b><span>The agent proposed it; Noor on the refund desk approved without edits.</span></div></div></vg-reveal>
+    <vg-reveal><div class="note-item"><time class="mono">3 Mar</time><div><b>Asked where order #4502 was</b><span>Carrier delay of two days. No refund, a 5,00 € voucher was sent.</span></div></div></vg-reveal>
+    <vg-reveal><div class="note-item"><time class="mono">19 Jan</time><div><b>Changed delivery address</b><span>From Lyon to Villeurbanne, before order #4377 shipped.</span></div></div></vg-reveal>
+    <vg-reveal><div class="note-item"><time class="mono">2 Dec</time><div><b>Returned a duplicate item</b><span>Order #4188 was shipped twice by the warehouse. Return label paid by us.</span></div></div></vg-reveal>
+    <vg-reveal><div class="note-item"><time class="mono">14 Oct</time><div><b>First order</b><span>Order #3920, two items, delivered on time.</span></div></div></vg-reveal>
+    <vg-reveal><div class="note-item"><time class="mono">14 Oct</time><div><b>Account created</b><span>Signed up with camille.durand@example.com.</span></div></div></vg-reveal>
+  </div>
+</vg-specimen>
+
+<h2>Feedback and following</h2>
+<p>A press that is heard, and a value that chases a target that keeps moving.</p>
+
+<vg-specimen name="Pressable" tag="vg-pressable" note="A CSS utility, not an element: put .vg-pressable on a real button or link. It scales to 0.97 while pressed (120 ms) and tints on hover only where a pointer can hover. Every button on this page uses it. Inside a shadow root, adopt pressStyles from motion/press.js.">
+  <div class="d-bar">
+    <button class="d-btn primary vg-pressable">Approve refund of 84,00 €</button>
+    <button class="d-btn vg-pressable">Edit amount</button>
+    <button class="d-btn quiet vg-pressable">Skip this ticket</button>
+    <button class="d-btn vg-pressable" disabled>Refund sent</button>
+  </div>
+  <div class="d-sheet" style="margin-top: var(--vg-s-6); max-width: 460px">
+    <a class="press-row vg-pressable" href="#vg-pressable"><span>Ticket #9912, damaged item<small>Camille Durand, waiting 2 h 14</small></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></a>
+  </div>
+</vg-specimen>
+
+<vg-specimen name="Follower" tag="createFollower" note="A critically damped value that chases its target. Retargeting keeps the current velocity, so pressing the buttons faster than the bar can follow never produces a kink. Used here for a budget meter, driven by requestAnimationFrame and a transform; with motion off it jumps.">
+  <div style="max-width: 560px">
+    <div class="meter-head"><span>Refund budget used today</span><output id="fw-out" for="fw-add fw-big fw-reset">1 284,50 € of 2 000,00 €</output></div>
+    <div class="meter" role="meter" aria-label="Refund budget used today" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="1284.5" aria-valuetext="1 284,50 € of 2 000,00 €" id="fw-meter"><i id="fw-bar"></i></div>
+  </div>
+  <div class="d-bar">
+    <button class="d-btn primary vg-pressable" id="fw-add">Refund 84,00 €</button>
+    <button class="d-btn vg-pressable" id="fw-big">Refund 480,00 €</button>
+    <button class="d-btn quiet vg-pressable" id="fw-reset">New day</button>
+  </div>
+  <script type="module">
+    import { createFollower, motionOff, formatNumber } from '../motion/index.js';
+    const bar = document.getElementById('fw-bar');
+    const meter = document.getElementById('fw-meter');
+    const out = document.getElementById('fw-out');
+    const LIMIT = 2000;
+    const money = (v) => formatNumber(v, { format: 'currency', currency: 'EUR', locale: 'fr-FR' });
+    let spent = 1284.5;
+    const f = createFollower({ value: spent / LIMIT, stiffness: 260 });
+    let raf = 0;
+    let last = 0;
+    const draw = () => { bar.style.transform = `scaleX(${Math.min(1, Math.max(0, f.value))})`; };
+    const tick = (now) => {
+      f.step(Math.min(64, now - last));
+      last = now;
+      draw();
+      raf = f.done ? 0 : requestAnimationFrame(tick);
+    };
+    const go = (next) => {
+      spent = Math.min(LIMIT, Math.max(0, next));
+      const text = `${money(spent)} of ${money(LIMIT)}`;
+      out.textContent = text; // the value is text at once; the bar catches up
+      meter.setAttribute('aria-valuenow', String(spent));
+      meter.setAttribute('aria-valuetext', text);
+      bar.toggleAttribute('data-over', spent >= LIMIT);
+      if (motionOff(bar)) { f.jump(spent / LIMIT); draw(); return; }
+      f.set(spent / LIMIT);
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    };
+    draw();
+    document.getElementById('fw-add').addEventListener('click', () => go(spent + 84));
+    document.getElementById('fw-big').addEventListener('click', () => go(spent + 480));
+    document.getElementById('fw-reset').addEventListener('click', () => go(0));
+  </script>
+</vg-specimen>
+
+<h2 id="tokens">Tokens and helpers</h2>
+<p><code>motion/motion.css</code> adds these to the three durations and two easings of <code>tokens.css</code>. The spring curves are <code>linear()</code> easings generated by <code>springLinear()</code>; engines without <code>linear()</code> get a <code>cubic-bezier</code> of the same character through <code>@supports</code>.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Motion tokens">
+<table class="docs-table" id="token-table">
+  <thead><tr><th>Token</th><th>Value now</th><th>For</th></tr></thead>
+  <tbody>
+    <tr><td><code>--vg-spring-snappy</code> / <code>-dur</code></td><td class="mono" data-token="--vg-spring-snappy-dur"></td><td>Position of a state that swaps in, rolling digits. 0.6% overshoot.</td></tr>
+    <tr><td><code>--vg-spring-gentle</code> / <code>-dur</code></td><td class="mono" data-token="--vg-spring-gentle-dur"></td><td>List items moving to a new place. Critically damped.</td></tr>
+    <tr><td><code>--vg-spring-firm</code> / <code>-dur</code></td><td class="mono" data-token="--vg-spring-firm-dur"></td><td>Panels and sheets a host builds. No overshoot.</td></tr>
+    <tr><td><code>--vg-spring-playful</code> / <code>-dur</code></td><td class="mono" data-token="--vg-spring-playful-dur"></td><td>The gentle curve by default. Becomes the overshoot only when a brand opts in.</td></tr>
+    <tr><td><code>--vg-brand-overshoot</code> / <code>-dur</code></td><td class="mono" data-token="--vg-brand-overshoot-dur"></td><td>Brand knob: about 14% overshoot. Off by default; no component uses it.</td></tr>
+    <tr><td><code>--vg-stagger-step</code></td><td class="mono" data-token="--vg-stagger-step"></td><td>Delay between items that arrive together.</td></tr>
+    <tr><td><code>--vg-stagger-max</code></td><td class="mono" data-token="--vg-stagger-max"></td><td>Cap on the whole stagger, however long the list.</td></tr>
+    <tr><td><code>--vg-enter-distance</code></td><td class="mono" data-token="--vg-enter-distance"></td><td>How far an entering element rises.</td></tr>
+    <tr><td><code>--vg-exit-distance</code></td><td class="mono" data-token="--vg-exit-distance"></td><td>How far a leaving element drifts.</td></tr>
+    <tr><td><code>--vg-swap-distance</code></td><td class="mono" data-token="--vg-swap-distance"></td><td>Travel of the two states of a swap.</td></tr>
+    <tr><td><code>--vg-press-scale</code></td><td class="mono" data-token="--vg-press-scale"></td><td>Scale while pressed.</td></tr>
+  </tbody>
+</table>
+</div>
+<pre class="docs-pre" style="margin-top: var(--vg-s-7)"><code>import { springLinear, createFollower, stagger, interpolate, transition, morph } from './motion/index.js';
+
+const { css, durationMs } = springLinear({ stiffness: 1500, damping: 66, mass: 1 });
+el.animate(keyframes, { easing: css, duration: durationMs });    // linear(0, 0.0028 0.88%, …, 1) and 227
+
+stagger(12, { step: 40, max: 120 });                             // 120: the cap, not 480
+interpolate(spent, [0, 1600, 2000], [0, 0.8, 1]);                // piecewise, clamped
+
+const f = createFollower({ value: 0 });                          // f.set(target); f.step(dtMs); f.done
+await transition(() => showPanel(), { name: 'open-detail' }).finished;</code></pre>
+<script type="module">
+  const paint = () => {
+    const cs = getComputedStyle(document.documentElement);
+    for (const td of document.querySelectorAll('#token-table [data-token]')) td.textContent = cs.getPropertyValue(td.dataset.token).trim() || 'not loaded';
+  };
+  paint();
+  document.documentElement.addEventListener('vg-motion-settings', paint);
+</script>
+</main>
+</body></html>

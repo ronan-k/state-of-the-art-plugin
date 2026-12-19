@@ -1,0 +1,1026 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "agent-ux",
+  "homepage": "https://agent-ux.example",
+  "items": [
+    {
+      "name": "agent-ux-core",
+      "type": "registry:lib",
+      "title": "Core",
+      "description": "Base class and icons of the kit Web Components kit, the design tokens and motion CSS, and the React helper every wrapper uses. Install first; every other item depends on it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/react/ux-react.tsx",
+          "type": "registry:lib",
+          "target": "components/agent-ux/ux-react.tsx"
+        },
+        {
+          "path": "registry/react/ux-env.d.ts",
+          "type": "registry:lib",
+          "target": "components/agent-ux/ux-env.d.ts"
+        },
+        {
+          "path": "core/element.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/core/element.js"
+        },
+        {
+          "path": "core/icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/core/icons.js"
+        },
+        {
+          "path": "tokens/tokens.css",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/tokens/tokens.css"
+        },
+        {
+          "path": "motion/motion.css",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/motion.css"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-themes",
+      "type": "registry:block",
+      "title": "Brands",
+      "description": "The seven brand packs (bonk, fern, orvelle, overprint, segfault, wobble, atlas) as token stylesheets, the scoped.css that themes one element through data-vg-brand and data-vg-theme, and brand.js to switch the whole page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "themes/brand.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/brand.js"
+        },
+        {
+          "path": "themes/bonk.css",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/bonk.css"
+        },
+        {
+          "path": "themes/fern.css",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/fern.css"
+        },
+        {
+          "path": "themes/orvelle.css",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/orvelle.css"
+        },
+        {
+          "path": "themes/overprint.css",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/overprint.css"
+        },
+        {
+          "path": "themes/segfault.css",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/segfault.css"
+        },
+        {
+          "path": "themes/wobble.css",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/wobble.css"
+        },
+        {
+          "path": "themes/atlas.css",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/atlas.css"
+        },
+        {
+          "path": "themes/scoped.css",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/scoped.css"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-kinetic-scene",
+      "type": "registry:ui",
+      "title": "Kinetic scene",
+      "description": "Signature piece: a sentence is said, its key words fly to the parts of the app they act on, costly steps halt at a gate, money visibly leaves, a receipt lands, and Undo plays it backward. Reads its brand from the page or from the brand prop.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/kinetic-scene.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/kinetic-scene.tsx"
+        },
+        {
+          "path": "kinetic/scene.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/scene.js"
+        },
+        {
+          "path": "themes/brand.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/brand.js"
+        },
+        {
+          "path": "kinetic/_path.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/_path.js"
+        },
+        {
+          "path": "kinetic/worlds.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/worlds.js"
+        },
+        {
+          "path": "kinetic/moods.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/moods.js"
+        },
+        {
+          "path": "kinetic/choreo.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/choreo.js"
+        },
+        {
+          "path": "kinetic/cases.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/cases.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-plan",
+      "type": "registry:ui",
+      "title": "Plan preview",
+      "description": "What the agent intends to do, shown before it does anything: steps with targets and a risk tier each, editable, with three exits (run, do it by hand, edit).",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/plan.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/plan.tsx"
+        },
+        {
+          "path": "agent/plan.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/plan.js"
+        },
+        {
+          "path": "agent/_live-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_live-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-approval",
+      "type": "registry:ui",
+      "title": "Approval gate",
+      "description": "One costly action waiting for a yes: tier, arguments (editable), a countdown to expiry, and who enforces the gate server-side. Resolve events are cancelable.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/approval.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/approval.tsx"
+        },
+        {
+          "path": "agent/approval.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/approval.js"
+        },
+        {
+          "path": "agent/_live-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_live-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-run-controls",
+      "type": "registry:ui",
+      "title": "Run controls",
+      "description": "Pause, resume and stop for a running agent, with a clock, what is waited for, and what stopping does to partial work.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/run-controls.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/run-controls.tsx"
+        },
+        {
+          "path": "agent/run-controls.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/run-controls.js"
+        },
+        {
+          "path": "agent/_live-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_live-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-receipt",
+      "type": "registry:ui",
+      "title": "Receipt and undo",
+      "description": "What the agent did, in the user's words, with tier, target, time, and an Undo button that is offered only while undo is still possible (or says why not).",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/receipt.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/receipt.tsx"
+        },
+        {
+          "path": "agent/receipt.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/receipt.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-timeline",
+      "type": "registry:ui",
+      "title": "Activity timeline",
+      "description": "Everything the agent did, grouped by time gaps, with a \"While you were away\" group, what is waiting for you stated first, search and filter chips. Receipts inside it raise vg-undo.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/timeline.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/timeline.tsx"
+        },
+        {
+          "path": "agent/timeline.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/timeline.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        },
+        {
+          "path": "agent/receipt.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/receipt.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-presence",
+      "type": "registry:ui",
+      "title": "Presence orb",
+      "description": "The agent's mark: idle, listening, thinking, speaking, acting, waiting, error, offline. Follows an audio level, shows known progress, announces its state to assistive tech.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/presence.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/presence.tsx"
+        },
+        {
+          "path": "presence/presence.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/presence.js"
+        },
+        {
+          "path": "presence/state-machine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/state-machine.js"
+        },
+        {
+          "path": "presence/_poses.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_poses.js"
+        },
+        {
+          "path": "presence/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-thread",
+      "type": "registry:ui",
+      "title": "Chat thread",
+      "description": "The message scroller: follows the bottom only while the reader is there, offers \"Jump to latest\" with a count, says how many earlier messages are hidden, announces streaming politely. Put VgMessage children inside.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/thread.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/thread.tsx"
+        },
+        {
+          "path": "chat/thread.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/thread.js"
+        },
+        {
+          "path": "chat/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/_util.js"
+        },
+        {
+          "path": "chat/scroll-logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/scroll-logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-message",
+      "type": "registry:ui",
+      "title": "Chat message",
+      "description": "One message: user, agent or system, with streaming/done/stopped/failed states, copy, retry, edit, feedback and reply branches. Children are the rich body; text is the plain source for Copy and Edit.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/message.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/message.tsx"
+        },
+        {
+          "path": "chat/message.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/message.js"
+        },
+        {
+          "path": "chat/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/_icons.js"
+        },
+        {
+          "path": "chat/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt input",
+      "description": "The composer: grows to a limit, \"/\" and \"@\" commands, attachments with limits, a queue while the agent is busy, Stop.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/prompt-input.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/prompt-input.tsx"
+        },
+        {
+          "path": "chat/prompt-input.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/prompt-input.js"
+        },
+        {
+          "path": "chat/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/_icons.js"
+        },
+        {
+          "path": "chat/prompt-logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/prompt-logic.js"
+        },
+        {
+          "path": "chat/attachment.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/attachment.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-phone",
+      "type": "registry:ui",
+      "title": "Phone frame",
+      "description": "A device frame for client screens, with its own brand and light/dark theme. Children are the screen. Drop the client pieces inside it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/phone.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/phone.tsx"
+        },
+        {
+          "path": "client/phone.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/phone.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-assistant-sheet",
+      "type": "registry:ui",
+      "title": "Assistant sheet",
+      "description": "The in-site assistant for a customer, text and voice: messages, tappable suggestions, a mic, and the assistant's presence mark.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/assistant-sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/assistant-sheet.tsx"
+        },
+        {
+          "path": "client/assistant-sheet.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/assistant-sheet.js"
+        },
+        {
+          "path": "client/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_styles.js"
+        },
+        {
+          "path": "presence/presence.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/presence.js"
+        },
+        {
+          "path": "presence/state-machine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/state-machine.js"
+        },
+        {
+          "path": "presence/_poses.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_poses.js"
+        },
+        {
+          "path": "presence/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-permission-ask",
+      "type": "registry:ui",
+      "title": "Permission ask",
+      "description": "A plain-language question before an action on the customer's account: what happens, to whom, how much, and whether it can be undone. The caution line is shown, never hidden, when it cannot.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/permission-ask.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/permission-ask.tsx"
+        },
+        {
+          "path": "client/permission-ask.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/permission-ask.js"
+        },
+        {
+          "path": "client/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_styles.js"
+        },
+        {
+          "path": "presence/presence.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/presence.js"
+        },
+        {
+          "path": "presence/state-machine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/state-machine.js"
+        },
+        {
+          "path": "presence/_poses.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_poses.js"
+        },
+        {
+          "path": "presence/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-did-for-you",
+      "type": "registry:ui",
+      "title": "What your assistant did",
+      "description": "The customer's view of what an agent did on their account, grouped by day, each line with an undo while undo is possible.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/did-for-you.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/did-for-you.tsx"
+        },
+        {
+          "path": "client/did-for-you.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/did-for-you.js"
+        },
+        {
+          "path": "client/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_icons.js"
+        },
+        {
+          "path": "client/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_styles.js"
+        },
+        {
+          "path": "client/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-customer-receipt",
+      "type": "registry:ui",
+      "title": "Customer receipt",
+      "description": "The confirmation the customer keeps: amount, reference, when the money arrives said honestly, method, undo window, share and save.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/customer-receipt.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/customer-receipt.tsx"
+        },
+        {
+          "path": "client/customer-receipt.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/customer-receipt.js"
+        },
+        {
+          "path": "client/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_icons.js"
+        },
+        {
+          "path": "client/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_styles.js"
+        },
+        {
+          "path": "client/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-case-tracker",
+      "type": "registry:ui",
+      "title": "Case tracker",
+      "description": "Order or case progress updated by the agent: a date in plain words, stations, the latest update and who made it, and a reassurance line.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/case-tracker.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/case-tracker.tsx"
+        },
+        {
+          "path": "client/case-tracker.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/case-tracker.js"
+        },
+        {
+          "path": "client/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_icons.js"
+        },
+        {
+          "path": "client/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_styles.js"
+        },
+        {
+          "path": "client/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-human-handoff",
+      "type": "registry:ui",
+      "title": "Human handoff",
+      "description": "Ask for a person: who, the expected wait in plain words, what they will already know, and how many messages are kept for them.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/human-handoff.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/human-handoff.tsx"
+        },
+        {
+          "path": "client/human-handoff.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/human-handoff.js"
+        },
+        {
+          "path": "client/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_styles.js"
+        },
+        {
+          "path": "client/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-agent-fill",
+      "type": "registry:ui",
+      "title": "Agent fills a form",
+      "description": "The assistant types into a form in front of the customer; every value says where it came from and stays editable until the customer confirms.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/agent-fill.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/agent-fill.tsx"
+        },
+        {
+          "path": "client/agent-fill.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/agent-fill.js"
+        },
+        {
+          "path": "client/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_styles.js"
+        },
+        {
+          "path": "client/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_logic.js"
+        },
+        {
+          "path": "presence/presence.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/presence.js"
+        },
+        {
+          "path": "presence/state-machine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/state-machine.js"
+        },
+        {
+          "path": "presence/_poses.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_poses.js"
+        },
+        {
+          "path": "presence/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-not-sure",
+      "type": "registry:ui",
+      "title": "Not sure",
+      "description": "The assistant is unsure and says so: what it heard, what it understood, two or three readings to pick from, and a way to reach a person.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/not-sure.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/not-sure.tsx"
+        },
+        {
+          "path": "client/not-sure.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/not-sure.js"
+        },
+        {
+          "path": "client/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_icons.js"
+        },
+        {
+          "path": "client/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_styles.js"
+        },
+        {
+          "path": "presence/presence.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/presence.js"
+        },
+        {
+          "path": "presence/state-machine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/state-machine.js"
+        },
+        {
+          "path": "presence/_poses.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_poses.js"
+        },
+        {
+          "path": "presence/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-waiting",
+      "type": "registry:ui",
+      "title": "Waiting",
+      "description": "A customer-facing wait: the steps being taken in the customer's words, which one is active, and what the customer can do meanwhile.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/waiting.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/waiting.tsx"
+        },
+        {
+          "path": "client/waiting.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/waiting.js"
+        },
+        {
+          "path": "client/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_styles.js"
+        },
+        {
+          "path": "client/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_logic.js"
+        },
+        {
+          "path": "presence/presence.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/presence.js"
+        },
+        {
+          "path": "presence/state-machine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/state-machine.js"
+        },
+        {
+          "path": "presence/_poses.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_poses.js"
+        },
+        {
+          "path": "presence/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-skeleton",
+      "type": "registry:ui",
+      "title": "Loading skeleton",
+      "description": "Loading state shaped like the real content (line, text, row, table, box, circle) so nothing jumps when data arrives. A \"shape\" slot takes your own shape.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/skeleton.tsx"
+        },
+        {
+          "path": "states/skeleton.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/skeleton.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-empty",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "Four kinds of empty, each saying why: first use, no results (with removable filters), cleared, no access. Primary and quiet secondary actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/empty.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/empty.tsx"
+        },
+        {
+          "path": "states/empty.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/empty.js"
+        },
+        {
+          "path": "states/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/_icons.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-error",
+      "type": "registry:ui",
+      "title": "Error state",
+      "description": "An error as a state, not an apology: what happened, what is safe, what was not saved, retry with backoff and a countdown, an alternative route, and a reference for support.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/error.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/error.tsx"
+        },
+        {
+          "path": "states/error.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/error.js"
+        },
+        {
+          "path": "states/backoff.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/backoff.js"
+        },
+        {
+          "path": "states/clock.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/clock.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-failure",
+      "type": "registry:ui",
+      "title": "Failed run",
+      "description": "A failed agent run as a state: what was done, what was not, what could not be confirmed, and Resume, Retry or Hand off, each a cancelable event.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/failure.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/failure.tsx"
+        },
+        {
+          "path": "agent/failure.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/failure.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-agent-run-panel",
+      "type": "registry:block",
+      "title": "Agent run panel",
+      "description": "One agent run, operator side: plan preview, approval gate, run controls and an activity timeline with undo, wired in the order the user decides things.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-plan",
+        "agent-ux-approval",
+        "agent-ux-run-controls",
+        "agent-ux-timeline"
+      ],
+      "files": [
+        {
+          "path": "registry/react/agent-run-panel.tsx",
+          "type": "registry:component",
+          "target": "components/agent-ux/agent-run-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-client-refund-screen",
+      "type": "registry:block",
+      "title": "Client refund screen",
+      "description": "What an end customer sees when an agent refunds for them, in a phone frame: a plain-language permission question, then the receipt they keep.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-phone",
+        "agent-ux-permission-ask",
+        "agent-ux-customer-receipt"
+      ],
+      "files": [
+        {
+          "path": "registry/react/client-refund-screen.tsx",
+          "type": "registry:component",
+          "target": "components/agent-ux/client-refund-screen.tsx"
+        }
+      ]
+    }
+  ]
+}

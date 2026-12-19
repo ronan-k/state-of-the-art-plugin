@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en" data-vg-locale="fr-FR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presence · Agent UX components</title>
+<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="docs.css">
+<script type="module" src="docs.js"></script>
+<script type="module" src="../presence/index.js"></script>
+<style>
+  /* Page-only layout for the specimens. Tokens only. */
+  /* The gallery is a matrix: states across, sizes down, so the eight poses can be compared at a glance. */
+  .pg-matrix { border-collapse: collapse; width: 100%; min-width: 760px; table-layout: fixed; }
+  .pg-matrix th { font-size: var(--vg-text-xs); font-weight: 600; text-align: center; padding: 0 var(--vg-s-2) var(--vg-s-4); line-height: var(--vg-leading-tight); vertical-align: bottom; }
+  .pg-matrix thead td, .pg-matrix tbody th { width: 40px; }
+  .pg-matrix tbody th { padding: 0; text-align: left; font: var(--vg-text-2xs) var(--vg-font-mono); color: var(--vg-fg-3); vertical-align: middle; }
+  .pg-matrix td { text-align: center; vertical-align: middle; padding: var(--vg-s-4) 0; border-top: var(--vg-border); line-height: 0; }
+  .pg-matrix tbody tr:last-child td { padding: var(--vg-s-5) 0 var(--vg-s-2); }
+  .pg-legend { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); gap: var(--vg-s-2) var(--vg-s-5); margin: var(--vg-s-6) 0 0; padding-top: var(--vg-s-5); border-top: var(--vg-border); font-size: var(--vg-text-sm); }
+  .pg-legend dt { font-weight: 600; }
+  .pg-legend dd { margin: 0 var(--vg-s-6) 0 0; color: var(--vg-fg-2); }
+  @media (max-width: 900px) { .pg-legend { grid-template-columns: max-content minmax(0, 1fr); } }
+
+  .pg-bench { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--vg-s-8); align-items: start; }
+  .pg-plate {
+    display: grid; justify-items: center; gap: var(--vg-s-5); padding: var(--vg-s-7) var(--vg-s-5);
+    background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius);
+  }
+  .pg-plate output { font-weight: 600; text-align: center; min-height: 2.5em; }
+  .pg-sizes { display: flex; align-items: center; gap: var(--vg-s-6); padding-top: var(--vg-s-5); border-top: var(--vg-border); width: 100%; justify-content: center; }
+  .pg-controls { display: grid; gap: var(--vg-s-6); }
+  .pg-controls fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .pg-controls legend, .pg-label { padding: 0; margin-bottom: var(--vg-s-3); font-size: var(--vg-text-2xs); font-weight: 600; letter-spacing: var(--vg-tracking-caps); text-transform: uppercase; color: var(--vg-fg-3); }
+  .pg-seg { display: flex; flex-wrap: wrap; gap: var(--vg-s-3); }
+  .pg-seg label {
+    position: relative; display: inline-flex; align-items: center; height: var(--vg-control-h); padding: 0 var(--vg-s-5);
+    border: 1px solid var(--vg-line-strong); border-radius: var(--vg-radius); background: var(--vg-surface);
+    font-size: var(--vg-text-sm); font-weight: 550; cursor: pointer;
+  }
+  .pg-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .pg-seg label:has(input:checked) { background: var(--vg-ink); border-color: var(--vg-ink); color: var(--vg-on-ink); }
+  .pg-seg label:has(input:focus-visible) { box-shadow: var(--vg-focus); }
+  .pg-slider { display: grid; grid-template-columns: minmax(0, 1fr) 8ch; align-items: center; gap: var(--vg-s-5); max-width: 440px; }
+  .pg-slider input { width: 100%; accent-color: var(--vg-ink); height: var(--vg-control-h); margin: 0; }
+  .pg-slider output { font: var(--vg-text-sm) var(--vg-font-mono); color: var(--vg-fg-2); text-align: right; }
+  .pg-check { display: inline-flex; align-items: center; gap: var(--vg-s-4); font-size: var(--vg-text-sm); min-height: var(--vg-control-h); }
+  .pg-check input { accent-color: var(--vg-ink); width: 16px; height: 16px; margin: 0; }
+  .pg-hint { color: var(--vg-fg-2); font-size: var(--vg-text-sm); margin: 0; max-width: 60ch; }
+
+  .pg-btn {
+    display: inline-flex; align-items: center; gap: var(--vg-s-3); height: var(--vg-control-h); padding: 0 var(--vg-s-5);
+    border: 1px solid var(--vg-line-strong); border-radius: var(--vg-radius); background: var(--vg-surface); color: var(--vg-fg);
+    font: 550 var(--vg-text-sm) var(--vg-font-sans); cursor: pointer;
+  }
+  .pg-btn:hover { background: var(--vg-surface-2); }
+  .pg-btn:focus-visible { outline: none; box-shadow: var(--vg-focus); }
+  .pg-btn[data-primary] { background: var(--vg-ink); border-color: var(--vg-ink); color: var(--vg-on-ink); }
+  .pg-btn[hidden] { display: none; }
+  .pg-btn code { font: var(--vg-text-xs) var(--vg-font-mono); }
+  .pg-toolbar { display: flex; flex-wrap: wrap; gap: var(--vg-s-3); align-items: center; }
+  .pg-log {
+    margin: 0; padding: var(--vg-s-4) var(--vg-s-5); min-height: 7.5em; max-height: 11em; overflow: auto;
+    background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius);
+    font: var(--vg-text-xs) / 1.7 var(--vg-font-mono); color: var(--vg-fg-2); list-style: none;
+  }
+  .pg-log li b { color: var(--vg-fg); font-weight: 600; }
+  .pg-now { display: flex; align-items: center; gap: var(--vg-s-5); min-height: 48px; }
+  .pg-now strong { display: block; }
+  .pg-now span { color: var(--vg-fg-2); font-size: var(--vg-text-sm); }
+  .pg-scroll { overflow-x: auto; }
+  .pg-scroll:focus-visible { outline: none; box-shadow: var(--vg-focus); }
+  .pg-caption { font-size: var(--vg-text-xs); color: var(--vg-fg-3); margin: 0 0 var(--vg-s-3); }
+  .pg-note { font-size: var(--vg-text-sm); color: var(--vg-fg-2); margin: 0; min-height: 1.5em; }
+  .pg-roster { display: grid; }
+  .pg-roster > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--vg-s-5); align-items: center; padding: var(--vg-s-4) 0; border-top: var(--vg-border); }
+  .pg-roster > div:first-child { border-top: 0; }
+  .pg-roster .who { font-weight: 550; }
+  .pg-acts { display: grid; }
+  .pg-acts > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--vg-s-5); align-items: center; padding: var(--vg-s-4) 0; border-top: var(--vg-border); }
+  .pg-acts > div:first-child { border-top: 0; }
+  .pg-acts .pg-caption { margin: 0; }
+  .pg-wave { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--vg-s-4) var(--vg-s-5); align-items: center; }
+  .pg-wave .pg-caption { margin: 0; }
+  @media (max-width: 720px) {
+    .pg-bench { grid-template-columns: minmax(0, 1fr); }
+    .pg-roster > div, .pg-acts > div, .pg-wave { grid-template-columns: minmax(0, 1fr); gap: var(--vg-s-2); }
+  }
+</style>
+<script>
+  /* No flash of the default brand: the pack and the saved theme are on before the first paint. */
+  (function () { try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    var b = new URLSearchParams(location.search).get('brand') || localStorage.getItem('vg-brand');
+    if (b && /^[a-z][a-z0-9-]*$/.test(b) && b !== 'base') { document.documentElement.dataset.brand = b;
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../themes/' + b + '.css';
+      l.setAttribute('data-vg-brand', b); l.setAttribute('blocking', 'render'); document.head.appendChild(l); } } catch (e) {} })();
+</script>
+</head>
+<body class="vg-page" data-docs>
+<main class="docs-main">
+<header>
+  <p class="docs-kicker">Library</p>
+  <h1>Presence: one trace that says what the agent is doing</h1>
+  <p class="docs-lede">No orb. The agent is a single line in its own colour, like the trace of an instrument. The line takes a different shape for each state, so you can tell them apart at 16 px, in greyscale and with motion switched off. It only moves when something real happens: an event arrives, a voice gets louder, a step advances.</p>
+  <div data-toc></div>
+</header>
+
+<h2>The mark</h2>
+<p>Eight states, eight geometries of the same seven strokes. Because the strokes are shared, any pose interpolates into any other in 200 to 320 ms and can be interrupted halfway.</p>
+
+<vg-specimen name="State gallery" tag="vg-presence" note="Every state at every size, as still poses: one column per state, one row per size. These are exactly what a user sees with reduced motion on. Offline is the only state that leaves the agent colour: the agent is not there.">
+  <div class="pg-scroll" tabindex="0" role="region" aria-label="The presence mark: eight states at four sizes">
+  <table class="pg-matrix">
+    <thead>
+      <tr><td></td><th scope="col">Idle</th><th scope="col">Listening</th><th scope="col">Thinking</th><th scope="col">Speaking</th><th scope="col">Acting</th><th scope="col">Waiting for you</th><th scope="col">Error</th><th scope="col">Offline</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">16</th><td><vg-presence still state="idle" size="16"></vg-presence></td><td><vg-presence still state="listening" size="16"></vg-presence></td><td><vg-presence still state="thinking" size="16"></vg-presence></td><td><vg-presence still state="speaking" size="16"></vg-presence></td><td><vg-presence still state="acting" size="16"></vg-presence></td><td><vg-presence still state="waiting" size="16"></vg-presence></td><td><vg-presence still state="error" size="16"></vg-presence></td><td><vg-presence still state="offline" size="16"></vg-presence></td></tr>
+      <tr><th scope="row">24</th><td><vg-presence still state="idle" size="24"></vg-presence></td><td><vg-presence still state="listening" size="24"></vg-presence></td><td><vg-presence still state="thinking" size="24"></vg-presence></td><td><vg-presence still state="speaking" size="24"></vg-presence></td><td><vg-presence still state="acting" size="24"></vg-presence></td><td><vg-presence still state="waiting" size="24"></vg-presence></td><td><vg-presence still state="error" size="24"></vg-presence></td><td><vg-presence still state="offline" size="24"></vg-presence></td></tr>
+      <tr><th scope="row">40</th><td><vg-presence still state="idle" size="40"></vg-presence></td><td><vg-presence still state="listening" size="40"></vg-presence></td><td><vg-presence still state="thinking" size="40"></vg-presence></td><td><vg-presence still state="speaking" size="40"></vg-presence></td><td><vg-presence still state="acting" size="40"></vg-presence></td><td><vg-presence still state="waiting" size="40"></vg-presence></td><td><vg-presence still state="error" size="40"></vg-presence></td><td><vg-presence still state="offline" size="40"></vg-presence></td></tr>
+      <tr><th scope="row">96</th><td><vg-presence still state="idle" size="96"></vg-presence></td><td><vg-presence still state="listening" size="96"></vg-presence></td><td><vg-presence still state="thinking" size="96"></vg-presence></td><td><vg-presence still state="speaking" size="96"></vg-presence></td><td><vg-presence still state="acting" size="96"></vg-presence></td><td><vg-presence still state="waiting" size="96"></vg-presence></td><td><vg-presence still state="error" size="96"></vg-presence></td><td><vg-presence still state="offline" size="96"></vg-presence></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <dl class="pg-legend">
+    <dt>Idle</dt><dd>A level trace between two stops. Ready, nothing running.</dd>
+    <dt>Listening</dt><dd>The trace opens into an aperture, wider as your voice gets louder.</dd>
+    <dt>Thinking</dt><dd>A stair that climbs one step at a time while the agent works out what to do.</dd>
+    <dt>Speaking</dt><dd>Five bars that follow the level of the agent’s voice or reply.</dd>
+    <dt>Acting</dt><dd>An arrow. The head advances, and shows real progress when the step reports it.</dd>
+    <dt>Waiting for you</dt><dd>A raised flag, the only solid shape. It does not move until you answer.</dd>
+    <dt>Error</dt><dd>The trace is cut by a cross. The run stopped before finishing.</dd>
+    <dt>Offline</dt><dd>Dashes in grey. No connection to the agent.</dd>
+  </dl>
+</vg-specimen>
+
+<vg-specimen name="Bench" note="Switch state and move the level. Listening and speaking read the level; acting reads progress when you give it one. Change state twice quickly: the second transition starts from wherever the strokes are.">
+  <div class="pg-bench">
+    <div class="pg-plate">
+      <vg-presence id="bench" size="96" state="listening" level="0.4"></vg-presence>
+      <output id="bench-label">Listening</output>
+      <div class="pg-sizes">
+        <vg-presence class="bench-mini" size="40" state="listening" level="0.4" decorative></vg-presence>
+        <vg-presence class="bench-mini" size="24" state="listening" level="0.4" decorative></vg-presence>
+        <vg-presence class="bench-mini" size="16" state="listening" level="0.4" decorative></vg-presence>
+      </div>
+    </div>
+    <div class="pg-controls" data-nocode>
+      <fieldset>
+        <legend>State</legend>
+        <div class="pg-seg" id="bench-states">
+          <label><input type="radio" name="bench-state" value="idle">Idle</label>
+          <label><input type="radio" name="bench-state" value="listening" checked>Listening</label>
+          <label><input type="radio" name="bench-state" value="thinking">Thinking</label>
+          <label><input type="radio" name="bench-state" value="speaking">Speaking</label>
+          <label><input type="radio" name="bench-state" value="acting">Acting</label>
+          <label><input type="radio" name="bench-state" value="waiting">Waiting</label>
+          <label><input type="radio" name="bench-state" value="error">Error</label>
+          <label><input type="radio" name="bench-state" value="offline">Offline</label>
+        </div>
+      </fieldset>
+      <div>
+        <label class="pg-label" for="bench-level" style="display:block">Level (listening, speaking)</label>
+        <div class="pg-slider"><input id="bench-level" type="range" min="0" max="1" step="0.01" value="0.4"><output id="bench-level-out">0.40</output></div>
+      </div>
+      <div>
+        <label class="pg-label" for="bench-progress" style="display:block">Progress (acting)</label>
+        <div class="pg-slider"><input id="bench-progress" type="range" min="0" max="1" step="0.01" value="0.35" disabled><output id="bench-progress-out">unknown</output></div>
+        <label class="pg-check"><input id="bench-known" type="checkbox"> The step reports its progress</label>
+      </div>
+      <label class="pg-check"><input id="bench-still" type="checkbox"> Still pose (what reduced motion shows)</label>
+    </div>
+  </div>
+  <script type="module">
+    const bench = document.getElementById('bench');
+    const minis = [...document.querySelectorAll('.bench-mini')];
+    const all = [bench, ...minis];
+    const out = document.getElementById('bench-label');
+    const level = document.getElementById('bench-level');
+    const progress = document.getElementById('bench-progress');
+    const known = document.getElementById('bench-known');
+    const sync = () => {
+      for (const m of all) {
+        m.level = Number(level.value);
+        m.progress = known.checked ? Number(progress.value) : -1;
+        m.still = document.getElementById('bench-still').checked;
+      }
+      document.getElementById('bench-level-out').textContent = Number(level.value).toFixed(2);
+      document.getElementById('bench-progress-out').textContent = known.checked ? Math.round(progress.value * 100) + ' %' : 'unknown';
+      progress.disabled = !known.checked;
+    };
+    document.getElementById('bench-states').addEventListener('change', (e) => {
+      for (const m of all) m.state = e.target.value;
+      out.textContent = bench.currentLabel;
+    });
+    for (const el of [level, progress, known, document.getElementById('bench-still')]) el.addEventListener('input', sync);
+    sync();
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Driven by run events" note="The state machine maps run and voice events to a state and a plain label, and holds each state for a minimum time (thinking: 400 ms). Send the burst: five events arrive in 80 ms and the mark changes once, not five times. Waiting, error and offline skip the queue.">
+  <div class="docs-stack">
+    <div class="pg-now">
+      <vg-presence id="ev-mark" size="40" decorative></vg-presence>
+      <div><strong id="ev-label">Ready</strong><span id="ev-detail">No run yet</span></div>
+    </div>
+    <div class="pg-toolbar" id="ev-buttons" data-nocode>
+      <button class="pg-btn" data-ev="run.started"><code>run.started</code></button>
+      <button class="pg-btn" data-ev="step.started"><code>step.started</code></button>
+      <button class="pg-btn" data-ev="text.delta"><code>text.delta</code></button>
+      <button class="pg-btn" data-ev="approval.requested"><code>approval.requested</code></button>
+      <button class="pg-btn" data-ev="question.asked"><code>question.asked</code></button>
+      <button class="pg-btn" data-ev="run.paused"><code>run.paused</code></button>
+      <button class="pg-btn" data-ev="run.failed"><code>run.failed</code></button>
+      <button class="pg-btn" data-ev="run.finished"><code>run.finished</code></button>
+      <button class="pg-btn" data-ev="connection.lost"><code>connection.lost</code></button>
+      <button class="pg-btn" data-ev="connection.restored"><code>connection.restored</code></button>
+      <button class="pg-btn" data-primary id="ev-burst">Send a burst of 5 events</button>
+    </div>
+    <ol class="pg-log" id="ev-log" aria-label="States shown, newest first"><li>Nothing shown yet. Send an event.</li></ol>
+  </div>
+  <script type="module">
+    import { createPresenceStore } from '../presence/index.js';
+    const store = createPresenceStore();
+    const mark = document.getElementById('ev-mark');
+    const log = document.getElementById('ev-log');
+    const t0 = performance.now();
+    const STEPS = ['Search order history', 'Read ticket #9912', 'Compare both charges on order #4821', 'Draft reply to Camille Durand'];
+    let n = 0;
+    const make = (type) => ({
+      'run.started': { goal: 'Refund the duplicate charge on order #4821', autonomy: 'ask' },
+      'step.started': { label: STEPS[n++ % STEPS.length], targets: ['order #4821'] },
+      'approval.requested': { approval: { title: 'Refund 84,00 € to Visa ending 4410' } },
+      'question.asked': { question: { prompt: 'Refund to the original card or as store credit?' } },
+      'run.failed': { error: 'the payment provider did not answer' },
+      'run.finished': { summary: 'Refunded 84,00 € to Camille Durand' },
+    }[type] || {});
+    let shown = '';
+    store.subscribe((p) => {
+      mark.state = p.state;
+      document.getElementById('ev-label').textContent = p.label;
+      document.getElementById('ev-detail').textContent = p.detail || (p.pending ? `Next: ${p.pending.label}` : '');
+      const line = `${p.state}|${p.label}`;
+      if (line === shown) return;
+      shown = line;
+      if (log.firstElementChild && !log.firstElementChild.querySelector('b')) log.textContent = '';
+      const li = document.createElement('li');
+      const b = document.createElement('b');
+      b.textContent = p.state;
+      li.append(`${((performance.now() - t0) / 1000).toFixed(2)} s  `, b, `  ${p.label}`);
+      log.prepend(li);
+      while (log.children.length > 12) log.lastElementChild.remove();
+    });
+    document.getElementById('ev-buttons').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-ev]');
+      if (btn) store.dispatch({ type: btn.dataset.ev, ...make(btn.dataset.ev) });
+    });
+    document.getElementById('ev-burst').addEventListener('click', () => {
+      const burst = ['run.started', 'step.started', 'step.finished', 'text.delta', 'step.started'];
+      burst.forEach((type, i) => setTimeout(() => store.dispatch({ type, ...make(type) }), i * 20));
+    });
+    // Start with something on screen.
+    store.dispatch({ type: 'run.started', ...make('run.started') });
+    setTimeout(() => store.dispatch({ type: 'step.started', ...make('step.started') }), 700);
+  </script>
+</vg-specimen>
+
+<h2>Voice</h2>
+<p>A voice session needs the same honesty as a text one: who has the floor, what was heard, and a way to stop or to type instead. Nothing here opens the microphone by itself.</p>
+
+<vg-specimen name="Voice bar" tag="vg-voice-bar" note="A simulated call to the refund desk: you speak, the agent works, answers, then stops and waits for your approval. Mute, End and Type instead are live. The microphone is only requested if you press the button for it.">
+  <div class="docs-stack">
+    <vg-voice-bar id="vb" agent="Refund agent" hint="Say what you need, for example “I was charged twice for order 4821”."></vg-voice-bar>
+    <vg-waveform id="vb-wave" label="Level of the current speaker" height="32"></vg-waveform>
+    <div class="pg-toolbar" data-nocode>
+      <button class="pg-btn" data-primary id="vb-approve" hidden>Approve refund of 84,00 €</button>
+      <button class="pg-btn" id="vb-replay">Replay</button>
+      <button class="pg-btn" id="vb-mic">Use my microphone</button>
+    </div>
+    <p class="pg-note" id="vb-note" role="status"></p>
+  </div>
+  <script type="module">
+    import { createPresenceStore } from '../presence/index.js';
+    await Promise.all([customElements.whenDefined('vg-voice-bar'), customElements.whenDefined('vg-waveform')]);
+    const bar = document.getElementById('vb');
+    const wave = document.getElementById('vb-wave');
+    const approve = document.getElementById('vb-approve');
+    const micBtn = document.getElementById('vb-mic');
+    const note = document.getElementById('vb-note');
+
+    const OPENING = [
+      { at: 300, ev: { type: 'voice.listening' }, who: 'You', say: 'Hello, I was charged twice for order 4821 and I would like the second charge refunded please.', dur: 3900 },
+      { at: 4500, ev: { type: 'run.started', goal: 'Refund the duplicate charge on order #4821' } },
+      { at: 5200, ev: { type: 'step.started', label: 'Search order history', targets: ['order #4821'] } },
+      { at: 7000, ev: { type: 'step.finished' } },
+      { at: 7500, ev: { type: 'voice.speaking' }, who: 'Refund agent', say: 'I found two charges of 84,00 € on 12 March for order 4821. The second one is a duplicate, so I can refund it to your Visa ending 4410.', dur: 5200 },
+      { at: 13000, ev: { type: 'step.started', label: 'Prepare refund of 84,00 € to Visa ending 4410' } },
+      { at: 14600, ev: { type: 'approval.requested', approval: { title: 'Refund 84,00 € to Visa ending 4410' } }, pause: true },
+    ];
+    const CLOSING = [
+      { at: 0, ev: { type: 'approval.resolved', decision: 'approve' } },
+      { at: 500, ev: { type: 'step.started', label: 'Refund 84,00 € to Visa ending 4410' } },
+      { at: 2600, ev: { type: 'voice.speaking' }, who: 'Refund agent', say: 'Done. 84,00 € is on its way back to your Visa ending 4410. It should show within three working days.', dur: 4400 },
+      { at: 7400, ev: { type: 'run.finished', summary: 'Refunded 84,00 €' } },
+    ];
+
+    let store, timers = [], speech = null, sim = null, stream = null;
+    const clear = () => { timers.forEach(clearTimeout); timers = []; clearInterval(sim); sim = null; speech = null; };
+    // A stand-in for a real level: syllable-shaped, deterministic. A real app passes analyser levels.
+    const envelope = (t) => Math.min(1, Math.abs(Math.sin(t * 0.011)) * (0.45 + 0.55 * Math.abs(Math.sin(t * 0.0027 + 1))) + 0.06);
+
+    function play(script) {
+      for (const cue of script) {
+        timers.push(setTimeout(() => {
+          store.dispatch(cue.ev);
+          if (cue.say) speech = { ...cue, t0: performance.now() };
+          if (cue.pause) approve.hidden = false;
+        }, cue.at));
+      }
+    }
+
+    function start() {
+      clear();
+      stopMic();
+      store?.destroy();
+      store = createPresenceStore();
+      store.subscribe((p) => { bar.state = p.state; bar.label = p.label; bar.level = p.level; });
+      Object.assign(bar, { problem: '', ended: false, muted: false, transcript: '', speaker: '', state: 'idle', label: 'Connecting', startedAt: Date.now() });
+      wave.clear();
+      approve.hidden = true;
+      note.textContent = '';
+      sim = setInterval(() => {
+        let level = 0;
+        if (speech) {
+          const k = (performance.now() - speech.t0) / speech.dur;
+          const words = speech.say.split(' ');
+          bar.speaker = speech.who;
+          bar.transcript = words.slice(0, Math.ceil(Math.min(1, k) * words.length)).join(' ');
+          if (k >= 1) speech = null;
+          else if (!(bar.muted && speech.who === 'You')) level = envelope(performance.now() - speech.t0);
+        }
+        store.dispatch({ type: 'voice.level', level });
+        if (store.presence.state === 'listening' || store.presence.state === 'speaking') wave.push(level);
+      }, 50);
+      play(OPENING);
+    }
+
+    approve.addEventListener('click', () => { approve.hidden = true; play(CLOSING); });
+    document.getElementById('vb-replay').addEventListener('click', start);
+    bar.addEventListener('vg-voice-end', () => { clear(); stopMic(); approve.hidden = true; note.textContent = 'Call ended. Replay starts it again.'; });
+    bar.addEventListener('vg-voice-type', () => { note.textContent = 'The host would now open the text composer with what was heard so far.'; });
+    bar.addEventListener('vg-voice-retry', useMic);
+
+    function stopMic() {
+      wave.detach();
+      stream?.getTracks().forEach((t) => t.stop());
+      stream = null;
+      micBtn.textContent = 'Use my microphone';
+    }
+    async function useMic() {
+      clear();
+      approve.hidden = true;
+      if (!navigator.mediaDevices?.getUserMedia) { bar.problem = 'unsupported'; return; }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (err) {
+        bar.problem = err && (err.name === 'NotFoundError' || err.name === 'OverconstrainedError') ? 'no-microphone' : 'denied';
+        return;
+      }
+      Object.assign(bar, { problem: '', ended: false, muted: false, state: 'listening', label: 'Listening to your microphone', transcript: '', speaker: '', startedAt: Date.now() });
+      wave.clear();
+      if (!wave.attach(stream)) { stopMic(); bar.problem = 'unsupported'; return; }
+      micBtn.textContent = 'Stop my microphone';
+      note.textContent = 'Live level from your microphone. Nothing is recorded or sent.';
+    }
+    wave.addEventListener('vg-level', (e) => { bar.level = e.detail.level; });
+    bar.addEventListener('vg-voice-mute', (e) => { stream?.getAudioTracks().forEach((t) => { t.enabled = !e.detail.muted; }); });
+    micBtn.addEventListener('click', () => { if (stream) { stopMic(); start(); } else useMic(); });
+
+    start();
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Voice bar, the other states" note="A long transcript keeps its newest words and drops the start. Muted says so in words. When the microphone is refused or missing, the bar explains what happened and what to do, and typing stays one click away.">
+  <div class="docs-stack">
+    <p class="pg-caption">Long transcript, microphone muted</p>
+    <vg-voice-bar id="vb-long" state="speaking" level="0.5" muted agent="Refund agent" speaker="Refund agent" transcript="I checked the order history for Camille Durand and found order 4821 placed on 12 March with two identical card charges of 84,00 € three seconds apart, which is the pattern of a duplicate payment, so I have prepared a refund of the second charge to the Visa ending 4410."></vg-voice-bar>
+    <p class="pg-caption">Waiting for an answer</p>
+    <vg-voice-bar id="vb-wait" state="waiting" label="Waiting for your approval" agent="Refund agent" speaker="Refund agent" transcript="Shall I refund 84,00 € to your Visa ending 4410?"></vg-voice-bar>
+    <p class="pg-caption">Microphone refused</p>
+    <vg-voice-bar problem="denied" agent="Refund agent"></vg-voice-bar>
+    <p class="pg-caption">No microphone</p>
+    <vg-voice-bar problem="no-microphone" agent="Refund agent"></vg-voice-bar>
+    <p class="pg-caption">Session ended</p>
+    <vg-voice-bar id="vb-ended" ended agent="Refund agent"></vg-voice-bar>
+  </div>
+  <script type="module">
+    document.getElementById('vb-long').startedAt = Date.now() - 84000;
+    document.getElementById('vb-wait').startedAt = Date.now() - 151000;
+    document.getElementById('vb-ended').startedAt = Date.now() - 222000;
+  </script>
+</vg-specimen>
+
+<vg-specimen name="Waveform" tag="vg-waveform" note="The recent level history, as bars or as a trace. It draws only what it is given: stop the source and it freezes and says “Paused” instead of decaying to a fake silence. With reduced motion it becomes a still meter of the current level.">
+  <div class="docs-stack">
+    <div class="pg-wave">
+      <p class="pg-caption">Bars, live</p><vg-waveform id="wf-bars" mode="bars" label="Customer’s voice"></vg-waveform>
+      <p class="pg-caption">Trace, live</p><vg-waveform id="wf-trace" mode="trace" label="Customer’s voice"></vg-waveform>
+      <p class="pg-caption">A recorded clip</p><vg-waveform id="wf-clip" mode="bars" height="24" label="Voicemail from Camille Durand, 6 seconds"></vg-waveform>
+      <p class="pg-caption">Nothing received</p><vg-waveform mode="bars" height="24"></vg-waveform>
+    </div>
+    <div class="pg-toolbar" data-nocode><button class="pg-btn" id="wf-toggle" aria-pressed="false">Pause the source</button></div>
+  </div>
+  <script type="module">
+    await customElements.whenDefined('vg-waveform');
+    const bars = document.getElementById('wf-bars');
+    const trace = document.getElementById('wf-trace');
+    const env = (t) => Math.min(1, Math.abs(Math.sin(t * 0.009)) * (0.4 + 0.6 * Math.abs(Math.sin(t * 0.0021 + 2))) * (Math.sin(t * 0.0019) > -0.55 ? 1 : 0.06) + 0.04);
+    document.getElementById('wf-clip').levels = Array.from({ length: 120 }, (_, i) => env(i * 50 + 900));
+    let t = 0, running = true;
+    for (; t < 6000; t += 50) { bars.push(env(t)); trace.push(env(t)); } // history before the page opened
+    setInterval(() => { if (!running) return; t += 50; bars.push(env(t)); trace.push(env(t)); }, 50);
+    const toggle = document.getElementById('wf-toggle');
+    toggle.addEventListener('click', () => {
+      running = !running;
+      toggle.setAttribute('aria-pressed', String(!running));
+      toggle.textContent = running ? 'Pause the source' : 'Resume the source';
+    });
+  </script>
+</vg-specimen>
+
+<h2>Status and activity</h2>
+<p>Smaller signals for lists, headers and the line that used to say “Thinking…”.</p>
+
+<vg-specimen name="Status" tag="vg-status" note="Agent or connection state in one line. Each state has its own silhouette (disc, ring with core, hand, bars, circled cross, empty ring), so it survives greyscale. Needs you and Failed use the same marks and colours as a waiting and a failed step in the agent library. The pulse on Working is optional and stops with reduced motion.">
+  <div class="pg-roster">
+    <div><span class="who">Refund agent</span><vg-status state="working" pulse detail="Refunding order #4821 for Camille Durand"></vg-status></div>
+    <div><span class="who">Returns agent</span><vg-status state="needs-you" label="Needs your approval" detail="Send a prepaid label to 3 customers: Ana Ruiz, Bo Lindqvist, Cy Okafor"></vg-status></div>
+    <div><span class="who">Billing agent</span><vg-status state="online" detail="Last ran 14:02"></vg-status></div>
+    <div><span class="who">Chargeback agent</span><vg-status state="paused" detail="Paused by Maya Lopez at 13:40"></vg-status></div>
+    <div><span class="who">Email agent</span><vg-status state="failed" detail="Could not reach the mail server. 2 replies were not sent"></vg-status></div>
+    <div><span class="who">Warehouse link</span><vg-status state="offline" detail="No connection since 13:55"></vg-status></div>
+  </div>
+</vg-specimen>
+
+<vg-specimen name="Activity" tag="vg-activity" note="What the agent is doing, in your words. Seconds appear once it has taken more than 2. Past the limit (20 s by default) it offers to stop. A burst of labels is shown one at a time, each for at least 600 ms, so the line stays readable.">
+  <div class="docs-stack">
+    <div class="pg-acts">
+      <div><p class="pg-caption">Just started</p><vg-activity id="ac-new" label="Searching order history"></vg-activity></div>
+      <div><p class="pg-caption">After a few seconds</p><vg-activity id="ac-mid" state="thinking" label="Comparing both charges on order #4821"></vg-activity></div>
+      <div><p class="pg-caption">Taking too long</p><vg-activity id="ac-stuck" label="Waiting for the payment provider to confirm the refund"></vg-activity></div>
+      <div><p class="pg-caption">A burst of 6 labels</p><vg-activity id="ac-burst" stuck-after="0" label="Reading ticket #9912"></vg-activity></div>
+      <div><p class="pg-caption">Long label</p><vg-activity id="ac-long" state="acting" label="Emailing 3 people about the delayed refunds: Ana Ruiz, Bo Lindqvist and Cy Okafor, with the new expected dates for each order"></vg-activity></div>
+      <div><p class="pg-caption">Finished</p><vg-activity id="ac-done" done label="Refunded 84,00 € to Camille Durand"></vg-activity></div>
+      <div><p class="pg-caption">No label yet</p><vg-activity></vg-activity></div>
+    </div>
+    <div class="pg-toolbar" data-nocode><button class="pg-btn" id="ac-send">Send the burst again</button></div>
+    <p class="pg-note" id="ac-note" role="status"></p>
+  </div>
+  <script type="module">
+    await customElements.whenDefined('vg-activity');
+    const now = Date.now();
+    document.getElementById('ac-mid').startedAt = now - 7000;
+    document.getElementById('ac-stuck').startedAt = now - 34000;
+    document.getElementById('ac-long').startedAt = now - 3000;
+    const done = document.getElementById('ac-done');
+    done.startedAt = now - 12000;
+    const stuck = document.getElementById('ac-stuck');
+    stuck.addEventListener('vg-stop', () => {
+      document.getElementById('ac-note').textContent = 'Stop requested. The host cancels the run, then marks the activity as done.';
+      setTimeout(() => { stuck.label = 'Stopped. The refund was not sent'; stuck.done = true; }, 900);
+    });
+    const burst = document.getElementById('ac-burst');
+    const send = () => {
+      burst.startedAt = Date.now();
+      ['Reading ticket #9912', 'Searching order history', 'Opening order #4821', 'Checking the card charges', 'Comparing both charges', 'Drafting the reply to Camille Durand']
+        .forEach((l, i) => setTimeout(() => burst.push(l), i * 90));
+    };
+    document.getElementById('ac-send').addEventListener('click', send);
+    send();
+  </script>
+</vg-specimen>
+
+<h2>Identity</h2>
+<p>People should always be able to tell which agent is acting, on whose behalf, and how far it may go alone.</p>
+
+<vg-specimen name="Agent badge" tag="vg-agent-badge" note="The agent’s mark, name and role, the model that runs it and its autonomy level. Details opens a dialog listing what it can reach and who operates it: Escape or a click outside closes it and focus returns to the button.">
+  <div class="docs-stack">
+    <vg-agent-badge id="ab-full" name="Refund agent" role="Refund desk assistant for the support team" model="claude-sonnet-4-5" version="3.4" autonomy="ask"
+      state="acting" state-label="Refunding order #4821" operator="Support operations, Northwind Outfitters" contact="support-ops@northwind.example"></vg-agent-badge>
+    <div class="docs-row">
+      <vg-agent-badge id="ab-compact" variant="compact" name="Refund agent" role="Refund desk assistant" model="claude-sonnet-4-5" version="3.4" autonomy="ask" state="waiting" state-label="Waiting for your approval" operator="Support operations, Northwind Outfitters"></vg-agent-badge>
+      <vg-agent-badge variant="compact" name="Returns agent" autonomy="suggest" state="idle"></vg-agent-badge>
+      <vg-agent-badge variant="compact" name="Warehouse link" state="offline"></vg-agent-badge>
+    </div>
+  </div>
+  <script type="module">
+    const reach = [
+      { label: 'Order history', detail: 'All orders of the customer in the ticket', tier: 'read' },
+      { label: 'Tickets', detail: 'Labels, internal notes, status', tier: 'write' },
+      { label: 'Email to customers', detail: 'From refunds@northwind.example', tier: 'costly' },
+      { label: 'Refunds up to 200,00 €', detail: 'Through the payment provider', tier: 'costly' },
+    ];
+    const cannot = ['Full card numbers', 'Other customers’ orders', 'Refunds above 200,00 €'];
+    for (const id of ['ab-full', 'ab-compact']) Object.assign(document.getElementById(id), { reach, cannot });
+  </script>
+</vg-specimen>
+
+<h2>Events to states</h2>
+<p><code>reducePresence(presence, event, now)</code> is pure and has no DOM. Feed it the run stream and pass the result to the mark.</p>
+<div class="pg-scroll" tabindex="0" role="region" aria-label="Events to states"><table class="docs-table">
+  <thead><tr><th>Event</th><th>State</th><th>Label</th></tr></thead>
+  <tbody>
+    <tr><td><code>run.started</code></td><td>thinking</td><td>Planning</td></tr>
+    <tr><td><code>plan.proposed</code></td><td>waiting, or thinking when the run is autonomous</td><td>Waiting for you to review the plan</td></tr>
+    <tr><td><code>step.started</code></td><td>acting</td><td>The step’s label as an activity: “Search order history” becomes “Searching order history”</td></tr>
+    <tr><td><code>step.finished</code>, <code>text.done</code></td><td>thinking</td><td>Deciding the next step</td></tr>
+    <tr><td><code>text.delta</code></td><td>speaking</td><td>Replying, or Speaking in a voice session</td></tr>
+    <tr><td><code>approval.requested</code></td><td>waiting</td><td>Waiting for your approval</td></tr>
+    <tr><td><code>question.asked</code></td><td>waiting</td><td>Waiting for your answer</td></tr>
+    <tr><td><code>run.paused</code></td><td>waiting</td><td>Paused. Resume when you are ready</td></tr>
+    <tr><td><code>run.failed</code></td><td>error</td><td>Stopped: followed by the reason</td></tr>
+    <tr><td><code>run.finished</code>, <code>run.stopped</code></td><td>idle</td><td>Done, Stopped</td></tr>
+    <tr><td><code>voice.listening</code>, <code>voice.speaking</code></td><td>listening, speaking</td><td>Listening, Speaking</td></tr>
+    <tr><td><code>voice.level</code></td><td>unchanged</td><td>Only moves the level</td></tr>
+    <tr><td><code>connection.lost</code>, <code>connection.restored</code></td><td>offline, idle</td><td>Offline. Reconnecting</td></tr>
+  </tbody>
+</table></div>
+</main>
+</body></html>

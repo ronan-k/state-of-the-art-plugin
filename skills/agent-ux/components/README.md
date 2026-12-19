@@ -1,0 +1,109 @@
+# Agent UX components
+
+Component libraries for interfaces where an AI agent **acts**: it sends, pays, labels, deletes.
+Dependency-free Web Components. No build, no package manager, no CDN, no web fonts.
+
+
+## Run it
+
+```bash
+python3 tools/serve.py 4173 .
+```
+
+Then open:
+
+- **<http://localhost:4173/docs/index.html>: start here**: every library, live, with its markup.
+- <http://localhost:4173/kinetic/stage.html?brand=bonk>: the words-become-action scene alone, with a brand switcher.
+- <http://localhost:4173/kinetic/voice.html?brand=overprint&case=gift&mood=hurried>: voice mode, where words condense
+  out of the waveform. Add `&still` for a finished frame; `?case=` and `?mood=` work on stage.html too.
+- <http://localhost:4173/client/gallery.html>: the eleven customer phone screens.
+- <http://localhost:4173/demo/index.html?tour>: the refund desk, playing a 2-minute guided run by itself
+  (plan, question, receipt with Undo, a forged approval refused by the server, an edited approval, a failed run).
+  Without `?tour` you drive it yourself; **Demo tools** in the left column holds the guided run and the forge button.
+- Add `&brand=bonk` (or `orvelle`, `segfault`, `fern`, `overprint`) to see the same console as five invented companies,
+  or use the brand select in the top bar.
+- <http://localhost:4173/docs/index.html>: every component, live, with its markup; <http://localhost:4173/docs/themes.html>
+  for the brands side by side and a "make your own" editor.
+
+```bash
+tools/test.sh
+```
+
+## The libraries
+
+| Folder | What it is | Page |
+|---|---|---|
+| `agent/` | The control surface. Before: plan, approval, autonomy, scope. During: run track, steps, tool call, run controls, budget, clarify, rationale. After: receipt, timeline, evidence, citation, failure, taskboard, checkpoint, sub-agents, queue, context meter, trust metrics, hand-off. | `docs/agent-live.html`, `docs/agent-after.html` |
+| `chat/` | Conversation as the input, not the product: Markdown that streams without snapping, a scroller that never fights the reader, message, composer. | `docs/chat.html` |
+| `genui/` | The protocol layer: a run store over an event stream, a mock agent whose approvals are enforced server-side, transports, and a validated renderer for UI the agent describes. | `docs/genui.html` |
+| `kinetic/` | Words become actions: a sentence breaks apart and its key words fly to what they act on; read words pass, reversible ones snap in, costly ones wait at a gate; undo plays it backward. Each brand moves differently. | `kinetic/stage.html` |
+| `client/` | The customer's side, mobile first: a phone frame, assistant sheet, permission ask, a form the assistant fills live, voice mode, "what your assistant did", case tracker, not sure, hand-off to a person, receipt, waiting. | `client/gallery.html` |
+| `canvas/` | The work surface beside the chat: artifacts, diffs, tracked suggestions, email draft, record changes, versions. | `docs/canvas.html` |
+| `observe/` | After the fact and across runs: trace waterfall, run table, cost, latency, eval scorecard, comparison, feedback inbox, audit log. | `docs/observe.html` |
+| `presence/` | How an agent with a face or voice shows its state: a precise mark driven by real events. | `docs/presence.html` |
+| `states/` | Everything besides the happy path: loading without flicker, empty, error, offline, undo instead of "Are you sure?". | `docs/states.html` |
+| `motion/` | Small primitives where motion only marks a state change: springs, collapse, swap, number, list enter/exit, view transitions. | `docs/motion.html` |
+| `themes/` | Brand packs: one kit, different characters in colour, type, shape and motion. | `docs/themes.html` |
+| `core/`, `tokens/` | The ~400-line base class (templates, DOM morph, props, delegated events), icons, and the token file every value comes from. | |
+
+Each library has its own `README.md` with props, events, slots and keyboard per component.
+
+## The one rule
+
+Sort every tool the agent can call by how hard it is to take back. The tier decides the interface.
+
+| Tier | The screen owes |
+|---|---|
+| `read` | A visible step and its sources |
+| `write` (reversible) | A receipt with Undo |
+| `costly` (hard to undo) | A plan approved before it runs, enforced by the server, then a receipt |
+
+## Use it
+
+```html
+<link rel="stylesheet" href="components/tokens/tokens.css">
+<script type="module" src="components/agent/index.js"></script>
+
+<vg-receipt action="Refunded order #4821" target="Camille Durand · 84,00 €" tier="costly"></vg-receipt>
+```
+
+```js
+import { createRunStore } from './components/genui/index.js';
+const store = createRunStore();
+store.subscribe((run) => {
+  document.querySelector('vg-run-track').steps = run.steps;
+  document.querySelector('vg-timeline').receipts = run.receipts;
+});
+// feed it your agent's event stream: store.dispatch(event)
+```
+
+Events and data shapes are in `CONVENTIONS.md`; the look and its reasons in `DESIGN.md`.
+
+## Where the patterns come from
+
+The component lists, protocols and pattern catalogues gathered in the `agent-ux`, `ui-motion` and `anti-slop-ui`
+resources of the state-of-the-art plugin: plan / task / tool / confirmation / reasoning / sources / checkpoint / queue /
+sub-agent / context-usage parts, AG-UI-shaped event streams with interrupts for approvals, A2UI-shaped declarative
+surfaces, MCP-App-style host cards, the six before/during/after patterns and the twelve production surfaces beyond chat.
+Nothing was copied from those libraries; the parts are written from scratch on the platform.
+
+## Honest limits
+
+- Built on 2026-12-18 and 19 by Claude Fable 5.2 (the agent, chat, states, GenUI, observe, canvas and docs libraries,
+  the refund-desk demo) and Claude Opus 5.5 (client screens, kinetic scene and voice mode, eight brands with their
+  own choreography, moods, use cases, the React registry). Looks were checked by fresh agents playing non-technical
+  judges scoring screenshots, not by real people.
+- The React registry in `registry/` was never run in a React app, and its host URL is a placeholder.
+- Headless and pane captures come out black or frozen when the app window is hidden; check a capture before trusting it.
+
+- Two fresh design reviews were run; most of their findings are fixed. Open items from the second review, not done
+  because the build stopped at a model limit: brand packs (Bonk's approval colour is too close to its failure red;
+  Segfault lowercases customer names; Orvelle leaks the default blue in the composer), canvas layout bugs (an attachment
+  chip cut by the footer, inconsistent field counts in the record diff), and parts of the agent round 2 (station shapes
+  that must not depend on a brand's radius, "Approved by you" tense on a running step).
+- No real-browser interaction test pass: keyboard, drag and focus behaviour were checked by script in a few places only.
+
+- Verified in Chrome only. No screen-reader pass was run; ARIA and keyboard behaviour are tested by script.
+- The AG-UI mapping and the MCP App example are written from memory of those specs: check them against the current
+  documents before depending on them.
+- The agent in the demo is a scripted mock. Approvals are enforced inside that mock the way a server must enforce them.
