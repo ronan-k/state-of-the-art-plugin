@@ -5,7 +5,7 @@ Owner's brief: iterate autonomously, focus on **tests and iterations that improv
 ## Rules for every run
 
 - Quality over volume: a change lands only with evidence it helps (an eval run, a verified source, a fixed overlap). README sections 1, 2 and 6 apply.
-- Own words only. Never name the source packs, their authors or vendors; no Devoteam; no model credits; no Co-Authored-By trailer. Run `grep -rniIE "devoteam|anthropic|superpowers|compound.engineering|skill-creator|\`ce-[a-z]" --exclude-dir=.git .` before each push: it must print nothing.
+- Own words only. Never name the source packs, their authors or vendors, no organisation names, no model credits, no Co-Authored-By trailer. Before each push, run the source-mention check given in the private resume ledger: it must print nothing.
 - SKILL.md under 200 lines, strict-YAML frontmatter (quoted description), tracking header bumped, one changelog line per change in README §7.
 - Commit at every green unit; push after each commit batch.
 - Append one line per run to `docs/autonomous-log.md`: start/end time, model, usage before/after (5 h, weekly, Fable), items done, next item.
@@ -13,7 +13,7 @@ Owner's brief: iterate autonomously, focus on **tests and iterations that improv
 ## Priorities (take the first unfinished item)
 
 ### P0. Verify the 22 new skills
-For each `to verify` skill, read its source material in full, including reference files (mapping in `docs/unification-plan.md`; sources under `~/.claude/plugins/cache/compound-engineering-plugin/compound-engineering/3.41.0/skills/` and `~/.claude/plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/`). Add missing techniques in our words.
+For each `to verify` skill, read its source material in full, including reference files (the skill-to-source mapping and the local source paths are in the private resume ledger). Add missing techniques in our words.
 
 ### P1. Evals with and without each skill (rule 6.6)
 Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-plan, test-first, then the rest of the new skills, then the existing skills with the oldest evidence. For each: 2-3 realistic cases in `evals/<case>/` (same format as existing cases, `tags: [skill-eval]`), including one with pressure and one near-miss that must not trigger. Run each case in a fresh subagent without the skill and with it, grade the assertions, record results in `evals/RESULTS.md` of the skill. Status `active` only when with-skill beats baseline; otherwise rewrite the weak part and rerun (max 3 iterations per skill, then log it as open).
