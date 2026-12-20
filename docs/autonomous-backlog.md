@@ -1,0 +1,31 @@
+# Autonomous backlog (2026-12-21 to 2026-12-23)
+
+Owner's brief: iterate autonomously, focus on **tests and iterations that improve the skills**, use the week's quota fully (Fable window to 100% first, then the rest on Opus), stop before Thursday 2026-12-24. Push to `unified-skills` and keep its PR current; never merge (merging is the owner's).
+
+## Rules for every run
+
+- Quality over volume: a change lands only with evidence it helps (an eval run, a verified source, a fixed overlap). README sections 1, 2 and 6 apply.
+- Own words only. Never name the source packs, their authors or vendors; no Devoteam; no model credits; no Co-Authored-By trailer. Run `grep -rniIE "devoteam|anthropic|superpowers|compound.engineering|skill-creator|\`ce-[a-z]" --exclude-dir=.git .` before each push: it must print nothing.
+- SKILL.md under 200 lines, strict-YAML frontmatter (quoted description), tracking header bumped, one changelog line per change in README §7.
+- Commit at every green unit; push after each commit batch.
+- Append one line per run to `docs/autonomous-log.md`: start/end time, model, usage before/after (5 h, weekly, Fable), items done, next item.
+
+## Priorities (take the first unfinished item)
+
+### P0. Verify the 22 new skills
+For each `to verify` skill, read its source material in full, including reference files (mapping in `docs/unification-plan.md`; sources under `~/.claude/plugins/cache/compound-engineering-plugin/compound-engineering/3.41.0/skills/` and `~/.claude/plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/`). Add missing techniques in our words.
+
+### P1. Evals with and without each skill (rule 6.6)
+Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-plan, test-first, then the rest of the new skills, then the existing skills with the oldest evidence. For each: 2-3 realistic cases in `evals/<case>/` (same format as existing cases, `tags: [skill-eval]`), including one with pressure and one near-miss that must not trigger. Run each case in a fresh subagent without the skill and with it, grade the assertions, record results in `evals/RESULTS.md` of the skill. Status `active` only when with-skill beats baseline; otherwise rewrite the weak part and rerun (max 3 iterations per skill, then log it as open).
+
+### P2. Trigger and MECE audit
+For each skill, a set of 5 phrasings that should trigger it and 3 that should not (taken from neighbours). Check by reading all descriptions as a router would; fix any phrasing that two descriptions both claim. Verify every "Out of scope" pointer names a skill that exists.
+
+### P3. Refresh skills due or `to verify`
+`agent-ux`, `agent-runtime-checklist`, `interactive-lesson`, `spatial-3d`, `simulation-twin`, `showcase-parity`, then any skill whose next-review date has passed: recheck against current primary sources, update, rerun its evals.
+
+### P4. Absorb from other widely used skill repositories
+Search for the most-starred public agent-skill repositories. For each technique that is better than ours, extend the owning skill (rule 1.5) in our words, with an eval showing the gain. New skills only for empty or partial rows of the domain map (integration and API tests by agents, iOS and cross-platform, error tracking and alerting, initial architecture and data model, prompts inside a product's LLM features, business systems), at most 5 in total, each with evals.
+
+### P5. Polish
+README skills table and map consistency, `workflow-map` matches the real list, plugin version bump per batch (0.26.x), PR body current.
