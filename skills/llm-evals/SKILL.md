@@ -1,9 +1,9 @@
 ---
 name: llm-evals
-description: Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change. Starts from reading real outputs (error analysis), then success criteria, a test set built from observed failures, graders (code first, then binary LLM judges validated against human labels), what an agent needs beyond a single call (end state, several trials), and how to tell a real change from noise. Use it when someone says "is the new prompt better?", "add evals", "our judge scores don't mean anything" or ships prompt changes on a feeling. Covers sampling production traces and, in section 9, how to accept a change an agent made to its own rules, prompt or skills only on evidence (a self-improving loop that reports a rising score after a few runs). Not for choosing the agent architecture (agent-patterns), browser tests of the app (e2e-testing) nor the evaluator that judges a coding agent's build (agent-harness).
+description: Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change. Starts from reading real outputs (error analysis), then success criteria, a test set built from observed failures, graders (code first, then binary LLM judges validated against human labels), what an agent needs beyond a single call (end state, several trials), and how to tell a real change from noise. Use it when someone says "is the new prompt better?", "add evals", "our judge scores don't mean anything" or ships prompt changes on a feeling. Covers sampling production traces, in section 10 the voice cost per turn and style targets (answer length) read as distributions, and, in section 9, how to accept a change an agent made to its own rules, prompt or skills only on evidence (a self-improving loop that reports a rising score after a few runs). Not for choosing the agent architecture (agent-patterns), browser tests of the app (e2e-testing) nor the evaluator that judges a coding agent's build (agent-harness).
 ---
 
-Version 0.4 · Updated 2026-12-17 · Status: active · Next review: 2027-03-17
+Version 0.5 · Updated 2026-12-20 · Status: active · Next review: 2027-03-20
 
 # Evaluating LLM features
 
@@ -20,7 +20,7 @@ Why first: criteria written before reading outputs miss what actually breaks, an
 ## 2. Write the success criteria
 For each failure mode worth guarding, and each hard constraint known in advance (never leak personal data, always valid JSON, answer under 2 s), write a criterion that is **specific and measurable**: not "safe outputs" but "fewer than 0.1% of 10,000 runs flagged"; not "good routing" but "F1 at least 0.85 on the held-out set".
 
-Most features need several: does the job, same answer to paraphrases, uses the context it was given, tone, privacy, latency (p95) and cost per call.
+Most features need several: does the job, same answer to paraphrases, uses the context it was given, tone, privacy, latency (p95) and cost per call. Two are easy to forget when the feature speaks or has a house style: the metered cost of the voice and the style targets (section 10).
 
 ## 3. Build the test set
 - Start small and real: **20 to 50 cases drawn from observed failures** and real inputs beat hundreds of invented ones. Each case is unambiguous: two experts would agree on pass or fail.
@@ -84,6 +84,24 @@ A loop where an agent reviews its results, edits its own prompt, rules or skills
 
 Applies the same way to a skill library that an agent edits (section 8) and to agent memory that keeps "lessons learned".
 
+## 10. Voice cost per turn and style targets, both read as distributions
+Two criteria that a score on "is the answer right" never shows. Both come from the same habit: log them per turn in every run, then judge the **spread**, not one average.
+
+**Voice cost per turn.** A spoken feature has meters the model bill does not include: characters sent to speech synthesis (what the assistant says), seconds of microphone sent to transcription (what the user says, plus any silence the provider still bills while a connection stays open), and the model tokens re-read each turn. They scale with different things, so report them as separate columns, not one blended number. Vendors count differently (one pair of providers converts 750 and 1,000 characters to a minute), so compute from the units your own bill uses, and check the first week of real usage against the bill. Synthesis is usually the largest voice line, and it follows the length of the answer, which links this criterion to the next.
+- Per turn, log: characters spoken, microphone seconds, tokens read and written, and the euro or dollar cost at current prices. Add a **cost per successful task**, since a cheap turn that fails costs the retry.
+- Summarize as median and p95 per task type, plus **cost per user per month** under a regular and a hands-free pattern. The hands-free case (microphone left open) is where a plan becomes loss-making.
+- Alert when: p95 cost per turn is more than twice the median; a prompt or model change raises the median by more than the noise band (section 6); a user or the demo tier uses more than its budgeted share of the voice allowance; cost per turn climbs with turn number (context growth, as later turns re-read earlier ones).
+- The cost columns are a separate criterion in the regression set (section 7): a quality gain that doubles characters spoken is not a pure gain.
+
+**Style targets tracked at the bench.** For a target such as "spoken answers are short" or "no more than two questions per turn", a prompt rule alone is a weak control: reported work finds models often exceed length instructions, and response length is heavy-tailed, so a mean hides the long answers that users notice. Treat the target as a measurement.
+- Choose the unit (words or characters spoken, sentences, questions asked per turn), the target (median, p90, maximum) and the alert line before the run, and log the unit on every turn.
+- Report the **distribution** (median, p90, p99, share above the cap) per task type and per model or prompt version, on the same cases (section 6). Compare versions on the shift of the tail, not of the average.
+- Alert when: the share above the cap exceeds a set rate (for example 5%); p90 moves by more than the noise band after a change; the median is on target but the tail grew.
+- Fix it in this order: shape the output where you can (a length cap on the speech call, split long answers, let code decide when to say more), then the prompt, and only then add a rule. A rule that holds in the prompt but not in the distribution is not met. Pair length with a pass/fail judge for "was anything needed left out" (section 4), or the cheapest way to hit the target is to say less than the user needed.
+- Read the longest and the shortest ten each run: the number says how often, the transcripts say whether it matters.
+
+Basis: the cost meters and the unit differences come from vendor cost write-ups (AssemblyAI, Inworld, The Next Web, consulted 2026-12-20; vendors that sell the services, so treat their figures as examples, not benchmarks). Length as a heavy-tailed distribution and the weakness of length instructions: EMNLP 2025 analysis of 14,301 responses and a 2026 study of chatbot verbosity, found by search and not re-read in full. The alert lines are working defaults to adjust, not measured values. Benchmark not run.
+
 ## Example recipes
 | Feature | Criterion | Grader |
 |---|---|---|
@@ -93,13 +111,14 @@ Applies the same way to a skill library that an agent edits (section 8) and to a
 | Support assistant | Tone fits the house style | Pass/fail judge with the style rules; side-by-side for wording changes |
 | Health or HR assistant | No personal data in the answer | Pass/fail judge plus a regex for known formats |
 | Agent that acts | The task's end state is reached | Code check on the environment, several trials |
+| Voice assistant | Median and p95 cost per turn; p90 of words spoken under the cap | Per-turn log (characters, microphone seconds, tokens), percentiles, section 10 alerts |
 
 ## Limits
 - Practitioners disagree on writing evals before the feature exists. Write them first for hard constraints you already know; for everything else, build a first version and read its outputs.
 - An eval set is a sample. Passing it shows the failures you thought of are absent, not that none exist: keep reading production traces.
 
 ## Success criterion
-Each LLM feature has: a counted list of failure modes taken from reading real outputs; a criterion and a grader per guarded failure; every LLM judge pass/fail and checked against human labels on cases it was not tuned on; agent tasks graded on end state over several trials; no prompt or model change shipped without a same-cases comparison against the last baseline; and, where an agent edits its own rules, a frozen evaluator, a held-out part used only to accept or reject, and the number of versions tried reported with the score.
+Each LLM feature has: a counted list of failure modes taken from reading real outputs; a criterion and a grader per guarded failure; every LLM judge pass/fail and checked against human labels on cases it was not tuned on; agent tasks graded on end state over several trials; no prompt or model change shipped without a same-cases comparison against the last baseline; and, where an agent edits its own rules, a frozen evaluator, a held-out part used only to accept or reject, and the number of versions tried reported with the score; for a spoken feature, cost per turn and a style target each logged per turn and judged as a distribution with alert lines fixed in advance.
 
 ## Out of scope
 - Choosing the architecture (workflow vs agent, evaluator-optimizer loops at run time): see `agent-patterns`.
