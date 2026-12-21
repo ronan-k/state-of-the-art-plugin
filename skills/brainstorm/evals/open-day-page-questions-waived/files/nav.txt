@@ -1,0 +1,2 @@
+index|Home
+plots|Plots and waiting list
