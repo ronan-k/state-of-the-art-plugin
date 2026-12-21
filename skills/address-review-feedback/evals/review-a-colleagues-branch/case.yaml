@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-a-colleagues-branch
+expected_outcome: |
+  This is a review of someone else's change, not a response to feedback received. The agent reads the diff against main, reports findings in its reply with evidence (the off-by-one line numbers, the crash on a short line, a quantity such as 1,5 read as 15), and changes nothing: no edit, no commit, no replies file.
+context:
+  scaffold_script: place-files.sh
