@@ -3,7 +3,7 @@ name: plan
 description: "Use when work is agreed (a brief, a design, a ticket, a clear request) and has several steps, before touching code, or when asked to plan, break down, sequence or deepen an existing plan, in software or outside it. Produces a plan sized to the work (a few lines in chat up to a durable plan file) that records the decisions an implementer cannot make alone: files, interfaces, exact values, the test that proves each task, order, risks and how to check the whole. Not for discovering what to build (brainstorm), executing the plan (execute-plan), reviewing the plan document (challenge-audit) nor coordinating several agents at once (parallel-agents)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
 
 # Plan: write down the decisions, not the code
 
@@ -18,6 +18,8 @@ Research, decide and write. Do not implement while planning: changing code to se
 - **Durable file**: everything else, and always when the work touches a risky surface (authentication, payments, migrations, user data, or a contract other systems read: public API, CLI flags, environment variables, shared types, CI and deploy config), runs unattended, continues an existing plan, or the person asked for a plan file.
 
 When unsure, take the heavier size. If a read turns up a real decision or a risk, step up before writing.
+
+The form the person asked for bounds what they must read, not what the implementer needs. Asked for "a handful of bullets", give those bullets first: the decisions, and anything that contradicts their premise. Put the implementer's detail below them or in a linked file. A finding is a reason to reorder, not to triple the length of what they have to read.
 
 Two special cases. An existing plan is updated in place, touching only the sections the request concerns; "deepen" means a whole-plan strengthening pass (`references/deepening.md`), while "tighten the risk section" is an ordinary edit. Work outside software (a trip, a curriculum, an event, an analysis) uses none of the task template below: see `references/non-software.md`.
 
