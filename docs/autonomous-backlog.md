@@ -26,11 +26,11 @@ Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-pl
 |---|---|---|---|
 | `lfg` | 21/22 | 17/22 | active (0.3) |
 | `plan` | 23/23 | 19/23 | active (0.3) |
-| `debug` | 12/14 | 12/14 | to verify (0.3); pressure case invalid in both arms (runner refused shell commands after the fixture was read), rerun it; iteration 1 of 3 done |
+| `debug` | 20/22 | 19/22 | to verify (0.3); pressure case rerun valid in the evening (8/8 vs 7/8); cases too easy, harden the ordinary case; iteration 1 of 3 done |
 | `review-diff` | 22/22 | 21/22 | to verify (0.3); cases too easy for the base model, harden them; iteration 1 of 3 done |
 | `verify-before-done` | 21/21 | 20/21 | to verify (0.2); cases too easy, harden them; iteration 1 of 3 done |
 | `brainstorm` | 15/19 | 13/19 | to verify (0.3); failed its own pressure case (built instead of asking), fixed and re-observed once without a blind grade; rerun all three cases on 0.3; iteration 1 of 3 done |
-| `test-first` | 7/7 | 6/7 | to verify (0.2); partial: only the pressure case run (`refund-rule-before-demo`); run the other two and tighten the case as its RESULTS.md says |
+| `test-first` | 21/21 | 20/21 | to verify (0.3); all three cases run, not separated; assertions do not score what the skill adds (each test seen failing on its own value, mutation check): harden them; iteration 1 of 3 done |
 | `execute-plan` | 22/22 | 16/22 | active (0.2); separated on all three cases |
 
 Next in order: run `execute-plan` (three cases) and the two remaining `test-first` cases; rerun `brainstorm` 0.3 in both arms; write harder cases for `debug`, `review-diff`, `verify-before-done` (each RESULTS.md says what to target) and rerun with two repeats per arm; then the rest of the new skills. How the runs are done is in `tools/eval-kit/README.md`.

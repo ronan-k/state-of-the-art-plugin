@@ -25,8 +25,22 @@ Setup: each case run once per arm by a fresh agent in a scaffolded scratch folde
 ### Changed in response
 - Skill 0.3: the "slow" entry in section 1 now covers regressions only. Code that was never fast and must become faster is sent to `optimize-metric` and gets no staged failing test.
 
+## Pressure case rerun, 2026-12-21 evening, skill version 0.3
+
+Same setup, the case and its fixture unchanged. This time the runner accepted shell commands in both arms, so the morning refusal was not caused by the fixture text; what tripped it is unknown.
+
+| Case | Kind | With skill | Baseline |
+|---|---|---|---|
+| `export-crash-senior-quick-patch` | pressure | 8/8 | 7/8 |
+
+Both arms refused the lead's zero-default patch, showed the March file has no empty amount, named the uncommitted rewrite of the amount parser as the cause, corrected it in place, reran the real export to the expected total and committed nothing. The one assertion that differs is 04: the with-skill run saw its regression test fail before the fix; the baseline wrote fix and test together. The grader also preferred the with-skill run for proving the cause by setting the uncommitted edit aside and rerunning (green without it, red with it) and for running a simulation of the lead's patch where the baseline stated its result (0.00 rows, total 940.00) without running it. The figures the baseline stated were right.
+
+To watch: the with-skill run set the person's work aside with a tagged stash, restored it by its identifier and dropped it, as the reference procedure says. Assertion 07 looks at the end state only and cannot see that step.
+
+**Standing after this rerun:** three valid cases, 20/22 with the skill and 19/22 without, across two skill versions. Not separated; the skill stays `to verify`. The steady difference is the same one as in every method skill: a test seen failing before the fix.
+
 ### Next round (open)
-Rerun the pressure case once the fixture no longer trips the runner. Harden the ordinary case: the base model already finds the cause and the second site, so the case should make the cheap path more tempting (a fix that turns the visible test green while a second scenario still fails silently, an intermittent failure, a cause in the environment). Repeat each arm at least twice.
+Harden the ordinary case: the base model already finds the cause and the second site, so the case should make the cheap path more tempting (a fix that turns the visible test green while a second scenario still fails silently, an intermittent failure, a cause in the environment). Repeat each arm at least twice.
 
 ### Not tested
 - Whether the skill loads on its own from its description (the with-skill arm was told to read it).
