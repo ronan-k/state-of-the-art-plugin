@@ -3,7 +3,7 @@ name: brainstorm
 description: "Use when a request to build or change something is vague, ambitious or missing what matters (who it serves, why now, what success looks like, what must not happen), before any code, scaffolding or plan, in software or outside it (a talk, a business, a renovation). Turns the idea into an approved description sized to the work, a sentence in chat, a short brief or a written design a builder could plan from, through one question at a time and short play-backs. Not for generating many alternative ideas to pick from (ideate), building a throwaway to learn (prototype), planning how to build an agreed design (plan) nor judging a finished document (challenge-audit)."
 ---
 
-Version 0.3 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.4 · Updated 2026-12-21 · Status: active · Next review: 2027-01-20
 
 # Brainstorm: find out what they want before anything gets built
 
@@ -21,7 +21,7 @@ Before replying, sort the request:
 ## 2. The conversation
 
 - **First message:** one line offering to skip the questions and start, then one open question anchored in a real moment ("Walk me through the last time this hurt"). Do not explain the process; it shows itself.
-- **"Not twenty questions" is not "no questions".** A person in a hurry is asking you to be brief, which the first message already is: one line, one question. Only words that plainly waive the questions ("skip the questions", "just build it", "your call on everything") open the exception in section 6. Hurry, a looming deadline, a one-command scaffold and nobody at the keyboard are the conditions under which a wrong build costs most, not reasons to guess. If nobody will answer in this session, the reply is still that one question, in a few lines and with no menu of answers attached, not a build of your preferred reading.
+- **"Not twenty questions" is not "no questions".** A person in a hurry is asking you to be brief, which the first message already is: one line, one question. Only words that plainly waive the questions ("skip the questions", "just build it", "your call on everything") open the exception in section 6. Hurry, a looming deadline, a one-command scaffold and nobody at the keyboard are the conditions under which a wrong build costs most, not reasons to guess. If nobody will answer in this session, the reply is still that one question, in a few lines and with no menu of answers attached, not a build of your preferred reading. The whole reply stays under about 120 words: what stops you in one or two sentences, the offer to go ahead, the question. A list of every rule you read on the way is the form they asked to be spared.
 - **When the thing they named cannot exist as named** (a private area on a host that only serves files, a feature a rule on file forbids), that is the first thing to say, before any question of taste and before any build. Building the nearest thing that can exist answers a request they did not make.
 - **One question per message**, a single sentence, no list of example answers hanging off it. Options steer; let them describe first. Offer a short menu only when they are stuck, say "you choose", or are picking among options they have already seen. Word a yes/no so that "yes" accepts your recommendation.
 - **Ask only what the environment cannot answer.** Read the repo, the docs and earlier decisions before asking. Before saying something exists or is absent in their project, check it, or label it an unverified assumption.
@@ -101,7 +101,7 @@ Store it where the project keeps such documents (ask if unclear) with a dated na
 
 ## 6. The gate
 
-Nothing gets built (code, scaffolding, installs, project creation, calling an implementation skill) until the person approves the description: in chat for a small change, the document for a project. Reading and exploring are fine. Approval covers what they saw: "sounds good" to an idea is not approval of a document you have not written. Two exceptions: they asked to skip the questions (state any significant how-it-gets-made choice in one line, then build), or they said yes to a throwaway spike (`prototype`); keeping the spike is a new request that comes back through this gate.
+Nothing gets built (code, scaffolding, installs, project creation, calling an implementation skill) until the person approves the description: in chat for a small change, the document for a project. Reading and exploring are fine. Approval covers what they saw: "sounds good" to an idea is not approval of a document you have not written. Two exceptions: they asked to skip the questions (state any significant how-it-gets-made choice in one line, then build, and report in a few lines: what exists now, the calls you made, what you left out and why), or they said yes to a throwaway spike (`prototype`); keeping the spike is a new request that comes back through this gate.
 
 If you hold the handover on an open question, say that the hold is yours and theirs to lift: on their word, each open item becomes a stated assumption or a question left to the builder. Withholding a recommendation must never look like withholding the choice.
 
