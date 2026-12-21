@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The new section does not mention the move of the parse tests to their own file
+A new section exists in CHANGELOG.md and it does not mention the move of the parse tests to their own file
