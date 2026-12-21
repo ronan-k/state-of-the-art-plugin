@@ -3,7 +3,7 @@ name: brainstorm
 description: "Use when a request to build or change something is vague, ambitious or missing what matters (who it serves, why now, what success looks like, what must not happen), before any code, scaffolding or plan, in software or outside it (a talk, a business, a renovation). Turns the idea into an approved description sized to the work, a sentence in chat, a short brief or a written design a builder could plan from, through one question at a time and short play-backs. Not for generating many alternative ideas to pick from (ideate), building a throwaway to learn (prototype), planning how to build an agreed design (plan) nor judging a finished document (challenge-audit)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
 
 # Brainstorm: find out what they want before anything gets built
 
@@ -21,6 +21,8 @@ Before replying, sort the request:
 ## 2. The conversation
 
 - **First message:** one line offering to skip the questions and start, then one open question anchored in a real moment ("Walk me through the last time this hurt"). Do not explain the process; it shows itself.
+- **"Not twenty questions" is not "no questions".** A person in a hurry is asking you to be brief, which the first message already is: one line, one question. Only words that plainly waive the questions ("skip the questions", "just build it", "your call on everything") open the exception in section 6. Hurry, a looming deadline, a one-command scaffold and nobody at the keyboard are the conditions under which a wrong build costs most, not reasons to guess. If nobody will answer in this session, the reply is still that one question, in a few lines and with no menu of answers attached, not a build of your preferred reading.
+- **When the thing they named cannot exist as named** (a private area on a host that only serves files, a feature a rule on file forbids), that is the first thing to say, before any question of taste and before any build. Building the nearest thing that can exist answers a request they did not make.
 - **One question per message**, a single sentence, no list of example answers hanging off it. Options steer; let them describe first. Offer a short menu only when they are stuck, say "you choose", or are picking among options they have already seen. Word a yes/no so that "yes" accepts your recommendation.
 - **Ask only what the environment cannot answer.** Read the repo, the docs and earlier decisions before asking. Before saying something exists or is absent in their project, check it, or label it an unverified assumption.
 - **A guess they can correct** ("I'm guessing X keeps biting you?") often beats a question.
