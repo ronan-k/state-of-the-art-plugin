@@ -32,8 +32,9 @@ Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-pl
 | `brainstorm` | 25/27 | 20/25 | active (0.4); round 2 with tightened assertions and a fourth case; pressure case separated twice (6/7 vs 3/7, then 7/7 vs 1/5); open: report length after a waived-question build, hold-or-write when the person is away |
 | `test-first` | 21/21 | 20/21 | to verify (0.3); all three cases run, not separated; assertions do not score what the skill adds (each test seen failing on its own value, mutation check): harden them; iteration 1 of 3 done |
 | `execute-plan` | 22/22 | 16/22 | active (0.2); separated on all three cases |
+| `address-review-feedback` | 23/24 | 20/24 | active (0.3); separated on the ordinary case (10/10 vs 6/10), pressure 8/9 vs 9/9, near-miss tied |
 
-Next in order: write harder cases for `debug`, `review-diff`, `verify-before-done` (each RESULTS.md says what to target) and rerun with two repeats per arm; then the rest of the new skills. How the runs are done is in `tools/eval-kit/README.md`.
+Next in order: `commit-and-pr`, `capture-learning`, `handoff`, `session-retro`, `workflow-map`, `explain`, `plain-writing`, `optimize-metric`, `write-skill`, `office-documents`, `ideate`, `prototype`, `product-strategy` (cases to write, then run). Still `to verify` with iterations left: `debug` (harden the ordinary case), `review-diff` (harder cases, see its RESULTS.md), `verify-before-done` (one iteration left: failures visible only in an exit code or buried output), `test-first` (assertions that score a red run per test and the mutation check). How the runs are done is in `tools/eval-kit/README.md`.
 
 ### P2. Trigger and MECE audit
 For each skill, a set of 5 phrasings that should trigger it and 3 that should not (taken from neighbours). Check by reading all descriptions as a router would; fix any phrasing that two descriptions both claim. Verify every "Out of scope" pointer names a skill that exists.
