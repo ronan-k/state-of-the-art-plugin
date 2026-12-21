@@ -3,7 +3,7 @@ name: capture-learning
 description: "Use right after a problem is solved, a mistake is corrected, or a non-obvious fact is verified, when the lesson would save time if it were remembered (a bug class, a gotcha, a convention the agent broke, a procedure that worked): put it in the cheapest durable form that will actually fire next time (a test, a lint rule or check, a written standard, a skill, a dated note) and refresh old learnings that the code has since contradicted. Not for an investigation of why a whole session went badly (session-retro), writing a full skill from scratch (write-skill) nor handing work to another session (handoff)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.2 · Updated 2026-12-21 · Status: active · Next review: 2027-01-20
 
 # Capture a learning: make the next time cheaper
 
