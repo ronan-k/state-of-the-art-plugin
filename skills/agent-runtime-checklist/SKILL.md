@@ -3,7 +3,7 @@ name: agent-runtime-checklist
 description: "Use when you build or review the runtime that runs an LLM agent in your product (the loop, queue, worker or service that calls the model and tools, possibly for minutes or hours) and must make it survive real conditions: crash and resume, retries and idempotent tool calls, cancellation, timeouts and budgets, context compaction, concurrent runs, state and secrets, shutdown, observability. A checklist of edge cases to turn into tests, ordered by how often they bite. Use it before an agent leaves a demo, or after a run that lost work, repeated a side effect or hung. Not for choosing the agent architecture (agent-patterns), prompt or output quality (llm-evals), the safety rule for untrusted content (agent-patterns) nor the build setup of coding agents (agent-harness)."
 ---
 
-Version 0.1 · Updated 2026-12-13 · Status: to verify · Next review: 2027-01-13
+Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-21
 
 # Agent runtime checklist: what breaks after the demo
 
@@ -26,6 +26,11 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 - Does every call have a timeout (model, tool, whole run), and does a timeout produce a clear result the model can reason about?
 - Are there hard caps on steps, tokens, tool calls and money per run, with a stop that reports what was done and what was not? A loop with no cap is an incident waiting.
 - Does the runtime detect a loop (the same tool called with the same arguments several times) and break out?
+- Metered features (free demo, plan quota, spend breaker): is "may this account use this feature?" read in one place, with one authority that decides under a transaction? A wall written in five routes and two tool messages drifts, and the old wall blocks the new demo.
+- Does a feature that spends the quota do so by a gesture the person sees? A silent feature (search on each keystroke) draining a visible counter ends the demo before the person has talked to the agent; keep it outside the counter.
+- When a gate refuses, is it a status code on the first call only, and is a provider error during the turn never allowed to stop it (a fallback answers and the reservation is returned)?
+- Are timestamps compared as the type they are? An ISO string compared as text drops a row written with a space instead of `T` out of its day and month window, with no error; write times from application code in one format, and add a test that inserts a row by the other path.
+
 
 ## 4. Context and compaction
 - When the context nears the limit, is it compacted by a defined step (summary plus the facts that must survive: the goal, constraints, open tasks, identifiers), with the full log kept on disk?

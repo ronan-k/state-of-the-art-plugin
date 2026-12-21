@@ -3,7 +3,7 @@ name: e2e-testing
 description: "Use when writing, fixing or setting up end-to-end browser tests for a web app (Playwright), including what to test, resilient locators, web-first assertions, isolation, mocking third parties, debugging flaky tests, running them in CI, and the rules for tests that a coding agent writes and repairs (seed test, plan, no weakened assertions), and running in a real browser the tests and pages that a branch or pull request affects. Not for exploratory QA that uses the app as real users and fixes what it finds (persona-testing) nor the security release gate (web-app-security). Web only: unit, API and mobile tests are not covered."
 ---
 
-Version 0.4 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
+Version 0.5 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
 
 # End-to-end testing with Playwright
 
@@ -81,12 +81,32 @@ For a branch or PR the question is which pages the change can break and what nob
 
 Run the full suite before merge.
 
+## 9. A device and engine matrix (proven on one product)
+A suite run on one Chromium window proves little about phones. A matrix is one spec for a core journey, played by many Playwright projects:
+- **Projects**: Chromium, WebKit (Safari is WebKit) and Firefox, each at 320, 375, 768, 1280 and 1920 px wide, plus one "zoom 200%" project (a 1280 x 800 screen zoomed to 200% is laid out in 640 x 400 CSS pixels, a narrow screen with double density). Touch and mobile emulation on the phone widths, except Firefox, which lacks it.
+- **What each project checks**: the journey's visible result; the key actions (undo, open, send) reachable inside the visible area; no horizontal scroll; no accessibility violation (axe); on narrow screens a full-height sheet that stops the page behind it scrolling, and on wide screens no sheet; Escape returns focus to the control that opened it.
+- **Virtual keyboard**: Playwright cannot open one. Approximate it by shrinking the window height by about 45% after focusing the field, and assert the field and the send button stay visible. Say so in the test; it does not replace a real phone.
+- **One account per project** when projects run in parallel, or two logins to the same address overwrite each other's code or share one fridge. Name accounts after the project.
+- **Harness differences are per engine**: grant the microphone permission to WebKit, never to Firefox (it throws on an unknown permission, give it fake-media preferences instead); a container has no sound output, so Firefox audio needs a fake speaker; do not take screenshots in WebKit if the app's content security policy forbids the style tag Playwright injects (it logs as a console error). Fix the harness, never the app's policy to suit it.
+- **Real defects the matrix found** (so it is worth its minutes): a library probing `new Function` against the page's CSP and logging an error in Firefox for real users too; a `ResizeObserver` loop warning in WebKit one run in three, fixed by observing mutations, the window and the visual viewport and measuring once per frame; a wait on an audio resume that never ended on one engine.
+- Run it as a separate command (not on every commit), and as a required check before merge when the product is used on phones. Mark WebKit on Linux in the report as "not Safari on iPhone".
+
+## 10. Flaky tests at the merge gate: retry once, trace it, never quarantine (reported)
+Section 6 says make flakiness fail the build; that is right for the pull request, where the author can fix it. A shared gate on `main` has a different cost: one slow test turned the branch red for ten hours, deploys waited on it and every agent waited on every other. A policy that keeps work moving without hiding the defect:
+1. **Pull request or local**: `--fail-on-flaky-tests`; the author fixes it.
+2. **Merge gate or main**: a red test file is re-run once, at most five files (more is real breakage and the run fails). Green on the re-run: the gate passes, the summary prints a `FLAKY:` line and an issue "Flaky test: <file>" is opened or commented, with a quality label. Red on the re-run: the gate fails.
+3. Never disable or quarantine the test: fix the cause (timeout under load, order, shared state) in the issue. Unbounded retries and silent skips are how a suite rots.
+4. **Time-box any freeze** of `main` (deploy, serial merges) to one hour with a start time on it; after that the owner lifts it or cancels the deploy. A red that has not moved in an hour is treated as flaky.
+5. **A shared test machine needs a lock watchdog**: one heavy job at a time through a lock file; a cron every ten minutes stops the holder when it exceeds a ceiling (120 minutes here), or when it tests a commit that is no longer its pull request's head; each long job also stops itself at its own ceiling (100 minutes). A network cut once held the lock 90 minutes and the queue stopped unseen.
+Basis: practice on one product plus long-standing guidance (Fowler, "Eradicating Non-Determinism in Tests"; large-company flaky-test write-ups): limited retry for flow, a trace for each instability.
+
 ## Success criterion
-The critical journeys are covered, the suite passes `--repeat-each 3 --retries 0`, CI runs it on every pull request with traces on first retry and fails on flaky tests, and no agent repair changed an expected value, a matcher, a skip or a timeout without a person agreeing. A change-scoped run lists every affected page as Pass, Fail or Skip with a reason.
+The critical journeys are covered, the suite passes `--repeat-each 3 --retries 0`, CI runs it on every pull request with traces on first retry and fails on flaky tests, and no agent repair changed an expected value, a matcher, a skip or a timeout without a person agreeing. For a product used on phones, the device matrix (section 9) is green before merge, and each retry that rescued a gate run left an issue behind (section 10). A change-scoped run lists every affected page as Pass, Fail or Skip with a reason.
 
 ## Out of scope
 - The security release gate and its misuse-case tests: see `web-app-security`.
 - Finding bugs no script anticipated, by using the app as constrained personas: see `persona-testing`; the bugs it finds come back here as tests.
+- Finding what real users hit on a small old phone with a flaky network: `persona-testing`; the matrix here is scripted, not exploratory.
 - Unit, integration, API and native mobile tests: not covered by this library.
 - Evaluating the quality of LLM outputs: see `llm-evals`.
 
