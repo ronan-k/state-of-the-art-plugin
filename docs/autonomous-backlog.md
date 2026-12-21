@@ -38,6 +38,9 @@ Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-pl
 
 Next in order: `handoff`, `session-retro`, `workflow-map`, `explain`, `plain-writing`, `optimize-metric`, `write-skill`, `office-documents`, `ideate`, `prototype`, `product-strategy` (cases to write, then run). Still `to verify` with iterations left: `commit-and-pr` (harder cases), `debug` (harden the ordinary case), `review-diff` (harder cases, see its RESULTS.md), `verify-before-done` (one iteration left: failures visible only in an exit code or buried output), `test-first` (assertions that score a red run per test and the mutation check). How the runs are done is in `tools/eval-kit/README.md`.
 
+### P1b. Second model for skills that do not separate (added 2026-12-21)
+The session model alone already passes most cases of the `to verify` skills, so with and without score the same. Before writing a harder case, rerun the existing cases with **both arms on the lighter current model** (subagent `model: sonnet`), same prompts, same blind grader. Record the model of each arm in `evals/RESULTS.md` and never compare arms run on different models. A gain that appears only on the lighter model counts, but is reported as such; `active` then says on which model it was shown.
+
 ### P2. Trigger and MECE audit
 For each skill, a set of 5 phrasings that should trigger it and 3 that should not (taken from neighbours). Check by reading all descriptions as a router would; fix any phrasing that two descriptions both claim. Verify every "Out of scope" pointer names a skill that exists.
 

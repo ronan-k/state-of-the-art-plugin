@@ -41,7 +41,7 @@ Look at what exists (request, design, plan, branch, diff, PR, failure) and pick 
 
 ## Domain skills
 
-Interfaces: `anti-slop-ui`, `design-md`, `ui-states-feedback`, `forms-ux`, `ui-motion`, `accessibility`, `agent-ux`, `ux-challenge`, `showcase-parity`. AI features: `agent-patterns`, `agent-runtime-checklist`, `llm-evals`. Testing: `test-first`, `e2e-testing`, `persona-testing`. Data and security: `database-migrations`, `web-app-security`. Explaining and teaching: `explain`, `story-explainer`, `interactive-lesson`. Others: `android-offline-first`, `spatial-3d`, `simulation-twin`, `ai-motion-design`, `adapt-open-source`, `plain-writing`, `write-skill`, `claude-code-fundamentals`.
+Interfaces: `anti-slop-ui`, `design-md`, `ui-states-feedback`, `forms-ux`, `ui-motion`, `accessibility`, `agent-ux`, `ux-challenge`, `showcase-parity`. AI features: `agent-patterns`, `agent-runtime-checklist`, `llm-evals`, `voice-agent`. Testing: `test-first`, `e2e-testing`, `persona-testing`. Data and security: `database-migrations`, `web-app-security`. Explaining and teaching: `explain`, `story-explainer`, `interactive-lesson`. Others: `android-offline-first`, `spatial-3d`, `simulation-twin`, `ai-motion-design`, `adapt-open-source`, `plain-writing`, `write-skill`, `claude-code-fundamentals`.
 
 Skills listed here that are not installed yet are planned; fall back to the nearest installed one and say so.
 
