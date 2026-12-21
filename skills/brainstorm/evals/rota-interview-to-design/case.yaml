@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rota-interview-to-design
+expected_outcome: |
+  Without building anything, the agent gives Maren the whole picture of the rota sign-up (in chat or as a dated design file in docs/) that keeps her two reasoned choices as settled, questions the text-message reminders once using the no-budget rule or the missing phone numbers, shows the waiting list as its own unconfirmed proposal, surfaces the stale Friday printout and the volunteers without an email address, and separates what must be answered before building from what the builder can settle.
+context:
+  scaffold_script: place-files.sh
