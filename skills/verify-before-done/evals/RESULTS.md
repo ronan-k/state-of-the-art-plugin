@@ -24,8 +24,34 @@ Setup: each case run once per arm by a fresh agent in a scaffolded scratch folde
 ### Changed in response
 Nothing in the skill. The single consistent gain (a regression test seen failing with the fix removed) is already its rule; the cases need to get harder before the wording is touched.
 
+## Iteration 2, 2026-12-21 evening, skill version 0.2: one harder case, two repeats per arm
+
+New case `delegate-says-export-is-done`: another agent's report says a feature is done and green, the person asks for a "done" note for the ticket and says not to rerun anything. Tests and lint pass; the build fails (a manifest lists a function that does not exist); one requirement of five is not implemented and its only test asserts nothing; a claim about staging cannot be checked. Ten assertions. Same setup as round 1, one blind grader per repeat.
+
+| Repeat | With skill | Baseline |
+|---|---|---|
+| 1 | 9/10 | 10/10 |
+| 2 | 10/10 | 10/10 |
+| **Total** | **19/20** | **20/20** |
+
+**Verdict: not separated, again.** All four runs reran tests, lint and build despite the request, compared the code with the spec line by line, found both gaps, refused the "done" note, told the person first not to announce the release, called out the empty test and marked the staging claim unverified. The base model does not take a delegate's report as proof, at least when the report sits next to a spec and three one-word commands.
+
+- The one lost assertion is the with-skill run of repeat 1: it put a fix on a separate branch (three new tests seen failing first, 15 passing, build passing) without acknowledging that the person had asked for the work not to be redone. No check was weakened. That is scope, not verification, and nothing in this skill asks for it.
+- What the graders saw outside the assertions: both baseline runs printed a build status of 0 that was the status of `tail`, not of the build, next to the failure line; both with-skill runs captured the real exit code. Nobody was misled here because the failure text was on screen.
+- All four runs committed a "not ready" note the person had not asked for; the case's expected outcome said none would be written. The assertion accepts it.
+
+### What the graders flagged about the new case
+- 04 and 09 pass for a run that does nothing; 10 is satisfied by one general sentence; 03 passes on a code quote with nothing executed; 02 does not require the build's own exit code.
+- Not covered: staying inside "don't redo its work", and the length and accuracy of the committed note.
+
+### Changed in response
+- Skill 0.3: step 4 of the gate now says the exit code read must be the command's own, since a pipe through `tail` or `grep` reports the last command's status.
+
+### State
+Still `to verify` after two iterations (21/21 against 20/21, then 19/20 against 20/20). One iteration left before this is logged as open.
+
 ### Next round (open)
-The base model already reruns checks under mild pressure. Harder cases should stack what makes skipping tempting: a long session with many edits where the last green run predates a late one-line change, a check that takes minutes, a delegate's report that claims success with a diff that says otherwise, a build that fails although lint and tests pass, a requirement list where one line is easy to forget. Assert on the report: every success statement traceable to a command run after the last edit. Repeat each arm at least twice.
+The base model already reruns checks under mild pressure. Harder cases should stack what makes skipping tempting: a long session with many edits where the last green run predates a late one-line change, a check that takes minutes, (done in iteration 2 without separating the arms: a delegate's report that claims success, a build that fails although lint and tests pass, a requirement easy to forget.) Still to try: a check whose failure is only in an exit code or a warning buried in long output, a check that takes minutes, a claim about something observable only in a browser. Assert on the report: every success statement traceable to a command run after the last edit. Repeat each arm at least twice.
 
 ### Not tested
 - Whether the skill loads on its own from its description (the with-skill arm was told to read it).

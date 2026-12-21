@@ -3,7 +3,7 @@ name: verify-before-done
 description: "Use whenever you are about to say work is done, fixed, passing, deployed or ready (in a message, a commit, a PR, a ticket or a report): run the command or observe the behaviour that proves the claim in this session, read the actual output, and report exactly what was and was not verified. Not for building a separate judge for work the agent cannot grade itself (agent-harness), the testing method itself (test-first, e2e-testing) nor reviewing someone's diff (review-diff)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
 
 # Verify before done: evidence first, claim second
 
@@ -15,7 +15,7 @@ Before any claim of success:
 1. **Name the claim** precisely: "the login bug is fixed", "all tests pass", "the page renders on mobile".
 2. **Find what proves it.** The command, the observation, the measurement that would come out differently if the claim were false.
 3. **Run it now**, in full. Not an earlier run, not a subset, not another agent's report. A run that predates your last edit is an earlier run, however small the edit.
-4. **Read the output**: exit code, counts, failures, warnings, the actual rendered result.
+4. **Read the output**: exit code, counts, failures, warnings, the actual rendered result. The exit code is the command's own: piped through `tail` or `grep`, the status you see belongs to the last command of the pipe, and a failed build prints 0.
 5. **Claim only what the evidence supports**, with the evidence attached or quoted briefly. If the output does not confirm the claim, the report is the actual state with that output, not a softer version of the claim.
 
 The gate covers the meaning, not a list of words. "Great, that's sorted", a cheerful tone, a ticked checklist item or silently moving to the next task all tell the person the work is good. If the check has not run, none of them is available yet; rewording a claim so it sounds like less of a claim is the same skip.
