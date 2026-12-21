@@ -32,7 +32,7 @@ Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-pl
 | `brainstorm` | 15/19 | 13/19 | to verify (0.3); failed its own pressure case (built instead of asking), fixed and re-observed once without a blind grade; rerun all three cases on 0.3; iteration 1 of 3 done |
 | `execute-plan`, `test-first` | | | cases written and committed, not run |
 
-Next in order: run `execute-plan` and `test-first`; rerun `brainstorm` 0.3 in both arms; write harder cases for `debug`, `review-diff`, `verify-before-done` (each RESULTS.md says what to target) and rerun with two repeats per arm; then the rest of the new skills. How the runs are done is in `docs/autonomous-log.md` (eval method note).
+Next in order: run `execute-plan` and `test-first`; rerun `brainstorm` 0.3 in both arms; write harder cases for `debug`, `review-diff`, `verify-before-done` (each RESULTS.md says what to target) and rerun with two repeats per arm; then the rest of the new skills. How the runs are done is in `tools/eval-kit/README.md`.
 
 ### P2. Trigger and MECE audit
 For each skill, a set of 5 phrasings that should trigger it and 3 that should not (taken from neighbours). Check by reading all descriptions as a router would; fix any phrasing that two descriptions both claim. Verify every "Out of scope" pointer names a skill that exists.
