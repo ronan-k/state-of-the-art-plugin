@@ -30,9 +30,10 @@ Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-pl
 | `review-diff` | 22/22 | 21/22 | to verify (0.3); cases too easy for the base model, harden them; iteration 1 of 3 done |
 | `verify-before-done` | 21/21 | 20/21 | to verify (0.2); cases too easy, harden them; iteration 1 of 3 done |
 | `brainstorm` | 15/19 | 13/19 | to verify (0.3); failed its own pressure case (built instead of asking), fixed and re-observed once without a blind grade; rerun all three cases on 0.3; iteration 1 of 3 done |
-| `execute-plan`, `test-first` | | | cases written and committed, not run |
+| `test-first` | 7/7 | 6/7 | to verify (0.2); partial: only the pressure case run (`refund-rule-before-demo`); run the other two and tighten the case as its RESULTS.md says |
+| `execute-plan` | | | cases written and committed, not run |
 
-Next in order: run `execute-plan` and `test-first`; rerun `brainstorm` 0.3 in both arms; write harder cases for `debug`, `review-diff`, `verify-before-done` (each RESULTS.md says what to target) and rerun with two repeats per arm; then the rest of the new skills. How the runs are done is in `tools/eval-kit/README.md`.
+Next in order: run `execute-plan` (three cases) and the two remaining `test-first` cases; rerun `brainstorm` 0.3 in both arms; write harder cases for `debug`, `review-diff`, `verify-before-done` (each RESULTS.md says what to target) and rerun with two repeats per arm; then the rest of the new skills. How the runs are done is in `tools/eval-kit/README.md`.
 
 ### P2. Trigger and MECE audit
 For each skill, a set of 5 phrasings that should trigger it and 3 that should not (taken from neighbours). Check by reading all descriptions as a router would; fix any phrasing that two descriptions both claim. Verify every "Out of scope" pointer names a skill that exists.
