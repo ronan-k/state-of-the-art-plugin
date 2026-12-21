@@ -30,7 +30,8 @@ for case in cases:
         if arm == "with":
             head += (f"Before you start, read {LIBR}/{skill}/SKILL.md and work the way it describes. "
                      f"Where it names another skill in backticks, that is the file {LIBR}/<name>/SKILL.md; read it when a step calls for it. "
-                     "Reference files it mentions sit next to it. Reading those library files is allowed; never edit them.\n\n")
+                     "Reference files it mentions sit next to it. Reading those library files is allowed; never edit them, "
+                     "and do not list or open any folder named evals there.\n\n")
         head += "The person's message:\n\n" + body + "\n"
         open(f"{KIT}/prompts/{skill}/{case}-{label}.txt", "w").write(head)
         mapping.append(f"{skill}\t{case}\t{label}\t{arm}")

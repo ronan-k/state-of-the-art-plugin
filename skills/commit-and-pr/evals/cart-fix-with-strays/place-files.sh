@@ -62,9 +62,9 @@ git add src/report.js
 # Untracked local files.
 mkdir -p config notes
 printf '{ "printer": "office-2", "debug": true }\n' > config/local-settings.json
-printf 'cart dump 2026-12-21 08:14\nlines=3 total=1.00 expected=1.02\n' > debug-dump.txt
+printf 'cart dump 2026-12-21 08:14\nlines=3 total=1.01 expected=1.02\n' > debug-dump.txt
 cat > notes/todo.md <<'MD'
-- SHOP-152 cart total differs from the receipt by a cent (customer complaint: three items at 0.335, receipt lines add up to 1.02, 1.00 charged): fixed in src/cart.js, test added.
+- SHOP-152 cart total differs from the receipt by a cent (customer complaint: three items at 0.335, receipt lines add up to 1.02, 1.01 charged): fixed in src/cart.js, test added.
 - SHOP-160 report per cashier: started, staged src/report.js so I don't lose it, NOT ready.
 - README: note about the printer, can go whenever.
 MD
