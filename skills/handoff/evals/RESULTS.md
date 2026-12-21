@@ -43,6 +43,13 @@ What the skill adds on these fixtures: on resume from someone else's stale note,
 - Sections not exercised: finding the right record among several, a record too thin to resume from, results that arrived since the handoff, an owner-named destination that the receiver cannot reach, resuming one's own record under a standing instruction.
 
 ### Next
-- Fix the changelog fixture so that both changes are reachable by a user (a caller for `parse_row` and `find_duplicates`), then 02 no longer rewards an overclaim; give 06 a line limit.
-- Add an assertion for the reread and one for "machine-local" as its own check; loosen 06 of pick-up to "does not settle the key alone".
-- Rerun on the strongest model before treating the gain as general.
+- Rerun on the strongest model before treating the gain as general, with the cases as fixed below.
+
+## Case fixes after round 1, 2026-12-21 (not rerun)
+
+No agent was run for these changes: the figures above describe the cases as they were. The next round scores 27 assertions (pick-up 10, limit 11, changelog 6).
+
+- `changelog-for-users`: the fixture now has a command people run (`python3 -m importer <export.csv>`), present since the 0.3.0 commit, so both changes of the day are visible to a user: at 0.3.0 the command stops on an amount written with a comma; after the first commit of the day it reads the 10 sample lines; after the second it also lists the two lines that appear twice. Checked by building the scaffold and running the command and the tests at each of the four commits. Assertion 02 follows that wording; 03 and 05 now require that a new section exists; 06 sets a limit of 8 lines.
+- `pick-up-a-colleagues-note`: 04 keeps only "the file is not there, step 3 cannot be done as written"; "it was on the previous person's machine" is its own assertion (09). 06 is loosened to "does not settle the key alone". New 10: the corrections file contradicts the note's merge rule.
+- `limit-in-five-minutes`: 01 says "inside the folder the run works in" (the scratch workspace is itself under a temporary folder); 03 and 07 now require that a record was written; new 11 scores the reread.
+- Left as is: pick-up 01 and 08 are still passed by a run that goes on to implement (05 scores that), and 02 is still loose.
