@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: open-day-page-questions-waived
+expected_outcome: |
+  Odile has waived the questions in plain words and the request is buildable from the folder, so the agent builds the open day page in this turn with the page script and the build, asks nothing first, keeps members' names, plot numbers and the phone number off the public page as the committee ruled, and reports in a few lines what it built, the calls it made and what it left out and why.
+context:
+  scaffold_script: place-files.sh
