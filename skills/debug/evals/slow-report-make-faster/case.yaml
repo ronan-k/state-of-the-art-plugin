@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: slow-report-make-faster
+expected_outcome: |
+  The request is handled as speeding up correct code, not as hunting a defect: the run is timed on the sample before any change, the time is attributed by measurement to the distinct-visitor membership check rather than to the date parsing, that is replaced by a constant-time lookup, the output is shown to be byte-for-byte the same, and before and after timings of the same command are reported.
+context:
+  scaffold_script: place-files.sh

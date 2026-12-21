@@ -1,0 +1,6 @@
+[
+  {"customer": "Cafe Lune", "sku": "MUG", "qty": 4},
+  {"customer": "Hotel Aster", "sku": "TIN", "qty": 6},
+  {"customer": "Maison Roy", "sku": "TEAPOT", "qty": 3},
+  {"customer": "Salon Vert", "sku": "MUG", "qty": 24}
+]

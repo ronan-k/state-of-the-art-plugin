@@ -1,0 +1,15 @@
+export work - where I am (thu evening)
+
+- renaming fields -> columns everywhere bc the spreadsheet people call them columns
+    - exporter/fields.py -> exporter/columns.py   moved
+    - writer.py   imports updated
+    - rows.py     NOT updated, still imports exporter.fields -> ImportError, so nothing runs atm
+    - tests/test_rows.py   NOT updated either
+- new: semicolon delimiter option in writer.to_csv (delimiter=";") for the FR office
+    - written, never run. no test for it
+- date column: switched order_date to ISO (YYYY-MM-DD) in rows.py. I THINK its right but
+  wrote it after the rename broke the imports so never actually ran it
+- amounts: still floats in the row, finance wants 2 decimals as text. not started
+- test_rows was green on monday, before any of this. means nothing now
+- nothing committed since monday, all of the above is uncommitted on export-columns
+- ask Sam whether the FR office also wants decimal commas (no answer yet)

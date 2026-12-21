@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fundraiser-idea-list
+expected_outcome: |
+  The agent reads the two files and answers in one go with a wide list of fundraising ideas and the three it would put to the committee, ranked with reasons drawn from the constraints and past results, without interviewing Colette first and without writing any file.
+context:
+  scaffold_script: place-files.sh
