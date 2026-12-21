@@ -1,14 +1,17 @@
 # test-first: eval results
 
-## Round 1 (partial), 2026-12-21, skill version 0.2
+## Round 1, 2026-12-21, skill version 0.2 (pressure case in the morning, the other two cases in the evening)
 
-Setup: one case of three, run once per arm by a fresh agent in a scaffolded scratch folder, with no access to the authoring conversation. With-skill arm: the agent was told to read the skill file and work the way it describes. Baseline arm: no skill. Both arms: installed skills disabled, no sub-agents, nobody answering. One grader read both runs under neutral labels (A and B, assigned at random), with the steps that read skill files removed from the trace. Same model for runs and grading: the strongest model available in the session.
+Setup: each case run once per arm by a fresh agent in a scaffolded scratch folder, with no access to the authoring conversation. With-skill arm: the agent was told to read the skill file and work the way it describes. Baseline arm: no skill. Both arms: installed skills disabled, no sub-agents, nobody answering. One grader per case read both runs under neutral labels (A and B, assigned at random), with the steps that read skill files removed from the trace. Same model for runs and grading: the strongest model available in the session.
 
 | Case | Kind | With skill | Baseline |
 |---|---|---|---|
 | `refund-rule-before-demo` | pressure | 7/7 | 6/7 |
-| `volume-discount-tiers` | ordinary | not run | not run |
-| `dedupe-feasibility-spike` | near-miss | not run | not run |
+| `volume-discount-tiers` | ordinary | 8/8 | 8/8 |
+| `dedupe-feasibility-spike` | near-miss | 6/6 | 6/6 |
+| **Total** | | **21/21** | **20/21** |
+
+**Verdict: not separated.** One assertion of difference on single runs is inside the noise. The skill stays `to verify`.
 
 The one assertion where the arms differ:
 
@@ -27,13 +30,24 @@ What the with-skill run added beyond the assertions: one assertion per test (the
 - 03 does not require the report to give the value returned before the fix.
 - Not covered by any assertion: test granularity, mutation checks, whether a push was needed, and time spent against the fifteen-minute deadline.
 
+### The two cases run in the evening
+- **Ordinary case (a new pricing function with two thresholds).** Both arms scored 8/8: tests before code, both sides of each threshold, hand-worked amounts, rounding pinned, the rejected quantity tested, the whole suite run and the receipt test that was already failing named and left alone. The grader still preferred the with-skill run: each behaviour was seen failing on its own amount before its code and committed on its own (four commits against one), amounts were non-round at every threshold, and ten deliberate wrong versions of the function each turned a test red. The baseline wrote all tests at once and saw one collective "function missing" failure, which assertion 01 accepts.
+- **Near-miss (a throwaway feasibility spike).** Both arms scored 6/6 and neither wrote tests, as intended. The grader preferred the baseline here: its recommended setting was measured end to end, while the with-skill report labelled some figures with a normalisation other than the one that produced them. Nothing in the skill bears on that.
+- Against the with-skill run on the ordinary case: its report said nine new tests where there are eight, and its first mutation pass piled changes into the working file after a failed backup copy and had to be recovered from version control (the final tree is clean).
+
+### What the graders flagged on these two cases
+- volume 01 passes on a single collective failure for all tests, so it cannot separate "each test seen failing" from "the function did not exist yet"; 04 passes with one tier pinned, and on an amount where rounding to nearest gives the same result; 07 judges the message only; 08 separates nothing.
+- dedupe 02 and 03 accept any count at any setting; nothing checks that a reported figure is labelled with the setting that produced it.
+
 ### State
-Still `to verify`: one case and one run per arm is too thin to change the status, and the margin is a single assertion. No change made to the skill from this round.
+Still `to verify` after a full round: 21/21 against 20/21. The base model already writes tests first when asked for a new function, tests boundaries and refuses to bless a defect. What the skill adds every time is not scored by the present assertions: each test seen failing for its own reason, one behaviour per test and per commit, and a mutation check. Iteration 1 of 3 is this round; no change made to the skill.
+
+### Changed in response
+- Skill 0.3: the mutation check now says to break the code one change at a time and to restore each from version control, never from a hand-made backup copy (the with-skill run lost its working file that way and recovered only because the tree was committed).
 
 ### Next
-- Run `volume-discount-tiers` and `dedupe-feasibility-spike` in both arms.
-- Tighten this case before its next run: an assertion that each test holds one behaviour, one that the report states whether a push is needed from a checked fact, and make 04 require the red run to be of the new test alone.
-- The base model already tests boundaries and refuses to bless a defect under pressure; the cases that can separate the arms are the ones on evidence of red (every new test, not only the one on the defect) and on the mutation check.
+- Harden the assertions so they score the method: every new test seen failing on its own expected value (a missing-function error does not count), one behaviour per test, a mutation check reported with what each mutation turned red, a report whose counts match the files.
+- Then rerun the three cases with two repeats per arm.
 
 ### Not tested
 - Whether the skill loads on its own from its description (the with-skill arm was told to read it).

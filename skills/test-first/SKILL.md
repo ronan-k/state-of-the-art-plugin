@@ -3,7 +3,7 @@ name: test-first
 description: "Use when implementing any feature, bug fix or behaviour change in code that can be tested, before writing the implementation: write a test that fails for the right reason, the smallest code that passes it, then refactor with the tests green; what a good test asserts, when mocks lie, and when test-first does not apply (throwaway spikes, generated code, config). Not for end-to-end browser suites (e2e-testing), measuring LLM output quality (llm-evals) nor the claim that work is done (verify-before-done)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
 
 # Test first: watch it fail, then make it pass
 
@@ -48,7 +48,7 @@ Mock what you do not own and cannot run cheaply (payment provider, clock, networ
 
 ## 4. Before calling the tests finished
 
-Run a mutation check in your head: for each realistic wrong version of the code (wrong constant or argument, wrong branch taken, missing state change, empty or default return, missing guard for zero, empty, unauthorised or malformed input), at least one test must go red. A mutation nothing catches is unprotected behaviour or a tautological test. When one is in doubt, make the mutation for real, watch the red, and revert. The smells that usually accompany a failed check are in [references/test-smells.md](references/test-smells.md).
+Run a mutation check in your head: for each realistic wrong version of the code (wrong constant or argument, wrong branch taken, missing state change, empty or default return, missing guard for zero, empty, unauthorised or malformed input), at least one test must go red. A mutation nothing catches is unprotected behaviour or a tautological test. When one is in doubt, make the mutation for real, watch the red, and revert: one mutation at a time, from a committed state, restored from version control and never from a hand-made backup copy. The smells that usually accompany a failed check are in [references/test-smells.md](references/test-smells.md).
 
 ## 5. When stuck
 
