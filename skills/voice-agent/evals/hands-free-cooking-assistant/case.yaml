@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hands-free-cooking-assistant
+expected_outcome: |
+  A voice test and release plan that covers visible state, live words, barge-in, per-engine audio traps, a production check with a separate test account graded in code per turn, and a rule not to announce the feature before that check is green.
