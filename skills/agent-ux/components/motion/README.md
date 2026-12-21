@@ -181,7 +181,7 @@ A number that changes in front of the user.
 | `format` | String | `decimal` | `decimal`, `currency`, `percent`, `compact` |
 | `currency` | String | `EUR` | ISO code |
 | `compact` | Boolean | false | Compact notation with any format |
-| `locale` | String | page `lang` | BCP 47 |
+| `locale` | String | kit locale | BCP 47. Empty: `<html data-vg-locale>`, else `<html lang>`, else the browser's |
 | `digits` | String | format default | Maximum fraction digits |
 | `min-digits` | String | format default | Minimum fraction digits (set it in count mode so the width holds) |
 | `mode` | String | `roll` | `roll`: changed digits roll, up when the number grows. `count`: runs through the values in between |

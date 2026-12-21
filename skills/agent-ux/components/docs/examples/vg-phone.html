@@ -1,8 +1,8 @@
 <vg-example id="overview" title="A screen in a phone" note="The device frame for client screens: status bar, island, home indicator and 48 px corners. Whatever goes inside fills the 390 × 790 screen and wears the phone's brand and theme." stage="phone" card>
   <vg-customer-receipt id="ph-receipt"
     heading="Refund sent"
-    amount="24.9"
-    what="For the stoneware teapot in order #4821 that arrived cracked."
+    amount="84"
+    what="For the desk lamp in order #4821 that arrived cracked."
     method="Visa ending 4410"
     arrives="Usually 3 to 5 working days"
     reference="RF-4821-01"></vg-customer-receipt>
@@ -16,7 +16,7 @@ import { VgPhone } from "@/components/agent-ux/phone";
 import { VgPermissionAsk } from "@/components/agent-ux/permission-ask";
 
 <VgPhone brand={brand} theme="light" time="09:41" scale={0.8} label="Refund request">
-  <VgPermissionAsk heading="Refund your cracked teapot?" amount={24.9} to="Your Visa ending 4410" />
+  <VgPermissionAsk heading="Refund your cracked lamp?" amount={84} to="Your Visa ending 4410" />
 </VgPhone>
   </template>
 </vg-example>
@@ -24,7 +24,7 @@ import { VgPermissionAsk } from "@/components/agent-ux/permission-ask";
 <vg-example id="props" title="Fixed clock, smaller" note="time fixes the status bar clock for a demo, scale shrinks the whole device (CSS zoom) for a desktop stage, and label names the screen for assistive tech. Without scoped brand styles the phone simply inherits the page's brand." stage="center">
   <vg-phone time="09:41" scale="0.7" label="Order tracking">
     <vg-case-tracker id="ph-tracker"
-      heading="Your replacement teapot"
+      heading="Your replacement lamp"
       eta="Tuesday 22 December"
       eta-label="Carrier estimate"
       reference="Order #4821"

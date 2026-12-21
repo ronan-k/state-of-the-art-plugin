@@ -1,9 +1,9 @@
 <vg-example id="running" title="On its way" note="The expected date is the biggest thing on the screen. Each station is named, the current one pulses, and the last update says who it came from." stage="phone" card>
   <vg-case-tracker id="ct"
-    heading="Your replacement teapot"
+    heading="Your replacement lamp"
     eta="Tuesday 22 December"
     eta-label="Carrier estimate"
-    reference="Order #4821 · stoneware teapot, sand"
+    reference="Order #4821 · desk lamp, brass"
     current="2"
     note="Not there by Wednesday? Your assistant will ask you before it orders another one."></vg-case-tracker>
   <script type="module">
@@ -15,13 +15,13 @@
       { label: 'Out for delivery' },
       { label: 'Delivered' },
     ];
-    tracker.latest = { text: 'The carrier scanned your parcel in Lyon. Keep the cracked teapot: no return needed.', by: 'Your assistant', at: '08:15' };
+    tracker.latest = { text: 'The carrier scanned your parcel in Lyon. Keep the cracked lamp: no return needed.', by: 'Your assistant', at: '08:15' };
   </script>
   <template data-react>
 import { VgCaseTracker } from "@/components/agent-ux/case-tracker";
 
 <VgCaseTracker
-  heading="Your replacement teapot"
+  heading="Your replacement lamp"
   eta={formatDay(shipment.eta)}
   etaLabel="Carrier estimate"
   reference={`Order ${order.number} · ${order.item}`}
@@ -34,9 +34,9 @@ import { VgCaseTracker } from "@/components/agent-ux/case-tracker";
 
 <vg-example id="done" title="Delivered" note="With finished every station is ticked and the date label says Done. The last update closes the case in plain words." stage="phone">
   <vg-case-tracker id="ct-done"
-    heading="Your replacement teapot"
+    heading="Your replacement lamp"
     eta="Tuesday 22 December"
-    reference="Order #4821 · stoneware teapot, sand"
+    reference="Order #4821 · desk lamp, brass"
     finished></vg-case-tracker>
   <script type="module">
     const tracker = document.getElementById('ct-done');

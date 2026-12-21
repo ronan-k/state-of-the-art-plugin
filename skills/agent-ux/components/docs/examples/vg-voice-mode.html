@@ -1,14 +1,14 @@
 <vg-example id="listening" title="Listening" note="The transcript arrives word by word. Key words are marked as they are understood, and each one raises an action card. The refund arrives as a card that still needs the customer's yes." stage="phone" card>
   <vg-voice-mode id="vm"
     heading="Your assistant"
-    transcript="My parcel came this morning and the teapot is cracked. Can you refund it and leave the new one with my neighbour?"
+    transcript="My parcel came on Wednesday and the lamp is cracked. Can you refund it and leave the new one with my neighbour?"
     pace="170"></vg-voice-mode>
   <script type="module">
     const voice = document.getElementById('vm');
-    voice.keywords = ['parcel', 'teapot is cracked', 'refund it', 'with my neighbour'];
+    voice.keywords = ['parcel', 'lamp is cracked', 'refund it', 'with my neighbour'];
     voice.actions = [
-      { label: 'Found order #4821: stoneware teapot', at: 10, icon: 'search', note: 'Delivered this morning at 09:02' },
-      { label: 'Refund 24,90 € to your card', at: 14, needsYes: true },
+      { label: 'Found order #4821: desk lamp', at: 10, icon: 'search', note: 'Delivered on 9 December at 11:42' },
+      { label: 'Refund 84,00 € to your card', at: 14, needsYes: true },
       { label: 'Note for the courier: leave it next door', at: 21, icon: 'edit', note: 'Saved to your account, undo any time' },
     ];
     voice.play();
@@ -24,13 +24,13 @@
   <vg-voice-mode id="vm-t"
     state="thinking"
     heading="Your assistant"
-    transcript="My parcel came this morning and the teapot is cracked. Can you refund it and leave the new one with my neighbour?"></vg-voice-mode>
+    transcript="My parcel came on Wednesday and the lamp is cracked. Can you refund it and leave the new one with my neighbour?"></vg-voice-mode>
   <script type="module">
     const voice = document.getElementById('vm-t');
-    voice.keywords = ['parcel', 'teapot is cracked', 'refund it', 'with my neighbour'];
+    voice.keywords = ['parcel', 'lamp is cracked', 'refund it', 'with my neighbour'];
     voice.actions = [
-      { label: 'Found order #4821: stoneware teapot', at: 10, icon: 'search', note: 'Delivered this morning at 09:02' },
-      { label: 'Refund 24,90 € to your card', at: 14, needsYes: true },
+      { label: 'Found order #4821: desk lamp', at: 10, icon: 'search', note: 'Delivered on 9 December at 11:42' },
+      { label: 'Refund 84,00 € to your card', at: 14, needsYes: true },
       { label: 'Note for the courier: leave it next door', at: 21, icon: 'edit', note: 'Saved to your account, undo any time' },
     ];
   </script>
@@ -56,7 +56,7 @@
   <vg-voice-mode id="vm-i"
     state="idle"
     heading="Your assistant"
-    transcript="Cancel the cups from my order, keep the teapot."
+    transcript="Cancel the bulbs from my new order, keep the shade."
     pace="200"></vg-voice-mode>
   <div class="ex-bar" data-nocode data-nocard>
     <button type="button" id="vm-i-reset">Reset</button>
@@ -64,10 +64,10 @@
   </div>
   <script type="module">
     const voice = document.getElementById('vm-i');
-    voice.keywords = ['Cancel the cups', 'keep the teapot'];
+    voice.keywords = ['Cancel the bulbs', 'keep the shade'];
     voice.actions = [
-      { label: 'Cancel 6 cups from order #4821, 36,00 €', at: 4, needsYes: true },
-      { label: 'Teapot stays in the order', at: 8, icon: 'check', note: 'Nothing changes for it' },
+      { label: 'Cancel 4 bulbs from order #5163, 18,00 €', at: 4, needsYes: true },
+      { label: 'The shade stays in the order', at: 8, icon: 'check', note: 'Nothing changes for it' },
     ];
     voice.addEventListener('vg-end', () => { /* close voice mode */ });
     voice.addEventListener('vg-type', () => { /* open the text composer */ });

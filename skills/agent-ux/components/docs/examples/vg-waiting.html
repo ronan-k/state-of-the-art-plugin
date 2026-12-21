@@ -1,15 +1,15 @@
 <vg-example id="running" title="Working on it" note="A wait told in steps the customer understands. The current step spins, done steps keep their detail, and the last step is the customer's own yes." stage="phone" card>
   <vg-waiting id="wt"
     heading="Working out your refund"
-    lede="Your teapot arrived cracked. Here is what your assistant is checking."
+    lede="Your desk lamp arrived cracked. Here is what your assistant is checking."
     note="No money moves until you approve the amount."
     pace="1100"></vg-waiting>
   <script type="module">
     const wait = document.getElementById('wt');
     wait.steps = [
-      { label: 'Finding order #4821', detail: 'Delivered this morning at 09:02' },
-      { label: 'Looking at your photos', detail: 'Lid cracked, spout chipped' },
-      { label: 'Working out the amount', detail: '24,90 € for the teapot' },
+      { label: 'Finding order #4821', detail: 'Delivered on 9 December at 11:42' },
+      { label: 'Looking at your photos', detail: 'Base cracked right across' },
+      { label: 'Working out the amount', detail: '84,00 € for the lamp and its delivery' },
       { label: 'Waiting for your yes' },
     ];
     wait.play();
@@ -24,7 +24,7 @@ import { VgWaiting } from "@/components/agent-ux/waiting";
 
 <VgWaiting
   heading="Working out your refund"
-  lede="Your teapot arrived cracked. Here is what your assistant is checking."
+  lede="Your desk lamp arrived cracked. Here is what your assistant is checking."
   steps={run.steps.map((s) => ({ label: s.customerLabel, detail: s.result }))}
   active={run.steps.findIndex((s) => s.status !== "done")}
   note="No money moves until you approve the amount."
@@ -39,9 +39,9 @@ import { VgWaiting } from "@/components/agent-ux/waiting";
   <script type="module">
     const wait = document.getElementById('wt-done');
     wait.steps = [
-      { label: 'Found order #4821', detail: 'Delivered this morning at 09:02' },
-      { label: 'Looked at your photos', detail: 'Lid cracked, spout chipped' },
-      { label: 'Worked out the amount', detail: '24,90 € for the teapot' },
+      { label: 'Found order #4821', detail: 'Delivered on 9 December at 11:42' },
+      { label: 'Looked at your photos', detail: 'Base cracked right across' },
+      { label: 'Worked out the amount', detail: '84,00 € for the lamp and its delivery' },
     ];
     wait.active = wait.steps.length;
   </script>

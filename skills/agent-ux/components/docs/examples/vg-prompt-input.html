@@ -16,7 +16,7 @@
       { trigger: '/', value: 'policy', label: 'Quote the refund policy' },
       { trigger: '/', value: 'email', label: 'Draft an email to the customer' },
       { trigger: '@', value: 'camille', label: 'Camille Durand', hint: 'Customer' },
-      { trigger: '@', value: 'order-4821', label: 'Order #4821, Arc floor lamp', hint: '84,00 €' },
+      { trigger: '@', value: 'order-4821', label: 'Order #4821, desk lamp', hint: '84,00 €' },
       { trigger: '@', value: 'ticket-9912', label: 'Ticket #9912, Lamp arrived broken', hint: 'Open' },
     ];
     for (const name of ['vg-submit', 'vg-command', 'vg-attach', 'vg-attachment-remove']) {
@@ -50,7 +50,7 @@ import { VgPromptInput } from "@/components/agent-ux/prompt-input";
   busy={running}
   commands={[
     { trigger: "/", value: "refund", label: "Refund an order in full" },
-    { trigger: "@", value: "order-4821", label: "Order #4821, Arc floor lamp", hint: "84,00 €" },
+    { trigger: "@", value: "order-4821", label: "Order #4821, desk lamp", hint: "84,00 €" },
   ]}
   queued={queue}
   onSubmit={(e) => send(e.detail.text, e.detail.attachments)}
@@ -160,7 +160,7 @@ import { VgPromptInput } from "@/components/agent-ux/prompt-input";
     const ev = document.getElementById('pi-l-ev');
     const text = [
       'Camille Durand wrote again about order #4821. Summary of what she says:',
-      '- the lamp arrived with a cracked base on 12 December',
+      '- the lamp arrived with a cracked base on 9 December',
       '- she sent the photo the same day, it is on ticket #9912',
       '- she would rather have the refund than a replacement',
       '- she asks whether she needs to keep the box',

@@ -15,8 +15,8 @@
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<vg-human-handoff id=\"hh\" wait=\"About 6 minutes\" kept=\"14\"></vg-human-handoff>\n<script type=\"module\">\n  const handoff = document.getElementById('hh');\n  handoff.person = { name: 'Inès Martin', role: 'Customer care, deliveries and returns' };\n  handoff.summary = [\n    'Order #4821, a stoneware teapot that arrived cracked',\n    'You already have a refund of 24,90 € on its way',\n    'You would like the replacement left with your neighbour',\n  ];\n</script>",
-   "code": "<vg-human-handoff id=\"hh\" wait=\"About 6 minutes\" kept=\"14\"></vg-human-handoff>\n<script type=\"module\">\n  const handoff = document.getElementById('hh');\n  handoff.person = { name: 'Inès Martin', role: 'Customer care, deliveries and returns' };\n  handoff.summary = [\n    'Order #4821, a stoneware teapot that arrived cracked',\n    'You already have a refund of 24,90 € on its way',\n    'You would like the replacement left with your neighbour',\n  ];\n</script>",
+   "body": "<vg-human-handoff id=\"hh\" wait=\"About 6 minutes\" kept=\"14\"></vg-human-handoff>\n<script type=\"module\">\n  const handoff = document.getElementById('hh');\n  handoff.person = { name: 'Inès Martin', role: 'Customer care, deliveries and returns' };\n  handoff.summary = [\n    'Order #4821, a desk lamp that arrived cracked',\n    'You already have a refund of 84,00 € on its way',\n    'You would like the replacement left with your neighbour',\n  ];\n</script>",
+   "code": "<vg-human-handoff id=\"hh\" wait=\"About 6 minutes\" kept=\"14\"></vg-human-handoff>\n<script type=\"module\">\n  const handoff = document.getElementById('hh');\n  handoff.person = { name: 'Inès Martin', role: 'Customer care, deliveries and returns' };\n  handoff.summary = [\n    'Order #4821, a desk lamp that arrived cracked',\n    'You already have a refund of 84,00 € on its way',\n    'You would like the replacement left with your neighbour',\n  ];\n</script>",
    "react": "import { VgHumanHandoff } from \"@/components/agent-ux/human-handoff\";\n\n<VgHumanHandoff\n  person={{ name: agent.firstName, role: agent.team }}\n  wait={`About ${queue.minutes} minutes`}\n  summary={handoff.summary}\n  kept={conversation.messages.length}\n  onCallback={() => api.callbacks.request(customer.id)}\n/>"
   },
   {
@@ -28,8 +28,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<vg-human-handoff id=\"hh-joined\" status=\"joined\" kept=\"14\"></vg-human-handoff>\n<script type=\"module\">\n  const handoff = document.getElementById('hh-joined');\n  handoff.person = { name: 'Inès Martin', role: 'Customer care, deliveries and returns' };\n  handoff.summary = [\n    'Order #4821, a stoneware teapot that arrived cracked',\n    'You already have a refund of 24,90 € on its way',\n  ];\n</script>",
-   "code": "<vg-human-handoff id=\"hh-joined\" status=\"joined\" kept=\"14\"></vg-human-handoff>\n<script type=\"module\">\n  const handoff = document.getElementById('hh-joined');\n  handoff.person = { name: 'Inès Martin', role: 'Customer care, deliveries and returns' };\n  handoff.summary = [\n    'Order #4821, a stoneware teapot that arrived cracked',\n    'You already have a refund of 24,90 € on its way',\n  ];\n</script>",
+   "body": "<vg-human-handoff id=\"hh-joined\" status=\"joined\" kept=\"14\"></vg-human-handoff>\n<script type=\"module\">\n  const handoff = document.getElementById('hh-joined');\n  handoff.person = { name: 'Inès Martin', role: 'Customer care, deliveries and returns' };\n  handoff.summary = [\n    'Order #4821, a desk lamp that arrived cracked',\n    'You already have a refund of 84,00 € on its way',\n  ];\n</script>",
+   "code": "<vg-human-handoff id=\"hh-joined\" status=\"joined\" kept=\"14\"></vg-human-handoff>\n<script type=\"module\">\n  const handoff = document.getElementById('hh-joined');\n  handoff.person = { name: 'Inès Martin', role: 'Customer care, deliveries and returns' };\n  handoff.summary = [\n    'Order #4821, a desk lamp that arrived cracked',\n    'You already have a refund of 84,00 € on its way',\n  ];\n</script>",
    "react": ""
   },
   {

@@ -1,8 +1,8 @@
 <vg-example id="done" title="Refund sent" note="What the customer keeps: the amount, where it goes, an honest arrival estimate, a reference to quote, and how long Undo stays open." stage="phone" card>
   <vg-customer-receipt id="cr"
     heading="Refund sent"
-    amount="24.9"
-    what="For the stoneware teapot in order #4821 that arrived cracked."
+    amount="84"
+    what="For the desk lamp in order #4821 that arrived cracked."
     method="Visa ending 4410"
     arrives="Usually 3 to 5 working days"
     reference="RF-4821-01"></vg-customer-receipt>
@@ -47,8 +47,8 @@ import { VgCustomerReceipt } from "@/components/agent-ux/customer-receipt";
 <vg-example id="interactive" title="Undo, share, save" note="The bare part. vg-undo is cancelable: the host cancels the refund on its server, and the receipt turns to Undone only if the event was not prevented." width="390">
   <vg-customer-receipt id="cr-i"
     heading="Refund sent"
-    amount="24.9"
-    what="For the stoneware teapot in order #4821 that arrived cracked."
+    amount="84"
+    what="For the desk lamp in order #4821 that arrived cracked."
     method="Visa ending 4410"
     arrives="Usually 3 to 5 working days"
     reference="RF-4821-01"></vg-customer-receipt>
@@ -81,8 +81,8 @@ import { VgCustomerReceipt } from "@/components/agent-ux/customer-receipt";
 <vg-example id="undone" title="Undone" note="After Undo the same receipt says that nothing was sent and everything is back as it was; the arrival line goes away." stage="phone">
   <vg-customer-receipt id="cr-undone"
     heading="Refund sent"
-    amount="24.9"
-    what="For the stoneware teapot in order #4821 that arrived cracked."
+    amount="84"
+    what="For the desk lamp in order #4821 that arrived cracked."
     method="Visa ending 4410"
     reference="RF-4821-01"
     status="undone"></vg-customer-receipt>

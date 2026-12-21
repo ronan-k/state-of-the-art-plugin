@@ -23,7 +23,7 @@
     const t = Date.now();
     thread.querySelectorAll('vg-message').forEach((n, i) => { n.at = t - (1 - i) * 30000; });
     const head = 'Here is the refund I would send for **order #4821**. Nothing leaves until you approve it.\n\n';
-    const rest = '| Item | Amount |\n|:--|--:|\n| Arc floor lamp, brass | 79,00 € |\n| Standard delivery | 5,00 € |\n| **Total to refund** | **84,00 €** |\n\nWhen you approve:\n\n1. The 84,00 € goes back to the Visa ending 6411, in 3 to 5 working days\n2. Ticket #9912 is labelled *Damaged item* and closed\n3. The lamp is **not** collected: returns are waived under 100 €\n';
+    const rest = '| Item | Amount |\n|:--|--:|\n| Desk lamp, brass | 79,00 € |\n| Standard delivery | 5,00 € |\n| **Total to refund** | **84,00 €** |\n\nWhen you approve:\n\n1. The 84,00 € goes back to the Visa ending 4410, in 3 to 5 working days\n2. Ticket #9912 is labelled *Damaged item* and closed\n3. The lamp is **not** collected: returns are waived under 100 €\n';
     let abort = null;
     async function play() {
       abort?.abort();
@@ -99,7 +99,7 @@ import { VgPromptInput } from "@/components/agent-ux/prompt-input";
     const answers = {
       email: 'A draft for Camille. It is **not sent**.\n\n> Hello Camille,\n>\n> I am sorry the lamp arrived with a cracked base. You do not need to send it back. I can refund the full 84,00 € to your card, or ship a replacement today. Which do you prefer?\n>\n> Ana, Refund desk\n',
       policy: 'The **damaged-item rule**, the part that applies here:\n\n> An item that arrives damaged is refunded in full or replaced, at the customer\'s choice, when it is reported within 30 days of delivery with a photo.\n\n- [x] Reported within 30 days\n- [x] Photo attached to ticket #9912\n- [ ] Customer\'s choice recorded: **not yet**\n',
-      refund: 'Ready to refund **84,00 €** to the Visa ending 6411 and close ticket #9912 as *Damaged item*. I will ask for your approval before anything is sent.\n',
+      refund: 'Ready to refund **84,00 €** to the Visa ending 4410 and close ticket #9912 as *Damaged item*. I will ask for your approval before anything is sent.\n',
     };
     const pick = (text) => (/polic/i.test(text) ? answers.policy : /email|draft/i.test(text) ? answers.email : answers.refund);
     let abort = null;
@@ -177,7 +177,7 @@ import { VgPromptInput } from "@/components/agent-ux/prompt-input";
       md.text = '';
       md.streaming = true;
       composer.busy = true;
-      const text = 'Refunded **84,00 €** to the Visa ending 6411. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.';
+      const text = 'Refunded **84,00 €** to the Visa ending 4410. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.';
       for await (const d of streamText(text, { chunk: [1, 4], interval: 30, signal: mine.signal })) md.append(d);
       if (abort !== mine) return;
       md.streaming = false;
@@ -210,7 +210,7 @@ import { VgPromptInput } from "@/components/agent-ux/prompt-input";
     const thread = document.getElementById('th-l');
     const ev = document.getElementById('th-l-ev');
     const orders = [
-      ['Camille Durand', 4821, 'Arc floor lamp', '84,00 €', 'damaged item'],
+      ['Camille Durand', 4821, 'Desk lamp, brass', '84,00 €', 'damaged item'],
       ['Ana Ruiz', 4790, 'Linen duvet cover', '119,00 €', 'wrong size'],
       ['Bo Lindqvist', 4802, 'Oak side table', '210,00 €', 'late delivery'],
       ['Cyril Martin', 4815, 'Ceramic vase set', '46,50 €', 'damaged item'],

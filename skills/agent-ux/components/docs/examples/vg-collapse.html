@@ -54,7 +54,7 @@
 <vg-example id="manual" title="The host decides" note="vg-toggle is cancelable. Here the details stay shut while the refund is running: the host prevents the event and says why, then lets it open once the refund is done.">
   <div class="ex-panel ex-medium ex-stack">
     <button type="button" class="ex-btn vg-pressable" aria-controls="det" aria-expanded="false">Show the refund details</button>
-    <p class="ex-prose" id="det-msg">Refund running: 84,00 € to the card ending 4417.</p>
+    <p class="ex-prose" id="det-msg">Refund running: 84,00 € to the card ending 4410.</p>
     <vg-collapse id="det">
       <p class="ex-prose">Refund rf_20931 accepted by the payment gateway at 16:20 after one retry. It reaches Camille Durand’s card in 3 to 5 working days.</p>
     </vg-collapse>
@@ -71,7 +71,7 @@
       if (running && e.detail.open) { e.preventDefault(); msg.textContent = 'Details open once the refund has gone through.'; }
     });
     window.finishRefund = () => { running = false; msg.textContent = 'Refunded 84,00 € to Camille Durand.'; };
-    window.resetRefund = () => { running = true; el.open = false; msg.textContent = 'Refund running: 84,00 € to the card ending 4417.'; };
+    window.resetRefund = () => { running = true; el.open = false; msg.textContent = 'Refund running: 84,00 € to the card ending 4410.'; };
   </script>
   <script type="module" data-nocode>
     document.getElementById('det-done').addEventListener('click', () => window.finishRefund());

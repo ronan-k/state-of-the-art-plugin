@@ -9,7 +9,7 @@
     const ev = document.getElementById('rd-p-ev');
     const reset = () => {
       rec.before = { status: 'Delivered', refund: { amount: '0,00 €', method: '' }, returnRequired: true, internalNote: '' };
-      rec.after = { status: 'Refunded', refund: { amount: '84,00 €', method: 'Visa ··42' }, returnRequired: false, internalNote: 'Damaged in transit. Carrier report CD-2291.' };
+      rec.after = { status: 'Refunded', refund: { amount: '84,00 €', method: 'Visa ··4410' }, returnRequired: false, internalNote: 'Damaged in transit. Carrier report CD-2291.' };
       ev.textContent = 'Accept or reject a field to see the event.';
     };
     for (const name of ['vg-record-accept', 'vg-record-revert']) rec.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify({ paths: e.detail.paths, all: e.detail.all })}`; });
@@ -41,7 +41,7 @@
     };
     const after = {
       ...before, status: 'Refunded', lifetimeValue: 51.6, tags: ['coffee', 'newsletter', 'damaged-item'],
-      notes: 'Prefers email over phone.\nAsked in January for delivery to a pickup point.\nKettle from order #4821 arrived cracked on 14 March; refunded 84,00 € in full, no return requested (carrier damage report CD-2291).',
+      notes: 'Prefers email over phone.\nAsked in January for delivery to a pickup point.\nDesk lamp from order #4821 arrived cracked on 9 December; refunded 84,00 € in full, no return requested (carrier damage report CD-2291).',
       lastRefund: { amount: '84,00 €', date: '2026-03-14' },
     };
     delete after.phone;
@@ -74,7 +74,7 @@
   </div>
   <script type="module">
     const rec = document.getElementById('rd-e');
-    rec.before = { subject: 'Kettle arrived cracked', priority: 'Normal', assignee: 'Inès Morel' };
-    rec.after = { subject: 'Kettle arrived cracked', priority: 'Normal', assignee: 'Inès Morel' };
+    rec.before = { subject: 'Desk lamp arrived cracked', priority: 'Normal', assignee: 'Inès Morel' };
+    rec.after = { subject: 'Desk lamp arrived cracked', priority: 'Normal', assignee: 'Inès Morel' };
   </script>
 </vg-example>
