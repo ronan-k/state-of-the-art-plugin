@@ -3,7 +3,7 @@ name: parallel-agents
 description: "Use when several coding agents work at the same time on one product or repository (for example console, mobile app, server and demo moving in parallel), or when deciding whether to: picking subagents vs separate sessions vs a scripted fan-out vs agent teams vs one machine per agent, isolating files, ports and databases, splitting ownership so agents never edit the same files, writing the shared interface contract (API, types, events) before they start, merge order, steering, and the cost of a multi-agent run. Use it when parallel agents overwrite each other, fight over a dev server or database, drift apart on an interface, or burn tokens. Not for agents inside your product and whether that feature needs several (agent-patterns), how to write a safe migration (database-migrations), the builder/evaluator split and its done-contract (agent-harness) nor for day-to-day basics and cost habits with one agent (claude-code-fundamentals)."
 ---
 
-Version 0.4 · Updated 2026-12-19 · Status: active · Next review: 2027-03-19
+Version 0.5 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
 
 # Running agents in parallel
 
@@ -67,11 +67,29 @@ Small, single-purpose diffs land faster and conflict less.
 
 ## 8. Dispatching independent tasks
 
-When two or more tasks share no state and no files (separate failing tests in different subsystems, separate research questions, separate modules), give each to its own agent at once instead of doing them in sequence. Each brief is self-contained: the goal, the exact files and scope, what was already ruled out, the constraints, and the shape of the answer to return. Agents do not see each other or the conversation. When they return, read each result (a summary is a claim, not evidence), check for overlapping edits, and run the full checks once on the combined result. Do not parallelise tasks that touch the same files or depend on each other's output: the merge costs more than the time saved.
+When two or more tasks share no state and no files (separate failing tests in different subsystems, separate research questions, separate modules), give each to its own agent at once instead of doing them in sequence. It also keeps your own context free for coordination.
+
+- **Check independence before fanning out.** Ask whether fixing one could fix or change another, and whether you already know what is broken. Failures that may share a cause, or a problem you cannot yet name, go to one investigator first (`debug`); fan out once triage shows separate domains, one agent per domain.
+- **Independent but sharing a resource** (the same files, one database, one dev server): run them in sequence or isolate them (section 2). The merge costs more than the time saved.
+- **Brief each agent as if it knew nothing**, because it sees neither the conversation nor the other agents: the goal, the exact files and scope, the evidence pasted as is (error text, test names), what was already ruled out, what it must not change, and the shape of the answer to return. Name the cheap fix you will not accept (raising a timeout instead of finding the race). "Fix the tests" loses an agent; one file and three named failures does not.
+- **Launch them in the same turn.** Dispatches sent one turn at a time run one after the other.
+- **Integrate deliberately.** Read each result (a summary is a claim, not evidence), check for overlapping edits, run the full checks once on the combined result, then spot-check a sample: agents given similar briefs tend to repeat the same mistake, and a green suite does not show it.
+
+Tasks taken one after the other from a plan, with a review between them, are a different mode: see `execute-plan` and its `references/per-task-agents.md`.
 
 ## 9. Worktrees for isolation
 
-One git worktree per agent or per piece of fresh work gives each its own branch and working directory on the same repository: no stepping on uncommitted changes, no switching branches under another agent. Create it from the right base (the default branch for new work, the PR branch for follow-ups), keep it out of version control (a dedicated folder ignored by git), install dependencies and confirm a green baseline inside it before starting, and remove it after the branch is merged or discarded. The stash is shared across worktrees: set work aside with a commit, not a bare stash.
+One git worktree per agent or per piece of fresh work gives each its own branch and working directory on the same repository: no stepping on uncommitted changes, no switching branches under another agent. The order matters more than the commands (which are in `references/worktree-setup.md`):
+
+1. **Look before creating.** Many harnesses already start a session in a linked worktree. If you are in one, work there: a worktree made from a worktree lands in the wrong place and the harness cannot see or clean it. A submodule looks the same to a naive check, so tell them apart.
+2. **In a normal checkout, ask** before creating one, unless the owner already stated a preference.
+3. **Use the harness's own worktree mechanism when it has one** (a tool, a command, a launch flag). It places, tracks and removes the worktree. A plain `git worktree add` behind its back leaves state it cannot manage; keep that for when nothing native exists.
+4. **Choose the base by intent.** New work: a new, meaningfully named branch from the freshly fetched default branch. Follow-up on a branch or PR: attach to that ref, on a local named branch so commits can go back to the PR. Git allows a branch in one worktree only; if it is already checked out somewhere, work there instead of forcing a second copy.
+5. **Keep it out of version control.** Use the folder the owner named, else the one the project already uses, else a hidden folder at the repository root, and confirm git ignores it before creating anything: an unignored folder puts a whole tree in the next commit.
+6. **Start from a known state.** Install dependencies and run the tests inside it. A red baseline makes every later failure ambiguous: report it and let the owner decide whether to go on.
+7. **If creation is refused** (sandbox, permissions), the isolation that was asked for does not exist. Say so and ask whether to work in the current checkout or stop; do not slide into the main checkout or try other paths unasked.
+
+The stash is shared across worktrees: set work aside with a commit, not a bare stash. Removing a worktree once its branch is merged, kept or discarded belongs to `commit-and-pr` (`references/finishing-a-branch.md`).
 
 ## Success criterion
 No two agents ever edit the same file, each has its own ports and database, the contract was on main before any agent started, every merge was followed by a green full-suite run, and each agent handed back checkable evidence.
@@ -81,4 +99,6 @@ No two agents ever edit the same file, each has its own ports and database, the 
 - Agents inside your product: see `agent-patterns`.
 - Basics of working with one agent, including context and cost habits: see `claude-code-fundamentals`.
 - Safe schema changes while several branches are live: see `database-migrations`.
+- One fresh agent per plan task in sequence, with briefs, reports and a review gate: see `execute-plan`.
+- Integrating a finished branch and cleaning up its worktree: see `commit-and-pr`.
 
