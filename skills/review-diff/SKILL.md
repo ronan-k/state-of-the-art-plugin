@@ -3,7 +3,7 @@ name: review-diff
 description: "Use when a diff, branch or pull request must be reviewed before it lands (your own work before a PR, a teammate's or an agent's PR, or when a shipping step needs a review record): scope the review to the change, read it through risk lenses (correctness, regressions, tests, security, data, performance, standards), verify each finding before reporting, rank by severity with a concrete failure scenario, and optionally apply the fixes. Not for deciding who must review which change (review-policy), answering comments already left on a PR (address-review-feedback), challenging a document or plan (challenge-audit) nor a full security baseline of the app (web-app-security)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
 
 # Review a diff: few findings, each one real
 
@@ -73,6 +73,7 @@ For blocking findings on high-stakes changes, have a fresh reader try to refute 
 - Say what you did not review (generated files, untracked files, a lens skipped, a reviewer that failed, time that ran out) and what you could not verify. Never fill a gap with a guess.
 - Say what is solid only when you can be specific; accurate praise makes the rest easier to trust.
 - No findings is a valid result; do not invent some to look thorough.
+- Match the length the person asked for. Asked for a quick verdict or "no essay", send the verdict, the blocking findings with their fix in a line or two each, and the action list; say that the rest (evidence, what was not reviewed, minor and pre-existing items) is available, and keep it out unless it changes the verdict. A long report under time pressure hides the two lines that matter.
 
 ## 5. Applying fixes
 

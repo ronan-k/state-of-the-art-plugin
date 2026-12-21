@@ -20,6 +20,19 @@ For each `to verify` skill, read its source material in full, including referenc
 ### P1. Evals with and without each skill (rule 6.6)
 Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-plan, test-first, then the rest of the new skills, then the existing skills with the oldest evidence. For each: 2-3 realistic cases in `evals/<case>/` (same format as existing cases, `tags: [skill-eval]`), including one with pressure and one near-miss that must not trigger. Run each case in a fresh subagent without the skill and with it, grade the assertions, record results in `evals/RESULTS.md` of the skill. Status `active` only when with-skill beats baseline; otherwise rewrite the weak part and rerun (max 3 iterations per skill, then log it as open).
 
+**Status 2026-12-21 (round 1, one run per arm, blind grader per case):**
+
+| Skill | With | Baseline | State |
+|---|---|---|---|
+| `lfg` | 21/22 | 17/22 | active (0.3) |
+| `plan` | 23/23 | 19/23 | active (0.3) |
+| `debug` | 12/14 | 12/14 | to verify (0.3); pressure case invalid in both arms (runner refused shell commands after the fixture was read), rerun it; iteration 1 of 3 done |
+| `review-diff` | 22/22 | 21/22 | to verify (0.3); cases too easy for the base model, harden them; iteration 1 of 3 done |
+| `verify-before-done` | 21/21 | 20/21 | to verify (0.2); cases too easy, harden them; iteration 1 of 3 done |
+| `brainstorm`, `execute-plan`, `test-first` | | | cases written and committed, not run |
+
+Next in order: run `brainstorm`, `execute-plan`, `test-first`; write harder cases for `debug`, `review-diff`, `verify-before-done` (each RESULTS.md says what to target) and rerun with two repeats per arm; then the rest of the new skills. How the runs are done is in `docs/autonomous-log.md` (eval method note).
+
 ### P2. Trigger and MECE audit
 For each skill, a set of 5 phrasings that should trigger it and 3 that should not (taken from neighbours). Check by reading all descriptions as a router would; fix any phrasing that two descriptions both claim. Verify every "Out of scope" pointer names a skill that exists.
 

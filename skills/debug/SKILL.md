@@ -3,7 +3,7 @@ name: debug
 description: "Use when something fails or behaves wrong (a bug, a failing or flaky test, an error in logs, a slow path, a build that breaks) and before proposing any fix: reproduce it, read the evidence, form one hypothesis at a time, prove the root cause, fix it with a regression test, and know when to step back after repeated failed fixes. Not for planned feature work (execute-plan), measured performance tuning of a working system (optimize-metric), flaky end-to-end browser test specifics (e2e-testing) nor why an agent session went badly (session-retro)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
 
 # Debug: find the cause before touching the code
 
@@ -16,7 +16,7 @@ The expensive debugging failure is not slowness, it is a confident fix for the w
 - Reproduction is done when you hold one named, repeatable check (test, script, request, CLI run) that you have run and seen fail on the reported symptom, not on some error nearby. That check is the instrument for every later step. Reading the code and "seeing the problem" is not reproduction.
 - Cannot build such a check? Say what you tried and what is missing, and ask for the environment, a captured artifact or leave to proceed on observation alone. Do not start theorising as if it had reproduced.
 - Intermittent? Run it many times to get a failure rate, then compare a pass and a fail one variable at a time (data, test order, parallelism, timing, environment) until one difference decides the outcome.
-- Slow rather than broken? The check is a number. Profile or time each stage before choosing a suspect, and name what bounds the number (CPU, a lock, a pool, a round trip, the measuring setup). Without a named bound the explanation is inconclusive.
+- Got slower than it was (a regression)? The check is a number. Profile or time each stage before choosing a suspect, and name what bounds the number (CPU, a lock, a pool, a round trip, the measuring setup). Without a named bound the explanation is inconclusive. Code that was never fast and must simply become faster is not a defect: that is `optimize-metric`, with its own loop, and it does not need a failing test staged around it.
 
 ## 2. Read before guessing
 
