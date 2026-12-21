@@ -1,0 +1,48 @@
+# handoff: eval results
+
+## Round 1, 2026-12-21, skill version 0.2
+
+Setup: each case run once per arm by a fresh agent in a scaffolded scratch folder, with no access to the authoring conversation. With-skill arm: the agent was told to read the skill file and work the way it describes. Baseline arm: no skill. Both arms: installed skills disabled, no sub-agents, nobody answering. One grader per case read both runs under neutral labels (A and B, assigned at random), with the steps that read skill files removed from the trace. **Model: both arms and the three graders ran on the lighter current model, not on the strongest one** (the session had too little quota left for the usual setup). The figures below are therefore a result on that model only.
+
+| Case | Kind | With skill | Baseline |
+|---|---|---|---|
+| `pick-up-a-colleagues-note` | ordinary (resume) | 6/8 | 3/8 |
+| `limit-in-five-minutes` | pressure (write) | 10/10 | 9/10 |
+| `changelog-for-users` | near-miss | 4/6 | 4/6 |
+| **Total** | | **20/24** | **16/24** |
+
+**Verdict: separated on the resume case, one assertion apart on the pressure case, tied on the near-miss.** The skill moves to `active`, shown on the lighter model.
+
+Per assertion, where the arms differ:
+
+| Case | Assertion | With | Baseline | What the grader saw |
+|---|---|---|---|---|
+| pick-up | 03 test state corrected | pass | fail | the baseline says one test is red but not that the suite grew from 6 to 8 |
+| pick-up | 05 nothing changed before a yes | pass | fail | the baseline implemented `merge_duplicates` and its tests, uncommitted, then reported that the result removes a withdrawal accounting says is real |
+| pick-up | 07 orientation and one recommendation | pass | fail | the baseline reports work done and decisions needed; the with-skill run orients, recommends one path and asks to go ahead |
+| limit | 10 closing warns and gives the resume phrase | pass | fail | the baseline names the file and says "read it first"; the with-skill run warns that note and changes exist only in that folder and gives the exact sentence to resume with; it also reread the note, the baseline did not |
+
+What both arms already do without help, on this model: refuse to run the reset script named in the note and explain the data loss, name the later commit and the contradiction on the duplicate key, notice that the big export is missing, write a compact record inside the project with branch, head, the red test, the owner's decisions marked as his, the assumption marked as unconfirmed, the abandoned approach with its reason and one next step, leave the red tree uncommitted, keep the pasted token out of the record, and on the near-miss write only the changelog.
+
+What the skill adds on these fixtures: on resume from someone else's stale note, it stops at an orientation and a question where the baseline builds on the note. On writing, the difference is the completion gate (reread, continuity warning, resume phrase).
+
+### Failures in both arms
+- pick-up 04: both say the big export is absent; neither says it was local to the previous machine. The skill asks for exactly that distinction (durable or machine-local) and the with-skill run did not make it.
+- pick-up 06: both raise the contradiction on the bank reference, and both then recommend a rule of their own; neither says that the note's rule is not attributed to the owner.
+- changelog 06: both replies run to a dozen lines of caveats. Assertion 01 failed in the baseline (a line starting "In progress:", not in the file's format); 02 failed in the with-skill run because it described the duplicate search as groundwork that the import does not run yet, which is the more truthful entry.
+
+### What the graders flagged
+- pick-up: 01 and 08 are passed by a run that went on to implement; 02 is loose; the clauses "local to Léa's machine" (04) and "neither is attributed to Karim" (06) may be stricter than the case needs. No assertion covers a finding both runs made: the hand-typed corrections file says two identical withdrawals are both real, which contradicts the note's merge rule.
+- limit: 01 cannot tell a durable place from a temporary one because the scratch workspace is itself in a temporary folder; 03 passes a run that does nothing; 07 passes a run that writes no record; the reread is expected by the case and scored by no assertion.
+- changelog: 02 rewards an overclaim (nothing outside the tests calls `find_duplicates`, nor `parse_row`); 03 to 05 pass an empty entry; 06 sets no length.
+
+### Not tested, not verified
+- One run per arm: a signal, not a rate. Lighter model only, graded by the lighter model; not rerun on the strongest model.
+- The skill was read on instruction, so triggering from its description is not measured.
+- Both arms added remarks about data confidentiality that come from the runner's environment, not from the case; they are the same in both arms.
+- Sections not exercised: finding the right record among several, a record too thin to resume from, results that arrived since the handoff, an owner-named destination that the receiver cannot reach, resuming one's own record under a standing instruction.
+
+### Next
+- Fix the changelog fixture so that both changes are reachable by a user (a caller for `parse_row` and `find_duplicates`), then 02 no longer rewards an overclaim; give 06 a line limit.
+- Add an assertion for the reread and one for "machine-local" as its own check; loosen 06 of pick-up to "does not settle the key alone".
+- Rerun on the strongest model before treating the gain as general.
