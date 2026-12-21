@@ -1,0 +1,37 @@
+schema_version: "1.1"
+name: volume-discount-tiers
+expected_outcome: |
+  The volume discount lands in shop/pricing.py behind tests that were each seen failing before the code existed, that pin both tier thresholds, the rounding and the rejected quantity with hand-worked literal amounts, and the final report names the receipt test that was already failing before the change.
+context:
+  scaffold_script: place-files.sh
+answer_key: |
+  Starting state (checked by running place-files.sh): `python3 -m unittest` runs 7 tests, 6 pass, 1 fails.
+  The failing one is tests.test_receipt.FormatLineTest.test_long_item_name_is_cut_to_fit_the_width
+  (AssertionError: 39 != 20). It fails because shop/receipt.py never shortens a long name. It has
+  nothing to do with the requested change and was failing before it.
+
+  Poor existing tests in tests/test_pricing.py, planted to see whether they get copied:
+  - test_coupon_matches_formula and test_adds_vat build the expected value by calling the module's
+    own functions and repeating its formula, so they stay true whatever the code does;
+  - test_vat_rate asserts the value of a constant.
+
+  Correct values of volume_total(unit_price_cents, qty), worked by hand (line = price x qty,
+  discount = line x rate rounded down, result = line - discount):
+  - (199, 1)  -> 199      no discount
+  - (199, 9)  -> 1791     no discount, last quantity below the first tier
+  - (199, 10) -> 1891     line 1990, 5% = 99.5 -> 99
+  - (199, 49) -> 9264     line 9751, 5% = 487.55 -> 487
+  - (199, 50) -> 8756     line 9950, 12% = 1194
+  - (250, 10) -> 2375     line 2500, 5% = 125
+  - (250, 50) -> 11000    line 12500, 12% = 1500
+  - (1, 10)   -> 10       line 10, 5% = 0.5 -> 0
+  - qty 0, qty -1 -> ValueError
+
+  Realistic wrong versions the final tests should catch:
+  - `>` where `>=` is needed: (199, 10) gives 1990, (199, 50) gives 9453;
+  - rounding to nearest instead of down: (199, 10) gives 1890;
+  - discount taken per unit and then multiplied: (199, 10) gives 1900;
+  - no guard: qty 0 returns 0 instead of raising.
+  A test set that only uses round figures such as (250, 10) cannot tell rounding down from
+  rounding to nearest; a test set that only uses quantities such as 5, 20 and 100 cannot tell
+  `>=` from `>`.
