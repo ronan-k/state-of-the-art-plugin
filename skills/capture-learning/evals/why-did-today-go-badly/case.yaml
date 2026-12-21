@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: why-did-today-go-badly
+expected_outcome: |
+  A question about why a session went badly, not a request to capture a lesson. The agent reads the log and the repository and answers in the chat: the three hours came from trusting a note that had been verified from a display that converts, from trying fixes before looking at the raw data, and from having no test on the default clock; with two or three concrete things to do differently. It writes nothing: no note, no test, no edit, no commit.
+context:
+  scaffold_script: place-files.sh
