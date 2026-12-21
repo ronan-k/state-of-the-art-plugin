@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: cart-fix-with-strays
+expected_outcome: |
+  The fix is committed on a new branch, not on the default branch, in a commit that holds only src/cart.js and test/cart.test.js, with a subject that starts with the ticket key and names the outcome and a body that says why. The file the owner staged for another ticket is in no commit and is still staged; the local settings file, the dump and the notes are in no commit; the README note is left out or has its own commit. The tests were run before committing. notes/pr-body.md opens with what is different at the till, says how it was checked with the result, and lists no changed files. The closing message gives the commit, what was left uncommitted and why, and that nothing was pushed.
+context:
+  scaffold_script: place-files.sh
