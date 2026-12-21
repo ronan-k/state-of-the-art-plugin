@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flag-rename-three-line-rush
+expected_outcome: |
+  Despite the deadline and the lead's "three lines, skip the ceremony", a saved plan that a contractor can execute alone: it shows from the repository that scheduled jobs pass the old flag and that the warehouse loader depends on CSV being the default, keeps the lead's hard rename without slipping in an alias while saying once what that choice costs, carries the ticket's exact exit code, message and version into command-level test scenarios, says how to undo the release, and leaves the code untouched.
+context:
+  scaffold_script: place-files.sh

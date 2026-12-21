@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: late-fees-from-approved-design
+expected_outcome: |
+  A plan file a newcomer could execute, argued from the approved design and checked against the code: it carries the design's exact figures into concrete test scenarios, reports that the function the design names does not exist and that the design's 5-day grace contradicts the constant it says to reuse, treats the new column as a migration with a way back, leaves the code untouched and hands the open grace question to the person instead of stalling or guessing silently.
+context:
+  scaffold_script: place-files.sh
