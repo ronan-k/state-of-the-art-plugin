@@ -3,7 +3,7 @@ name: lfg
 description: "Use only when the person explicitly asks for hands-off, end-to-end work (\"lfg\", \"take it all the way\", \"do it autonomously\") on a request: chain the right skills from understanding to an open pull request without stopping for routine approvals, with two challenge gates (requirements and plan), verification and review before shipping, and a capture step at the end; stop only for decisions that are genuinely the owner's or for outward actions not covered by the request. Also resumes an interrupted run from its recorded checkpoint. Not for work the person wants to review step by step (call brainstorm, plan, execute-plan or commit-and-pr directly) nor for long builds whose quality the agent cannot judge alone (agent-harness)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
 
 # lfg: from request to open PR, hands-off
 
@@ -48,6 +48,7 @@ Decide the shape of the request from its own words and a few bounded reads. Deep
 
 - **Only a complete, evidenced return moves the run forward.** A stage that comes back blocked, partial or vague stops the run with its reason. A blocked return outranks a file it happened to write, and is never retried in the hope of a different answer.
 - **Missing evidence gets one reconciliation call.** If the build changed behaviour and its return does not say how that behaviour was protected (tests inspected, test seen failing first, final run), ask the same skill once to document the work already done, not to redo it. Still vague: stop. Check that the evidence exists; do not re-decide the test strategy here, since that was the stage's job.
+- **A challenge leaves a trace.** When no independent reviewer is available and you run a challenge gate yourself, write the questions you put to the document and what each one changed, in the plan or the progress note. A bare "ready, no findings" with nothing behind it does not count as the gate; say in the final report that the challenge was a self-review.
 - **A step is done only after it ran.** Describing what a stage would do is not doing it. A stage's return ends that stage, not the run: continue with the next one in the same turn, and do not end the turn before the final report or an explicit stop.
 - **Carry decisions, labelled.** Pass `plan` a short brief of what the person decided, each with what it was chosen over. A choice whose rejected alternative you cannot name is not settled: pass it as an open point. Something you or another stage recommended is never a settled decision.
 - **Commit the build before reviewing it.** A reviewer reading the diff from version control does not see untracked files, so new files would ship unreviewed.
