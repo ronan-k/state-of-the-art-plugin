@@ -1,7 +1,7 @@
 # States
 
 Every state a screen can be in besides the happy path, and the feedback that goes with it.
-`import '../states/index.js'` registers every element. Live examples: `docs/states.html`.
+`import '../states/index.js'` registers every element. Live examples: `docs/index.html?lib=states` (one page per part, `docs/c.html?c=<tag>`).
 
 Rules the library holds itself to:
 
@@ -22,7 +22,7 @@ Rules the library holds itself to:
 | `clock.js` | `realClock`, `fakeClock()`: the injectable clock all of the above take. |
 | `_icons.js` | Extra glyphs (`offline`, `online`, `slow`, `filter`) and the four empty-state drawings. |
 | `_util.js` | `deepActive()`, `toMs()`. |
-| `_selftest.js` | Browser smoke test, run by `docs/states.html?selftest=1` (results in the console). |
+| `_selftest.js`, `_selftest.html` | Browser smoke test and its fixture page: open `states/_selftest.html` (results listed on the page and in the console). |
 
 ## `createAsync({ load, isEmpty, isPartial, delay, minVisible, clock })`
 

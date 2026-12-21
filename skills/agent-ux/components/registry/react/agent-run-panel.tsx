@@ -1,7 +1,7 @@
 "use client";
 // Block: the operator side of one agent run, in the order the user decides things:
 // plan before work, a gate before the costly step, controls while it runs, receipts with undo after.
-// UNTESTED in a React app (see registry/README.md). Pass your own state in; nothing here calls a server.
+// Tested with Next.js 16 and React 19 only (see registry/README.md). Pass your own state in; nothing here calls a server.
 import { VgPlan, type VgPlanData } from "./plan";
 import { VgApproval, type VgApprovalData } from "./approval";
 import { VgRunControls, type VgRunStatus } from "./run-controls";

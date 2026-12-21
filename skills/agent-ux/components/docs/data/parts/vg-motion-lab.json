@@ -1,0 +1,99 @@
+{
+ "tag": "vg-motion-lab",
+ "name": "Motion lab",
+ "d": "A review tool for docs and development",
+ "lib": "motion",
+ "code": "MO·02",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Every curve, plotted and played",
+   "note": "Plots the spring presets and the token easings, plays the selected one on a ball, and reads out how long it takes at the current page speed. Speed and Reduced motion are page-wide switches: they change every motion example on the page.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-motion-lab id=\"lab\" curve=\"snappy\"></vg-motion-lab>\n<p class=\"ex-ev ex-pad\" id=\"lab-ev\" data-nocode data-nocard>Pick a curve to see the event.</p>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('lab-ev');\n  document.getElementById('lab').addEventListener('vg-curve-change', (e) => { ev.textContent = `vg-curve-change ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-motion-lab id=\"lab\" curve=\"snappy\"></vg-motion-lab>",
+   "react": ""
+  },
+  {
+   "id": "gentle",
+   "title": "The list curve",
+   "note": "Gentle is critically damped: no overshoot, settled in 308 ms. It is what list items use when they change place. Play runs it again.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-motion-lab id=\"lab\" curve=\"gentle\"></vg-motion-lab>\n<div class=\"ex-pad\" data-nocode>\n  <div class=\"ex-bar\"><button type=\"button\" id=\"lab-play\">Play</button></div>\n</div>\n<script type=\"module\" data-nocode>\n  document.getElementById('lab-play').addEventListener('click', () => document.getElementById('lab').play());\n</script>",
+   "code": "<vg-motion-lab id=\"lab\" curve=\"gentle\"></vg-motion-lab>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "flush"
+ },
+ "registry": "",
+ "file": "motion/motion-lab.js",
+ "module": "motion/index.js",
+ "props": [
+  {
+   "name": "curve",
+   "attr": "curve",
+   "type": "String",
+   "default": "'snappy'",
+   "reflect": true,
+   "doc": "Which curve is plotted: snappy | gentle | firm | playful | ease-out | ease-in-out"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-curve-change",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "motion/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Docs and development tool.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>curve</code></td><td>String</td><td><code>snappy</code></td><td><code>snappy</code>, <code>gentle</code>, <code>firm</code>, <code>playful</code> (shown as &quot;Overshoot&quot;, the brand knob), <code>ease-out</code>, <code>ease-in-out</code>. Reflected</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-curve-change</code></td><td><code>{ curve }</code></td><td>A curve was picked</td></tr><tr><td><code>vg-motion-settings</code></td><td><code>{ speed, reduced }</code></td><td>On <code>:root</code>, from <code>setMotionSpeed</code> / <code>setReducedMotion</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Method: <code>play()</code>. Keyboard: the curves and the speeds are native radio groups (Tab to the group, arrow keys to choose); &quot;Reduced motion&quot; is a native checkbox (Space); Play is a button. The two page switches are global: speed overrides the duration tokens on <code>:root</code>, &quot;Reduced motion&quot; sets <code>data-reduce-motion</code> on <code>:root</code>. When the system already asks for reduced motion the checkbox is checked and disabled.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "motion/_util.js",
+  "motion/motion-lab.js",
+  "motion/spring.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-collapse",
+ "next": "vg-number"
+}

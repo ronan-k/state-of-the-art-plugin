@@ -1,0 +1,27 @@
+{
+ "id": "not-sure",
+ "tag": "not-sure",
+ "name": "Not sure",
+ "d": "When a request could mean more than one thing, the assistant says what it understood and lets the customer choose, or ask for a person.",
+ "examples": [
+  {
+   "id": "screen",
+   "title": "Not sure",
+   "note": "When a request could mean more than one thing, the assistant says what it understood and lets the customer choose, or ask for a person.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [
+    "../client/index.js"
+   ],
+   "body": "<vg-app-bar brand=\"fern\" back></vg-app-bar>\n<vg-not-sure id=\"unsure\"\n  heading=\"Which would help most?\"\n  heard=\"The balm jar came cracked, can you sort the whole box out?\"\n  understood=\"Your night balm arrived broken. “The whole box” could mean one of these:\"></vg-not-sure>\n<script type=\"module\">\n  const unsure = document.getElementById('unsure');\n  unsure.options = [\n    { id: 'balm', title: 'Send a new night balm', detail: 'Free, posted this week', icon: 'refresh' },\n    { id: 'refund', title: 'Refund the box, €24', detail: 'Back on your card, keep the teas', icon: 'coin' },\n    { id: 'box', title: 'Send the whole box again', detail: 'Teas and balm, posted this week', icon: 'box' },\n  ];\n  unsure.addEventListener('vg-choose', (e) => console.info('the customer chose', e.detail));\n</script>\n<script type=\"module\" data-nocode>\n  // The preview frame can dress the phone in another brand: the app bar follows it.\n  const worn = document.querySelector('vg-phone')?.getAttribute('brand');\n  if (worn) document.querySelector('vg-app-bar').brand = worn;\n</script>",
+   "code": "<vg-app-bar brand=\"fern\" back></vg-app-bar>\n<vg-not-sure id=\"unsure\"\n  heading=\"Which would help most?\"\n  heard=\"The balm jar came cracked, can you sort the whole box out?\"\n  understood=\"Your night balm arrived broken. “The whole box” could mean one of these:\"></vg-not-sure>\n<script type=\"module\">\n  const unsure = document.getElementById('unsure');\n  unsure.options = [\n    { id: 'balm', title: 'Send a new night balm', detail: 'Free, posted this week', icon: 'refresh' },\n    { id: 'refund', title: 'Refund the box, €24', detail: 'Back on your card, keep the teas', icon: 'coin' },\n    { id: 'box', title: 'Send the whole box again', detail: 'Teas and balm, posted this week', icon: 'box' },\n  ];\n  unsure.addEventListener('vg-choose', (e) => console.info('the customer chose', e.detail));\n</script>",
+   "react": ""
+  }
+ ],
+ "parts": [
+  "vg-app-bar",
+  "vg-not-sure"
+ ]
+}

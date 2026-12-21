@@ -1,0 +1,113 @@
+{
+ "tag": "vg-state-switcher",
+ "name": "State switcher",
+ "d": "A development aid",
+ "lib": "states",
+ "code": "ST·09",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Force every state",
+   "note": "A development aid: wrap a vg-async and force each of its states, so none ships unseen. The states attribute chooses which are offered; it is a radio group, one tab stop.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-state-switcher id=\"sw\" states='[\"ready\",\"loading\",\"empty\",\"error\"]' value=\"ready\" label=\"Customer record\">\n  <div class=\"ex-panel ex-medium\">\n    <vg-async label=\"customer details\" state=\"ready\">\n      <vg-skeleton slot=\"loading\" variant=\"text\" lines=\"5\"></vg-skeleton>\n      <vg-empty slot=\"empty\" variant=\"no-access\" heading=\"Customer details are restricted\" message=\"Only the Billing team can see who placed order #4821. Ask Priya Raman for access.\"></vg-empty>\n      <vg-error slot=\"error\" variant=\"inline\" heading=\"Couldn’t load this customer.\" message=\"The order is still shown below.\"></vg-error>\n      <div slot=\"ready\" class=\"ex-stack\">\n        <p><strong>Camille Durand</strong> · camille.durand@example.com</p>\n        <p>Customer since March 2021 · 14 orders · 2 refunded, 129,50 € in all</p>\n        <p>Open now: order #4821, 84,00 €, damaged on arrival</p>\n      </div>\n    </vg-async>\n  </div>\n</vg-state-switcher>\n<p class=\"ex-ev\" id=\"sw-ev\" data-nocode data-nocard>Choose a state to see the event.</p>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('sw-ev');\n  document.getElementById('sw').addEventListener('vg-force-state', (e) => { ev.textContent = `vg-force-state { state: \"${e.detail.state}\" }`; });\n</script>",
+   "code": "<vg-state-switcher id=\"sw\" states='[\"ready\",\"loading\",\"empty\",\"error\"]' value=\"ready\" label=\"Customer record\">\n  <div class=\"ex-panel ex-medium\">\n    <vg-async label=\"customer details\" state=\"ready\">\n      <vg-skeleton slot=\"loading\" variant=\"text\" lines=\"5\"></vg-skeleton>\n      <vg-empty slot=\"empty\" variant=\"no-access\" heading=\"Customer details are restricted\" message=\"Only the Billing team can see who placed order #4821. Ask Priya Raman for access.\"></vg-empty>\n      <vg-error slot=\"error\" variant=\"inline\" heading=\"Couldn’t load this customer.\" message=\"The order is still shown below.\"></vg-error>\n      <div slot=\"ready\" class=\"ex-stack\">\n        <p><strong>Camille Durand</strong> · camille.durand@example.com</p>\n        <p>Customer since March 2021 · 14 orders · 2 refunded, 129,50 € in all</p>\n        <p>Open now: order #4821, 84,00 €, damaged on arrival</p>\n      </div>\n    </vg-async>\n  </div>\n</vg-state-switcher>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long and slow, handled by the host",
+   "note": "The switcher cannot fake long content or a slow network on its own: it emits vg-force-state and the host swaps in worst-case data or delays the request.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-state-switcher id=\"sw\" states='[\"live\",\"long\",\"slow\",\"error\"]'>\n  <div class=\"ex-panel ex-medium\">\n    <vg-async id=\"as\" label=\"customer details\">\n      <vg-skeleton slot=\"loading\" variant=\"text\" lines=\"3\"></vg-skeleton>\n      <div slot=\"ready\" class=\"ex-stack\" id=\"as-body\"></div>\n    </vg-async>\n  </div>\n</vg-state-switcher>\n<script type=\"module\">\n  const NORMAL = ['Camille Durand · camille.durand@example.com', 'Open now: order #4821, 84,00 €'];\n  const LONG = ['Maximiliane-Friederike von Hohenlohe-Waldenburg-Schillingsfürst · maximiliane.friederike@schillingsfuerst-familienstiftung.example', 'Open now: order #99100221, 1 284 950,50 €, arrived late, then the replacement arrived damaged, then the second replacement was the wrong size'];\n  let rows = NORMAL, latency = 400;\n  const as = document.getElementById('as');\n  as.addEventListener('vg-async-settled', (e) => {\n    if (e.detail.status === 'ready') document.getElementById('as-body').replaceChildren(...e.detail.data.map((t) => Object.assign(document.createElement('p'), { textContent: t, style: 'margin: 0' })));\n  });\n  as.load = async () => { await new Promise((r) => setTimeout(r, latency)); return rows; };\n  document.getElementById('sw').addEventListener('vg-force-state', (e) => {\n    rows = e.detail.state === 'long' ? LONG : NORMAL;\n    latency = e.detail.state === 'slow' ? 3000 : 400;\n    if (['live', 'long', 'slow'].includes(e.detail.state)) as.run();\n  });\n</script>",
+   "code": "<vg-state-switcher id=\"sw\" states='[\"live\",\"long\",\"slow\",\"error\"]'>\n  <div class=\"ex-panel ex-medium\">\n    <vg-async id=\"as\" label=\"customer details\">\n      <vg-skeleton slot=\"loading\" variant=\"text\" lines=\"3\"></vg-skeleton>\n      <div slot=\"ready\" class=\"ex-stack\" id=\"as-body\"></div>\n    </vg-async>\n  </div>\n</vg-state-switcher>\n<script type=\"module\">\n  const NORMAL = ['Camille Durand · camille.durand@example.com', 'Open now: order #4821, 84,00 €'];\n  const LONG = ['Maximiliane-Friederike von Hohenlohe-Waldenburg-Schillingsfürst · maximiliane.friederike@schillingsfuerst-familienstiftung.example', 'Open now: order #99100221, 1 284 950,50 €, arrived late, then the replacement arrived damaged, then the second replacement was the wrong size'];\n  let rows = NORMAL, latency = 400;\n  const as = document.getElementById('as');\n  as.addEventListener('vg-async-settled', (e) => {\n    if (e.detail.status === 'ready') document.getElementById('as-body').replaceChildren(...e.detail.data.map((t) => Object.assign(document.createElement('p'), { textContent: t, style: 'margin: 0' })));\n  });\n  as.load = async () => { await new Promise((r) => setTimeout(r, latency)); return rows; };\n  document.getElementById('sw').addEventListener('vg-force-state', (e) => {\n    rows = e.detail.state === 'long' ? LONG : NORMAL;\n    latency = e.detail.state === 'slow' ? 3000 : 400;\n    if (['live', 'long', 'slow'].includes(e.detail.state)) as.run();\n  });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "states/state-switcher.js",
+ "module": "states/index.js",
+ "props": [
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "default": "'live'",
+   "reflect": true,
+   "doc": "The selected state: live | loading | empty | error | partial | ready | long | slow"
+  },
+  {
+   "name": "states",
+   "attr": "states",
+   "type": "Array",
+   "default": "() => Object.keys(ALL)",
+   "reflect": false,
+   "doc": "Which states to offer, in order"
+  },
+  {
+   "name": "for",
+   "attr": "for",
+   "type": "String",
+   "reflect": false,
+   "doc": "id of the <vg-async> to drive. Default: the first one inside."
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Preview state'",
+   "reflect": false,
+   "doc": "Toolbar caption"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-force-state",
+   "cancelable": false
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "states/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>value</code></td><td>String</td><td><code>live</code></td><td><code>live</code>, <code>loading</code>, <code>empty</code>, <code>error</code>, <code>partial</code>, <code>ready</code>, <code>long</code>, <code>slow</code>.</td></tr><tr><td><code>states</code></td><td>Array</td><td>all</td><td>Which to offer.</td></tr><tr><td><code>for</code></td><td>String</td><td></td><td>id of the <code>&lt;vg-async&gt;</code>; default: the first one inside.</td></tr><tr><td><code>label</code></td><td>String</td><td><code>Preview state</code></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Sets <code>state</code> on the target for loading, empty, error, partial and ready; clears it for <code>live</code>, <code>long</code>, <code>slow</code>. Event: <code>vg-force-state</code> <code>{ state, target }</code> on user choice: the host handles <code>long</code> (swap in worst-case data) and <code>slow</code> (delay the request). Keyboard: a radio group: one tab stop, arrows move and select, Home and End jump.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "states/state-switcher.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-skeleton",
+ "next": "vg-toaster"
+}

@@ -1,19 +1,13 @@
-// Docs shell: sidebar navigation, theme switch, and <vg-specimen>, which shows a live
+// Shell of docs/themes.html (the last page on the old docs layout): sidebar navigation, theme switch, and <vg-specimen>, which shows a live
 // example next to the exact markup that produced it.
 import { VgElement, define, html, css } from '../core/element.js';
 import { icon } from '../core/icons.js';
 
 const PAGES = [
-  { href: 'index.html', label: 'Overview' },
-  { href: 'agent-live.html', label: 'Agent · live', note: 'plan, approve, watch' },
-  { href: 'agent-after.html', label: 'Agent · after', note: 'receipts, evidence, tasks' },
-  { href: 'chat.html', label: 'Chat', note: 'conversation' },
-  { href: 'genui.html', label: 'GenUI', note: 'agent-driven UI' },
-  { href: 'canvas.html', label: 'Canvas', note: 'artifacts, diffs, suggestions' },
-  { href: 'observe.html', label: 'Observe', note: 'traces, evals, cost' },
-  { href: 'presence.html', label: 'Presence', note: 'voice and state' },
-  { href: 'states.html', label: 'States', note: 'loading, empty, error' },
-  { href: 'motion.html', label: 'Motion', note: 'state changes' },
+  { href: 'index.html', label: 'Parts', note: 'every part, live' },
+  { href: 'blocks.html', label: 'Blocks', note: 'parts composed into screens' },
+  { href: 'choreography.html', label: 'Choreography', note: 'how parts move together' },
+  { href: 'start.html', label: 'Get started', note: 'install, tokens, brands' },
   { href: 'themes.html', label: 'Themes', note: 'brands, type, motion' },
   { href: '../kinetic/stage.html', label: 'Kinetic', note: 'words become action' },
   { href: '../client/gallery.html', label: 'Client', note: 'the customer’s phone' },

@@ -1,0 +1,46 @@
+<vg-example id="idle" title="Starter prompts" note="A list of real buttons, each row as tall as its words need. A detail line says what the prompt will touch; picking one sends its prompt, or its label when it has none." card>
+  <div class="ex-medium">
+    <vg-suggestions id="sg-i" label="Start with"></vg-suggestions>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <p class="ex-ev" id="sg-i-ev">Pick a suggestion to see vg-suggest.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('sg-i');
+    const ev = document.getElementById('sg-i-ev');
+    el.items = [
+      { label: 'Which tickets are waiting on a refund decision?', detail: '7 open, 2 older than a day' },
+      { label: 'Refund order #4821 in full', detail: 'Camille Durand, 84,00 €, damaged item', prompt: 'Refund order #4821 in full and show me what you will send.' },
+      { label: 'Summarise what Camille has written to us this year' },
+      { label: 'Find late deliveries from the Lyon hub since Monday', detail: 'Reads the carrier feed' },
+    ];
+    el.addEventListener('vg-suggest', (e) => { ev.textContent = `vg-suggest ${JSON.stringify({ index: e.detail.index, prompt: e.detail.prompt })}`; });
+  </script>
+</vg-example>
+
+<vg-example id="dense" title="Follow-ups under an answer" note="The dense form sits under a message: compact rows, plain strings are enough.">
+  <div class="ex-stack-lg ex-medium">
+    <vg-message id="sg-d-m" role="agent" author="Refund agent" actions="" text="Refunded 84,00 € to the Visa ending 6411. Ticket #9912 is closed as Damaged item."></vg-message>
+    <vg-suggestions id="sg-d" dense label="Next" items='["Draft the email to Camille", "Open the carrier claim", "Show the order timeline"]'></vg-suggestions>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <p class="ex-ev" id="sg-d-ev">Pick a follow-up to see vg-suggest.</p>
+  </div>
+  <script type="module">
+    const ev = document.getElementById('sg-d-ev');
+    document.getElementById('sg-d-m').at = Date.now() - 60000;
+    document.getElementById('sg-d').addEventListener('vg-suggest', (e) => { ev.textContent = `vg-suggest ${JSON.stringify({ index: e.detail.index, prompt: e.detail.prompt })}`; });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long prompts" note="A long label wraps instead of being cut, so the reader sees the whole request before sending it." width="420">
+  <vg-suggestions label="Start with" items='[
+    {"label":"Find late deliveries from the Lyon hub since Monday and list the ones that already crossed the 5-day threshold","detail":"Reads the carrier feed and 44 open tickets"},
+    {"label":"Draft a reply to every customer whose damaged-item refund is still waiting on a second approval, in their own language","detail":"9 customers, 4 languages"},
+    {"label":"Compare this week’s refunds with the same week last year"}
+  ]'></vg-suggestions>
+</vg-example>
+
+<vg-example id="empty" title="Nothing to suggest" note="With no items the list says so in one line, never a blank box." width="420">
+  <vg-suggestions label="Next"></vg-suggestions>
+</vg-example>

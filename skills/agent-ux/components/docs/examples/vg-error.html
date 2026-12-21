@@ -1,0 +1,85 @@
+<vg-example id="overview" title="Partly failed, retrying" note="What happened, what is safe, what is not, and what to do. It retries by itself with a visible countdown and backs off after each failure; the fourth try works. Technical details and a reference are one click away." card>
+  <div class="ex-medium">
+    <vg-error id="er" heading="2 of 5 refunds weren’t sent"
+      message="The payments provider stopped answering partway through. No customer was charged twice."
+      saved="3 refunds went out: #4821, #4830, #4839"
+      not-saved="2 are still in your queue: #4848, #4857"
+      auto-retry attempt="1" max-attempts="5" retry-label="Send the 2 again" alt-label="Leave them for later"
+      detail="POST /api/refunds/batch → 504 Gateway Timeout&#10;batch: b_20261218_0931, sent 3/5&#10;idempotency-key: 6f1e9c2a (safe to retry)"
+      reference="REQ-7F3A-19C2"></vg-error>
+    <p id="er-done" class="ex-prose" hidden>Both remaining refunds were sent on the fourth try.</p>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="er-reset">Fail again</button>
+    <p class="ex-ev" id="er-ev">Wait for the countdown, or press Send the 2 again.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('er');
+    el.addEventListener('vg-retry', async () => {
+      el.retrying = true;
+      const ok = await sendRemaining();
+      el.retrying = false;
+      if (ok) { el.hidden = true; document.getElementById('er-done').hidden = false; }
+      else el.attempt++;
+    });
+    // Stand-in for your request: fails until the fourth try.
+    async function sendRemaining() {
+      await new Promise((r) => setTimeout(r, 900));
+      return el.attempt >= 3;
+    }
+  </script>
+  <script type="module" data-nocode>
+    const el = document.getElementById('er');
+    const ev = document.getElementById('er-ev');
+    el.addEventListener('vg-retry', (e) => { ev.textContent = `vg-retry ${JSON.stringify(e.detail)}`; });
+    el.addEventListener('vg-alt', () => { ev.textContent = 'vg-alt'; });
+    document.getElementById('er-reset').addEventListener('click', () => {
+      document.getElementById('er-done').hidden = true;
+      el.hidden = false; el.attempt = 1;
+    });
+  </script>
+  <template data-react>
+import { VgError } from "@/components/agent-ux/error";
+
+<VgError
+  heading="2 of 5 refunds weren’t sent"
+  message="The payments provider stopped answering partway through. No customer was charged twice."
+  saved={`${sent.length} refunds went out: ${sent.join(", ")}`}
+  notSaved={`${left.length} are still in your queue: ${left.join(", ")}`}
+  autoRetry
+  attempt={attempt}
+  maxAttempts={5}
+  retrying={retrying}
+  retryLabel={`Send the ${left.length} again`}
+  reference={requestId}
+  onRetry={() => sendRemaining()}
+/>
+  </template>
+</vg-example>
+
+<vg-example id="inline" title="Under a field" note="The smallest size, for one field or one row: what failed and why, in one line, with its retry.">
+  <div class="ex-narrow ex-stack">
+    <div><p class="ex-label">Refund amount, order #4830</p><p>60,00 €</p></div>
+    <vg-error variant="inline" heading="Not saved." message="Hugo changed this order 2 minutes ago." retry-label="Save again"></vg-error>
+  </div>
+  <template data-react>
+import { VgError } from "@/components/agent-ux/error";
+
+<VgError variant="inline" heading="Not saved." message={conflictMessage} retryLabel="Save again" onRetry={save} />
+  </template>
+</vg-example>
+
+<vg-example id="page" title="Nothing the user can fix" note="The page size, when a whole screen cannot work: what still works, when it should be back, another way forward and a reference.">
+  <div class="ex-panel">
+    <vg-error variant="page" heading="The refund desk can’t reach the payments provider"
+      message="You can still read requests and add notes. Approving and sending refunds is paused until the connection is back, usually within a few minutes."
+      retry-label="Check again" alt-label="See provider status" alt-href="#status" reference="INC-2291"></vg-error>
+  </div>
+</vg-example>
+
+<vg-example id="final" title="Out of tries" note="After the last allowed attempt there is no retry button; the count says so, and the way forward is a person instead of another try.">
+  <div class="ex-medium">
+    <vg-error heading="Couldn’t email Camille Durand" message="The mail gateway refused the message five times. The refund itself went through; only the confirmation email is missing."
+      attempt="5" max-attempts="5" no-retry alt-label="Copy the email and send it yourself" reference="MAIL-55E1"></vg-error>
+  </div>
+</vg-example>

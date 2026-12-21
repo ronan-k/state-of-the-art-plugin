@@ -1,0 +1,129 @@
+{
+ "tag": "vg-rationale",
+ "name": "Rationale",
+ "d": "One short reason, tied to what the user actually said",
+ "lib": "agent",
+ "code": "AG·13",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "high",
+   "title": "Sure, with your words",
+   "note": "A short reason tied to what you said, the quote it rests on, and how sure the agent is, in words and in a three-part mark.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-rationale because=\"you asked to refund damaged items under 100 € without asking\" did=\"refunded order #4821 in full, 84,00 €\"\n  quote=\"If it arrived damaged and it’s under a hundred euros, just refund it. Don’t make them send it back.\" quote-by=\"You, on ticket #9870, 12 December\" confidence=\"high\"></vg-rationale>",
+   "code": "<vg-rationale because=\"you asked to refund damaged items under 100 € without asking\" did=\"refunded order #4821 in full, 84,00 €\"\n  quote=\"If it arrived damaged and it’s under a hundred euros, just refund it. Don’t make them send it back.\" quote-by=\"You, on ticket #9870, 12 December\" confidence=\"high\"></vg-rationale>",
+   "react": ""
+  },
+  {
+   "id": "medium",
+   "title": "Fairly sure, no quote",
+   "note": "Without a quote the reason stands alone. Medium confidence is said plainly, not hidden behind a percentage.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-rationale because=\"Camille prefers email to phone calls\" did=\"drafted an email instead of booking a call back\" confidence=\"medium\"></vg-rationale>",
+   "code": "<vg-rationale because=\"Camille prefers email to phone calls\" did=\"drafted an email instead of booking a call back\" confidence=\"medium\"></vg-rationale>",
+   "react": ""
+  },
+  {
+   "id": "low",
+   "title": "Unsure: check this",
+   "note": "Low confidence asks you to check instead of hiding behind a number. The default slot takes a follow-up action.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-rationale because=\"the photo shows a dented box and I could not see the lamp itself\" did=\"labelled the ticket “Damaged item”\"\n  quote=\"The box was crushed on one corner when it arrived.\" quote-by=\"Camille Durand, ticket #9912\" confidence=\"low\">\n  <a href=\"#ticket-9912\">Open the photos on ticket #9912</a>\n</vg-rationale>",
+   "code": "<vg-rationale because=\"the photo shows a dented box and I could not see the lamp itself\" did=\"labelled the ticket “Damaged item”\"\n  quote=\"The box was crushed on one corner when it arrived.\" quote-by=\"Camille Durand, ticket #9912\" confidence=\"low\">\n  <a href=\"#ticket-9912\">Open the photos on ticket #9912</a>\n</vg-rationale>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "high",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "agent/rationale.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "because",
+   "attr": "because",
+   "type": "String",
+   "reflect": false,
+   "doc": "The cause, read after \"Because\": \"you asked to refund damaged orders under €100\""
+  },
+  {
+   "name": "did",
+   "attr": "did",
+   "type": "String",
+   "reflect": false,
+   "doc": "The action, read after \"I\": \"refunded order #4821 in full\""
+  },
+  {
+   "name": "quote",
+   "attr": "quote",
+   "type": "String",
+   "reflect": false,
+   "doc": "The user's own words this rests on"
+  },
+  {
+   "name": "quoteBy",
+   "attr": "quote-by",
+   "type": "String",
+   "default": "'You said'",
+   "reflect": false,
+   "doc": "Who said it and when: \"You, 14:02\""
+  },
+  {
+   "name": "confidence",
+   "attr": "confidence",
+   "type": "String",
+   "reflect": true,
+   "doc": "high | medium | low. Low asks the user to check."
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "agent/README-live.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>because</code></td><td>String</td><td>The cause, read after &quot;Because&quot;</td></tr><tr><td><code>did</code></td><td>String</td><td>The action, read after &quot;I&quot;</td></tr><tr><td><code>quote</code></td><td>String</td><td>The user's own words it rests on</td></tr><tr><td><code>quote-by</code></td><td>String</td><td>Who said it and when</td></tr><tr><td><code>confidence</code></td><td><code>high</code> | <code>medium</code> | <code>low</code></td><td>Words plus a three-segment mark; low adds &quot;Check this&quot;</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Slot: default, for a follow-up action. No events, not interactive.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_live-util.js",
+  "agent/_tiers.js",
+  "agent/rationale.js",
+  "core/element.js",
+  "core/icons.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-queue",
+ "next": "vg-receipt"
+}

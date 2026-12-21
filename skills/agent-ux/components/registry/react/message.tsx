@@ -1,5 +1,5 @@
 "use client";
-// <vg-message> for React: Chat message. UNTESTED in a React app (see registry/README.md).
+// <vg-message> for React: Chat message. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: chat/message.js. Example:
 //   <VgMessage role="agent" status="streaming" text={partial} onRetry={retry} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

@@ -1,0 +1,184 @@
+{
+ "tag": "vg-approval",
+ "name": "Approval",
+ "d": "One costly action waiting for a yes",
+ "lib": "agent",
+ "code": "AG·01",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "waiting",
+   "title": "Waiting for approval",
+   "note": "One costly action, held until you answer. It says what will be sent, counts down to its expiry, and names who refuses the refund without your yes. Edit opens only the fields the request allows.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-approval id=\"ap\" enforced-by=\"Finance API\" approve-label=\"Approve refund\"></vg-approval>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"ap-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"ap-ev\">Approve, edit or cancel to see the event.</p>\n</div>\n<script type=\"module\">\n  const refund = () => ({\n    id: 'apr_7f3k', title: 'Refund 84,00 € to Camille Durand', tier: 'costly', tool: 'refunds.create',\n    toolLabel: 'Money goes back to the card used for order #4821',\n    consequence: 'Only Finance can reverse a refund.',\n    args: { order: '#4821', amount: 84, reason: 'damaged' },\n    fields: [\n      { name: 'amount', label: 'Amount in euros', type: 'number', min: 0.01, max: 84 },\n      { name: 'reason', label: 'Reason', type: 'select', options: [{ value: 'damaged', label: 'Arrived damaged' }, { value: 'late', label: 'Arrived late' }, { value: 'wrong', label: 'Wrong item' }] },\n    ],\n    expiresAt: Date.now() + 5 * 60000, status: 'pending',\n  });\n  const el = document.getElementById('ap');\n  const ev = document.getElementById('ap-ev');\n  const reset = () => { el.approval = refund(); ev.textContent = 'Approve, edit or cancel to see the event.'; };\n  reset();\n  el.addEventListener('vg-approval-resolve', (e) => {\n    ev.textContent = `vg-approval-resolve ${JSON.stringify({ decision: e.detail.decision, args: e.detail.args })}`;\n  });\n  document.getElementById('ap-reset').addEventListener('click', reset);\n</script>",
+   "code": "<vg-approval id=\"ap\" enforced-by=\"Finance API\" approve-label=\"Approve refund\"></vg-approval>\n\n<script type=\"module\">\n  const refund = () => ({\n    id: 'apr_7f3k', title: 'Refund 84,00 € to Camille Durand', tier: 'costly', tool: 'refunds.create',\n    toolLabel: 'Money goes back to the card used for order #4821',\n    consequence: 'Only Finance can reverse a refund.',\n    args: { order: '#4821', amount: 84, reason: 'damaged' },\n    fields: [\n      { name: 'amount', label: 'Amount in euros', type: 'number', min: 0.01, max: 84 },\n      { name: 'reason', label: 'Reason', type: 'select', options: [{ value: 'damaged', label: 'Arrived damaged' }, { value: 'late', label: 'Arrived late' }, { value: 'wrong', label: 'Wrong item' }] },\n    ],\n    expiresAt: Date.now() + 5 * 60000, status: 'pending',\n  });\n  const el = document.getElementById('ap');\n  const ev = document.getElementById('ap-ev');\n  const reset = () => { el.approval = refund(); ev.textContent = 'Approve, edit or cancel to see the event.'; };\n  reset();\n  el.addEventListener('vg-approval-resolve', (e) => {\n    ev.textContent = `vg-approval-resolve ${JSON.stringify({ decision: e.detail.decision, args: e.detail.args })}`;\n  });\n  document.getElementById('ap-reset').addEventListener('click', reset);\n</script>",
+   "react": "import { VgApproval } from \"@/components/agent-ux/approval\";\n\n<VgApproval\n  approval={approval}\n  enforcedBy=\"Finance API\"\n  approveLabel=\"Approve refund\"\n  onResolve={(e) => api.resolveApproval(e.detail.id, e.detail.decision, e.detail.args)}\n/>"
+  },
+  {
+   "id": "expiring",
+   "title": "Expires while you watch",
+   "note": "This request lapses in 20 seconds. Under 30 seconds the countdown changes tone and is announced once; at zero the buttons are disabled and nothing runs.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-approval id=\"ap\" enforced-by=\"Mail gateway\" approve-label=\"Send email\"></vg-approval>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"ap-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"ap-ev\">Wait for it to expire, or answer first.</p>\n</div>\n<script type=\"module\">\n  const email = () => ({\n    id: 'apr_9c1d', title: 'Email the refund confirmation to Camille Durand', tier: 'costly', tool: 'mail.send',\n    toolLabel: 'Send one email from refunds@maison-lune.example',\n    consequence: 'A sent email cannot be recalled.',\n    args: {\n      to: 'camille.durand@example.com',\n      subject: 'Your refund for order #4821',\n      body: 'Hello Camille, we are sorry the lamp arrived damaged. 84,00 € is on its way back to your card and should show within 3 to 5 working days.',\n    },\n    expiresAt: Date.now() + 20000, status: 'pending',\n  });\n  const el = document.getElementById('ap');\n  const ev = document.getElementById('ap-ev');\n  const reset = () => { el.approval = email(); ev.textContent = 'Wait for it to expire, or answer first.'; };\n  reset();\n  el.addEventListener('vg-approval-resolve', (e) => { ev.textContent = `vg-approval-resolve { decision: \"${e.detail.decision}\" }`; });\n  document.getElementById('ap-reset').addEventListener('click', reset);\n</script>",
+   "code": "<vg-approval id=\"ap\" enforced-by=\"Mail gateway\" approve-label=\"Send email\"></vg-approval>\n\n<script type=\"module\">\n  const email = () => ({\n    id: 'apr_9c1d', title: 'Email the refund confirmation to Camille Durand', tier: 'costly', tool: 'mail.send',\n    toolLabel: 'Send one email from refunds@maison-lune.example',\n    consequence: 'A sent email cannot be recalled.',\n    args: {\n      to: 'camille.durand@example.com',\n      subject: 'Your refund for order #4821',\n      body: 'Hello Camille, we are sorry the lamp arrived damaged. 84,00 € is on its way back to your card and should show within 3 to 5 working days.',\n    },\n    expiresAt: Date.now() + 20000, status: 'pending',\n  });\n  const el = document.getElementById('ap');\n  const ev = document.getElementById('ap-ev');\n  const reset = () => { el.approval = email(); ev.textContent = 'Wait for it to expire, or answer first.'; };\n  reset();\n  el.addEventListener('vg-approval-resolve', (e) => { ev.textContent = `vg-approval-resolve { decision: \"${e.detail.decision}\" }`; });\n  document.getElementById('ap-reset').addEventListener('click', reset);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Approved with changes",
+   "note": "Once answered the card is a record: the outcome in words, the tier worded in the past, and the arguments as they were sent.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-approval id=\"ap\" enforced-by=\"Finance API\" approve-label=\"Approve refund\"></vg-approval>\n<script type=\"module\">\n  document.getElementById('ap').approval = {\n    id: 'apr_2b8q', title: 'Refund 60,00 € to Hugo Marchand', tier: 'costly', tool: 'refunds.create',\n    toolLabel: 'Money goes back to the card used for order #4830',\n    args: { order: '#4830', amount: '60,00 €', reason: 'Arrived late' },\n    expiresAt: Date.now() + 3 * 60000, status: 'edited',\n  };\n</script>",
+   "code": "<vg-approval id=\"ap\" enforced-by=\"Finance API\" approve-label=\"Approve refund\"></vg-approval>\n<script type=\"module\">\n  document.getElementById('ap').approval = {\n    id: 'apr_2b8q', title: 'Refund 60,00 € to Hugo Marchand', tier: 'costly', tool: 'refunds.create',\n    toolLabel: 'Money goes back to the card used for order #4830',\n    args: { order: '#4830', amount: '60,00 €', reason: 'Arrived late' },\n    expiresAt: Date.now() + 3 * 60000, status: 'edited',\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "cancelled",
+   "title": "Cancelled and expired",
+   "note": "Two ways a request ends without running. Both say plainly that nothing was done.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-approval id=\"ap-cancel\" enforced-by=\"Finance API\"></vg-approval>\n  <vg-approval id=\"ap-expired\" enforced-by=\"Mail gateway\" approve-label=\"Send email\"></vg-approval>\n</div>\n<script type=\"module\">\n  document.getElementById('ap-cancel').approval = {\n    id: 'apr_5k2p', title: 'Refund 212,50 € to Bastien Leroy', tier: 'costly', tool: 'refunds.create',\n    args: { order: '#4907', amount: '212,50 €', reason: 'Parcel returned to sender' },\n    expiresAt: Date.now() + 60000, status: 'cancelled',\n  };\n  document.getElementById('ap-expired').approval = {\n    id: 'apr_3m7w', title: 'Email Nadia Benali about her replacement', tier: 'costly', tool: 'mail.send',\n    args: { to: 'nadia.benali@example.com', subject: 'Your replacement for order #4862' },\n    expiresAt: Date.now() - 60000, status: 'expired',\n  };\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <vg-approval id=\"ap-cancel\" enforced-by=\"Finance API\"></vg-approval>\n  <vg-approval id=\"ap-expired\" enforced-by=\"Mail gateway\" approve-label=\"Send email\"></vg-approval>\n</div>\n<script type=\"module\">\n  document.getElementById('ap-cancel').approval = {\n    id: 'apr_5k2p', title: 'Refund 212,50 € to Bastien Leroy', tier: 'costly', tool: 'refunds.create',\n    args: { order: '#4907', amount: '212,50 €', reason: 'Parcel returned to sender' },\n    expiresAt: Date.now() + 60000, status: 'cancelled',\n  };\n  document.getElementById('ap-expired').approval = {\n    id: 'apr_3m7w', title: 'Email Nadia Benali about her replacement', tier: 'costly', tool: 'mail.send',\n    args: { to: 'nadia.benali@example.com', subject: 'Your replacement for order #4862' },\n    expiresAt: Date.now() - 60000, status: 'expired',\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing waiting",
+   "note": "With no request the card says so in one line instead of leaving a blank box.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-approval></vg-approval>",
+   "code": "<vg-approval></vg-approval>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Many details, long text",
+   "note": "A reversible change with seven arguments, a long title and a long note: values wrap, and fields the request does not open stay fixed when you edit.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-approval id=\"ap\" enforced-by=\"Help desk rules\" approve-label=\"Apply changes\"></vg-approval>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"ap-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"ap-ev\">Open Edit to see which fields can change.</p>\n</div>\n<script type=\"module\">\n  const change = () => ({\n    id: 'apr_8t1v', tier: 'write', tool: 'tickets.bulk_update',\n    title: 'Move 38 weekend tickets about late deliveries from the general queue to Returns, and tag them for the carrier report',\n    toolLabel: 'Update tickets in the help desk; each change can be undone for 2 hours',\n    args: {\n      tickets: '#9940 to #9977 (38 tickets)',\n      from: 'General',\n      to: 'Returns',\n      tag: 'Carrier delay, December',\n      assignee: 'Inès Roche',\n      priority: 'normal',\n      note: 'Customers say the parcels were stuck at the Lyon hub between 14 and 18 December. Do not promise a refund until the carrier confirms the delay for each parcel.',\n    },\n    fields: [\n      { name: 'to', label: 'Move to queue', type: 'select', options: ['Returns', 'Billing', 'General'] },\n      { name: 'assignee', label: 'Assign to', type: 'text' },\n      { name: 'note', label: 'Internal note', type: 'textarea', required: false, maxLength: 300 },\n    ],\n    expiresAt: Date.now() + 45 * 60000, status: 'pending',\n  });\n  const el = document.getElementById('ap');\n  const ev = document.getElementById('ap-ev');\n  const reset = () => { el.approval = change(); ev.textContent = 'Open Edit to see which fields can change.'; };\n  reset();\n  el.addEventListener('vg-approval-resolve', (e) => { ev.textContent = `vg-approval-resolve ${JSON.stringify({ decision: e.detail.decision, to: e.detail.args.to, assignee: e.detail.args.assignee })}`; });\n  document.getElementById('ap-reset').addEventListener('click', reset);\n</script>",
+   "code": "<vg-approval id=\"ap\" enforced-by=\"Help desk rules\" approve-label=\"Apply changes\"></vg-approval>\n\n<script type=\"module\">\n  const change = () => ({\n    id: 'apr_8t1v', tier: 'write', tool: 'tickets.bulk_update',\n    title: 'Move 38 weekend tickets about late deliveries from the general queue to Returns, and tag them for the carrier report',\n    toolLabel: 'Update tickets in the help desk; each change can be undone for 2 hours',\n    args: {\n      tickets: '#9940 to #9977 (38 tickets)',\n      from: 'General',\n      to: 'Returns',\n      tag: 'Carrier delay, December',\n      assignee: 'Inès Roche',\n      priority: 'normal',\n      note: 'Customers say the parcels were stuck at the Lyon hub between 14 and 18 December. Do not promise a refund until the carrier confirms the delay for each parcel.',\n    },\n    fields: [\n      { name: 'to', label: 'Move to queue', type: 'select', options: ['Returns', 'Billing', 'General'] },\n      { name: 'assignee', label: 'Assign to', type: 'text' },\n      { name: 'note', label: 'Internal note', type: 'textarea', required: false, maxLength: 300 },\n    ],\n    expiresAt: Date.now() + 45 * 60000, status: 'pending',\n  });\n  const el = document.getElementById('ap');\n  const ev = document.getElementById('ap-ev');\n  const reset = () => { el.approval = change(); ev.textContent = 'Open Edit to see which fields can change.'; };\n  reset();\n  el.addEventListener('vg-approval-resolve', (e) => { ev.textContent = `vg-approval-resolve ${JSON.stringify({ decision: e.detail.decision, to: e.detail.args.to, assignee: e.detail.args.assignee })}`; });\n  document.getElementById('ap-reset').addEventListener('click', reset);\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "waiting",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "agent-ux-approval",
+ "file": "agent/approval.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "approval",
+   "attr": "approval",
+   "type": "Object",
+   "reflect": false,
+   "doc": "Approval: { id, title, tier, tool, args, fields?, expiresAt, status } (+ optional toolLabel: what the tool does in the user's words, and consequence)"
+  },
+  {
+   "name": "enforcedBy",
+   "attr": "enforced-by",
+   "type": "String",
+   "reflect": false,
+   "doc": "Who refuses the action without this approval: \"Finance API\""
+  },
+  {
+   "name": "approveLabel",
+   "attr": "approve-label",
+   "type": "String",
+   "default": "'Approve'",
+   "reflect": false,
+   "doc": "Label of the approve button: \"Approve refund\""
+  },
+  {
+   "name": "currency",
+   "attr": "currency",
+   "type": "String",
+   "default": "'EUR'",
+   "reflect": false,
+   "doc": "ISO currency of money arguments (amount, price, total… or a field with format: \"money\"); approval.currency wins"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-approval-resolve",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-live.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>approval</code></td><td>Approval</td><td><code>{ id, title, tier, tool, args, fields?, expiresAt, status }</code>, plus optional <code>toolLabel</code> (the tool in the user's words) and <code>consequence</code> (one sentence on what cannot be undone)</td></tr><tr><td><code>enforced-by</code></td><td>String</td><td>Who refuses the action without this approval: &quot;Finance API&quot;</td></tr><tr><td><code>approve-label</code></td><td>String</td><td>Label of the approve button, default &quot;Approve&quot;</td></tr><tr><td><code>currency</code></td><td>String</td><td>ISO code of money arguments, default EUR; <code>approval.currency</code> wins. An argument is money when its field has <code>format: 'money'</code>, or its key is <code>amount</code>, <code>price</code>, <code>cost</code>, <code>total</code>, <code>fee</code>, <code>refund</code>, <code>subtotal</code> or <code>balance</code> with a numeric value; it then reads &quot;84 €&quot; in the kit locale</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">Cancelable</th></tr></thead><tbody><tr><td><code>vg-approval-resolve</code></td><td><code>{ id, decision: 'approve' | 'edit' | 'cancel' | 'expired', args }</code></td><td>yes, except <code>expired</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p><code>fields</code> (<code>{ name, label, type: 'text'|'number'|'textarea'|'select', options?, required?, min?, max?, maxLength? }</code>) decide which arguments Edit opens. Validation runs on submit; the first invalid field takes focus. Submitting the form without a change resolves as <code>approve</code>. At <code>expiresAt</code> the card becomes <code>expired</code>, its buttons are disabled and it says &quot;Expired, ask the agent to request it again&quot;. The line under the title is <code>toolLabel</code> when the host gives one. Without it there is no subtitle: the tool id is never turned into words (&quot;Payments refund&quot;); it appears only under &quot;Technical details&quot;. The countdown is not a live region; one polite announcement is made 30 seconds before expiry, and every outcome is announced.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: Tab to Approve, Edit, Cancel; Enter in a field submits; &quot;Technical details&quot; is a native disclosure.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_live-util.js",
+  "agent/_tiers.js",
+  "agent/approval.js",
+  "core/element.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-approval",
+  "url": "https://agent-ux.example/registry/r/agent-ux-approval.json",
+  "wrapper": "registry/react/approval.tsx",
+  "target": "components/agent-ux/approval.tsx",
+  "component": "VgApproval",
+  "handlers": [
+   "onResolve"
+  ]
+ },
+ "usedBy": [
+  "vg-host-card"
+ ],
+ "usedIn": [],
+ "prev": "",
+ "next": "vg-autonomy"
+}

@@ -1,0 +1,48 @@
+<vg-example id="overview" title="History scrolled into view" note="A one-time enter for content coming into view, here inside a scrolling box. Content is visible by default: it is hidden and revealed only once IntersectionObserver has said it is off screen and motion is on. Scroll the box; Replay rebuilds it." card>
+  <div id="box" class="ex-panel ex-medium ex-stack" tabindex="0" role="region" aria-label="History for Camille Durand" style="max-height: 280px; overflow: auto"></div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="rv-replay">Replay</button>
+    <button type="button" id="rv-scroll">Scroll to the end</button>
+  </div>
+  <script type="module">
+    const HISTORY = [
+      ['18 Dec', 'Parcel delivered damaged', 'Camille wrote in with two photos of a cracked base on order #4821.'],
+      ['18 Dec', 'Refund of 84,00 € approved by Inès Morel', 'The agent proposed it; Inès approved without edits.'],
+      ['3 Nov', 'Asked where order #4502 was', 'Carrier delay of two days. No refund, a 5,00 € voucher was sent.'],
+      ['19 Sep', 'Changed delivery address', 'From Lyon to Villeurbanne, before order #4377 shipped.'],
+      ['2 Jul', 'Returned a duplicate item', 'Order #4188 was shipped twice by the warehouse. Return label paid by us.'],
+      ['14 Mar', 'First order', 'Order #3920, two items, delivered on time.'],
+      ['14 Mar', 'Account created', 'Signed up with camille.durand@example.com.'],
+    ];
+    const box = document.getElementById('box');
+    const build = () => {
+      box.replaceChildren(...HISTORY.map(([when, title, text]) => {
+        const r = document.createElement('vg-reveal');
+        const p = document.createElement('p');
+        p.style.margin = '0';
+        p.innerHTML = '<span class="ex-label"></span><br><strong></strong><br><span></span>';
+        const [label, , strong, , span] = p.childNodes;
+        label.textContent = when; strong.textContent = title; span.textContent = text;
+        r.append(p);
+        return r;
+      }));
+      box.scrollTop = 0;
+    };
+    build();
+    window.rebuildHistory = build;
+  </script>
+  <script type="module" data-nocode>
+    document.getElementById('rv-replay').addEventListener('click', () => window.rebuildHistory());
+    document.getElementById('rv-scroll').addEventListener('click', () => { const b = document.getElementById('box'); b.scrollTo({ top: b.scrollHeight }); });
+  </script>
+</vg-example>
+
+<vg-example id="optout" title="Opted out" note="Set revealed yourself and an element never hides: for content that must be there the moment the box opens, such as the open request at the top.">
+  <div class="ex-panel ex-medium ex-stack" style="max-height: 200px; overflow: auto">
+    <vg-reveal revealed><p><strong>Open now: order #4821, 84,00 €, waiting for your approval</strong></p></vg-reveal>
+    <vg-reveal><p>3 Nov · Asked where order #4502 was. A 5,00 € voucher was sent.</p></vg-reveal>
+    <vg-reveal><p>19 Sep · Changed delivery address from Lyon to Villeurbanne.</p></vg-reveal>
+    <vg-reveal><p>2 Jul · Returned a duplicate item from order #4188.</p></vg-reveal>
+    <vg-reveal><p>14 Mar · First order, #3920, delivered on time.</p></vg-reveal>
+  </div>
+</vg-example>

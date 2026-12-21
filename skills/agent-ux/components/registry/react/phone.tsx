@@ -1,5 +1,5 @@
 "use client";
-// <vg-phone> for React: Phone frame. UNTESTED in a React app (see registry/README.md).
+// <vg-phone> for React: Phone frame. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: client/phone.js. Example:
 //   <VgPhone brand="bonk" label="Bonk app, refund request"><VgPermissionAsk heading="Refund your two bags?" amount={9.8} /></VgPhone>
 import { VgHost, type VgHostProps, type VgBrand } from "./ux-react";

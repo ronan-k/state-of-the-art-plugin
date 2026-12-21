@@ -1,0 +1,99 @@
+<vg-example id="waiting" title="Suggestions to review" note="Each proposal is a mark on the text. Tab or j / k moves between them, Enter accepts, Delete rejects, e opens “Edit instead”. “Accept all” takes wording only: edits that change a fact wait to be read one by one." card>
+  <vg-suggest-doc id="sd-w" agent="Refund agent"></vg-suggest-doc>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="sd-w-reset">Reset</button>
+    <p class="ex-ev" id="sd-w-ev">Accept or reject a suggestion to see the event.</p>
+  </div>
+  <script type="module">
+    const doc = document.getElementById('sd-w');
+    const ev = document.getElementById('sd-w-ev');
+    const text = `Hello Camille,
+
+Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid. That is not the condition anything should leave our workshop in.
+
+We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.
+
+Best regards,
+The refund desk`;
+    const edits = [
+      { id: 'workshop', find: 'That is not the condition anything should leave our workshop in.', replacement: 'That is not how anything should leave our workshop.', reason: 'Plainer sentence, same meaning.', tier: 'write' },
+      { id: 'days', find: 'in 5 days', replacement: 'within 5 working days', reason: 'The refund policy (R-12) promises working days, not calendar days.', tier: 'costly' },
+      { id: 'sign', find: 'The refund desk', replacement: 'Inès Morel, refund desk', reason: 'You sign customer emails with your own name.', tier: 'write' },
+    ];
+    const reset = () => {
+      doc.text = '';
+      doc.text = text;
+      doc.suggestions = edits.map((e) => { const start = text.indexOf(e.find); return { id: e.id, range: { start, end: start + e.find.length }, replacement: e.replacement, reason: e.reason, tier: e.tier }; });
+      ev.textContent = 'Accept or reject a suggestion to see the event.';
+    };
+    doc.addEventListener('vg-suggestion-resolve', (e) => { ev.textContent = `vg-suggestion-resolve ${JSON.stringify({ ids: e.detail.ids, status: e.detail.status, edited: e.detail.edited, all: e.detail.all })}`; });
+    doc.addEventListener('vg-doc-change', (e) => { ev.textContent += ` · vg-doc-change ${JSON.stringify({ pending: e.detail.pending })}`; });
+    document.getElementById('sd-w-reset').addEventListener('click', reset);
+    reset();
+  </script>
+</vg-example>
+
+<vg-example id="running" title="The agent is still writing" note="While busy, suggestions show but cannot be decided yet; the text may still grow.">
+  <vg-suggest-doc id="sd-r" agent="Refund agent" busy></vg-suggest-doc>
+  <script type="module">
+    const doc = document.getElementById('sd-r');
+    const text = 'Hello Jonas,\n\nThank you for your patience while we looked into order #5077. The carrier confirms the parcel was left at the wrong address. We have';
+    const find = 'Thank you for your patience';
+    const start = text.indexOf(find);
+    doc.text = text;
+    doc.suggestions = [{ id: 'j1', range: { start, end: start + find.length }, replacement: 'Thanks for waiting', reason: 'Shorter.', tier: 'write' }];
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No suggestions" note="A document with nothing proposed reads as plain text, with a line that says there is nothing to review.">
+  <vg-suggest-doc id="sd-e" agent="Refund agent"></vg-suggest-doc>
+  <script type="module">
+    document.getElementById('sd-e').text = 'Hello Camille,\n\nYour refund of 84,00 € for order #4821 was issued today. It reaches your account within 5 working days.\n\nBest regards,\nInès Morel, refund desk';
+  </script>
+</vg-example>
+
+<vg-example id="long" title="A macro with nine suggestions" note="Overlapping suggestions are flagged in the text and in the rail; “Accept all” leaves them, and the fact changes, for you to read. Every bulk action can be undone.">
+  <vg-suggest-doc id="sd-l" agent="Refund agent"></vg-suggest-doc>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="sd-l-reset">Reset</button>
+    <p class="ex-ev" id="sd-l-ev">Press “Accept all” to see which suggestions it leaves.</p>
+  </div>
+  <script type="module">
+    const doc = document.getElementById('sd-l');
+    const ev = document.getElementById('sd-l-ev');
+    const macro = `Macro: damaged item, refund without return
+
+Hello {first name},
+
+Thank you for getting in touch, and please accept our apologies for the state your order arrived in. We know how disappointing it is to wait for a parcel and open it to find something broken.
+
+We have refunded the full amount of {amount} to the payment method you used. Refunds usually reach your account in 5 days, depending on your bank. You will receive a separate confirmation from our payment provider.
+
+You do not need to return the item. Please dispose of it safely, as broken ceramic and glass can have sharp edges.
+
+If you would prefer a replacement instead of a refund, reply to this email in the next 14 days and we will send one out free of charge, with tracked delivery.
+
+Best regards,
+The refund desk`;
+    const edits = [
+      { id: 'm1', find: 'Thank you for getting in touch, and please accept our apologies', replacement: 'Thank you for writing, and we are sorry', reason: 'You asked for a plainer tone in macros.', tier: 'write' },
+      { id: 'm2', find: 'We know how disappointing it is to wait for a parcel and open it to find something broken.', replacement: '', reason: 'Customers skim this sentence; the apology above already covers it.', tier: 'write' },
+      { id: 'm3', find: 'the full amount of {amount}', replacement: '{amount} in full', reason: 'Shorter, same meaning.', tier: 'write' },
+      { id: 'm4', find: 'in 5 days', replacement: 'within 5 working days', reason: 'Policy R-12 promises working days, not calendar days.', tier: 'costly' },
+      { id: 'm5', find: 'reach your account in 5 days, depending on your bank', replacement: 'reach your account within a week', reason: 'An alternative that avoids naming a number of days.', tier: 'costly' },
+      { id: 'm6', find: 'You do not need to return the item.', replacement: 'There is no need to send the item back.', reason: 'Friendlier.', tier: 'write' },
+      { id: 'm7', find: 'ceramic and glass', replacement: 'ceramic or glass', reason: 'Either material, not both.', tier: 'read' },
+      { id: 'm8', find: 'in the next 14 days', replacement: 'within 30 days', reason: 'The replacement window was extended to 30 days on 1 March.', tier: 'costly' },
+      { id: 'm9', find: 'The refund desk', replacement: '{agent name}, refund desk', reason: 'Macros are signed by the person who sends them.', tier: 'write' },
+    ];
+    const reset = () => {
+      doc.text = '';
+      doc.text = macro;
+      doc.suggestions = edits.map((e) => { const start = macro.indexOf(e.find); return { id: e.id, range: { start, end: start + e.find.length }, replacement: e.replacement, reason: e.reason, tier: e.tier }; });
+      ev.textContent = 'Press “Accept all” to see which suggestions it leaves.';
+    };
+    doc.addEventListener('vg-suggestion-resolve', (e) => { ev.textContent = `vg-suggestion-resolve ${JSON.stringify({ ids: e.detail.ids, status: e.detail.status, all: e.detail.all })}`; });
+    document.getElementById('sd-l-reset').addEventListener('click', reset);
+    reset();
+  </script>
+</vg-example>

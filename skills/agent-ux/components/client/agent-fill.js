@@ -48,7 +48,8 @@ export class VgAgentFill extends VgElement {
       background: var(--vg-surface); color: var(--vg-fg); font-size: var(--vg-text-lg); line-height: var(--vg-leading-tight);
       box-shadow: var(--vg-field-shadow, none); resize: none; display: block;
     }
-    textarea.in { min-height: 68px; }
+    /* A textarea grows with its text (no scrollbar, no fixed rows); updated() does it where field-sizing is missing. */
+    textarea.in { min-height: 68px; field-sizing: content; overflow: hidden; }
     .in:focus-visible { border-color: var(--vg-ink); border-radius: var(--vg-field-radius, var(--vg-radius)); box-shadow: var(--vg-focus); }
     .f.typing .in { color: transparent; border-color: var(--vg-ink); }
     .ghost {
@@ -155,6 +156,7 @@ export class VgAgentFill extends VgElement {
   }
 
   updated() {
+    this.shadowRoot.querySelectorAll('textarea.in').forEach((t) => this._fit(t));
     const hl = this.$('.hl');
     if (!hl || !this._pos) return;
     const row = this.$(`.f[data-i="${this._pos.index}"]`);
@@ -165,6 +167,14 @@ export class VgAgentFill extends VgElement {
 
   edit(e, el) {
     this._values[el.name] = el.value;
+    if (el.tagName === 'TEXTAREA') this._fit(el);
+  }
+
+  /** Fit a textarea to its content when the browser cannot (no CSS field-sizing). */
+  _fit(t) {
+    if (CSS.supports?.('field-sizing', 'content')) return;
+    t.style.height = 'auto';
+    t.style.height = t.scrollHeight + 2 + 'px';
   }
 
   confirm(_e, el) {

@@ -47,6 +47,7 @@ export class VgSuggestDoc extends VgElement {
     .count { font-size: var(--vg-text-sm); color: var(--vg-fg-2); margin-right: var(--vg-s-3); }
     .count strong { color: var(--vg-fg); font-weight: 600; font-variant-numeric: tabular-nums; }
     .count:focus-visible { box-shadow: var(--vg-focus); }
+    .count .writing { color: var(--vg-ink); font-weight: 500; }
     .bulk { display: flex; gap: var(--vg-s-3); margin-left: auto; }
     .undo {
       display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-3) var(--vg-s-5);
@@ -173,7 +174,7 @@ export class VgSuggestDoc extends VgElement {
     return html`
       <section class="sd" aria-label="Document with ${plural(c.total, 'suggested edit')}" data-keydown="onSuggestKey" data-focusout="onSuggestBlur">
         <header class="tool">
-          <p class="count" tabindex="-1">${c.total && c.pending ? html`<strong>${c.pending} of ${c.total}</strong> to review` : html`<strong>${S.reviewLabel(doc)}</strong>`}</p>
+          <p class="count" tabindex="-1">${c.total && c.pending ? html`<strong>${c.pending} of ${c.total}</strong> to review` : this.busy ? '' : html`<strong>${S.reviewLabel(doc)}</strong>`}${this.busy ? html`<span class="writing" role="status">${c.total && c.pending ? ' · ' : ''}${this.agent} is still writing…</span>` : ''}</p>
           <button class="btn btn-ghost btn-sm" data-click="onSuggestUndo" ${S.canUndo(doc) ? '' : html`disabled`}>${cicon('undo', 14)} Undo</button>
           <button class="btn btn-ghost btn-sm" data-click="onSuggestRedo" ${S.canRedo(doc) ? '' : html`disabled`}>${cicon('redo', 14)} Redo</button>
           ${c.pending ? html`
@@ -200,7 +201,7 @@ export class VgSuggestDoc extends VgElement {
           <aside class="rail" aria-label="All suggestions">
             <h3 class="caps">Suggestions</h3>
             ${doc.suggestions.length ? html`<ol>${doc.suggestions.map((s) => this.renderRailItem(s, order, fight))}</ol>`
-              : html`<p class="norail">${this.agent} has no suggestions for this text.</p>`}
+              : html`<p class="norail">${this.busy ? `Suggestions appear here as ${this.agent.toLowerCase().startsWith('the ') ? this.agent.toLowerCase() : this.agent} writes.` : `${this.agent} has no suggestions for this text.`}</p>`}
           </aside>
         </div>
         ${c.pending ? html`

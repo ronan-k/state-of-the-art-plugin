@@ -1,0 +1,83 @@
+<vg-example id="long" title="Five hundred orders" note="Drawn a slice per frame, so the page never stalls. Sort by any column; tick rows and the bar above counts them and totals the refunded amount." card>
+  <vg-data-table id="tb-long" caption="Orders refunded this quarter" selectable max-height="300" sort-key="total" sort-dir="desc"></vg-data-table>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="tb-long-reset">Reset</button>
+    <p class="ex-ev" id="tb-long-ev">Sort a column or tick rows to see the events.</p>
+  </div>
+  <script type="module">
+    const customers = ['Camille Durand', 'Bo Lindqvist', 'Ana Ferreira', 'Cy Okafor', 'Mina Haddad', 'Jonas Weber', 'Priya Raman', 'Tomás Echeverría-Larrañaga de la Fuente'];
+    const items = ['Desk lamp, brass', 'Replacement bulb, warm white (pack of 2)', 'Linen lampshade, large', 'Extension cable, 3 m', 'Floor lamp with reading arm and dimmer, walnut', 'Ceiling rose, white'];
+    const reasons = ['Damaged on arrival', 'Wrong item', 'Late delivery', 'Changed mind', 'Billing mistake'];
+    // Deterministic pseudo-random, so the table looks the same on every load.
+    let seed = 4821;
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const pick = (list) => list[Math.floor(rnd() * list.length)];
+    const rows = Array.from({ length: 500 }, (_, i) => ({
+      id: String(4821 - i),
+      customer: pick(customers),
+      item: pick(items),
+      reason: pick(reasons),
+      delivered: new Date(Date.UTC(2026, 11, 9) - i * 5.3e7).toISOString().slice(0, 10),
+      qty: 1 + Math.floor(rnd() * 4),
+      total: Math.round((6 + rnd() * 240) * 100) / 100,
+    }));
+
+    const tb = document.getElementById('tb-long');
+    const ev = document.getElementById('tb-long-ev');
+    tb.columns = [
+      { key: 'id', label: 'Order' }, { key: 'customer', label: 'Customer' }, { key: 'item', label: 'Item' },
+      { key: 'reason', label: 'Reason' }, { key: 'delivered', label: 'Delivered', type: 'date' },
+      { key: 'qty', label: 'Qty', type: 'number' }, { key: 'total', label: 'Refunded', type: 'money', currency: 'EUR', sum: true },
+    ];
+    tb.rows = rows;
+    tb.addEventListener('vg-table-sort', (e) => { ev.textContent = `vg-table-sort ${JSON.stringify(e.detail)}`; });
+    tb.addEventListener('vg-table-select', (e) => {
+      const keys = e.detail.keys;
+      ev.textContent = `vg-table-select: ${keys.length} keys ${JSON.stringify(keys.slice(0, 8))}${keys.length > 8 ? '…' : ''}`;
+    });
+    document.getElementById('tb-long-reset').addEventListener('click', () => {
+      tb.selected = [];
+      tb.sortKey = 'total';
+      tb.sortDir = 'desc';
+      ev.textContent = 'Sort a column or tick rows to see the events.';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="selected" title="Rows already picked" note="The agent proposed three orders; they arrive ticked. The bar turns to the selection: how many, the total, and a way to clear it." width="720">
+  <vg-data-table id="tb-sel" caption="Orders the agent proposes to refund" selectable max-height="0"
+    selected='["4821","4790","4655"]'
+    columns='[{"key":"id","label":"Order"},{"key":"item","label":"Item"},{"key":"delivered","label":"Delivered","type":"date"},{"key":"total","label":"Total","type":"money","currency":"EUR","sum":true}]'
+    rows='[{"id":"4821","item":"Desk lamp, brass","delivered":"2026-12-09","total":84},{"id":"4790","item":"Replacement bulb, warm white (pack of 2)","delivered":"2026-12-02","total":12.5},{"id":"4655","item":"Linen lampshade, large","delivered":"2026-11-14","total":39},{"id":"4410","item":"Extension cable, 3 m","delivered":"2026-09-30","total":9.9}]'></vg-data-table>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="tb-sel-reset">Reset</button>
+    <p class="ex-ev" id="tb-sel-ev">Untick a row to see vg-table-select.</p>
+  </div>
+  <script type="module">
+    const tb = document.getElementById('tb-sel');
+    const ev = document.getElementById('tb-sel-ev');
+    tb.addEventListener('vg-table-select', (e) => { ev.textContent = `vg-table-select ${JSON.stringify(e.detail.keys)}`; });
+    document.getElementById('tb-sel-reset').addEventListener('click', () => { tb.selected = ['4821', '4790', '4655']; ev.textContent = 'Untick a row to see vg-table-select.'; });
+  </script>
+</vg-example>
+
+<vg-example id="narrow" title="At 320 px" note="Too many columns for the width: the table scrolls sideways inside its own box and says that columns are out of view, instead of squeezing the text." width="340">
+  <vg-data-table id="tb-narrow" caption="Orders for Camille Durand" max-height="0"></vg-data-table>
+  <script type="module">
+    const tb = document.getElementById('tb-narrow');
+    tb.columns = [
+      { key: 'id', label: 'Order' }, { key: 'item', label: 'Item' }, { key: 'reason', label: 'Reason' },
+      { key: 'delivered', label: 'Delivered', type: 'date' }, { key: 'total', label: 'Refunded', type: 'money', currency: 'EUR', sum: true },
+    ];
+    tb.rows = [
+      { id: '4821', item: 'Desk lamp, brass', reason: 'Damaged on arrival', delivered: '2026-12-09', total: 84 },
+      { id: '4655', item: 'Linen lampshade, large', reason: 'Late delivery', delivered: '2026-11-14', total: 39 },
+      { id: '4402', item: 'Ceiling rose, white', reason: 'Wrong item', delivered: '2026-09-28', total: 14.9 },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No rows" note="An empty table keeps its caption and headers and says, in the team’s words, why there is nothing to show." width="560">
+  <vg-data-table caption="Refunds waiting for Finance" empty-text="No refund is waiting for Finance."
+    columns='[{"key":"id","label":"Order"},{"key":"customer","label":"Customer"},{"key":"total","label":"Total","type":"money"}]'></vg-data-table>
+</vg-example>

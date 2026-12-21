@@ -1,5 +1,5 @@
 "use client";
-// <vg-error> for React: Error state. UNTESTED in a React app (see registry/README.md).
+// <vg-error> for React: Error state. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: states/error.js. Example:
 //   <VgError heading="Couldn't load refund requests" saved="The 3 refunds you approved were sent" attempt={n} retrying={loading} onRetry={reload} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

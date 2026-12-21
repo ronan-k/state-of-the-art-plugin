@@ -1,0 +1,47 @@
+<vg-example id="overview" title="Who is doing what" note="Tasks with an owner and a status, grouped with what needs you on top. Rows are buttons: Up and Down move between them, Home and End jump, Enter selects." card>
+  <vg-taskboard id="tb" label="Refund desk"></vg-taskboard>
+  <div class="ex-bar" data-nocode data-nocard>
+    <p class="ex-ev" id="tb-ev">Select a row to see the event.</p>
+  </div>
+  <script type="module">
+    const now = Date.now(), min = 60_000;
+    const A = (name) => ({ name, kind: 'agent' }), P = (name) => ({ name, kind: 'person' });
+    const el = document.getElementById('tb');
+    el.tasks = [
+      { id: 't1', title: 'Approve refund of 212,50 € by bank transfer for order #4907', owner: P('You'), status: 'needs-you', updatedAt: now - 4 * min, tier: 'costly' },
+      { id: 't3', title: 'Refund order #4907', owner: A('Refund agent'), status: 'failed', updatedAt: now - 64 * min, tier: 'costly' },
+      { id: 't4', title: 'Match 14 bank refunds to orders', owner: A('Refund agent'), status: 'running', updatedAt: now - 30_000, progress: 0.57, tier: 'read' },
+      { id: 't5', title: 'Triage 38 new tickets from the weekend', owner: A('Triage agent'), status: 'running', updatedAt: now - 2 * min, progress: 0.21, tier: 'write' },
+      { id: 't6', title: 'Call the carrier about parcel 6C1 5490 221', owner: P('Inès Roche'), status: 'running', updatedAt: now - 47 * min },
+      { id: 't7', title: 'Draft the weekly refund report', owner: A('Refund agent'), status: 'queued', updatedAt: now - 70 * min, tier: 'read' },
+      { id: 'd1', title: 'Refund order #4821 · Camille Durand', owner: A('Refund agent'), status: 'done', updatedAt: now - 96 * min, tier: 'costly' },
+    ];
+    el.selected = 't1';
+    el.addEventListener('vg-task-select', (e) => {
+      const t = e.detail.task;
+      document.getElementById('tb-ev').textContent = `vg-task-select { id: "${t.id}" } · ${t.owner.name}, ${t.status.replace('-', ' ')}`;
+    });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Twenty tasks" note="A long Done group folds after eight rows; the groups that need attention never fold away.">
+  <vg-taskboard id="tb" label="Refund desk, this week"></vg-taskboard>
+  <script type="module">
+    const now = Date.now(), min = 60_000;
+    const A = (name) => ({ name, kind: 'agent' }), P = (name) => ({ name, kind: 'person' });
+    const done = ['#4821 · Camille Durand', '#4830 · Hugo Marchand', '#4844 · Sofia Lindqvist', '#4851 · Tomás Reyes', '#4862 · Nadia Benali', '#4870 · Yuki Tanaka', '#4875 · Omar Haddad', '#4881 · Élise Fontaine', '#4890 · Marco Bianchi', '#4899 · Ana Sousa', '#4903 · Piotr Nowak'];
+    document.getElementById('tb').tasks = [
+      { id: 't1', title: 'Approve refund of 212,50 € by bank transfer for order #4907', owner: P('You'), status: 'needs-you', updatedAt: now - 4 * min, tier: 'costly' },
+      { id: 't2', title: 'Choose a reply for Nadia Benali: replacement or refund', owner: P('You'), status: 'needs-you', updatedAt: now - 22 * min },
+      { id: 't4', title: 'Match 14 bank refunds to orders', owner: A('Refund agent'), status: 'running', updatedAt: now - 30_000, progress: 0.57, tier: 'read' },
+      { id: 't5', title: 'Triage 38 new tickets from the weekend', owner: A('Triage agent'), status: 'running', updatedAt: now - 2 * min, progress: 0.21, tier: 'write' },
+      { id: 't7', title: 'Draft the weekly refund report', owner: A('Refund agent'), status: 'queued', updatedAt: now - 70 * min, tier: 'read' },
+      { id: 't8', title: 'Email customers whose refund is late because of the bank holiday on Thursday 25 December', owner: A('Refund agent'), status: 'queued', updatedAt: now - 75 * min, tier: 'costly' },
+      ...done.map((t, i) => ({ id: 'd' + i, title: `Refund order ${t}`, owner: i % 4 === 3 ? P('Inès Roche') : A('Refund agent'), status: 'done', updatedAt: now - (90 + i * 37) * min, tier: 'costly' })),
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No tasks" note="An empty board says so in one line instead of drawing empty groups.">
+  <vg-taskboard label="Returns desk"></vg-taskboard>
+</vg-example>

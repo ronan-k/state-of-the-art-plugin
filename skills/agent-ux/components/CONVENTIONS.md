@@ -5,14 +5,14 @@ No build step, no npm install, no CDN, no web fonts: every file is an ES module 
 
 Read these three files before writing anything; they are the reference implementation:
 `core/element.js` (base class and helpers), `core/icons.js`, `agent/receipt.js` (exemplar component),
-and `docs/_smoke.html` (exemplar docs page). `tokens/tokens.css` is the only source of values.
+and `docs/examples/README.md` (how a part's docs examples are written). `tokens/tokens.css` is the only source of values.
 
 ## Layout and ownership
 
 ```
 core/        base class, icons            READ-ONLY for library authors
 tokens/      tokens.css                   READ-ONLY
-docs/        docs.js, docs.css            READ-ONLY; you add docs/<lib>.html only
+docs/        the docs site, built by docs/build.mjs   you add docs/examples/<tag>.html only
 <lib>/       your components              yours alone
 <lib>/index.js      imports every component of the library (side-effect registration) and re-exports classes
 <lib>/README.md     one table per component: props, events, slots, keyboard
@@ -117,26 +117,27 @@ surface.shown      { surface }                    // a declarative UI descriptio
 run.paused | run.resumed | run.stopped { reason, partial } | run.finished { summary } | run.failed { error, done, notDone }
 ```
 
-## Docs page (`docs/<lib>.html`)
+## Docs examples (`docs/examples/<tag>.html`)
 
-Copy the head and body structure of `docs/_smoke.html`: `<body class="vg-page" data-docs>`, a `<main class="docs-main">` with
-kicker, `h1`, lede and `<div data-toc>`, then one `<vg-specimen name tag note>` per component, grouped under `h2` sections.
-Each specimen shows the component in its real states (not one happy path): empty, loading or running, long content, failed,
-and is **interactive** (wire events with a small `<script type="module">` inside the specimen so buttons do something).
+Each part has one file of `<vg-example>` blocks; `docs/examples/README.md` gives the attributes and rules, and
+`node docs/build.mjs` turns them into the gallery (`docs/index.html`) and the part page (`docs/c.html?c=<tag>`).
+Each example shows the component in a real state (not one happy path): empty, loading or running, long content, failed,
+and is **interactive** (wire events with a small `<script type="module">` inside the example so buttons do something).
 Use realistic content from one scenario: a support team's refund desk (orders, customers, tickets, emails). No lorem ipsum.
 
 ## Verify before you report
 
 ```
 node --test tests/<lib>.test.mjs
-tools/shot.sh docs/<lib>.html shots/<lib>-light.png 1280 3000 light
-tools/shot.sh docs/<lib>.html shots/<lib>-dark.png 1280 3000 dark
-tools/shot.sh docs/<lib>.html shots/<lib>-phone.png 390 3000 light
+node docs/build.mjs
+node tools/cap.mjs "docs/c.html?c=<tag>" shots/<tag>-light.png --h 3000 --full
+node tools/cap.mjs "docs/c.html?c=<tag>" shots/<tag>-dark.png --h 3000 --full --dark
+node tools/cap.mjs "docs/c.html?c=<tag>" shots/<tag>-phone.png --w 390 --h 3000 --full
 ```
 
 The script prints console errors and saves a screenshot: open the PNGs with the Read tool and look at them. Fix what looks
 broken, misaligned, cramped, or like a default AI-built page (three equal cards in a row, pill badges everywhere, centered
 everything). The dev server is already running on port 4173; do not start another and do not use the shared browser pane.
-Tall pages: pass a bigger height (the fourth argument) to capture everything.
+Tall pages: `--full` captures everything.
 
 Your report lists: components built (tag names), what you verified and how, and what is **not** done or not verified.

@@ -1,0 +1,27 @@
+{
+ "id": "handoff",
+ "tag": "handoff",
+ "name": "Human handoff",
+ "d": "Handing over to a person: who, how long, and everything they will already know, so nobody repeats themselves.",
+ "examples": [
+  {
+   "id": "screen",
+   "title": "Human handoff",
+   "note": "Handing over to a person: who, how long, and everything they will already know, so nobody repeats themselves.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [
+    "../client/index.js"
+   ],
+   "body": "<vg-app-bar brand=\"orvelle\" back></vg-app-bar>\n<vg-human-handoff id=\"handoff\" wait=\"About 6 minutes\" kept=\"14\"></vg-human-handoff>\n<script type=\"module\">\n  const handoff = document.getElementById('handoff');\n  handoff.person = { name: 'Inès', role: 'Leather artisan at the Orvelle workshop' };\n  handoff.summary = [\n    'Your cardholder, commission 4821, cognac calf',\n    'The saddle stitch opened along one edge after three weeks',\n    'You would rather have it repaired than replaced',\n  ];\n</script>\n<script type=\"module\" data-nocode>\n  // The preview frame can dress the phone in another brand: the app bar follows it.\n  const worn = document.querySelector('vg-phone')?.getAttribute('brand');\n  if (worn) document.querySelector('vg-app-bar').brand = worn;\n</script>",
+   "code": "<vg-app-bar brand=\"orvelle\" back></vg-app-bar>\n<vg-human-handoff id=\"handoff\" wait=\"About 6 minutes\" kept=\"14\"></vg-human-handoff>\n<script type=\"module\">\n  const handoff = document.getElementById('handoff');\n  handoff.person = { name: 'Inès', role: 'Leather artisan at the Orvelle workshop' };\n  handoff.summary = [\n    'Your cardholder, commission 4821, cognac calf',\n    'The saddle stitch opened along one edge after three weeks',\n    'You would rather have it repaired than replaced',\n  ];\n</script>",
+   "react": ""
+  }
+ ],
+ "parts": [
+  "vg-app-bar",
+  "vg-human-handoff"
+ ]
+}

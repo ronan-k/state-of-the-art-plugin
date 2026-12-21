@@ -1,0 +1,206 @@
+{
+ "tag": "vg-async",
+ "name": "Async region",
+ "d": "One region, every state it can be in",
+ "lib": "states",
+ "code": "ST·01",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A list that loads",
+   "note": "Give it a load function and it runs the whole machine: nothing for answers under 150 ms, a skeleton that stays at least 400 ms once shown, the latest request wins, and the result is announced. Reload, or fail the next request to see the error and its retry.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<section class=\"ex-panel ex-medium\">\n  <vg-async id=\"as\" label=\"refund requests\" label-one=\"refund request\">\n    <vg-skeleton slot=\"loading\" variant=\"row\" rows=\"4\" no-avatar></vg-skeleton>\n    <div slot=\"ready\" class=\"ex-stack\" id=\"as-list\"></div>\n  </vg-async>\n</section>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"as-reload\">Reload</button>\n  <button type=\"button\" id=\"as-fail\" aria-pressed=\"false\">Fail the next request</button>\n  <p class=\"ex-ev\" id=\"as-ev\">Reload to see the states go by.</p>\n</div>\n<script type=\"module\">\n  const requests = [\n    { name: 'Camille Durand', order: '#4821', reason: 'Arrived damaged', amount: '84,00 €' },\n    { name: 'Hugo Marchand', order: '#4830', reason: 'Arrived late', amount: '60,00 €' },\n    { name: 'Nadia Benali', order: '#4862', reason: 'Wrong item', amount: '19,90 €' },\n    { name: 'Bastien Leroy', order: '#4907', reason: 'Charged twice', amount: '212,50 €' },\n  ];\n  const el = document.getElementById('as');\n  const list = document.getElementById('as-list');\n  el.addEventListener('vg-async-settled', (e) => {\n    if (e.detail.status !== 'ready') return;\n    list.replaceChildren(...e.detail.data.map((r) => {\n      const p = document.createElement('p');\n      p.style.margin = '0';\n      p.textContent = `${r.name} · order ${r.order} · ${r.reason} · ${r.amount}`;\n      return p;\n    }));\n  });\n  // Replace with your own request; the signal aborts it when a newer one starts.\n  el.load = async ({ signal }) => {\n    await new Promise((r) => setTimeout(r, 900));\n    if (window.failNext) { window.failNext = false; throw new Error('503 Service Unavailable'); }\n    return requests;\n  };\n</script>\n<script type=\"module\" data-nocode>\n  const el = document.getElementById('as');\n  const ev = document.getElementById('as-ev');\n  const fail = document.getElementById('as-fail');\n  el.addEventListener('vg-async-state', (e) => { ev.textContent = `vg-async-state { state: \"${e.detail.state}\", from: \"${e.detail.from}\" }`; });\n  document.getElementById('as-reload').addEventListener('click', () => el.run());\n  fail.addEventListener('click', () => { window.failNext = !window.failNext; fail.setAttribute('aria-pressed', String(window.failNext)); });\n  el.addEventListener('vg-async-settled', () => fail.setAttribute('aria-pressed', String(!!window.failNext)));\n</script>",
+   "code": "<section class=\"ex-panel ex-medium\">\n  <vg-async id=\"as\" label=\"refund requests\" label-one=\"refund request\">\n    <vg-skeleton slot=\"loading\" variant=\"row\" rows=\"4\" no-avatar></vg-skeleton>\n    <div slot=\"ready\" class=\"ex-stack\" id=\"as-list\"></div>\n  </vg-async>\n</section>\n\n<script type=\"module\">\n  const requests = [\n    { name: 'Camille Durand', order: '#4821', reason: 'Arrived damaged', amount: '84,00 €' },\n    { name: 'Hugo Marchand', order: '#4830', reason: 'Arrived late', amount: '60,00 €' },\n    { name: 'Nadia Benali', order: '#4862', reason: 'Wrong item', amount: '19,90 €' },\n    { name: 'Bastien Leroy', order: '#4907', reason: 'Charged twice', amount: '212,50 €' },\n  ];\n  const el = document.getElementById('as');\n  const list = document.getElementById('as-list');\n  el.addEventListener('vg-async-settled', (e) => {\n    if (e.detail.status !== 'ready') return;\n    list.replaceChildren(...e.detail.data.map((r) => {\n      const p = document.createElement('p');\n      p.style.margin = '0';\n      p.textContent = `${r.name} · order ${r.order} · ${r.reason} · ${r.amount}`;\n      return p;\n    }));\n  });\n  // Replace with your own request; the signal aborts it when a newer one starts.\n  el.load = async ({ signal }) => {\n    await new Promise((r) => setTimeout(r, 900));\n    if (window.failNext) { window.failNext = false; throw new Error('503 Service Unavailable'); }\n    return requests;\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "loading",
+   "title": "Loading",
+   "note": "Forced to loading, it shows the loading slot: here a table skeleton on the real table's grid tracks, so nothing jumps when the rows land.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<section class=\"ex-panel ex-medium\">\n  <vg-async state=\"loading\" label=\"refund requests\">\n    <vg-skeleton slot=\"loading\" variant=\"table\" rows=\"4\" row-height=\"44\" columns=\"2fr 80px 1.4fr 92px\"></vg-skeleton>\n  </vg-async>\n</section>",
+   "code": "<section class=\"ex-panel ex-medium\">\n  <vg-async state=\"loading\" label=\"refund requests\">\n    <vg-skeleton slot=\"loading\" variant=\"table\" rows=\"4\" row-height=\"44\" columns=\"2fr 80px 1.4fr 92px\"></vg-skeleton>\n  </vg-async>\n</section>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing to show",
+   "note": "The empty slot holds a vg-empty that says why the list is empty and what to do next.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<section class=\"ex-panel ex-medium\">\n  <vg-async state=\"empty\" label=\"refund requests\">\n    <vg-empty slot=\"empty\" heading=\"No refund requests yet\" message=\"When a customer asks for their money back, the request lands here for you to approve or decline.\" action-label=\"Import from help desk\"></vg-empty>\n  </vg-async>\n</section>",
+   "code": "<section class=\"ex-panel ex-medium\">\n  <vg-async state=\"empty\" label=\"refund requests\">\n    <vg-empty slot=\"empty\" heading=\"No refund requests yet\" message=\"When a customer asks for their money back, the request lands here for you to approve or decline.\" action-label=\"Import from help desk\"></vg-empty>\n  </vg-async>\n</section>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Failed, then retried",
+   "note": "The first request fails. The slotted vg-error says what is safe; its Try again bubbles vg-retry, which the region turns into retry(). The second request works.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<section class=\"ex-panel ex-medium\">\n  <vg-async id=\"as\" label=\"refund requests\">\n    <vg-error slot=\"error\" heading=\"Couldn’t load refund requests\" message=\"The refund service didn’t answer. Nothing was changed, and requests customers file meanwhile are still recorded.\" reference=\"REQ-7F3A-19C2\"></vg-error>\n    <div slot=\"ready\" class=\"ex-stack\" id=\"as-list\"></div>\n  </vg-async>\n</section>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"as-reset\">Fail again</button>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('as');\n  let calls = 0;\n  el.addEventListener('vg-async-settled', (e) => {\n    if (e.detail.status !== 'ready') return;\n    document.getElementById('as-list').replaceChildren(...e.detail.data.map((t) => Object.assign(document.createElement('p'), { textContent: t, style: 'margin: 0' })));\n  });\n  el.load = async () => {\n    await new Promise((r) => setTimeout(r, 600));\n    if (calls++ % 2 === 0) throw new Error('503 Service Unavailable');\n    return ['Camille Durand · order #4821 · 84,00 €', 'Hugo Marchand · order #4830 · 60,00 €'];\n  };\n</script>\n<script type=\"module\" data-nocode>\n  document.getElementById('as-reset').addEventListener('click', () => document.getElementById('as').run());\n</script>",
+   "code": "<section class=\"ex-panel ex-medium\">\n  <vg-async id=\"as\" label=\"refund requests\">\n    <vg-error slot=\"error\" heading=\"Couldn’t load refund requests\" message=\"The refund service didn’t answer. Nothing was changed, and requests customers file meanwhile are still recorded.\" reference=\"REQ-7F3A-19C2\"></vg-error>\n    <div slot=\"ready\" class=\"ex-stack\" id=\"as-list\"></div>\n  </vg-async>\n</section>\n\n<script type=\"module\">\n  const el = document.getElementById('as');\n  let calls = 0;\n  el.addEventListener('vg-async-settled', (e) => {\n    if (e.detail.status !== 'ready') return;\n    document.getElementById('as-list').replaceChildren(...e.detail.data.map((t) => Object.assign(document.createElement('p'), { textContent: t, style: 'margin: 0' })));\n  });\n  el.load = async () => {\n    await new Promise((r) => setTimeout(r, 600));\n    if (calls++ % 2 === 0) throw new Error('503 Service Unavailable');\n    return ['Camille Durand · order #4821 · 84,00 €', 'Hugo Marchand · order #4830 · 60,00 €'];\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "partial",
+   "title": "Partly loaded",
+   "note": "A load that returns items and a non-empty failed list gives partial: the rows that came back, with a notice above them about the ones that did not.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<section class=\"ex-panel ex-medium\">\n  <vg-async id=\"as\" label=\"refund requests\">\n    <vg-error slot=\"partial\" variant=\"inline\" heading=\"2 requests couldn’t be loaded.\" message=\"The 3 below are up to date.\" retry-label=\"Load the other 2\"></vg-error>\n    <div slot=\"ready\" class=\"ex-stack\" id=\"as-list\"></div>\n  </vg-async>\n</section>\n<script type=\"module\">\n  const el = document.getElementById('as');\n  el.addEventListener('vg-async-settled', (e) => {\n    const items = e.detail.data?.items || [];\n    document.getElementById('as-list').replaceChildren(...items.map((t) => Object.assign(document.createElement('p'), { textContent: t, style: 'margin: 0' })));\n  });\n  el.load = async () => ({\n    items: ['Camille Durand · order #4821 · 84,00 €', 'Hugo Marchand · order #4830 · 60,00 €', 'Nadia Benali · order #4862 · 19,90 €'],\n    failed: ['#4907', '#4916'],\n  });\n</script>",
+   "code": "<section class=\"ex-panel ex-medium\">\n  <vg-async id=\"as\" label=\"refund requests\">\n    <vg-error slot=\"partial\" variant=\"inline\" heading=\"2 requests couldn’t be loaded.\" message=\"The 3 below are up to date.\" retry-label=\"Load the other 2\"></vg-error>\n    <div slot=\"ready\" class=\"ex-stack\" id=\"as-list\"></div>\n  </vg-async>\n</section>\n<script type=\"module\">\n  const el = document.getElementById('as');\n  el.addEventListener('vg-async-settled', (e) => {\n    const items = e.detail.data?.items || [];\n    document.getElementById('as-list').replaceChildren(...items.map((t) => Object.assign(document.createElement('p'), { textContent: t, style: 'margin: 0' })));\n  });\n  el.load = async () => ({\n    items: ['Camille Durand · order #4821 · 84,00 €', 'Hugo Marchand · order #4830 · 60,00 €', 'Nadia Benali · order #4862 · 19,90 €'],\n    failed: ['#4907', '#4916'],\n  });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "states/async.js",
+ "module": "states/index.js",
+ "props": [
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "''",
+   "reflect": true,
+   "doc": "Force a state: loading | ready | empty | error | refreshing | partial. Empty: the `load` machine decides."
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'items'",
+   "reflect": false,
+   "doc": "What is being loaded, plural, for announcements: \"refund requests\""
+  },
+  {
+   "name": "labelOne",
+   "attr": "label-one",
+   "type": "String",
+   "reflect": false,
+   "doc": "Singular of label: \"refund request\""
+  },
+  {
+   "name": "count",
+   "attr": "count",
+   "type": "Number",
+   "default": "-1",
+   "reflect": false,
+   "doc": "Number of items loaded, for \"Loaded 12 orders\". Default: counted from the load result."
+  },
+  {
+   "name": "delay",
+   "attr": "delay",
+   "type": "Number",
+   "default": "150",
+   "reflect": false,
+   "doc": "ms before any loading UI (fast answers show none)"
+  },
+  {
+   "name": "minVisible",
+   "attr": "min-visible",
+   "type": "Number",
+   "default": "400",
+   "reflect": false,
+   "doc": "ms the loading UI stays once shown"
+  },
+  {
+   "name": "quiet",
+   "attr": "quiet",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Don't announce state changes (a parent already does)"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-async-settled",
+   "cancelable": false
+  },
+  {
+   "name": "vg-async-state",
+   "cancelable": false
+  }
+ ],
+ "slots": [
+  {
+   "name": "loading"
+  },
+  {
+   "name": "empty"
+  },
+  {
+   "name": "error"
+  },
+  {
+   "name": "partial"
+  },
+  {
+   "name": "ready"
+  },
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "states/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>state</code></td><td>String</td><td><code>''</code></td><td>Force <code>loading</code>, <code>ready</code>, <code>empty</code>, <code>error</code>, <code>refreshing</code> or <code>partial</code>. Empty: the machine decides.</td></tr><tr><td><code>label</code></td><td>String</td><td><code>items</code></td><td>Plural noun for announcements: &quot;refund requests&quot;.</td></tr><tr><td><code>label-one</code></td><td>String</td><td></td><td>Singular: &quot;refund request&quot;.</td></tr><tr><td><code>count</code></td><td>Number</td><td>from data</td><td>Number announced in &quot;Loaded 12 orders&quot;.</td></tr><tr><td><code>delay</code> / <code>min-visible</code></td><td>Number</td><td>150 / 400</td><td>Flicker rules, ms. Read when <code>load</code> is set.</td></tr><tr><td><code>quiet</code></td><td>Boolean</td><td>false</td><td>No announcements.</td></tr><tr><td><code>load</code> (property)</td><td>Function</td><td></td><td><code>async ({ signal, attempt }) =&gt; data</code>. Setting it starts the first load.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Methods: <code>run()</code>, <code>retry()</code>. Getters: <code>view</code>, <code>machine</code>. Slots: <code>loading</code>, <code>empty</code>, <code>error</code>, <code>partial</code> (a notice shown above the ready content), <code>ready</code>, default (shown with ready). Fallbacks exist for loading (row skeleton), empty (one line) and error (<code>&lt;vg-error&gt;</code> wired to <code>retry()</code>). Events: <code>vg-async-state</code> <code>{ state, from, data, error }</code> when the view changes; <code>vg-async-settled</code> <code>{ status, data, error }</code> each time a request finishes. A <code>vg-retry</code> bubbling from inside (a slotted <code>&lt;vg-error&gt;</code>) calls <code>retry()</code>. Accessibility: <code>aria-busy</code> on the host; &quot;Loading…&quot;, &quot;Loaded 12 orders&quot;, &quot;No orders&quot;, &quot;Couldn't load orders&quot; spoken politely; if focus was inside content that went away, it moves to the error heading (error) or to the region, never to <code>&lt;body&gt;</code>.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "states/_util.js",
+  "states/async-machine.js",
+  "states/async.js",
+  "states/backoff.js",
+  "states/clock.js",
+  "states/error.js",
+  "states/format.js",
+  "states/skeleton.js"
+ ],
+ "install": null,
+ "usedBy": [
+  "vg-error",
+  "vg-skeleton",
+  "vg-state-switcher"
+ ],
+ "usedIn": [],
+ "prev": "vg-waveform",
+ "next": "vg-banner"
+}

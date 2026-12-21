@@ -1,0 +1,162 @@
+{
+ "tag": "vg-trace",
+ "name": "Trace",
+ "d": "One run, dissected",
+ "lib": "observe",
+ "code": "OB·10",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "One refund, dissected",
+   "note": "Camille Durand's damaged lamp, order #4821, from goal to email. The run waited for a person most of the time, so the hatched waits are cut short and the axis says how much was not drawn. The refund call timed out once: its retry is the dashed bar, selected here.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-trace id=\"tr\"></vg-trace>\n<p class=\"ex-ev\" id=\"tr-ev\" data-nocode data-nocard>Select a span to see the event.</p>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('tr');\n  el.trace = data.traceOf(data.featuredRunId);\n  el.selected = `${data.featuredRunId}.s16`;\n  el.addEventListener('vg-span-select', (e) => {\n    // Keep e.detail.id in your address so a link reopens the same span.\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('tr-ev');\n  document.getElementById('tr').addEventListener('vg-span-select', (e) => {\n    const s = e.detail.span;\n    ev.textContent = s ? `vg-span-select { id: \"${s.id}\", kind: \"${s.kind}\", status: \"${s.status}\" }` : 'vg-span-select { id: null }';\n  });\n</script>",
+   "code": "<vg-trace id=\"tr\"></vg-trace>\n\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('tr');\n  el.trace = data.traceOf(data.featuredRunId);\n  el.selected = `${data.featuredRunId}.s16`;\n  el.addEventListener('vg-span-select', (e) => {\n    // Keep e.detail.id in your address so a link reopens the same span.\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "from-log",
+   "title": "Built from the event log",
+   "note": "The same run without a tracing backend: traceFromRun() turns the kit event stream into spans. Plan review, the approval and the question become waits, and the retried step becomes one span per attempt.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-trace id=\"tr\"></vg-trace>\n<script type=\"module\">\n  import { featuredEvents } from '../observe/sample-data.js';\n  import { traceFromRun } from '../observe/trace-from-run.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const price = (n, cents) => (cents ? fmtPrice(n) : fmtCost(n));\n  const el = document.getElementById('tr');\n  el.trace = traceFromRun(featuredEvents({ price }));\n  el.selected = 'wait-approval-ap-1';\n</script>",
+   "code": "<vg-trace id=\"tr\"></vg-trace>\n<script type=\"module\">\n  import { featuredEvents } from '../observe/sample-data.js';\n  import { traceFromRun } from '../observe/trace-from-run.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const price = (n, cents) => (cents ? fmtPrice(n) : fmtCost(n));\n  const el = document.getElementById('tr');\n  el.trace = traceFromRun(featuredEvents({ price }));\n  el.selected = 'wait-approval-ap-1';\n</script>",
+   "react": ""
+  },
+  {
+   "id": "scale",
+   "title": "Waits drawn to scale",
+   "note": "With waits set to scale, the time spent waiting for a person keeps its real width. The agent's own work shrinks to slivers, which is why the default cuts long waits short.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-trace id=\"tr\" waits=\"scale\"></vg-trace>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('tr').trace = data.traceOf(data.featuredRunId);\n</script>",
+   "code": "<vg-trace id=\"tr\" waits=\"scale\"></vg-trace>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('tr').trace = data.traceOf(data.featuredRunId);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "A run that failed",
+   "note": "A run that ended on a failed tool call. The failed span carries a glyph and the word as well as a colour, and its error is in the detail panel.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-trace id=\"tr\"></vg-trace>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const failed = data.runs.filter((r) => r.status === 'timeout' || r.status === 'failed').pop();\n  const t = data.traceOf(failed.id);\n  const el = document.getElementById('tr');\n  el.trace = t;\n  el.selected = t.spans.filter((s) => s.status === 'failed' && s.kind === 'tool').pop()?.id || '';\n</script>",
+   "code": "<vg-trace id=\"tr\"></vg-trace>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const failed = data.runs.filter((r) => r.status === 'timeout' || r.status === 'failed').pop();\n  const t = data.traceOf(failed.id);\n  const el = document.getElementById('tr');\n  el.trace = t;\n  el.selected = t.spans.filter((s) => s.status === 'failed' && s.kind === 'tool').pop()?.id || '';\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No trace",
+   "note": "A run that recorded no span yet says so in one line instead of drawing an empty axis.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-trace id=\"tr\"></vg-trace>\n<script type=\"module\">\n  document.getElementById('tr').trace = { id: 'run-0000', spans: [] };\n</script>",
+   "code": "<vg-trace id=\"tr\"></vg-trace>\n<script type=\"module\">\n  document.getElementById('tr').trace = { id: 'run-0000', spans: [] };\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "observe/trace.js",
+ "module": "observe/index.js",
+ "props": [
+  {
+   "name": "trace",
+   "attr": "trace",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ id, startedAt, goal?, spans: [{ id, parentId, kind: 'run'|'step'|'model'|'tool'|'wait', name, label, tier?, startMs, endMs, status, tokens?: { in, out }, cost?, error?, attrs? }] }"
+  },
+  {
+   "name": "selected",
+   "attr": "selected",
+   "type": "String",
+   "reflect": false,
+   "doc": "Id of the selected span"
+  },
+  {
+   "name": "currency",
+   "attr": "currency",
+   "type": "String",
+   "default": "'EUR'",
+   "reflect": false,
+   "doc": "Currency of span costs"
+  },
+  {
+   "name": "waits",
+   "attr": "waits",
+   "type": "String",
+   "default": "'auto'",
+   "reflect": false,
+   "doc": "How waits are drawn: 'auto' (short breaks when waiting is at least half of the run), 'compress' or 'scale'"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-span-select",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "observe/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "notes",
+    "html": "<table><thead><tr><th scope=\"col\"></th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Props</td><td><code>trace</code> <code>{ id, goal?, startedAt?, spans: [{ id, parentId, kind: 'run'|'step'|'model'|'tool'|'wait', name, label, tier?, startMs, endMs, status: 'ok'|'failed'|'retried'|'cancelled'|'skipped', tokens?: {in,out}, cost?, error?, attrs? }] }</code> · <code>selected</code> span id · <code>currency</code> (ISO code, default <code>EUR</code>) · <code>waits</code> <code>auto</code>|<code>compress</code>|<code>scale</code></td></tr><tr><td>Events</td><td><code>vg-span-select</code> <code>{ id, span, traceId }</code> (<code>id: null</code> when the panel is closed)</td></tr><tr><td>Slots</td><td>none</td></tr><tr><td>Keyboard</td><td>Rows are a treegrid. <code>↑</code> <code>↓</code> move, <code>→</code> opens a row or goes to its first child, <code>←</code> closes it or goes to its parent, <code>Home</code> <code>End</code>, <code>Enter</code>/<code>Space</code> select, <code>+</code> zooms in on the focused span, <code>-</code> zooms out, <code>0</code> shows the whole run. Zoom and pan are also buttons.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Tool calls take the colour of their risk tier, named with the labels of <code>agent/_tiers.js</code>. Time the run spent waiting for a person (<code>kind: 'wait'</code>) is hatched in a neutral tone and labelled &quot;waiting for you&quot;; failed and retried spans carry a glyph and a word as well as a colour. <code>span.attrs</code> may hold <code>input</code>, <code>output</code>, <code>attempt</code>, <code>decision</code>, <code>argsBefore</code>/<code>argsAfter</code>; the detail panel shows them as a value tree.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>When waiting is at least half of the run (<code>waits=&quot;auto&quot;</code>), each wait is drawn as a short break so the agent's own work gets the width. The axis then carries break marks and the sentence &quot;3 waits cut short: 1 min 58 s not drawn&quot;; the &quot;Cut waits short&quot; button puts the waits back to scale. Durations in the &quot;Took&quot; column are always the real ones.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>trace-from-run.js</code> (no DOM) builds this shape from a kit run event log: <code>traceFromRun(events, { runId })</code>. Plan review, approvals, questions and pauses become <code>wait</code> spans; a retried step becomes one span per attempt.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_tiers.js",
+  "core/element.js",
+  "core/icons.js",
+  "observe/_base.js",
+  "observe/_util.js",
+  "observe/trace-layout.js",
+  "observe/trace.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-tool-health",
+ "next": "vg-activity"
+}

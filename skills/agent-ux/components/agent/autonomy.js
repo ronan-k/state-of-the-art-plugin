@@ -75,7 +75,11 @@ export class VgAutonomy extends VgElement {
   render() {
     const tasks = Array.isArray(this.tasks) ? this.tasks : [];
     if (this.compact) return this.line(this.taskId ? tasks.filter((t) => t.id === this.taskId) : tasks);
-    if (!tasks.length) return html`<div class="card body"><p class="empty">No kinds of task are set up for this agent yet.</p></div>`;
+    if (!tasks.length) return html`
+      <div class="card">
+        <div class="hd"><h3 class="caps">${this.heading}</h3></div>
+        <div class="body"><p class="empty">No kinds of task are set up for this agent yet.</p></div>
+      </div>`;
     return html`
       <div class="card">
         <div class="hd">

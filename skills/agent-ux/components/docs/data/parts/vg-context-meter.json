@@ -1,0 +1,134 @@
+{
+ "tag": "vg-context-meter",
+ "name": "Context meter",
+ "d": "How full the context window is and with what",
+ "lib": "agent",
+ "code": "AG·07",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "warning",
+   "title": "Past the threshold",
+   "note": "The conversation has filled the window past the tick at 80 %. The meter says what will happen and offers to compact; the host answers with the smaller usage.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-context-meter id=\"cm\"></vg-context-meter>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"cm-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"cm-ev\">Compact the conversation to see the event.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('cm');\n  const ev = document.getElementById('cm-ev');\n  const reset = () => {\n    el.compacting = false;\n    el.usage = { total: 200000, categories: { system: 6200, tools: 21400, conversation: 118600, files: 24800 } };\n    ev.textContent = 'Compact the conversation to see the event.';\n  };\n  reset();\n  el.addEventListener('vg-context-compact', (e) => {\n    ev.textContent = `vg-context-compact ${JSON.stringify(e.detail)}`;\n    setTimeout(() => {\n      el.usage = { total: 200000, categories: { system: 6200, tools: 21400, conversation: 19800, files: 24800 } };\n      el.compacting = false;\n      ev.textContent = 'Compacted: 118.6k of conversation became a 19.8k summary.';\n    }, 1600);\n  });\n  document.getElementById('cm-reset').addEventListener('click', reset);\n</script>",
+   "code": "<vg-context-meter id=\"cm\"></vg-context-meter>\n\n<script type=\"module\">\n  const el = document.getElementById('cm');\n  const ev = document.getElementById('cm-ev');\n  const reset = () => {\n    el.compacting = false;\n    el.usage = { total: 200000, categories: { system: 6200, tools: 21400, conversation: 118600, files: 24800 } };\n    ev.textContent = 'Compact the conversation to see the event.';\n  };\n  reset();\n  el.addEventListener('vg-context-compact', (e) => {\n    ev.textContent = `vg-context-compact ${JSON.stringify(e.detail)}`;\n    setTimeout(() => {\n      el.usage = { total: 200000, categories: { system: 6200, tools: 21400, conversation: 19800, files: 24800 } };\n      el.compacting = false;\n      ev.textContent = 'Compacted: 118.6k of conversation became a 19.8k summary.';\n    }, 1600);\n  });\n  document.getElementById('cm-reset').addEventListener('click', reset);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "idle",
+   "title": "Comfortable",
+   "note": "Well under the threshold: segments by what fills the window, also listed with figures so colour is never the only key.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-context-meter id=\"cm\"></vg-context-meter>\n<script type=\"module\">\n  document.getElementById('cm').usage = { total: 200000, categories: { system: 6200, tools: 14800, conversation: 31000, files: 22400 } };\n</script>",
+   "code": "<vg-context-meter id=\"cm\"></vg-context-meter>\n<script type=\"module\">\n  document.getElementById('cm').usage = { total: 200000, categories: { system: 6200, tools: 14800, conversation: 31000, files: 22400 } };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "full",
+   "title": "Full",
+   "note": "From 95 % the meter says the window is full: the next turns will drop the oldest messages unless it is compacted.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-context-meter id=\"cm\"></vg-context-meter>\n<script type=\"module\">\n  document.getElementById('cm').usage = { total: 200000, categories: { system: 6200, tools: 28000, conversation: 131000, files: 29500 } };\n</script>",
+   "code": "<vg-context-meter id=\"cm\"></vg-context-meter>\n<script type=\"module\">\n  document.getElementById('cm').usage = { total: 200000, categories: { system: 6200, tools: 28000, conversation: 131000, files: 29500 } };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Window size unknown",
+   "note": "Without usage figures the meter says it cannot tell, instead of drawing an empty bar.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-context-meter></vg-context-meter>",
+   "code": "<vg-context-meter></vg-context-meter>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "warning",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "agent/context-meter.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "usage",
+   "attr": "usage",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ total, categories: { system, tools, conversation, files } } in tokens"
+  },
+  {
+   "name": "threshold",
+   "attr": "threshold",
+   "type": "Number",
+   "default": "0.8",
+   "reflect": false,
+   "doc": "Share of the window (0 to 1) above which compacting is offered"
+  },
+  {
+   "name": "compacting",
+   "attr": "compacting",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Compaction in progress: set by the component when the host accepts, reset by the host"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-context-compact",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-after.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>usage</code></td><td>object</td><td></td><td><code>{ total, categories: { system, tools, conversation, files } }</code> in tokens</td></tr><tr><td><code>threshold</code></td><td>number</td><td><code>0.8</code></td><td>Share of the window from which compacting is offered</td></tr><tr><td><code>compacting</code></td><td>boolean</td><td><code>false</code></td><td>Set when the host accepts; the host sets it back with the new <code>usage</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-context-compact</code></td><td><code>{ used, total, conversation }</code></td><td>Cancelable</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>The bar is <code>role=&quot;meter&quot;</code> with <code>aria-valuetext</code> such as &quot;171k of 200k tokens used, 86%&quot;. Levels: below the threshold, at or above it (warning), 95% and above (full). The breakdown table is in a native disclosure.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_after-util.js",
+  "agent/_tiers.js",
+  "agent/context-meter.js",
+  "core/element.js",
+  "core/icons.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-clarify",
+ "next": "vg-evidence"
+}

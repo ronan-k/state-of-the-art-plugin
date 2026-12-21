@@ -1,0 +1,130 @@
+<vg-example id="overview" title="A short report" note="Written from scratch, no library: headings, emphasis, lists, task lists, tables and code. The citation marker is a button; links open in a new tab." card>
+  <div class="ex-medium">
+    <vg-markdown id="md-o" heading-base="4"></vg-markdown>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <p class="ex-ev" id="md-o-ev">Press the citation marker to see vg-cite-open.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('md-o');
+    const ev = document.getElementById('md-o-ev');
+    el.citations = [{ id: 'r1', title: 'Desk report, week 51', kind: 'doc' }];
+    el.text = [
+      '# Refund review, week 51',
+      '',
+      'The desk closed **212 tickets**, of which *38* ended in a refund. Median time to refund fell from ~~9 h~~ to **4 h 10** once the agent prepared the `orders.refund` call for approval.[^1]',
+      '',
+      '| Reason | Tickets | Refunded |',
+      '|:-------|--------:|---------:|',
+      '| Damaged item | 61 | 2 940,00 € |',
+      '| Late delivery | 44 | 1 180,50 € |',
+      '| Wrong item | 19 | 905,00 € |',
+      '',
+      '- [x] Carrier claims opened automatically',
+      '- [ ] Partial refunds for multi-item orders',
+    ].join('\n');
+    el.addEventListener('vg-cite-open', (e) => { ev.textContent = `vg-cite-open ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="streaming" title="Streaming, one character at a time" note="Fed one character at a time with syntax that breaks naive renderers: markers split across chunks, a table arriving cell by cell, a fence inside a list. Nothing appears as raw syntax, and a finished block is never redrawn.">
+  <div class="ex-medium">
+    <vg-markdown id="md-s" heading-base="5"></vg-markdown>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="md-s-reset">Replay</button>
+    <p class="ex-ev" id="md-s-ev">streaming: true</p>
+  </div>
+  <script type="module">
+    import { streamText } from '../chat/index.js';
+    const el = document.getElementById('md-s');
+    const ev = document.getElementById('md-s-ev');
+    el.citations = [{ id: 't', title: 'Ticket #9912', kind: 'record' }];
+    const text = [
+      '## Refund **#4821**: *damaged* item',
+      '',
+      'Camille\'s lamp arrived with a ~~scratched~~ **cracked base**, so the `orders.refund` call applies, per [the damaged-item rule](https://desk.example.com/policy#damaged) and ticket 9912.[^1]',
+      '',
+      '| Line | Item | Amount |',
+      '|:--|:--|--:|',
+      '| 1 | Arc floor lamp, `brass` | 79,00 € |',
+      '| 2 | Delivery **(standard)** | 5,00 € |',
+      '| 3 | Total | **84,00 €** |',
+      '',
+      '1. Check the photo',
+      '2. Refund with:',
+      '',
+      '   ```sh',
+      '   desk refund 4821 --amount 84.00 --dry-run',
+      '   ```',
+      '3. Tell Camille',
+      '',
+      'Tricky inline: 5*3 = 15 is not emphasis, snake_case_name is not either. Last words: **done**.',
+    ].join('\n');
+    let abort = null;
+    async function play() {
+      abort?.abort();
+      const mine = (abort = new AbortController());
+      el.text = '';
+      el.streaming = true;
+      ev.textContent = 'streaming: true';
+      for await (const d of streamText(text, { chunk: [1, 3], interval: 18, signal: mine.signal })) el.append(d);
+      if (abort !== mine) return;
+      el.streaming = false;
+      ev.textContent = 'streaming: false';
+    }
+    document.getElementById('md-s-reset').addEventListener('click', play);
+    play();
+  </script>
+</vg-example>
+
+<vg-example id="safe" title="Untrusted text stays text" note="Raw HTML in the source is shown as text, links are http, https or mailto only, and images become links so nothing is fetched on the model's say-so.">
+  <div class="ex-medium">
+    <vg-markdown id="md-x"></vg-markdown>
+  </div>
+  <script type="module">
+    document.getElementById('md-x').text = [
+      'Raw HTML is not rendered: <b>this stays text</b> and so does <img src=x onerror=alert(1)>.',
+      '',
+      'Bare addresses become links, like https://desk.example.com/reports/week-51, and so do [named ones](https://desk.example.com/policy "Refund policy").',
+      '',
+      'A link with an unsafe target, such as [this one](javascript:alert(1)), keeps its words and loses the link.',
+      '',
+      '![Photo of the cracked base](https://desk.example.com/tickets/9912/photo.jpg)',
+    ].join('\n');
+  </script>
+</vg-example>
+
+<vg-example id="long" title="A long answer" note="Nested lists, a quote, a wide table that scrolls inside itself, a code block and a rule. The measure stays readable however wide the column is.">
+  <vg-markdown id="md-l" heading-base="4"></vg-markdown>
+  <script type="module">
+    document.getElementById('md-l').text = [
+      '## What changed this week',
+      '',
+      '1. Damaged-item tickets are refunded **without a return** under 100 €',
+      '2. Late deliveries are checked against the carrier feed before anyone answers',
+      '   - a parcel still moving gets a status reply, not a refund',
+      '   - a parcel stuck for 5 days gets the refund *and* a carrier claim',
+      '3. Anything above 100 € waits for Ana',
+      '',
+      '> Refunds above 100 € need a second approval. The agent prepares the call and stops; it never sends one of these on its own.',
+      '',
+      '| Reason | Tickets | Refunded | Median time | Oldest open | Escalated | Carrier claims |',
+      '|:-------|--------:|---------:|:-----------:|:-----------:|----------:|---------------:|',
+      '| Damaged item | 61 | 2 940,00 € | 3 h 05 | 2 days | 4 | 22 |',
+      '| Late delivery | 44 | 1 180,50 € | 4 h 40 | 5 days | 7 | 18 |',
+      '| Wrong item | 19 | 905,00 € | 6 h 12 | 1 day | 1 | 0 |',
+      '| Changed mind | 88 | 0,00 € | n/a | 3 days | 0 | 0 |',
+      '',
+      'The approval payload is small on purpose:',
+      '',
+      '```json',
+      '{ "tool": "orders.refund", "order": 4821, "amount": 84.00, "approved_by": null }',
+      '```',
+      '',
+      '---',
+      '',
+      'Next review on Monday 28 December. Questions to refunds@desk.example.com.',
+    ].join('\n');
+  </script>
+</vg-example>

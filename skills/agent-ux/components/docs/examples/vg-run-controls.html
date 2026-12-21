@@ -1,0 +1,70 @@
+<vg-example id="running" title="Running" note="Stop and Pause stay within reach while the agent works. Stop is drawn heavier, and asks once, in place, saying what happens to the work already done." card>
+  <vg-run-controls id="rc" label="Refund for order #4821" partial-note="3 finished steps are kept. The refund has not been sent."></vg-run-controls>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="rc-reset">Reset</button>
+    <p class="ex-ev" id="rc-ev">Pause, resume or stop to see the event.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('rc');
+    const ev = document.getElementById('rc-ev');
+    let t;
+    const reset = () => {
+      clearTimeout(t);
+      el.status = 'running';
+      el.startedAt = String(Date.now() - 38_000);
+      ev.textContent = 'Pause, resume or stop to see the event.';
+    };
+    reset();
+    el.addEventListener('vg-run-pause', () => { ev.textContent = 'vg-run-pause {}'; });
+    el.addEventListener('vg-run-resume', () => { ev.textContent = 'vg-run-resume {}'; });
+    el.addEventListener('vg-run-stop', (e) => {
+      ev.textContent = `vg-run-stop ${JSON.stringify(e.detail)}`;
+      // The bar shows "stopping" until the host confirms the run has ended.
+      t = setTimeout(() => { el.status = 'stopped'; }, 1200);
+    });
+    document.getElementById('rc-reset').addEventListener('click', reset);
+  </script>
+  <template data-react>
+import { VgRunControls } from "@/components/agent-ux/run-controls";
+
+<VgRunControls
+  status={run.status}
+  label="Refund for order #4821"
+  startedAt={run.startedAt}
+  partialNote="3 finished steps are kept. The refund has not been sent."
+  onPause={() => run.pause()}
+  onResume={() => run.resume()}
+  onStop={(e) => run.stop(e.detail.reason)}
+/>
+  </template>
+</vg-example>
+
+<vg-example id="waiting" title="Held for you" note="While the run waits for a person the bar says so with the hand mark, stops its clock, and keeps both controls. waiting-on takes a kind of wait or your own words.">
+  <div class="ex-stack">
+    <vg-run-controls status="waiting" waiting-on="approval" label="Refund for order #4830" elapsed="21000"></vg-run-controls>
+    <vg-run-controls status="waiting" waiting-on="Léa Martin in Finance has to release the payment" label="Refund for order #4907" elapsed="64000"></vg-run-controls>
+  </div>
+</vg-example>
+
+<vg-example id="paused" title="Paused" note="Paused by you: the clock stops at the time spent and Resume takes the place of Pause. Stop still asks first.">
+  <vg-run-controls id="rc" status="paused" label="Weekly refund batch, 14 orders" elapsed="252000" partial-note="7 refunds are sent and stay sent. The other 7 are not started."></vg-run-controls>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="rc-reset">Reset</button>
+    <p class="ex-ev" id="rc-ev">Resume or stop to see the event.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('rc');
+    const ev = document.getElementById('rc-ev');
+    el.addEventListener('vg-run-resume', () => { ev.textContent = 'vg-run-resume {}'; });
+    el.addEventListener('vg-run-pause', () => { ev.textContent = 'vg-run-pause {}'; });
+    el.addEventListener('vg-run-stop', (e) => { ev.textContent = `vg-run-stop ${JSON.stringify(e.detail)}`; setTimeout(() => { el.status = 'stopped'; }, 1200); });
+    document.getElementById('rc-reset').addEventListener('click', () => { el.status = 'paused'; el.elapsed = 252000; ev.textContent = 'Resume or stop to see the event.'; });
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Stopped and finished" note="Once the run has ended the bar is a record: how long it ran and, after a stop, what was kept.">
+  <div class="ex-stack">
+    <vg-run-controls status="stopped" label="Refund for order #4790" elapsed="19000" partial-note="2 finished steps are kept. The refund was not sent."></vg-run-controls>
+    <vg-run-controls status="finished" label="Refund for order #4655" elapsed="41000"></vg-run-controls>
+  </div>
+</vg-example>

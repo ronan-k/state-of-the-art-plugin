@@ -1,0 +1,128 @@
+{
+ "tag": "vg-stream-text",
+ "name": "Stream text",
+ "d": "Text that arrives in pieces",
+ "lib": "motion",
+ "code": "MO·06",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A plain-text answer, streaming",
+   "note": "Each new word fades in once; earlier words are not touched and nothing shifts, because only opacity changes. Tokens are batched per frame and inserted as text, so markup in a token is shown, not parsed. When the stream ends the spans fold into one text node.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-stream-text id=\"st\" text=\"Camille is eligible for a full refund of 84,00 €. The parcel arrived 6 days ago with a cracked base, which the carrier logged at the depot.\"><span slot=\"empty\">No answer yet.</span></vg-stream-text>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"st-go\">Stream the answer</button>\n  <button type=\"button\" id=\"st-fail\">Stream, then fail</button>\n  <p class=\"ex-ev\" id=\"st-ev\">Stream to see the event.</p>\n</div>\n<script type=\"module\">\n  const st = document.getElementById('st');\n  // Append each chunk as it arrives from your stream, then mark it settled.\n  async function play(chunks, { failAt = Infinity } = {}) {\n    st.reset();\n    for (let i = 0; i < chunks.length; i++) {\n      if (i === failAt) { st.append('\\n\\nThe connection dropped. This answer is incomplete.'); break; }\n      st.append(chunks[i]);\n      await new Promise((r) => setTimeout(r, 55));\n    }\n    st.settled = true;\n  }\n  const ANSWER = 'Camille is eligible for a full refund of 84,00 €.\\n\\nThe parcel arrived 6 days ago with a cracked base, which the carrier logged at the depot, and the amount is under the 150,00 € limit for refunds without a return. I have not sent anything yet: the refund and the email <to Camille> are waiting for your approval.';\n  window.streamAnswer = (opts) => play(ANSWER.match(/[\\s\\S]{1,7}/g), opts);\n</script>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('st-ev');\n  document.getElementById('st').addEventListener('vg-settled', (e) => { ev.textContent = `vg-settled { text: ${e.detail.text.length} characters }`; });\n  document.getElementById('st-go').addEventListener('click', () => { ev.textContent = 'streaming…'; window.streamAnswer(); });\n  document.getElementById('st-fail').addEventListener('click', () => { ev.textContent = 'streaming…'; window.streamAnswer({ failAt: 14 }); });\n</script>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-stream-text id=\"st\" text=\"Camille is eligible for a full refund of 84,00 €. The parcel arrived 6 days ago with a cracked base, which the carrier logged at the depot.\"><span slot=\"empty\">No answer yet.</span></vg-stream-text>\n</div>\n\n<script type=\"module\">\n  const st = document.getElementById('st');\n  // Append each chunk as it arrives from your stream, then mark it settled.\n  async function play(chunks, { failAt = Infinity } = {}) {\n    st.reset();\n    for (let i = 0; i < chunks.length; i++) {\n      if (i === failAt) { st.append('\\n\\nThe connection dropped. This answer is incomplete.'); break; }\n      st.append(chunks[i]);\n      await new Promise((r) => setTimeout(r, 55));\n    }\n    st.settled = true;\n  }\n  const ANSWER = 'Camille is eligible for a full refund of 84,00 €.\\n\\nThe parcel arrived 6 days ago with a cracked base, which the carrier logged at the depot, and the amount is under the 150,00 € limit for refunds without a return. I have not sent anything yet: the refund and the email <to Camille> are waiting for your approval.';\n  window.streamAnswer = (opts) => play(ANSWER.match(/[\\s\\S]{1,7}/g), opts);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "running",
+   "title": "A status line",
+   "note": "A short line the agent rewrites as it works. A text that does not start with the current one starts over; one that extends it appends only the difference.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-stream-text id=\"st\" text=\"Checking order #4821 against the refund policy.\"><span slot=\"empty\">Waiting for the agent.</span></vg-stream-text>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"st-next\">Next status</button>\n</div>\n<script type=\"module\" data-nocode>\n  const st = document.getElementById('st');\n  const STATUSES = [\n    'Checking order #4821 against the refund policy.',\n    'Checking order #4821 against the refund policy. Inside 30 days, under 150,00 €.',\n    'Reading the carrier’s damage report for parcel 6A 2219 8804 1173.',\n    'Refunding 84,00 € to the card ending 4417.',\n    'Done. 84,00 € refunded to Camille Durand; she has been emailed.',\n  ];\n  let i = 0;\n  document.getElementById('st-next').addEventListener('click', () => { i = (i + 1) % STATUSES.length; st.text = STATUSES[i]; });\n</script>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-stream-text id=\"st\" text=\"Checking order #4821 against the refund policy.\"><span slot=\"empty\">Waiting for the agent.</span></vg-stream-text>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Before the first token",
+   "note": "Until text arrives, the empty slot says what will appear.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-stream-text><span slot=\"empty\">Waiting for the agent to start on ticket #9912.</span></vg-stream-text>\n</div>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-stream-text><span slot=\"empty\">Waiting for the agent to start on ticket #9912.</span></vg-stream-text>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "motion/stream-text.js",
+ "module": "motion/index.js",
+ "props": [
+  {
+   "name": "text",
+   "attr": "text",
+   "type": "String",
+   "default": "''",
+   "reflect": false,
+   "doc": "The whole text so far. Setting a longer text that starts with the current one appends the difference; anything else starts over."
+  },
+  {
+   "name": "settled",
+   "attr": "settled",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "The stream has ended: per-word spans are removed and the text becomes one text node."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-settled",
+   "cancelable": false
+  }
+ ],
+ "slots": [
+  {
+   "name": "empty"
+  }
+ ],
+ "reference": {
+  "from": "motion/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Appearing text for streamed tokens. <strong>For short status lines and plain-text answers.</strong> Markdown streaming, code blocks and citations belong to <code>chat/</code>.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>text</code></td><td>String</td><td><code>''</code></td><td>The whole text so far. A longer text that starts with the current one appends the difference; anything else starts over</td></tr><tr><td><code>settled</code></td><td>Boolean</td><td>false</td><td>The stream has ended: spans are folded into one text node. Reflected</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-settled</code></td><td><code>{ text }</code></td><td>Fired when <code>settled</code> becomes true</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "slots",
+    "html": "<table><thead><tr><th scope=\"col\">Slot</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>empty</code></td><td>Shown while there is no text</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Methods: <code>append(chunk)</code>, <code>reset()</code>. Behaviour: chunks are batched per animation frame; each word is a span that fades in once over <code>--vg-dur-2</code>; whitespace is kept as written (<code>white-space: pre-wrap</code>); words that have finished fading are folded back into text on the next frame, so the DOM holds only the last few frames' spans. Text is inserted as text nodes: markup in a token is shown, never parsed. Text present when the element connects does not fade. Accessibility: the host has <code>aria-busy=&quot;true&quot;</code> while streaming. It is not a live region (streaming text must not be one); announce the settled text from <code>vg-settled</code> if it should be spoken.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "motion/_util.js",
+  "motion/_words.js",
+  "motion/stream-text.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-reveal",
+ "next": "vg-swap"
+}

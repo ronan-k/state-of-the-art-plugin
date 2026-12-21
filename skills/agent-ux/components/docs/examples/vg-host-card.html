@@ -1,0 +1,71 @@
+<vg-example id="idle" title="Waiting for a press" note="A card that lives inside someone else’s assistant: one job, two actions at most. A refund needs approval, so the card carries the tier mark, what pressing costs and who enforces the gate." card width="420">
+  <vg-host-card id="hc-idle" app="Refund desk" heading="Refund order #4821" tier="costly" enforced-by="Refund desk" status-text="Nothing has been refunded yet"
+    consequence="84,00 € leaves the company account. Only Finance can reverse it."
+    facts='[{"label":"Customer","value":"Camille Durand"},{"label":"Amount","value":"84,00 €"},{"label":"Reason","value":"Damaged on arrival"}]'
+    actions='[{"id":"refund","label":"Refund 84,00 €","primary":true},{"id":"dismiss","label":"Not now"}]'></vg-host-card>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="hc-idle-reset">Reset</button>
+    <p class="ex-ev" id="hc-idle-ev">Press an action to see vg-card-action.</p>
+  </div>
+  <script type="module">
+    const card = document.getElementById('hc-idle');
+    const ev = document.getElementById('hc-idle-ev');
+    let timer;
+    card.addEventListener('vg-card-action', (e) => {
+      ev.textContent = `vg-card-action ${JSON.stringify(e.detail)}`;
+      if (e.detail.id === 'dismiss') { card.statusText = 'Nothing was refunded. Ask again when you are ready.'; return; }
+      card.state = 'working';
+      card.statusText = 'Asking the refund desk to refund 84,00 €';
+      timer = setTimeout(() => { card.state = 'done'; card.statusText = 'Refund of 84,00 € sent to Camille Durand’s card. Finance can reverse it.'; }, 1500);
+    });
+    document.getElementById('hc-idle-reset').addEventListener('click', () => {
+      clearTimeout(timer);
+      card.state = 'idle';
+      card.statusText = 'Nothing has been refunded yet';
+      ev.textContent = 'Press an action to see vg-card-action.';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="running" title="Working" note="While the request is out, the status line says what is happening and the actions are inert until it settles." width="420">
+  <vg-host-card app="Refund desk" heading="Refund order #4821" tier="costly" enforced-by="Refund desk" state="working" status-text="Asking the refund desk to refund 84,00 €"
+    consequence="84,00 € leaves the company account. Only Finance can reverse it."
+    facts='[{"label":"Customer","value":"Camille Durand"},{"label":"Amount","value":"84,00 €"},{"label":"Reason","value":"Damaged on arrival"}]'
+    actions='[{"id":"refund","label":"Refund 84,00 €","primary":true},{"id":"dismiss","label":"Not now"}]'></vg-host-card>
+</vg-example>
+
+<vg-example id="done" title="Done" note="The result replaces the actions and the tier edge goes quiet. The reference is there to quote to Finance." width="420">
+  <vg-host-card app="Refund desk" heading="Refund order #4821" tier="costly" enforced-by="Refund desk" state="done" status-text="Refund of 84,00 € sent to Camille Durand’s card. Finance can reverse it."
+    facts='[{"label":"Customer","value":"Camille Durand"},{"label":"Amount","value":"84,00 €"},{"label":"Reference","value":"rf_20931"}]'
+    actions='[{"id":"refund","label":"Refund 84,00 €","primary":true},{"id":"dismiss","label":"Not now"}]'></vg-host-card>
+</vg-example>
+
+<vg-example id="failed" title="Failed" note="It says what did not happen, so nobody wonders whether money moved, and offers to try again." width="420">
+  <vg-host-card id="hc-fail" app="Refund desk" heading="Refund order #4821" tier="costly" enforced-by="Refund desk" state="failed" status-text="The payment provider did not answer. Nothing was refunded; you can try again."
+    facts='[{"label":"Customer","value":"Camille Durand"},{"label":"Amount","value":"84,00 €"},{"label":"Reason","value":"Damaged on arrival"}]'
+    actions='[{"id":"refund","label":"Try again","primary":true},{"id":"dismiss","label":"Not now"}]'></vg-host-card>
+  <div class="ex-bar" data-nocode>
+    <p class="ex-ev" id="hc-fail-ev">Press an action to see vg-card-action.</p>
+  </div>
+  <script type="module">
+    const ev = document.getElementById('hc-fail-ev');
+    document.getElementById('hc-fail').addEventListener('vg-card-action', (e) => { ev.textContent = `vg-card-action ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Rules broken, long names" note="This card was given three actions and a very long customer name. Two actions are drawn and the third is flagged inside the card because it sets dev; without it the card only raises vg-card-violation." width="420">
+  <vg-host-card id="hc-dev" dev app="Refund desk" heading="Refund order #4790 for Tomás Echeverría-Larrañaga de la Fuente" tier="costly" status-text="Nothing has been refunded yet"
+    facts='[{"label":"Customer","value":"Tomás Echeverría-Larrañaga de la Fuente"},{"label":"Amount","value":"12,50 €"}]'
+    actions='[{"id":"refund","label":"Refund 12,50 €","primary":true},{"id":"credit","label":"Give store credit instead"},{"id":"escalate","label":"Escalate to Finance"}]'></vg-host-card>
+  <div class="ex-bar" data-nocode>
+    <p class="ex-ev" id="hc-dev-ev">Waiting for vg-card-violation.</p>
+  </div>
+  <script type="module">
+    const ev = document.getElementById('hc-dev-ev');
+    const card = document.getElementById('hc-dev');
+    const show = (v) => { ev.textContent = `vg-card-violation ${JSON.stringify(v)}`; };
+    card.addEventListener('vg-card-violation', (e) => show(e.detail.violations));
+    // The audit ran when the card connected, before this listener: read what it found.
+    customElements.whenDefined('vg-host-card').then(() => { if (card.violations?.length) show(card.violations); });
+  </script>
+</vg-example>

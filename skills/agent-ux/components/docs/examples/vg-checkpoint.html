@@ -1,0 +1,42 @@
+<vg-example id="overview" title="Restore points of a run" note="The cost of going back is stated before the button is pressed: what is put back and how many later steps are thrown away. The confirmation happens in place, with focus on the safe choice; Escape backs out." card>
+  <div class="ex-stack">
+    <vg-checkpoint id="cp1" checkpoint-id="cp-1" label="Before any change" restores="3" unit="ticket" discards="5"></vg-checkpoint>
+    <vg-checkpoint id="cp2" checkpoint-id="cp-2" label="After labelling, before replies to Camille Durand, Bastien Leroy and Nadia Benali" restores="3" unit="draft" discards="2"></vg-checkpoint>
+    <vg-checkpoint id="cp3" checkpoint-id="cp-3" label="Replies sent" status="current"></vg-checkpoint>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="cp-reset">Reset</button>
+    <p class="ex-ev" id="cp-ev">Restore a point to see the event.</p>
+  </div>
+  <script type="module">
+    const all = ['cp1', 'cp2', 'cp3'].map((id) => document.getElementById(id));
+    const ev = document.getElementById('cp-ev');
+    const reset = () => {
+      const now = Date.now(), min = 60_000;
+      all[0].at = now - 18 * min; all[1].at = now - 11 * min; all[2].at = now - 3 * min;
+      all[0].status = 'available'; all[1].status = 'available'; all[2].status = 'current';
+      ev.textContent = 'Restore a point to see the event.';
+    };
+    reset();
+    for (const cp of all) {
+      cp.addEventListener('vg-checkpoint-restore', (e) => {
+        ev.textContent = `vg-checkpoint-restore ${JSON.stringify(e.detail)}`;
+        // Restoring one point makes it the current one; the others become available again.
+        for (const o of all) if (o !== cp && o.status !== 'available') o.status = 'available';
+      });
+    }
+    document.getElementById('cp-reset').addEventListener('click', reset);
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Restored" note="After a restore the point says so and when; the run carries on from there. A detail string replaces the computed summary when the host knows better.">
+  <div class="ex-stack">
+    <vg-checkpoint id="cp1" checkpoint-id="cp-7" label="Before the refund batch" status="restored" detail="14 tickets and their labels were put back as they were at 09:12."></vg-checkpoint>
+    <vg-checkpoint id="cp2" checkpoint-id="cp-8" label="Batch half done, 7 refunds sent" restores="7" unit="record" discards="9"></vg-checkpoint>
+  </div>
+  <script type="module">
+    const now = Date.now(), min = 60_000;
+    document.getElementById('cp1').at = now - 52 * min;
+    document.getElementById('cp2').at = now - 31 * min;
+  </script>
+</vg-example>

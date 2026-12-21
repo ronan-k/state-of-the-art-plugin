@@ -1,5 +1,5 @@
 "use client";
-// <vg-waiting> for React: Waiting. UNTESTED in a React app (see registry/README.md).
+// <vg-waiting> for React: Waiting. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: client/waiting.js. Example:
 //   <VgWaiting heading="Working out your credit" steps={["Checking the outage window", "Computing the credit"]} active={1} />
 import { VgHost, type VgHostProps } from "./ux-react";

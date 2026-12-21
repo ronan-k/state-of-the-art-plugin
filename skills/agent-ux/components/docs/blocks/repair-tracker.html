@@ -1,0 +1,21 @@
+<vg-example id="screen" title="Repair tracker" note="A repair tracked like a fitting: each station named, the current one alive, the last update and who it came from." stage="phone" imports="../client/index.js">
+
+  <vg-app-bar brand="orvelle" back></vg-app-bar>
+  <vg-case-tracker id="case" heading="Your cardholder repair" eta="Thursday 7 January" eta-label="Back with you by" reference="Commission 4821 · cognac calf" current="2"></vg-case-tracker>
+  <script type="module">
+    const tracker = document.getElementById('case');
+    tracker.stations = [
+      { label: 'Received at the workshop', at: '2 Dec' },
+      { label: 'Inspected', detail: 'Stitch opened on one edge' },
+      { label: 'Restitched by hand', detail: 'Inès, at the bench now' },
+      { label: 'Final inspection' },
+      { label: 'On its way to you' },
+    ];
+    tracker.latest = { text: 'Inès matched the thread to the original. Stitching began this morning.', by: 'From the workshop log', at: '09:40' };
+  </script>
+  <script type="module" data-nocode>
+    // The preview frame can dress the phone in another brand: the app bar follows it.
+    const worn = document.querySelector('vg-phone')?.getAttribute('brand');
+    if (worn) document.querySelector('vg-app-bar').brand = worn;
+  </script>
+</vg-example>

@@ -62,7 +62,7 @@ export class VgForm extends VgElement {
     /** No submit button and no submit on Enter: a parent (the surface) decides when to send */
     embedded: Boolean,
     /** Show the fields but do not let them change */
-    disabled: Boolean,
+    disabled: { type: Boolean, reflect: true },
   };
 
   static styles = css`
@@ -73,6 +73,10 @@ export class VgForm extends VgElement {
     label { font-size: var(--vg-text-sm); font-weight: 600; line-height: var(--vg-leading-tight); }
     .optional { font-weight: 400; color: var(--vg-fg-3); }
     .hint { color: var(--vg-fg-2); font-size: var(--vg-text-xs); }
+    /* Read only: a record, not a control. Sunk surface, quiet text and border, no shadow, no pointer. */
+    .field:disabled { background: var(--vg-surface-2); color: var(--vg-fg-2); -webkit-text-fill-color: var(--vg-fg-2); border-color: var(--vg-line); box-shadow: none; cursor: default; opacity: 1; }
+    :host([disabled]) label, :host([disabled]) .check span { color: var(--vg-fg-2); }
+    :host([disabled]) .check input { cursor: default; }
     .field { margin-top: var(--vg-s-1); }
     .f[data-type="number"] .field, .f[data-type="date"] .field { max-width: 16ch; }
     .f[data-type="number"] .field { font-variant-numeric: tabular-nums; }

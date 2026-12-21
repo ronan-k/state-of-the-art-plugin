@@ -109,7 +109,7 @@ export function fillAt(timeline, fields, t) {
   return { index: fields.length, chars: 0, moving: false };
 }
 
-/** Which action chips are visible once `shown` words have been heard. */
+/** Which action chips are visible once `shown` words have been heard: a chip at `at` shows with its `at`-th word. */
 export function chipsAt(actions = [], shown = 0) {
-  return actions.filter((a) => (a.at ?? 0) < shown);
+  return actions.filter((a) => (a.at ?? 0) <= shown);
 }

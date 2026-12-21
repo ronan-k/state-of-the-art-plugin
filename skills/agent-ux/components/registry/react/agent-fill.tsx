@@ -1,5 +1,5 @@
 "use client";
-// <vg-agent-fill> for React: Agent fills a form. UNTESTED in a React app (see registry/README.md).
+// <vg-agent-fill> for React: Agent fills a form. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: client/agent-fill.js. Example:
 //   <VgAgentFill autoplay fields={fields} onConfirm={(e) => submit(e.detail.values)} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

@@ -8,7 +8,7 @@ import { createAsync, countOf } from '../states/async-machine.js';
 import { backoffDelay, createRetry } from '../states/backoff.js';
 import { createToastQueue } from '../states/toast-queue.js';
 import { undoable } from '../states/undoable.js';
-import { progressText, plural, formatElapsed, formatCountdown, spokenCountdown, asyncMessage } from '../states/format.js';
+import { progressText, plural, formatElapsed, formatCountdown, spokenCountdown, asyncMessage, inlineEditText } from '../states/format.js';
 
 /** Let every pending promise callback run. */
 const flush = () => new Promise((r) => setImmediate(r));
@@ -522,4 +522,20 @@ test('async announcements', () => {
   assert.equal(asyncMessage('empty', { label: 'orders' }), 'No orders');
   assert.equal(asyncMessage('loading', { label: 'orders' }), 'Loading orders…');
   assert.equal(asyncMessage('idle'), '');
+});
+
+test('inlineEditText: a state set from markup shows the saved value, never an empty field', () => {
+  const v = 'Customer sent photos of the damage';
+  // No edit started (draft null): saving and failed fall back to the saved value.
+  assert.deepEqual(inlineEditText('saving', v, null), { text: v, field: v });
+  assert.deepEqual(inlineEditText('failed', v, null), { text: v, field: v });
+  assert.deepEqual(inlineEditText('idle', v, null), { text: v, field: v });
+  assert.deepEqual(inlineEditText('saved', v, null), { text: v, field: v });
+  // A real edit: saving shows the typed text optimistically, the read view of other states the saved one.
+  assert.deepEqual(inlineEditText('saving', v, 'Carrier accepted'), { text: 'Carrier accepted', field: 'Carrier accepted' });
+  assert.deepEqual(inlineEditText('failed', v, 'Carrier accepted'), { text: v, field: 'Carrier accepted' });
+  // The user cleared the field on purpose: an empty draft is kept, not replaced by the value.
+  assert.deepEqual(inlineEditText('saving', v, ''), { text: '', field: '' });
+  // No value at all: empty text, so the placeholder shows.
+  assert.deepEqual(inlineEditText('saving', undefined, null), { text: '', field: '' });
 });

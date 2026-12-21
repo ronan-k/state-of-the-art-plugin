@@ -1,0 +1,97 @@
+<vg-example id="waiting" title="Asking before a refund" note="Money moves only after a yes. One question says what happens, to whom, how much, and whether it can be taken back." stage="phone" card>
+  <vg-permission-ask
+    heading="Refund your cracked teapot?"
+    amount="24.9"
+    what="We send the money back for the teapot in order #4821"
+    to="Your Visa ending 4410"
+    undo="Yes, for 30 minutes after you approve"
+    approve-label="Yes, refund me"></vg-permission-ask>
+  <template data-react>
+import { VgPermissionAsk } from "@/components/agent-ux/permission-ask";
+
+<VgPermissionAsk
+  heading="Refund your cracked teapot?"
+  amount={24.9}
+  what="We send the money back for the teapot in order #4821"
+  to="Your Visa ending 4410"
+  undo="Yes, for 30 minutes after you approve"
+  approveLabel="Yes, refund me"
+  onApprove={(e) => api.refunds.approve(order.id, e.detail)}
+  onDecline={() => api.refunds.decline(order.id)}
+  onChangeRequest={() => openChat("Change the refund")}
+/>
+  </template>
+</vg-example>
+
+<vg-example id="final" title="Cannot be taken back" note="With final, the undo line becomes a caution with a lock instead of disappearing. No amount is set, so no big number is shown, and the reason line says why the assistant is asking." stage="phone">
+  <vg-permission-ask
+    heading="Send your photos to the carrier?"
+    what="We share your 2 photos of the cracked teapot to open a damage claim"
+    to="Colis Rapide, claims team"
+    undo="No. Once sent, the carrier keeps a copy for its records"
+    final
+    reason="The carrier only pays for damage it can see. Your refund does not depend on this."
+    approve-label="Yes, send the photos"></vg-permission-ask>
+</vg-example>
+
+<vg-example id="interactive" title="Approve, change or decline" note="The bare part, without the phone. Approve and Not now are cancelable: the host sends the decision to its server, and the part changes its own status only if the event was not prevented." width="390">
+  <vg-permission-ask id="pa"
+    heading="Refund your cracked teapot?"
+    amount="24.9"
+    what="We send the money back for the teapot in order #4821"
+    to="Your Visa ending 4410"
+    undo="Yes, for 30 minutes after you approve"
+    approve-label="Yes, refund me"></vg-permission-ask>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="pa-reset">Reset</button>
+    <p class="ex-ev" id="pa-ev">Press a button to see the event.</p>
+  </div>
+  <script type="module">
+    const ask = document.getElementById('pa');
+    ask.addEventListener('vg-approve', (e) => {
+      // Send e.detail ({ amount, currency }) to your server here.
+      // Call e.preventDefault() to keep the question open if the server refuses.
+    });
+  </script>
+  <script type="module" data-nocode>
+    const ask = document.getElementById('pa');
+    const ev = document.getElementById('pa-ev');
+    for (const name of ['vg-approve', 'vg-decline', 'vg-change']) {
+      ask.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail)}`; });
+    }
+    document.getElementById('pa-reset').addEventListener('click', () => {
+      ask.status = 'pending';
+      ev.textContent = 'Press a button to see the event.';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="approved" title="Approved" note="After the yes the buttons give way to a calm confirmation that says what happens next. The receipt comes from the next screen, not from here." stage="phone">
+  <vg-permission-ask
+    heading="Refund your cracked teapot?"
+    amount="24.9"
+    what="We send the money back for the teapot in order #4821"
+    to="Your Visa ending 4410"
+    undo="Yes, for 30 minutes after you approve"
+    status="approved"></vg-permission-ask>
+</vg-example>
+
+<vg-example id="declined" title="Not now" note="Declining is a normal outcome, not an error: nothing was done, and the customer can come back to it from their account." stage="phone">
+  <vg-permission-ask
+    heading="Refund your cracked teapot?"
+    amount="24.9"
+    what="We send the money back for the teapot in order #4821"
+    to="Your Visa ending 4410"
+    undo="Yes, for 30 minutes after you approve"
+    status="declined"></vg-permission-ask>
+</vg-example>
+
+<vg-example id="long" title="Long text" note="A long question, a long recipient and a large amount wrap inside the card; nothing is cut. Below 340 px the icon tiles drop away to keep the text readable." width="390">
+  <vg-permission-ask
+    heading="Refund the whole order, including the delivery fee and the gift wrapping you added at checkout?"
+    amount="1249.5"
+    what="We send back the full price of order #4821: the stoneware teapot set, six cups, the serving tray, express delivery and gift wrapping"
+    to="Camille Durand-Lefèvre, Mastercard ending 0072, the card used for this order on 12 December"
+    undo="Yes, for 30 minutes after you approve. After that, the bank has the money and only it can reverse the payment"
+    reason="Your order is above 1 000 €, so a refund always needs your yes, even when the assistant is sure."></vg-permission-ask>
+</vg-example>

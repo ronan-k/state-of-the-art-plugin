@@ -1,0 +1,1996 @@
+{
+ "kit": {
+  "name": "Agent UX",
+  "version": "0.1",
+  "coreFile": "core/element.js",
+  "registryBase": "https://agent-ux.example/registry/r",
+  "defaultBrand": "base",
+  "brands": [
+   {
+    "id": "base",
+    "name": "Base",
+    "swatches": [
+     "#f4f5f2",
+     "#2438e0"
+    ]
+   },
+   {
+    "id": "bonk",
+    "name": "Bonk",
+    "swatches": [
+     "#ffdd1f",
+     "#5a16e0"
+    ]
+   },
+   {
+    "id": "orvelle",
+    "name": "Maison Orvelle",
+    "swatches": [
+     "#f7f3ea",
+     "#1a1613"
+    ]
+   },
+   {
+    "id": "segfault",
+    "name": "Segfault Cloud",
+    "swatches": [
+     "#0a0f0a",
+     "#39ff14"
+    ]
+   },
+   {
+    "id": "fern",
+    "name": "Hush & Fern",
+    "swatches": [
+     "#f3eee6",
+     "#3f6b57"
+    ]
+   },
+   {
+    "id": "overprint",
+    "name": "Overprint Club",
+    "swatches": [
+     "#f4ede0",
+     "#c2127b"
+    ]
+   },
+   {
+    "id": "wobble",
+    "name": "Wobble",
+    "swatches": [
+     "#2a0c46",
+     "#ff9dd3"
+    ]
+   },
+   {
+    "id": "atlas",
+    "name": "Atlas Air",
+    "swatches": [
+     "#061633",
+     "#ffd400"
+    ]
+   }
+  ]
+ },
+ "libs": [
+  {
+   "id": "agent",
+   "name": "Agent",
+   "code": "AG",
+   "blurb": "The control surface of a run: plan, approval, steps, stop, then receipts, evidence and failure as a state.",
+   "parts": [
+    "vg-approval",
+    "vg-autonomy",
+    "vg-budget",
+    "vg-checkpoint",
+    "vg-citation",
+    "vg-clarify",
+    "vg-context-meter",
+    "vg-evidence",
+    "vg-failure",
+    "vg-handoff",
+    "vg-plan",
+    "vg-queue",
+    "vg-rationale",
+    "vg-receipt",
+    "vg-run-controls",
+    "vg-run-track",
+    "vg-scope",
+    "vg-source",
+    "vg-steps",
+    "vg-subagent",
+    "vg-subagent-group",
+    "vg-taskboard",
+    "vg-timeline",
+    "vg-tool-call",
+    "vg-trust-metrics"
+   ]
+  },
+  {
+   "id": "client",
+   "name": "Client",
+   "code": "CL",
+   "blurb": "The customer on the other side, on a phone: permission in plain words, a form filled in front of you, voice, a receipt.",
+   "parts": [
+    "vg-agent-fill",
+    "vg-app-bar",
+    "vg-assistant-sheet",
+    "vg-case-tracker",
+    "vg-customer-receipt",
+    "vg-did-for-you",
+    "vg-human-handoff",
+    "vg-not-sure",
+    "vg-permission-ask",
+    "vg-phone",
+    "vg-voice-mode",
+    "vg-waiting"
+   ]
+  },
+  {
+   "id": "kinetic",
+   "name": "Kinetic",
+   "code": "KI",
+   "blurb": "Words become actions you can watch: key words fly to what they act on, costly ones wait at a gate, undo plays backward.",
+   "parts": [
+    "vg-kinetic-scene",
+    "vg-kinetic-voice"
+   ]
+  },
+  {
+   "id": "chat",
+   "name": "Chat",
+   "code": "CH",
+   "blurb": "Conversation as the input: Markdown that streams without snapping, a scroller that never fights the reader.",
+   "parts": [
+    "vg-attachment",
+    "vg-code-block",
+    "vg-markdown",
+    "vg-message",
+    "vg-prompt-input",
+    "vg-reasoning",
+    "vg-suggestions",
+    "vg-thread"
+   ]
+  },
+  {
+   "id": "genui",
+   "name": "GenUI",
+   "code": "GU",
+   "blurb": "UI the agent describes, drawn with the kit’s own parts, over a run store and an event stream.",
+   "parts": [
+    "vg-choice",
+    "vg-data-table",
+    "vg-form",
+    "vg-host-card",
+    "vg-run-debug",
+    "vg-run-inspector",
+    "vg-surface"
+   ]
+  },
+  {
+   "id": "canvas",
+   "name": "Canvas",
+   "code": "CA",
+   "blurb": "The work surface beside the conversation: artifacts, diffs, tracked suggestions, a draft to approve.",
+   "parts": [
+    "vg-artifact",
+    "vg-canvas-layout",
+    "vg-checklist-artifact",
+    "vg-diff",
+    "vg-email-draft",
+    "vg-inline-ask",
+    "vg-record-diff",
+    "vg-suggest-doc",
+    "vg-version-history"
+   ]
+  },
+  {
+   "id": "observe",
+   "name": "Observe",
+   "code": "OB",
+   "blurb": "After the fact and across runs: traces, cost, latency, evals, feedback, an audit log.",
+   "parts": [
+    "vg-audit-log",
+    "vg-autonomy-ledger",
+    "vg-compare",
+    "vg-cost-chart",
+    "vg-eval-scorecard",
+    "vg-feedback-inbox",
+    "vg-latency-chart",
+    "vg-run-table",
+    "vg-tool-health",
+    "vg-trace"
+   ]
+  },
+  {
+   "id": "presence",
+   "name": "Presence",
+   "code": "PR",
+   "blurb": "How an agent with a face or a voice shows its state, driven by real events.",
+   "parts": [
+    "vg-activity",
+    "vg-agent-badge",
+    "vg-presence",
+    "vg-status",
+    "vg-voice-bar",
+    "vg-waveform"
+   ]
+  },
+  {
+   "id": "states",
+   "name": "States",
+   "code": "ST",
+   "blurb": "Everything a screen is besides the happy path: loading, empty, error, undo instead of “Are you sure?”.",
+   "parts": [
+    "vg-async",
+    "vg-banner",
+    "vg-confirm",
+    "vg-empty",
+    "vg-error",
+    "vg-inline-edit",
+    "vg-progress",
+    "vg-skeleton",
+    "vg-state-switcher",
+    "vg-toaster"
+   ]
+  },
+  {
+   "id": "motion",
+   "name": "Motion",
+   "code": "MO",
+   "blurb": "Small primitives where motion only ever marks a state change.",
+   "parts": [
+    "vg-collapse",
+    "vg-motion-lab",
+    "vg-number",
+    "vg-presence-list",
+    "vg-reveal",
+    "vg-stream-text",
+    "vg-swap"
+   ]
+  },
+  {
+   "id": "themes",
+   "name": "Themes",
+   "code": "TH",
+   "blurb": "One kit, several characters: a brand pack changes colour, type, shape and how things move.",
+   "parts": [
+    "vg-brand-switcher"
+   ]
+  }
+ ],
+ "pages": [
+  "index",
+  "blocks",
+  "choreography",
+  "start"
+ ],
+ "parts": {
+  "vg-approval": {
+   "tag": "vg-approval",
+   "name": "Approval",
+   "d": "One costly action waiting for a yes",
+   "lib": "agent",
+   "code": "AG·01",
+   "flagship": true,
+   "examples": 6,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-approval"
+  },
+  "vg-autonomy": {
+   "tag": "vg-autonomy",
+   "name": "Autonomy per task",
+   "d": "How much the agent may do, set per kind of task rather than by one global switch",
+   "lib": "agent",
+   "code": "AG·02",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-budget": {
+   "tag": "vg-budget",
+   "name": "Budget",
+   "d": "Time and cost so far against the limit the user set",
+   "lib": "agent",
+   "code": "AG·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-checkpoint": {
+   "tag": "vg-checkpoint",
+   "name": "Checkpoint",
+   "d": "A restore point in a run",
+   "lib": "agent",
+   "code": "AG·04",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-citation": {
+   "tag": "vg-citation",
+   "name": "Citation",
+   "d": "Numbered marker inside a sentence",
+   "lib": "agent",
+   "code": "AG·05",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-clarify": {
+   "tag": "vg-clarify",
+   "name": "Clarifying question",
+   "d": "The agent is unsure and asks instead of guessing",
+   "lib": "agent",
+   "code": "AG·06",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "recommended",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-context-meter": {
+   "tag": "vg-context-meter",
+   "name": "Context meter",
+   "d": "How full the context window is and with what",
+   "lib": "agent",
+   "code": "AG·07",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "warning",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-evidence": {
+   "tag": "vg-evidence",
+   "name": "Evidence",
+   "d": "What a result rests on, laid out like a lab notebook",
+   "lib": "agent",
+   "code": "AG·08",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-failure": {
+   "tag": "vg-failure",
+   "name": "Failure",
+   "d": "A failed run shown as a state, not an apology",
+   "lib": "agent",
+   "code": "AG·09",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "failed",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-failure"
+  },
+  "vg-handoff": {
+   "tag": "vg-handoff",
+   "name": "Hand-off",
+   "d": "Passing a task to a person",
+   "lib": "agent",
+   "code": "AG·10",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "draft",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-plan": {
+   "tag": "vg-plan",
+   "name": "Plan preview",
+   "d": "What the agent intends to do, shown before it does anything",
+   "lib": "agent",
+   "code": "AG·11",
+   "flagship": true,
+   "examples": 6,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-plan"
+  },
+  "vg-queue": {
+   "tag": "vg-queue",
+   "name": "Message queue",
+   "d": "Messages the user sent while the agent was busy",
+   "lib": "agent",
+   "code": "AG·12",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-rationale": {
+   "tag": "vg-rationale",
+   "name": "Rationale",
+   "d": "One short reason, tied to what the user actually said",
+   "lib": "agent",
+   "code": "AG·13",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "high",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-receipt": {
+   "tag": "vg-receipt",
+   "name": "Receipt",
+   "d": "The proof an action leaves behind",
+   "lib": "agent",
+   "code": "AG·14",
+   "flagship": true,
+   "examples": 5,
+   "card": {
+    "ex": "strips",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-receipt"
+  },
+  "vg-run-controls": {
+   "tag": "vg-run-controls",
+   "name": "Run controls",
+   "d": "Stop, pause and resume, always within reach while the agent works",
+   "lib": "agent",
+   "code": "AG·15",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-run-controls"
+  },
+  "vg-run-track": {
+   "tag": "vg-run-track",
+   "name": "Run track",
+   "d": "A run drawn as a line with stations, like a railway line diagram",
+   "lib": "agent",
+   "code": "AG·16",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-scope": {
+   "tag": "vg-scope",
+   "name": "Scope and memory",
+   "d": "What the agent can reach, what it cannot, and what it remembers",
+   "lib": "agent",
+   "code": "AG·17",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-source": {
+   "tag": "vg-source",
+   "name": "Source",
+   "d": "One source the agent read",
+   "lib": "agent",
+   "code": "AG·18",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-steps": {
+   "tag": "vg-steps",
+   "name": "Live steps",
+   "d": "The run as a vertical list in plan order, cut into honest sections",
+   "lib": "agent",
+   "code": "AG·19",
+   "flagship": true,
+   "examples": 6,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-subagent": {
+   "tag": "vg-subagent",
+   "name": "Sub-agent",
+   "d": "A delegated sub-agent",
+   "lib": "agent",
+   "code": "AG·20",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-subagent-group": {
+   "tag": "vg-subagent-group",
+   "name": "Subagent group",
+   "d": "Several sub-agents running in parallel under one summary line",
+   "lib": "agent",
+   "code": "AG·21",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-taskboard": {
+   "tag": "vg-taskboard",
+   "name": "Task board",
+   "d": "Who is doing what, outside the transcript",
+   "lib": "agent",
+   "code": "AG·22",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-timeline": {
+   "tag": "vg-timeline",
+   "name": "Activity timeline",
+   "d": "Every receipt in order, outside the chat",
+   "lib": "agent",
+   "code": "AG·23",
+   "flagship": true,
+   "examples": 5,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-timeline"
+  },
+  "vg-tool-call": {
+   "tag": "vg-tool-call",
+   "name": "Tool call",
+   "d": "One tool call, named in the user's words",
+   "lib": "agent",
+   "code": "AG·24",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "done",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-trust-metrics": {
+   "tag": "vg-trust-metrics",
+   "name": "Trust measures",
+   "d": "Is the agent earning its autonomy? Five measures as one instrument panel",
+   "lib": "agent",
+   "code": "AG·25",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-agent-fill": {
+   "tag": "vg-agent-fill",
+   "name": "Agent fill",
+   "d": "A form the assistant fills in front of the customer, every field still editable",
+   "lib": "client",
+   "code": "CL·01",
+   "flagship": true,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "phone"
+   },
+   "registry": "agent-ux-agent-fill"
+  },
+  "vg-app-bar": {
+   "tag": "vg-app-bar",
+   "name": "App bar",
+   "d": "The top of a client screen: back, the brand’s mark and name, one action",
+   "lib": "client",
+   "code": "CL·02",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "phone",
+    "width": 0,
+    "height": 0,
+    "stage": "phone"
+   },
+   "registry": ""
+  },
+  "vg-assistant-sheet": {
+   "tag": "vg-assistant-sheet",
+   "name": "Assistant sheet",
+   "d": "The in-app assistant as a bottom sheet, typed or spoken",
+   "lib": "client",
+   "code": "CL·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "conversation",
+    "width": 0,
+    "height": 0,
+    "stage": "phone"
+   },
+   "registry": "agent-ux-assistant-sheet"
+  },
+  "vg-case-tracker": {
+   "tag": "vg-case-tracker",
+   "name": "Case tracker",
+   "d": "An order or case the assistant keeps up to date, the current step alive",
+   "lib": "client",
+   "code": "CL·04",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "phone"
+   },
+   "registry": "agent-ux-case-tracker"
+  },
+  "vg-customer-receipt": {
+   "tag": "vg-customer-receipt",
+   "name": "Customer receipt",
+   "d": "The confirmation the customer keeps: amount, what happened, when the money arrives",
+   "lib": "client",
+   "code": "CL·05",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "done",
+    "width": 0,
+    "height": 0,
+    "stage": "phone"
+   },
+   "registry": "agent-ux-customer-receipt"
+  },
+  "vg-did-for-you": {
+   "tag": "vg-did-for-you",
+   "name": "Did for you",
+   "d": "What your assistant did on your account, by day, with Undo while it lasts",
+   "lib": "client",
+   "code": "CL·06",
+   "flagship": true,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "phone"
+   },
+   "registry": "agent-ux-did-for-you"
+  },
+  "vg-human-handoff": {
+   "tag": "vg-human-handoff",
+   "name": "Human handoff",
+   "d": "Handing over to a person who already knows the story",
+   "lib": "client",
+   "code": "CL·07",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "queued",
+    "width": 0,
+    "height": 0,
+    "stage": "phone"
+   },
+   "registry": "agent-ux-human-handoff"
+  },
+  "vg-not-sure": {
+   "tag": "vg-not-sure",
+   "name": "Not sure",
+   "d": "The assistant is not sure: what it understood, two or three choices, a person",
+   "lib": "client",
+   "code": "CL·08",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "choosing",
+    "width": 0,
+    "height": 0,
+    "stage": "phone"
+   },
+   "registry": "agent-ux-not-sure"
+  },
+  "vg-permission-ask": {
+   "tag": "vg-permission-ask",
+   "name": "Permission ask",
+   "d": "A plain question before anything that costs or cannot be taken back",
+   "lib": "client",
+   "code": "CL·09",
+   "flagship": true,
+   "examples": 6,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "phone"
+   },
+   "registry": "agent-ux-permission-ask"
+  },
+  "vg-phone": {
+   "tag": "vg-phone",
+   "name": "Phone",
+   "d": "A device frame for client screens, with island, status bar and home bar",
+   "lib": "client",
+   "code": "CL·10",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "phone"
+   },
+   "registry": "agent-ux-phone"
+  },
+  "vg-voice-mode": {
+   "tag": "vg-voice-mode",
+   "name": "Voice mode",
+   "d": "Full-screen voice: the live transcript, key words turning into actions",
+   "lib": "client",
+   "code": "CL·11",
+   "flagship": true,
+   "examples": 5,
+   "card": {
+    "ex": "listening",
+    "width": 0,
+    "height": 0,
+    "stage": "phone"
+   },
+   "registry": ""
+  },
+  "vg-waiting": {
+   "tag": "vg-waiting",
+   "name": "Waiting",
+   "d": "A friendly wait with steps the customer understands, never a bare spinner",
+   "lib": "client",
+   "code": "CL·12",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "phone"
+   },
+   "registry": "agent-ux-waiting"
+  },
+  "vg-kinetic-scene": {
+   "tag": "vg-kinetic-scene",
+   "name": "Kinetic scene",
+   "d": "Your words become actions you can watch, stop and take back",
+   "lib": "kinetic",
+   "code": "KI·01",
+   "flagship": true,
+   "examples": 6,
+   "card": {
+    "ex": "refund",
+    "width": 0,
+    "height": 0,
+    "stage": "flush"
+   },
+   "registry": "agent-ux-kinetic-scene"
+  },
+  "vg-kinetic-voice": {
+   "tag": "vg-kinetic-voice",
+   "name": "Voice scene",
+   "d": "A spoken request on a phone: the transcript is the screen, key words become actions",
+   "lib": "kinetic",
+   "code": "KI·02",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "refund",
+    "width": 0,
+    "height": 0,
+    "stage": "flush"
+   },
+   "registry": ""
+  },
+  "vg-attachment": {
+   "tag": "vg-attachment",
+   "name": "Attachment",
+   "d": "A file as a chip",
+   "lib": "chat",
+   "code": "CH·01",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-code-block": {
+   "tag": "vg-code-block",
+   "name": "Code block",
+   "d": "Code with a language label, copy, optional line numbers and a wrap toggle",
+   "lib": "chat",
+   "code": "CH·02",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-markdown": {
+   "tag": "vg-markdown",
+   "name": "Markdown",
+   "d": "Markdown that can be read while it is still being written",
+   "lib": "chat",
+   "code": "CH·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-message": {
+   "tag": "vg-message",
+   "name": "Message",
+   "d": "One turn in a thread",
+   "lib": "chat",
+   "code": "CH·04",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "done",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-message"
+  },
+  "vg-prompt-input": {
+   "tag": "vg-prompt-input",
+   "name": "Prompt input",
+   "d": "The composer, with attachments and a stop button",
+   "lib": "chat",
+   "code": "CH·05",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "idle",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-prompt-input"
+  },
+  "vg-reasoning": {
+   "tag": "vg-reasoning",
+   "name": "Reasoning",
+   "d": "“Thought for 12 s”, collapsible",
+   "lib": "chat",
+   "code": "CH·06",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-suggestions": {
+   "tag": "vg-suggestions",
+   "name": "Suggestions",
+   "d": "Starter prompts or follow-ups, as a plain list of buttons",
+   "lib": "chat",
+   "code": "CH·07",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "idle",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-thread": {
+   "tag": "vg-thread",
+   "name": "Thread",
+   "d": "The message scroller",
+   "lib": "chat",
+   "code": "CH·08",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-thread"
+  },
+  "vg-choice": {
+   "tag": "vg-choice",
+   "name": "Choice",
+   "d": "Pick one option (radio) or several (checkbox) from a short list an agent offered",
+   "lib": "genui",
+   "code": "GU·01",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "idle",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-data-table": {
+   "tag": "vg-data-table",
+   "name": "Data table",
+   "d": "A compact table for what an agent found",
+   "lib": "genui",
+   "code": "GU·02",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "long",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-form": {
+   "tag": "vg-form",
+   "name": "Form",
+   "d": "A short form an agent asked for, built from a list of fields",
+   "lib": "genui",
+   "code": "GU·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "idle",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-host-card": {
+   "tag": "vg-host-card",
+   "name": "Host card",
+   "d": "The frame for a card shown inside someone else’s assistant",
+   "lib": "genui",
+   "code": "GU·04",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "idle",
+    "width": 420,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-run-debug": {
+   "tag": "vg-run-debug",
+   "name": "Run debug",
+   "d": "A plain, complete view of a run state, for docs pages and debugging",
+   "lib": "genui",
+   "code": "GU·05",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-run-inspector": {
+   "tag": "vg-run-inspector",
+   "name": "Run store, mock agent and inspector",
+   "d": "A developer view of a run store",
+   "lib": "genui",
+   "code": "GU·06",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-surface": {
+   "tag": "vg-surface",
+   "name": "Surface",
+   "d": "Draws UI an agent describes, with this kit’s own parts",
+   "lib": "genui",
+   "code": "GU·07",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "running",
+    "width": 640,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-artifact": {
+   "tag": "vg-artifact",
+   "name": "Artifact",
+   "d": "The frame around one thing the agent produced, beside the conversation",
+   "lib": "canvas",
+   "code": "CA·01",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "ready",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-canvas-layout": {
+   "tag": "vg-canvas-layout",
+   "name": "One reply, start to send",
+   "d": "The two-pane shell",
+   "lib": "canvas",
+   "code": "CA·02",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-checklist-artifact": {
+   "tag": "vg-checklist-artifact",
+   "name": "Checklist",
+   "d": "A task list the agent keeps up to date and the person can correct",
+   "lib": "canvas",
+   "code": "CA·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-diff": {
+   "tag": "vg-diff",
+   "name": "Diff",
+   "d": "Two texts, what changed between them, and a decision per change",
+   "lib": "canvas",
+   "code": "CA·04",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-email-draft": {
+   "tag": "vg-email-draft",
+   "name": "Email draft",
+   "d": "An email to approve before it goes: the classic costly artifact",
+   "lib": "canvas",
+   "code": "CA·05",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "idle",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-inline-ask": {
+   "tag": "vg-inline-ask",
+   "name": "Inline ask",
+   "d": "Select text inside the slotted content and ask the agent about exactly that",
+   "lib": "canvas",
+   "code": "CA·06",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "done",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-record-diff": {
+   "tag": "vg-record-diff",
+   "name": "Record diff",
+   "d": "Before and after of a structured record (a CRM contact, an order, a ticket)",
+   "lib": "canvas",
+   "code": "CA·07",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-suggest-doc": {
+   "tag": "vg-suggest-doc",
+   "name": "Suggested edits",
+   "d": "A document with the agent's proposed edits shown in place, like tracked changes",
+   "lib": "canvas",
+   "code": "CA·08",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-version-history": {
+   "tag": "vg-version-history",
+   "name": "Version history",
+   "d": "The versions of one artifact as a line with stations",
+   "lib": "canvas",
+   "code": "CA·09",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-audit-log": {
+   "tag": "vg-audit-log",
+   "name": "Audit log",
+   "d": "The append-only record of consequential actions",
+   "lib": "observe",
+   "code": "OB·01",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-autonomy-ledger": {
+   "tag": "vg-autonomy-ledger",
+   "name": "Autonomy ledger",
+   "d": "The audit trail of trust",
+   "lib": "observe",
+   "code": "OB·02",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-compare": {
+   "tag": "vg-compare",
+   "name": "Compare",
+   "d": "Two outputs for the same case, side by side, differences marked",
+   "lib": "observe",
+   "code": "OB·03",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-cost-chart": {
+   "tag": "vg-cost-chart",
+   "name": "Cost chart",
+   "d": "Spend over time as stacked bars, against a budget",
+   "lib": "observe",
+   "code": "OB·04",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-eval-scorecard": {
+   "tag": "vg-eval-scorecard",
+   "name": "Eval scorecard",
+   "d": "The result of an eval suite for one agent version",
+   "lib": "observe",
+   "code": "OB·05",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-feedback-inbox": {
+   "tag": "vg-feedback-inbox",
+   "name": "Feedback inbox",
+   "d": "What people said about the agent's work, as a triage list",
+   "lib": "observe",
+   "code": "OB·06",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-latency-chart": {
+   "tag": "vg-latency-chart",
+   "name": "Latency chart",
+   "d": "How long things take",
+   "lib": "observe",
+   "code": "OB·07",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-run-table": {
+   "tag": "vg-run-table",
+   "name": "Run table",
+   "d": "The past runs of an agent as a dense, sortable list",
+   "lib": "observe",
+   "code": "OB·08",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-tool-health": {
+   "tag": "vg-tool-health",
+   "name": "Tool health",
+   "d": "One row per tool",
+   "lib": "observe",
+   "code": "OB·09",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-trace": {
+   "tag": "vg-trace",
+   "name": "Trace",
+   "d": "One run, dissected",
+   "lib": "observe",
+   "code": "OB·10",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-activity": {
+   "tag": "vg-activity",
+   "name": "Activity",
+   "d": "What the agent is doing right now, in the user's words, instead of \"Thinking…\"",
+   "lib": "presence",
+   "code": "PR·01",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-agent-badge": {
+   "tag": "vg-agent-badge",
+   "name": "Agent badge",
+   "d": "The agent's identity wherever it works",
+   "lib": "presence",
+   "code": "PR·02",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "full",
+    "width": 640,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-presence": {
+   "tag": "vg-presence",
+   "name": "State gallery",
+   "d": "The agent's mark",
+   "lib": "presence",
+   "code": "PR·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "states",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-presence"
+  },
+  "vg-status": {
+   "tag": "vg-status",
+   "name": "Status",
+   "d": "A small status indicator for an agent or a connection",
+   "lib": "presence",
+   "code": "PR·04",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 640,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-voice-bar": {
+   "tag": "vg-voice-bar",
+   "name": "Voice bar",
+   "d": "The control strip of a voice session",
+   "lib": "presence",
+   "code": "PR·05",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "call",
+    "width": 720,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-waveform": {
+   "tag": "vg-waveform",
+   "name": "Waveform",
+   "d": "The recent history of a voice level, as bars or as a trace",
+   "lib": "presence",
+   "code": "PR·06",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "live",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-async": {
+   "tag": "vg-async",
+   "name": "Async region",
+   "d": "One region, every state it can be in",
+   "lib": "states",
+   "code": "ST·01",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-banner": {
+   "tag": "vg-banner",
+   "name": "Banner",
+   "d": "A condition that affects the whole page",
+   "lib": "states",
+   "code": "ST·02",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "flush"
+   },
+   "registry": ""
+  },
+  "vg-confirm": {
+   "tag": "vg-confirm",
+   "name": "Confirmation",
+   "d": "For the few actions that cannot be undone",
+   "lib": "states",
+   "code": "ST·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-empty": {
+   "tag": "vg-empty",
+   "name": "Empty state",
+   "d": "An empty state that says why it is empty and what to do next",
+   "lib": "states",
+   "code": "ST·04",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-empty"
+  },
+  "vg-error": {
+   "tag": "vg-error",
+   "name": "Error state",
+   "d": "An error state",
+   "lib": "states",
+   "code": "ST·05",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-error"
+  },
+  "vg-inline-edit": {
+   "tag": "vg-inline-edit",
+   "name": "Inline edit",
+   "d": "Edit one field in place with honest save feedback",
+   "lib": "states",
+   "code": "ST·06",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-progress": {
+   "tag": "vg-progress",
+   "name": "Progress",
+   "d": "How far along a process is, in words and numbers, never a lone spinner",
+   "lib": "states",
+   "code": "ST·07",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-skeleton": {
+   "tag": "vg-skeleton",
+   "name": "Skeleton",
+   "d": "A placeholder shaped like the content it replaces",
+   "lib": "states",
+   "code": "ST·08",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": "agent-ux-skeleton"
+  },
+  "vg-state-switcher": {
+   "tag": "vg-state-switcher",
+   "name": "State switcher",
+   "d": "A development aid",
+   "lib": "states",
+   "code": "ST·09",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-toaster": {
+   "tag": "vg-toaster",
+   "name": "Toasts and Undo",
+   "d": "Feedback that does not block: “Deleted. Undo” instead of “Are you sure?”",
+   "lib": "states",
+   "code": "ST·10",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-collapse": {
+   "tag": "vg-collapse",
+   "name": "Collapse",
+   "d": "Animated disclosure of content whose height is not known",
+   "lib": "motion",
+   "code": "MO·01",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-motion-lab": {
+   "tag": "vg-motion-lab",
+   "name": "Motion lab",
+   "d": "A review tool for docs and development",
+   "lib": "motion",
+   "code": "MO·02",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "flush"
+   },
+   "registry": ""
+  },
+  "vg-number": {
+   "tag": "vg-number",
+   "name": "Number",
+   "d": "A number that changes in front of the user",
+   "lib": "motion",
+   "code": "MO·03",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-presence-list": {
+   "tag": "vg-presence-list",
+   "name": "Presence list",
+   "d": "Enter, exit and reorder for any list of elements (receipts, toasts, steps)",
+   "lib": "motion",
+   "code": "MO·04",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-reveal": {
+   "tag": "vg-reveal",
+   "name": "Reveal",
+   "d": "A one-time enter for content that scrolls into view",
+   "lib": "motion",
+   "code": "MO·05",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-stream-text": {
+   "tag": "vg-stream-text",
+   "name": "Stream text",
+   "d": "Text that arrives in pieces",
+   "lib": "motion",
+   "code": "MO·06",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-swap": {
+   "tag": "vg-swap",
+   "name": "Swap",
+   "d": "One small piece of UI that changes state in place",
+   "lib": "motion",
+   "code": "MO·07",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  },
+  "vg-brand-switcher": {
+   "tag": "vg-brand-switcher",
+   "name": "Brand switcher",
+   "d": "Choose the brand the page wears",
+   "lib": "themes",
+   "code": "TH·01",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "full",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "registry": ""
+  }
+ },
+ "blocks": [
+  {
+   "id": "account-feed",
+   "title": "What it did",
+   "note": "Every action in plain sentences, grouped by day, with a receipt behind each one and Undo for as long as it still works.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-did-for-you"
+   ]
+  },
+  {
+   "id": "agent-fill",
+   "title": "Agent fill",
+   "note": "The assistant fills the replacement form in front of the customer, says where each answer came from, and waits for a yes.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-agent-fill",
+    "vg-app-bar"
+   ]
+  },
+  {
+   "id": "assistant",
+   "title": "Assistant",
+   "note": "At 2 am the customer types what went wrong in their own words. The assistant answers with what it actually saw, then offers replies to tap.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-assistant-sheet"
+   ]
+  },
+  {
+   "id": "credit-wait",
+   "title": "Waiting",
+   "note": "A wait with steps the customer understands. The last step is theirs: no credit is issued without their yes.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-waiting"
+   ]
+  },
+  {
+   "id": "delivery-tracker",
+   "title": "Delivery tracker",
+   "note": "A replacement followed from the yes to the door, with the last real scan rather than a guess, and what happens if it is late.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-case-tracker"
+   ]
+  },
+  {
+   "id": "handoff",
+   "title": "Human handoff",
+   "note": "Handing over to a person: who, how long, and everything they will already know, so nobody repeats themselves.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-human-handoff"
+   ]
+  },
+  {
+   "id": "kinetic-scene",
+   "title": "Kinetic scene",
+   "note": "The whole story plays by itself: key words lift out of the sentence and fly to what they act on, the costly one waits at a gate for a held yes, a receipt lands, then Undo plays it backward. The scene takes its world and its choreography from the brand.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-kinetic-scene"
+   ]
+  },
+  {
+   "id": "kinetic-voice",
+   "title": "Voice mode, kinetic",
+   "note": "The voice twin of the scene, full screen. Each word condenses out of the waveform as it is heard, key words fly into a stack of actions, and the costly one waits for a spoken or held yes before the receipt is read back.",
+   "stage": "flush",
+   "width": 0,
+   "height": 760,
+   "parts": [
+    "vg-kinetic-voice"
+   ]
+  },
+  {
+   "id": "not-sure",
+   "title": "Not sure",
+   "note": "When a request could mean more than one thing, the assistant says what it understood and lets the customer choose, or ask for a person.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-not-sure"
+   ]
+  },
+  {
+   "id": "permission",
+   "title": "Permission",
+   "note": "Money moves only after a yes. The question says what happens, to whom, how much, and whether it can be taken back.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-permission-ask"
+   ]
+  },
+  {
+   "id": "receipt",
+   "title": "Receipt",
+   "note": "What the customer keeps: the amount, a reference, an honest arrival estimate and how long Undo stays open.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-customer-receipt"
+   ]
+  },
+  {
+   "id": "refund-desk",
+   "title": "Refund desk",
+   "note": "The operator side of a run on one screen: requests on the left, the run in the middle (track, steps, budget, what needs a yes), the conversation and the activity log on the right.",
+   "stage": "flush",
+   "width": 0,
+   "height": 820,
+   "parts": [
+    "vg-budget",
+    "vg-run-controls",
+    "vg-run-track",
+    "vg-steps",
+    "vg-timeline",
+    "vg-prompt-input",
+    "vg-thread",
+    "vg-agent-badge",
+    "vg-toaster"
+   ]
+  },
+  {
+   "id": "repair-tracker",
+   "title": "Repair tracker",
+   "note": "A repair tracked like a fitting: each station named, the current one alive, the last update and who it came from.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-case-tracker"
+   ]
+  },
+  {
+   "id": "voice",
+   "title": "Voice mode",
+   "note": "Spoken, not typed. Key words light up as they are understood, and each one turns into an action the customer can see; the refund waits for a yes.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-voice-mode"
+   ]
+  }
+ ]
+}

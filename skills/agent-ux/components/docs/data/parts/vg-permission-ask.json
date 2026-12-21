@@ -1,0 +1,230 @@
+{
+ "tag": "vg-permission-ask",
+ "name": "Permission ask",
+ "d": "A plain question before anything that costs or cannot be taken back",
+ "lib": "client",
+ "code": "CL·09",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "waiting",
+   "title": "Asking before a refund",
+   "note": "Money moves only after a yes. One question says what happens, to whom, how much, and whether it can be taken back.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-permission-ask\n  heading=\"Refund your cracked teapot?\"\n  amount=\"24.9\"\n  what=\"We send the money back for the teapot in order #4821\"\n  to=\"Your Visa ending 4410\"\n  undo=\"Yes, for 30 minutes after you approve\"\n  approve-label=\"Yes, refund me\"></vg-permission-ask>",
+   "code": "<vg-permission-ask\n  heading=\"Refund your cracked teapot?\"\n  amount=\"24.9\"\n  what=\"We send the money back for the teapot in order #4821\"\n  to=\"Your Visa ending 4410\"\n  undo=\"Yes, for 30 minutes after you approve\"\n  approve-label=\"Yes, refund me\"></vg-permission-ask>",
+   "react": "import { VgPermissionAsk } from \"@/components/agent-ux/permission-ask\";\n\n<VgPermissionAsk\n  heading=\"Refund your cracked teapot?\"\n  amount={24.9}\n  what=\"We send the money back for the teapot in order #4821\"\n  to=\"Your Visa ending 4410\"\n  undo=\"Yes, for 30 minutes after you approve\"\n  approveLabel=\"Yes, refund me\"\n  onApprove={(e) => api.refunds.approve(order.id, e.detail)}\n  onDecline={() => api.refunds.decline(order.id)}\n  onChangeRequest={() => openChat(\"Change the refund\")}\n/>"
+  },
+  {
+   "id": "final",
+   "title": "Cannot be taken back",
+   "note": "With final, the undo line becomes a caution with a lock instead of disappearing. No amount is set, so no big number is shown, and the reason line says why the assistant is asking.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-permission-ask\n  heading=\"Send your photos to the carrier?\"\n  what=\"We share your 2 photos of the cracked teapot to open a damage claim\"\n  to=\"Colis Rapide, claims team\"\n  undo=\"No. Once sent, the carrier keeps a copy for its records\"\n  final\n  reason=\"The carrier only pays for damage it can see. Your refund does not depend on this.\"\n  approve-label=\"Yes, send the photos\"></vg-permission-ask>",
+   "code": "<vg-permission-ask\n  heading=\"Send your photos to the carrier?\"\n  what=\"We share your 2 photos of the cracked teapot to open a damage claim\"\n  to=\"Colis Rapide, claims team\"\n  undo=\"No. Once sent, the carrier keeps a copy for its records\"\n  final\n  reason=\"The carrier only pays for damage it can see. Your refund does not depend on this.\"\n  approve-label=\"Yes, send the photos\"></vg-permission-ask>",
+   "react": ""
+  },
+  {
+   "id": "interactive",
+   "title": "Approve, change or decline",
+   "note": "The bare part, without the phone. Approve and Not now are cancelable: the host sends the decision to its server, and the part changes its own status only if the event was not prevented.",
+   "stage": "pad",
+   "width": 390,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-permission-ask id=\"pa\"\n  heading=\"Refund your cracked teapot?\"\n  amount=\"24.9\"\n  what=\"We send the money back for the teapot in order #4821\"\n  to=\"Your Visa ending 4410\"\n  undo=\"Yes, for 30 minutes after you approve\"\n  approve-label=\"Yes, refund me\"></vg-permission-ask>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"pa-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"pa-ev\">Press a button to see the event.</p>\n</div>\n<script type=\"module\">\n  const ask = document.getElementById('pa');\n  ask.addEventListener('vg-approve', (e) => {\n    // Send e.detail ({ amount, currency }) to your server here.\n    // Call e.preventDefault() to keep the question open if the server refuses.\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const ask = document.getElementById('pa');\n  const ev = document.getElementById('pa-ev');\n  for (const name of ['vg-approve', 'vg-decline', 'vg-change']) {\n    ask.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail)}`; });\n  }\n  document.getElementById('pa-reset').addEventListener('click', () => {\n    ask.status = 'pending';\n    ev.textContent = 'Press a button to see the event.';\n  });\n</script>",
+   "code": "<vg-permission-ask id=\"pa\"\n  heading=\"Refund your cracked teapot?\"\n  amount=\"24.9\"\n  what=\"We send the money back for the teapot in order #4821\"\n  to=\"Your Visa ending 4410\"\n  undo=\"Yes, for 30 minutes after you approve\"\n  approve-label=\"Yes, refund me\"></vg-permission-ask>\n\n<script type=\"module\">\n  const ask = document.getElementById('pa');\n  ask.addEventListener('vg-approve', (e) => {\n    // Send e.detail ({ amount, currency }) to your server here.\n    // Call e.preventDefault() to keep the question open if the server refuses.\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "approved",
+   "title": "Approved",
+   "note": "After the yes the buttons give way to a calm confirmation that says what happens next. The receipt comes from the next screen, not from here.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-permission-ask\n  heading=\"Refund your cracked teapot?\"\n  amount=\"24.9\"\n  what=\"We send the money back for the teapot in order #4821\"\n  to=\"Your Visa ending 4410\"\n  undo=\"Yes, for 30 minutes after you approve\"\n  status=\"approved\"></vg-permission-ask>",
+   "code": "<vg-permission-ask\n  heading=\"Refund your cracked teapot?\"\n  amount=\"24.9\"\n  what=\"We send the money back for the teapot in order #4821\"\n  to=\"Your Visa ending 4410\"\n  undo=\"Yes, for 30 minutes after you approve\"\n  status=\"approved\"></vg-permission-ask>",
+   "react": ""
+  },
+  {
+   "id": "declined",
+   "title": "Not now",
+   "note": "Declining is a normal outcome, not an error: nothing was done, and the customer can come back to it from their account.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-permission-ask\n  heading=\"Refund your cracked teapot?\"\n  amount=\"24.9\"\n  what=\"We send the money back for the teapot in order #4821\"\n  to=\"Your Visa ending 4410\"\n  undo=\"Yes, for 30 minutes after you approve\"\n  status=\"declined\"></vg-permission-ask>",
+   "code": "<vg-permission-ask\n  heading=\"Refund your cracked teapot?\"\n  amount=\"24.9\"\n  what=\"We send the money back for the teapot in order #4821\"\n  to=\"Your Visa ending 4410\"\n  undo=\"Yes, for 30 minutes after you approve\"\n  status=\"declined\"></vg-permission-ask>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long text",
+   "note": "A long question, a long recipient and a large amount wrap inside the card; nothing is cut. Below 340 px the icon tiles drop away to keep the text readable.",
+   "stage": "pad",
+   "width": 390,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-permission-ask\n  heading=\"Refund the whole order, including the delivery fee and the gift wrapping you added at checkout?\"\n  amount=\"1249.5\"\n  what=\"We send back the full price of order #4821: the stoneware teapot set, six cups, the serving tray, express delivery and gift wrapping\"\n  to=\"Camille Durand-Lefèvre, Mastercard ending 0072, the card used for this order on 12 December\"\n  undo=\"Yes, for 30 minutes after you approve. After that, the bank has the money and only it can reverse the payment\"\n  reason=\"Your order is above 1 000 €, so a refund always needs your yes, even when the assistant is sure.\"></vg-permission-ask>",
+   "code": "<vg-permission-ask\n  heading=\"Refund the whole order, including the delivery fee and the gift wrapping you added at checkout?\"\n  amount=\"1249.5\"\n  what=\"We send back the full price of order #4821: the stoneware teapot set, six cups, the serving tray, express delivery and gift wrapping\"\n  to=\"Camille Durand-Lefèvre, Mastercard ending 0072, the card used for this order on 12 December\"\n  undo=\"Yes, for 30 minutes after you approve. After that, the bank has the money and only it can reverse the payment\"\n  reason=\"Your order is above 1 000 €, so a refund always needs your yes, even when the assistant is sure.\"></vg-permission-ask>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "waiting",
+  "width": 0,
+  "height": 0,
+  "stage": "phone"
+ },
+ "registry": "agent-ux-permission-ask",
+ "file": "client/permission-ask.js",
+ "module": "client/index.js",
+ "props": [
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "The question, as the customer would say it: \"Refund your two bags?\""
+  },
+  {
+   "name": "amount",
+   "attr": "amount",
+   "type": "Number",
+   "default": "NaN",
+   "reflect": false,
+   "doc": "Amount involved, if any (shown big)."
+  },
+  {
+   "name": "currency",
+   "attr": "currency",
+   "type": "String",
+   "default": "'EUR'",
+   "reflect": false,
+   "doc": "ISO currency of the amount"
+  },
+  {
+   "name": "what",
+   "attr": "what",
+   "type": "String",
+   "reflect": false,
+   "doc": "What will happen, one sentence: \"We send €9.80 back to your card\""
+  },
+  {
+   "name": "to",
+   "attr": "to",
+   "type": "String",
+   "reflect": false,
+   "doc": "Who it goes to or who is affected: \"Visa ending 4410\""
+  },
+  {
+   "name": "undo",
+   "attr": "undo",
+   "type": "String",
+   "reflect": false,
+   "doc": "Whether and how it can be undone: \"You can undo it for 30 minutes\""
+  },
+  {
+   "name": "final",
+   "attr": "final",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "The undo is impossible (the line is shown as a caution, not hidden)"
+  },
+  {
+   "name": "reason",
+   "attr": "reason",
+   "type": "String",
+   "reflect": false,
+   "doc": "Optional extra line from the assistant: why it is asking"
+  },
+  {
+   "name": "approveLabel",
+   "attr": "approve-label",
+   "type": "String",
+   "default": "'Yes, do it'",
+   "reflect": false,
+   "doc": "Label of the main button"
+  },
+  {
+   "name": "status",
+   "attr": "status",
+   "type": "String",
+   "default": "'pending'",
+   "reflect": true,
+   "doc": "pending | approved | declined"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-change",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "client/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>heading</code></td><td>String</td><td></td><td>The question</td></tr><tr><td><code>amount</code>, <code>currency</code></td><td>Number, String</td><td><code>NaN</code>, <code>EUR</code></td><td>Shown big when set</td></tr><tr><td><code>what</code>, <code>to</code>, <code>undo</code></td><td>String</td><td></td><td>What happens, who it goes to, whether it can be taken back</td></tr><tr><td><code>final</code></td><td>Boolean</td><td><code>false</code></td><td>The undo line becomes a caution (lock icon)</td></tr><tr><td><code>reason</code></td><td>String</td><td></td><td>Why the assistant is asking</td></tr><tr><td><code>approveLabel</code></td><td>String</td><td><code>Yes, do it</code></td><td></td></tr><tr><td><code>status</code></td><td>String</td><td><code>pending</code></td><td><code>pending</code>, <code>approved</code>, <code>declined</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Events: <code>vg-approve</code>, <code>vg-decline</code> (cancelable), <code>vg-change</code>. Three stacked buttons: Approve, Change something, Not now.</p>"
+   }
+  ]
+ },
+ "files": [
+  "client/_styles.js",
+  "client/permission-ask.js",
+  "core/element.js",
+  "core/icons.js",
+  "presence/_poses.js",
+  "presence/_util.js",
+  "presence/presence.js",
+  "presence/state-machine.js"
+ ],
+ "install": {
+  "item": "agent-ux-permission-ask",
+  "url": "https://agent-ux.example/registry/r/agent-ux-permission-ask.json",
+  "wrapper": "registry/react/permission-ask.tsx",
+  "target": "components/agent-ux/permission-ask.tsx",
+  "component": "VgPermissionAsk",
+  "handlers": [
+   "onApprove",
+   "onDecline",
+   "onChangeRequest"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Client phone screens",
+   "file": "client/screens.js"
+  },
+  {
+   "label": "Permission",
+   "block": "permission"
+  }
+ ],
+ "prev": "vg-not-sure",
+ "next": "vg-phone"
+}

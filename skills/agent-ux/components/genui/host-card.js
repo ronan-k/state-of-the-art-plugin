@@ -140,7 +140,7 @@ export class VgHostCard extends VgElement {
     return html`
       <article class="card" ${tier ? html`data-tier="${tier}"` : ''} ${open ? '' : html`data-closed`} aria-labelledby="h" aria-busy="${busy ? 'true' : 'false'}">
         <header>
-          ${this.app || tier ? html`<p class="app"><span class="caps">${this.app}</span>${tier ? html`<span class="tier" data-tier="${tier}">${TIERS[tier].label}</span>` : ''}</p>` : ''}
+          ${this.app || tier ? html`<p class="app"><span class="caps">${this.app}</span>${tier ? html`<span class="tier" data-tier="${tier}">${st === 'done' && tier === 'costly' ? 'Needed approval' : TIERS[tier].label}</span>` : ''}</p>` : ''}
           <h3 id="h">${this.heading}</h3>
         </header>
         <div class="body">

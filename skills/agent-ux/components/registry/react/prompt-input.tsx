@@ -1,5 +1,5 @@
 "use client";
-// <vg-prompt-input> for React: Prompt input. UNTESTED in a React app (see registry/README.md).
+// <vg-prompt-input> for React: Prompt input. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: chat/prompt-input.js. Example:
 //   <VgPromptInput busy={running} onSubmit={(e) => send(e.detail.text)} onStop={stop} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

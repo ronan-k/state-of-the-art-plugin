@@ -3,6 +3,7 @@
 // user's text still in the field and a Retry. Input is never thrown away without being asked.
 import { VgElement, define, html, css } from '../core/element.js';
 import { icon } from '../core/icons.js';
+import { inlineEditText } from './format.js';
 
 const SAVED_MS = 2000; // how long "Saved" stays before the field goes quiet again
 
@@ -54,7 +55,8 @@ export class VgInlineEdit extends VgElement {
 
   constructor() {
     super();
-    this._draft = '';
+    /** The unsaved text; null until an edit starts, so a state set from markup shows the saved value. */
+    this._draft = null;
     /** async (value, { previous }) => void. Throw to fail. Without it, listen to vg-save and call resolve()/reject(). */
     this.save ??= null;
   }
@@ -64,17 +66,17 @@ export class VgInlineEdit extends VgElement {
   get _editing() { return this.state === 'editing' || this.state === 'failed'; }
 
   /** The text the user typed that is not saved yet (empty when there is none). */
-  get draft() { return this._editing || this.state === 'saving' ? this._draft : ''; }
+  get draft() { return this._editing || this.state === 'saving' ? inlineEditText(this.state, this.value, this._draft).field : ''; }
 
   render() {
     const failed = this.state === 'failed';
-    const shown = this.state === 'saving' ? this._draft : this.value;
+    const { text: shown, field } = inlineEditText(this.state, this.value, this._draft);
     const status = this.state === 'saving' ? 'Saving…' : this.state === 'saved' ? 'Saved' : '';
     return html`
       ${this._editing
         ? html`<form data-submit="submit" data-keydown="onKey" novalidate data-key="form">
             <label class="lbl caps" for="f" style="grid-column:1/-1;margin:0">${this.label}</label>
-            <input id="f" class="field" type="text" value="${this._draft}" data-input="onInput"
+            <input id="f" class="field" type="text" value="${field}" data-input="onInput"
               ${this.maxlength > 0 ? html`maxlength="${this.maxlength}"` : ''}
               aria-invalid="${failed ? 'true' : 'false'}" ${failed ? html`aria-describedby="e"` : ''}>
             <button type="submit" class="btn btn-primary btn-sm">${failed ? html`${icon('refresh', 14)} Retry` : 'Save'}</button>
@@ -127,7 +129,8 @@ export class VgInlineEdit extends VgElement {
   }
 
   cancel() {
-    const discarded = this._draft;
+    const discarded = inlineEditText(this.state, this.value, this._draft).field;
+    this._draft = null;
     this._focus = 'read';
     this.state = 'idle';
     this._say('');
@@ -136,7 +139,7 @@ export class VgInlineEdit extends VgElement {
 
   async submit(e) {
     e?.preventDefault();
-    const next = this.$('#f')?.value ?? this._draft;
+    const next = this.$('#f')?.value ?? inlineEditText(this.state, this.value, this._draft).field;
     this._draft = next;
     if (next === (this.value || '') && this.state !== 'failed') return this.cancel();
     const previous = this.value;
@@ -157,7 +160,8 @@ export class VgInlineEdit extends VgElement {
   resolve() {
     if (this.state !== 'saving') return;
     const previous = this.value;
-    this.value = this._draft;
+    this.value = inlineEditText(this.state, this.value, this._draft).field;
+    this._draft = null;
     this.state = 'saved';
     this._say(`${this.label} saved`);
     this.emit('vg-saved', { value: this.value, previous });
@@ -172,7 +176,7 @@ export class VgInlineEdit extends VgElement {
     this._focus = this.matches(':focus-within') ? 'input' : null;
     this.state = 'failed';
     this._say(`${this.label} not saved. ${this.error || ''} Your text is still in the field.`);
-    this.emit('vg-save-failed', { value: this._draft, error: this.error });
+    this.emit('vg-save-failed', { value: this.draft, error: this.error });
   }
 }
 

@@ -1,0 +1,44 @@
+<vg-example id="warning" title="Past the threshold" note="The conversation has filled the window past the tick at 80 %. The meter says what will happen and offers to compact; the host answers with the smaller usage." card>
+  <vg-context-meter id="cm"></vg-context-meter>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="cm-reset">Reset</button>
+    <p class="ex-ev" id="cm-ev">Compact the conversation to see the event.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('cm');
+    const ev = document.getElementById('cm-ev');
+    const reset = () => {
+      el.compacting = false;
+      el.usage = { total: 200000, categories: { system: 6200, tools: 21400, conversation: 118600, files: 24800 } };
+      ev.textContent = 'Compact the conversation to see the event.';
+    };
+    reset();
+    el.addEventListener('vg-context-compact', (e) => {
+      ev.textContent = `vg-context-compact ${JSON.stringify(e.detail)}`;
+      setTimeout(() => {
+        el.usage = { total: 200000, categories: { system: 6200, tools: 21400, conversation: 19800, files: 24800 } };
+        el.compacting = false;
+        ev.textContent = 'Compacted: 118.6k of conversation became a 19.8k summary.';
+      }, 1600);
+    });
+    document.getElementById('cm-reset').addEventListener('click', reset);
+  </script>
+</vg-example>
+
+<vg-example id="idle" title="Comfortable" note="Well under the threshold: segments by what fills the window, also listed with figures so colour is never the only key.">
+  <vg-context-meter id="cm"></vg-context-meter>
+  <script type="module">
+    document.getElementById('cm').usage = { total: 200000, categories: { system: 6200, tools: 14800, conversation: 31000, files: 22400 } };
+  </script>
+</vg-example>
+
+<vg-example id="full" title="Full" note="From 95 % the meter says the window is full: the next turns will drop the oldest messages unless it is compacted.">
+  <vg-context-meter id="cm"></vg-context-meter>
+  <script type="module">
+    document.getElementById('cm').usage = { total: 200000, categories: { system: 6200, tools: 28000, conversation: 131000, files: 29500 } };
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Window size unknown" note="Without usage figures the meter says it cannot tell, instead of drawing an empty bar.">
+  <vg-context-meter></vg-context-meter>
+</vg-example>

@@ -1,5 +1,5 @@
 // Browser smoke test for behaviour node can't reach: focus, keyboard, events.
-// Runs on docs/states.html?selftest=1 and prints one "SELFTEST ok|FAIL …" console line per check.
+// Runs on states/_selftest.html (fixture page) and prints one "SELFTEST ok|FAIL …" console line per check.
 import { toasts } from './toaster.js';
 import { deepActive } from './_util.js';
 

@@ -1,0 +1,195 @@
+{
+ "tag": "vg-voice-mode",
+ "name": "Voice mode",
+ "d": "Full-screen voice: the live transcript, key words turning into actions",
+ "lib": "client",
+ "code": "CL·11",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "listening",
+   "title": "Listening",
+   "note": "The transcript arrives word by word. Key words are marked as they are understood, and each one raises an action card. The refund arrives as a card that still needs the customer's yes.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-voice-mode id=\"vm\"\n  heading=\"Your assistant\"\n  transcript=\"My parcel came this morning and the teapot is cracked. Can you refund it and leave the new one with my neighbour?\"\n  pace=\"170\"></vg-voice-mode>\n<script type=\"module\">\n  const voice = document.getElementById('vm');\n  voice.keywords = ['parcel', 'teapot is cracked', 'refund it', 'with my neighbour'];\n  voice.actions = [\n    { label: 'Found order #4821: stoneware teapot', at: 10, icon: 'search', note: 'Delivered this morning at 09:02' },\n    { label: 'Refund 24,90 € to your card', at: 14, needsYes: true },\n    { label: 'Note for the courier: leave it next door', at: 21, icon: 'edit', note: 'Saved to your account, undo any time' },\n  ];\n  voice.play();\n</script>\n<script type=\"module\" data-nocode>\n  // Replay so the preview stays alive.\n  const voice = document.getElementById('vm');\n  setInterval(() => voice.play(), 9500);\n</script>",
+   "code": "<vg-voice-mode id=\"vm\"\n  heading=\"Your assistant\"\n  transcript=\"My parcel came this morning and the teapot is cracked. Can you refund it and leave the new one with my neighbour?\"\n  pace=\"170\"></vg-voice-mode>\n<script type=\"module\">\n  const voice = document.getElementById('vm');\n  voice.keywords = ['parcel', 'teapot is cracked', 'refund it', 'with my neighbour'];\n  voice.actions = [\n    { label: 'Found order #4821: stoneware teapot', at: 10, icon: 'search', note: 'Delivered this morning at 09:02' },\n    { label: 'Refund 24,90 € to your card', at: 14, needsYes: true },\n    { label: 'Note for the courier: leave it next door', at: 21, icon: 'edit', note: 'Saved to your account, undo any time' },\n  ];\n  voice.play();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "thinking",
+   "title": "Heard, now thinking",
+   "note": "Without play() the whole sentence is shown with every key word marked and every action raised. The mark says the assistant is working out what to do.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-voice-mode id=\"vm-t\"\n  state=\"thinking\"\n  heading=\"Your assistant\"\n  transcript=\"My parcel came this morning and the teapot is cracked. Can you refund it and leave the new one with my neighbour?\"></vg-voice-mode>\n<script type=\"module\">\n  const voice = document.getElementById('vm-t');\n  voice.keywords = ['parcel', 'teapot is cracked', 'refund it', 'with my neighbour'];\n  voice.actions = [\n    { label: 'Found order #4821: stoneware teapot', at: 10, icon: 'search', note: 'Delivered this morning at 09:02' },\n    { label: 'Refund 24,90 € to your card', at: 14, needsYes: true },\n    { label: 'Note for the courier: leave it next door', at: 21, icon: 'edit', note: 'Saved to your account, undo any time' },\n  ];\n</script>",
+   "code": "<vg-voice-mode id=\"vm-t\"\n  state=\"thinking\"\n  heading=\"Your assistant\"\n  transcript=\"My parcel came this morning and the teapot is cracked. Can you refund it and leave the new one with my neighbour?\"></vg-voice-mode>\n<script type=\"module\">\n  const voice = document.getElementById('vm-t');\n  voice.keywords = ['parcel', 'teapot is cracked', 'refund it', 'with my neighbour'];\n  voice.actions = [\n    { label: 'Found order #4821: stoneware teapot', at: 10, icon: 'search', note: 'Delivered this morning at 09:02' },\n    { label: 'Refund 24,90 € to your card', at: 14, needsYes: true },\n    { label: 'Note for the courier: leave it next door', at: 21, icon: 'edit', note: 'Saved to your account, undo any time' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "speaking",
+   "title": "Speaking back",
+   "note": "The assistant has the floor: the mark becomes bars that follow its voice. Only one action was understood so far, and it is a read.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-voice-mode id=\"vm-s\"\n  state=\"speaking\"\n  heading=\"Your assistant\"\n  transcript=\"Where is my parcel?\"></vg-voice-mode>\n<script type=\"module\">\n  const voice = document.getElementById('vm-s');\n  voice.keywords = ['my parcel'];\n  voice.actions = [{ label: 'Found parcel 6A 2219: out for delivery', at: 3, icon: 'search', note: 'Expected between 14:00 and 16:00' }];\n</script>",
+   "code": "<vg-voice-mode id=\"vm-s\"\n  state=\"speaking\"\n  heading=\"Your assistant\"\n  transcript=\"Where is my parcel?\"></vg-voice-mode>\n<script type=\"module\">\n  const voice = document.getElementById('vm-s');\n  voice.keywords = ['my parcel'];\n  voice.actions = [{ label: 'Found parcel 6A 2219: out for delivery', at: 3, icon: 'search', note: 'Expected between 14:00 and 16:00' }];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing said yet",
+   "note": "Voice mode just opened: the mark listens, nothing is transcribed and no action is shown. Mute, type instead and hang up are there from the first second.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-voice-mode heading=\"Your assistant\" state=\"listening\"></vg-voice-mode>",
+   "code": "<vg-voice-mode heading=\"Your assistant\" state=\"listening\"></vg-voice-mode>",
+   "react": ""
+  },
+  {
+   "id": "interactive",
+   "title": "Controls and events",
+   "note": "The bare part. Mute toggles and says so with aria-pressed; Type instead and End are left to the host, which closes voice mode or opens the composer.",
+   "stage": "pad",
+   "width": 390,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-voice-mode id=\"vm-i\"\n  state=\"idle\"\n  heading=\"Your assistant\"\n  transcript=\"Cancel the cups from my order, keep the teapot.\"\n  pace=\"200\"></vg-voice-mode>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"vm-i-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"vm-i-ev\">Press mute, the keyboard or the red button.</p>\n</div>\n<script type=\"module\">\n  const voice = document.getElementById('vm-i');\n  voice.keywords = ['Cancel the cups', 'keep the teapot'];\n  voice.actions = [\n    { label: 'Cancel 6 cups from order #4821, 36,00 €', at: 4, needsYes: true },\n    { label: 'Teapot stays in the order', at: 8, icon: 'check', note: 'Nothing changes for it' },\n  ];\n  voice.addEventListener('vg-end', () => { /* close voice mode */ });\n  voice.addEventListener('vg-type', () => { /* open the text composer */ });\n</script>\n<script type=\"module\" data-nocode>\n  const voice = document.getElementById('vm-i');\n  const ev = document.getElementById('vm-i-ev');\n  for (const name of ['vg-mute', 'vg-type', 'vg-end']) {\n    voice.addEventListener(name, (e) => { ev.textContent = `${name} ${e.detail ? JSON.stringify(e.detail) : ''}`; });\n  }\n  document.getElementById('vm-i-reset').addEventListener('click', () => {\n    ev.textContent = 'Press mute, the keyboard or the red button.';\n    voice.play();\n  });\n</script>",
+   "code": "<vg-voice-mode id=\"vm-i\"\n  state=\"idle\"\n  heading=\"Your assistant\"\n  transcript=\"Cancel the cups from my order, keep the teapot.\"\n  pace=\"200\"></vg-voice-mode>\n\n<script type=\"module\">\n  const voice = document.getElementById('vm-i');\n  voice.keywords = ['Cancel the cups', 'keep the teapot'];\n  voice.actions = [\n    { label: 'Cancel 6 cups from order #4821, 36,00 €', at: 4, needsYes: true },\n    { label: 'Teapot stays in the order', at: 8, icon: 'check', note: 'Nothing changes for it' },\n  ];\n  voice.addEventListener('vg-end', () => { /* close voice mode */ });\n  voice.addEventListener('vg-type', () => { /* open the text composer */ });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "listening",
+  "width": 0,
+  "height": 0,
+  "stage": "phone"
+ },
+ "registry": "",
+ "file": "client/voice-mode.js",
+ "module": "client/index.js",
+ "props": [
+  {
+   "name": "transcript",
+   "attr": "transcript",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the customer said (or is saying)"
+  },
+  {
+   "name": "keywords",
+   "attr": "keywords",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Phrases to mark as understood: [\"two bags\", \"Chili Puffs\", \"refund\"]"
+  },
+  {
+   "name": "actions",
+   "attr": "actions",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ label, at, icon?, needsYes? }]: a chip appears once `at` words have been heard"
+  },
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'listening'",
+   "reflect": true,
+   "doc": "listening | thinking | speaking | idle"
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "default": "'Assistant'",
+   "reflect": false,
+   "doc": "Who is listening: \"Bonk assistant\""
+  },
+  {
+   "name": "pace",
+   "attr": "pace",
+   "type": "Number",
+   "default": "240",
+   "reflect": false,
+   "doc": "Milliseconds per word while playing (speech pace)"
+  },
+  {
+   "name": "autoplay",
+   "attr": "autoplay",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Start the demo when attached"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-mute",
+   "cancelable": false
+  },
+  {
+   "name": "vg-type",
+   "cancelable": false
+  },
+  {
+   "name": "vg-end",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "client/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>transcript</code></td><td>String</td><td></td><td></td></tr><tr><td><code>keywords</code></td><td>Array</td><td><code>[]</code></td><td>Phrases marked as understood</td></tr><tr><td><code>actions</code></td><td>Array</td><td><code>[]</code></td><td><code>[{ label, at, icon?, note?, needsYes? }]</code>: shown once <code>at</code> words are heard</td></tr><tr><td><code>state</code></td><td>String</td><td><code>listening</code></td><td><code>listening</code>, <code>thinking</code>, <code>speaking</code>, <code>idle</code></td></tr><tr><td><code>heading</code></td><td>String</td><td><code>Assistant</code></td><td></td></tr><tr><td><code>pace</code></td><td>Number</td><td><code>240</code></td><td>ms per word while playing</td></tr><tr><td><code>autoplay</code></td><td>Boolean</td><td><code>false</code></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Method <code>play()</code>. Events: <code>vg-mute { muted }</code>, <code>vg-type</code>, <code>vg-end</code>. Costly actions say &quot;Needs your yes&quot;.</p>"
+   }
+  ]
+ },
+ "files": [
+  "client/_icons.js",
+  "client/_logic.js",
+  "client/_styles.js",
+  "client/voice-mode.js",
+  "core/element.js",
+  "core/icons.js",
+  "presence/_icons.js",
+  "presence/_poses.js",
+  "presence/_util.js",
+  "presence/presence.js",
+  "presence/state-machine.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Client phone screens",
+   "file": "client/screens.js"
+  },
+  {
+   "label": "Voice mode",
+   "block": "voice"
+  }
+ ],
+ "prev": "vg-phone",
+ "next": "vg-waiting"
+}

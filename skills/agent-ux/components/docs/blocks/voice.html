@@ -1,0 +1,15 @@
+<vg-example id="screen" title="Voice mode" note="Spoken, not typed. Key words light up as they are understood, and each one turns into an action the customer can see; the refund waits for a yes." stage="phone" imports="../client/index.js">
+
+  <vg-voice-mode id="voice" heading="Bonk assistant" pace="150"
+    transcript="My Chili Puffs showed up squashed again. Can you refund the two bags and pack snacks on top next time?"></vg-voice-mode>
+  <script type="module">
+    const voice = document.getElementById('voice');
+    voice.keywords = ['Chili Puffs', 'squashed', 'refund the two bags', 'snacks on top'];
+    voice.actions = [
+      { label: 'Found order #4821: 2 bags of Chili Puffs', at: 6, icon: 'search', note: 'Delivered at 01:58' },
+      { label: 'Refund €8 to your card', at: 13, needsYes: true },
+      { label: 'Note for riders: snacks on top', at: 19, icon: 'edit', note: 'Saved to your account, undo any time' },
+    ];
+    setTimeout(() => voice.play(), 60);
+  </script>
+</vg-example>

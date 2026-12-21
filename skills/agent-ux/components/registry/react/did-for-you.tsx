@@ -1,5 +1,5 @@
 "use client";
-// <vg-did-for-you> for React: What your assistant did. UNTESTED in a React app (see registry/README.md).
+// <vg-did-for-you> for React: What your assistant did. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: client/did-for-you.js. Example:
 //   <VgDidForYou items={items} onUndo={(e) => api.undo(e.detail.id)} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

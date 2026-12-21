@@ -1,0 +1,209 @@
+{
+ "tag": "vg-agent-badge",
+ "name": "Agent badge",
+ "d": "The agent's identity wherever it works",
+ "lib": "presence",
+ "code": "PR·02",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "full",
+   "title": "Who is acting",
+   "note": "The agent's mark, name and role, the model that runs it and how far it may go alone. Details opens a dialog listing what it can and cannot reach, and who operates it.",
+   "stage": "pad",
+   "width": 640,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-agent-badge id=\"ab\"\n  name=\"Refund agent\"\n  role=\"Refund desk assistant for the support team\"\n  model=\"support-model-large\"\n  version=\"3.4\"\n  autonomy=\"ask\"\n  state=\"acting\"\n  state-label=\"Refunding order #4821\"\n  operator=\"Support operations, Northwind Outfitters\"\n  contact=\"support-ops@northwind.example\"></vg-agent-badge>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"ab-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"ab-ev\">Open the details: Escape or a click outside closes them.</p>\n</div>\n<script type=\"module\">\n  const badge = document.getElementById('ab');\n  badge.reach = [\n    { label: 'Order history', detail: 'All orders of the customer in the ticket', tier: 'read' },\n    { label: 'Tickets', detail: 'Labels, internal notes, status', tier: 'write' },\n    { label: 'Email to customers', detail: 'From refunds@northwind.example', tier: 'costly' },\n    { label: 'Refunds up to 200,00 €', detail: 'Through the payment provider', tier: 'costly' },\n  ];\n  badge.cannot = ['Full card numbers', 'Other customers’ orders', 'Refunds above 200,00 €'];\n</script>\n<script type=\"module\" data-nocode>\n  const badge = document.getElementById('ab');\n  const ev = document.getElementById('ab-ev');\n  badge.addEventListener('vg-badge-toggle', (e) => { ev.textContent = `vg-badge-toggle ${JSON.stringify(e.detail)}`; });\n  document.getElementById('ab-reset').addEventListener('click', () => { badge.close(); ev.textContent = 'Open the details: Escape or a click outside closes them.'; });\n</script>",
+   "code": "<vg-agent-badge id=\"ab\"\n  name=\"Refund agent\"\n  role=\"Refund desk assistant for the support team\"\n  model=\"support-model-large\"\n  version=\"3.4\"\n  autonomy=\"ask\"\n  state=\"acting\"\n  state-label=\"Refunding order #4821\"\n  operator=\"Support operations, Northwind Outfitters\"\n  contact=\"support-ops@northwind.example\"></vg-agent-badge>\n\n<script type=\"module\">\n  const badge = document.getElementById('ab');\n  badge.reach = [\n    { label: 'Order history', detail: 'All orders of the customer in the ticket', tier: 'read' },\n    { label: 'Tickets', detail: 'Labels, internal notes, status', tier: 'write' },\n    { label: 'Email to customers', detail: 'From refunds@northwind.example', tier: 'costly' },\n    { label: 'Refunds up to 200,00 €', detail: 'Through the payment provider', tier: 'costly' },\n  ];\n  badge.cannot = ['Full card numbers', 'Other customers’ orders', 'Refunds above 200,00 €'];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "compact",
+   "title": "Compact, in a list",
+   "note": "variant=\"compact\" keeps the mark, the name and the state for headers and lists; the details are still one press away.",
+   "stage": "pad",
+   "width": 640,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row\">\n  <vg-agent-badge variant=\"compact\" name=\"Refund agent\" role=\"Refund desk assistant\" autonomy=\"ask\" state=\"waiting\" state-label=\"Waiting for your approval\" operator=\"Support operations, Northwind Outfitters\"></vg-agent-badge>\n  <vg-agent-badge variant=\"compact\" name=\"Returns agent\" autonomy=\"suggest\" state=\"idle\"></vg-agent-badge>\n  <vg-agent-badge variant=\"compact\" name=\"Warehouse link\" state=\"offline\"></vg-agent-badge>\n</div>",
+   "code": "<div class=\"ex-row\">\n  <vg-agent-badge variant=\"compact\" name=\"Refund agent\" role=\"Refund desk assistant\" autonomy=\"ask\" state=\"waiting\" state-label=\"Waiting for your approval\" operator=\"Support operations, Northwind Outfitters\"></vg-agent-badge>\n  <vg-agent-badge variant=\"compact\" name=\"Returns agent\" autonomy=\"suggest\" state=\"idle\"></vg-agent-badge>\n  <vg-agent-badge variant=\"compact\" name=\"Warehouse link\" state=\"offline\"></vg-agent-badge>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "open",
+   "title": "Details open",
+   "note": "open shows the details dialog: what the agent can reach by tier, what it cannot, and who answers for it. Focus is trapped inside; Close returns it to the badge.",
+   "stage": "pad",
+   "width": 640,
+   "height": 560,
+   "card": false,
+   "imports": [],
+   "body": "<vg-agent-badge id=\"ab-open\" open\n  name=\"Refund agent\"\n  role=\"Refund desk assistant for the support team\"\n  model=\"support-model-large\"\n  version=\"3.4\"\n  autonomy=\"Asks before every refund and every email\"\n  state=\"idle\"\n  operator=\"Support operations, Northwind Outfitters\"\n  contact=\"support-ops@northwind.example\"></vg-agent-badge>\n<script type=\"module\">\n  const badge = document.getElementById('ab-open');\n  badge.reach = [\n    { label: 'Order history', tier: 'read' },\n    { label: 'Tickets', tier: 'write' },\n    { label: 'Refunds up to 200,00 €', tier: 'costly' },\n  ];\n  badge.cannot = ['Full card numbers'];\n</script>",
+   "code": "<vg-agent-badge id=\"ab-open\" open\n  name=\"Refund agent\"\n  role=\"Refund desk assistant for the support team\"\n  model=\"support-model-large\"\n  version=\"3.4\"\n  autonomy=\"Asks before every refund and every email\"\n  state=\"idle\"\n  operator=\"Support operations, Northwind Outfitters\"\n  contact=\"support-ops@northwind.example\"></vg-agent-badge>\n<script type=\"module\">\n  const badge = document.getElementById('ab-open');\n  badge.reach = [\n    { label: 'Order history', tier: 'read' },\n    { label: 'Tickets', tier: 'write' },\n    { label: 'Refunds up to 200,00 €', tier: 'costly' },\n  ];\n  badge.cannot = ['Full card numbers'];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "full",
+  "width": 640,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "presence/agent-badge.js",
+ "module": "presence/index.js",
+ "props": [
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": false,
+   "doc": "The agent's name: \"Refund agent\""
+  },
+  {
+   "name": "role",
+   "attr": "role",
+   "type": "String",
+   "reflect": false,
+   "doc": "What it is for: \"Refund desk assistant\""
+  },
+  {
+   "name": "model",
+   "attr": "model",
+   "type": "String",
+   "reflect": false,
+   "doc": "Model that runs it"
+  },
+  {
+   "name": "version",
+   "attr": "version",
+   "type": "String",
+   "reflect": false,
+   "doc": "Version of the agent's configuration"
+  },
+  {
+   "name": "autonomy",
+   "attr": "autonomy",
+   "type": "String",
+   "reflect": false,
+   "doc": "observe | suggest | ask | auto, or your own sentence"
+  },
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'idle'",
+   "reflect": false,
+   "doc": "Presence state shown by the mark"
+  },
+  {
+   "name": "stateLabel",
+   "attr": "state-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the state means right now: \"Searching order history\""
+  },
+  {
+   "name": "variant",
+   "attr": "variant",
+   "type": "String",
+   "default": "'full'",
+   "reflect": true,
+   "doc": "full | compact"
+  },
+  {
+   "name": "reach",
+   "attr": "reach",
+   "type": "Array",
+   "reflect": false,
+   "doc": "What it can reach: [\"Order history\"] or [{ label, tier: 'read'|'write'|'costly', detail }]"
+  },
+  {
+   "name": "cannot",
+   "attr": "cannot",
+   "type": "Array",
+   "reflect": false,
+   "doc": "What it cannot reach, when worth saying: [\"Card numbers\"]"
+  },
+  {
+   "name": "operator",
+   "attr": "operator",
+   "type": "String",
+   "reflect": false,
+   "doc": "Who operates it and answers for it: \"Support operations, Northwind\""
+  },
+  {
+   "name": "contact",
+   "attr": "contact",
+   "type": "String",
+   "reflect": false,
+   "doc": "How to reach the operator: an email address or URL"
+  },
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "Details popover is open"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-badge-toggle",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "presence/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>name</code></td><td>String</td><td><code>Agent</code></td><td></td></tr><tr><td><code>role</code></td><td>String</td><td></td><td>What it is for</td></tr><tr><td><code>model</code>, <code>version</code></td><td>String</td><td></td><td>Shown in small monospace type</td></tr><tr><td><code>autonomy</code></td><td>String</td><td></td><td><code>observe</code>, <code>suggest</code>, <code>ask</code>, <code>auto</code>, or your own sentence</td></tr><tr><td><code>state</code></td><td>String</td><td><code>idle</code></td><td>Presence state of the mark</td></tr><tr><td><code>state-label</code></td><td>String</td><td>state name</td><td>What the state means now</td></tr><tr><td><code>variant</code></td><td>String</td><td><code>full</code></td><td><code>full</code> or <code>compact</code></td></tr><tr><td><code>reach</code></td><td>Array</td><td><code>[]</code></td><td><code>[&quot;Order history&quot;]</code> or <code>[{ label, detail, tier }]</code></td></tr><tr><td><code>cannot</code></td><td>Array</td><td><code>[]</code></td><td>What it cannot reach</td></tr><tr><td><code>operator</code>, <code>contact</code></td><td>String</td><td></td><td>Who runs it and how to reach them</td></tr><tr><td><code>open</code></td><td>Boolean</td><td><code>false</code></td><td>Details popover open</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>show()</code>, <code>close()</code>, <code>toggle()</code></td><td>Open or close the details</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th></tr></thead><tbody><tr><td><code>vg-badge-toggle</code></td><td><code>{ open }</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: Enter or Space on the badge button opens the details (<code>role=&quot;dialog&quot;</code>, labelled, focus trapped); Escape or a click outside closes; focus returns to the button after Escape or Close.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "presence/_poses.js",
+  "presence/_util.js",
+  "presence/agent-badge.js",
+  "presence/presence.js",
+  "presence/state-machine.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Operator desk demo",
+   "file": "demo/index.html"
+  },
+  {
+   "label": "Refund desk",
+   "block": "refund-desk"
+  }
+ ],
+ "prev": "vg-activity",
+ "next": "vg-presence"
+}

@@ -1,0 +1,81 @@
+<vg-example id="overview" title="Five versions of one email" note="Each stop is a version: who, when and what changed, computed from the diff. Restore asks once, in place, and adds the old text as a new version. Tick two versions to compare them." card>
+  <vg-version-history id="vh-o"></vg-version-history>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="vh-o-reset">Reset</button>
+    <p class="ex-ev" id="vh-o-ev">Select, restore or compare versions to see the event.</p>
+  </div>
+  <script type="module">
+    const hist = document.getElementById('vh-o');
+    const ev = document.getElementById('vh-o-ev');
+    const body = `Hello Camille,
+
+Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.
+
+We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.
+
+You do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.
+
+Best regards,
+The refund desk`;
+    const first = body.split('\n\n').slice(0, 3).join('\n\n');
+    const shorter = body.replace('Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.', 'Thank you for the photos. We are sorry your Lune kettle arrived with a cracked lid.');
+    const days = shorter.replace('in 5 days', 'within 5 working days');
+    const reset = () => {
+      const t = Date.now();
+      hist.versions = [
+        { id: 'v1', text: first, author: 'Refund agent', at: t - 9 * 60000 },
+        { id: 'v2', text: body, author: 'Refund agent', at: t - 8 * 60000, label: 'Added the no-return paragraph and a sign-off' },
+        { id: 'v3', text: shorter, author: 'you', at: t - 5 * 60000, label: 'Shortened the opening' },
+        { id: 'v4', text: days, author: 'Refund agent', at: t - 4 * 60000, label: 'Working days, per policy R-12' },
+        { id: 'v5', text: days.replace('The refund desk', 'Inès Morel, refund desk'), author: 'you', at: t - 60000 },
+      ];
+      ev.textContent = 'Select, restore or compare versions to see the event.';
+    };
+    hist.addEventListener('vg-version-select', (e) => { ev.textContent = `vg-version-select ${JSON.stringify({ id: e.detail.id })}`; });
+    hist.addEventListener('vg-version-restore', (e) => { ev.textContent = `vg-version-restore ${JSON.stringify({ id: e.detail.id })}`; });
+    hist.addEventListener('vg-version-change', (e) => { ev.textContent = `vg-version-change ${JSON.stringify({ current: e.detail.current, restoredFrom: e.detail.restoredFrom, versions: e.detail.versions.length })}`; });
+    hist.addEventListener('vg-version-compare', (e) => { ev.textContent = `vg-version-compare ${JSON.stringify(e.detail)}`; });
+    document.getElementById('vh-o-reset').addEventListener('click', reset);
+    reset();
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="One version, and none" note="A single version has nothing to restore or compare; with no versions the part says so instead of drawing an empty line.">
+  <div class="ex-grid-2">
+    <div>
+      <p class="ex-label">One version</p>
+      <vg-version-history id="vh-one"></vg-version-history>
+    </div>
+    <div>
+      <p class="ex-label">No versions yet</p>
+      <vg-version-history></vg-version-history>
+    </div>
+  </div>
+  <script type="module">
+    document.getElementById('vh-one').versions = [
+      { id: 'v1', text: 'Hello Camille,\n\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with.', author: 'Refund agent', at: Date.now() - 9 * 60000 },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="long" title="A long history, read-only" note="Twelve versions of a refund macro, shown to someone who may look but not restore.">
+  <vg-version-history id="vh-l" readonly></vg-version-history>
+  <script type="module">
+    const t = Date.now();
+    const lines = [
+      ['Refund agent', 'Hello {first name},\n\nWe have refunded {amount}.'],
+      ['Refund agent', 'Hello {first name},\n\nWe have refunded {amount} to your card.'],
+      ['you', 'Hello {first name},\n\nWe have refunded {amount} to the card you paid with.'],
+      ['Refund agent', 'Hello {first name},\n\nWe have refunded {amount} to the card you paid with. It reaches your account in 5 days.'],
+      ['you', 'Hello {first name},\n\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.'],
+      ['Refund agent', 'Hello {first name},\n\nThank you for the photos.\n\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.'],
+      ['you', 'Hello {first name},\n\nThank you for the photos, and we are sorry.\n\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.'],
+      ['Refund agent', 'Hello {first name},\n\nThank you for the photos, and we are sorry.\n\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\n\nYou do not need to return the item.'],
+      ['Refund agent', 'Hello {first name},\n\nThank you for the photos, and we are sorry.\n\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\n\nYou do not need to return the item.\n\nBest regards,\nThe refund desk'],
+      ['you', 'Hello {first name},\n\nThank you for the photos, and we are sorry.\n\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\n\nYou do not need to return the item.\n\nBest regards,\n{agent name}, refund desk'],
+      ['Refund agent', 'Hello {first name},\n\nThank you for the photos, and we are sorry.\n\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\n\nYou do not need to return the item. If you would prefer a replacement, reply within 30 days.\n\nBest regards,\n{agent name}, refund desk'],
+      ['you', 'Hello {first name},\n\nThank you for the photos, and we are sorry for the trouble.\n\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\n\nYou do not need to return the item. If you would prefer a replacement, reply within 30 days.\n\nBest regards,\n{agent name}, refund desk'],
+    ];
+    document.getElementById('vh-l').versions = lines.map(([author, text], i) => ({ id: `m${i + 1}`, author, text, at: t - (lines.length - i) * 25 * 60000 }));
+  </script>
+</vg-example>

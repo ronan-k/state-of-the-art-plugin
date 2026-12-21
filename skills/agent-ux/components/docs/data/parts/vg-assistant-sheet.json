@@ -1,0 +1,171 @@
+{
+ "tag": "vg-assistant-sheet",
+ "name": "Assistant sheet",
+ "d": "The in-app assistant as a bottom sheet, typed or spoken",
+ "lib": "client",
+ "code": "CL·03",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "conversation",
+   "title": "A short conversation",
+   "note": "The customer says what went wrong in their own words; the assistant answers with what it actually saw and offers replies to tap. The app bar stays visible above the sheet.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-app-bar heading=\"Order #4821\" back action=\"Help\"></vg-app-bar>\n<vg-assistant-sheet id=\"as\" heading=\"Your assistant\"></vg-assistant-sheet>\n<script type=\"module\">\n  const sheet = document.getElementById('as');\n  sheet.messages = [{ role: 'agent', text: 'Hi Camille. Anything wrong with order #4821?' }];\n  setTimeout(() => sheet.say('user', 'The teapot arrived with the lid cracked in two.'), 700);\n  setTimeout(() => { sheet.state = 'thinking'; }, 1300);\n  setTimeout(() => {\n    sheet.state = 'idle';\n    sheet.say('agent', 'Sorry about that. The courier’s photo shows the box crushed on one corner. I can refund the teapot or send a new one.');\n    sheet.suggestions = ['Refund the 24,90 €', 'Send a new one', 'Talk to a person'];\n  }, 2500);\n</script>",
+   "code": "<vg-app-bar heading=\"Order #4821\" back action=\"Help\"></vg-app-bar>\n<vg-assistant-sheet id=\"as\" heading=\"Your assistant\"></vg-assistant-sheet>\n<script type=\"module\">\n  const sheet = document.getElementById('as');\n  sheet.messages = [{ role: 'agent', text: 'Hi Camille. Anything wrong with order #4821?' }];\n  setTimeout(() => sheet.say('user', 'The teapot arrived with the lid cracked in two.'), 700);\n  setTimeout(() => { sheet.state = 'thinking'; }, 1300);\n  setTimeout(() => {\n    sheet.state = 'idle';\n    sheet.say('agent', 'Sorry about that. The courier’s photo shows the box crushed on one corner. I can refund the teapot or send a new one.');\n    sheet.suggestions = ['Refund the 24,90 €', 'Send a new one', 'Talk to a person'];\n  }, 2500);\n</script>",
+   "react": "import { VgAssistantSheet } from \"@/components/agent-ux/assistant-sheet\";\n\n<VgAssistantSheet\n  heading=\"Your assistant\"\n  messages={messages}\n  suggestions={suggestions}\n  state={pending ? \"thinking\" : \"idle\"}\n  onSend={(e) => {\n    e.preventDefault();\n    send(e.detail.text);\n  }}\n/>"
+  },
+  {
+   "id": "thinking",
+   "title": "Thinking",
+   "note": "state=\"thinking\" adds a typing bubble under the last message and says Thinking in the header.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-assistant-sheet id=\"as-t\" heading=\"Your assistant\" state=\"thinking\"></vg-assistant-sheet>\n<script type=\"module\">\n  document.getElementById('as-t').messages = [\n    { role: 'agent', text: 'Hi Camille. Anything wrong with order #4821?' },\n    { role: 'user', text: 'Where is the new teapot? It was meant to come today.' },\n  ];\n</script>",
+   "code": "<vg-assistant-sheet id=\"as-t\" heading=\"Your assistant\" state=\"thinking\"></vg-assistant-sheet>\n<script type=\"module\">\n  document.getElementById('as-t').messages = [\n    { role: 'agent', text: 'Hi Camille. Anything wrong with order #4821?' },\n    { role: 'user', text: 'Where is the new teapot? It was meant to come today.' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "listening",
+   "title": "Listening",
+   "note": "state=\"listening\": the mic button turns into a stop button and the header says Listening. Nothing has been said yet, so there is only the greeting.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-assistant-sheet id=\"as-l\" heading=\"Your assistant\" state=\"listening\" placeholder=\"Or type here\"></vg-assistant-sheet>\n<script type=\"module\">\n  document.getElementById('as-l').messages = [{ role: 'agent', text: 'I am listening. Tell me what happened with your order.' }];\n</script>",
+   "code": "<vg-assistant-sheet id=\"as-l\" heading=\"Your assistant\" state=\"listening\" placeholder=\"Or type here\"></vg-assistant-sheet>\n<script type=\"module\">\n  document.getElementById('as-l').messages = [{ role: 'agent', text: 'I am listening. Tell me what happened with your order.' }];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "interactive",
+   "title": "Send and speak",
+   "note": "The bare part. vg-send is cancelable: prevent it to send the text yourself, otherwise the message is appended. The mic emits vg-mic and toggles listening unless prevented.",
+   "stage": "pad",
+   "width": 390,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-assistant-sheet id=\"as-i\" heading=\"Your assistant\" placeholder=\"Ask about order #4821\"></vg-assistant-sheet>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"as-i-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"as-i-ev\">Tap a suggestion, type and press Enter, or press the mic.</p>\n</div>\n<script type=\"module\">\n  const sheet = document.getElementById('as-i');\n  sheet.messages = [{ role: 'agent', text: 'Your new teapot left the warehouse this morning. Anything else?' }];\n  sheet.suggestions = ['When will it arrive?', 'Change the address'];\n  sheet.addEventListener('vg-send', (e) => {\n    // Send e.detail.text to your agent; the sheet has already shown it.\n    sheet.state = 'thinking';\n    setTimeout(() => {\n      sheet.state = 'idle';\n      sheet.say('agent', 'The carrier expects it on Tuesday 22 December, before 13:00.');\n    }, 1200);\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const sheet = document.getElementById('as-i');\n  const ev = document.getElementById('as-i-ev');\n  sheet.addEventListener('vg-send', (e) => { ev.textContent = `vg-send ${JSON.stringify(e.detail)}`; });\n  sheet.addEventListener('vg-mic', (e) => { ev.textContent = `vg-mic ${JSON.stringify(e.detail)}`; });\n  document.getElementById('as-i-reset').addEventListener('click', () => {\n    sheet.state = 'idle';\n    sheet.messages = [{ role: 'agent', text: 'Your new teapot left the warehouse this morning. Anything else?' }];\n    sheet.suggestions = ['When will it arrive?', 'Change the address'];\n    ev.textContent = 'Tap a suggestion, type and press Enter, or press the mic.';\n  });\n</script>",
+   "code": "<vg-assistant-sheet id=\"as-i\" heading=\"Your assistant\" placeholder=\"Ask about order #4821\"></vg-assistant-sheet>\n\n<script type=\"module\">\n  const sheet = document.getElementById('as-i');\n  sheet.messages = [{ role: 'agent', text: 'Your new teapot left the warehouse this morning. Anything else?' }];\n  sheet.suggestions = ['When will it arrive?', 'Change the address'];\n  sheet.addEventListener('vg-send', (e) => {\n    // Send e.detail.text to your agent; the sheet has already shown it.\n    sheet.state = 'thinking';\n    setTimeout(() => {\n      sheet.state = 'idle';\n      sheet.say('agent', 'The carrier expects it on Tuesday 22 December, before 13:00.');\n    }, 1200);\n  });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "conversation",
+  "width": 0,
+  "height": 0,
+  "stage": "phone"
+ },
+ "registry": "agent-ux-assistant-sheet",
+ "file": "client/assistant-sheet.js",
+ "module": "client/index.js",
+ "props": [
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "default": "'Assistant'",
+   "reflect": false,
+   "doc": "Name shown on the sheet: \"Bonk assistant\""
+  },
+  {
+   "name": "messages",
+   "attr": "messages",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ role: 'user'|'agent', text }] oldest first"
+  },
+  {
+   "name": "suggestions",
+   "attr": "suggestions",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Short replies the customer can tap: [\"Refund me\", \"Send new ones\"]"
+  },
+  {
+   "name": "placeholder",
+   "attr": "placeholder",
+   "type": "String",
+   "default": "'Message'",
+   "reflect": false,
+   "doc": "Placeholder of the text field"
+  },
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'idle'",
+   "reflect": true,
+   "doc": "idle | listening | thinking: what the assistant is doing now"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-send",
+   "cancelable": true
+  },
+  {
+   "name": "vg-mic",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "client/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>heading</code></td><td>String</td><td><code>Assistant</code></td><td>Name on the sheet</td></tr><tr><td><code>messages</code></td><td>Array</td><td><code>[]</code></td><td>`[{ role: 'user'</td><td>'agent', text }]`</td></tr><tr><td><code>suggestions</code></td><td>Array</td><td><code>[]</code></td><td>Tappable replies</td></tr><tr><td><code>placeholder</code></td><td>String</td><td><code>Message</code></td><td></td></tr><tr><td><code>state</code></td><td>String</td><td><code>idle</code></td><td><code>idle</code>, <code>listening</code>, <code>thinking</code> (shows a typing bubble)</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Events: <code>vg-send { text, source }</code> (cancelable; the message is appended unless prevented), <code>vg-mic { listening }</code> (cancelable). Method: <code>say(role, text)</code>. Keyboard: Enter sends; chips and buttons are real buttons.</p>"
+   }
+  ]
+ },
+ "files": [
+  "client/_styles.js",
+  "client/assistant-sheet.js",
+  "core/element.js",
+  "core/icons.js",
+  "presence/_poses.js",
+  "presence/_util.js",
+  "presence/presence.js",
+  "presence/state-machine.js"
+ ],
+ "install": {
+  "item": "agent-ux-assistant-sheet",
+  "url": "https://agent-ux.example/registry/r/agent-ux-assistant-sheet.json",
+  "wrapper": "registry/react/assistant-sheet.tsx",
+  "target": "components/agent-ux/assistant-sheet.tsx",
+  "component": "VgAssistantSheet",
+  "handlers": [
+   "onSend",
+   "onMic"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Client phone screens",
+   "file": "client/screens.js"
+  },
+  {
+   "label": "Assistant",
+   "block": "assistant"
+  }
+ ],
+ "prev": "vg-app-bar",
+ "next": "vg-case-tracker"
+}

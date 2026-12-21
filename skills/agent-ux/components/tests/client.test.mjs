@@ -78,8 +78,10 @@ test('fill timeline: fields fill in order, then everything is done', () => {
 
 test('voice chips appear once their word is heard', () => {
   const acts = [{ label: 'a', at: 2 }, { label: 'b', at: 5 }];
-  assert.equal(chipsAt(acts, 2).length, 0);
-  assert.equal(chipsAt(acts, 3).length, 1);
+  assert.equal(chipsAt(acts, 1).length, 0);
+  assert.equal(chipsAt(acts, 2).length, 1, 'a chip at 2 shows with the 2nd word, not the 3rd');
+  assert.equal(chipsAt(acts, 4).length, 1);
+  assert.equal(chipsAt(acts, 5).length, 2);
   assert.equal(chipsAt(acts, 99).length, 2);
 });
 

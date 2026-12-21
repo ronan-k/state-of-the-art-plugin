@@ -1,0 +1,120 @@
+{
+ "tag": "vg-autonomy-ledger",
+ "name": "Autonomy ledger",
+ "d": "The audit trail of trust",
+ "lib": "observe",
+ "code": "OB·02",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Who changed the agent's room to act",
+   "note": "One step line per task type, then the same changes as a table with the evidence at the time. Labelling was pulled back after a third of its labels were undone, and given back once the rules were fixed.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-autonomy-ledger id=\"al\"></vg-autonomy-ledger>\n<p class=\"ex-ev\" id=\"al-ev\" data-nocode data-nocard>Select a change marker to see the event.</p>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  Object.assign(document.getElementById('al'), {\n    entries: data.autonomy.entries,\n    taskTypes: data.autonomy.taskTypes,\n    from: data.now - 30 * 86_400_000,\n    to: data.now,\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('al-ev');\n  document.getElementById('al').addEventListener('vg-ledger-select', (e) => { ev.textContent = `vg-ledger-select { id: \"${e.detail.id}\", by: \"${e.detail.entry?.by || ''}\" }`; });\n</script>",
+   "code": "<vg-autonomy-ledger id=\"al\"></vg-autonomy-ledger>\n\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  Object.assign(document.getElementById('al'), {\n    entries: data.autonomy.entries,\n    taskTypes: data.autonomy.taskTypes,\n    from: data.now - 30 * 86_400_000,\n    to: data.now,\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No change recorded",
+   "note": "Before anyone has changed a setting, the ledger says what it will record.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-autonomy-ledger id=\"al\"></vg-autonomy-ledger>\n<script type=\"module\">\n  document.getElementById('al').entries = [];\n</script>",
+   "code": "<vg-autonomy-ledger id=\"al\"></vg-autonomy-ledger>\n<script type=\"module\">\n  document.getElementById('al').entries = [];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "observe/autonomy-ledger.js",
+ "module": "observe/index.js",
+ "props": [
+  {
+   "name": "entries",
+   "attr": "entries",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, taskType, at, from?, to, by, evidence?: { runs, actions?, undone?, approvals?, edited? }, note? }] — level: watch | propose | approve | alone"
+  },
+  {
+   "name": "taskTypes",
+   "attr": "task-types",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label, tier? }] in display order"
+  },
+  {
+   "name": "from",
+   "attr": "from",
+   "type": "Number",
+   "reflect": false,
+   "doc": "Start of the period shown (ms). Default: the first entry."
+  },
+  {
+   "name": "to",
+   "attr": "to",
+   "type": "Number",
+   "reflect": false,
+   "doc": "End of the period shown (ms). Default: the last entry."
+  },
+  {
+   "name": "selected",
+   "attr": "selected",
+   "type": "String",
+   "reflect": false,
+   "doc": "Id of the highlighted entry"
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "default": "'Autonomy ledger'",
+   "reflect": false,
+   "doc": "Heading of the panel"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-ledger-select",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "observe/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "notes",
+    "html": "<table><thead><tr><th scope=\"col\"></th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Props</td><td><code>entries</code> <code>[{ id, taskType, at, from?, to: 'watch'|'propose'|'approve'|'alone', by, note, evidence?: { runs, actions?, undone?, approvals?, edited? } }]</code> · <code>taskTypes</code> <code>[{ id, label, tier? }]</code> · <code>from</code> · <code>to</code> (time range) · <code>selected</code> · <code>heading</code></td></tr><tr><td>Events</td><td><code>vg-ledger-select</code> <code>{ id, entry }</code></td></tr><tr><td>Slots</td><td>none</td></tr><tr><td>Keyboard</td><td><code>←</code> <code>→</code> move between change markers on the lines, <code>Enter</code>/<code>Space</code> selects one and highlights its table row.</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_tiers.js",
+  "core/element.js",
+  "core/icons.js",
+  "observe/_base.js",
+  "observe/_util.js",
+  "observe/autonomy-ledger.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-audit-log",
+ "next": "vg-compare"
+}

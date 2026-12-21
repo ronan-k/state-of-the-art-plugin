@@ -1,0 +1,27 @@
+{
+ "id": "agent-fill",
+ "tag": "agent-fill",
+ "name": "Agent fill",
+ "d": "The assistant fills the replacement form in front of the customer, says where each answer came from, and waits for a yes.",
+ "examples": [
+  {
+   "id": "screen",
+   "title": "Agent fill",
+   "note": "The assistant fills the replacement form in front of the customer, says where each answer came from, and waits for a yes.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [
+    "../client/index.js"
+   ],
+   "body": "<vg-app-bar brand=\"fern\" back></vg-app-bar>\n<vg-agent-fill id=\"fill\" heading=\"A new night balm\" lede=\"Check each line. Change anything you like.\" confirm-label=\"Looks right, send it\" speed=\"18\"></vg-agent-fill>\n<script type=\"module\">\n  const fill = document.getElementById('fill');\n  fill.fields = [\n    { name: 'name', label: 'Name', value: 'Camille Durand', source: 'From your account' },\n    { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From box #4821' },\n    { name: 'item', label: 'Replace', value: 'Night balm, lavender, 60 ml', source: 'From box #4821' },\n    { name: 'what', label: 'What happened', type: 'textarea', value: 'The lid split in transit and the balm leaked onto the teas.', source: 'From your message at 09:12' },\n  ];\n  setTimeout(() => fill.play(), 60);\n  fill.addEventListener('vg-confirm', (e) => console.info('send to your server', e.detail));\n</script>\n<script type=\"module\" data-nocode>\n  // The preview frame can dress the phone in another brand: the app bar follows it.\n  const worn = document.querySelector('vg-phone')?.getAttribute('brand');\n  if (worn) document.querySelector('vg-app-bar').brand = worn;\n</script>",
+   "code": "<vg-app-bar brand=\"fern\" back></vg-app-bar>\n<vg-agent-fill id=\"fill\" heading=\"A new night balm\" lede=\"Check each line. Change anything you like.\" confirm-label=\"Looks right, send it\" speed=\"18\"></vg-agent-fill>\n<script type=\"module\">\n  const fill = document.getElementById('fill');\n  fill.fields = [\n    { name: 'name', label: 'Name', value: 'Camille Durand', source: 'From your account' },\n    { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From box #4821' },\n    { name: 'item', label: 'Replace', value: 'Night balm, lavender, 60 ml', source: 'From box #4821' },\n    { name: 'what', label: 'What happened', type: 'textarea', value: 'The lid split in transit and the balm leaked onto the teas.', source: 'From your message at 09:12' },\n  ];\n  setTimeout(() => fill.play(), 60);\n  fill.addEventListener('vg-confirm', (e) => console.info('send to your server', e.detail));\n</script>",
+   "react": ""
+  }
+ ],
+ "parts": [
+  "vg-agent-fill",
+  "vg-app-bar"
+ ]
+}

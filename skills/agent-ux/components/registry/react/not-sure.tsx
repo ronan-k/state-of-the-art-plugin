@@ -1,5 +1,5 @@
 "use client";
-// <vg-not-sure> for React: Not sure. UNTESTED in a React app (see registry/README.md).
+// <vg-not-sure> for React: Not sure. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: client/not-sure.js. Example:
 //   <VgNotSure heard="Send it back" understood="You want a refund" options={readings} onChoose={(e) => pick(e.detail.id)} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

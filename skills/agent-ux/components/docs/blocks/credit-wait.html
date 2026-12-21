@@ -1,0 +1,22 @@
+<vg-example id="screen" title="Waiting" note="A wait with steps the customer understands. The last step is theirs: no credit is issued without their yes." stage="phone" imports="../client/index.js">
+
+  <vg-app-bar brand="segfault" back></vg-app-bar>
+  <vg-waiting id="wait" heading="Working out your downtime credit" pace="1100"
+    lede="fra-2 was down for 37 hours. Your plan credits every hour past the first 4."
+    note="No money moves until you approve the amount."></vg-waiting>
+  <script type="module">
+    const wait = document.getElementById('wait');
+    wait.steps = [
+      { label: 'Matching the outage to bm-xl-17', detail: '14 Dec 03:10 to 15 Dec 16:10' },
+      { label: 'Counting hours past your limit', detail: '33 hours' },
+      { label: 'Applying it to invoice INV-4821', detail: 'Credit of €84' },
+      { label: 'Waiting for your yes' },
+    ];
+    setTimeout(() => wait.play(), 60);
+  </script>
+  <script type="module" data-nocode>
+    // The preview frame can dress the phone in another brand: the app bar follows it.
+    const worn = document.querySelector('vg-phone')?.getAttribute('brand');
+    if (worn) document.querySelector('vg-app-bar').brand = worn;
+  </script>
+</vg-example>

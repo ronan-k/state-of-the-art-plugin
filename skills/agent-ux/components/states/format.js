@@ -82,3 +82,14 @@ export function asyncMessage(state, { label = 'items', labelOne = '', count = -1
     default: return '';
   }
 }
+
+/**
+ * What <vg-inline-edit> shows for a state. `draft` is the unsaved text, or null when no edit has started
+ * (state set from markup): the saved value stands in for it, so no state ever shows an empty field.
+ * → { text: the read view's text ('' means show the placeholder), field: the input's value }
+ */
+export function inlineEditText(state, value, draft) {
+  const saved = value ?? '';
+  const typed = draft ?? saved;
+  return { text: state === 'saving' ? typed : saved, field: typed };
+}

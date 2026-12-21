@@ -1,0 +1,132 @@
+{
+ "tag": "vg-suggestions",
+ "name": "Suggestions",
+ "d": "Starter prompts or follow-ups, as a plain list of buttons",
+ "lib": "chat",
+ "code": "CH·07",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "idle",
+   "title": "Starter prompts",
+   "note": "A list of real buttons, each row as tall as its words need. A detail line says what the prompt will touch; picking one sends its prompt, or its label when it has none.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-suggestions id=\"sg-i\" label=\"Start with\"></vg-suggestions>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <p class=\"ex-ev\" id=\"sg-i-ev\">Pick a suggestion to see vg-suggest.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('sg-i');\n  const ev = document.getElementById('sg-i-ev');\n  el.items = [\n    { label: 'Which tickets are waiting on a refund decision?', detail: '7 open, 2 older than a day' },\n    { label: 'Refund order #4821 in full', detail: 'Camille Durand, 84,00 €, damaged item', prompt: 'Refund order #4821 in full and show me what you will send.' },\n    { label: 'Summarise what Camille has written to us this year' },\n    { label: 'Find late deliveries from the Lyon hub since Monday', detail: 'Reads the carrier feed' },\n  ];\n  el.addEventListener('vg-suggest', (e) => { ev.textContent = `vg-suggest ${JSON.stringify({ index: e.detail.index, prompt: e.detail.prompt })}`; });\n</script>",
+   "code": "<div class=\"ex-medium\">\n  <vg-suggestions id=\"sg-i\" label=\"Start with\"></vg-suggestions>\n</div>\n\n<script type=\"module\">\n  const el = document.getElementById('sg-i');\n  const ev = document.getElementById('sg-i-ev');\n  el.items = [\n    { label: 'Which tickets are waiting on a refund decision?', detail: '7 open, 2 older than a day' },\n    { label: 'Refund order #4821 in full', detail: 'Camille Durand, 84,00 €, damaged item', prompt: 'Refund order #4821 in full and show me what you will send.' },\n    { label: 'Summarise what Camille has written to us this year' },\n    { label: 'Find late deliveries from the Lyon hub since Monday', detail: 'Reads the carrier feed' },\n  ];\n  el.addEventListener('vg-suggest', (e) => { ev.textContent = `vg-suggest ${JSON.stringify({ index: e.detail.index, prompt: e.detail.prompt })}`; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "dense",
+   "title": "Follow-ups under an answer",
+   "note": "The dense form sits under a message: compact rows, plain strings are enough.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack-lg ex-medium\">\n  <vg-message id=\"sg-d-m\" role=\"agent\" author=\"Refund agent\" actions=\"\" text=\"Refunded 84,00 € to the Visa ending 6411. Ticket #9912 is closed as Damaged item.\"></vg-message>\n  <vg-suggestions id=\"sg-d\" dense label=\"Next\" items='[\"Draft the email to Camille\", \"Open the carrier claim\", \"Show the order timeline\"]'></vg-suggestions>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <p class=\"ex-ev\" id=\"sg-d-ev\">Pick a follow-up to see vg-suggest.</p>\n</div>\n<script type=\"module\">\n  const ev = document.getElementById('sg-d-ev');\n  document.getElementById('sg-d-m').at = Date.now() - 60000;\n  document.getElementById('sg-d').addEventListener('vg-suggest', (e) => { ev.textContent = `vg-suggest ${JSON.stringify({ index: e.detail.index, prompt: e.detail.prompt })}`; });\n</script>",
+   "code": "<div class=\"ex-stack-lg ex-medium\">\n  <vg-message id=\"sg-d-m\" role=\"agent\" author=\"Refund agent\" actions=\"\" text=\"Refunded 84,00 € to the Visa ending 6411. Ticket #9912 is closed as Damaged item.\"></vg-message>\n  <vg-suggestions id=\"sg-d\" dense label=\"Next\" items='[\"Draft the email to Camille\", \"Open the carrier claim\", \"Show the order timeline\"]'></vg-suggestions>\n</div>\n\n<script type=\"module\">\n  const ev = document.getElementById('sg-d-ev');\n  document.getElementById('sg-d-m').at = Date.now() - 60000;\n  document.getElementById('sg-d').addEventListener('vg-suggest', (e) => { ev.textContent = `vg-suggest ${JSON.stringify({ index: e.detail.index, prompt: e.detail.prompt })}`; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long prompts",
+   "note": "A long label wraps instead of being cut, so the reader sees the whole request before sending it.",
+   "stage": "pad",
+   "width": 420,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-suggestions label=\"Start with\" items='[\n  {\"label\":\"Find late deliveries from the Lyon hub since Monday and list the ones that already crossed the 5-day threshold\",\"detail\":\"Reads the carrier feed and 44 open tickets\"},\n  {\"label\":\"Draft a reply to every customer whose damaged-item refund is still waiting on a second approval, in their own language\",\"detail\":\"9 customers, 4 languages\"},\n  {\"label\":\"Compare this week’s refunds with the same week last year\"}\n]'></vg-suggestions>",
+   "code": "<vg-suggestions label=\"Start with\" items='[\n  {\"label\":\"Find late deliveries from the Lyon hub since Monday and list the ones that already crossed the 5-day threshold\",\"detail\":\"Reads the carrier feed and 44 open tickets\"},\n  {\"label\":\"Draft a reply to every customer whose damaged-item refund is still waiting on a second approval, in their own language\",\"detail\":\"9 customers, 4 languages\"},\n  {\"label\":\"Compare this week’s refunds with the same week last year\"}\n]'></vg-suggestions>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing to suggest",
+   "note": "With no items the list says so in one line, never a blank box.",
+   "stage": "pad",
+   "width": 420,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-suggestions label=\"Next\"></vg-suggestions>",
+   "code": "<vg-suggestions label=\"Next\"></vg-suggestions>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "idle",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "chat/suggestions.js",
+ "module": "chat/index.js",
+ "props": [
+  {
+   "name": "items",
+   "attr": "items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ label, detail?, prompt?, id? }] or plain strings"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Heading above the list: \"Start with\", \"Next\""
+  },
+  {
+   "name": "dense",
+   "attr": "dense",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Compact rows for follow-ups under a message"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-suggest",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "chat/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>items</code></td><td><code>[{ label, detail?, prompt?, id? }]</code> or strings</td><td><code>[]</code></td><td></td></tr><tr><td><code>label</code></td><td>String</td><td></td><td>Heading: &quot;Start with&quot;, &quot;Next&quot;.</td></tr><tr><td><code>dense</code></td><td>Boolean</td><td>false</td><td>Compact rows for follow-ups.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th></tr></thead><tbody><tr><td><code>vg-suggest</code></td><td><code>{ item, index, prompt }</code> (<code>prompt</code> falls back to <code>label</code>)</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: a list of real buttons, Tab and Enter.</p>"
+   }
+  ]
+ },
+ "files": [
+  "chat/_icons.js",
+  "chat/suggestions.js",
+  "core/element.js",
+  "core/icons.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-reasoning",
+ "next": "vg-thread"
+}

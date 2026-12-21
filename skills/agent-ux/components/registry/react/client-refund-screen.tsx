@@ -1,6 +1,6 @@
 "use client";
 // Block: what the end customer sees when an agent acts for them, inside a phone frame:
-// a plain-language question first, then the receipt they keep. UNTESTED in a React app (see registry/README.md).
+// a plain-language question first, then the receipt they keep. Tested with Next.js 16 and React 19 only (see registry/README.md).
 import { VgPhone } from "./phone";
 import { VgPermissionAsk } from "./permission-ask";
 import { VgCustomerReceipt } from "./customer-receipt";

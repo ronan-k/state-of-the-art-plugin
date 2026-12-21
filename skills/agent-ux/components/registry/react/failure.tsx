@@ -1,5 +1,5 @@
 "use client";
-// <vg-failure> for React: Failed run. UNTESTED in a React app (see registry/README.md).
+// <vg-failure> for React: Failed run. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: agent/failure.js. Example:
 //   <VgFailure failure={failure} onRetry={retryRun} onHandoff={toPerson} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

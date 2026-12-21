@@ -1,5 +1,5 @@
 "use client";
-// <vg-assistant-sheet> for React: Assistant sheet. UNTESTED in a React app (see registry/README.md).
+// <vg-assistant-sheet> for React: Assistant sheet. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: client/assistant-sheet.js. Example:
 //   <VgAssistantSheet heading="Bonk assistant" messages={messages} suggestions={["Refund me"]} onSend={(e) => ask(e.detail.text)} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

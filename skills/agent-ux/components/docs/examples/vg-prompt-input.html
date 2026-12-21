@@ -1,0 +1,175 @@
+<vg-example id="idle" title="Ready for a message" note="Enter sends, Shift+Enter is a new line. Type / at the start of a line or @ after a space for commands and mentions; arrow keys move, Enter or Tab choose, Escape closes." card>
+  <div class="ex-stack-lg ex-medium">
+    <vg-message id="pi-i-m" role="agent" author="Refund agent" actions="" text="Ticket #9912 is open: Camille Durand says the lamp from order #4821 arrived with a cracked base. The photo is attached. Tell me what to do with it."></vg-message>
+    <vg-prompt-input id="pi-i" label="Message the refund agent" max-length="2000" value="Refund @"></vg-prompt-input>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="pi-i-reset">Reset</button>
+    <p class="ex-ev" id="pi-i-ev">Pick a mention, then press Enter to see vg-submit.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('pi-i');
+    const ev = document.getElementById('pi-i-ev');
+    el.commands = [
+      { trigger: '/', value: 'refund', label: 'Refund an order in full' },
+      { trigger: '/', value: 'replace', label: 'Ship a replacement' },
+      { trigger: '/', value: 'policy', label: 'Quote the refund policy' },
+      { trigger: '/', value: 'email', label: 'Draft an email to the customer' },
+      { trigger: '@', value: 'camille', label: 'Camille Durand', hint: 'Customer' },
+      { trigger: '@', value: 'order-4821', label: 'Order #4821, Arc floor lamp', hint: '84,00 €' },
+      { trigger: '@', value: 'ticket-9912', label: 'Ticket #9912, Lamp arrived broken', hint: 'Open' },
+    ];
+    for (const name of ['vg-submit', 'vg-command', 'vg-attach', 'vg-attachment-remove']) {
+      el.addEventListener(name, (e) => {
+        const d = { ...e.detail };
+        if (d.attachments) d.attachments = d.attachments.map((a) => a.name);
+        if (d.attachment) d.attachment = d.attachment.name;
+        ev.textContent = `${name} ${JSON.stringify(d).slice(0, 140)}`;
+      });
+    }
+    document.getElementById('pi-i-m').at = Date.now() - 60000;
+    // Demo only: put the caret after "@" so the mention list opens on load, as if the reader had typed it.
+    const start = () => {
+      el.value = 'Refund @';
+      requestAnimationFrame(() => {
+        el.focus();
+        const field = el.shadowRoot.querySelector('textarea');
+        field?.setSelectionRange(field.value.length, field.value.length);
+        field?.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    };
+    customElements.whenDefined('vg-prompt-input').then(start);
+    document.getElementById('pi-i-reset').addEventListener('click', () => { el.clear(); start(); ev.textContent = 'Pick a mention, then press Enter to see vg-submit.'; });
+  </script>
+  <template data-react>
+import { VgPromptInput } from "@/components/agent-ux/prompt-input";
+
+<VgPromptInput
+  label="Message the refund agent"
+  maxLength={2000}
+  busy={running}
+  commands={[
+    { trigger: "/", value: "refund", label: "Refund an order in full" },
+    { trigger: "@", value: "order-4821", label: "Order #4821, Arc floor lamp", hint: "84,00 €" },
+  ]}
+  queued={queue}
+  onSubmit={(e) => send(e.detail.text, e.detail.attachments)}
+  onQueue={(e) => setQueue((q) => [...q, e.detail.text])}
+  onQueueRemove={(e) => setQueue((q) => q.filter((_, i) => i !== e.detail.index))}
+  onStop={stop}
+/>
+  </template>
+</vg-example>
+
+<vg-example id="running" title="Agent running, messages queued" note="The field stays live while the agent works: Enter queues the message instead of sending it, each queued line can be removed, and Send became Stop.">
+  <div class="ex-medium">
+    <vg-prompt-input id="pi-r" label="Message the refund agent" busy value="and copy Ana on the email" queued='["Also open the carrier claim for the cracked base", "Then close ticket #9912"]'></vg-prompt-input>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="pi-r-reset">Reset</button>
+    <p class="ex-ev" id="pi-r-ev">Press Enter to queue, or Stop.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('pi-r');
+    const ev = document.getElementById('pi-r-ev');
+    const first = ['Also open the carrier claim for the cracked base', 'Then close ticket #9912'];
+    let queued = [...first];
+    el.addEventListener('vg-queue', (e) => { queued.push(e.detail.text); el.queued = [...queued]; ev.textContent = `vg-queue ${JSON.stringify({ text: e.detail.text })}`; });
+    el.addEventListener('vg-queue-remove', (e) => { queued.splice(e.detail.index, 1); el.queued = [...queued]; ev.textContent = `vg-queue-remove ${JSON.stringify(e.detail)}`; });
+    el.addEventListener('vg-stop', () => { el.busy = false; ev.textContent = 'vg-stop {}: the host stops the run and clears busy'; });
+    document.getElementById('pi-r-reset').addEventListener('click', () => {
+      queued = [...first];
+      el.queued = [...queued];
+      el.busy = true;
+      el.value = 'and copy Ana on the email';
+      ev.textContent = 'Press Enter to queue, or Stop.';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="attachments" title="Files attached, one refused" note="Paste, drop or pick files. Each one is checked against accept, size and count before it is attached; a refused file says why and can be removed. One is still uploading.">
+  <div class="ex-medium">
+    <vg-prompt-input id="pi-a" label="Message the refund agent" accept="image/*,.pdf" max-size="5242880" value="Here is the photo and the invoice."></vg-prompt-input>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="pi-a-reset">Reset</button>
+    <p class="ex-ev" id="pi-a-ev">Remove a file to see vg-attachment-remove.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('pi-a');
+    const ev = document.getElementById('pi-a-ev');
+    const photo = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="white"/><rect width="64" height="64" fill-opacity=".1"/><path d="M22 52h20M32 52V22M20 22h24l-6-10H26z" stroke="black" stroke-opacity=".7" stroke-width="3" fill="none"/><path d="M27 40l10 6" stroke="black" stroke-width="3"/></svg>';
+    let timer = 0;
+    function fill() {
+      clearInterval(timer);
+      for (const a of [...el.attachments]) el.removeAttachment(a.id);
+      el.value = 'Here is the photo and the invoice.';
+      const ids = el.addFiles([
+        new File([photo], 'lamp-cracked-base.svg', { type: 'image/svg+xml' }),
+        new File([new Uint8Array(182 * 1024)], 'invoice-4821.pdf', { type: 'application/pdf' }),
+        new File([new Uint8Array(6 * 1024 * 1024)], 'unboxing-video-frame-export.png', { type: 'image/png' }),
+      ]);
+      let p = 0.2;
+      el.updateAttachment(ids[1], { status: 'uploading', progress: p });
+      timer = setInterval(() => {
+        p = Math.min(1, p + 0.1);
+        el.updateAttachment(ids[1], p >= 1 ? { status: 'ready', progress: 1 } : { progress: p });
+        if (p >= 1) clearInterval(timer);
+      }, 700);
+    }
+    for (const name of ['vg-submit', 'vg-attach', 'vg-attachment-remove']) {
+      el.addEventListener(name, (e) => {
+        const d = { ...e.detail };
+        if (d.attachments) d.attachments = d.attachments.map((a) => a.name);
+        if (d.attachment) d.attachment = d.attachment.name;
+        ev.textContent = `${name} ${JSON.stringify(d).slice(0, 140)}`;
+      });
+    }
+    customElements.whenDefined('vg-prompt-input').then(fill);
+    document.getElementById('pi-a-reset').addEventListener('click', () => { fill(); ev.textContent = 'Remove a file to see vg-attachment-remove.'; });
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="Over the length limit" note="Past max-length, sending is refused and the hint says by how much. Nothing is cut: the reader decides what to remove.">
+  <div class="ex-medium">
+    <vg-prompt-input id="pi-f" label="Message the refund agent" max-length="80" no-attach value="Refund order #4821 in full, open the carrier claim, attach the photo from the ticket and tell Camille in French."></vg-prompt-input>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="pi-f-reset">Reset</button>
+    <p class="ex-ev" id="pi-f-ev">Press Enter: nothing is sent until the text fits.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('pi-f');
+    const ev = document.getElementById('pi-f-ev');
+    const first = el.getAttribute('value');
+    el.addEventListener('vg-submit', (e) => { ev.textContent = `vg-submit ${JSON.stringify({ text: e.detail.text })}`; });
+    document.getElementById('pi-f-reset').addEventListener('click', () => { el.value = first; ev.textContent = 'Press Enter: nothing is sent until the text fits.'; });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="A long message" note="The field grows with its text up to max-rows, then scrolls inside itself; the bar and the send button never move.">
+  <div class="ex-medium">
+    <vg-prompt-input id="pi-l" label="Message the refund agent" max-rows="6"></vg-prompt-input>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="pi-l-reset">Reset</button>
+    <p class="ex-ev" id="pi-l-ev">Press Enter to see vg-submit.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('pi-l');
+    const ev = document.getElementById('pi-l-ev');
+    const text = [
+      'Camille Durand wrote again about order #4821. Summary of what she says:',
+      '- the lamp arrived with a cracked base on 12 December',
+      '- she sent the photo the same day, it is on ticket #9912',
+      '- she would rather have the refund than a replacement',
+      '- she asks whether she needs to keep the box',
+      '- she was charged 5,00 € for delivery and wants that back too',
+      '- she mentions an earlier refund in March that took two weeks',
+      'Prepare the full refund of 84,00 € and a reply in French that answers each point.',
+    ].join('\n');
+    el.value = text;
+    el.addEventListener('vg-submit', (e) => { e.preventDefault(); ev.textContent = `vg-submit ${JSON.stringify({ text: e.detail.text }).slice(0, 140)}…`; });
+    document.getElementById('pi-l-reset').addEventListener('click', () => { el.value = text; ev.textContent = 'Press Enter to see vg-submit.'; });
+  </script>
+</vg-example>

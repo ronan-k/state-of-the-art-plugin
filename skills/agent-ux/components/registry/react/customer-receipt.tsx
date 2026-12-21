@@ -1,5 +1,5 @@
 "use client";
-// <vg-customer-receipt> for React: Customer receipt. UNTESTED in a React app (see registry/README.md).
+// <vg-customer-receipt> for React: Customer receipt. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: client/customer-receipt.js. Example:
 //   <VgCustomerReceipt heading="Refund sent" amount={9.8} reference="RF-4821" arrives="Usually 3 to 5 working days" method="Visa ending 4410" />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

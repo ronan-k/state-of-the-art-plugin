@@ -1,5 +1,5 @@
 "use client";
-// <vg-human-handoff> for React: Human handoff. UNTESTED in a React app (see registry/README.md).
+// <vg-human-handoff> for React: Human handoff. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: client/human-handoff.js. Example:
 //   <VgHumanHandoff person={{ name: "Ines", role: "Workshop" }} wait="About 4 minutes" summary={["Two bags, one torn"]} onCallback={callBack} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

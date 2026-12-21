@@ -1,0 +1,170 @@
+{
+ "tag": "vg-markdown",
+ "name": "Markdown",
+ "d": "Markdown that can be read while it is still being written",
+ "lib": "chat",
+ "code": "CH·03",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A short report",
+   "note": "Written from scratch, no library: headings, emphasis, lists, task lists, tables and code. The citation marker is a button; links open in a new tab.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-markdown id=\"md-o\" heading-base=\"4\"></vg-markdown>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <p class=\"ex-ev\" id=\"md-o-ev\">Press the citation marker to see vg-cite-open.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('md-o');\n  const ev = document.getElementById('md-o-ev');\n  el.citations = [{ id: 'r1', title: 'Desk report, week 51', kind: 'doc' }];\n  el.text = [\n    '# Refund review, week 51',\n    '',\n    'The desk closed **212 tickets**, of which *38* ended in a refund. Median time to refund fell from ~~9 h~~ to **4 h 10** once the agent prepared the `orders.refund` call for approval.[^1]',\n    '',\n    '| Reason | Tickets | Refunded |',\n    '|:-------|--------:|---------:|',\n    '| Damaged item | 61 | 2 940,00 € |',\n    '| Late delivery | 44 | 1 180,50 € |',\n    '| Wrong item | 19 | 905,00 € |',\n    '',\n    '- [x] Carrier claims opened automatically',\n    '- [ ] Partial refunds for multi-item orders',\n  ].join('\\n');\n  el.addEventListener('vg-cite-open', (e) => { ev.textContent = `vg-cite-open ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<div class=\"ex-medium\">\n  <vg-markdown id=\"md-o\" heading-base=\"4\"></vg-markdown>\n</div>\n\n<script type=\"module\">\n  const el = document.getElementById('md-o');\n  const ev = document.getElementById('md-o-ev');\n  el.citations = [{ id: 'r1', title: 'Desk report, week 51', kind: 'doc' }];\n  el.text = [\n    '# Refund review, week 51',\n    '',\n    'The desk closed **212 tickets**, of which *38* ended in a refund. Median time to refund fell from ~~9 h~~ to **4 h 10** once the agent prepared the `orders.refund` call for approval.[^1]',\n    '',\n    '| Reason | Tickets | Refunded |',\n    '|:-------|--------:|---------:|',\n    '| Damaged item | 61 | 2 940,00 € |',\n    '| Late delivery | 44 | 1 180,50 € |',\n    '| Wrong item | 19 | 905,00 € |',\n    '',\n    '- [x] Carrier claims opened automatically',\n    '- [ ] Partial refunds for multi-item orders',\n  ].join('\\n');\n  el.addEventListener('vg-cite-open', (e) => { ev.textContent = `vg-cite-open ${JSON.stringify(e.detail)}`; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "streaming",
+   "title": "Streaming, one character at a time",
+   "note": "Fed one character at a time with syntax that breaks naive renderers: markers split across chunks, a table arriving cell by cell, a fence inside a list. Nothing appears as raw syntax, and a finished block is never redrawn.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-markdown id=\"md-s\" heading-base=\"5\"></vg-markdown>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"md-s-reset\">Replay</button>\n  <p class=\"ex-ev\" id=\"md-s-ev\">streaming: true</p>\n</div>\n<script type=\"module\">\n  import { streamText } from '../chat/index.js';\n  const el = document.getElementById('md-s');\n  const ev = document.getElementById('md-s-ev');\n  el.citations = [{ id: 't', title: 'Ticket #9912', kind: 'record' }];\n  const text = [\n    '## Refund **#4821**: *damaged* item',\n    '',\n    'Camille\\'s lamp arrived with a ~~scratched~~ **cracked base**, so the `orders.refund` call applies, per [the damaged-item rule](https://desk.example.com/policy#damaged) and ticket 9912.[^1]',\n    '',\n    '| Line | Item | Amount |',\n    '|:--|:--|--:|',\n    '| 1 | Arc floor lamp, `brass` | 79,00 € |',\n    '| 2 | Delivery **(standard)** | 5,00 € |',\n    '| 3 | Total | **84,00 €** |',\n    '',\n    '1. Check the photo',\n    '2. Refund with:',\n    '',\n    '   ```sh',\n    '   desk refund 4821 --amount 84.00 --dry-run',\n    '   ```',\n    '3. Tell Camille',\n    '',\n    'Tricky inline: 5*3 = 15 is not emphasis, snake_case_name is not either. Last words: **done**.',\n  ].join('\\n');\n  let abort = null;\n  async function play() {\n    abort?.abort();\n    const mine = (abort = new AbortController());\n    el.text = '';\n    el.streaming = true;\n    ev.textContent = 'streaming: true';\n    for await (const d of streamText(text, { chunk: [1, 3], interval: 18, signal: mine.signal })) el.append(d);\n    if (abort !== mine) return;\n    el.streaming = false;\n    ev.textContent = 'streaming: false';\n  }\n  document.getElementById('md-s-reset').addEventListener('click', play);\n  play();\n</script>",
+   "code": "<div class=\"ex-medium\">\n  <vg-markdown id=\"md-s\" heading-base=\"5\"></vg-markdown>\n</div>\n\n<script type=\"module\">\n  import { streamText } from '../chat/index.js';\n  const el = document.getElementById('md-s');\n  const ev = document.getElementById('md-s-ev');\n  el.citations = [{ id: 't', title: 'Ticket #9912', kind: 'record' }];\n  const text = [\n    '## Refund **#4821**: *damaged* item',\n    '',\n    'Camille\\'s lamp arrived with a ~~scratched~~ **cracked base**, so the `orders.refund` call applies, per [the damaged-item rule](https://desk.example.com/policy#damaged) and ticket 9912.[^1]',\n    '',\n    '| Line | Item | Amount |',\n    '|:--|:--|--:|',\n    '| 1 | Arc floor lamp, `brass` | 79,00 € |',\n    '| 2 | Delivery **(standard)** | 5,00 € |',\n    '| 3 | Total | **84,00 €** |',\n    '',\n    '1. Check the photo',\n    '2. Refund with:',\n    '',\n    '   ```sh',\n    '   desk refund 4821 --amount 84.00 --dry-run',\n    '   ```',\n    '3. Tell Camille',\n    '',\n    'Tricky inline: 5*3 = 15 is not emphasis, snake_case_name is not either. Last words: **done**.',\n  ].join('\\n');\n  let abort = null;\n  async function play() {\n    abort?.abort();\n    const mine = (abort = new AbortController());\n    el.text = '';\n    el.streaming = true;\n    ev.textContent = 'streaming: true';\n    for await (const d of streamText(text, { chunk: [1, 3], interval: 18, signal: mine.signal })) el.append(d);\n    if (abort !== mine) return;\n    el.streaming = false;\n    ev.textContent = 'streaming: false';\n  }\n  document.getElementById('md-s-reset').addEventListener('click', play);\n  play();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "safe",
+   "title": "Untrusted text stays text",
+   "note": "Raw HTML in the source is shown as text, links are http, https or mailto only, and images become links so nothing is fetched on the model's say-so.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-markdown id=\"md-x\"></vg-markdown>\n</div>\n<script type=\"module\">\n  document.getElementById('md-x').text = [\n    'Raw HTML is not rendered: <b>this stays text</b> and so does <img src=x onerror=alert(1)>.',\n    '',\n    'Bare addresses become links, like https://desk.example.com/reports/week-51, and so do [named ones](https://desk.example.com/policy \"Refund policy\").',\n    '',\n    'A link with an unsafe target, such as [this one](javascript:alert(1)), keeps its words and loses the link.',\n    '',\n    '![Photo of the cracked base](https://desk.example.com/tickets/9912/photo.jpg)',\n  ].join('\\n');\n</script>",
+   "code": "<div class=\"ex-medium\">\n  <vg-markdown id=\"md-x\"></vg-markdown>\n</div>\n<script type=\"module\">\n  document.getElementById('md-x').text = [\n    'Raw HTML is not rendered: <b>this stays text</b> and so does <img src=x onerror=alert(1)>.',\n    '',\n    'Bare addresses become links, like https://desk.example.com/reports/week-51, and so do [named ones](https://desk.example.com/policy \"Refund policy\").',\n    '',\n    'A link with an unsafe target, such as [this one](javascript:alert(1)), keeps its words and loses the link.',\n    '',\n    '![Photo of the cracked base](https://desk.example.com/tickets/9912/photo.jpg)',\n  ].join('\\n');\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "A long answer",
+   "note": "Nested lists, a quote, a wide table that scrolls inside itself, a code block and a rule. The measure stays readable however wide the column is.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-markdown id=\"md-l\" heading-base=\"4\"></vg-markdown>\n<script type=\"module\">\n  document.getElementById('md-l').text = [\n    '## What changed this week',\n    '',\n    '1. Damaged-item tickets are refunded **without a return** under 100 €',\n    '2. Late deliveries are checked against the carrier feed before anyone answers',\n    '   - a parcel still moving gets a status reply, not a refund',\n    '   - a parcel stuck for 5 days gets the refund *and* a carrier claim',\n    '3. Anything above 100 € waits for Ana',\n    '',\n    '> Refunds above 100 € need a second approval. The agent prepares the call and stops; it never sends one of these on its own.',\n    '',\n    '| Reason | Tickets | Refunded | Median time | Oldest open | Escalated | Carrier claims |',\n    '|:-------|--------:|---------:|:-----------:|:-----------:|----------:|---------------:|',\n    '| Damaged item | 61 | 2 940,00 € | 3 h 05 | 2 days | 4 | 22 |',\n    '| Late delivery | 44 | 1 180,50 € | 4 h 40 | 5 days | 7 | 18 |',\n    '| Wrong item | 19 | 905,00 € | 6 h 12 | 1 day | 1 | 0 |',\n    '| Changed mind | 88 | 0,00 € | n/a | 3 days | 0 | 0 |',\n    '',\n    'The approval payload is small on purpose:',\n    '',\n    '```json',\n    '{ \"tool\": \"orders.refund\", \"order\": 4821, \"amount\": 84.00, \"approved_by\": null }',\n    '```',\n    '',\n    '---',\n    '',\n    'Next review on Monday 28 December. Questions to refunds@desk.example.com.',\n  ].join('\\n');\n</script>",
+   "code": "<vg-markdown id=\"md-l\" heading-base=\"4\"></vg-markdown>\n<script type=\"module\">\n  document.getElementById('md-l').text = [\n    '## What changed this week',\n    '',\n    '1. Damaged-item tickets are refunded **without a return** under 100 €',\n    '2. Late deliveries are checked against the carrier feed before anyone answers',\n    '   - a parcel still moving gets a status reply, not a refund',\n    '   - a parcel stuck for 5 days gets the refund *and* a carrier claim',\n    '3. Anything above 100 € waits for Ana',\n    '',\n    '> Refunds above 100 € need a second approval. The agent prepares the call and stops; it never sends one of these on its own.',\n    '',\n    '| Reason | Tickets | Refunded | Median time | Oldest open | Escalated | Carrier claims |',\n    '|:-------|--------:|---------:|:-----------:|:-----------:|----------:|---------------:|',\n    '| Damaged item | 61 | 2 940,00 € | 3 h 05 | 2 days | 4 | 22 |',\n    '| Late delivery | 44 | 1 180,50 € | 4 h 40 | 5 days | 7 | 18 |',\n    '| Wrong item | 19 | 905,00 € | 6 h 12 | 1 day | 1 | 0 |',\n    '| Changed mind | 88 | 0,00 € | n/a | 3 days | 0 | 0 |',\n    '',\n    'The approval payload is small on purpose:',\n    '',\n    '```json',\n    '{ \"tool\": \"orders.refund\", \"order\": 4821, \"amount\": 84.00, \"approved_by\": null }',\n    '```',\n    '',\n    '---',\n    '',\n    'Next review on Monday 28 December. Questions to refunds@desk.example.com.',\n  ].join('\\n');\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "chat/markdown.js",
+ "module": "chat/index.js",
+ "props": [
+  {
+   "name": "text",
+   "attr": "text",
+   "type": "String",
+   "reflect": false,
+   "doc": "Markdown source. If empty, the element's own text content is used."
+  },
+  {
+   "name": "streaming",
+   "attr": "streaming",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The text is still arriving: open syntax at the tail is completed instead of shown raw"
+  },
+  {
+   "name": "citations",
+   "attr": "citations",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Source[] for [^1] markers. Without it the markers stay as written."
+  },
+  {
+   "name": "headingBase",
+   "attr": "heading-base",
+   "type": "Number",
+   "default": "3",
+   "reflect": false,
+   "doc": "Heading level given to \"# \": 3 renders \"#\" as h3, so a message never adds an h1 to the page"
+  },
+  {
+   "name": "caret",
+   "attr": "caret",
+   "type": "Boolean",
+   "default": "true",
+   "reflect": false,
+   "doc": "Show a caret at the end of the text while streaming"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-cite-open",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "chat/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Streaming-tolerant Markdown, written from scratch. Finished blocks are rendered once and never touched again; only the last block is patched; updates are batched per animation frame.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop (attribute)</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>text</code></td><td>String</td><td><code>''</code></td><td>Markdown source. If empty, the element's own text content is used.</td></tr><tr><td><code>streaming</code></td><td>Boolean</td><td>false</td><td>Text is still arriving: open syntax at the tail is completed, partial markers are held back. Set false when the stream ends.</td></tr><tr><td><code>citations</code></td><td>Source[]</td><td><code>[]</code></td><td>Turns <code>[^1]</code> into a button. Without it the marker stays as written.</td></tr><tr><td><code>headingBase</code> (<code>heading-base</code>)</td><td>Number</td><td>3</td><td>Tag given to <code>#</code>: 3 renders <code>#</code> as <code>h3</code>.</td></tr><tr><td><code>caret</code></td><td>Boolean</td><td>true</td><td>Caret at the end of the text while streaming. <code>caret=&quot;false&quot;</code> hides it.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>append(delta)</code></td><td>Add text to the end. Many calls in a frame cost one render.</td></tr><tr><td><code>flush()</code></td><td>Render now instead of on the next frame.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-cite-open</code></td><td><code>{ index, source }</code></td><td>A <code>[^n]</code> marker was activated.</td></tr><tr><td><code>vg-copy</code></td><td><code>{ text, language }</code></td><td>From a nested code block (cancelable).</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Supported: headings, paragraphs, bold, italic, strike, inline code, fenced code with language, blockquote, ordered, unordered, nested and task lists, tables with alignment, rules, links, autolinks, hard breaks, <code>[^n]</code> markers. Not supported on purpose: raw HTML (shown as text), images (rendered as a link, nothing is fetched), setext headings, indented code, reference links. Links: <code>http</code>, <code>https</code>, <code>mailto</code> only, with <code>target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;</code>.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>CSS custom properties: <code>--vg-md-measure</code> (default <code>68ch</code>), <code>--vg-md-size</code> (default <code>--vg-text-md</code>). Keyboard: tables are focusable scroll regions; citation markers and links are in the tab order.</p>"
+   }
+  ]
+ },
+ "files": [
+  "chat/_icons.js",
+  "chat/_util.js",
+  "chat/code-block.js",
+  "chat/highlight.js",
+  "chat/markdown-parse.js",
+  "chat/markdown.js",
+  "chat/stream.js",
+  "core/element.js",
+  "core/icons.js"
+ ],
+ "install": null,
+ "usedBy": [
+  "vg-message"
+ ],
+ "usedIn": [],
+ "prev": "vg-code-block",
+ "next": "vg-message"
+}

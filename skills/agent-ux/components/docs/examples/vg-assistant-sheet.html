@@ -1,0 +1,79 @@
+<vg-example id="conversation" title="A short conversation" note="The customer says what went wrong in their own words; the assistant answers with what it actually saw and offers replies to tap. The app bar stays visible above the sheet." stage="phone" card>
+  <vg-app-bar heading="Order #4821" back action="Help"></vg-app-bar>
+  <vg-assistant-sheet id="as" heading="Your assistant"></vg-assistant-sheet>
+  <script type="module">
+    const sheet = document.getElementById('as');
+    sheet.messages = [{ role: 'agent', text: 'Hi Camille. Anything wrong with order #4821?' }];
+    setTimeout(() => sheet.say('user', 'The teapot arrived with the lid cracked in two.'), 700);
+    setTimeout(() => { sheet.state = 'thinking'; }, 1300);
+    setTimeout(() => {
+      sheet.state = 'idle';
+      sheet.say('agent', 'Sorry about that. The courier’s photo shows the box crushed on one corner. I can refund the teapot or send a new one.');
+      sheet.suggestions = ['Refund the 24,90 €', 'Send a new one', 'Talk to a person'];
+    }, 2500);
+  </script>
+  <template data-react>
+import { VgAssistantSheet } from "@/components/agent-ux/assistant-sheet";
+
+<VgAssistantSheet
+  heading="Your assistant"
+  messages={messages}
+  suggestions={suggestions}
+  state={pending ? "thinking" : "idle"}
+  onSend={(e) => {
+    e.preventDefault();
+    send(e.detail.text);
+  }}
+/>
+  </template>
+</vg-example>
+
+<vg-example id="thinking" title="Thinking" note="state=&quot;thinking&quot; adds a typing bubble under the last message and says Thinking in the header." stage="phone">
+  <vg-assistant-sheet id="as-t" heading="Your assistant" state="thinking"></vg-assistant-sheet>
+  <script type="module">
+    document.getElementById('as-t').messages = [
+      { role: 'agent', text: 'Hi Camille. Anything wrong with order #4821?' },
+      { role: 'user', text: 'Where is the new teapot? It was meant to come today.' },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="listening" title="Listening" note="state=&quot;listening&quot;: the mic button turns into a stop button and the header says Listening. Nothing has been said yet, so there is only the greeting." stage="phone">
+  <vg-assistant-sheet id="as-l" heading="Your assistant" state="listening" placeholder="Or type here"></vg-assistant-sheet>
+  <script type="module">
+    document.getElementById('as-l').messages = [{ role: 'agent', text: 'I am listening. Tell me what happened with your order.' }];
+  </script>
+</vg-example>
+
+<vg-example id="interactive" title="Send and speak" note="The bare part. vg-send is cancelable: prevent it to send the text yourself, otherwise the message is appended. The mic emits vg-mic and toggles listening unless prevented." width="390">
+  <vg-assistant-sheet id="as-i" heading="Your assistant" placeholder="Ask about order #4821"></vg-assistant-sheet>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="as-i-reset">Reset</button>
+    <p class="ex-ev" id="as-i-ev">Tap a suggestion, type and press Enter, or press the mic.</p>
+  </div>
+  <script type="module">
+    const sheet = document.getElementById('as-i');
+    sheet.messages = [{ role: 'agent', text: 'Your new teapot left the warehouse this morning. Anything else?' }];
+    sheet.suggestions = ['When will it arrive?', 'Change the address'];
+    sheet.addEventListener('vg-send', (e) => {
+      // Send e.detail.text to your agent; the sheet has already shown it.
+      sheet.state = 'thinking';
+      setTimeout(() => {
+        sheet.state = 'idle';
+        sheet.say('agent', 'The carrier expects it on Tuesday 22 December, before 13:00.');
+      }, 1200);
+    });
+  </script>
+  <script type="module" data-nocode>
+    const sheet = document.getElementById('as-i');
+    const ev = document.getElementById('as-i-ev');
+    sheet.addEventListener('vg-send', (e) => { ev.textContent = `vg-send ${JSON.stringify(e.detail)}`; });
+    sheet.addEventListener('vg-mic', (e) => { ev.textContent = `vg-mic ${JSON.stringify(e.detail)}`; });
+    document.getElementById('as-i-reset').addEventListener('click', () => {
+      sheet.state = 'idle';
+      sheet.messages = [{ role: 'agent', text: 'Your new teapot left the warehouse this morning. Anything else?' }];
+      sheet.suggestions = ['When will it arrive?', 'Change the address'];
+      ev.textContent = 'Tap a suggestion, type and press Enter, or press the mic.';
+    });
+  </script>
+</vg-example>

@@ -1,0 +1,86 @@
+<vg-example id="listening" title="Listening" note="The transcript arrives word by word. Key words are marked as they are understood, and each one raises an action card. The refund arrives as a card that still needs the customer's yes." stage="phone" card>
+  <vg-voice-mode id="vm"
+    heading="Your assistant"
+    transcript="My parcel came this morning and the teapot is cracked. Can you refund it and leave the new one with my neighbour?"
+    pace="170"></vg-voice-mode>
+  <script type="module">
+    const voice = document.getElementById('vm');
+    voice.keywords = ['parcel', 'teapot is cracked', 'refund it', 'with my neighbour'];
+    voice.actions = [
+      { label: 'Found order #4821: stoneware teapot', at: 10, icon: 'search', note: 'Delivered this morning at 09:02' },
+      { label: 'Refund 24,90 € to your card', at: 14, needsYes: true },
+      { label: 'Note for the courier: leave it next door', at: 21, icon: 'edit', note: 'Saved to your account, undo any time' },
+    ];
+    voice.play();
+  </script>
+  <script type="module" data-nocode>
+    // Replay so the preview stays alive.
+    const voice = document.getElementById('vm');
+    setInterval(() => voice.play(), 9500);
+  </script>
+</vg-example>
+
+<vg-example id="thinking" title="Heard, now thinking" note="Without play() the whole sentence is shown with every key word marked and every action raised. The mark says the assistant is working out what to do." stage="phone">
+  <vg-voice-mode id="vm-t"
+    state="thinking"
+    heading="Your assistant"
+    transcript="My parcel came this morning and the teapot is cracked. Can you refund it and leave the new one with my neighbour?"></vg-voice-mode>
+  <script type="module">
+    const voice = document.getElementById('vm-t');
+    voice.keywords = ['parcel', 'teapot is cracked', 'refund it', 'with my neighbour'];
+    voice.actions = [
+      { label: 'Found order #4821: stoneware teapot', at: 10, icon: 'search', note: 'Delivered this morning at 09:02' },
+      { label: 'Refund 24,90 € to your card', at: 14, needsYes: true },
+      { label: 'Note for the courier: leave it next door', at: 21, icon: 'edit', note: 'Saved to your account, undo any time' },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="speaking" title="Speaking back" note="The assistant has the floor: the mark becomes bars that follow its voice. Only one action was understood so far, and it is a read." stage="phone">
+  <vg-voice-mode id="vm-s"
+    state="speaking"
+    heading="Your assistant"
+    transcript="Where is my parcel?"></vg-voice-mode>
+  <script type="module">
+    const voice = document.getElementById('vm-s');
+    voice.keywords = ['my parcel'];
+    voice.actions = [{ label: 'Found parcel 6A 2219: out for delivery', at: 3, icon: 'search', note: 'Expected between 14:00 and 16:00' }];
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing said yet" note="Voice mode just opened: the mark listens, nothing is transcribed and no action is shown. Mute, type instead and hang up are there from the first second." stage="phone">
+  <vg-voice-mode heading="Your assistant" state="listening"></vg-voice-mode>
+</vg-example>
+
+<vg-example id="interactive" title="Controls and events" note="The bare part. Mute toggles and says so with aria-pressed; Type instead and End are left to the host, which closes voice mode or opens the composer." width="390">
+  <vg-voice-mode id="vm-i"
+    state="idle"
+    heading="Your assistant"
+    transcript="Cancel the cups from my order, keep the teapot."
+    pace="200"></vg-voice-mode>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="vm-i-reset">Reset</button>
+    <p class="ex-ev" id="vm-i-ev">Press mute, the keyboard or the red button.</p>
+  </div>
+  <script type="module">
+    const voice = document.getElementById('vm-i');
+    voice.keywords = ['Cancel the cups', 'keep the teapot'];
+    voice.actions = [
+      { label: 'Cancel 6 cups from order #4821, 36,00 €', at: 4, needsYes: true },
+      { label: 'Teapot stays in the order', at: 8, icon: 'check', note: 'Nothing changes for it' },
+    ];
+    voice.addEventListener('vg-end', () => { /* close voice mode */ });
+    voice.addEventListener('vg-type', () => { /* open the text composer */ });
+  </script>
+  <script type="module" data-nocode>
+    const voice = document.getElementById('vm-i');
+    const ev = document.getElementById('vm-i-ev');
+    for (const name of ['vg-mute', 'vg-type', 'vg-end']) {
+      voice.addEventListener(name, (e) => { ev.textContent = `${name} ${e.detail ? JSON.stringify(e.detail) : ''}`; });
+    }
+    document.getElementById('vm-i-reset').addEventListener('click', () => {
+      ev.textContent = 'Press mute, the keyboard or the red button.';
+      voice.play();
+    });
+  </script>
+</vg-example>

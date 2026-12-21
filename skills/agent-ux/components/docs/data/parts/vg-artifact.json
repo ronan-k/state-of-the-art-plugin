@@ -1,0 +1,260 @@
+{
+ "tag": "vg-artifact",
+ "name": "Artifact",
+ "d": "The frame around one thing the agent produced, beside the conversation",
+ "lib": "canvas",
+ "code": "CA·01",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "ready",
+   "title": "Draft ready for review",
+   "note": "The frame says what the artifact is, that it waits for review, who wrote it and which version is on screen. Change a word in the email: the status turns to “Edited by you”.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "  <vg-artifact id=\"art-r\" heading=\"Reply to Camille Durand\" kind=\"email\" status=\"ready\" agent=\"Refund agent\" changed-by=\"Refund agent\"\n    version=\"2\" version-count=\"2\" version-note=\"written by Refund agent\">\n    <vg-email-draft id=\"art-r-mail\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\"></vg-email-draft>\n  </vg-artifact>\n  <div class=\"ex-bar\" data-nocode>\n    <button type=\"button\" id=\"art-r-reset\">Reset</button>\n    <p class=\"ex-ev\" id=\"art-r-ev\">Edit the email, switch versions or press Copy to see the event.</p>\n  </div>\n  <script type=\"module\">\n    const art = document.getElementById('art-r');\n    const mail = document.getElementById('art-r-mail');\n    const ev = document.getElementById('art-r-ev');\n    const body = `Hello Camille,\n\nThank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid.\n\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account within 5 working days.\n\nYou do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.\n\nBest regards,\nInès Morel, refund desk`;\n    art.actions = [\n      { id: 'copy', label: 'Copy', icon: 'copy', tier: 'read' },\n      { id: 'discard', label: 'Discard draft', tier: 'write' },\n    ];\n    const reset = async () => {\n      await customElements.whenDefined('vg-email-draft');\n      mail.draft = { to: ['Camille Durand <camille.durand@example.com>'], cc: [], subject: 'Your refund for order #4821', body, attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }] };\n      mail.reset?.();\n      art.status = 'ready';\n      art.changedBy = 'Refund agent';\n      art.changedAt = String(Date.now() - 3 * 60000);\n      art.version = 2;\n      art.versionNote = 'written by Refund agent';\n      ev.textContent = 'Edit the email, switch versions or press Copy to see the event.';\n    };\n    for (const name of ['vg-artifact-action', 'vg-artifact-version', 'vg-artifact-edited', 'vg-artifact-expand']) {\n      art.addEventListener(name, (e) => {\n        const d = name === 'vg-artifact-action' ? { id: e.detail.id, tier: e.detail.tier, needsApproval: e.detail.needsApproval } : e.detail;\n        ev.textContent = `${name} ${JSON.stringify(d)}`;\n        if (name === 'vg-artifact-version') art.versionNote = e.detail.version === 1 ? 'first draft' : 'written by Refund agent';\n      });\n    }\n    document.getElementById('art-r-reset').addEventListener('click', reset);\n    reset();\n  </script>",
+   "code": "  <vg-artifact id=\"art-r\" heading=\"Reply to Camille Durand\" kind=\"email\" status=\"ready\" agent=\"Refund agent\" changed-by=\"Refund agent\"\n    version=\"2\" version-count=\"2\" version-note=\"written by Refund agent\">\n    <vg-email-draft id=\"art-r-mail\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\"></vg-email-draft>\n  </vg-artifact>\n  \n  <script type=\"module\">\n    const art = document.getElementById('art-r');\n    const mail = document.getElementById('art-r-mail');\n    const ev = document.getElementById('art-r-ev');\n    const body = `Hello Camille,\n\nThank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid.\n\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account within 5 working days.\n\nYou do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.\n\nBest regards,\nInès Morel, refund desk`;\n    art.actions = [\n      { id: 'copy', label: 'Copy', icon: 'copy', tier: 'read' },\n      { id: 'discard', label: 'Discard draft', tier: 'write' },\n    ];\n    const reset = async () => {\n      await customElements.whenDefined('vg-email-draft');\n      mail.draft = { to: ['Camille Durand <camille.durand@example.com>'], cc: [], subject: 'Your refund for order #4821', body, attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }] };\n      mail.reset?.();\n      art.status = 'ready';\n      art.changedBy = 'Refund agent';\n      art.changedAt = String(Date.now() - 3 * 60000);\n      art.version = 2;\n      art.versionNote = 'written by Refund agent';\n      ev.textContent = 'Edit the email, switch versions or press Copy to see the event.';\n    };\n    for (const name of ['vg-artifact-action', 'vg-artifact-version', 'vg-artifact-edited', 'vg-artifact-expand']) {\n      art.addEventListener(name, (e) => {\n        const d = name === 'vg-artifact-action' ? { id: e.detail.id, tier: e.detail.tier, needsApproval: e.detail.needsApproval } : e.detail;\n        ev.textContent = `${name} ${JSON.stringify(d)}`;\n        if (name === 'vg-artifact-version') art.versionNote = e.detail.version === 1 ? 'first draft' : 'written by Refund agent';\n      });\n    }\n    document.getElementById('art-r-reset').addEventListener('click', reset);\n    reset();\n  </script>",
+   "react": ""
+  },
+  {
+   "id": "running",
+   "title": "The agent is still writing",
+   "note": "While the status is drafting the body is busy and actions that write are held. Type in the subject meanwhile: the edit is held, not lost, and released when the agent finishes.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "  <vg-artifact id=\"art-d\" heading=\"Reply to Jonas Weber\" kind=\"email\" status=\"drafting\" agent=\"Refund agent\">\n    <vg-email-draft id=\"art-d-mail\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\" busy></vg-email-draft>\n  </vg-artifact>\n  <div class=\"ex-bar\" data-nocode>\n    <button type=\"button\" id=\"art-d-reset\">Reset</button>\n    <p class=\"ex-ev\" id=\"art-d-ev\">The agent writes for a few seconds, then the status turns to ready.</p>\n  </div>\n  <script type=\"module\">\n    const art = document.getElementById('art-d');\n    const mail = document.getElementById('art-d-mail');\n    const ev = document.getElementById('art-d-ev');\n    const body = `Hello Jonas,\n\nThank you for your patience while we looked into order #5077. The carrier confirms the parcel was left at the wrong address on 9 March.\n\nWe have sent a new pour-over stand by tracked delivery today, at no cost. It should reach you by Friday. You do not need to do anything with the first parcel if it turns up.\n\nBest regards,\nInès Morel, refund desk`;\n    art.actions = [\n      { id: 'copy', label: 'Copy', icon: 'copy', tier: 'read' },\n      { id: 'discard', label: 'Discard draft', tier: 'write' },\n    ];\n    let timer;\n    const start = async () => {\n      await customElements.whenDefined('vg-email-draft');\n      clearInterval(timer);\n      const words = body.split(/(?<=\\s)/);\n      let i = 0;\n      art.status = 'drafting';\n      mail.busy = true;\n      mail.draft = { to: ['Jonas Weber <jonas.weber@example.com>'], cc: [], subject: 'About your order #5077', body: '', attachments: [] };\n      mail.reset?.();\n      ev.textContent = 'The agent writes for a few seconds, then the status turns to ready.';\n      timer = setInterval(() => {\n        i = Math.min(words.length, i + 2);\n        mail.draft = { ...mail.draft, body: words.slice(0, i).join('') };\n        if (i < words.length) return;\n        clearInterval(timer);\n        mail.busy = false;\n        art.status = 'ready';\n        art.changedBy = 'Refund agent';\n        art.changedAt = String(Date.now());\n      }, 160);\n    };\n    art.addEventListener('vg-artifact-flush', (e) => { ev.textContent = `vg-artifact-flush ${JSON.stringify({ edits: e.detail.edits.map((x) => x.key) })}`; });\n    art.addEventListener('vg-artifact-action', (e) => { ev.textContent = `vg-artifact-action ${JSON.stringify({ id: e.detail.id, tier: e.detail.tier })}`; });\n    document.getElementById('art-d-reset').addEventListener('click', start);\n    start();\n  </script>",
+   "code": "  <vg-artifact id=\"art-d\" heading=\"Reply to Jonas Weber\" kind=\"email\" status=\"drafting\" agent=\"Refund agent\">\n    <vg-email-draft id=\"art-d-mail\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\" busy></vg-email-draft>\n  </vg-artifact>\n  \n  <script type=\"module\">\n    const art = document.getElementById('art-d');\n    const mail = document.getElementById('art-d-mail');\n    const ev = document.getElementById('art-d-ev');\n    const body = `Hello Jonas,\n\nThank you for your patience while we looked into order #5077. The carrier confirms the parcel was left at the wrong address on 9 March.\n\nWe have sent a new pour-over stand by tracked delivery today, at no cost. It should reach you by Friday. You do not need to do anything with the first parcel if it turns up.\n\nBest regards,\nInès Morel, refund desk`;\n    art.actions = [\n      { id: 'copy', label: 'Copy', icon: 'copy', tier: 'read' },\n      { id: 'discard', label: 'Discard draft', tier: 'write' },\n    ];\n    let timer;\n    const start = async () => {\n      await customElements.whenDefined('vg-email-draft');\n      clearInterval(timer);\n      const words = body.split(/(?<=\\s)/);\n      let i = 0;\n      art.status = 'drafting';\n      mail.busy = true;\n      mail.draft = { to: ['Jonas Weber <jonas.weber@example.com>'], cc: [], subject: 'About your order #5077', body: '', attachments: [] };\n      mail.reset?.();\n      ev.textContent = 'The agent writes for a few seconds, then the status turns to ready.';\n      timer = setInterval(() => {\n        i = Math.min(words.length, i + 2);\n        mail.draft = { ...mail.draft, body: words.slice(0, i).join('') };\n        if (i < words.length) return;\n        clearInterval(timer);\n        mail.busy = false;\n        art.status = 'ready';\n        art.changedBy = 'Refund agent';\n        art.changedAt = String(Date.now());\n      }, 160);\n    };\n    art.addEventListener('vg-artifact-flush', (e) => { ev.textContent = `vg-artifact-flush ${JSON.stringify({ edits: e.detail.edits.map((x) => x.key) })}`; });\n    art.addEventListener('vg-artifact-action', (e) => { ev.textContent = `vg-artifact-action ${JSON.stringify({ id: e.detail.id, tier: e.detail.tier })}`; });\n    document.getElementById('art-d-reset').addEventListener('click', start);\n    start();\n  </script>",
+   "react": ""
+  },
+  {
+   "id": "waiting",
+   "title": "A costly action asks first",
+   "note": "The main action changes an order and moves money, so its label ends with an ellipsis and the footer says what it will do. Pressing it only emits vg-artifact-action with needsApproval: true.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-artifact id=\"art-c\" heading=\"Changes to order #4821\" kind=\"record\" status=\"ready\" agent=\"Refund agent\" changed-by=\"Refund agent\" no-expand\n  consequence=\"Apply writes these five fields to order #4821 and refunds 84,00 € to Visa ··42. Only Finance can reverse it.\">\n  <vg-record-diff id=\"art-c-rec\" mode=\"proposed\" readonly heading=\"Order #4821\" agent=\"Refund agent\"></vg-record-diff>\n</vg-artifact>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"art-c-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"art-c-ev\">Press “Apply to order…” to see the event the host gates.</p>\n</div>\n<script type=\"module\">\n  const art = document.getElementById('art-c');\n  const ev = document.getElementById('art-c-ev');\n  const rec = document.getElementById('art-c-rec');\n  rec.before = { status: 'Delivered', refund: { amount: '0,00 €', method: '' }, returnRequired: true, internalNote: '' };\n  rec.after = { status: 'Refunded', refund: { amount: '84,00 €', method: 'Visa ··42' }, returnRequired: false, internalNote: 'Damaged in transit. Carrier report CD-2291.' };\n  art.actions = [\n    { id: 'apply', label: 'Apply to order', icon: 'check', tier: 'costly', primary: true },\n    { id: 'copy', label: 'Copy', icon: 'copy', tier: 'read' },\n    { id: 'export', label: 'Export as CSV', tier: 'read' },\n    { id: 'discard', label: 'Discard changes', tier: 'write' },\n  ];\n  const reset = () => { art.changedAt = String(Date.now() - 60000); ev.textContent = 'Press “Apply to order…” to see the event the host gates.'; };\n  art.addEventListener('vg-artifact-action', (e) => { ev.textContent = `vg-artifact-action ${JSON.stringify({ id: e.detail.id, tier: e.detail.tier, needsApproval: e.detail.needsApproval })}`; });\n  document.getElementById('art-c-reset').addEventListener('click', reset);\n  reset();\n</script>",
+   "code": "<vg-artifact id=\"art-c\" heading=\"Changes to order #4821\" kind=\"record\" status=\"ready\" agent=\"Refund agent\" changed-by=\"Refund agent\" no-expand\n  consequence=\"Apply writes these five fields to order #4821 and refunds 84,00 € to Visa ··42. Only Finance can reverse it.\">\n  <vg-record-diff id=\"art-c-rec\" mode=\"proposed\" readonly heading=\"Order #4821\" agent=\"Refund agent\"></vg-record-diff>\n</vg-artifact>\n\n<script type=\"module\">\n  const art = document.getElementById('art-c');\n  const ev = document.getElementById('art-c-ev');\n  const rec = document.getElementById('art-c-rec');\n  rec.before = { status: 'Delivered', refund: { amount: '0,00 €', method: '' }, returnRequired: true, internalNote: '' };\n  rec.after = { status: 'Refunded', refund: { amount: '84,00 €', method: 'Visa ··42' }, returnRequired: false, internalNote: 'Damaged in transit. Carrier report CD-2291.' };\n  art.actions = [\n    { id: 'apply', label: 'Apply to order', icon: 'check', tier: 'costly', primary: true },\n    { id: 'copy', label: 'Copy', icon: 'copy', tier: 'read' },\n    { id: 'export', label: 'Export as CSV', tier: 'read' },\n    { id: 'discard', label: 'Discard changes', tier: 'write' },\n  ];\n  const reset = () => { art.changedAt = String(Date.now() - 60000); ev.textContent = 'Press “Apply to order…” to see the event the host gates.'; };\n  art.addEventListener('vg-artifact-action', (e) => { ev.textContent = `vg-artifact-action ${JSON.stringify({ id: e.detail.id, tier: e.detail.tier, needsApproval: e.detail.needsApproval })}`; });\n  document.getElementById('art-c-reset').addEventListener('click', reset);\n  reset();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Not sent",
+   "note": "The send failed: the status says so in words and colour, the draft is kept, and the email body carries the reason.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-artifact id=\"art-f\" heading=\"Reply to Camille Durand\" kind=\"email\" status=\"failed\" agent=\"Refund agent\" changed-by=\"Refund agent\" no-expand>\n  <vg-email-draft id=\"art-f-mail\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\" status=\"failed\"\n    error=\"The mail server refused the message (550: mailbox unavailable). Nothing was sent.\"></vg-email-draft>\n</vg-artifact>\n<script type=\"module\">\n  await customElements.whenDefined('vg-email-draft');\n  const art = document.getElementById('art-f');\n  art.changedAt = String(Date.now() - 2 * 60000);\n  art.actions = [{ id: 'copy', label: 'Copy', icon: 'copy', tier: 'read' }];\n  document.getElementById('art-f-mail').draft = {\n    to: ['Camille Durand <camille.durand@example.com>'], cc: [], subject: 'Your refund for order #4821',\n    body: 'Hello Camille,\\n\\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with.\\n\\nBest regards,\\nInès Morel, refund desk',\n    attachments: [],\n  };\n</script>",
+   "code": "<vg-artifact id=\"art-f\" heading=\"Reply to Camille Durand\" kind=\"email\" status=\"failed\" agent=\"Refund agent\" changed-by=\"Refund agent\" no-expand>\n  <vg-email-draft id=\"art-f-mail\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\" status=\"failed\"\n    error=\"The mail server refused the message (550: mailbox unavailable). Nothing was sent.\"></vg-email-draft>\n</vg-artifact>\n<script type=\"module\">\n  await customElements.whenDefined('vg-email-draft');\n  const art = document.getElementById('art-f');\n  art.changedAt = String(Date.now() - 2 * 60000);\n  art.actions = [{ id: 'copy', label: 'Copy', icon: 'copy', tier: 'read' }];\n  document.getElementById('art-f-mail').draft = {\n    to: ['Camille Durand <camille.durand@example.com>'], cc: [], subject: 'Your refund for order #4821',\n    body: 'Hello Camille,\\n\\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with.\\n\\nBest regards,\\nInès Morel, refund desk',\n    attachments: [],\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long title, a table",
+   "note": "A title that wraps, a table body and an accepted state. With nothing written yet, the frame says so instead of showing an empty box.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [
+    "../genui/index.js"
+   ],
+   "body": "<div class=\"ex-stack\">\n  <vg-artifact id=\"art-l\" heading=\"Orders from Camille Durand in the last 12 months, with refunds, replacements and delivery incidents\" kind=\"table\" status=\"accepted\" changed-by=\"you\" no-expand>\n    <vg-data-table id=\"art-l-table\" max-height=\"240\"></vg-data-table>\n  </vg-artifact>\n  <vg-artifact heading=\"Reply to Lea Fontaine\" kind=\"email\" status=\"drafting\" agent=\"Refund agent\" no-expand></vg-artifact>\n</div>\n<script type=\"module\">\n  document.getElementById('art-l').changedAt = String(Date.now() - 4 * 60000);\n  const table = document.getElementById('art-l-table');\n  table.columns = [\n    { key: 'order', label: 'Order' },\n    { key: 'item', label: 'Item' },\n    { key: 'outcome', label: 'Outcome' },\n    { key: 'total', label: 'Total', type: 'money', currency: 'EUR', sum: true },\n  ];\n  table.rows = [\n    { id: 1, order: '#4821', item: 'Lune kettle, 1.2 l', outcome: 'Refunded, damaged', total: 84 },\n    { id: 2, order: '#4410', item: 'Filter papers ×3', outcome: 'Delivered', total: 12.6 },\n    { id: 3, order: '#3987', item: 'Pour-over stand', outcome: 'Replaced, late delivery', total: 39 },\n    { id: 4, order: '#3502', item: 'Ceramic dripper', outcome: 'Delivered', total: 28 },\n    { id: 5, order: '#3311', item: 'Coffee scale', outcome: 'Returned, changed mind', total: 45 },\n    { id: 6, order: '#2960', item: 'Filter papers ×3', outcome: 'Delivered', total: 12.6 },\n  ];\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <vg-artifact id=\"art-l\" heading=\"Orders from Camille Durand in the last 12 months, with refunds, replacements and delivery incidents\" kind=\"table\" status=\"accepted\" changed-by=\"you\" no-expand>\n    <vg-data-table id=\"art-l-table\" max-height=\"240\"></vg-data-table>\n  </vg-artifact>\n  <vg-artifact heading=\"Reply to Lea Fontaine\" kind=\"email\" status=\"drafting\" agent=\"Refund agent\" no-expand></vg-artifact>\n</div>\n<script type=\"module\">\n  document.getElementById('art-l').changedAt = String(Date.now() - 4 * 60000);\n  const table = document.getElementById('art-l-table');\n  table.columns = [\n    { key: 'order', label: 'Order' },\n    { key: 'item', label: 'Item' },\n    { key: 'outcome', label: 'Outcome' },\n    { key: 'total', label: 'Total', type: 'money', currency: 'EUR', sum: true },\n  ];\n  table.rows = [\n    { id: 1, order: '#4821', item: 'Lune kettle, 1.2 l', outcome: 'Refunded, damaged', total: 84 },\n    { id: 2, order: '#4410', item: 'Filter papers ×3', outcome: 'Delivered', total: 12.6 },\n    { id: 3, order: '#3987', item: 'Pour-over stand', outcome: 'Replaced, late delivery', total: 39 },\n    { id: 4, order: '#3502', item: 'Ceramic dripper', outcome: 'Delivered', total: 28 },\n    { id: 5, order: '#3311', item: 'Coffee scale', outcome: 'Returned, changed mind', total: 45 },\n    { id: 6, order: '#2960', item: 'Filter papers ×3', outcome: 'Delivered', total: 12.6 },\n  ];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "ready",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "canvas/artifact.js",
+ "module": "canvas/index.js",
+ "props": [
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "Name of the artifact: \"Reply to Camille Durand\" (not `title`, which browsers show as a tooltip)"
+  },
+  {
+   "name": "kind",
+   "attr": "kind",
+   "type": "String",
+   "default": "'document'",
+   "reflect": true,
+   "doc": "document | email | table | code | form | checklist | record"
+  },
+  {
+   "name": "status",
+   "attr": "status",
+   "type": "String",
+   "default": "'ready'",
+   "reflect": true,
+   "doc": "drafting | ready | edited | accepted | sent | failed"
+  },
+  {
+   "name": "changedBy",
+   "attr": "changed-by",
+   "type": "String",
+   "reflect": false,
+   "doc": "Who last changed it: 'you' or the agent's name"
+  },
+  {
+   "name": "changedAt",
+   "attr": "changed-at",
+   "type": "String",
+   "reflect": false,
+   "doc": "When it was last changed (ms or ISO string)"
+  },
+  {
+   "name": "agent",
+   "attr": "agent",
+   "type": "String",
+   "default": "'The agent'",
+   "reflect": false,
+   "doc": "The agent's name, for \"Refund agent is writing\""
+  },
+  {
+   "name": "version",
+   "attr": "version",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "Version shown, from 1"
+  },
+  {
+   "name": "versionCount",
+   "attr": "version-count",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "How many versions exist. 0 or 1: no switcher."
+  },
+  {
+   "name": "versionNote",
+   "attr": "version-note",
+   "type": "String",
+   "reflect": false,
+   "doc": "What follows \"v3 of 5 ·\": \"edited by you\""
+  },
+  {
+   "name": "actions",
+   "attr": "actions",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label, icon?, tier?, primary?, disabled?, reason? }]. The first two are buttons; more go under \"More\"."
+  },
+  {
+   "name": "consequence",
+   "attr": "consequence",
+   "type": "String",
+   "reflect": false,
+   "doc": "One sentence in the footer on what the main action will do: \"Sending emails 1 person and cannot be recalled.\""
+  },
+  {
+   "name": "expanded",
+   "attr": "expanded",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "Full view: the artifact covers the page, focus stays inside, Escape leaves"
+  },
+  {
+   "name": "noExpand",
+   "attr": "no-expand",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": false,
+   "doc": "Hide the full view button"
+  },
+  {
+   "name": "manualStatus",
+   "attr": "manual-status",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": false,
+   "doc": "Leave the status alone when the user edits the body (the host sets it)"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-artifact-flush",
+   "cancelable": false
+  },
+  {
+   "name": "vg-artifact-edited",
+   "cancelable": true
+  },
+  {
+   "name": "vg-artifact-action",
+   "cancelable": false
+  },
+  {
+   "name": "vg-artifact-version",
+   "cancelable": true
+  },
+  {
+   "name": "vg-artifact-expand",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  },
+  {
+   "name": "footer"
+  }
+ ],
+ "reference": {
+  "from": "canvas/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>The frame for one artifact. The title prop is <code>heading</code> (<code>title</code> is a native tooltip attribute).</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>heading</code></td><td>String</td><td></td><td>Artifact title</td></tr><tr><td><code>kind</code></td><td>String</td><td><code>document</code></td><td><code>document</code>, <code>email</code>, <code>table</code>, <code>code</code>, <code>form</code>, <code>checklist</code></td></tr><tr><td><code>status</code></td><td>String</td><td><code>ready</code></td><td><code>drafting</code>, <code>ready</code>, <code>edited</code>, <code>accepted</code>, <code>sent</code>, <code>failed</code></td></tr><tr><td><code>changedBy</code></td><td>String</td><td></td><td><code>you</code> or the agent's name</td></tr><tr><td><code>changedAt</code></td><td>String</td><td></td><td>ms or ISO</td></tr><tr><td><code>agent</code></td><td>String</td><td><code>The agent</code></td><td></td></tr><tr><td><code>version</code>, <code>versionCount</code></td><td>Number</td><td></td><td>Switcher shows when <code>versionCount &gt; 1</code></td></tr><tr><td><code>versionNote</code></td><td>String</td><td></td><td>e.g. <code>edited by you</code></td></tr><tr><td><code>actions</code></td><td>Array</td><td></td><td><code>[{ id, label, icon?, tier?, primary?, disabled? }]</code>. The first two are buttons, the rest go under &quot;More&quot;. A <code>costly</code> action gets an ellipsis and <code>needsApproval: true</code></td></tr><tr><td><code>consequence</code></td><td>String</td><td></td><td>Footer sentence: what accepting or sending will do</td></tr><tr><td><code>expanded</code></td><td>Boolean</td><td>false</td><td>Full view</td></tr><tr><td><code>noExpand</code></td><td>Boolean</td><td>false</td><td>Hide the full-view button</td></tr><tr><td><code>manualStatus</code></td><td>Boolean</td><td>false</td><td>Do not switch to <code>edited</code> when the body changes</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-artifact-action</code></td><td><code>{ id, tier, needsApproval, action, held }</code></td><td>The host acts. Costly: gate it</td></tr><tr><td><code>vg-artifact-version</code></td><td><code>{ version, from }</code></td><td>Cancelable</td></tr><tr><td><code>vg-artifact-expand</code></td><td><code>{ expanded }</code></td><td>Cancelable</td></tr><tr><td><code>vg-artifact-edited</code></td><td><code>{ from, source }</code></td><td>Cancelable. A change inside the body</td></tr><tr><td><code>vg-artifact-flush</code></td><td><code>{ edits }</code></td><td>Edits made while <code>drafting</code>, released when it ends</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Slots: default (body, marked <code>aria-busy</code> while drafting), <code>footer</code>. Methods: <code>queueEdit(edit)</code>, <code>heldEdits</code>. Keyboard: Escape leaves the full view; focus stays inside it and returns to the button.</p>"
+   }
+  ]
+ },
+ "files": [
+  "canvas/_util.js",
+  "canvas/artifact.js",
+  "core/element.js",
+  "core/icons.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-surface",
+ "next": "vg-canvas-layout"
+}

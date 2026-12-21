@@ -1,0 +1,49 @@
+<vg-example id="overview" title="Offline, with changes waiting" note="A condition that holds for the whole page, for as long as it holds. Offline says what happens to the changes made meanwhile; going back online shows “Back online” for a few seconds." stage="flush" card>
+  <vg-banner id="bn" kind="offline" offline pending="3"></vg-banner>
+  <div class="ex-pad" data-nocode>
+    <div class="ex-bar">
+      <button type="button" id="bn-toggle" aria-pressed="true">Offline</button>
+      <p class="ex-ev" id="bn-ev">Switch the connection to see the event.</p>
+    </div>
+  </div>
+  <script type="module" data-nocode>
+    const el = document.getElementById('bn');
+    const b = document.getElementById('bn-toggle');
+    const ev = document.getElementById('bn-ev');
+    b.addEventListener('click', () => { el.offline = !el.offline; b.setAttribute('aria-pressed', String(el.offline)); });
+    el.addEventListener('vg-online', (e) => { ev.textContent = `vg-online ${JSON.stringify(e.detail)}`; });
+    el.addEventListener('vg-offline', () => { ev.textContent = 'vg-offline'; });
+  </script>
+</vg-example>
+
+<vg-example id="degraded" title="Slow service, read-only" note="Degraded service can be dismissed: it is safe to forget. Read-only cannot, because closing it would hide a state that still applies." stage="flush">
+  <vg-banner kind="degraded" dismissible lead="Refunds are taking longer than usual." message="The payments provider is slow. Approvals still go through, in about 2 minutes instead of seconds."></vg-banner>
+  <vg-banner kind="read-only" lead="Read-only until 14:00." message="Finance is closing the month. You can read requests and add notes; approving is switched off."></vg-banner>
+</vg-example>
+
+<vg-example id="session" title="Session about to end" note="Shown five minutes before the end, with a countdown that is not read out each second; the five-minute and one-minute marks and the end are announced." stage="flush">
+  <vg-banner id="bn" kind="session"></vg-banner>
+  <div class="ex-pad" data-nocode>
+    <div class="ex-bar">
+      <button type="button" id="bn-end">End the session now</button>
+      <button type="button" id="bn-reset">Reset</button>
+    </div>
+  </div>
+  <script type="module">
+    const el = document.getElementById('bn');
+    el.expiresAt = Date.now() + 272000;
+    el.addEventListener('vg-stay', async () => {
+      // Extend the session on your server, then give the new end time.
+      el.expiresAt = Date.now() + 30 * 60000;
+    });
+  </script>
+  <script type="module" data-nocode>
+    const el = document.getElementById('bn');
+    document.getElementById('bn-end').addEventListener('click', () => { el.expiresAt = Date.now() - 1; });
+    document.getElementById('bn-reset').addEventListener('click', () => { el.expiresAt = Date.now() + 272000; });
+  </script>
+</vg-example>
+
+<vg-example id="info" title="A plain notice" note="Info is for something worth knowing that changes nothing you can do now, with one action." stage="flush">
+  <vg-banner kind="info" dismissible lead="New refund rules from 1 January." message="Refunds over 200,00 € will need a second approval from Finance." action-label="Read the rules"></vg-banner>
+</vg-example>

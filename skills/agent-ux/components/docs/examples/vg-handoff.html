@@ -1,0 +1,70 @@
+<vg-example id="draft" title="Before handing off" note="Passing the task to a person: who gets it, why, and exactly what goes with it. Untick anything that should not travel; the summary is always sent." card>
+  <vg-handoff id="ho"></vg-handoff>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="ho-pick">Léa picks it up</button>
+    <button type="button" id="ho-reset">Reset</button>
+    <p class="ex-ev" id="ho-ev">Untick an item, then hand off.</p>
+  </div>
+  <script type="module">
+    const fresh = () => ({
+      to: { name: 'Léa Martin', role: 'Finance lead · usually answers within 2 hours' },
+      reason: 'The card used for order #4907 has expired, so the refund of 212,50 € cannot go back to it. Paying by bank transfer needs Finance approval.',
+      context: [
+        { id: 'summary', label: 'Summary of the case', detail: '3 steps done, refund refused by the payment provider', required: true },
+        { id: 'order', label: 'Order #4907 and its payment record', detail: 'Bastien Leroy · 212,50 € · card ending 0931' },
+        { id: 'thread', label: 'Ticket #9931, full conversation', detail: '6 messages, including the customer’s phone number' },
+        { id: 'notes', label: 'The agent’s working notes', detail: 'Draft reasoning, not checked', included: false },
+      ],
+      status: 'draft',
+    });
+    const el = document.getElementById('ho');
+    const ev = document.getElementById('ho-ev');
+    el.handoff = fresh();
+    for (const name of ['vg-handoff-context', 'vg-handoff-request', 'vg-handoff-cancel']) {
+      el.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail.included || e.detail.to?.name || '')}`; });
+    }
+    document.getElementById('ho-pick').addEventListener('click', () => {
+      if (el.handoff.status !== 'requested') { ev.textContent = 'Hand it off first.'; return; }
+      el.handoff = { ...el.handoff, status: 'picked-up', pickedUpBy: 'Léa Martin', pickedUpAt: Date.now() };
+    });
+    document.getElementById('ho-reset').addEventListener('click', () => { el.handoff = fresh(); ev.textContent = 'Untick an item, then hand off.'; });
+  </script>
+</vg-example>
+
+<vg-example id="waiting" title="Requested, waiting" note="After the request the same card tracks it until someone picks it up, and it can be cancelled until then.">
+  <vg-handoff id="ho"></vg-handoff>
+  <div class="ex-bar" data-nocode>
+    <p class="ex-ev" id="ho-ev">Cancel the request to see the event.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('ho');
+    el.handoff = {
+      to: { name: 'Inès Roche', role: 'Returns desk' },
+      reason: 'Nadia Benali asks for a replacement in a colour that is out of stock until January. Offering a different item is outside what the agent may decide.',
+      context: [
+        { id: 'summary', label: 'Summary of the case', required: true },
+        { id: 'ticket', label: 'Ticket #9958, full conversation', detail: '4 messages' },
+        { id: 'stock', label: 'Stock levels for the Arc lamp', detail: 'Brass out of stock, black and white available' },
+      ],
+      status: 'requested', requestedAt: Date.now() - 12 * 60_000,
+    };
+    el.addEventListener('vg-handoff-cancel', (e) => { document.getElementById('ho-ev').textContent = `vg-handoff-cancel ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Picked up" note="Once a person has it, the card names them and when, and the agent steps back.">
+  <vg-handoff id="ho"></vg-handoff>
+  <script type="module">
+    const now = Date.now(), min = 60_000;
+    document.getElementById('ho').handoff = {
+      to: { name: 'Léa Martin', role: 'Finance lead' },
+      reason: 'Paying Bastien Leroy back by bank transfer needs Finance approval.',
+      context: [
+        { id: 'summary', label: 'Summary of the case', required: true },
+        { id: 'order', label: 'Order #4907 and its payment record' },
+        { id: 'notes', label: 'The agent’s working notes', included: false },
+      ],
+      status: 'picked-up', requestedAt: now - 48 * min, pickedUpBy: 'Léa Martin', pickedUpAt: now - 9 * min,
+    };
+  </script>
+</vg-example>

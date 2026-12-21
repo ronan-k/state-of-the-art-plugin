@@ -1,5 +1,5 @@
 "use client";
-// <vg-kinetic-scene> for React: Kinetic scene. UNTESTED in a React app (see registry/README.md).
+// <vg-kinetic-scene> for React: Kinetic scene. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: kinetic/scene.js. Example:
 //   <VgKineticScene brand="bonk" mood="hurried" usecase="reorder" className="h-[420px] w-full" />
 import { VgHost, type VgHostProps, type VgBrand } from "./ux-react";

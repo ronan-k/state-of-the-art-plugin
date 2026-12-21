@@ -1,0 +1,175 @@
+{
+ "tag": "vg-agent-fill",
+ "name": "Agent fill",
+ "d": "A form the assistant fills in front of the customer, every field still editable",
+ "lib": "client",
+ "code": "CL·01",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "running",
+   "title": "Filling in front of you",
+   "note": "Each field fills in turn under a moving highlight with a caret, and says where its answer came from. The button stays inactive until the last field is filled.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-agent-fill id=\"af\"\n  heading=\"A new teapot for order #4821\"\n  lede=\"Check each line. Change anything you like.\"\n  confirm-label=\"Looks right, send it\"\n  speed=\"28\"></vg-agent-fill>\n<script type=\"module\">\n  const fill = document.getElementById('af');\n  fill.fields = [\n    { name: 'name', label: 'Name', value: 'Camille Durand', source: 'From your account' },\n    { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From order #4821' },\n    { name: 'item', label: 'Replace', value: 'Stoneware teapot, sand, 1 l', source: 'From order #4821' },\n    { name: 'what', label: 'What happened', type: 'textarea', value: 'The lid arrived cracked in two and the spout is chipped.', source: 'From your message at 09:12' },\n  ];\n  fill.play();\n</script>\n<script type=\"module\" data-nocode>\n  // Replay every few seconds so the preview stays alive.\n  const fill = document.getElementById('af');\n  setInterval(() => fill.play(), 9000);\n</script>",
+   "code": "<vg-agent-fill id=\"af\"\n  heading=\"A new teapot for order #4821\"\n  lede=\"Check each line. Change anything you like.\"\n  confirm-label=\"Looks right, send it\"\n  speed=\"28\"></vg-agent-fill>\n<script type=\"module\">\n  const fill = document.getElementById('af');\n  fill.fields = [\n    { name: 'name', label: 'Name', value: 'Camille Durand', source: 'From your account' },\n    { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From order #4821' },\n    { name: 'item', label: 'Replace', value: 'Stoneware teapot, sand, 1 l', source: 'From order #4821' },\n    { name: 'what', label: 'What happened', type: 'textarea', value: 'The lid arrived cracked in two and the spout is chipped.', source: 'From your message at 09:12' },\n  ];\n  fill.play();\n</script>",
+   "react": "import { VgAgentFill } from \"@/components/agent-ux/agent-fill\";\n\nconst fields = [\n  { name: \"name\", label: \"Name\", value: customer.name, source: \"From your account\" },\n  { name: \"address\", label: \"Deliver to\", value: order.address, source: `From order ${order.number}` },\n  { name: \"item\", label: \"Replace\", value: \"Stoneware teapot, sand, 1 l\", source: `From order ${order.number}` },\n  { name: \"what\", label: \"What happened\", type: \"textarea\", value: summary, source: \"From your message\" },\n];\n\n<VgAgentFill\n  heading={`A new teapot for order ${order.number}`}\n  fields={fields}\n  confirmLabel=\"Looks right, send it\"\n  autoplay\n  onConfirm={(e) => api.replacements.create(order.id, e.detail.values)}\n/>"
+  },
+  {
+   "id": "done",
+   "title": "Filled and still",
+   "note": "Without play(), or with reduced motion, the form is shown filled and still. Every field is a real input the customer can correct before sending.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-agent-fill id=\"af-done\"\n  heading=\"A new teapot for order #4821\"\n  lede=\"Check each line. Change anything you like.\"\n  confirm-label=\"Looks right, send it\"></vg-agent-fill>\n<script type=\"module\">\n  document.getElementById('af-done').fields = [\n    { name: 'name', label: 'Name', value: 'Camille Durand', source: 'From your account' },\n    { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From order #4821' },\n    { name: 'item', label: 'Replace', value: 'Stoneware teapot, sand, 1 l', source: 'From order #4821' },\n    { name: 'what', label: 'What happened', type: 'textarea', value: 'The lid arrived cracked in two and the spout is chipped.', source: 'From your message at 09:12' },\n  ];\n</script>",
+   "code": "<vg-agent-fill id=\"af-done\"\n  heading=\"A new teapot for order #4821\"\n  lede=\"Check each line. Change anything you like.\"\n  confirm-label=\"Looks right, send it\"></vg-agent-fill>\n<script type=\"module\">\n  document.getElementById('af-done').fields = [\n    { name: 'name', label: 'Name', value: 'Camille Durand', source: 'From your account' },\n    { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From order #4821' },\n    { name: 'item', label: 'Replace', value: 'Stoneware teapot, sand, 1 l', source: 'From order #4821' },\n    { name: 'what', label: 'What happened', type: 'textarea', value: 'The lid arrived cracked in two and the spout is chipped.', source: 'From your message at 09:12' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "interactive",
+   "title": "Play, edit, confirm",
+   "note": "The bare part. Reset plays the fill again; edit any field, then confirm: vg-confirm carries the values with the customer's edits, and is cancelable if the host must refuse.",
+   "stage": "pad",
+   "width": 390,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-agent-fill id=\"af-i\"\n  heading=\"Your return label\"\n  lede=\"Check each line before we book the pickup.\"\n  confirm-label=\"Book the pickup\"\n  speed=\"22\"></vg-agent-fill>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"af-i-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"af-i-ev\">Change a field, then confirm. Reset fills the form again.</p>\n</div>\n<script type=\"module\">\n  const fill = document.getElementById('af-i');\n  fill.fields = [\n    { name: 'pickup', label: 'Pickup address', value: '14 rue des Lilas, 69003 Lyon', source: 'From order #4821' },\n    { name: 'day', label: 'Day', value: 'Tuesday 22 December, 9:00 to 13:00', source: 'First free slot' },\n    { name: 'phone', label: 'Phone for the courier', value: '06 12 34 56 78', source: 'From your account' },\n  ];\n  fill.addEventListener('vg-confirm', (e) => {\n    // Book the pickup with e.detail.values; call e.preventDefault() if it fails.\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const fill = document.getElementById('af-i');\n  const ev = document.getElementById('af-i-ev');\n  fill.addEventListener('vg-confirm', (e) => { ev.textContent = `vg-confirm ${JSON.stringify(e.detail)}`; });\n  document.getElementById('af-i-reset').addEventListener('click', () => {\n    ev.textContent = 'Filling in again: your edits are dropped.';\n    fill.play().then(() => { ev.textContent = 'Filled. Change a field, then confirm.'; });\n  });\n</script>",
+   "code": "<vg-agent-fill id=\"af-i\"\n  heading=\"Your return label\"\n  lede=\"Check each line before we book the pickup.\"\n  confirm-label=\"Book the pickup\"\n  speed=\"22\"></vg-agent-fill>\n\n<script type=\"module\">\n  const fill = document.getElementById('af-i');\n  fill.fields = [\n    { name: 'pickup', label: 'Pickup address', value: '14 rue des Lilas, 69003 Lyon', source: 'From order #4821' },\n    { name: 'day', label: 'Day', value: 'Tuesday 22 December, 9:00 to 13:00', source: 'First free slot' },\n    { name: 'phone', label: 'Phone for the courier', value: '06 12 34 56 78', source: 'From your account' },\n  ];\n  fill.addEventListener('vg-confirm', (e) => {\n    // Book the pickup with e.detail.values; call e.preventDefault() if it fails.\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long answers",
+   "note": "A long name scrolls inside its input and a long answer inside its two-row text area; both stay editable. A long source line wraps under its field instead of being cut.",
+   "stage": "pad",
+   "width": 390,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-agent-fill id=\"af-long\"\n  heading=\"Tell the carrier what happened to parcel 6A 2219 8804 1173\"\n  lede=\"Your assistant wrote this from your messages and the delivery photos. Change anything that is not right.\"></vg-agent-fill>\n<script type=\"module\">\n  document.getElementById('af-long').fields = [\n    { name: 'name', label: 'Name on the parcel', value: 'Camille Durand-Lefèvre, c/o Atelier des Lilas', source: 'From your account' },\n    { name: 'what', label: 'What happened', type: 'textarea', value: 'The box was crushed on one corner when it arrived. Inside, the teapot lid was cracked in two, the spout was chipped and two of the six cups were broken. The packing paper was wet.', source: 'From your messages at 09:12 and 09:14, and the courier’s delivery photo' },\n    { name: 'claim', label: 'Amount claimed', value: '84,00 €', source: 'Price paid for the damaged items in order #4821' },\n  ];\n</script>",
+   "code": "<vg-agent-fill id=\"af-long\"\n  heading=\"Tell the carrier what happened to parcel 6A 2219 8804 1173\"\n  lede=\"Your assistant wrote this from your messages and the delivery photos. Change anything that is not right.\"></vg-agent-fill>\n<script type=\"module\">\n  document.getElementById('af-long').fields = [\n    { name: 'name', label: 'Name on the parcel', value: 'Camille Durand-Lefèvre, c/o Atelier des Lilas', source: 'From your account' },\n    { name: 'what', label: 'What happened', type: 'textarea', value: 'The box was crushed on one corner when it arrived. Inside, the teapot lid was cracked in two, the spout was chipped and two of the six cups were broken. The packing paper was wet.', source: 'From your messages at 09:12 and 09:14, and the courier’s delivery photo' },\n    { name: 'claim', label: 'Amount claimed', value: '84,00 €', source: 'Price paid for the damaged items in order #4821' },\n  ];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "running",
+  "width": 0,
+  "height": 0,
+  "stage": "phone"
+ },
+ "registry": "agent-ux-agent-fill",
+ "file": "client/agent-fill.js",
+ "module": "client/index.js",
+ "props": [
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "default": "'Your assistant is filling this in'",
+   "reflect": false,
+   "doc": "Heading above the form: \"Your replacement\""
+  },
+  {
+   "name": "lede",
+   "attr": "lede",
+   "type": "String",
+   "default": "'Check each line. You can change anything before you send it.'",
+   "reflect": false,
+   "doc": "One line under it"
+  },
+  {
+   "name": "fields",
+   "attr": "fields",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ name, label, value, source?, type?: 'text'|'textarea' }]: source says where the value came from"
+  },
+  {
+   "name": "confirmLabel",
+   "attr": "confirm-label",
+   "type": "String",
+   "default": "'Looks right'",
+   "reflect": false,
+   "doc": "Label of the final button"
+  },
+  {
+   "name": "speed",
+   "attr": "speed",
+   "type": "Number",
+   "default": "34",
+   "reflect": false,
+   "doc": "Milliseconds per typed character while playing (a pace, not an animation duration)"
+  },
+  {
+   "name": "autoplay",
+   "attr": "autoplay",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Start filling as soon as the element is on the page"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-confirm",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "client/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>heading</code>, <code>lede</code></td><td>String</td><td></td><td></td></tr><tr><td><code>fields</code></td><td>Array</td><td><code>[]</code></td><td>`[{ name, label, value, source?, type?: 'text'</td><td>'textarea' }]<code>; </code>source` says where the value came from</td></tr><tr><td><code>confirmLabel</code></td><td>String</td><td><code>Looks right</code></td><td></td></tr><tr><td><code>speed</code></td><td>Number</td><td><code>34</code></td><td>ms per typed character while playing</td></tr><tr><td><code>autoplay</code></td><td>Boolean</td><td><code>false</code></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Method <code>play()</code>: fills field by field under a moving highlight with a caret; returns a promise. Without <code>play()</code>, or with reduced motion, the form is shown filled and still. Every field stays a real, editable input. Getter <code>values</code>. Event: <code>vg-confirm { values }</code> (cancelable).</p>"
+   }
+  ]
+ },
+ "files": [
+  "client/_logic.js",
+  "client/_styles.js",
+  "client/agent-fill.js",
+  "core/element.js",
+  "core/icons.js",
+  "presence/_poses.js",
+  "presence/_util.js",
+  "presence/presence.js",
+  "presence/state-machine.js"
+ ],
+ "install": {
+  "item": "agent-ux-agent-fill",
+  "url": "https://agent-ux.example/registry/r/agent-ux-agent-fill.json",
+  "wrapper": "registry/react/agent-fill.tsx",
+  "target": "components/agent-ux/agent-fill.tsx",
+  "component": "VgAgentFill",
+  "handlers": [
+   "onConfirm"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Client phone screens",
+   "file": "client/screens.js"
+  },
+  {
+   "label": "Agent fill",
+   "block": "agent-fill"
+  }
+ ],
+ "prev": "vg-trust-metrics",
+ "next": "vg-app-bar"
+}

@@ -1,0 +1,108 @@
+{
+ "tag": "vg-email-draft",
+ "name": "Email draft",
+ "d": "An email to approve before it goes: the classic costly artifact",
+ "lib": "canvas",
+ "code": "CA·05",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "idle",
+   "title": "A draft to read and send",
+   "note": "Recipients are chips; anything you change is marked “edited by you” with a way back to the agent's version. Send only emits vg-email-send, cancelable, for the host to route through an approval: the part never sends by itself.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-email-draft id=\"em-i\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\"></vg-email-draft>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"em-i-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"em-i-ev\">Edit a field or press Send to see the event.</p>\n</div>\n<script type=\"module\">\n  await customElements.whenDefined('vg-email-draft');\n  const mail = document.getElementById('em-i');\n  const ev = document.getElementById('em-i-ev');\n  const reset = () => {\n    mail.status = 'draft';\n    mail.draft = {\n      to: ['Camille Durand <camille.durand@example.com>'], cc: [], subject: 'Your refund for order #4821',\n      body: 'Hello Camille,\\n\\nThank you for the photos, and we are sorry your Lune kettle arrived with a cracked lid.\\n\\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account within 5 working days.\\n\\nYou do not need to send the kettle back.\\n\\nBest regards,\\nInès Morel, refund desk',\n      attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }],\n    };\n    mail.reset();\n    mail.edit('subject', 'Your refund of 84,00 € for order #4821');\n    ev.textContent = 'Edit a field or press Send to see the event.';\n  };\n  mail.addEventListener('vg-email-change', (e) => { ev.textContent = `vg-email-change ${JSON.stringify({ field: e.detail.field, edited: e.detail.edited })}`; });\n  mail.addEventListener('vg-email-send', (e) => { ev.textContent = `vg-email-send ${JSON.stringify({ summary: e.detail.summary, recipients: e.detail.recipients, edited: e.detail.edited, tier: e.detail.tier })}`; });\n  document.getElementById('em-i-reset').addEventListener('click', reset);\n  reset();\n</script>",
+   "code": "<vg-email-draft id=\"em-i\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\"></vg-email-draft>\n\n<script type=\"module\">\n  await customElements.whenDefined('vg-email-draft');\n  const mail = document.getElementById('em-i');\n  const ev = document.getElementById('em-i-ev');\n  const reset = () => {\n    mail.status = 'draft';\n    mail.draft = {\n      to: ['Camille Durand <camille.durand@example.com>'], cc: [], subject: 'Your refund for order #4821',\n      body: 'Hello Camille,\\n\\nThank you for the photos, and we are sorry your Lune kettle arrived with a cracked lid.\\n\\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account within 5 working days.\\n\\nYou do not need to send the kettle back.\\n\\nBest regards,\\nInès Morel, refund desk',\n      attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }],\n    };\n    mail.reset();\n    mail.edit('subject', 'Your refund of 84,00 € for order #4821');\n    ev.textContent = 'Edit a field or press Send to see the event.';\n  };\n  mail.addEventListener('vg-email-change', (e) => { ev.textContent = `vg-email-change ${JSON.stringify({ field: e.detail.field, edited: e.detail.edited })}`; });\n  mail.addEventListener('vg-email-send', (e) => { ev.textContent = `vg-email-send ${JSON.stringify({ summary: e.detail.summary, recipients: e.detail.recipients, edited: e.detail.edited, tier: e.detail.tier })}`; });\n  document.getElementById('em-i-reset').addEventListener('click', reset);\n  reset();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "running",
+   "title": "The agent is still writing",
+   "note": "While busy the message is read-only and Send waits; the recipients and the subject stay yours to change.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-email-draft id=\"em-r\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\" busy></vg-email-draft>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"em-r-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"em-r-ev\">The agent writes for a few seconds.</p>\n</div>\n<script type=\"module\">\n  await customElements.whenDefined('vg-email-draft');\n  const mail = document.getElementById('em-r');\n  const ev = document.getElementById('em-r-ev');\n  const body = 'Hello Jonas,\\n\\nThank you for your patience while we looked into order #5077. The carrier confirms the parcel was left at the wrong address on 9 March.\\n\\nWe have sent a new pour-over stand by tracked delivery today, at no cost. It should reach you by Friday.\\n\\nBest regards,\\nInès Morel, refund desk';\n  let timer;\n  const start = () => {\n    clearInterval(timer);\n    const words = body.split(/(?<=\\s)/);\n    let i = 0;\n    mail.status = 'draft';\n    mail.busy = true;\n    mail.draft = { to: ['Jonas Weber <jonas.weber@example.com>'], cc: [], subject: 'About your order #5077', body: '', attachments: [] };\n    mail.reset();\n    ev.textContent = 'The agent writes for a few seconds.';\n    timer = setInterval(() => {\n      i = Math.min(words.length, i + 2);\n      mail.draft = { ...mail.draft, body: words.slice(0, i).join('') };\n      if (i < words.length) return;\n      clearInterval(timer);\n      mail.busy = false;\n      ev.textContent = 'Done writing: Send is available.';\n    }, 160);\n  };\n  document.getElementById('em-r-reset').addEventListener('click', start);\n  start();\n</script>",
+   "code": "<vg-email-draft id=\"em-r\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\" busy></vg-email-draft>\n\n<script type=\"module\">\n  await customElements.whenDefined('vg-email-draft');\n  const mail = document.getElementById('em-r');\n  const ev = document.getElementById('em-r-ev');\n  const body = 'Hello Jonas,\\n\\nThank you for your patience while we looked into order #5077. The carrier confirms the parcel was left at the wrong address on 9 March.\\n\\nWe have sent a new pour-over stand by tracked delivery today, at no cost. It should reach you by Friday.\\n\\nBest regards,\\nInès Morel, refund desk';\n  let timer;\n  const start = () => {\n    clearInterval(timer);\n    const words = body.split(/(?<=\\s)/);\n    let i = 0;\n    mail.status = 'draft';\n    mail.busy = true;\n    mail.draft = { to: ['Jonas Weber <jonas.weber@example.com>'], cc: [], subject: 'About your order #5077', body: '', attachments: [] };\n    mail.reset();\n    ev.textContent = 'The agent writes for a few seconds.';\n    timer = setInterval(() => {\n      i = Math.min(words.length, i + 2);\n      mail.draft = { ...mail.draft, body: words.slice(0, i).join('') };\n      if (i < words.length) return;\n      clearInterval(timer);\n      mail.busy = false;\n      ev.textContent = 'Done writing: Send is available.';\n    }, 160);\n  };\n  document.getElementById('em-r-reset').addEventListener('click', start);\n  start();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Not sent, draft kept",
+   "note": "An invalid address blocks Send until it is fixed; many recipients wrap; a long attachment name truncates. The error says what the server answered, and Try again emits vg-email-send with retry: true.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-email-draft id=\"em-f\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\" status=\"failed\"\n  error=\"The mail server refused the message (550: mailbox unavailable for finance-approvals@maison-lune.example).\"></vg-email-draft>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"em-f-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"em-f-ev\">Fix the invalid address, then press Try again.</p>\n</div>\n<script type=\"module\">\n  await customElements.whenDefined('vg-email-draft');\n  const mail = document.getElementById('em-f');\n  const ev = document.getElementById('em-f-ev');\n  const reset = () => {\n    mail.status = 'failed';\n    mail.draft = {\n      to: ['Camille Durand <camille.durand@example.com>', 'finance-approvals@maison-lune.example', 'jonas.weber@example'],\n      cc: ['ines.morel@maison-lune.example', 'support-leads@maison-lune.example'],\n      subject: 'Refund confirmation and carrier damage report for order #4821 (Lune kettle, cracked lid, delivered 13 March)',\n      body: 'Hello Camille,\\n\\nPlease find attached the refund receipt and the carrier damage report for your records.\\n\\nBest regards,\\nInès Morel, refund desk',\n      attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }, { name: 'carrier-damage-report-CD-2291-lyon-depot-photos-and-signature-2026-03-13.pdf', size: 2411724 }],\n    };\n    mail.reset();\n    ev.textContent = 'Fix the invalid address, then press Try again.';\n  };\n  mail.addEventListener('vg-email-send', (e) => { ev.textContent = `vg-email-send ${JSON.stringify({ retry: e.detail.retry, summary: e.detail.summary })}`; });\n  document.getElementById('em-f-reset').addEventListener('click', reset);\n  reset();\n</script>",
+   "code": "<vg-email-draft id=\"em-f\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\" status=\"failed\"\n  error=\"The mail server refused the message (550: mailbox unavailable for finance-approvals@maison-lune.example).\"></vg-email-draft>\n\n<script type=\"module\">\n  await customElements.whenDefined('vg-email-draft');\n  const mail = document.getElementById('em-f');\n  const ev = document.getElementById('em-f-ev');\n  const reset = () => {\n    mail.status = 'failed';\n    mail.draft = {\n      to: ['Camille Durand <camille.durand@example.com>', 'finance-approvals@maison-lune.example', 'jonas.weber@example'],\n      cc: ['ines.morel@maison-lune.example', 'support-leads@maison-lune.example'],\n      subject: 'Refund confirmation and carrier damage report for order #4821 (Lune kettle, cracked lid, delivered 13 March)',\n      body: 'Hello Camille,\\n\\nPlease find attached the refund receipt and the carrier damage report for your records.\\n\\nBest regards,\\nInès Morel, refund desk',\n      attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }, { name: 'carrier-damage-report-CD-2291-lyon-depot-photos-and-signature-2026-03-13.pdf', size: 2411724 }],\n    };\n    mail.reset();\n    ev.textContent = 'Fix the invalid address, then press Try again.';\n  };\n  mail.addEventListener('vg-email-send', (e) => { ev.textContent = `vg-email-send ${JSON.stringify({ retry: e.detail.retry, summary: e.detail.summary })}`; });\n  document.getElementById('em-f-reset').addEventListener('click', reset);\n  reset();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Sent",
+   "note": "Only the host sets status to sent, once its approval went through. The draft becomes read-only and says when it left.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-email-draft id=\"em-d\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\" status=\"sent\"></vg-email-draft>\n<script type=\"module\">\n  await customElements.whenDefined('vg-email-draft');\n  const mail = document.getElementById('em-d');\n  mail.draft = {\n    to: ['Camille Durand <camille.durand@example.com>'], cc: [], subject: 'Your refund for order #4821',\n    body: 'Hello Camille,\\n\\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account within 5 working days.\\n\\nBest regards,\\nInès Morel, refund desk',\n    attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }],\n  };\n  mail.sentAt = String(Date.now() - 12 * 60000);\n</script>",
+   "code": "<vg-email-draft id=\"em-d\" agent=\"Refund agent\" from=\"refunds@maison-lune.example\" status=\"sent\"></vg-email-draft>\n<script type=\"module\">\n  await customElements.whenDefined('vg-email-draft');\n  const mail = document.getElementById('em-d');\n  mail.draft = {\n    to: ['Camille Durand <camille.durand@example.com>'], cc: [], subject: 'Your refund for order #4821',\n    body: 'Hello Camille,\\n\\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account within 5 working days.\\n\\nBest regards,\\nInès Morel, refund desk',\n    attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }],\n  };\n  mail.sentAt = String(Date.now() - 12 * 60000);\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "idle",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "canvas/email-draft.js",
+ "module": "canvas/index.js",
+ "props": [],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "canvas/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>draft</code></td><td>Object</td><td></td><td><code>{ to: [], cc: [], subject, body, attachments: [{ name, size }] }</code> as the agent filled it</td></tr><tr><td><code>from</code></td><td>String</td><td></td><td>Sender address</td></tr><tr><td><code>agent</code></td><td>String</td><td><code>The agent</code></td><td></td></tr><tr><td><code>status</code></td><td>String</td><td><code>draft</code></td><td><code>draft</code>, <code>sent</code>, <code>failed</code>. Only the host sets <code>sent</code></td></tr><tr><td><code>sentAt</code></td><td>String</td><td></td><td></td></tr><tr><td><code>error</code></td><td>String</td><td></td><td>Shown with <code>failed</code>; the draft is kept</td></tr><tr><td><code>busy</code></td><td>Boolean</td><td>false</td><td>The agent is still writing; fields are held</td></tr><tr><td><code>suggestions</code></td><td>Array</td><td></td><td>Opens the body in an embedded <code>vg-suggest-doc</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-email-change</code></td><td><code>{ draft, field, edited }</code></td><td></td></tr><tr><td><code>vg-email-send</code></td><td><code>{ to, cc, subject, body, attachments, from, edited, recipients, summary, tier: 'costly', retry }</code></td><td>Cancelable. Nothing is sent; the row then reads &quot;Send requested… waits for approval&quot;</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Methods: <code>value</code>, <code>edited</code>, <code>reset()</code>, <code>edit(field, value)</code>, <code>setBody(text)</code>. Keyboard: Enter, comma or semicolon in To/Cc adds the address (so does leaving the field); Backspace in an empty field removes the last address (announced); each chip has its own remove button. Send is disabled while an address is invalid.</p>"
+   }
+  ]
+ },
+ "files": [
+  "canvas/_util.js",
+  "canvas/email-draft.js",
+  "canvas/email.js",
+  "canvas/suggest-doc.js",
+  "canvas/suggestions.js",
+  "core/element.js",
+  "core/icons.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-diff",
+ "next": "vg-inline-ask"
+}

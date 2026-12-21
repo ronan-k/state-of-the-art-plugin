@@ -445,7 +445,7 @@ scrolls with the arrow keys; edge buttons scroll sideways.
 | `status-text` | String | The status line. |
 | `actions` | Array | `[{ id, label, primary?, danger? }]`, two at most. |
 | `facts` | Array | `[{ label, value }]`: key/value lines drawn above the slot, in the same look as `<vg-approval>`'s argument list. |
-| `tier` | String | `read`, `write`, `costly`: tier of the primary action. Shows the tier mark and the coloured edge. |
+| `tier` | String | `read`, `write`, `costly`: tier of the primary action. Shows the tier mark and the coloured edge. Once `done`, a costly mark reads "Needed approval", never "Needs approval". |
 | `consequence` | String | What pressing the primary action costs. A `costly` card without one says "This cannot be undone from here once it runs." |
 | `enforced-by` | String | Who refuses the action without approval; adds the "Enforced by ..." line under the actions. |
 | `dev` | Boolean | Development aid: write rule violations in the card. |

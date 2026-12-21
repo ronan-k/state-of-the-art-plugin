@@ -126,3 +126,9 @@ test('six beats, from listening to taking it back', () => {
   assert.equal(BEATS[0], 'Listening');
   assert.equal(BEATS.at(-1), 'Taking it back');
 });
+
+test('kinetic/index.js registers and re-exports voice.js', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../kinetic/index.js', import.meta.url), 'utf8');
+  assert.match(src, /export \* from '\.\/voice\.js'/);
+});

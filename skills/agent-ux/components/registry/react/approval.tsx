@@ -1,5 +1,5 @@
 "use client";
-// <vg-approval> for React: Approval gate. UNTESTED in a React app (see registry/README.md).
+// <vg-approval> for React: Approval gate. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: agent/approval.js. Example:
 //   <VgApproval approval={approval} enforcedBy="Finance API" approveLabel="Approve refund" onResolve={(e) => api.resolve(e.detail)} />
 import { VgHost, type VgHostProps, type VgEventHandler, type VgTier } from "./ux-react";

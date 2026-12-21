@@ -4,13 +4,18 @@ The kit is dependency-free Web Components (`vg-` prefix). This folder distribute
 and agent-UX pieces to React projects, and to coding agents that install through `npx shadcn add`,
 as a registry in the shadcn format.
 
-> **Untested in a React app.** The wrappers were written without a React project, a bundler or a
-> browser to hand (no network, nothing installed). What is checked: the registry JSON, that every file exists,
-> that the generated `r/*.json` matches its sources, that each wrapper names a real element, event and prop
-> of the kit, and that each item ships the whole import closure of its files (`node --test tests/`).
-> What is **not** checked: that the TypeScript compiles, that React 19 mounts the elements, that events fire
-> through the wrappers, that `shadcn add` accepts these files. Expect small fixes on first contact.
-> The Web Components themselves are tested (see the rest of `tests/`).
+> **Tested once, in one stack.** On 2026-12-21 every item was installed with `npx shadcn@4.24.1 add` from a
+> local server into a fresh Next.js 16.5.3 app (React 19.3.1, TypeScript 5, Tailwind 4.3, App Router,
+> Turbopack, `shadcn init -d`). A page rendering all 24 wrappers and both blocks passed `tsc --noEmit`
+> (with `allowJs` on and off), `next build`, and loaded in headless Chrome under `next dev` and `next start`:
+> every element upgraded and rendered, no console, hydration or network errors, events reached the
+> `onXxx` props (also through the blocks), booleans and numbers toggled after upgrade, `data-vg-brand`
+> themed a phone through `scoped.css`.
+> Still **untested**: React 18, Remix, Vite, a `src/` layout, a published host, and anything beyond that one page.
+> The source comments in the wrappers still say UNTESTED (`tests/registry.test.mjs` pins that wording).
+> What `node --test tests/` checks: the registry JSON, that every file exists, that the generated `r/*.json`
+> matches its sources, that each wrapper names a real element, event and prop of the kit, and that each item
+> ships the whole import closure of its files. The Web Components themselves are tested (see the rest of `tests/`).
 
 ## What a wrapper does
 
@@ -20,7 +25,7 @@ a few lines around one helper (`ux-react.tsx`):
 
 | You write | The element gets |
 |---|---|
-| strings, numbers, booleans: `<VgReceipt tier="costly" />` | attributes in kebab-case (`undo-until`), so the first paint and server output are right |
+| strings, numbers, booleans: `<VgReceipt tier="costly" />` | attributes in kebab-case (`undo-until`), so the first paint and server output are right; once the element is defined, React 19 sets single-word names (`busy`, `at`) as typed properties itself |
 | objects, arrays, booleans that default to true: `plan={plan}` | DOM properties, set after every render when the value changed |
 | `onUndo={(e) => ...}` | a listener for `vg-undo`; `e.detail` is typed; cancelable events accept `e.preventDefault()` |
 | `className`, `style`, `id`, `slot`, `aria-*`, `data-*`, `ref` | passed through to the host element (Tailwind classes position and size it) |
@@ -54,7 +59,9 @@ npx shadcn@latest add https://agent-ux.example/registry/r/agent-ux-client-refund
 Every item depends on `agent-ux-core`, and the built files list it by absolute URL, so the CLI fetches it for you.
 Files land under `components/agent-ux/` (wrappers there, the unchanged Web Component source under
 `components/agent-ux/kit/`). In a project with a `src/` folder, move that folder or adjust the targets.
-Add `components/agent-ux/ux-env.d.ts` to your `tsconfig` include (the kit is plain JavaScript).
+`components/agent-ux/ux-env.d.ts` lets the kit's plain JavaScript type-check without `allowJs`; the default Next.js
+`tsconfig` include (`**/*.ts`) already picks it up, other setups may need to list it.
+Several items install in one command: `npx shadcn@latest add -y <url> <url> ...`.
 
 Then use it:
 
@@ -75,7 +82,11 @@ branch on the brand. Load the tokens once, then optionally a brand:
 /* app/globals.css */
 @import "../components/agent-ux/kit/tokens/tokens.css";   /* the default look, light and dark */
 @import "../components/agent-ux/kit/motion/motion.css";
+@import "../components/agent-ux/kit/themes/scoped.css";      /* optional, item agent-ux-themes: data-vg-brand on one element */
 ```
+
+Put these right after `@import "tailwindcss";`. Under `next dev` (Turbopack), restart the dev server after adding
+an `@import`: the running server kept serving the old stylesheet in our test.
 
 Two ways to wear a brand (item `agent-ux-themes` installs the five packs, `scoped.css` and `brand.js`):
 

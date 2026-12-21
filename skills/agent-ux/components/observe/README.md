@@ -16,7 +16,7 @@ builder's view. The supervisor's live view is in `agent/`.
 Every chart is hand-drawn SVG, sized from the host's width, and has a text or table equivalent in the
 same component. Marks that carry a value are focusable and show the same tooltip on hover and on focus
 (`Escape` hides it). All colours, fonts, radii and borders come from tokens, so a brand pack restyles
-the library without touching it. Live demo: `docs/observe.html`.
+the library without touching it. Live demo: `docs/index.html?lib=observe` (one page per part, `docs/c.html?c=<tag>`).
 
 ## Components
 

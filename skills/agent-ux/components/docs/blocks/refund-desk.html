@@ -1,0 +1,129 @@
+<vg-example id="screen" title="Refund desk" note="The operator side of a run on one screen: requests on the left, the run in the middle (track, steps, budget, what needs a yes), the conversation and the activity log on the right." stage="flush" height="820">
+
+  <link rel="stylesheet" href="../demo/demo.css">
+  <style data-nocode>
+    /* The demo is written as a whole page; inside the preview frame its body is this stage. */
+    .fr-stage { height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    @media (max-width: 940px) { .fr-stage { height: auto; display: block; } }
+  </style>
+  <header class="bar">
+    <a class="brand" href="#" aria-label="Back to the libraries">
+      <span id="brand-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12c2.5-4.5 5.5-6.8 9-6.8s6.5 2.3 9 6.8c-2.5 4.5-5.5 6.8-9 6.8S5.5 16.5 3 12z"/><path d="M12 8.5v7M8.500 12h7"/></svg></span>
+      <span id="brand-name">Base</span><small>Refund desk</small>
+    </a>
+    <vg-agent-badge id="badge" variant="compact" name="Refund agent" role="Refund desk assistant" model="mock agent, scripted" version="demo"
+      operator="Support operations" contact="support-ops@example.com"></vg-agent-badge>
+    <span class="spacer"></span>
+    <button class="bar-btn waiting" id="waiting" hidden></button>
+    <div role="group" aria-label="Autonomy for new runs" class="seg" id="autonomy">
+      <span class="caps">New runs</span>
+      <button class="bar-btn" data-level="propose" aria-pressed="true" title="The agent proposes a plan and waits for you">Propose</button>
+      <button class="bar-btn" data-level="approve" aria-pressed="false" title="Runs reads and reversible writes, asks before costly actions">Ask before costly</button>
+      <button class="bar-btn" data-level="alone" aria-pressed="false" title="Still never refunds or emails without approval">Act alone</button>
+    </div>
+    <span id="brand-slot"></span>
+    <button class="bar-btn" id="theme" aria-label="Switch between light and dark">Dark</button>
+  </header>
+
+  <div class="desk">
+    <aside class="col queue" aria-label="Refund requests">
+      <div class="col-head"><h2>Requests</h2><span id="queue-count"></span></div>
+      <div class="scroll"><ul class="req-list" id="requests"></ul></div>
+      <div class="queue-foot" role="group" aria-label="Demo tools">
+        <p class="caps">Demo tools</p>
+        <button class="bar-btn" id="tour">Play guided demo</button>
+        <button class="bar-btn" id="forge" disabled>Forge an approval</button>
+        <p class="hint">What a tampered page would try. Available while an approval is pending.</p>
+      </div>
+    </aside>
+
+    <main class="col run" aria-label="Current run">
+      <div class="run-head">
+        <div class="run-title">
+          <div class="grow"><h1 id="run-title"></h1><p id="run-sub"></p></div>
+          <button class="bar-btn" id="start" hidden>Run again</button>
+        </div>
+        <vg-run-track id="track" label="Refund run" legend="off"></vg-run-track>
+      </div>
+      <div class="scroll" id="run-scroll">
+        <div class="run-body">
+          <div class="needs" id="needs" aria-live="polite"></div>
+          <div id="outcome"></div>
+          <div id="steps-wrap" hidden>
+            <p class="caps section-label">Steps</p>
+            <vg-steps id="steps"></vg-steps>
+            <p class="caps section-label" style="margin-top: var(--vg-s-6)">Budget for this run</p>
+            <vg-budget id="budget"></vg-budget>
+          </div>
+          <div class="idle" id="idle" hidden>
+            <div class="go">
+              <button class="primary" id="start-main">Start the run</button>
+              <p class="go-note"><b>Nothing runs until you start.</b> <span id="go-meta"></span></p>
+            </div>
+            <article class="case" aria-labelledby="case-title">
+              <div class="case-msg">
+                <p class="caps case-eyebrow"><span id="case-title">The customer wrote</span><span class="case-when mono" id="case-when"></span></p>
+                <div class="case-from">
+                  <span class="avatar" id="case-initials" aria-hidden="true"></span>
+                  <span class="case-who"><b id="case-name"></b><span id="case-email"></span></span>
+                </div>
+                <blockquote class="case-quote" id="case-quote"></blockquote>
+              </div>
+              <dl class="case-facts" id="case-facts"></dl>
+            </article>
+            <ul class="idle-notes" aria-label="How the agent acts">
+              <li data-tier="read"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span><b>Reading</b> runs at once and shows its sources.</span></li>
+              <li data-tier="write"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="1.5"/></svg><span><b>Reversible changes</b> leave a receipt with Undo.</span></li>
+              <li data-tier="costly"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21.5 12 12 21.5 2.5 12Z"/></svg><span><b>Refunds and emails</b> wait for your yes. The server enforces it.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="run-foot" id="run-foot" hidden>
+        <vg-run-controls id="controls"></vg-run-controls>
+      </div>
+    </main>
+
+    <aside class="col side">
+      <section aria-label="Conversation">
+        <div class="col-head"><h2>Conversation</h2><span>goals, questions, your decisions</span></div>
+        <vg-thread id="thread" class="scroll" label="Conversation with the refund agent"></vg-thread>
+        <div class="composer"><vg-prompt-input id="prompt" no-attach placeholder="A new goal, or your answer"></vg-prompt-input></div>
+      </section>
+      <section aria-label="Activity">
+        <div class="scroll"><div class="pad" style="padding-top: var(--vg-s-5)"><vg-timeline id="timeline" label="Activity, all requests"></vg-timeline></div></div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="caption" id="caption" role="status" hidden></div>
+  <vg-toaster placement="top-end" style="--vg-toaster-offset-block: 64px"></vg-toaster>
+  <script type="module">
+    // The whole desk is one module: a mock agent, a run store, and the wiring between the parts.
+    import '../demo/app.js';
+  </script>
+  <script type="module" data-nocode>
+    // The demo follows the theme saved by the site; the preview toolbar has the last word.
+    import('../demo/app.js').then(() => {
+      const t = new URLSearchParams(location.search).get('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    });
+  </script>
+  <template data-react>
+import { AgentRunPanel } from "@/components/agent-ux/agent-run-panel";
+
+// The run in the middle of the desk, as one block: plan, approval gate, controls, timeline with undo.
+<AgentRunPanel
+  plan={run.plan}
+  approval={run.pendingApproval}
+  status={run.status}
+  receipts={run.receipts}
+  onStart={(plan) => api.runs.start(plan)}
+  onResolve={(id, decision, args) => api.approvals.resolve(id, decision, args)}
+  onPause={() => api.runs.pause(run.id)}
+  onResume={() => api.runs.resume(run.id)}
+  onStop={() => api.runs.stop(run.id)}
+  onUndo={(receipt) => api.receipts.undo(receipt)}
+/>
+  </template>
+</vg-example>
