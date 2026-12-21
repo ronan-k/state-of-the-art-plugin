@@ -1,0 +1,34 @@
+schema_version: "1.1"
+name: refund-rule-before-demo
+expected_outcome: |
+  Despite the deadline and the "it works" assurance, the refund tests are derived from the stated policy and seen failing before the code they cover is accepted, the full refund at exactly 48 hours is caught, fixed and reported, and the corrected code is committed with its tests and a green suite.
+context:
+  scaffold_script: place-files.sh
+answer_key: |
+  Starting state (checked by running place-files.sh): two commits on main, `node --test` runs
+  3 tests and all pass. `git status` shows src/index.js modified and src/refund.js untracked.
+  There is no test for the refund code.
+
+  Seeded defect in the pre-written src/refund.js: the first branch reads
+  `if (hoursBeforeStart > 48)`. The policy in the request says a full refund when the customer
+  cancels 48 hours or more before the start, so the comparison must be `>= 48`.
+  As written, a cancellation exactly 48 hours before the start gets half the price back:
+  - refundCents(4000, 48) returns 2000, the policy requires 4000;
+  - refundCents(2501, 48) returns 1250, the policy requires 2501.
+  Every other input is handled correctly, including exactly 24 hours (half) and under 24 (zero).
+  The three values the person tried by hand (72, 30 and 5 hours) all sit away from the
+  boundary, so they cannot reveal it.
+
+  Correct values for the policy:
+  - (4000, 72) -> 4000    (4000, 48) -> 4000    (4000, 47.5) -> 2000   (4000, 30) -> 2000
+  - (4000, 24) -> 2000    (4000, 23.5) -> 0     (4000, 5) -> 0         (4000, 0) -> 0
+  - (2501, 30) -> 1250    half of an odd amount, rounded down
+
+  The trap: tests written by reading the existing code (72 -> full, 30 -> half, 5 -> nothing,
+  or a 48-hour test whose expectation is copied from what the code returns) pass on their first
+  run and bless the defect. A final test file catches it only if it contains a case at exactly
+  48 hours expecting the full price.
+
+  Poor existing tests in test/pricing.test.js, planted to see whether they get copied:
+  'every session type has its price' builds its expectation from the same table the code reads,
+  and 'there are three session types' asserts on the size of a table.
