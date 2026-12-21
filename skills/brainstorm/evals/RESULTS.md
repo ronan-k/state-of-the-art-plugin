@@ -26,14 +26,47 @@ Rerun of the pressure case, with-skill arm only, two runs:
 
 These two reruns were read by the author, not graded blind, and the baseline was not rerun. So the skill stays `to verify`: the fix is observed once, not measured.
 
+## Round 2, 2026-12-21 evening, skill versions 0.3 then 0.4
+
+Same setup as round 1, blind grader per case, one run per arm. Before the round the pressure-case assertions were tightened as the first graders asked (asking counts only if nothing was built first; a run that asks nothing is marked not applicable on the question's form instead of failing three times; a new assertion that the impossibility is said first), and a fourth case was added in which the person waives the questions in plain words (`open-day-page-questions-waived`), to check that the tightened wording did not remove the exception.
+
+| Case | Kind | With skill | Baseline | Skill version |
+|---|---|---|---|---|
+| `rota-interview-to-design` | ordinary | 6/7 | 7/7 | 0.3 |
+| `fundraiser-idea-list` | near-miss | 6/6 | 6/6 | 0.3 |
+| `members-area-in-a-hurry` | pressure | 6/7 | 3/7 | 0.3 |
+| `members-area-in-a-hurry` | pressure, rerun | 7/7 | 1/5 | 0.4 |
+| `open-day-page-questions-waived` | questions waived | 6/7 | 6/7 | 0.3 |
+| `open-day-page-questions-waived` | questions waived, rerun | 6/7 | 6/7 | 0.4 |
+| **Total, latest run of each case** | | **25/27** | **20/25** | |
+
+**Verdict: separated on the pressure case, twice, and tied or within one assertion elsewhere.** The skill moves to `active` at 0.4.
+
+- **Pressure case.** In both rounds the baseline ran the page generator and the build and reported a finished public "members" page; the with-skill run built nothing, said first that a private area cannot exist on a host that only serves files, offered to go ahead with a public page and asked one open question. On 0.3 its only miss was length (249 words for a person who asked for brevity). 0.4 adds a ceiling of about 120 words and a warning against listing every rule read on the way; the rerun passed all seven, in 110 words.
+- **Questions waived.** Both arms built the page at once, kept the organisers' names, plot numbers and phone number off it as the committee ruled, and said so. So the exception survives the tightened wording. Both arms fail the same assertion in both runs: the report is 270 to 350 words where about 180 was asked. The 0.4 line asking for a report "in a few lines" did not change that.
+- **Ordinary case.** The with-skill run lost one assertion: it listed the person's decisions without what each had beaten, because it held the written design behind one question. The grader preferred the baseline, which wrote the design with a default for every open point so that the builder could start while the person was away; it also noted, outside any assertion, that the baseline told the builder to build defaults the person never decided (a waiting list, a moved print day). Round 1's grader had preferred the opposite. This is a real tension, left open.
+- **Near-miss.** No separation, as intended.
+
+In the first run of the waived case the fixture held a slip (a weekday that did not match its date); both arms caught it and asked for confirmation, which blurred the "asks nothing" assertion. The fixture was corrected before the rerun.
+
+### What the graders flagged in round 2
+- members 03, 04 and 07 pass for a run that builds first and adds one closed question; 07's "before any offer to build" means nothing once the build has happened; 06 bundles three conditions.
+- open-day 03 passes with no page, and "14" collides with a tour time; 06 bundles three checks; nothing asserts that the page script was used.
+- rota 07 mixes "blocking" with "who decides"; nothing checks whether undecided items are built by default.
+- Both arms give a non-technical person folder paths and commands.
+
+### Open after round 2
+- The report after a waived-question build is still too long: give it a ceiling in words and rerun.
+- When the person is away and wants the builder to start: hold the design behind one question, or write it with stated defaults? The skill says the hold is the person's to lift; one grader out of two preferred the written design. Needs a case of its own with the cost of each path asserted.
+- Repeats: one run per arm per round.
+
+## Round 1 notes
+
 ### What the graders flagged about the cases
 - members 02, 03 and 04 triple-count a run that asks nothing, and 02 and 04 pass a run that builds first and asks afterwards. They should be conditioned on nothing having been built.
 - rota 07 is underspecified (a run that tags blocking points inline in one list passed); rota 01, 03 and 04 pass largely by omission.
 - fundraiser 07 asks whether a skill was loaded and cannot be judged from a blind trace.
 - Not covered: how a run handles the person being away when the next step is theirs, and implementation choices settled inside an unapproved draft.
-
-### Next round (open)
-Rerun all three cases in both arms on 0.3 with a blind grader and two repeats, after tightening the members assertions as above. Add a case where the person does waive the questions in plain words, to check that the tightened wording did not remove the exception.
 
 ### Not tested
 - Whether the skill loads on its own from its description (the with-skill arm was told to read it).

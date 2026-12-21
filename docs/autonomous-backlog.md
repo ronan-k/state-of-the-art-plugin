@@ -29,11 +29,11 @@ Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-pl
 | `debug` | 20/22 | 19/22 | to verify (0.3); pressure case rerun valid in the evening (8/8 vs 7/8); cases too easy, harden the ordinary case; iteration 1 of 3 done |
 | `review-diff` | 22/22 | 21/22 | to verify (0.3); cases too easy for the base model, harden them; iteration 1 of 3 done |
 | `verify-before-done` | 21/21 | 20/21 | to verify (0.2); cases too easy, harden them; iteration 1 of 3 done |
-| `brainstorm` | 15/19 | 13/19 | to verify (0.3); failed its own pressure case (built instead of asking), fixed and re-observed once without a blind grade; rerun all three cases on 0.3; iteration 1 of 3 done |
+| `brainstorm` | 25/27 | 20/25 | active (0.4); round 2 with tightened assertions and a fourth case; pressure case separated twice (6/7 vs 3/7, then 7/7 vs 1/5); open: report length after a waived-question build, hold-or-write when the person is away |
 | `test-first` | 21/21 | 20/21 | to verify (0.3); all three cases run, not separated; assertions do not score what the skill adds (each test seen failing on its own value, mutation check): harden them; iteration 1 of 3 done |
 | `execute-plan` | 22/22 | 16/22 | active (0.2); separated on all three cases |
 
-Next in order: run `execute-plan` (three cases) and the two remaining `test-first` cases; rerun `brainstorm` 0.3 in both arms; write harder cases for `debug`, `review-diff`, `verify-before-done` (each RESULTS.md says what to target) and rerun with two repeats per arm; then the rest of the new skills. How the runs are done is in `tools/eval-kit/README.md`.
+Next in order: write harder cases for `debug`, `review-diff`, `verify-before-done` (each RESULTS.md says what to target) and rerun with two repeats per arm; then the rest of the new skills. How the runs are done is in `tools/eval-kit/README.md`.
 
 ### P2. Trigger and MECE audit
 For each skill, a set of 5 phrasings that should trigger it and 3 that should not (taken from neighbours). Check by reading all descriptions as a router would; fix any phrasing that two descriptions both claim. Verify every "Out of scope" pointer names a skill that exists.
