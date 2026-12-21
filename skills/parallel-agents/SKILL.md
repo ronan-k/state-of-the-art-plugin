@@ -3,7 +3,7 @@ name: parallel-agents
 description: Use when several coding agents work at the same time on one product or repository (for example console, mobile app, server and demo moving in parallel), or when deciding whether to: picking subagents vs separate sessions vs a scripted fan-out vs agent teams vs one machine per agent, isolating files, ports and databases, splitting ownership so agents never edit the same files, writing the shared interface contract (API, types, events) before they start, merge order, steering, and the cost of a multi-agent run. Use it when parallel agents overwrite each other, fight over a dev server or database, drift apart on an interface, or burn tokens. Not for agents inside your product and whether that feature needs several (agent-patterns), how to write a safe migration (database-migrations), the builder/evaluator split and its done-contract (agent-harness) nor for day-to-day basics and cost habits with one agent (claude-code-fundamentals).
 ---
 
-Version 0.3 · Updated 2026-12-13 · Status: active · Next review: 2027-03-08
+Version 0.4 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
 
 # Running agents in parallel
 
@@ -65,8 +65,16 @@ Small, single-purpose diffs land faster and conflict less.
 - A scripted fan-out has no natural brake: set its agent cap, and try it on three units before three hundred.
 - The single-session cost habits (`/usage`, `/clear`, context size) are in `claude-code-fundamentals`.
 
+## 8. Keep a long-running fleet moving (reported: one product, three weeks)
+When agents run for days, the expensive failures are stalls, not mistakes. Three stalls happened: a single slow test turned `main` red and every agent waited on another for ten hours; a plan's spend limit was reached and the whole fleet stopped for two and a half days with no red build to show it; a merged change waited a day to reach production behind a slow merge queue.
+- **Always at least one agent working.** A scheduled watchdog (hourly) checks that one agent is active and that none has waited on another for over an hour; it restarts the blocked one and tells the coordinating agent, never the owner. Add a time limit to every freeze of `main` (one hour, start time written on it); after that the owner of the pipeline lifts it or cancels the deploy.
+- **Detect a stop that no build explains.** A watchdog tick that fails with a spend-limit or usage error, or two agents failing at once, raises one alert with the resume time, then one message when the first clean tick returns. No rule in CI fixes this; only pacing does (below).
+- **Short path from merge to production.** Agents talk to each other directly instead of through a relaying coordinator; each agent runs the complete build and type check locally before it joins the shared test train; deploy what is merged as soon as the head is green, in waves, with `main` frozen only during the wave.
+- **Pace the quota like a budget.** Put today's allowance at remaining quota divided by days left to the reset: no rush on the first day, speed up in the last days only if some remains. Two gauges matter, the weekly all-model one and the premium model's own credit; keep them close to each other and both near 100% at the reset, because an early premium model run-out and an early weekly run-out are different stops. Read the gauges from a file a scheduled job saves hourly rather than from a person's screenshots. A change of plan or a one-off reset moves the baseline: re-measure how many percent a typical session costs before you size the next batch.
+- Choose the default model for new agents from the gauges: when the premium model runs ahead of the week, new agents start on the cheaper model and the premium one is kept for architecture, risky code and prompts.
+
 ## Success criterion
-No two agents ever edit the same file, each has its own ports and database, the contract was on main before any agent started, every merge was followed by a green full-suite run, and each agent handed back checkable evidence.
+No two agents ever edit the same file, each has its own ports and database, the contract was on main before any agent started, every merge was followed by a green full-suite run, and each agent handed back checkable evidence. For a fleet that runs for days, a watchdog restarts a blocked agent within the hour, every freeze of `main` has a time limit, and the quota is paced against the days left.
 
 ## Out of scope
 - Separating builder and judge inside one piece of work, and the contract of what "done" means: see `agent-harness`.
