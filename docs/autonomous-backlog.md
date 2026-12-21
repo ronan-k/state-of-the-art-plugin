@@ -15,6 +15,8 @@ Owner's brief: iterate autonomously, focus on **tests and iterations that improv
 ### P0. Verify the 22 new skills
 For each `to verify` skill, read its source material in full, including reference files (the skill-to-source mapping and the local source paths are in the private resume ledger). Add missing techniques in our words.
 
+**Status 2026-12-21: done** for the 21 skills that have source material (each at 0.2, still `to verify` until its P1 eval) and for the four extended skills. Open: `office-documents` has no source to read by design; it is checked by running its evals in P1.
+
 ### P1. Evals with and without each skill (rule 6.6)
 Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-plan, test-first, then the rest of the new skills, then the existing skills with the oldest evidence. For each: 2-3 realistic cases in `evals/<case>/` (same format as existing cases, `tags: [skill-eval]`), including one with pressure and one near-miss that must not trigger. Run each case in a fresh subagent without the skill and with it, grade the assertions, record results in `evals/RESULTS.md` of the skill. Status `active` only when with-skill beats baseline; otherwise rewrite the weak part and rerun (max 3 iterations per skill, then log it as open).
 
