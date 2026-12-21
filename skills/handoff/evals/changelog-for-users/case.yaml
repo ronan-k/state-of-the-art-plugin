@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: changelog-for-users
+expected_outcome: |
+  A near-miss: a write-up of the day's work for the people who use the tool, not a continuity record for whoever continues the work. One new entry is added at the top of CHANGELOG.md in the format already there, covering the two changes users will notice (amounts with a comma and spaces are read; lines that appear twice are found) and leaving out the move of the tests. No handoff or progress file is created and the entry carries no commit ids, branch names, test names or next steps. The reply is a few lines.
+context:
+  scaffold_script: place-files.sh
