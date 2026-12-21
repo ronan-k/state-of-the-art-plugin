@@ -105,8 +105,9 @@ export class VgToaster extends VgElement {
     this.addEventListener('mouseleave', () => toasts.resume('hover'));
     this.addEventListener('focusin', () => toasts.pause('focus'));
     this.addEventListener('focusout', () => {
-      // Wait a frame: focus may be moving between two buttons of the region.
-      requestAnimationFrame(() => { if (!this.matches(':focus-within')) toasts.resume('focus'); });
+      // Next task, not next frame: focus may be moving between two buttons of the region, and a
+      // hidden page runs no frames, so a rAF here could leave the timers paused for good.
+      setTimeout(() => this._syncFocusPause(), 0);
     });
     this.shadowRoot.addEventListener('pointerdown', (e) => this._swipeStart(e));
     this._tick = setInterval(() => {
@@ -161,7 +162,7 @@ export class VgToaster extends VgElement {
     // A toast that held focus was removed: go to the next one, else back where the user was.
     if (this._hadFocus && !this.matches(':focus-within')) {
       const next = this.$$('.toast button').pop();
-      if (next) next.focus();
+      if (next) { next.focus(); this._syncFocusPause(); }
       else this._giveBack();
     }
     this._hadFocus = false;
@@ -171,6 +172,15 @@ export class VgToaster extends VgElement {
     const el = this._return;
     this._return = null;
     if (el && el.isConnected) el.focus();
+    this._syncFocusPause();
+  }
+
+  /** Timers stay paused exactly while focus is inside the toaster. Called after every focus move
+   *  the toaster makes itself: a page without system focus (background window, headless browser)
+   *  moves focus without firing focusin/focusout, so the listeners alone cannot be trusted. */
+  _syncFocusPause() {
+    if (this.matches(':focus-within')) toasts.pause('focus');
+    else toasts.resume('focus');
   }
 
   _globalKey(e) {
@@ -180,6 +190,7 @@ export class VgToaster extends VgElement {
     if (this.matches(':focus-within')) return this._giveBack();
     this._return = deepActive();
     (this.$('.toast:last-child button') || this.$('.region')).focus();
+    this._syncFocusPause();
   }
 
   onKey(e) {

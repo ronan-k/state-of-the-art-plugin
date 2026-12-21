@@ -1,6 +1,6 @@
 <vg-example id="running" title="Filling in front of you" note="Each field fills in turn under a moving highlight with a caret, and says where its answer came from. The button stays inactive until the last field is filled." stage="phone" card>
   <vg-agent-fill id="af"
-    heading="A new teapot for order #4821"
+    heading="A new lamp for order #4821"
     lede="Check each line. Change anything you like."
     confirm-label="Looks right, send it"
     speed="28"></vg-agent-fill>
@@ -9,8 +9,8 @@
     fill.fields = [
       { name: 'name', label: 'Name', value: 'Camille Durand', source: 'From your account' },
       { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From order #4821' },
-      { name: 'item', label: 'Replace', value: 'Stoneware teapot, sand, 1 l', source: 'From order #4821' },
-      { name: 'what', label: 'What happened', type: 'textarea', value: 'The lid arrived cracked in two and the spout is chipped.', source: 'From your message at 09:12' },
+      { name: 'item', label: 'Replace', value: 'Desk lamp, brass', source: 'From order #4821' },
+      { name: 'what', label: 'What happened', type: 'textarea', value: 'The base arrived with a crack right across it.', source: 'From your message at 09:12' },
     ];
     fill.play();
   </script>
@@ -25,12 +25,12 @@ import { VgAgentFill } from "@/components/agent-ux/agent-fill";
 const fields = [
   { name: "name", label: "Name", value: customer.name, source: "From your account" },
   { name: "address", label: "Deliver to", value: order.address, source: `From order ${order.number}` },
-  { name: "item", label: "Replace", value: "Stoneware teapot, sand, 1 l", source: `From order ${order.number}` },
+  { name: "item", label: "Replace", value: "Desk lamp, brass", source: `From order ${order.number}` },
   { name: "what", label: "What happened", type: "textarea", value: summary, source: "From your message" },
 ];
 
 <VgAgentFill
-  heading={`A new teapot for order ${order.number}`}
+  heading={`A new lamp for order ${order.number}`}
   fields={fields}
   confirmLabel="Looks right, send it"
   autoplay
@@ -41,15 +41,15 @@ const fields = [
 
 <vg-example id="done" title="Filled and still" note="Without play(), or with reduced motion, the form is shown filled and still. Every field is a real input the customer can correct before sending." stage="phone">
   <vg-agent-fill id="af-done"
-    heading="A new teapot for order #4821"
+    heading="A new lamp for order #4821"
     lede="Check each line. Change anything you like."
     confirm-label="Looks right, send it"></vg-agent-fill>
   <script type="module">
     document.getElementById('af-done').fields = [
       { name: 'name', label: 'Name', value: 'Camille Durand', source: 'From your account' },
       { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From order #4821' },
-      { name: 'item', label: 'Replace', value: 'Stoneware teapot, sand, 1 l', source: 'From order #4821' },
-      { name: 'what', label: 'What happened', type: 'textarea', value: 'The lid arrived cracked in two and the spout is chipped.', source: 'From your message at 09:12' },
+      { name: 'item', label: 'Replace', value: 'Desk lamp, brass', source: 'From order #4821' },
+      { name: 'what', label: 'What happened', type: 'textarea', value: 'The base arrived with a crack right across it.', source: 'From your message at 09:12' },
     ];
   </script>
 </vg-example>
@@ -92,9 +92,9 @@ const fields = [
     lede="Your assistant wrote this from your messages and the delivery photos. Change anything that is not right."></vg-agent-fill>
   <script type="module">
     document.getElementById('af-long').fields = [
-      { name: 'name', label: 'Name on the parcel', value: 'Camille Durand-Lefèvre, c/o Atelier des Lilas', source: 'From your account' },
-      { name: 'what', label: 'What happened', type: 'textarea', value: 'The box was crushed on one corner when it arrived. Inside, the teapot lid was cracked in two, the spout was chipped and two of the six cups were broken. The packing paper was wet.', source: 'From your messages at 09:12 and 09:14, and the courier’s delivery photo' },
-      { name: 'claim', label: 'Amount claimed', value: '84,00 €', source: 'Price paid for the damaged items in order #4821' },
+      { name: 'name', label: 'Name on the parcel', value: 'Camille Durand, c/o Atelier des Lilas, second floor', source: 'From your account' },
+      { name: 'what', label: 'What happened', type: 'textarea', value: 'The box was crushed on one corner when it arrived. Inside, the base of the lamp was cracked right across, the shade was dented and the bulb was broken. The packing paper was wet.', source: 'From your messages at 09:12 and 09:14, and the courier’s delivery photo' },
+      { name: 'claim', label: 'Amount claimed', value: '84,00 €', source: 'Price paid for order #4821, delivery included' },
     ];
   </script>
 </vg-example>

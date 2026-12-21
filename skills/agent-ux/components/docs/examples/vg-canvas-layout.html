@@ -16,7 +16,7 @@
     const t = Date.now();
     document.querySelectorAll('#cl-o vg-message').forEach((m, i) => { m.at = String(t - (2 - i) * 60000); });
     document.getElementById('cl-o-list').items = [
-      { id: 'refund', label: 'Refund 84,00 € to Visa ··42', owner: 'agent', status: 'done', evidence: { label: 'Receipt #R-4821', href: '#receipt' } },
+      { id: 'refund', label: 'Refund 84,00 € to Visa ··4410', owner: 'agent', status: 'done', evidence: { label: 'Receipt #R-4821', href: '#receipt' } },
       { id: 'email', label: 'Send the confirmation email', owner: 'you', status: 'todo', note: 'waiting for your approval' },
       { id: 'carrier', label: 'File the damage claim with the carrier', owner: 'agent', status: 'blocked', note: 'needs a carrier portal login' },
       { id: 'close', label: 'Close ticket #9912', owner: 'you', status: 'todo' },
@@ -30,7 +30,7 @@
   <vg-canvas-layout id="cl-i" split="0.45" min-conversation="240" min-artifact="300" artifact-label="Email draft">
     <div slot="conversation" class="ex-stack">
       <vg-message role="user" author="You" text="Refund Camille Durand for order #4821 and draft the email." actions=""></vg-message>
-      <vg-message role="agent" author="Refund agent" text="Refund done: 84,00 € to Visa ··42. Open the draft when you want to read it." actions="copy"></vg-message>
+      <vg-message role="agent" author="Refund agent" text="Refund done: 84,00 € to Visa ··4410. Open the draft when you want to read it." actions="copy"></vg-message>
     </div>
     <vg-artifact slot="artifact" id="cl-i-art" heading="Reply to Camille Durand" kind="email" status="ready" agent="Refund agent" no-expand>
       <vg-email-draft id="cl-i-mail" agent="Refund agent" from="refunds@maison-lune.example"></vg-email-draft>
@@ -49,7 +49,7 @@
     layout.open = false;
     document.getElementById('cl-i-mail').draft = {
       to: ['Camille Durand <camille.durand@example.com>'], cc: [], subject: 'Your refund for order #4821',
-      body: 'Hello Camille,\n\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account within 5 working days.\n\nYou do not need to send the kettle back.\n\nBest regards,\nInès Morel, refund desk',
+      body: 'Hello Camille,\n\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account within 5 working days.\n\nYou do not need to send the lamp back.\n\nBest regards,\nInès Morel, refund desk',
       attachments: [],
     };
     layout.addEventListener('vg-pane-change', (e) => { ev.textContent = `vg-pane-change ${JSON.stringify(e.detail)}`; });
@@ -76,7 +76,7 @@
     const layout = document.getElementById('cl-s');
     const ev = document.getElementById('cl-s-ev');
     document.getElementById('cl-s-list').items = [
-      { id: 'refund', label: 'Refund 84,00 € to Visa ··42', owner: 'agent', status: 'done' },
+      { id: 'refund', label: 'Refund 84,00 € to Visa ··4410', owner: 'agent', status: 'done' },
       { id: 'email', label: 'Send the confirmation email', owner: 'you', status: 'todo' },
       { id: 'close', label: 'Close ticket #9912', owner: 'you', status: 'todo' },
     ];

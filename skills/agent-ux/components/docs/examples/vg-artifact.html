@@ -13,11 +13,11 @@
     const ev = document.getElementById('art-r-ev');
     const body = `Hello Camille,
 
-Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid.
+Thank you for the photos, and we are very sorry that your desk lamp arrived with a cracked base.
 
 We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account within 5 working days.
 
-You do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.
+You do not need to send the lamp back. If you would still like one, reply to this email and we will ship a replacement at no cost.
 
 Best regards,
 Inès Morel, refund desk`;
@@ -103,7 +103,7 @@ Inès Morel, refund desk`;
 
 <vg-example id="waiting" title="A costly action asks first" note="The main action changes an order and moves money, so its label ends with an ellipsis and the footer says what it will do. Pressing it only emits vg-artifact-action with needsApproval: true.">
   <vg-artifact id="art-c" heading="Changes to order #4821" kind="record" status="ready" agent="Refund agent" changed-by="Refund agent" no-expand
-    consequence="Apply writes these five fields to order #4821 and refunds 84,00 € to Visa ··42. Only Finance can reverse it.">
+    consequence="Apply writes these five fields to order #4821 and refunds 84,00 € to Visa ··4410. Only Finance can reverse it.">
     <vg-record-diff id="art-c-rec" mode="proposed" readonly heading="Order #4821" agent="Refund agent"></vg-record-diff>
   </vg-artifact>
   <div class="ex-bar" data-nocode>
@@ -115,7 +115,7 @@ Inès Morel, refund desk`;
     const ev = document.getElementById('art-c-ev');
     const rec = document.getElementById('art-c-rec');
     rec.before = { status: 'Delivered', refund: { amount: '0,00 €', method: '' }, returnRequired: true, internalNote: '' };
-    rec.after = { status: 'Refunded', refund: { amount: '84,00 €', method: 'Visa ··42' }, returnRequired: false, internalNote: 'Damaged in transit. Carrier report CD-2291.' };
+    rec.after = { status: 'Refunded', refund: { amount: '84,00 €', method: 'Visa ··4410' }, returnRequired: false, internalNote: 'Damaged in transit. Carrier report CD-2291.' };
     art.actions = [
       { id: 'apply', label: 'Apply to order', icon: 'check', tier: 'costly', primary: true },
       { id: 'copy', label: 'Copy', icon: 'copy', tier: 'read' },
@@ -164,12 +164,12 @@ Inès Morel, refund desk`;
       { key: 'total', label: 'Total', type: 'money', currency: 'EUR', sum: true },
     ];
     table.rows = [
-      { id: 1, order: '#4821', item: 'Lune kettle, 1.2 l', outcome: 'Refunded, damaged', total: 84 },
-      { id: 2, order: '#4410', item: 'Filter papers ×3', outcome: 'Delivered', total: 12.6 },
-      { id: 3, order: '#3987', item: 'Pour-over stand', outcome: 'Replaced, late delivery', total: 39 },
-      { id: 4, order: '#3502', item: 'Ceramic dripper', outcome: 'Delivered', total: 28 },
-      { id: 5, order: '#3311', item: 'Coffee scale', outcome: 'Returned, changed mind', total: 45 },
-      { id: 6, order: '#2960', item: 'Filter papers ×3', outcome: 'Delivered', total: 12.6 },
+      { id: 1, order: '#4821', item: 'Desk lamp, brass', outcome: 'Refunded, damaged', total: 84 },
+      { id: 2, order: '#4790', item: 'Replacement bulb, warm white (pack of 2)', outcome: 'Delivered', total: 12.5 },
+      { id: 3, order: '#4655', item: 'Linen lampshade, large', outcome: 'Delivered', total: 39 },
+      { id: 4, order: '#4410', item: 'Extension cable, 3 m', outcome: 'Delivered', total: 9.9 },
+      { id: 5, order: '#3987', item: 'Wall light, black', outcome: 'Replaced, late delivery', total: 39 },
+      { id: 6, order: '#3311', item: 'Table lamp, opal glass', outcome: 'Returned, changed mind', total: 45 },
     ];
   </script>
 </vg-example>

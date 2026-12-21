@@ -2,7 +2,7 @@
   <vg-inline-ask id="ia-i" agent="Refund agent" hint="">
     <div class="ex-panel">
         <p>We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.</p>
-        <p>You do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
+        <p>You do not need to send the lamp back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
         <p>Best regards,<br>Inès Morel, refund desk</p>
       <p>P.S. The refund receipt is attached, with the carrier's damage report number, CD-2291.</p>
     </div>
@@ -41,7 +41,7 @@
   <vg-inline-ask id="ia-d" agent="Refund agent" hint="">
     <div class="ex-panel">
         <p id="ia-d-p">We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.</p>
-        <p>You do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
+        <p>You do not need to send the lamp back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
         <p>Best regards,<br>Inès Morel, refund desk</p>
       <p>P.S. The refund receipt is attached, with the carrier's damage report number, CD-2291.</p>
     </div>
@@ -82,7 +82,7 @@
 <vg-example id="waiting" title="Waiting for the agent" note="Once asked, the bar quotes the selection and says what it is waiting for; Cancel stops waiting and emits vg-inline-cancel.">
   <vg-inline-ask id="ia-w" agent="Refund agent" hint="">
     <div class="ex-panel">
-        <p id="ia-w-p">You do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
+        <p id="ia-w-p">You do not need to send the lamp back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
         <p>Best regards,<br>Inès Morel, refund desk</p>
         <p>Order #4821 · Ticket #9912</p>
     </div>
@@ -99,7 +99,7 @@
     let timer;
     ask.addEventListener('vg-inline-ask', (e) => {
       clearTimeout(timer);
-      timer = setTimeout(() => ask.propose({ replacement: e.detail.text.replace('You do not need to send the kettle back.', 'Good news: there is no need to send the kettle back.') }), 8000);
+      timer = setTimeout(() => ask.propose({ replacement: e.detail.text.replace('You do not need to send the lamp back.', 'Good news: there is no need to send the lamp back.') }), 8000);
     });
     ask.addEventListener('vg-inline-cancel', (e) => { clearTimeout(timer); ev.textContent = `vg-inline-cancel ${JSON.stringify(e.detail)}`; });
     const start = () => {
@@ -124,7 +124,7 @@
   <vg-inline-ask id="ia-f" agent="Refund agent" hint="">
     <div class="ex-panel">
         <p id="ia-f-p">We have refunded the full 84,00 € for order #4821 to the Visa card you paid with.</p>
-        <p>You do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
+        <p>You do not need to send the lamp back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
         <p>Best regards,<br>Inès Morel, refund desk</p>
       <p>P.S. The refund receipt is attached, with the carrier's damage report number, CD-2291.</p>
     </div>

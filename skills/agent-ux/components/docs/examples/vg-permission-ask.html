@@ -1,8 +1,8 @@
 <vg-example id="waiting" title="Asking before a refund" note="Money moves only after a yes. One question says what happens, to whom, how much, and whether it can be taken back." stage="phone" card>
   <vg-permission-ask
-    heading="Refund your cracked teapot?"
-    amount="24.9"
-    what="We send the money back for the teapot in order #4821"
+    heading="Refund your cracked lamp?"
+    amount="84"
+    what="We send the money back for the lamp in order #4821, delivery included"
     to="Your Visa ending 4410"
     undo="Yes, for 30 minutes after you approve"
     approve-label="Yes, refund me"></vg-permission-ask>
@@ -10,9 +10,9 @@
 import { VgPermissionAsk } from "@/components/agent-ux/permission-ask";
 
 <VgPermissionAsk
-  heading="Refund your cracked teapot?"
-  amount={24.9}
-  what="We send the money back for the teapot in order #4821"
+  heading="Refund your cracked lamp?"
+  amount={84}
+  what="We send the money back for the lamp in order #4821, delivery included"
   to="Your Visa ending 4410"
   undo="Yes, for 30 minutes after you approve"
   approveLabel="Yes, refund me"
@@ -26,7 +26,7 @@ import { VgPermissionAsk } from "@/components/agent-ux/permission-ask";
 <vg-example id="final" title="Cannot be taken back" note="With final, the undo line becomes a caution with a lock instead of disappearing. No amount is set, so no big number is shown, and the reason line says why the assistant is asking." stage="phone">
   <vg-permission-ask
     heading="Send your photos to the carrier?"
-    what="We share your 2 photos of the cracked teapot to open a damage claim"
+    what="We share your 2 photos of the cracked lamp to open a damage claim"
     to="Colis Rapide, claims team"
     undo="No. Once sent, the carrier keeps a copy for its records"
     final
@@ -36,9 +36,9 @@ import { VgPermissionAsk } from "@/components/agent-ux/permission-ask";
 
 <vg-example id="interactive" title="Approve, change or decline" note="The bare part, without the phone. Approve and Not now are cancelable: the host sends the decision to its server, and the part changes its own status only if the event was not prevented." width="390">
   <vg-permission-ask id="pa"
-    heading="Refund your cracked teapot?"
-    amount="24.9"
-    what="We send the money back for the teapot in order #4821"
+    heading="Refund your cracked lamp?"
+    amount="84"
+    what="We send the money back for the lamp in order #4821, delivery included"
     to="Your Visa ending 4410"
     undo="Yes, for 30 minutes after you approve"
     approve-label="Yes, refund me"></vg-permission-ask>
@@ -68,9 +68,9 @@ import { VgPermissionAsk } from "@/components/agent-ux/permission-ask";
 
 <vg-example id="approved" title="Approved" note="After the yes the buttons give way to a calm confirmation that says what happens next. The receipt comes from the next screen, not from here." stage="phone">
   <vg-permission-ask
-    heading="Refund your cracked teapot?"
-    amount="24.9"
-    what="We send the money back for the teapot in order #4821"
+    heading="Refund your cracked lamp?"
+    amount="84"
+    what="We send the money back for the lamp in order #4821, delivery included"
     to="Your Visa ending 4410"
     undo="Yes, for 30 minutes after you approve"
     status="approved"></vg-permission-ask>
@@ -78,9 +78,9 @@ import { VgPermissionAsk } from "@/components/agent-ux/permission-ask";
 
 <vg-example id="declined" title="Not now" note="Declining is a normal outcome, not an error: nothing was done, and the customer can come back to it from their account." stage="phone">
   <vg-permission-ask
-    heading="Refund your cracked teapot?"
-    amount="24.9"
-    what="We send the money back for the teapot in order #4821"
+    heading="Refund your cracked lamp?"
+    amount="84"
+    what="We send the money back for the lamp in order #4821, delivery included"
     to="Your Visa ending 4410"
     undo="Yes, for 30 minutes after you approve"
     status="declined"></vg-permission-ask>
@@ -90,8 +90,8 @@ import { VgPermissionAsk } from "@/components/agent-ux/permission-ask";
   <vg-permission-ask
     heading="Refund the whole order, including the delivery fee and the gift wrapping you added at checkout?"
     amount="1249.5"
-    what="We send back the full price of order #4821: the stoneware teapot set, six cups, the serving tray, express delivery and gift wrapping"
-    to="Camille Durand-Lefèvre, Mastercard ending 0072, the card used for this order on 12 December"
+    what="We send back the full price of order #5170: the oak sideboard, two brass wall lights, six bulbs, express delivery and gift wrapping"
+    to="Camille Durand, Mastercard ending 0072, the card used for this order on 12 December"
     undo="Yes, for 30 minutes after you approve. After that, the bank has the money and only it can reverse the payment"
     reason="Your order is above 1 000 €, so a refund always needs your yes, even when the assistant is sure."></vg-permission-ask>
 </vg-example>

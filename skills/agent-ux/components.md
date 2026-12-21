@@ -2,7 +2,7 @@
 
 `SKILL.md` says what an agent screen owes the user. This file is about building one fast: a library of ready parts in `components/`, and a way of moving them so the user's words visibly become actions. The ideas also work without the library: sections 3 to 5 and the review loop in section 8 can be rebuilt in any stack, and [`components-motion.md`](components-motion.md) describes every motion in plain words.
 
-Status: reported. Built on 2026-12-18 and 19 by coding agents (Claude Fable 5.2 for the operator libraries, the docs and the refund-desk demo; Claude Opus 5.5 for the client screens, the animated scene, voice mode, the brands, moods and use cases, and the React registry). On 2026-12-21 it gained a library site in `docs/`, bug fixes, and a React registry tested in one stack. 531 tests pass with `node --test tests/`. Checked in Chrome only, no screen-reader pass. Looks were judged by fresh agents playing non-technical people scoring screenshots, not by real users.
+Status: reported. Built on 2026-12-18 and 19 by coding agents (Claude Fable 5.2 for the operator libraries, the docs and the refund-desk demo; Claude Opus 5.5 for the client screens, the animated scene, voice mode, the brands, moods and use cases, and the React registry). On 2026-12-21 it gained a library site in `docs/`, bug fixes, and a React registry tested in one stack. 534 tests pass with `node --test tests/`. Checked in Chrome only, no screen-reader pass. Looks were judged by fresh agents playing non-technical people scoring screenshots, not by real users.
 
 ## 1. Library or from scratch
 Reach for the library when:

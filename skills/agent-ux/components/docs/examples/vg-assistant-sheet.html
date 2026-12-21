@@ -4,12 +4,12 @@
   <script type="module">
     const sheet = document.getElementById('as');
     sheet.messages = [{ role: 'agent', text: 'Hi Camille. Anything wrong with order #4821?' }];
-    setTimeout(() => sheet.say('user', 'The teapot arrived with the lid cracked in two.'), 700);
+    setTimeout(() => sheet.say('user', 'The lamp arrived with a crack right across the base.'), 700);
     setTimeout(() => { sheet.state = 'thinking'; }, 1300);
     setTimeout(() => {
       sheet.state = 'idle';
-      sheet.say('agent', 'Sorry about that. The courier’s photo shows the box crushed on one corner. I can refund the teapot or send a new one.');
-      sheet.suggestions = ['Refund the 24,90 €', 'Send a new one', 'Talk to a person'];
+      sheet.say('agent', 'Sorry about that. The courier’s photo shows the box crushed on one corner. I can refund the lamp or send a new one.');
+      sheet.suggestions = ['Refund the 84,00 €', 'Send a new one', 'Talk to a person'];
     }, 2500);
   </script>
   <template data-react>
@@ -33,7 +33,7 @@ import { VgAssistantSheet } from "@/components/agent-ux/assistant-sheet";
   <script type="module">
     document.getElementById('as-t').messages = [
       { role: 'agent', text: 'Hi Camille. Anything wrong with order #4821?' },
-      { role: 'user', text: 'Where is the new teapot? It was meant to come today.' },
+      { role: 'user', text: 'Where is the new lamp? It was meant to come today.' },
     ];
   </script>
 </vg-example>
@@ -53,7 +53,7 @@ import { VgAssistantSheet } from "@/components/agent-ux/assistant-sheet";
   </div>
   <script type="module">
     const sheet = document.getElementById('as-i');
-    sheet.messages = [{ role: 'agent', text: 'Your new teapot left the warehouse this morning. Anything else?' }];
+    sheet.messages = [{ role: 'agent', text: 'Your new lamp left the warehouse this morning. Anything else?' }];
     sheet.suggestions = ['When will it arrive?', 'Change the address'];
     sheet.addEventListener('vg-send', (e) => {
       // Send e.detail.text to your agent; the sheet has already shown it.
@@ -71,7 +71,7 @@ import { VgAssistantSheet } from "@/components/agent-ux/assistant-sheet";
     sheet.addEventListener('vg-mic', (e) => { ev.textContent = `vg-mic ${JSON.stringify(e.detail)}`; });
     document.getElementById('as-i-reset').addEventListener('click', () => {
       sheet.state = 'idle';
-      sheet.messages = [{ role: 'agent', text: 'Your new teapot left the warehouse this morning. Anything else?' }];
+      sheet.messages = [{ role: 'agent', text: 'Your new lamp left the warehouse this morning. Anything else?' }];
       sheet.suggestions = ['When will it arrive?', 'Change the address'];
       ev.textContent = 'Tap a suggestion, type and press Enter, or press the mic.';
     });

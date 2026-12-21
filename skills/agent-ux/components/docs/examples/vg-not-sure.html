@@ -1,13 +1,13 @@
 <vg-example id="choosing" title="Two readings, one choice" note="When a request could mean more than one thing, the assistant quotes what it heard, says what it understood, and lets the customer pick instead of guessing." stage="phone" card>
   <vg-not-sure id="ns"
     heading="Which would help most?"
-    heard="The teapot came broken, can you sort the whole order out?"
-    understood="Your teapot arrived cracked. “The whole order” could mean one of these:"></vg-not-sure>
+    heard="The lamp came broken, can you sort the whole order out?"
+    understood="Your desk lamp arrived cracked. “The whole order” could mean one of these:"></vg-not-sure>
   <script type="module">
     document.getElementById('ns').options = [
-      { id: 'teapot', title: 'Send a new teapot', detail: 'Free, posted tomorrow', icon: 'refresh' },
-      { id: 'refund', title: 'Refund the teapot, 24,90 €', detail: 'Back on your card, keep the cups', icon: 'coin' },
-      { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'We collect everything on Tuesday', icon: 'box' },
+      { id: 'lamp', title: 'Send a new lamp', detail: 'Free, posted tomorrow', icon: 'refresh' },
+      { id: 'refund', title: 'Refund the lamp, 79,00 €', detail: 'Back on your card, the delivery fee stays', icon: 'coin' },
+      { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'Lamp and delivery, no need to send it back', icon: 'box' },
     ];
   </script>
   <template data-react>
@@ -16,7 +16,7 @@ import { VgNotSure } from "@/components/agent-ux/not-sure";
 <VgNotSure
   heading="Which would help most?"
   heard={lastMessage.text}
-  understood="Your teapot arrived cracked. “The whole order” could mean one of these:"
+  understood="Your desk lamp arrived cracked. “The whole order” could mean one of these:"
   options={readings}
   onChoose={(e) => agent.continueWith(e.detail.id)}
   onPerson={() => openHandoff()}
@@ -27,14 +27,14 @@ import { VgNotSure } from "@/components/agent-ux/not-sure";
 <vg-example id="chosen" title="Chosen" note="The chosen reading is pressed and ticked, so the customer sees what the assistant will act on." stage="phone">
   <vg-not-sure id="ns-chosen"
     heading="Which would help most?"
-    heard="The teapot came broken, can you sort the whole order out?"
-    understood="Your teapot arrived cracked. “The whole order” could mean one of these:"
+    heard="The lamp came broken, can you sort the whole order out?"
+    understood="Your desk lamp arrived cracked. “The whole order” could mean one of these:"
     chosen="refund"></vg-not-sure>
   <script type="module">
     document.getElementById('ns-chosen').options = [
-      { id: 'teapot', title: 'Send a new teapot', detail: 'Free, posted tomorrow', icon: 'refresh' },
-      { id: 'refund', title: 'Refund the teapot, 24,90 €', detail: 'Back on your card, keep the cups', icon: 'coin' },
-      { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'We collect everything on Tuesday', icon: 'box' },
+      { id: 'lamp', title: 'Send a new lamp', detail: 'Free, posted tomorrow', icon: 'refresh' },
+      { id: 'refund', title: 'Refund the lamp, 79,00 €', detail: 'Back on your card, the delivery fee stays', icon: 'coin' },
+      { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'Lamp and delivery, no need to send it back', icon: 'box' },
     ];
   </script>
 </vg-example>

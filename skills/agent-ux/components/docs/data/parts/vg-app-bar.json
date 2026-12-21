@@ -28,8 +28,8 @@
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<vg-app-bar heading=\"Order #4821\" back action=\"Help\"></vg-app-bar>\n<vg-assistant-sheet id=\"ab-sheet\" heading=\"Your assistant\"></vg-assistant-sheet>\n<script type=\"module\">\n  const sheet = document.getElementById('ab-sheet');\n  sheet.messages = [{ role: 'agent', text: 'Your new teapot is with the carrier. It should arrive on Tuesday.' }];\n  sheet.suggestions = ['Change the address', 'Talk to a person'];\n</script>",
-   "code": "<vg-app-bar heading=\"Order #4821\" back action=\"Help\"></vg-app-bar>\n<vg-assistant-sheet id=\"ab-sheet\" heading=\"Your assistant\"></vg-assistant-sheet>\n<script type=\"module\">\n  const sheet = document.getElementById('ab-sheet');\n  sheet.messages = [{ role: 'agent', text: 'Your new teapot is with the carrier. It should arrive on Tuesday.' }];\n  sheet.suggestions = ['Change the address', 'Talk to a person'];\n</script>",
+   "body": "<vg-app-bar heading=\"Order #4821\" back action=\"Help\"></vg-app-bar>\n<vg-assistant-sheet id=\"ab-sheet\" heading=\"Your assistant\"></vg-assistant-sheet>\n<script type=\"module\">\n  const sheet = document.getElementById('ab-sheet');\n  sheet.messages = [{ role: 'agent', text: 'Your new lamp is with the carrier. It should arrive on Tuesday.' }];\n  sheet.suggestions = ['Change the address', 'Talk to a person'];\n</script>",
+   "code": "<vg-app-bar heading=\"Order #4821\" back action=\"Help\"></vg-app-bar>\n<vg-assistant-sheet id=\"ab-sheet\" heading=\"Your assistant\"></vg-assistant-sheet>\n<script type=\"module\">\n  const sheet = document.getElementById('ab-sheet');\n  sheet.messages = [{ role: 'agent', text: 'Your new lamp is with the carrier. It should arrive on Tuesday.' }];\n  sheet.suggestions = ['Change the address', 'Talk to a person'];\n</script>",
    "react": ""
   },
   {
@@ -41,8 +41,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<vg-app-bar heading=\"Replacement for the stoneware teapot in order #4821\" back action=\"Help\"></vg-app-bar>",
-   "code": "<vg-app-bar heading=\"Replacement for the stoneware teapot in order #4821\" back action=\"Help\"></vg-app-bar>",
+   "body": "<vg-app-bar heading=\"Replacement for the brass desk lamp in order #4821\" back action=\"Help\"></vg-app-bar>",
+   "code": "<vg-app-bar heading=\"Replacement for the brass desk lamp in order #4821\" back action=\"Help\"></vg-app-bar>",
    "react": ""
   }
  ],

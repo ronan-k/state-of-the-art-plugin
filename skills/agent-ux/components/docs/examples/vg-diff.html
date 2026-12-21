@@ -9,16 +9,16 @@
     const ev = document.getElementById('df-o-ev');
     const before = `Hello Camille,
 
-Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.
+Thank you for the photos, and we are very sorry that your desk lamp arrived with a cracked base after such a long wait for the delivery.
 
 We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.
 
-You do not need to send the kettle back.
+You do not need to send the lamp back.
 
 Best regards,
 The refund desk`;
     const after = before
-      .replace('Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.', 'Thank you for the photos. We are sorry your Lune kettle arrived with a cracked lid.')
+      .replace('Thank you for the photos, and we are very sorry that your desk lamp arrived with a cracked base after such a long wait for the delivery.', 'Thank you for the photos. We are sorry your desk lamp arrived with a cracked base.')
       .replace('in 5 days', 'within 5 working days')
       .replace('The refund desk', 'Inès Morel, refund desk');
     const reset = () => { diff.before = ''; diff.after = ''; diff.before = before; diff.after = after; ev.textContent = 'Accept or reject a change to see the event.'; };
@@ -75,8 +75,8 @@ notify:
   <vg-diff id="df-l" granularity="line" context="1" readonly></vg-diff>
   <script type="module">
     const diff = document.getElementById('df-l');
-    diff.before = 'order_id,customer,reason,amount\n4821,Camille Durand,damaged_item,84.00\n4410,Camille Durand,none,12.60\n3987,Camille Durand,late_delivery,39.00\n';
-    diff.after = 'order_id,customer,reason,amount,note\n4821,Camille Durand,damaged_item,84.00,"Carrier damage report CD-2291 attached; two photos from the customer show the crack along the hinge of the lid; no return requested"\n4410,Camille Durand,none,12.60,\n3987,Camille Durand,late_delivery,39.00,\n';
+    diff.before = 'order_id,customer,reason,amount\n4821,Camille Durand,damaged_item,84.00\n4410,Camille Durand,none,9.90\n3987,Camille Durand,late_delivery,39.00\n';
+    diff.after = 'order_id,customer,reason,amount,note\n4821,Camille Durand,damaged_item,84.00,"Carrier damage report CD-2291 attached; two photos from the customer show the crack right across the base; no return requested"\n4410,Camille Durand,none,9.90,\n3987,Camille Durand,late_delivery,39.00,\n';
   </script>
 </vg-example>
 
@@ -84,7 +84,7 @@ notify:
   <div class="ex-grid-2">
     <div>
       <p class="ex-label">Identical texts</p>
-      <vg-diff before="Refund 84,00 € to Visa ··42" after="Refund 84,00 € to Visa ··42"></vg-diff>
+      <vg-diff before="Refund 84,00 € to Visa ··4410" after="Refund 84,00 € to Visa ··4410"></vg-diff>
     </div>
     <div>
       <p class="ex-label">Nothing to compare yet</p>

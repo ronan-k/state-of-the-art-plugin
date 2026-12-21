@@ -4,7 +4,7 @@
       <vg-message id="ms-d-u" role="user" editable text="Refund order #4821 in full, then tell Camille."></vg-message>
       <vg-message id="ms-d-a" role="agent" author="Refund agent" branch="2" branches="3" feedback="good">
         <vg-reasoning duration-ms="6000" reasons='["Order #4821 was delivered 6 days ago, inside the 30-day window", "84,00 € is under the 100 € approval threshold"]'></vg-reasoning>
-        <vg-markdown>Refunded **84,00 €** to the Visa ending 6411. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.</vg-markdown>
+        <vg-markdown>Refunded **84,00 €** to the Visa ending 4410. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.</vg-markdown>
         <p slot="sources">From <a href="#order-4821">order #4821</a> and <a href="#policy">Refund policy, section 4</a></p>
       </vg-message>
     </div>
@@ -24,8 +24,8 @@
     agent.at = t - 60000;
     const versions = [
       'Refunded **84,00 €**. Email sent to Camille.',
-      'Refunded **84,00 €** to the Visa ending 6411. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.',
-      'Done:\n\n- 84,00 € refunded to the Visa ending 6411\n- Confirmation email sent to Camille Durand\n- Ticket #9912 closed as *Damaged item*',
+      'Refunded **84,00 €** to the Visa ending 4410. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.',
+      'Done:\n\n- 84,00 € refunded to the Visa ending 4410\n- Confirmation email sent to Camille Durand\n- Ticket #9912 closed as *Damaged item*',
     ];
     for (const name of ['vg-copy', 'vg-retry', 'vg-feedback', 'vg-branch-change', 'vg-message-edit']) {
       box.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail).slice(0, 120)}`; });
@@ -78,7 +78,7 @@ import { VgMessage } from "@/components/agent-ux/message";
     const md = m.querySelector('vg-markdown');
     const ev = document.getElementById('ms-s-ev');
     m.at = Date.now();
-    const text = 'The refund is **84,00 €** to the Visa ending 6411. Before I send it I am checking whether the carrier claim has to be opened first, because the policy asks for it on damaged items above 50 €.\n\n- Delivered 6 days ago, inside the 30-day window\n- Photo of the cracked base attached to ticket #9912\n- No earlier refund on this order\n\nOnce the claim reference is back I will ask for your approval.';
+    const text = 'The refund is **84,00 €** to the Visa ending 4410. Before I send it I am checking whether the carrier claim has to be opened first, because the policy asks for it on damaged items above 50 €.\n\n- Delivered 6 days ago, inside the 30-day window\n- Photo of the cracked base attached to ticket #9912\n- No earlier refund on this order\n\nOnce the claim reference is back I will ask for your approval.';
     let abort = null;
     async function play() {
       abort?.abort();
@@ -123,7 +123,7 @@ import { VgMessage } from "@/components/agent-ux/message";
       m.status = 'streaming';
       md.streaming = true;
       timer = setTimeout(() => {
-        md.text = 'I found order #4821 and refunded **84,00 €** to the Visa ending 6411.';
+        md.text = 'I found order #4821 and refunded **84,00 €** to the Visa ending 4410.';
         md.streaming = false;
         m.status = 'done';
       }, 1200);
@@ -148,7 +148,7 @@ import { VgMessage } from "@/components/agent-ux/message";
           Claim **DMG-2026-12-18-4821** is open with the carrier. What I sent:
 
           1. The photo of the cracked base from ticket #9912
-          2. The delivery scan from the Lyon hub, 12 December at 06:14, marked *damaged*
+          2. The delivery scan from the Lyon hub, 9 December at 06:14, marked *damaged*
           3. The declared value, 79,00 €, without the delivery fee
 
           The carrier answers within 10 working days. If they accept, the 79,00 € is credited to our account, not to Camille: her refund is already done and does not depend on the claim.

@@ -53,6 +53,8 @@ export async function run() {
   check('toaster: timers paused while focused', toasts.state.paused === true);
   key(document, 'F6');
   check('toaster: F6 again returns focus', list.contains(document.activeElement));
+  await wait(30);
+  check('toaster: timers run again once focus has left', toasts.state.paused === false);
   toaster.shadowRoot.querySelector('[data-click="act"]').click();
   await wait(50);
   check('undo: Undo puts the row back', list.children.length === 14 && toasts.state.visible.length === 0);

@@ -1,7 +1,7 @@
 // <vg-number> — a number that changes in front of the user: a budget spent, a counter.
 // The final value is plain text for assistive tech the moment it changes; the rolling digits
 // are a decoration (aria-hidden) laid over it and finish within 320 ms.
-import { VgElement, define, html, css } from '../core/element.js';
+import { VgElement, define, html, css, kitLocale } from '../core/element.js';
 import { spring, settle, PRESETS, stagger, lerp } from './spring.js';
 import { formatNumber, direction, rollPlan } from './_number.js';
 import { motionOff, tokenMs, tokenEasing, play } from './_util.js';
@@ -19,7 +19,7 @@ export class VgNumber extends VgElement {
     currency: { type: String, default: 'EUR' },
     /** Compact notation (1.2K) combined with any format */
     compact: { type: Boolean, default: false },
-    /** BCP 47 locale; empty follows the page */
+    /** BCP 47 locale; empty follows the kit locale: <html data-vg-locale>, else <html lang> */
     locale: String,
     /** Maximum fraction digits; empty uses the format's default */
     digits: { type: String, default: '' },
@@ -39,7 +39,7 @@ export class VgNumber extends VgElement {
   `;
 
   get _opts() {
-    return { format: this.format, currency: this.currency, compact: this.compact, locale: this.locale || document.documentElement.lang || undefined, digits: this.digits, minDigits: this.minDigits };
+    return { format: this.format, currency: this.currency, compact: this.compact, locale: this.locale || kitLocale(), digits: this.digits, minDigits: this.minDigits };
   }
 
   /** The formatted text assistive tech reads. */

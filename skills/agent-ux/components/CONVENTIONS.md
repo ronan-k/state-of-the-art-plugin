@@ -33,6 +33,7 @@ helper in `<lib>/_util.js` and say so in your report; do not edit `core/`, `toke
 7. **Icons**: `icon(name, size)` from `core/icons.js`. Never emoji, never an icon font. If you need a new glyph, draw it in your own `_icons.js` in the same style (16 grid, 1.5 stroke, currentColor).
 8. **Container queries**, not media queries, for a component's own responsiveness (`:host { container-type: inline-size }`). Every component must hold at 320px wide.
 9. **Content extremes**: long labels wrap or truncate with a title; zero items shows an empty line, never a blank box; 200 items stays usable.
+10. **Locale** for numbers, money and dates that follow the page: the part's own `locale` prop if it has one, else `kitLocale()` from core (`<html data-vg-locale>`, else `<html lang>`). Never read `document.documentElement.lang` directly. (genui's ledger amounts are pinned to `fr-FR` on purpose, see `genui/_util.js`.)
 
 ## Accessibility (non-negotiable)
 

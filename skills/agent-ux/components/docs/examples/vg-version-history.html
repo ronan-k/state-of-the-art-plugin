@@ -9,16 +9,16 @@
     const ev = document.getElementById('vh-o-ev');
     const body = `Hello Camille,
 
-Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.
+Thank you for the photos, and we are very sorry that your desk lamp arrived with a cracked base after such a long wait for the delivery.
 
 We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.
 
-You do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.
+You do not need to send the lamp back. If you would still like one, reply to this email and we will ship a replacement at no cost.
 
 Best regards,
 The refund desk`;
     const first = body.split('\n\n').slice(0, 3).join('\n\n');
-    const shorter = body.replace('Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.', 'Thank you for the photos. We are sorry your Lune kettle arrived with a cracked lid.');
+    const shorter = body.replace('Thank you for the photos, and we are very sorry that your desk lamp arrived with a cracked base after such a long wait for the delivery.', 'Thank you for the photos. We are sorry your desk lamp arrived with a cracked base.');
     const days = shorter.replace('in 5 days', 'within 5 working days');
     const reset = () => {
       const t = Date.now();
