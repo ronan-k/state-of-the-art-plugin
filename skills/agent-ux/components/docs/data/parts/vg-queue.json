@@ -1,0 +1,119 @@
+{
+ "tag": "vg-queue",
+ "name": "Message queue",
+ "d": "Messages the user sent while the agent was busy",
+ "lib": "agent",
+ "code": "AG·12",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "waiting",
+   "title": "Messages waiting",
+   "note": "What you typed while the agent was busy waits in order and stays editable: move, edit (Enter saves, Escape cancels), remove, or send one now, which interrupts the current step.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-queue id=\"q\" busy-with=\"matching the bank refunds\"></vg-queue>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"q-reset\">Refill the queue</button>\n  <p class=\"ex-ev\" id=\"q-ev\">Reorder, edit, remove or send one.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('q');\n  const ev = document.getElementById('q-ev');\n  const fresh = () => [\n    { id: 'm1', text: 'When you get to Bastien Leroy, do not refund to the expired card. Ask him for an IBAN first.' },\n    { id: 'm2', text: 'Also check whether order #4907 was paid with a gift card.' },\n    { id: 'm3', text: 'Skip the weekly report today, I will do it myself.' },\n  ];\n  el.items = fresh();\n  el.addEventListener('vg-queue-change', (e) => { ev.textContent = `vg-queue-change { reason: \"${e.detail.reason}\", items: [${e.detail.items.map((m) => m.id).join(', ')}] }`; });\n  el.addEventListener('vg-queue-send-now', (e) => { ev.textContent = `vg-queue-send-now { id: \"${e.detail.id}\" }`; });\n  document.getElementById('q-reset').addEventListener('click', () => { el.items = fresh(); ev.textContent = 'Reorder, edit, remove or send one.'; });\n</script>",
+   "code": "<vg-queue id=\"q\" busy-with=\"matching the bank refunds\"></vg-queue>\n\n<script type=\"module\">\n  const el = document.getElementById('q');\n  const ev = document.getElementById('q-ev');\n  const fresh = () => [\n    { id: 'm1', text: 'When you get to Bastien Leroy, do not refund to the expired card. Ask him for an IBAN first.' },\n    { id: 'm2', text: 'Also check whether order #4907 was paid with a gift card.' },\n    { id: 'm3', text: 'Skip the weekly report today, I will do it myself.' },\n  ];\n  el.items = fresh();\n  el.addEventListener('vg-queue-change', (e) => { ev.textContent = `vg-queue-change { reason: \"${e.detail.reason}\", items: [${e.detail.items.map((m) => m.id).join(', ')}] }`; });\n  el.addEventListener('vg-queue-send-now', (e) => { ev.textContent = `vg-queue-send-now { id: \"${e.detail.id}\" }`; });\n  document.getElementById('q-reset').addEventListener('click', () => { el.items = fresh(); ev.textContent = 'Reorder, edit, remove or send one.'; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long messages",
+   "note": "Long messages wrap in full: a queued instruction is never cut, because what it says decides what the agent does next.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-queue id=\"q\" busy-with=\"triaging 38 new tickets from the weekend\"></vg-queue>\n<script type=\"module\">\n  document.getElementById('q').items = [\n    { id: 'l1', text: 'For every ticket that mentions the Lyon hub between 14 and 18 December, tag it “Carrier delay, December” and do not promise a refund until the carrier confirms the delay for that parcel. If the customer already asked twice, move it to the Returns queue and assign it to Inès Roche instead.' },\n    { id: 'l2', text: 'Tomás Reyes wrote in Spanish: reply in Spanish.' },\n    { id: 'l3', text: 'Ignore ticket #9962, it is a test from the Wholesale team.' },\n    { id: 'l4', text: 'When you are done, give me the count of late parcels per carrier.' },\n  ];\n</script>",
+   "code": "<vg-queue id=\"q\" busy-with=\"triaging 38 new tickets from the weekend\"></vg-queue>\n<script type=\"module\">\n  document.getElementById('q').items = [\n    { id: 'l1', text: 'For every ticket that mentions the Lyon hub between 14 and 18 December, tag it “Carrier delay, December” and do not promise a refund until the carrier confirms the delay for that parcel. If the customer already asked twice, move it to the Returns queue and assign it to Inès Roche instead.' },\n    { id: 'l2', text: 'Tomás Reyes wrote in Spanish: reply in Spanish.' },\n    { id: 'l3', text: 'Ignore ticket #9962, it is a test from the Wholesale team.' },\n    { id: 'l4', text: 'When you are done, give me the count of late parcels per carrier.' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing queued",
+   "note": "With no message waiting the queue says so in one line.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-queue busy-with=\"matching the bank refunds\"></vg-queue>",
+   "code": "<vg-queue busy-with=\"matching the bank refunds\"></vg-queue>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "waiting",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "agent/queue.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "items",
+   "attr": "items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, text }] in sending order"
+  },
+  {
+   "name": "busyWith",
+   "attr": "busy-with",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the agent is busy with, shown in the heading: \"checking order #4821\""
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-queue-change",
+   "cancelable": true
+  },
+  {
+   "name": "vg-queue-send-now",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-after.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>items</code></td><td>array</td><td><code>[{ id, text }]</code> in sending order</td></tr><tr><td><code>busy-with</code></td><td>string</td><td>Shown in the heading: &quot;matching the bank refunds&quot;</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-queue-change</code></td><td><code>{ items, reason: 'move'|'edit'|'remove'|'send-now', id, from?, to? }</code></td><td>Cancelable for move, edit and remove</td></tr><tr><td><code>vg-queue-send-now</code></td><td><code>{ id, text }</code></td><td>Cancelable. The item leaves the queue when accepted.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: every control is a button. Move up and down keep focus on the moved item. In the edit field Enter saves, Shift + Enter adds a line, Escape cancels. Saving an empty message removes it. After a removal focus goes to the neighbour.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_after-util.js",
+  "agent/_tiers.js",
+  "agent/queue.js",
+  "core/element.js",
+  "core/icons.js"
+ ],
+ "install": null,
+ "usedBy": [
+  "vg-prompt-input"
+ ],
+ "usedIn": [],
+ "prev": "vg-plan",
+ "next": "vg-rationale"
+}

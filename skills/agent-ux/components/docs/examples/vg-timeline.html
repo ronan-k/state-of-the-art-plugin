@@ -1,0 +1,125 @@
+<vg-example id="waiting" title="Something waits for you" note="What waits for you is said before any receipt, and the green all-clear never shows while it does. Below it, the receipts of the last stretch of work, newest first, with Undo while it lasts." card>
+  <vg-timeline id="tl" label="Order #4821"></vg-timeline>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="tl-reset">Reset</button>
+    <p class="ex-ev" id="tl-ev">Undo the label to see the event.</p>
+  </div>
+  <script type="module">
+    const min = 60_000;
+    const el = document.getElementById('tl');
+    const ev = document.getElementById('tl-ev');
+    const reset = () => {
+      const now = Date.now();
+      el.pending = [{ kind: 'approval', label: 'Email the refund confirmation to Camille Durand' }];
+      el.receipts = [
+        { id: 'r2', action: 'Labelled ticket as “Damaged item”', target: 'Ticket #9912', tier: 'write', status: 'done', at: now - 8 * min, agent: 'Refund agent', undoUntil: now + 22 * min },
+        { id: 'r3', action: 'Refunded order #4821', target: 'Camille Durand · 84,00 €', tier: 'costly', status: 'done', at: now - 6 * min, agent: 'Refund agent', noUndoReason: 'Refunds can be reversed by Finance only' },
+        { id: 'r4', action: 'Drafting the confirmation email', target: 'camille.durand@example.com', tier: 'write', status: 'running', at: now - 1 * min, agent: 'Refund agent' },
+      ];
+      ev.textContent = 'Undo the label to see the event.';
+    };
+    reset();
+    el.addEventListener('vg-undo', (e) => { ev.textContent = `vg-undo { id: "${e.detail.id}", action: "${e.detail.action}" }`; });
+    document.getElementById('tl-reset').addEventListener('click', reset);
+  </script>
+  <template data-react>
+import { VgTimeline } from "@/components/agent-ux/timeline";
+
+<VgTimeline
+  label="Order #4821"
+  receipts={receipts}
+  pending={[{ kind: "approval", label: "Email the refund confirmation to Camille Durand" }]}
+  since={lastSeenAt}
+  onUndo={(e) => api.undo(e.detail.id)}
+/>
+  </template>
+</vg-example>
+
+<vg-example id="overview" title="While you were away" note="Eleven receipts from two agents. The stretch since you left is ruled off, filters carry counts, and undoing a receipt updates them.">
+  <vg-timeline id="tl" label="Refund desk activity"></vg-timeline>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="tl-reset">Reset</button>
+    <p class="ex-ev" id="tl-ev">Undo a receipt or press a filter.</p>
+  </div>
+  <script type="module">
+    const min = 60_000;
+    const el = document.getElementById('tl');
+    const ev = document.getElementById('tl-ev');
+    const reset = () => {
+      const now = Date.now();
+      el.since = String(now - 100 * min);
+      el.pending = [
+        { kind: 'approval', label: 'Refund 212,50 € to Bastien Leroy by bank transfer' },
+        { kind: 'question', label: 'Nadia Benali: replacement or refund?' },
+      ];
+      el.receipts = [
+        { id: 'r1', action: 'Read order history', target: 'Camille Durand · 12 orders', tier: 'read', status: 'done', at: now - 205 * min, agent: 'Refund agent' },
+        { id: 'r2', action: 'Labelled ticket as “Damaged item”', target: 'Ticket #9912', tier: 'write', status: 'done', at: now - 203 * min, agent: 'Refund agent', href: '#ticket-9912' },
+        { id: 'r3', action: 'Drafted reply to Camille Durand', target: 'Ticket #9912', tier: 'write', status: 'undone', at: now - 201 * min, agent: 'Refund agent' },
+        { id: 'r4', action: 'Refunded order #4821', target: 'Camille Durand · 84,00 €', tier: 'costly', status: 'done', at: now - 96 * min, agent: 'Refund agent', href: '#order-4821', noUndoReason: 'Refunds can be reversed by Finance only', edited: 'amount: 96,00 € → 84,00 €' },
+        { id: 'r5', action: 'Emailed refund confirmation to Camille Durand', target: 'camille.durand@example.com', tier: 'costly', status: 'done', at: now - 95 * min, agent: 'Refund agent', noUndoReason: 'Sent emails cannot be recalled' },
+        { id: 'r6', action: 'Checked carrier tracking', target: 'Parcel 6C1 5490 221 · Colissimo', tier: 'read', status: 'done', at: now - 71 * min, agent: 'Refund agent' },
+        { id: 'r7', action: 'Refunded order #4907', attempted: 'Refund order #4907: refused, the card has expired', target: 'Bastien Leroy · 212,50 €', tier: 'costly', status: 'failed', at: now - 64 * min, agent: 'Refund agent', href: '#order-4907' },
+        { id: 'r8', action: 'Reassigned ticket to Returns queue', target: 'Ticket #9931', tier: 'write', status: 'done', at: now - 40 * min, agent: 'Triage agent', undoUntil: now + 50 * min },
+        { id: 'r9', action: 'Added internal note: “Parcel returned to sender”', target: 'Ticket #9931', tier: 'write', status: 'done', at: now - 39 * min, agent: 'Triage agent', undoUntil: now + 4 * min },
+        { id: 'r10', action: 'Closed 3 duplicate tickets', target: '#9940, #9941, #9944', tier: 'write', status: 'done', at: now - 12 * min, agent: 'Triage agent', undoUntil: now + 120 * min },
+        { id: 'r11', action: 'Matching 14 bank refunds to orders', target: 'Stripe payout of 17 December', tier: 'read', status: 'running', at: now - 2 * min, agent: 'Refund agent' },
+      ];
+      ev.textContent = 'Undo a receipt or press a filter.';
+    };
+    reset();
+    el.addEventListener('vg-undo', (e) => { ev.textContent = `vg-undo { id: "${e.detail.id}", action: "${e.detail.action}" }`; });
+    el.addEventListener('vg-open', (e) => { e.preventDefault(); ev.textContent = `vg-open { href: "${e.detail.href}" }`; });
+    el.addEventListener('vg-timeline-filter', (e) => { ev.textContent = `vg-timeline-filter ${JSON.stringify(e.detail)}`; });
+    document.getElementById('tl-reset').addEventListener('click', reset);
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Nothing needs you" note="Three receipts, nothing failed, running or waiting: the summary says so in one green line, and a single stretch of activity gets no heading.">
+  <vg-timeline id="tl" label="Order #4821"></vg-timeline>
+  <script type="module">
+    const now = Date.now(), min = 60_000;
+    document.getElementById('tl').receipts = [
+      { id: 'c1', action: 'Labelled ticket as “Damaged item”', target: 'Ticket #9912 · Camille Durand', tier: 'write', status: 'done', at: now - 9 * min, agent: 'Refund agent', undoUntil: now + 10 * min },
+      { id: 'c2', action: 'Refunded order #4821', target: 'Camille Durand · 84,00 €', tier: 'costly', status: 'done', at: now - 7 * min, agent: 'Refund agent', noUndoReason: 'Refunds can be reversed by Finance only' },
+      { id: 'c3', action: 'Emailed refund confirmation', target: 'camille.durand@example.com', tier: 'costly', status: 'done', at: now - 6 * min, agent: 'Refund agent', noUndoReason: 'Sent emails cannot be recalled' },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No actions yet" note="Before the agent has done anything the list explains what will appear in it. A plan that waits is still said first.">
+  <div class="ex-grid-2">
+    <vg-timeline label="Returns agent activity"></vg-timeline>
+    <vg-timeline id="tl" label="Order #4830"></vg-timeline>
+  </div>
+  <script type="module">
+    document.getElementById('tl').pending = [{ kind: 'plan', label: 'Refund 46,00 € to Hugo Marchand for order #4830, 4 steps' }];
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Two hundred receipts" note="A week of work from two agents: grouped by stretch of activity, 20 rendered at first, and Show more adds the next 20 and moves focus to the first one it added.">
+  <vg-timeline id="tl" label="Last 7 days" chunk="20"></vg-timeline>
+  <script type="module">
+    const now = Date.now(), min = 60_000;
+    const acts = [
+      ['Read order history', 'Read order history', 'read'],
+      ['Checked carrier tracking', 'Check carrier tracking', 'read'],
+      ['Labelled ticket', 'Label ticket', 'write'],
+      ['Drafted reply', 'Draft reply', 'write'],
+      ['Reassigned ticket to Returns queue', 'Reassign ticket to Returns queue', 'write'],
+      ['Refunded order', 'Refund order', 'costly'],
+      ['Emailed refund confirmation', 'Email refund confirmation', 'costly'],
+      ['Read refund policy', 'Read refund policy', 'read'],
+    ];
+    const people = ['Camille Durand', 'Bastien Leroy', 'Nadia Benali', 'Hugo Marchand', 'Sofia Lindqvist', 'Tomás Reyes'];
+    const receipts = [];
+    for (let i = 0; i < 200; i++) {
+      const [action, attempted, tier] = acts[i % acts.length];
+      const status = i % 37 === 5 ? 'failed' : i % 23 === 7 ? 'undone' : 'done';
+      // Bursts of eight actions a few minutes apart, then a pause of a few hours.
+      const at = now - (Math.floor(i / 8) * 250 + (i % 8) * 4 + 30) * min;
+      receipts.push({ id: 'L' + i, action: `${action} #${4990 - i}`, attempted: `${attempted} #${4990 - i}`, target: people[i % people.length], tier, status, at, agent: i % 3 ? 'Refund agent' : 'Triage agent' });
+    }
+    document.getElementById('tl').receipts = receipts;
+  </script>
+</vg-example>

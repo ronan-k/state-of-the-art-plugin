@@ -1,5 +1,5 @@
 "use client";
-// <vg-plan> for React: Plan preview. UNTESTED in a React app (see registry/README.md).
+// <vg-plan> for React: Plan preview. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: agent/plan.js. Example:
 //   <VgPlan plan={plan} onDecide={(e) => start(e.detail.plan)} />
 import { VgHost, type VgHostProps, type VgEventHandler, type VgTier } from "./ux-react";

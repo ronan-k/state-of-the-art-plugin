@@ -1,0 +1,209 @@
+{
+ "tag": "vg-voice-bar",
+ "name": "Voice bar",
+ "d": "The control strip of a voice session",
+ "lib": "presence",
+ "code": "PR·05",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "call",
+   "title": "A call to the refund desk",
+   "note": "A simulated call: the customer speaks, the agent searches, answers, then stops and waits for approval. The presence store turns run and voice events into the bar's state and label; Mute, End and Type instead are live. The microphone is never opened.",
+   "stage": "pad",
+   "width": 720,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-voice-bar id=\"vb\" agent=\"Refund agent\" hint=\"Say what you need, for example “I was charged twice for order 4821”.\"></vg-voice-bar>\n  <vg-waveform id=\"vb-wave\" height=\"32\" label=\"Level of the current speaker\"></vg-waveform>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"vb-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"vb-ev\">The call plays by itself. Try Mute, End or Type instead.</p>\n</div>\n<script type=\"module\">\n  import { createPresenceStore } from '../presence/index.js';\n  const bar = document.getElementById('vb');\n  const wave = document.getElementById('vb-wave');\n  const store = createPresenceStore();\n  store.subscribe((p) => { bar.state = p.state; bar.label = p.label; bar.level = p.level; });\n  bar.startedAt = Date.now();\n\n  // A scripted call: in a real app these events come from your voice and run streams.\n  const script = [\n    { at: 300, ev: { type: 'voice.listening' }, who: 'You', say: 'I was charged twice for order 4821, can you refund the second charge?', dur: 3200 },\n    { at: 3700, ev: { type: 'run.started', goal: 'Refund the duplicate charge on order #4821' } },\n    { at: 4200, ev: { type: 'step.started', label: 'Search order history' } },\n    { at: 5600, ev: { type: 'voice.speaking' }, who: 'Refund agent', say: 'I found two charges of 84,00 € on order 4821. Shall I refund the second one to your Visa ending 4410?', dur: 4600 },\n    { at: 10400, ev: { type: 'approval.requested', approval: { title: 'Refund 84,00 € to Visa ending 4410' } } },\n  ];\n  let speech = null;\n  for (const cue of script) {\n    setTimeout(() => { store.dispatch(cue.ev); if (cue.say) speech = { ...cue, t0: performance.now() }; }, cue.at);\n  }\n  const envelope = (t) => Math.min(1, Math.abs(Math.sin(t * 0.011)) * (0.45 + 0.55 * Math.abs(Math.sin(t * 0.0027 + 1))) + 0.06);\n  setInterval(() => {\n    let level = 0;\n    if (speech) {\n      const k = (performance.now() - speech.t0) / speech.dur;\n      const words = speech.say.split(' ');\n      bar.speaker = speech.who;\n      bar.transcript = words.slice(0, Math.ceil(Math.min(1, k) * words.length)).join(' ');\n      if (k >= 1) speech = null;\n      else if (!(bar.muted && speech.who === 'You')) level = envelope(performance.now() - speech.t0);\n    }\n    store.dispatch({ type: 'voice.level', level });\n    if (store.presence.state === 'listening' || store.presence.state === 'speaking') wave.push(level);\n  }, 50);\n</script>\n<script type=\"module\" data-nocode>\n  const bar = document.getElementById('vb');\n  const ev = document.getElementById('vb-ev');\n  for (const name of ['vg-voice-mute', 'vg-voice-end', 'vg-voice-type']) {\n    bar.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail)}`; });\n  }\n  document.getElementById('vb-reset').addEventListener('click', () => location.reload());\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <vg-voice-bar id=\"vb\" agent=\"Refund agent\" hint=\"Say what you need, for example “I was charged twice for order 4821”.\"></vg-voice-bar>\n  <vg-waveform id=\"vb-wave\" height=\"32\" label=\"Level of the current speaker\"></vg-waveform>\n</div>\n\n<script type=\"module\">\n  import { createPresenceStore } from '../presence/index.js';\n  const bar = document.getElementById('vb');\n  const wave = document.getElementById('vb-wave');\n  const store = createPresenceStore();\n  store.subscribe((p) => { bar.state = p.state; bar.label = p.label; bar.level = p.level; });\n  bar.startedAt = Date.now();\n\n  // A scripted call: in a real app these events come from your voice and run streams.\n  const script = [\n    { at: 300, ev: { type: 'voice.listening' }, who: 'You', say: 'I was charged twice for order 4821, can you refund the second charge?', dur: 3200 },\n    { at: 3700, ev: { type: 'run.started', goal: 'Refund the duplicate charge on order #4821' } },\n    { at: 4200, ev: { type: 'step.started', label: 'Search order history' } },\n    { at: 5600, ev: { type: 'voice.speaking' }, who: 'Refund agent', say: 'I found two charges of 84,00 € on order 4821. Shall I refund the second one to your Visa ending 4410?', dur: 4600 },\n    { at: 10400, ev: { type: 'approval.requested', approval: { title: 'Refund 84,00 € to Visa ending 4410' } } },\n  ];\n  let speech = null;\n  for (const cue of script) {\n    setTimeout(() => { store.dispatch(cue.ev); if (cue.say) speech = { ...cue, t0: performance.now() }; }, cue.at);\n  }\n  const envelope = (t) => Math.min(1, Math.abs(Math.sin(t * 0.011)) * (0.45 + 0.55 * Math.abs(Math.sin(t * 0.0027 + 1))) + 0.06);\n  setInterval(() => {\n    let level = 0;\n    if (speech) {\n      const k = (performance.now() - speech.t0) / speech.dur;\n      const words = speech.say.split(' ');\n      bar.speaker = speech.who;\n      bar.transcript = words.slice(0, Math.ceil(Math.min(1, k) * words.length)).join(' ');\n      if (k >= 1) speech = null;\n      else if (!(bar.muted && speech.who === 'You')) level = envelope(performance.now() - speech.t0);\n    }\n    store.dispatch({ type: 'voice.level', level });\n    if (store.presence.state === 'listening' || store.presence.state === 'speaking') wave.push(level);\n  }, 50);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "waiting",
+   "title": "Waiting for an answer",
+   "note": "The agent asked a question and holds the floor open: the flag pose, the label in words, and the question kept as the transcript.",
+   "stage": "pad",
+   "width": 720,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-voice-bar id=\"vb-wait\" state=\"waiting\" label=\"Waiting for your approval\" agent=\"Refund agent\" speaker=\"Refund agent\" transcript=\"Shall I refund 84,00 € to your Visa ending 4410?\"></vg-voice-bar>\n<script type=\"module\">\n  document.getElementById('vb-wait').startedAt = Date.now() - 151_000;\n</script>",
+   "code": "<vg-voice-bar id=\"vb-wait\" state=\"waiting\" label=\"Waiting for your approval\" agent=\"Refund agent\" speaker=\"Refund agent\" transcript=\"Shall I refund 84,00 € to your Visa ending 4410?\"></vg-voice-bar>\n<script type=\"module\">\n  document.getElementById('vb-wait').startedAt = Date.now() - 151_000;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long transcript, muted",
+   "note": "A long transcript keeps its newest words and drops the start, on one line. Muted is said in words, not only by the icon.",
+   "stage": "pad",
+   "width": 720,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-voice-bar id=\"vb-long\" state=\"speaking\" level=\"0.5\" muted agent=\"Refund agent\" speaker=\"Refund agent\"\n  transcript=\"I checked the order history for Camille Durand and found order 4821 placed on 12 March with two identical card charges of 84,00 € three seconds apart, which is the pattern of a duplicate payment, so I have prepared a refund of the second charge to the Visa ending 4410.\"></vg-voice-bar>\n<script type=\"module\">\n  document.getElementById('vb-long').startedAt = Date.now() - 84_000;\n</script>",
+   "code": "<vg-voice-bar id=\"vb-long\" state=\"speaking\" level=\"0.5\" muted agent=\"Refund agent\" speaker=\"Refund agent\"\n  transcript=\"I checked the order history for Camille Durand and found order 4821 placed on 12 March with two identical card charges of 84,00 € three seconds apart, which is the pattern of a duplicate payment, so I have prepared a refund of the second charge to the Visa ending 4410.\"></vg-voice-bar>\n<script type=\"module\">\n  document.getElementById('vb-long').startedAt = Date.now() - 84_000;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "problem",
+   "title": "Microphone refused, call ended",
+   "note": "When the microphone is refused the bar says what happened and what to do, and typing stays one click away. An ended session stops the timer and disables the controls.",
+   "stage": "pad",
+   "width": 720,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-voice-bar problem=\"denied\" agent=\"Refund agent\"></vg-voice-bar>\n  <vg-voice-bar id=\"vb-ended\" ended agent=\"Refund agent\"></vg-voice-bar>\n</div>\n<script type=\"module\">\n  document.getElementById('vb-ended').startedAt = Date.now() - 222_000;\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <vg-voice-bar problem=\"denied\" agent=\"Refund agent\"></vg-voice-bar>\n  <vg-voice-bar id=\"vb-ended\" ended agent=\"Refund agent\"></vg-voice-bar>\n</div>\n<script type=\"module\">\n  document.getElementById('vb-ended').startedAt = Date.now() - 222_000;\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "call",
+  "width": 720,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "presence/voice-bar.js",
+ "module": "presence/index.js",
+ "props": [
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'listening'",
+   "reflect": true,
+   "doc": "Presence state of the agent: listening | thinking | speaking | acting | waiting | error | offline | idle"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is happening, in plain words. Defaults to the state's name."
+  },
+  {
+   "name": "level",
+   "attr": "level",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "0..1 level of whoever is talking (your microphone while listening, the agent while speaking)"
+  },
+  {
+   "name": "transcript",
+   "attr": "transcript",
+   "type": "String",
+   "reflect": false,
+   "doc": "Live partial transcript. Only its end is shown."
+  },
+  {
+   "name": "speaker",
+   "attr": "speaker",
+   "type": "String",
+   "reflect": false,
+   "doc": "Who the transcript line belongs to: \"You\", \"Refund agent\""
+  },
+  {
+   "name": "hint",
+   "attr": "hint",
+   "type": "String",
+   "reflect": false,
+   "doc": "Shown while there is no transcript yet"
+  },
+  {
+   "name": "startedAt",
+   "attr": "started-at",
+   "type": "Number",
+   "reflect": false,
+   "doc": "When the session started (ms since epoch). Empty hides the timer."
+  },
+  {
+   "name": "muted",
+   "attr": "muted",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "Microphone muted"
+  },
+  {
+   "name": "ended",
+   "attr": "ended",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "The session is over: timer stops, controls are disabled"
+  },
+  {
+   "name": "problem",
+   "attr": "problem",
+   "type": "String",
+   "default": "''",
+   "reflect": true,
+   "doc": "'' | denied | no-microphone | unsupported : shows the explanation instead of the session"
+  },
+  {
+   "name": "agent",
+   "attr": "agent",
+   "type": "String",
+   "reflect": false,
+   "doc": "Name of the agent, for the group label"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-voice-mute",
+   "cancelable": true
+  },
+  {
+   "name": "vg-voice-end",
+   "cancelable": true
+  },
+  {
+   "name": "vg-voice-type",
+   "cancelable": false
+  },
+  {
+   "name": "vg-voice-retry",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "presence/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>state</code></td><td>String</td><td><code>listening</code></td><td>Presence state of the agent</td></tr><tr><td><code>label</code></td><td>String</td><td>state name</td><td>What is happening, in plain words</td></tr><tr><td><code>level</code></td><td>Number 0..1</td><td><code>0</code></td><td>Level of whoever is talking</td></tr><tr><td><code>transcript</code></td><td>String</td><td></td><td>Live partial transcript; one line, the start is dropped so the newest words stay</td></tr><tr><td><code>speaker</code></td><td>String</td><td></td><td>Whose words they are: &quot;You&quot;, &quot;Refund agent&quot;</td></tr><tr><td><code>hint</code></td><td>String</td><td></td><td>Shown while there is no transcript</td></tr><tr><td><code>started-at</code></td><td>Number (ms)</td><td></td><td>Start of the session; empty hides the timer</td></tr><tr><td><code>muted</code></td><td>Boolean</td><td><code>false</code></td><td>Microphone muted</td></tr><tr><td><code>ended</code></td><td>Boolean</td><td><code>false</code></td><td>Session over: timer stops, controls disabled</td></tr><tr><td><code>problem</code></td><td>String</td><td></td><td><code>denied</code>, <code>no-microphone</code> or <code>unsupported</code>: shows the explanation and what to do</td></tr><tr><td><code>agent</code></td><td>String</td><td></td><td>Agent name for the group label</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-voice-mute</code></td><td><code>{ muted }</code></td><td>Cancelable. Applied only if not prevented</td></tr><tr><td><code>vg-voice-end</code></td><td><code>{ elapsedMs }</code></td><td>Cancelable. Sets <code>ended</code> if not prevented</td></tr><tr><td><code>vg-voice-type</code></td><td><code>{ transcript }</code></td><td>&quot;Type instead&quot; was chosen</td></tr><tr><td><code>vg-voice-retry</code></td><td><code>{ problem }</code></td><td>&quot;Try again&quot; in a problem state</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: Tab reaches Mute (a toggle with <code>aria-pressed</code>), End, Type instead; Enter or Space activates. The transcript is not a live region. The bar never calls <code>getUserMedia</code>.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "presence/_icons.js",
+  "presence/_poses.js",
+  "presence/_util.js",
+  "presence/presence.js",
+  "presence/state-machine.js",
+  "presence/voice-bar.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-status",
+ "next": "vg-waveform"
+}

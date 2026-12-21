@@ -1,0 +1,202 @@
+# Agent UX
+
+> 97 dependency-free Web Components (prefix `vg-`) for interfaces where an AI agent acts: a plan to approve, steps to watch, a stop that works, receipts with undo, and the customer's side on a phone. No build step, no package manager. React wrappers for 24 parts ship as a shadcn-format registry.
+
+Paths are relative to the kit's root folder. Page URLs are relative to `docs/`; serve the root with `python3 tools/serve.py 4173 .` and open `http://127.0.0.1:4173/docs/<url>`.
+
+## How to use a part
+
+- Load `tokens/tokens.css` once (and `motion/motion.css` for parts that move), then the part's file as a module: `<script type="module" src="agent/plan.js"></script>`. A library's `index.js` registers all of its parts.
+- Strings, numbers and booleans are attributes in kebab-case. Objects and arrays are JavaScript properties (`el.plan = {...}`) or a JSON attribute.
+- Parts report through bubbling `vg-*` CustomEvents with a `detail`. A cancelable event announces a change the host may refuse with `preventDefault()`.
+- A part never enforces anything. `vg-approval`, `vg-permission-ask` and `vg-plan` report a decision; the server must refuse a costly action that has no valid approval for exactly those arguments.
+- Never set colours, font sizes or durations on a part: brands and light/dark are tokens (`--vg-*`). Page-wide brand: `data-brand="bonk"` on `<html>` plus `themes/bonk.css`. One element: `themes/scoped.css` plus `data-vg-brand="bonk"`.
+- Sort every tool by how hard it is to take back: `read` shows a step and its sources, `write` leaves a receipt with Undo, `costly` needs an approved plan before it runs.
+
+## Where the facts are
+
+- `docs/data/index.json`: every part, library and block, machine readable.
+- `docs/data/parts/<tag>.json`: props (name, attribute, type, default, doc), events, slots, the reference text, runnable examples with their HTML and React code, the files to copy, the registry item.
+- `docs/frame.html?c=<tag>&ex=<example id>&brand=<id>&theme=light|dark`: one example alone on a page, to look at or screenshot.
+- `CONVENTIONS.md`: rules every part follows, shared data shapes (plan, step, receipt, approval), the run event stream. `DESIGN.md`: the look and its reasons.
+- `registry/README.md`: React wrappers; install with `npx shadcn@latest add https://agent-ux.example/registry/r/<item>.json` (the host is a placeholder until the registry is published).
+
+## Pages
+
+- [All parts](index.html): live gallery with search
+- [Blocks](blocks.html): 14 whole screens built from parts, with code
+- [Motion](choreography.html): eight brand choreographies and four moods of the kinetic scene
+- [Start](start.html): install, tokens, brands, React
+
+## Agent (`agent/`, 25 parts)
+
+The control surface of a run: plan, approval, steps, stop, then receipts, evidence and failure as a state.
+
+- [vg-approval](c.html?c=vg-approval): One costly action waiting for a yes. `agent/approval.js`; events `vg-approval-resolve`; React `VgApproval` (item `agent-ux-approval`)
+- [vg-autonomy](c.html?c=vg-autonomy): How much the agent may do, set per kind of task rather than by one global switch. `agent/autonomy.js`; events `vg-autonomy-change`
+- [vg-budget](c.html?c=vg-budget): Time and cost so far against the limit the user set. `agent/budget.js`; events `vg-budget-extend` `vg-run-stop`
+- [vg-checkpoint](c.html?c=vg-checkpoint): A restore point in a run. `agent/checkpoint.js`; events `vg-checkpoint-restore`
+- [vg-citation](c.html?c=vg-citation): Numbered marker inside a sentence. `agent/citation.js`; events `vg-citation-toggle`
+- [vg-clarify](c.html?c=vg-clarify): The agent is unsure and asks instead of guessing. `agent/clarify.js`; events `vg-clarify-answer` `vg-handoff`
+- [vg-context-meter](c.html?c=vg-context-meter): How full the context window is and with what. `agent/context-meter.js`; events `vg-context-compact`
+- [vg-evidence](c.html?c=vg-evidence): What a result rests on, laid out like a lab notebook. `agent/evidence.js`; events `vg-evidence-challenge` `vg-evidence-rerun`
+- [vg-failure](c.html?c=vg-failure): A failed run shown as a state, not an apology. `agent/failure.js`; React `VgFailure` (item `agent-ux-failure`)
+- [vg-handoff](c.html?c=vg-handoff): Passing a task to a person. `agent/handoff.js`; events `vg-handoff-context` `vg-handoff-request` `vg-handoff-cancel`
+- [vg-plan](c.html?c=vg-plan): What the agent intends to do, shown before it does anything. `agent/plan.js`; events `vg-plan-decide`; React `VgPlan` (item `agent-ux-plan`)
+- [vg-queue](c.html?c=vg-queue): Messages the user sent while the agent was busy. `agent/queue.js`; events `vg-queue-change` `vg-queue-send-now`
+- [vg-rationale](c.html?c=vg-rationale): One short reason, tied to what the user actually said. `agent/rationale.js`
+- [vg-receipt](c.html?c=vg-receipt): The proof an action leaves behind. `agent/receipt.js`; events `vg-undo` `vg-open`; React `VgReceipt` (item `agent-ux-receipt`)
+- [vg-run-controls](c.html?c=vg-run-controls): Stop, pause and resume, always within reach while the agent works. `agent/run-controls.js`; events `vg-run-pause` `vg-run-resume` `vg-run-stop`; React `VgRunControls` (item `agent-ux-run-controls`)
+- [vg-run-track](c.html?c=vg-run-track): A run drawn as a line with stations, like a railway line diagram. `agent/run-track.js`; events `vg-step-select`
+- [vg-scope](c.html?c=vg-scope): What the agent can reach, what it cannot, and what it remembers. `agent/scope.js`; events `vg-memory-edit` `vg-memory-forget`
+- [vg-source](c.html?c=vg-source): One source the agent read. `agent/source.js`; events `vg-source-open`
+- [vg-steps](c.html?c=vg-steps): The run as a vertical list in plan order, cut into honest sections. `agent/steps.js`; events `vg-step-toggle`
+- [vg-subagent](c.html?c=vg-subagent): A delegated sub-agent. `agent/subagent.js`; events `vg-subagent-toggle`
+- [vg-subagent-group](c.html?c=vg-subagent-group): Several sub-agents running in parallel under one summary line. `agent/subagent.js`
+- [vg-taskboard](c.html?c=vg-taskboard): Who is doing what, outside the transcript. `agent/taskboard.js`; events `vg-task-select`
+- [vg-timeline](c.html?c=vg-timeline): Every receipt in order, outside the chat. `agent/timeline.js`; events `vg-timeline-filter`; React `VgTimeline` (item `agent-ux-timeline`)
+- [vg-tool-call](c.html?c=vg-tool-call): One tool call, named in the user's words. `agent/tool-call.js`; events `vg-tool-call-toggle` `vg-copy`
+- [vg-trust-metrics](c.html?c=vg-trust-metrics): Is the agent earning its autonomy? Five measures as one instrument panel. `agent/trust-metrics.js`
+
+## Client (`client/`, 12 parts)
+
+The customer on the other side, on a phone: permission in plain words, a form filled in front of you, voice, a receipt.
+
+- [vg-agent-fill](c.html?c=vg-agent-fill): A form the assistant fills in front of the customer, every field still editable. `client/agent-fill.js`; events `vg-confirm`; React `VgAgentFill` (item `agent-ux-agent-fill`)
+- [vg-app-bar](c.html?c=vg-app-bar): The top of a client screen: back, the brand’s mark and name, one action. `client/app-bar.js`; events `vg-back` `vg-action`
+- [vg-assistant-sheet](c.html?c=vg-assistant-sheet): The in-app assistant as a bottom sheet, typed or spoken. `client/assistant-sheet.js`; events `vg-send` `vg-mic`; React `VgAssistantSheet` (item `agent-ux-assistant-sheet`)
+- [vg-case-tracker](c.html?c=vg-case-tracker): An order or case the assistant keeps up to date, the current step alive. `client/case-tracker.js`; React `VgCaseTracker` (item `agent-ux-case-tracker`)
+- [vg-customer-receipt](c.html?c=vg-customer-receipt): The confirmation the customer keeps: amount, what happened, when the money arrives. `client/customer-receipt.js`; events `vg-undo` `vg-share` `vg-save`; React `VgCustomerReceipt` (item `agent-ux-customer-receipt`)
+- [vg-did-for-you](c.html?c=vg-did-for-you): What your assistant did on your account, by day, with Undo while it lasts. `client/did-for-you.js`; events `vg-undo`; React `VgDidForYou` (item `agent-ux-did-for-you`)
+- [vg-human-handoff](c.html?c=vg-human-handoff): Handing over to a person who already knows the story. `client/human-handoff.js`; events `vg-stay` `vg-callback`; React `VgHumanHandoff` (item `agent-ux-human-handoff`)
+- [vg-not-sure](c.html?c=vg-not-sure): The assistant is not sure: what it understood, two or three choices, a person. `client/not-sure.js`; events `vg-choose` `vg-person`; React `VgNotSure` (item `agent-ux-not-sure`)
+- [vg-permission-ask](c.html?c=vg-permission-ask): A plain question before anything that costs or cannot be taken back. `client/permission-ask.js`; events `vg-change`; React `VgPermissionAsk` (item `agent-ux-permission-ask`)
+- [vg-phone](c.html?c=vg-phone): A device frame for client screens, with island, status bar and home bar. `client/phone.js`; React `VgPhone` (item `agent-ux-phone`)
+- [vg-voice-mode](c.html?c=vg-voice-mode): Full-screen voice: the live transcript, key words turning into actions. `client/voice-mode.js`; events `vg-mute` `vg-type` `vg-end`
+- [vg-waiting](c.html?c=vg-waiting): A friendly wait with steps the customer understands, never a bare spinner. `client/waiting.js`; React `VgWaiting` (item `agent-ux-waiting`)
+
+## Kinetic (`kinetic/`, 2 parts)
+
+Words become actions you can watch: key words fly to what they act on, costly ones wait at a gate, undo plays backward.
+
+- [vg-kinetic-scene](c.html?c=vg-kinetic-scene): Your words become actions you can watch, stop and take back. `kinetic/scene.js`; React `VgKineticScene` (item `agent-ux-kinetic-scene`)
+- [vg-kinetic-voice](c.html?c=vg-kinetic-voice): A spoken request on a phone: the transcript is the screen, key words become actions. `kinetic/voice.js`
+
+## Chat (`chat/`, 8 parts)
+
+Conversation as the input: Markdown that streams without snapping, a scroller that never fights the reader.
+
+- [vg-attachment](c.html?c=vg-attachment): A file as a chip. `chat/attachment.js`; events `vg-remove`
+- [vg-code-block](c.html?c=vg-code-block): Code with a language label, copy, optional line numbers and a wrap toggle. `chat/code-block.js`; events `vg-copy`
+- [vg-markdown](c.html?c=vg-markdown): Markdown that can be read while it is still being written. `chat/markdown.js`; events `vg-cite-open`
+- [vg-message](c.html?c=vg-message): One turn in a thread. `chat/message.js`; events `vg-copy` `vg-retry` `vg-feedback` `vg-branch-change` `vg-message-edit`; React `VgMessage` (item `agent-ux-message`)
+- [vg-prompt-input](c.html?c=vg-prompt-input): The composer, with attachments and a stop button. `chat/prompt-input.js`; events `vg-command` `vg-queue` `vg-submit` `vg-stop` `vg-queue-remove` `vg-attach` `vg-attachment-remove`; React `VgPromptInput` (item `agent-ux-prompt-input`)
+- [vg-reasoning](c.html?c=vg-reasoning): “Thought for 12 s”, collapsible. `chat/reasoning.js`; events `vg-toggle`
+- [vg-suggestions](c.html?c=vg-suggestions): Starter prompts or follow-ups, as a plain list of buttons. `chat/suggestions.js`; events `vg-suggest`
+- [vg-thread](c.html?c=vg-thread): The message scroller. `chat/thread.js`; events `vg-follow-change` `vg-earlier-change`; React `VgThread` (item `agent-ux-thread`)
+
+## GenUI (`genui/`, 7 parts)
+
+UI the agent describes, drawn with the kit’s own parts, over a run store and an event stream.
+
+- [vg-choice](c.html?c=vg-choice): Pick one option (radio) or several (checkbox) from a short list an agent offered. `genui/choice.js`; events `vg-choice-change`
+- [vg-data-table](c.html?c=vg-data-table): A compact table for what an agent found. `genui/data-table.js`; events `vg-table-sort` `vg-table-select`
+- [vg-form](c.html?c=vg-form): A short form an agent asked for, built from a list of fields. `genui/form.js`; events `vg-form-invalid` `vg-form-submit`
+- [vg-host-card](c.html?c=vg-host-card): The frame for a card shown inside someone else’s assistant. `genui/host-card.js`; events `vg-card-violation` `vg-card-action`
+- [vg-run-debug](c.html?c=vg-run-debug): A plain, complete view of a run state, for docs pages and debugging. `genui/run-debug.js`; events `vg-debug-command`
+- [vg-run-inspector](c.html?c=vg-run-inspector): A developer view of a run store. `genui/run-inspector.js`; events `vg-inspect`
+- [vg-surface](c.html?c=vg-surface): Draws UI an agent describes, with this kit’s own parts. `genui/surface.js`; events `vg-surface-invalid` `vg-surface-submit`
+
+## Canvas (`canvas/`, 9 parts)
+
+The work surface beside the conversation: artifacts, diffs, tracked suggestions, a draft to approve.
+
+- [vg-artifact](c.html?c=vg-artifact): The frame around one thing the agent produced, beside the conversation. `canvas/artifact.js`; events `vg-artifact-flush` `vg-artifact-edited` `vg-artifact-action` `vg-artifact-version` `vg-artifact-expand`
+- [vg-canvas-layout](c.html?c=vg-canvas-layout): The two-pane shell. `canvas/canvas-layout.js`; events `vg-split-change` `vg-pane-change`
+- [vg-checklist-artifact](c.html?c=vg-checklist-artifact): A task list the agent keeps up to date and the person can correct. `canvas/checklist-artifact.js`; events `vg-checklist-change` `vg-checklist-seen`
+- [vg-diff](c.html?c=vg-diff): Two texts, what changed between them, and a decision per change. `canvas/diff-view.js`; events `vg-diff-accept` `vg-diff-reject` `vg-diff-change`
+- [vg-email-draft](c.html?c=vg-email-draft): An email to approve before it goes: the classic costly artifact. `canvas/email-draft.js`
+- [vg-inline-ask](c.html?c=vg-inline-ask): Select text inside the slotted content and ask the agent about exactly that. `canvas/inline-ask.js`; events `vg-inline-ask` `vg-inline-accept` `vg-inline-reject` `vg-inline-cancel`
+- [vg-record-diff](c.html?c=vg-record-diff): Before and after of a structured record (a CRM contact, an order, a ticket). `canvas/record-diff.js`; events `vg-record-accept` `vg-record-revert` `vg-record-change`
+- [vg-suggest-doc](c.html?c=vg-suggest-doc): A document with the agent's proposed edits shown in place, like tracked changes. `canvas/suggest-doc.js`; events `vg-doc-change` `vg-suggestion-resolve`
+- [vg-version-history](c.html?c=vg-version-history): The versions of one artifact as a line with stations. `canvas/version-history.js`; events `vg-version-compare` `vg-version-select` `vg-version-restore` `vg-version-change`
+
+## Observe (`observe/`, 10 parts)
+
+After the fact and across runs: traces, cost, latency, evals, feedback, an audit log.
+
+- [vg-audit-log](c.html?c=vg-audit-log): The append-only record of consequential actions. `observe/audit-log.js`; events `vg-audit-filter` `vg-audit-open` `vg-audit-export`
+- [vg-autonomy-ledger](c.html?c=vg-autonomy-ledger): The audit trail of trust. `observe/autonomy-ledger.js`; events `vg-ledger-select`
+- [vg-compare](c.html?c=vg-compare): Two outputs for the same case, side by side, differences marked. `observe/compare.js`; events `vg-compare-verdict`
+- [vg-cost-chart](c.html?c=vg-cost-chart): Spend over time as stacked bars, against a budget. `observe/cost-chart.js`; events `vg-cost-view` `vg-cost-bucket`
+- [vg-eval-scorecard](c.html?c=vg-eval-scorecard): The result of an eval suite for one agent version. `observe/eval-scorecard.js`
+- [vg-feedback-inbox](c.html?c=vg-feedback-inbox): What people said about the agent's work, as a triage list. `observe/feedback-inbox.js`; events `vg-feedback-open` `vg-feedback-to-eval`
+- [vg-latency-chart](c.html?c=vg-latency-chart): How long things take. `observe/latency-chart.js`
+- [vg-run-table](c.html?c=vg-run-table): The past runs of an agent as a dense, sortable list. `observe/run-table.js`; events `vg-run-filter` `vg-run-select`
+- [vg-tool-health](c.html?c=vg-tool-health): One row per tool. `observe/tool-health.js`
+- [vg-trace](c.html?c=vg-trace): One run, dissected. `observe/trace.js`; events `vg-span-select`
+
+## Presence (`presence/`, 6 parts)
+
+How an agent with a face or a voice shows its state, driven by real events.
+
+- [vg-activity](c.html?c=vg-activity): What the agent is doing right now, in the user's words, instead of "Thinking…". `presence/activity.js`; events `vg-stop`
+- [vg-agent-badge](c.html?c=vg-agent-badge): The agent's identity wherever it works. `presence/agent-badge.js`; events `vg-badge-toggle`
+- [vg-presence](c.html?c=vg-presence): The agent's mark. `presence/presence.js`; React `VgPresence` (item `agent-ux-presence`)
+- [vg-status](c.html?c=vg-status): A small status indicator for an agent or a connection. `presence/status.js`
+- [vg-voice-bar](c.html?c=vg-voice-bar): The control strip of a voice session. `presence/voice-bar.js`; events `vg-voice-mute` `vg-voice-end` `vg-voice-type` `vg-voice-retry`
+- [vg-waveform](c.html?c=vg-waveform): The recent history of a voice level, as bars or as a trace. `presence/waveform.js`; events `vg-level`
+
+## States (`states/`, 10 parts)
+
+Everything a screen is besides the happy path: loading, empty, error, undo instead of “Are you sure?”.
+
+- [vg-async](c.html?c=vg-async): One region, every state it can be in. `states/async.js`; events `vg-async-settled` `vg-async-state`
+- [vg-banner](c.html?c=vg-banner): A condition that affects the whole page. `states/banner.js`; events `vg-offline` `vg-online` `vg-expired` `vg-action` `vg-stay` `vg-signin` `vg-dismiss`
+- [vg-confirm](c.html?c=vg-confirm): For the few actions that cannot be undone. `states/confirm.js`; events `vg-confirm` `vg-cancel`
+- [vg-empty](c.html?c=vg-empty): An empty state that says why it is empty and what to do next. `states/empty.js`; events `vg-action` `vg-secondary` `vg-clear-filters` `vg-remove-filter`; React `VgEmpty` (item `agent-ux-empty`)
+- [vg-error](c.html?c=vg-error): An error state. `states/error.js`; events `vg-retry` `vg-alt`; React `VgError` (item `agent-ux-error`)
+- [vg-inline-edit](c.html?c=vg-inline-edit): Edit one field in place with honest save feedback. `states/inline-edit.js`; events `vg-discard` `vg-save` `vg-saved` `vg-save-failed`
+- [vg-progress](c.html?c=vg-progress): How far along a process is, in words and numbers, never a lone spinner. `states/progress.js`
+- [vg-skeleton](c.html?c=vg-skeleton): A placeholder shaped like the content it replaces. `states/skeleton.js`; React `VgSkeleton` (item `agent-ux-skeleton`)
+- [vg-state-switcher](c.html?c=vg-state-switcher): A development aid. `states/state-switcher.js`; events `vg-force-state`
+- [vg-toaster](c.html?c=vg-toaster): Feedback that does not block: “Deleted. Undo” instead of “Are you sure?”. `states/toaster.js`
+
+## Motion (`motion/`, 7 parts)
+
+Small primitives where motion only ever marks a state change.
+
+- [vg-collapse](c.html?c=vg-collapse): Animated disclosure of content whose height is not known. `motion/collapse.js`; events `vg-toggle`
+- [vg-motion-lab](c.html?c=vg-motion-lab): A review tool for docs and development. `motion/motion-lab.js`; events `vg-curve-change`
+- [vg-number](c.html?c=vg-number): A number that changes in front of the user. `motion/number.js`
+- [vg-presence-list](c.html?c=vg-presence-list): Enter, exit and reorder for any list of elements (receipts, toasts, steps). `motion/presence-list.js`; events `vg-exited`
+- [vg-reveal](c.html?c=vg-reveal): A one-time enter for content that scrolls into view. `motion/reveal.js`; events `vg-reveal`
+- [vg-stream-text](c.html?c=vg-stream-text): Text that arrives in pieces. `motion/stream-text.js`; events `vg-settled`
+- [vg-swap](c.html?c=vg-swap): One small piece of UI that changes state in place. `motion/swap.js`
+
+## Themes (`themes/`, 1 parts)
+
+One kit, several characters: a brand pack changes colour, type, shape and how things move.
+
+- [vg-brand-switcher](c.html?c=vg-brand-switcher): Choose the brand the page wears. `themes/brand-switcher.js`
+
+## Blocks (whole screens)
+
+- [What it did](blocks.html#account-feed): Every action in plain sentences, grouped by day, with a receipt behind each one and Undo for as long as it still works. Source `docs/blocks/account-feed.html`; uses vg-app-bar, vg-did-for-you
+- [Agent fill](blocks.html#agent-fill): The assistant fills the replacement form in front of the customer, says where each answer came from, and waits for a yes. Source `docs/blocks/agent-fill.html`; uses vg-agent-fill, vg-app-bar
+- [Assistant](blocks.html#assistant): At 2 am the customer types what went wrong in their own words. The assistant answers with what it actually saw, then offers replies to tap. Source `docs/blocks/assistant.html`; uses vg-app-bar, vg-assistant-sheet
+- [Waiting](blocks.html#credit-wait): A wait with steps the customer understands. The last step is theirs: no credit is issued without their yes. Source `docs/blocks/credit-wait.html`; uses vg-app-bar, vg-waiting
+- [Delivery tracker](blocks.html#delivery-tracker): A replacement followed from the yes to the door, with the last real scan rather than a guess, and what happens if it is late. Source `docs/blocks/delivery-tracker.html`; uses vg-app-bar, vg-case-tracker
+- [Human handoff](blocks.html#handoff): Handing over to a person: who, how long, and everything they will already know, so nobody repeats themselves. Source `docs/blocks/handoff.html`; uses vg-app-bar, vg-human-handoff
+- [Kinetic scene](blocks.html#kinetic-scene): The whole story plays by itself: key words lift out of the sentence and fly to what they act on, the costly one waits at a gate for a held yes, a receipt lands, then Undo plays it backward. The scene takes its world and its choreography from the brand. Source `docs/blocks/kinetic-scene.html`; uses vg-kinetic-scene
+- [Voice mode, kinetic](blocks.html#kinetic-voice): The voice twin of the scene, full screen. Each word condenses out of the waveform as it is heard, key words fly into a stack of actions, and the costly one waits for a spoken or held yes before the receipt is read back. Source `docs/blocks/kinetic-voice.html`; uses vg-kinetic-voice
+- [Not sure](blocks.html#not-sure): When a request could mean more than one thing, the assistant says what it understood and lets the customer choose, or ask for a person. Source `docs/blocks/not-sure.html`; uses vg-app-bar, vg-not-sure
+- [Permission](blocks.html#permission): Money moves only after a yes. The question says what happens, to whom, how much, and whether it can be taken back. Source `docs/blocks/permission.html`; uses vg-app-bar, vg-permission-ask
+- [Receipt](blocks.html#receipt): What the customer keeps: the amount, a reference, an honest arrival estimate and how long Undo stays open. Source `docs/blocks/receipt.html`; uses vg-app-bar, vg-customer-receipt
+- [Refund desk](blocks.html#refund-desk): The operator side of a run on one screen: requests on the left, the run in the middle (track, steps, budget, what needs a yes), the conversation and the activity log on the right. Source `docs/blocks/refund-desk.html`; uses vg-budget, vg-run-controls, vg-run-track, vg-steps, vg-timeline, vg-prompt-input, vg-thread, vg-agent-badge, vg-toaster
+- [Repair tracker](blocks.html#repair-tracker): A repair tracked like a fitting: each station named, the current one alive, the last update and who it came from. Source `docs/blocks/repair-tracker.html`; uses vg-app-bar, vg-case-tracker
+- [Voice mode](blocks.html#voice): Spoken, not typed. Key words light up as they are understood, and each one turns into an action the customer can see; the refund waits for a yes. Source `docs/blocks/voice.html`; uses vg-voice-mode
+
+## Brands
+
+`base` (Base), `bonk` (Bonk), `orvelle` (Maison Orvelle), `segfault` (Segfault Cloud), `fern` (Hush & Fern), `overprint` (Overprint Club), `wobble` (Wobble), `atlas` (Atlas Air). Default: `base`.

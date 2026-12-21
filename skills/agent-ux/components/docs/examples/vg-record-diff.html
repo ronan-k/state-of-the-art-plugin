@@ -1,0 +1,80 @@
+<vg-example id="waiting" title="Proposed, field by field" note="Nothing is written until each field is accepted. Nested objects are flattened to readable labels; accept or reject one field, or all at once." card>
+  <vg-record-diff id="rd-p" mode="proposed" heading="Order #4821" agent="Refund agent"></vg-record-diff>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="rd-p-reset">Reset</button>
+    <p class="ex-ev" id="rd-p-ev">Accept or reject a field to see the event.</p>
+  </div>
+  <script type="module">
+    const rec = document.getElementById('rd-p');
+    const ev = document.getElementById('rd-p-ev');
+    const reset = () => {
+      rec.before = { status: 'Delivered', refund: { amount: '0,00 €', method: '' }, returnRequired: true, internalNote: '' };
+      rec.after = { status: 'Refunded', refund: { amount: '84,00 €', method: 'Visa ··42' }, returnRequired: false, internalNote: 'Damaged in transit. Carrier report CD-2291.' };
+      ev.textContent = 'Accept or reject a field to see the event.';
+    };
+    for (const name of ['vg-record-accept', 'vg-record-revert']) rec.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify({ paths: e.detail.paths, all: e.detail.all })}`; });
+    rec.addEventListener('vg-record-change', (e) => { ev.textContent += ` · vg-record-change ${JSON.stringify({ pending: e.detail.pending })}`; });
+    document.getElementById('rd-p-reset').addEventListener('click', reset);
+    reset();
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Applied, with a receipt" note="The agent already wrote: the receipt carries Undo for the whole write, and each field can be reverted on its own. Unchanged fields are folded; a long note falls back to a word diff." imports="../agent/receipt.js">
+  <div class="ex-stack">
+    <vg-receipt id="rd-a-rec" action="Updated contact after refund" target="Camille Durand · 7 fields" tier="write" agent="Refund agent"></vg-receipt>
+    <vg-record-diff id="rd-a" heading="Contact · Camille Durand" agent="Refund agent"></vg-record-diff>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="rd-a-reset">Reset</button>
+    <p class="ex-ev" id="rd-a-ev">Revert a field, or press Undo on the receipt.</p>
+  </div>
+  <script type="module">
+    const rec = document.getElementById('rd-a');
+    const receipt = document.getElementById('rd-a-rec');
+    const ev = document.getElementById('rd-a-ev');
+    const before = {
+      name: 'Camille Durand', email: 'camille.durand@example.com', phone: '+33 6 12 34 56 78', language: 'French', segment: 'Returning customer',
+      status: 'Open case', lifetimeValue: 135.6, ordersCount: 3, lastOrder: '#4821', owner: 'Inès Morel',
+      address: { street: '14 rue des Tanneurs', city: 'Lyon', postalCode: '69003', country: 'France' },
+      tags: ['coffee', 'newsletter'],
+      notes: 'Prefers email over phone.\nAsked in January for delivery to a pickup point.',
+    };
+    const after = {
+      ...before, status: 'Refunded', lifetimeValue: 51.6, tags: ['coffee', 'newsletter', 'damaged-item'],
+      notes: 'Prefers email over phone.\nAsked in January for delivery to a pickup point.\nKettle from order #4821 arrived cracked on 14 March; refunded 84,00 € in full, no return requested (carrier damage report CD-2291).',
+      lastRefund: { amount: '84,00 €', date: '2026-03-14' },
+    };
+    delete after.phone;
+    const reset = () => {
+      rec.before = null; rec.after = null;
+      rec.before = before; rec.after = after;
+      rec.labels = { lifetimeValue: 'Lifetime value (€)', lastOrder: 'Last order' };
+      receipt.status = 'done';
+      receipt.at = Date.now() - 30000;
+      receipt.undoUntil = Date.now() + 10 * 60000;
+      ev.textContent = 'Revert a field, or press Undo on the receipt.';
+    };
+    receipt.addEventListener('vg-undo', () => { rec.onRecordRejectAll(); ev.textContent = 'vg-undo: the receipt reverted every field'; });
+    rec.addEventListener('vg-record-revert', (e) => { ev.textContent = `vg-record-revert ${JSON.stringify({ paths: e.detail.paths, all: e.detail.all })}`; });
+    document.getElementById('rd-a-reset').addEventListener('click', reset);
+    reset();
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing changed, no record" note="A write that changed nothing says so; with no record yet the part shows a line, not an empty table.">
+  <div class="ex-grid-2">
+    <div>
+      <p class="ex-label">Nothing changed</p>
+      <vg-record-diff id="rd-e" heading="Ticket #9912" agent="Refund agent"></vg-record-diff>
+    </div>
+    <div>
+      <p class="ex-label">No record yet</p>
+      <vg-record-diff agent="Refund agent"></vg-record-diff>
+    </div>
+  </div>
+  <script type="module">
+    const rec = document.getElementById('rd-e');
+    rec.before = { subject: 'Kettle arrived cracked', priority: 'Normal', assignee: 'Inès Morel' };
+    rec.after = { subject: 'Kettle arrived cracked', priority: 'Normal', assignee: 'Inès Morel' };
+  </script>
+</vg-example>

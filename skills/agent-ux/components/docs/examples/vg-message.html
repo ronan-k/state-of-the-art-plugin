@@ -1,0 +1,177 @@
+<vg-example id="done" title="A finished answer" note="Agent text sits plain on the page, your turn is a quiet inset block. Rate, copy or step through the three versions: each action emits an event the host can refuse." card>
+  <div class="ex-stack-lg">
+    <div class="ex-stack-lg ex-medium" id="ms-d">
+      <vg-message id="ms-d-u" role="user" editable text="Refund order #4821 in full, then tell Camille."></vg-message>
+      <vg-message id="ms-d-a" role="agent" author="Refund agent" branch="2" branches="3" feedback="good">
+        <vg-reasoning duration-ms="6000" reasons='["Order #4821 was delivered 6 days ago, inside the 30-day window", "84,00 € is under the 100 € approval threshold"]'></vg-reasoning>
+        <vg-markdown>Refunded **84,00 €** to the Visa ending 6411. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.</vg-markdown>
+        <p slot="sources">From <a href="#order-4821">order #4821</a> and <a href="#policy">Refund policy, section 4</a></p>
+      </vg-message>
+    </div>
+    <div class="ex-bar" data-nocode data-nocard>
+      <button type="button" id="ms-d-reset">Reset</button>
+      <p class="ex-ev" id="ms-d-ev">Copy, rate, edit or change version to see the event.</p>
+    </div>
+  </div>
+  <script type="module">
+    const box = document.getElementById('ms-d');
+    const user = document.getElementById('ms-d-u');
+    const agent = document.getElementById('ms-d-a');
+    const md = agent.querySelector('vg-markdown');
+    const ev = document.getElementById('ms-d-ev');
+    const t = Date.now();
+    user.at = t - 90000;
+    agent.at = t - 60000;
+    const versions = [
+      'Refunded **84,00 €**. Email sent to Camille.',
+      'Refunded **84,00 €** to the Visa ending 6411. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.',
+      'Done:\n\n- 84,00 € refunded to the Visa ending 6411\n- Confirmation email sent to Camille Durand\n- Ticket #9912 closed as *Damaged item*',
+    ];
+    for (const name of ['vg-copy', 'vg-retry', 'vg-feedback', 'vg-branch-change', 'vg-message-edit']) {
+      box.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail).slice(0, 120)}`; });
+    }
+    agent.addEventListener('vg-branch-change', (e) => { md.text = versions[e.detail.branch - 1]; });
+    document.getElementById('ms-d-reset').addEventListener('click', () => {
+      agent.branch = 2;
+      agent.feedback = 'good';
+      md.text = versions[1];
+      user.text = 'Refund order #4821 in full, then tell Camille.';
+      user.edited = false;
+      ev.textContent = 'Copy, rate, edit or change version to see the event.';
+    });
+  </script>
+  <template data-react>
+import { VgMessage } from "@/components/agent-ux/message";
+
+<VgMessage
+  role="agent"
+  author="Refund agent"
+  at={reply.at}
+  status={reply.status}
+  text={reply.text}
+  branch={reply.version}
+  branches={reply.versions.length}
+  feedback={reply.rating}
+  onFeedback={(e) => rate(reply.id, e.detail.value)}
+  onBranchChange={(e) => showVersion(reply.id, e.detail.branch)}
+  onRetry={() => regenerate(reply.id)}
+/>
+  </template>
+</vg-example>
+
+<vg-example id="streaming" title="Streaming, then stopped" note="While text arrives there is a caret and no actions. Stop it: the words already written stay, and the turn says who stopped it.">
+  <div class="ex-stack-lg">
+    <div class="ex-medium">
+      <vg-message id="ms-s" role="agent" author="Refund agent" status="streaming">
+        <vg-markdown streaming></vg-markdown>
+      </vg-message>
+    </div>
+    <div class="ex-bar" data-nocode>
+      <button type="button" id="ms-s-stop">Stop</button>
+      <button type="button" id="ms-s-reset">Reset</button>
+      <p class="ex-ev" id="ms-s-ev">status: streaming</p>
+    </div>
+  </div>
+  <script type="module">
+    import { streamText } from '../chat/index.js';
+    const m = document.getElementById('ms-s');
+    const md = m.querySelector('vg-markdown');
+    const ev = document.getElementById('ms-s-ev');
+    m.at = Date.now();
+    const text = 'The refund is **84,00 €** to the Visa ending 6411. Before I send it I am checking whether the carrier claim has to be opened first, because the policy asks for it on damaged items above 50 €.\n\n- Delivered 6 days ago, inside the 30-day window\n- Photo of the cracked base attached to ticket #9912\n- No earlier refund on this order\n\nOnce the claim reference is back I will ask for your approval.';
+    let abort = null;
+    async function play() {
+      abort?.abort();
+      const mine = (abort = new AbortController());
+      m.status = 'streaming';
+      md.text = '';
+      md.streaming = true;
+      ev.textContent = 'status: streaming';
+      for await (const d of streamText(text, { chunk: [1, 3], interval: 40, signal: mine.signal })) md.append(d);
+      if (abort !== mine) return;
+      md.streaming = false;
+      m.text = md.text;
+      m.status = mine.signal.aborted ? 'stopped' : 'done';
+      ev.textContent = `status: ${m.status}`;
+    }
+    document.getElementById('ms-s-stop').addEventListener('click', () => abort?.abort());
+    document.getElementById('ms-s-reset').addEventListener('click', play);
+    play();
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="Failed, with Retry" note="A failed turn keeps the part that arrived, says what did not happen, and offers Retry. Here Retry succeeds after a second.">
+  <div class="ex-stack-lg">
+    <div class="ex-medium">
+      <vg-message id="ms-f" role="agent" author="Refund agent" status="failed" error="The orders service did not answer within 30 s. Nothing was refunded.">
+        <vg-markdown>I found order #4821 and started the refund</vg-markdown>
+      </vg-message>
+    </div>
+    <div class="ex-bar" data-nocode>
+      <button type="button" id="ms-f-reset">Reset</button>
+      <p class="ex-ev" id="ms-f-ev">Press Retry to see vg-retry.</p>
+    </div>
+  </div>
+  <script type="module">
+    const m = document.getElementById('ms-f');
+    const md = m.querySelector('vg-markdown');
+    const ev = document.getElementById('ms-f-ev');
+    m.at = Date.now() - 60000;
+    let timer = 0;
+    m.addEventListener('vg-retry', (e) => {
+      ev.textContent = `vg-retry ${JSON.stringify(e.detail)}`;
+      m.status = 'streaming';
+      md.streaming = true;
+      timer = setTimeout(() => {
+        md.text = 'I found order #4821 and refunded **84,00 €** to the Visa ending 6411.';
+        md.streaming = false;
+        m.status = 'done';
+      }, 1200);
+    });
+    document.getElementById('ms-f-reset').addEventListener('click', () => {
+      clearTimeout(timer);
+      md.streaming = false;
+      md.text = 'I found order #4821 and started the refund';
+      m.status = 'failed';
+      ev.textContent = 'Press Retry to see vg-retry.';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long turns and a system line" note="A long user turn wraps inside its inset, even an unbroken reference. Edit it: Cmd or Ctrl+Enter saves, Escape cancels. System lines are notes between turns, not messages.">
+  <div class="ex-stack-lg">
+    <div class="ex-stack-lg ex-medium" id="ms-l">
+      <vg-message id="ms-l-u" role="user" editable edited text="Also open the carrier claim for the cracked base, and attach the photo from the ticket. Use the long reference so that Finance can match it: DMG-2026-12-18-4821-ARC-FLOOR-LAMP-BRASS-LYON-HUB."></vg-message>
+      <vg-message id="ms-l-s" role="system" text="Ana Ruiz joined the conversation. Refunds above 100 € now need her approval."></vg-message>
+      <vg-message id="ms-l-a" role="agent" author="Refund agent" actions="copy feedback">
+        <vg-markdown>
+          Claim **DMG-2026-12-18-4821** is open with the carrier. What I sent:
+
+          1. The photo of the cracked base from ticket #9912
+          2. The delivery scan from the Lyon hub, 12 December at 06:14, marked *damaged*
+          3. The declared value, 79,00 €, without the delivery fee
+
+          The carrier answers within 10 working days. If they accept, the 79,00 € is credited to our account, not to Camille: her refund is already done and does not depend on the claim.
+        </vg-markdown>
+      </vg-message>
+    </div>
+    <div class="ex-bar" data-nocode>
+      <button type="button" id="ms-l-reset">Reset</button>
+      <p class="ex-ev" id="ms-l-ev">Edit the first message to see vg-message-edit.</p>
+    </div>
+  </div>
+  <script type="module">
+    const box = document.getElementById('ms-l');
+    const user = document.getElementById('ms-l-u');
+    const ev = document.getElementById('ms-l-ev');
+    const first = user.text;
+    const t = Date.now();
+    user.at = t - 180000;
+    document.getElementById('ms-l-s').at = t - 120000;
+    document.getElementById('ms-l-a').at = t - 60000;
+    for (const name of ['vg-copy', 'vg-feedback', 'vg-message-edit']) {
+      box.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail).slice(0, 120)}`; });
+    }
+    document.getElementById('ms-l-reset').addEventListener('click', () => { user.text = first; ev.textContent = 'Edit the first message to see vg-message-edit.'; });
+  </script>
+</vg-example>

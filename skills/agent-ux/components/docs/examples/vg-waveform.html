@@ -1,0 +1,57 @@
+<vg-example id="live" title="Live bars" note="The recent level history as bars, fed with push() about 20 times a second. Pause the source: it freezes, greys out and says Paused instead of decaying into a fake silence." card>
+  <vg-waveform id="wf" mode="bars" label="Customer’s voice"></vg-waveform>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="wf-pause" aria-pressed="false">Pause the source</button>
+    <button type="button" id="wf-reset">Reset</button>
+    <p class="ex-ev" id="wf-ev">Live: 20 samples a second.</p>
+  </div>
+  <script type="module">
+    const wave = document.getElementById('wf');
+    // A stand-in for real analyser levels; with a stream you already have, call wave.attach(stream).
+    const level = (t) => Math.min(1, Math.abs(Math.sin(t * 0.009)) * (0.4 + 0.6 * Math.abs(Math.sin(t * 0.0021 + 2))) * (Math.sin(t * 0.0019) > -0.55 ? 1 : 0.06) + 0.04);
+    let t = 0;
+    for (; t < 6000; t += 50) wave.push(level(t));
+    setInterval(() => { if (!wave.hasAttribute('data-paused')) { t += 50; wave.push(level(t)); } }, 50);
+  </script>
+  <script type="module" data-nocode>
+    const wave = document.getElementById('wf');
+    const pause = document.getElementById('wf-pause');
+    const ev = document.getElementById('wf-ev');
+    pause.addEventListener('click', () => {
+      const paused = wave.toggleAttribute('data-paused');
+      pause.setAttribute('aria-pressed', String(paused));
+      pause.textContent = paused ? 'Resume the source' : 'Pause the source';
+      ev.textContent = paused ? 'No samples: after 600 ms the display freezes and says Paused.' : 'Live: 20 samples a second.';
+    });
+    document.getElementById('wf-reset').addEventListener('click', () => {
+      wave.clear();
+      wave.removeAttribute('data-paused');
+      pause.setAttribute('aria-pressed', 'false');
+      pause.textContent = 'Pause the source';
+      ev.textContent = 'History cleared. Live: 20 samples a second.';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="trace" title="Trace" note="mode=&quot;trace&quot; draws the same history as one line, for places where bars would be too loud." width="560">
+  <vg-waveform id="wf-trace" mode="trace" label="Refund agent’s voice"></vg-waveform>
+  <script type="module">
+    const wave = document.getElementById('wf-trace');
+    const level = (t) => Math.min(1, Math.abs(Math.sin(t * 0.008)) * (0.35 + 0.65 * Math.abs(Math.sin(t * 0.0017 + 1))) + 0.04);
+    let t = 0;
+    for (; t < 6000; t += 50) wave.push(level(t));
+    setInterval(() => { t += 50; wave.push(level(t)); }, 50);
+  </script>
+</vg-example>
+
+<vg-example id="clip" title="A recorded clip" note="levels replaces the history with a finished recording, oldest first: here a six-second voicemail. Nothing moves because nothing is live." width="560">
+  <vg-waveform id="wf-clip" height="24" label="Voicemail from Camille Durand, 6 seconds"></vg-waveform>
+  <script type="module">
+    const level = (t) => Math.min(1, Math.abs(Math.sin(t * 0.009)) * (0.4 + 0.6 * Math.abs(Math.sin(t * 0.0021 + 2))) + 0.04);
+    document.getElementById('wf-clip').levels = Array.from({ length: 120 }, (_, i) => level(i * 50 + 900));
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No audio yet" note="Before the first sample the waveform shows a flat baseline and says so, rather than inventing a level." width="560">
+  <vg-waveform height="24" label="Customer’s voice"></vg-waveform>
+</vg-example>

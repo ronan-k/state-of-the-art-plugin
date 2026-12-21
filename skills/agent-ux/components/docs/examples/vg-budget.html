@@ -1,0 +1,56 @@
+<vg-example id="running" title="Spending against a limit" note="Time and cost so far against the limits you set. It warns from 80 %, and at a limit it stops and asks: extend, or stop here. Spend more with the buttons and watch both thresholds go by." card>
+  <vg-budget id="bud"></vg-budget>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="bud-time">Use 1 more minute</button>
+    <button type="button" id="bud-cost">Spend 0,30 € more</button>
+    <button type="button" id="bud-reset">Reset</button>
+    <p class="ex-ev" id="bud-ev">Reach a limit, then extend or stop.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('bud');
+    const ev = document.getElementById('bud-ev');
+    const reset = () => {
+      el.stopped = false;
+      el.limit = { ms: 300000, cost: 2 };
+      el.spent = { ms: 132000, cost: 1.64 };
+      ev.textContent = 'Reach a limit, then extend or stop.';
+    };
+    reset();
+    document.getElementById('bud-time').addEventListener('click', () => { el.spent = { ...el.spent, ms: Math.min(el.limit.ms, el.spent.ms + 60000) }; });
+    document.getElementById('bud-cost').addEventListener('click', () => { el.spent = { ...el.spent, cost: Math.min(el.limit.cost, Math.round((el.spent.cost + 0.3) * 100) / 100) }; });
+    document.getElementById('bud-reset').addEventListener('click', reset);
+    el.addEventListener('vg-budget-extend', (e) => { ev.textContent = `vg-budget-extend ${JSON.stringify(e.detail)}`; });
+    el.addEventListener('vg-run-stop', (e) => { ev.textContent = `vg-run-stop ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="waiting" title="At the limit" note="The time limit is reached: the run is held and the meter asks whether to give it five more minutes or stop here.">
+  <vg-budget id="bud"></vg-budget>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="bud-reset">Reset</button>
+    <p class="ex-ev" id="bud-ev">Extend or stop to see the event.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('bud');
+    const ev = document.getElementById('bud-ev');
+    const reset = () => { el.stopped = false; el.limit = { ms: 300000, cost: 2 }; el.spent = { ms: 300000, cost: 1.12 }; ev.textContent = 'Extend or stop to see the event.'; };
+    reset();
+    el.addEventListener('vg-budget-extend', (e) => { ev.textContent = `vg-budget-extend ${JSON.stringify(e.detail)}`; });
+    el.addEventListener('vg-run-stop', (e) => { ev.textContent = `vg-run-stop ${JSON.stringify(e.detail)}`; });
+    document.getElementById('bud-reset').addEventListener('click', reset);
+  </script>
+</vg-example>
+
+<vg-example id="idle" title="Partial or no limits" note="Only a value with a limit gets a meter. A value without one takes a single line, and with no limit at all the whole part is one line.">
+  <div class="ex-stack">
+    <vg-budget spent='{"ms":7000,"cost":0.04}' limit='{"cost":2}'></vg-budget>
+    <vg-budget spent='{"ms":7000,"cost":0.04}'></vg-budget>
+  </div>
+</vg-example>
+
+<vg-example id="done" title="Finished" note="When the run is over the figures are final, so they no longer read “so far”.">
+  <div class="ex-stack">
+    <vg-budget finished spent='{"ms":41000,"cost":0.06}' limit='{"ms":300000,"cost":2}'></vg-budget>
+    <vg-budget finished spent='{"ms":7000,"cost":0.04}'></vg-budget>
+  </div>
+</vg-example>

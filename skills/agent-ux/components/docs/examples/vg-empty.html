@@ -1,0 +1,77 @@
+<vg-example id="overview" title="First use" note="A list nobody has used yet: a line drawing, what will appear here, and a way to start. The only variant with a drawing." card>
+  <vg-empty id="em" class="ex-panel" heading="No refund requests yet"
+    message="When a customer asks for their money back, the request lands here for you to approve or decline."
+    action-label="Import from help desk" secondary-label="See how requests arrive"></vg-empty>
+  <p class="ex-ev" id="em-ev" data-nocode data-nocard>Press an action to see the event.</p>
+  <script type="module" data-nocode>
+    const ev = document.getElementById('em-ev');
+    const el = document.getElementById('em');
+    el.addEventListener('vg-action', (e) => { ev.textContent = `vg-action ${JSON.stringify(e.detail)}`; });
+    el.addEventListener('vg-secondary', (e) => { ev.textContent = `vg-secondary ${JSON.stringify(e.detail)}`; });
+  </script>
+  <template data-react>
+import { VgEmpty } from "@/components/agent-ux/empty";
+
+<VgEmpty
+  heading="No refund requests yet"
+  message="When a customer asks for their money back, the request lands here for you to approve or decline."
+  actionLabel="Import from help desk"
+  secondaryLabel="See how requests arrive"
+  onAction={() => router.push("/settings/help-desk")}
+/>
+  </template>
+</vg-example>
+
+<vg-example id="no-results" title="No match for these filters" note="No drawing: the filters in force are the content, and each can be removed. Clear filters is the default action.">
+  <vg-empty id="em" class="ex-panel" variant="no-results" heading="None of the 14 refund requests match"></vg-empty>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="em-reset">Reset</button>
+    <p class="ex-ev" id="em-ev">Remove a filter or clear them all.</p>
+  </div>
+  <script type="module">
+    const all = [
+      { id: 'q', label: 'Search', value: 'durnad' },
+      { id: 'reason', label: 'Reason', value: 'Charged twice' },
+      { id: 'min', label: 'Over', value: '200,00 €' },
+    ];
+    const el = document.getElementById('em');
+    el.filters = all;
+    el.addEventListener('vg-remove-filter', (e) => { el.filters = el.filters.filter((f) => f.id !== e.detail.filter.id); });
+    el.addEventListener('vg-clear-filters', () => { el.filters = []; });
+  </script>
+  <script type="module" data-nocode>
+    const el = document.getElementById('em');
+    const first = el.filters;
+    const ev = document.getElementById('em-ev');
+    el.addEventListener('vg-remove-filter', (e) => { ev.textContent = `vg-remove-filter { filter: ${JSON.stringify(e.detail.filter)} }`; });
+    el.addEventListener('vg-clear-filters', (e) => { ev.textContent = `vg-clear-filters { filters: ${e.detail.filters.length} }`; });
+    document.getElementById('em-reset').addEventListener('click', () => { el.filters = first; ev.textContent = 'Remove a filter or clear them all.'; });
+  </script>
+  <template data-react>
+import { VgEmpty } from "@/components/agent-ux/empty";
+
+<VgEmpty
+  variant="no-results"
+  heading={`None of the ${total} refund requests match`}
+  filters={activeFilters}
+  onRemoveFilter={(e) => removeFilter(e.detail.filter)}
+  onClearFilters={() => clearFilters()}
+/>
+  </template>
+</vg-example>
+
+<vg-example id="cleared" title="All handled" note="The good kind of empty: one line with a check and its action at the end. An emptied queue is not an event, so no drawing.">
+  <vg-empty class="ex-panel" variant="cleared" heading="All 14 refund requests handled"
+    message="11 approved, 3 declined. New requests appear here as customers file them." secondary-label="View today’s decisions"></vg-empty>
+</vg-example>
+
+<vg-example id="no-access" title="Not yours to see" note="A lock before the heading and who can fix it, instead of a list that looks empty.">
+  <vg-empty class="ex-panel" variant="no-access" heading="You can’t see refunds over 500,00 €"
+    message="Large refunds are reviewed by Finance. Ask Priya Raman if you need to work on them." action-label="Ask for access"></vg-empty>
+</vg-example>
+
+<vg-example id="long" title="Long text at phone width" note="A long heading and message in a narrow column: text wraps, actions stack, nothing is cut." width="340">
+  <vg-empty class="ex-panel" heading="No refund requests from the Lyon showroom’s wholesale accounts yet"
+    message="Wholesale accounts file refunds through their account manager. Once Inès Roche forwards one from the shared wholesale inbox, it appears here with the original invoice attached."
+    action-label="Open the wholesale inbox" secondary-label="See how wholesale refunds work"></vg-empty>
+</vg-example>

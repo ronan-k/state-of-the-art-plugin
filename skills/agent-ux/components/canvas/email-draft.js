@@ -63,7 +63,8 @@ export class VgEmailDraft extends VgElement {
       flex: 1 1 14ch; min-width: 14ch; height: var(--vg-control-h); border: 0; background: transparent; padding: 0 var(--vg-s-2);
       font-size: var(--vg-text-md); border-radius: var(--vg-radius-sm);
     }
-    .subject { width: 100%; font-weight: 600; padding-left: 0; }
+    /* The subject wraps instead of being cut: a one-row textarea that grows with its text (Enter adds no line). */
+    .subject { display: block; width: 100%; font-weight: 600; padding: var(--vg-s-3) 0; height: auto; min-height: var(--vg-control-h); line-height: var(--vg-leading-tight); font-family: inherit; color: inherit; resize: none; overflow: hidden; field-sizing: content; }
     .chips input:focus-visible, .subject:focus-visible { box-shadow: 0 2px 0 var(--vg-ink); border-radius: 0; }
     .err { grid-column: 2 / -1; display: flex; gap: var(--vg-s-2); align-items: center; font-size: var(--vg-text-xs); color: var(--vg-fail); }
     input::placeholder, textarea::placeholder { color: var(--vg-fg-3); }
@@ -114,8 +115,12 @@ export class VgEmailDraft extends VgElement {
     .note[data-asked] { color: var(--vg-costly); font-weight: 550; }
     @container (max-width: 480px) {
       .rowline { grid-template-columns: minmax(0, 1fr) auto; padding-left: var(--vg-s-5); padding-right: var(--vg-s-5); }
-      .rowline > .lab { grid-column: 1 / -1; padding-top: 0; }
-      .rowline > .val, .rowline > .chips { grid-column: 1; }
+      /* The label and its "edited by you" mark share the top line, so the value below gets the full width. */
+      .rowline > .lab { grid-column: 1; grid-row: 1; padding-top: 0; }
+      .rowline > .mark { grid-column: 2; grid-row: 1; padding-top: 0; }
+      .rowline > span:empty { display: none; }
+      .rowline > .val, .rowline > .chips, .rowline > .subject { grid-column: 1 / -1; grid-row: 2; }
+      .err { grid-column: 1 / -1; }
       .send { grid-template-columns: minmax(0, 1fr); }
       .send .btn { width: 100%; }
       textarea.body, .sentbody { font-size: var(--vg-text-md); padding-left: var(--vg-s-5); padding-right: var(--vg-s-5); }
@@ -171,7 +176,7 @@ export class VgEmailDraft extends VgElement {
         <div class="rowline">
           <label class="lab" for="subject">Subject</label>
           ${sent ? html`<span class="val"><b>${c.subject || '(no subject)'}</b></span>`
-            : html`<input class="subject" id="subject" data-field="subject" data-input="onEmailInput" value="${c.subject}" placeholder="No subject yet" autocomplete="off">`}
+            : html`<textarea class="subject" id="subject" rows="1" data-field="subject" data-input="onEmailInput" data-keydown="onSubjectKey" placeholder="No subject yet" autocomplete="off">${c.subject}</textarea>`}
           ${this.renderMark('subject', edited, sent)}
         </div>
         <div class="bodyhead">
@@ -261,8 +266,23 @@ export class VgEmailDraft extends VgElement {
 
   onEmailInput(_e, el) {
     if (this.busy && el.dataset.field === 'body') return;
+    if (el.dataset.field === 'subject') {
+      // A subject is one line, even pasted: line breaks become spaces.
+      if (/[\r\n]/.test(el.value)) el.value = el.value.replace(/[\r\n]+/g, ' ');
+      this._fitSubject(el);
+    }
     this._cur[el.dataset.field] = el.value;
     this.touch(el.dataset.field);
+  }
+
+  /** Enter in the subject neither adds a line nor sends. */
+  onSubjectKey(e) { if (e.key === 'Enter') e.preventDefault(); }
+
+  /** Grow the subject with its text where CSS field-sizing is missing. */
+  _fitSubject(t = this.$('.subject')) {
+    if (!t || CSS.supports?.('field-sizing', 'content')) return;
+    t.style.height = 'auto';
+    t.style.height = t.scrollHeight + 'px';
   }
 
   onEmailChipsClick(e, el) { if (e.target === el) this.$(`#in-${el.dataset.field}`)?.focus(); }
@@ -326,6 +346,8 @@ export class VgEmailDraft extends VgElement {
     this.update();
     this.$('#body')?.focus();
   }
+
+  updated() { this._fitSubject(); }
 
   connected() {
     if (this._wired) return;

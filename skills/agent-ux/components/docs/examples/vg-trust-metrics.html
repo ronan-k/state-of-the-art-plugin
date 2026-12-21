@@ -1,0 +1,29 @@
+<vg-example id="overview" title="Is the autonomy earned" note="Plans accepted unchanged, actions undone, escalations that then succeeded, runs stopped, and how often people asked why: each with a figure, a trend, the good direction and a plain reading. A task type undone often is flagged for review." card>
+  <vg-trust-metrics id="tm"></vg-trust-metrics>
+  <div class="ex-bar" data-nocode data-nocard>
+    <p class="ex-ev" id="tm-ev">Review the flagged type to see the event.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('tm');
+    el.metrics = {
+      period: 'Last 30 days', runs: 58,
+      plans: { proposed: 9, acceptedUnchanged: 7, trend: [50, 57, 60, 67, 71, 75, 78] },
+      undo: [
+        { type: 'Ticket labels', actions: 164, undone: 6 },
+        { type: 'Draft replies', actions: 71, undone: 9 },
+        { type: 'Queue reassignments', actions: 22, undone: 6 },
+        { type: 'Refunds', actions: 42, undone: 1 },
+        { type: 'Customer emails', actions: 38, undone: 0 },
+      ],
+      undoTrend: [9, 8, 8, 7, 8, 7, 7],
+      escalations: { total: 6, succeeded: 5, trend: [67, 67, 75, 80, 83, 83] },
+      stops: { runs: 58, stopped: 3, trend: [3, 4, 4, 5, 5, 5, 5] },
+      why: { runs: 58, requests: 4, trend: [9, 8, 6, 6, 5, 4] },
+    };
+    el.addEventListener('vg-autonomy-review', (e) => { document.getElementById('tm-ev').textContent = `vg-autonomy-review ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Before the first run" note="With no runs yet there is nothing to measure, and the panel says so.">
+  <vg-trust-metrics></vg-trust-metrics>
+</vg-example>

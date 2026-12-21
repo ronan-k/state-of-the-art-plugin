@@ -1,0 +1,19 @@
+<vg-example id="screen" title="Human handoff" note="Handing over to a person: who, how long, and everything they will already know, so nobody repeats themselves." stage="phone" imports="../client/index.js">
+
+  <vg-app-bar brand="orvelle" back></vg-app-bar>
+  <vg-human-handoff id="handoff" wait="About 6 minutes" kept="14"></vg-human-handoff>
+  <script type="module">
+    const handoff = document.getElementById('handoff');
+    handoff.person = { name: 'Inès', role: 'Leather artisan at the Orvelle workshop' };
+    handoff.summary = [
+      'Your cardholder, commission 4821, cognac calf',
+      'The saddle stitch opened along one edge after three weeks',
+      'You would rather have it repaired than replaced',
+    ];
+  </script>
+  <script type="module" data-nocode>
+    // The preview frame can dress the phone in another brand: the app bar follows it.
+    const worn = document.querySelector('vg-phone')?.getAttribute('brand');
+    if (worn) document.querySelector('vg-app-bar').brand = worn;
+  </script>
+</vg-example>

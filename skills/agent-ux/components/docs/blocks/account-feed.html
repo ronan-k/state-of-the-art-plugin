@@ -1,0 +1,23 @@
+<vg-example id="screen" title="What it did" note="Every action in plain sentences, grouped by day, with a receipt behind each one and Undo for as long as it still works." stage="phone" imports="../client/index.js">
+
+  <vg-app-bar brand="overprint" heading="Your account" back></vg-app-bar>
+  <vg-did-for-you id="feed"></vg-did-for-you>
+  <script type="module">
+    const MIN = 60000;
+    const now = new Date(2026, 11, 19, 10, 40).getTime();
+    const feed = document.getElementById('feed');
+    feed.now = now;
+    feed.items = [
+      { id: 'a1', at: now - 88 * MIN, text: 'Reprinted Issue 14, “Night buses”, and posted it to you', icon: 'print', href: '#receipt-a1', noUndoReason: 'Already printed', detail: 'Tracked letter, usually 2 to 4 days' },
+      { id: 'a2', at: now - 89 * MIN, text: 'Refunded this month,', amount: 12, icon: 'coin', tone: 'write', href: '#receipt-a2', undoUntil: now + 22 * MIN },
+      { id: 'a3', at: now - 90 * MIN, text: 'Changed your address to 8 Dock Lane, Leeds', icon: 'home', href: '#receipt-a3', undoUntil: now + 6 * 1440 * MIN },
+      { id: 'a4', at: now - 17 * 60 * MIN, text: 'Moved your renewal to 2 January', icon: 'calendar', href: '#receipt-a4', status: 'undone' },
+    ];
+    feed.addEventListener('vg-undo', (e) => console.info('undo on your server', e.detail));
+  </script>
+  <script type="module" data-nocode>
+    // The preview frame can dress the phone in another brand: the app bar follows it.
+    const worn = document.querySelector('vg-phone')?.getAttribute('brand');
+    if (worn) document.querySelector('vg-app-bar').brand = worn;
+  </script>
+</vg-example>

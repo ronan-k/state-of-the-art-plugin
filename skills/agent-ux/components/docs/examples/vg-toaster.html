@@ -1,0 +1,83 @@
+<vg-example id="overview" title="Feedback that does not block" note="toast() for an acknowledgement, undoable() for act-then-Undo. Three show at most and the rest wait; timers pause on hover, on focus and while the tab is hidden. F6 moves focus to the newest toast and back." card>
+  <div class="ex-stack">
+    <div class="ex-row">
+      <button type="button" class="ex-btn" id="to-save">Save a note</button>
+      <button type="button" class="ex-btn" id="to-decline">Decline 3 requests</button>
+      <button type="button" class="ex-btn" id="to-fail">Send an email that fails</button>
+      <button type="button" class="ex-btn" id="to-many">Approve 5 at once</button>
+    </div>
+    <p class="ex-prose" id="to-count">14 refund requests in the queue.</p>
+  </div>
+  <script type="module">
+    import { toast, undoable } from '../states/toaster.js';
+    const $ = (id) => document.getElementById(id);
+    let queue = 14;
+    const show = () => { $('to-count').textContent = `${queue} refund ${queue === 1 ? 'request' : 'requests'} in the queue.`; };
+    $('to-save').addEventListener('click', () => toast({ message: 'Note saved on order #4821', tone: 'success' }));
+    $('to-decline').addEventListener('click', () => {
+      if (queue < 3) queue = 14;
+      undoable({ do: () => { queue -= 3; show(); }, undo: () => { queue += 3; show(); }, message: 'Declined 3 refund requests', window: 8000 });
+    });
+    $('to-fail').addEventListener('click', () => toast({
+      tone: 'error', message: 'Couldn’t email Camille Durand', detail: 'The refund went through. Only the confirmation email failed.',
+      action: { label: 'Send again', onAction: () => toast({ message: 'Confirmation email sent to Camille Durand', tone: 'success' }) },
+    }));
+    $('to-many').addEventListener('click', () => {
+      ['Hugo Marchand', 'Nadia Benali', 'Bastien Leroy', 'Inès Roche', 'Julien Roche'].forEach((n) => toast({ message: `Approved the refund for ${n}`, tone: 'success' }));
+    });
+  </script>
+  <script type="module" data-nocode>
+    // So the preview shows toasts without a click, once the buttons above are wired.
+    await import('../states/toaster.js');
+    setTimeout(() => {
+      document.getElementById('to-decline').click();
+      document.getElementById('to-save').click();
+    }, 200);
+  </script>
+</vg-example>
+
+<vg-example id="undo" title="Undo instead of a question" note="undoable() applies the change at once, offers Undo for the window, and commits only when the window closes. It resolves with committed, undone, reverted or failed.">
+  <div class="ex-stack ex-medium">
+    <div class="ex-row"><button type="button" class="ex-btn" id="to-del">Delete Camille Durand’s request</button></div>
+    <p class="ex-prose" id="to-state">Request from Camille Durand, order #4821, 84,00 €.</p>
+  </div>
+  <p class="ex-ev" id="to-ev" data-nocode>Delete, then Undo or wait.</p>
+  <script type="module">
+    import { undoable } from '../states/toaster.js';
+    const state = document.getElementById('to-state');
+    document.getElementById('to-del').addEventListener('click', async () => {
+      const result = await undoable({
+        do: () => { state.textContent = 'Deleted. It is removed for good when the toast closes.'; },
+        undo: () => { state.textContent = 'Request from Camille Durand, order #4821, 84,00 €.'; },
+        commit: async () => { /* delete on your server */ },
+        message: 'Deleted the request from Camille Durand',
+        window: 6000,
+      });
+      document.getElementById('to-ev').textContent = `undoable() resolved ${JSON.stringify(result)}`;
+    });
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="An error that stays" note="An error toast never dismisses itself: it says what failed and what did not, and carries the action that fixes it.">
+  <button type="button" class="ex-btn" id="to-fail">Show it again</button>
+  <script type="module">
+    import { toast } from '../states/toaster.js';
+    const fail = () => toast({
+      id: 'mail-fail', tone: 'error', message: 'Couldn’t email Camille Durand', detail: 'The refund went through. Only the confirmation email failed.',
+      action: { label: 'Send again', onAction: () => toast({ message: 'Confirmation email sent to Camille Durand', tone: 'success' }) },
+    });
+    document.getElementById('to-fail').addEventListener('click', fail);
+    fail();
+  </script>
+</vg-example>
+
+<vg-example id="placement" title="Top end, clear of a bar" note="Put a vg-toaster in the page to choose where the stack sits, and set its block offset so it never covers a sticky bar or the controls in that corner.">
+  <vg-toaster placement="top-end" style="--vg-toaster-offset-block: 72px"></vg-toaster>
+  <button type="button" class="ex-btn" id="to-go">Send a toast</button>
+  <script type="module">
+    import { toast } from '../states/toaster.js';
+    const go = () => toast({ message: 'Refund of 84,00 € approved for Camille Durand', tone: 'success' });
+    document.getElementById('to-go').addEventListener('click', go);
+    go();
+  </script>
+</vg-example>

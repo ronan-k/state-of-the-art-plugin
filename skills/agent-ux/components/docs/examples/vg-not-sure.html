@@ -1,0 +1,65 @@
+<vg-example id="choosing" title="Two readings, one choice" note="When a request could mean more than one thing, the assistant quotes what it heard, says what it understood, and lets the customer pick instead of guessing." stage="phone" card>
+  <vg-not-sure id="ns"
+    heading="Which would help most?"
+    heard="The teapot came broken, can you sort the whole order out?"
+    understood="Your teapot arrived cracked. “The whole order” could mean one of these:"></vg-not-sure>
+  <script type="module">
+    document.getElementById('ns').options = [
+      { id: 'teapot', title: 'Send a new teapot', detail: 'Free, posted tomorrow', icon: 'refresh' },
+      { id: 'refund', title: 'Refund the teapot, 24,90 €', detail: 'Back on your card, keep the cups', icon: 'coin' },
+      { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'We collect everything on Tuesday', icon: 'box' },
+    ];
+  </script>
+  <template data-react>
+import { VgNotSure } from "@/components/agent-ux/not-sure";
+
+<VgNotSure
+  heading="Which would help most?"
+  heard={lastMessage.text}
+  understood="Your teapot arrived cracked. “The whole order” could mean one of these:"
+  options={readings}
+  onChoose={(e) => agent.continueWith(e.detail.id)}
+  onPerson={() => openHandoff()}
+/>
+  </template>
+</vg-example>
+
+<vg-example id="chosen" title="Chosen" note="The chosen reading is pressed and ticked, so the customer sees what the assistant will act on." stage="phone">
+  <vg-not-sure id="ns-chosen"
+    heading="Which would help most?"
+    heard="The teapot came broken, can you sort the whole order out?"
+    understood="Your teapot arrived cracked. “The whole order” could mean one of these:"
+    chosen="refund"></vg-not-sure>
+  <script type="module">
+    document.getElementById('ns-chosen').options = [
+      { id: 'teapot', title: 'Send a new teapot', detail: 'Free, posted tomorrow', icon: 'refresh' },
+      { id: 'refund', title: 'Refund the teapot, 24,90 €', detail: 'Back on your card, keep the cups', icon: 'coin' },
+      { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'We collect everything on Tuesday', icon: 'box' },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="interactive" title="Choose or ask a person" note="The bare part with two readings. vg-choose is cancelable; Talk to a person is always there." width="390">
+  <vg-not-sure id="ns-i"
+    heard="Send it back"
+    understood="You want to return order #4821. Did you mean:"></vg-not-sure>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="ns-i-reset">Reset</button>
+    <p class="ex-ev" id="ns-i-ev">Choose a reading or ask for a person.</p>
+  </div>
+  <script type="module">
+    const ask = document.getElementById('ns-i');
+    ask.options = [
+      { id: 'return', title: 'Return it for a refund', detail: 'Free pickup on Tuesday', icon: 'undo' },
+      { id: 'exchange', title: 'Exchange it for another colour', detail: 'Sand, slate or moss', icon: 'refresh' },
+    ];
+    ask.addEventListener('vg-choose', (e) => { /* continue with e.detail.id */ });
+  </script>
+  <script type="module" data-nocode>
+    const ask = document.getElementById('ns-i');
+    const ev = document.getElementById('ns-i-ev');
+    ask.addEventListener('vg-choose', (e) => { ev.textContent = `vg-choose ${JSON.stringify({ id: e.detail.id, title: e.detail.option.title })}`; });
+    ask.addEventListener('vg-person', () => { ev.textContent = 'vg-person'; });
+    document.getElementById('ns-i-reset').addEventListener('click', () => { ask.chosen = ''; ev.textContent = 'Choose a reading or ask for a person.'; });
+  </script>
+</vg-example>

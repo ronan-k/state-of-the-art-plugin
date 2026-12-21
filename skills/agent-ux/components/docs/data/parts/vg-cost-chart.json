@@ -1,0 +1,174 @@
+{
+ "tag": "vg-cost-chart",
+ "name": "Cost chart",
+ "d": "Spend over time as stacked bars, against a budget",
+ "lib": "observe",
+ "code": "OB·04",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Spend per day",
+   "note": "Thirty days of spend, stacked by model and tools, against the daily budget. The axis starts at zero and a quiet weekend is drawn as a quiet weekend. Bars are grey; the one you select turns to ink.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-cost-chart id=\"cc\"></vg-cost-chart>\n<p class=\"ex-ev\" id=\"cc-ev\" data-nocode data-nocard>Select a bar to see the event.</p>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('cc');\n  el.runs = data.runs;\n  el.budget = data.budget.perDay;\n  el.now = data.now;\n  el.addEventListener('vg-cost-bucket', (e) => {\n    // Filter your run table to e.detail.start .. e.detail.end.\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('cc-ev');\n  const el = document.getElementById('cc');\n  el.addEventListener('vg-cost-bucket', (e) => { ev.textContent = `vg-cost-bucket { label: \"${e.detail.label}\", runs: ${e.detail.runs} }`; });\n  el.addEventListener('vg-cost-view', (e) => { ev.textContent = `vg-cost-view ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-cost-chart id=\"cc\"></vg-cost-chart>\n\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('cc');\n  el.runs = data.runs;\n  el.budget = data.budget.perDay;\n  el.now = data.now;\n  el.addEventListener('vg-cost-bucket', (e) => {\n    // Filter your run table to e.detail.start .. e.detail.end.\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "week",
+   "title": "By week and agent, with the table",
+   "note": "The same runs per week and split by agent, with the table that carries every figure as text. The budget line is scaled to the week.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-cost-chart id=\"cc\" period=\"week\" by=\"agent\" table></vg-cost-chart>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('cc');\n  el.runs = data.runs;\n  el.budget = data.budget.perDay;\n  el.now = data.now;\n</script>",
+   "code": "<vg-cost-chart id=\"cc\" period=\"week\" by=\"agent\" table></vg-cost-chart>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('cc');\n  el.runs = data.runs;\n  el.budget = data.budget.perDay;\n  el.now = data.now;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No spend recorded",
+   "note": "Before any run reports a cost, the chart says what will fill it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-cost-chart id=\"cc\" budget=\"12\"></vg-cost-chart>\n<script type=\"module\">\n  document.getElementById('cc').runs = [];\n</script>",
+   "code": "<vg-cost-chart id=\"cc\" budget=\"12\"></vg-cost-chart>\n<script type=\"module\">\n  document.getElementById('cc').runs = [];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "observe/cost-chart.js",
+ "module": "observe/index.js",
+ "props": [
+  {
+   "name": "runs",
+   "attr": "runs",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ startedAt, agent, cost: { model, tools } }]"
+  },
+  {
+   "name": "budget",
+   "attr": "budget",
+   "type": "Number",
+   "reflect": false,
+   "doc": "Budget for one day, in the same currency. 0: no budget line."
+  },
+  {
+   "name": "period",
+   "attr": "period",
+   "type": "String",
+   "default": "'day'",
+   "reflect": false,
+   "doc": "day | week"
+  },
+  {
+   "name": "by",
+   "attr": "by",
+   "type": "String",
+   "default": "'category'",
+   "reflect": false,
+   "doc": "category (model, tools) | agent"
+  },
+  {
+   "name": "days",
+   "attr": "days",
+   "type": "Number",
+   "default": "30",
+   "reflect": false,
+   "doc": "How many days back from `now`"
+  },
+  {
+   "name": "now",
+   "attr": "now",
+   "type": "Number",
+   "reflect": false,
+   "doc": "End of the range in ms. Default: the latest run."
+  },
+  {
+   "name": "currency",
+   "attr": "currency",
+   "type": "String",
+   "default": "'EUR'",
+   "reflect": false,
+   "doc": "Currency of the amounts"
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "default": "'Spend'",
+   "reflect": false,
+   "doc": "Heading of the panel"
+  },
+  {
+   "name": "selected",
+   "attr": "selected",
+   "type": "Number",
+   "reflect": false,
+   "doc": "Start (ms) of the selected bar: it is the only one drawn in ink"
+  },
+  {
+   "name": "table",
+   "attr": "table",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Show the table under the chart"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-cost-view",
+   "cancelable": false
+  },
+  {
+   "name": "vg-cost-bucket",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "observe/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "notes",
+    "html": "<table><thead><tr><th scope=\"col\"></th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Props</td><td><code>runs</code> (uses <code>startedAt</code>, <code>cost: {model, tools}</code>, <code>agent</code>) · <code>budget</code> per day · <code>period</code> <code>day</code>|<code>week</code> · <code>by</code> <code>category</code>|<code>agent</code> · <code>days</code> (30) · <code>now</code> · <code>currency</code> (ISO code) · <code>heading</code> · <code>selected</code> (start of the selected bar) · <code>table</code> (show the table)</td></tr><tr><td>Events</td><td><code>vg-cost-view</code> <code>{ period, by }</code> · <code>vg-cost-bucket</code> <code>{ start, end, label, total, runs }</code></td></tr><tr><td>Slots</td><td>none</td></tr><tr><td>Keyboard</td><td><code>←</code> <code>→</code> <code>Home</code> <code>End</code> move between bars, <code>Enter</code>/<code>Space</code> selects a bar. Period and split are radio groups.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>The value axis starts at zero. The budget is a labelled dashed line, scaled to the period. Series are greys; ink is used only for the selected bar, because the ink belongs to the agent.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "observe/_base.js",
+  "observe/_palette.js",
+  "observe/_util.js",
+  "observe/cost-chart.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-compare",
+ "next": "vg-eval-scorecard"
+}

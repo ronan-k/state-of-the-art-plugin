@@ -1,0 +1,372 @@
+// Part page: c.html?c=vg-plan[&ex=waiting&brand=bonk&theme=dark&vp=phone&view=html]
+// One template for every part, driven by docs/data/parts/<tag>.json.
+import { mountShell, loadPart, liveFrame, pageTheme, codeBlock, commandLine, reveal, esc, $, $$ } from './lib.js';
+
+const params = new URLSearchParams(location.search);
+const tag = params.get('c') || '';
+const index = await mountShell('parts');
+const part = /^vg-[a-z0-9-]+$/.test(tag) ? await loadPart(tag) : null;
+
+const ICON = {
+  desktop: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.500" y="2.500" width="13" height="8.500" rx="1.200"/><path d="M5.500 13.500h5M8 11v2.500"/></svg>',
+  tablet: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="3" y="1.500" width="10" height="13" rx="1.500"/><path d="M7.200 12.200h1.600"/></svg>',
+  phone: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="4.500" y="1.500" width="7" height="13" rx="1.600"/><path d="M7.300 12.300h1.400"/></svg>',
+  replay: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8a5.500 5.500 0 1 0 1.700-4"/><path d="M2.300 2.300v2.900h2.900"/></svg>',
+};
+const VIEWPORTS = { desktop: { w: 0, label: 'Desktop' }, tablet: { w: 768, label: 'Tablet' }, phone: { w: 390, label: 'Phone' } };
+
+
+function missing() {
+  document.title = 'Part not found';
+  $('#main').innerHTML = `<div class="c-missing"><p class="l-label">No such part</p><h1>${tag ? esc(tag) + ' is not in the catalogue.' : 'No part named.'}</h1><p><a href="index.html">See all ${Object.keys(index.parts).length} parts</a>, or press ⌘K to search.</p></div>`;
+  $('#rail').remove();
+}
+
+function render() {
+  const lib = index.libs.find((l) => l.id === part.lib);
+  document.title = `${part.name} · <${part.tag}> · ${index.kit.name}`;
+  rail(lib);
+  head(lib);
+  bench();
+  states();
+  install();
+  api();
+  used();
+  prevNext();
+}
+
+/* ---------- rail: the library as a line, this part as the current station ---------- */
+
+/* The rail shows names, so it is in name order (the catalogue numbers follow the tags). */
+const byName = (lib) => [...lib.parts].sort((a, b) => index.parts[a].name.localeCompare(index.parts[b].name, 'en', { sensitivity: 'base' }));
+
+function rail(lib) {
+  const i = index.libs.indexOf(lib);
+  const parts = byName(lib);
+  const others = [index.libs[i - 1], index.libs[i + 1]].filter(Boolean);
+  $('#rail').innerHTML = `
+    <div class="c-rail-top">
+      <a class="c-rail-lib" href="index.html#lib-${lib.id}"><span class="c-plate" aria-hidden="true">${lib.code}</span><span><strong>${esc(lib.name)}</strong><small>${lib.parts.length} parts</small></span></a>
+      <select class="c-rail-select" aria-label="Go to a part of ${esc(lib.name)}">${parts.map((t) => `<option value="${t}"${t === part.tag ? ' selected' : ''}>${esc(index.parts[t].name)}</option>`).join('')}</select>
+    </div>
+    <ol>${parts.map((t) => `<li><a href="c.html?c=${t}"${t === part.tag ? ' aria-current="page"' : ''}><span class="dot"></span><span>${esc(index.parts[t].name)}</span></a></li>`).join('')}</ol>
+    <div class="c-rail-more">${others.map((l) => `<a href="c.html?c=${byName(l)[0]}"><span>${l.code}</span>${esc(l.name)}</a>`).join('')}<a href="index.html"><span>←</span>All parts</a></div>`;
+  $('.c-rail-select').addEventListener('change', (e) => { location.href = `c.html?c=${e.target.value}`; });
+  reveal($('#rail [aria-current="page"]'), $('#rail'), 48);
+}
+
+function head(lib) {
+  $('#head').innerHTML = `
+    <p class="l-label">${esc(part.code)} · ${esc(lib.name)}${part.flagship ? ' · Flagship' : ''}</p>
+    <h1>${esc(part.name)}</h1>
+    <p class="c-lede">${esc(part.d)}${/[.?!”"]$/.test(part.d) ? '' : '.'}</p>
+    <div class="c-tagline">
+      <span class="c-tag"><code>&lt;${esc(part.tag)}&gt;</code><button type="button" data-copy="${esc(part.tag)}">Copy</button></span>
+      <span class="c-jump"><a href="#install">Install</a><a href="#api">Reference</a>${part.examples.length > 1 ? '<a href="#states">States</a>' : ''}</span>
+    </div>`;
+  $('[data-copy]', $('#head')).addEventListener('click', async (e) => {
+    try { await navigator.clipboard.writeText(e.currentTarget.dataset.copy); e.currentTarget.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy'; }, 1200); } catch {}
+  });
+}
+
+/* ---------- bench ---------- */
+
+const state = {
+  ex: part?.examples.find((e) => e.id === params.get('ex'))?.id || part?.examples.find((e) => e.card)?.id || part?.examples[0]?.id || '',
+  brand: params.get('brand') || safeGet('l-brand') || '',
+  theme: params.get('theme') || '',
+  vp: VIEWPORTS[params.get('vp')] ? params.get('vp') : 'desktop',
+  view: ['html', 'react'].includes(params.get('view')) ? params.get('view') : 'preview',
+  rm: false,
+};
+function safeGet(k) { try { return localStorage.getItem(k); } catch { return ''; } }
+let frame;
+let selectExample = () => {};
+
+function bench() {
+  const el = $('#bench');
+  if (!part.examples.length) {
+    el.innerHTML = `<p class="c-note"><b>No live example yet.</b>This part is in the kit and documented below; its examples are being written.</p>`;
+    return;
+  }
+  const brands = index.kit.brands;
+  if (!brands.some((b) => b.id === state.brand)) state.brand = '';
+  el.innerHTML = `
+    <div class="c-states-wrap"><div class="c-states" role="tablist" aria-label="Examples">${part.examples.map((e) => `<button type="button" role="tab" id="tab-${e.id}" data-ex="${e.id}">${esc(e.title)}</button>`).join('')}</div><button class="c-states-more" type="button" tabindex="-1" aria-hidden="true" data-more-tabs>${part.examples.length} states<span>→</span></button></div>
+    <div class="c-bar">
+      <div class="c-seg" role="group" aria-label="View">
+        <button type="button" data-view="preview">Preview</button><button type="button" data-view="html">HTML</button><button type="button" data-view="react">React</button>
+      </div>
+      <button class="c-btn c-opt" type="button" data-options aria-expanded="false" aria-controls="c-more">Options</button>
+      <div class="c-more" id="c-more">
+        <div class="c-brands push" role="radiogroup" aria-label="Brand worn by the preview">
+          ${brands.map((b) => `<button type="button" role="radio" data-brand="${b.id === index.kit.defaultBrand ? '' : b.id}" title="${esc(b.name)}" aria-label="${esc(b.name)}" style="--a:${b.swatches[0] || '#fff'};--b:${b.swatches[1] || '#000'}"><i></i></button>`).join('')}
+        </div>
+        <div class="c-seg" role="group" aria-label="Preview theme"><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button></div>
+        <div class="c-seg" role="group" aria-label="Preview width">${Object.entries(VIEWPORTS).map(([k, v]) => `<button type="button" data-vp="${k}" aria-label="${v.label}${v.w ? `, ${v.w} px` : ''}" title="${v.label}">${ICON[k]}</button>`).join('')}</div>
+        <button class="c-btn" type="button" data-rm aria-pressed="false">Reduced motion</button>
+        <button class="c-btn" type="button" data-replay>${ICON.replay}Replay</button>
+      </div>
+    </div>
+    <div class="c-stage" role="tabpanel"><div class="c-sheet"></div><span class="c-vp" aria-hidden="true"></span></div>
+    <div class="c-codepane" hidden></div>
+    <p class="c-err" hidden role="status"></p>
+    <p class="c-note"></p>`;
+
+  const sheet = $('.c-sheet', el);
+  const stage = $('.c-stage', el);
+  const pane = $('.c-codepane', el);
+  const err = $('.c-err', el);
+  const example = () => part.examples.find((e) => e.id === state.ex);
+  const theme = () => state.theme || pageTheme();
+  const opts = () => {
+    const ex = example();
+    return { ex: ex.id, brand: state.brand, theme: theme(), rm: state.rm, scope: ex.stage === 'phone' ? 'phone' : '' };
+  };
+
+  frame = liveFrame(part.tag, opts(), {
+    title: `${part.name}, live preview`,
+    onSize: (h) => { frame.el.style.height = Math.max(120, Math.min(h, 1100)) + 'px'; },
+    onError: (text) => { err.hidden = false; err.textContent = text; },
+  });
+  sheet.append(frame.el);
+
+  function paint({ reload = false } = {}) {
+    const ex = example();
+    for (const b of $$('[data-ex]', el)) { b.setAttribute('aria-selected', String(b.dataset.ex === state.ex)); b.tabIndex = b.dataset.ex === state.ex ? 0 : -1; }
+    for (const b of $$('[data-view]', el)) b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
+    for (const b of $$('[data-brand]', el)) { b.setAttribute('aria-checked', String(b.dataset.brand === state.brand)); }
+    for (const b of $$('[data-theme]', el)) b.setAttribute('aria-pressed', String(b.dataset.theme === theme()));
+    for (const b of $$('[data-vp]', el)) b.setAttribute('aria-pressed', String(b.dataset.vp === state.vp));
+    $('[data-rm]', el).setAttribute('aria-pressed', String(state.rm));
+    stage.setAttribute('aria-labelledby', `tab-${state.ex}`);
+    reveal($('[data-ex][aria-selected="true"]', el), tabs, 40);
+    cue();
+    const w = VIEWPORTS[state.vp].w;
+    sheet.style.width = w ? w + 'px' : '';
+    sheet.dataset.theme = theme();
+    $('.c-vp', el).textContent = w ? `${w} px` : '';
+    $('.c-note', el).innerHTML = `<b>${esc(ex.title)}</b>${esc(ex.note)}`;
+    stage.hidden = state.view !== 'preview';
+    pane.hidden = state.view === 'preview';
+    if (state.view !== 'preview') {
+      pane.replaceChildren();
+      if (state.view === 'react' && !ex.react) {
+        const p = document.createElement('p');
+        p.textContent = part.install?.component ? 'Generated from the wrapper’s props: adapt the values.' : 'No wrapper for this part yet. React 19 renders the element as is; objects and arrays go through a ref.';
+        pane.append(p);
+      }
+      pane.append(codeBlock(state.view === 'html' ? htmlCode(ex) : ex.react || reactCode()));
+    }
+    if (reload) { err.hidden = true; frame.set(opts()); }
+    const q = new URLSearchParams({ c: part.tag });
+    if (state.ex !== (part.examples.find((e) => e.card) || part.examples[0]).id) q.set('ex', state.ex);
+    if (state.brand) q.set('brand', state.brand);
+    if (state.theme) q.set('theme', state.theme);
+    if (state.vp !== 'desktop') q.set('vp', state.vp);
+    if (state.view !== 'preview') q.set('view', state.view);
+    history.replaceState(null, '', `${location.pathname}?${q}${location.hash}`);
+    document.dispatchEvent(new CustomEvent('c-example', { detail: state.ex }));
+  }
+
+  // The tab strip scrolls sideways when the states do not fit: say so on the edge that has more.
+  const tabs = $('.c-states', el);
+  const cue = () => {
+    const wrap = tabs.parentElement;
+    wrap.toggleAttribute('data-more', tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 4);
+    wrap.toggleAttribute('data-before', tabs.scrollLeft > 4);
+  };
+  tabs.addEventListener('scroll', cue, { passive: true });
+  new ResizeObserver(cue).observe(tabs);
+
+  selectExample = (id) => { state.ex = id; paint({ reload: true }); };
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if ('moreTabs' in b.dataset) tabs.scrollBy({ left: tabs.clientWidth * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    else if ('options' in b.dataset) { const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(open)); $('.c-bar', el).toggleAttribute('data-open', open); }
+    else if (b.dataset.ex) selectExample(b.dataset.ex);
+    else if (b.dataset.view) { state.view = b.dataset.view; paint(); }
+    else if ('brand' in b.dataset) { state.brand = b.dataset.brand; try { localStorage.setItem('l-brand', state.brand); } catch {} paint({ reload: true }); }
+    else if (b.dataset.theme) { state.theme = b.dataset.theme; paint({ reload: true }); }
+    else if (b.dataset.vp) { state.vp = b.dataset.vp; paint(); }
+    else if ('rm' in b.dataset) { state.rm = !state.rm; paint({ reload: true }); }
+    else if ('replay' in b.dataset) { err.hidden = true; frame.replay(); }
+  });
+  // Tabs and the brand radio group move with the arrow keys.
+  for (const group of [$('.c-states', el), $('.c-brands', el)]) {
+    group.addEventListener('keydown', (e) => {
+      const items = $$('button', group);
+      const at = items.indexOf(document.activeElement);
+      const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!d || at < 0) return;
+      e.preventDefault();
+      const next = items[(at + d + items.length) % items.length];
+      next.focus();
+      next.click();
+    });
+  }
+  document.addEventListener('l-theme', () => { if (!state.theme) paint({ reload: true }); });
+  paint();
+}
+
+/* ---------- code ---------- */
+
+const classOf = (t) => t.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());
+
+function htmlCode(ex) {
+  const extra = ex.imports.map((src) => `<script type="module" src="${src.replace(/^\.\.\//, '')}"></script>`);
+  return [`<link rel="stylesheet" href="tokens/tokens.css">`, `<script type="module" src="${part.file}"></script>`, ...extra, '', ex.code].join('\n');
+}
+
+function sample(p) {
+  if (p.type === 'Boolean') return '';
+  if (p.type === 'Number') return '{0}';
+  if (p.type === 'Object' || p.type === 'Array') return `{${p.name}}`;
+  return `"${(p.default || '').replace(/^['"]|['"]$/g, '') || '…'}"`;
+}
+
+function reactCode() {
+  const data = part.props.filter((p) => p.type === 'Object' || p.type === 'Array');
+  const main = part.props.filter((p) => !p.name.startsWith('_')).slice(0, 4);
+  if (part.install?.component) {
+    const c = part.install.component;
+    const file = part.install.target.replace(/\.tsx$/, '');
+    const attrs = [...main.map((p) => (p.type === 'Boolean' ? p.name : `${p.name}=${sample(p)}`)), ...part.install.handlers.slice(0, 2).map((h) => `${h}={(e) => console.log(e.detail)}`)];
+    return `import { ${c} } from "@/${file}";\n\n<${c}${attrs.length ? ' ' + attrs.join(' ') : ''} />`;
+  }
+  const name = classOf(part.tag.slice(3));
+  const args = data.map((p) => p.name).join(', ');
+  const strings = main.filter((p) => !data.includes(p) && p.type !== 'Boolean').slice(0, 2).map((p) => ` ${p.attr}=${sample(p)}`).join('');
+  return `"use client";
+import { useEffect, useRef } from "react";
+
+export function ${name}(${args ? `{ ${args} }` : ''}) {
+  const ref = useRef<HTMLElement>(null);
+  // The kit touches HTMLElement when it loads: import it in the browser only.
+  useEffect(() => { import("@/components/kit/${part.file}"); }, []);
+${data.map((p) => `  useEffect(() => { if (ref.current) (ref.current as any).${p.name} = ${p.name}; }, [${p.name}]);`).join('\n')}${data.length ? '\n' : ''}${part.events[0] ? `  useEffect(() => {
+    const el = ref.current;
+    const on = (e: Event) => console.log((e as CustomEvent).detail);
+    el?.addEventListener("${part.events[0].name}", on);
+    return () => el?.removeEventListener("${part.events[0].name}", on);
+  }, []);
+` : ''}  return <${part.tag} ref={ref}${strings} />;
+}`;
+}
+
+/* ---------- states, side by side ---------- */
+
+function states() {
+  if (part.examples.length < 2) return;
+  const sec = $('#states');
+  sec.hidden = false;
+  sec.innerHTML = `<h2>Every state, side by side</h2><p>${part.examples.length} examples of the same part. Choose one to load it in the preview above.</p><div class="c-thumbs"></div>`;
+  const grid = $('.c-thumbs', sec);
+  const thumbs = part.examples.map((ex) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'c-thumb';
+    b.innerHTML = `<span class="st"></span><span class="cap"><strong>${esc(ex.title)}</strong><span>${esc(ex.note)}</span></span>`;
+    const st = $('.st', b);
+    const f = liveFrame(part.tag, { ex: ex.id, fit: 'card', theme: pageTheme(), scope: ex.stage === 'phone' ? 'phone' : '' }, { lazy: true, inert: true, title: `${ex.title}, live` });
+    st.dataset.theme = pageTheme();
+    st.append(f.el);
+    new ResizeObserver(() => {
+      const scale = st.clientHeight / 390;
+      f.el.style.width = Math.ceil(st.clientWidth / scale) + 'px';
+      f.el.style.transform = `scale(${scale})`;
+    }).observe(st);
+    b.addEventListener('click', () => { selectExample(ex.id); $('#bench').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    document.addEventListener('l-theme', (e) => { st.dataset.theme = e.detail; f.set({ theme: e.detail }); });
+    grid.append(b);
+    return [ex.id, b];
+  });
+  const mark = () => thumbs.forEach(([id, b]) => b.setAttribute('aria-pressed', String(id === state.ex)));
+  document.addEventListener('c-example', mark);
+  mark();
+}
+
+/* ---------- install ---------- */
+
+function install() {
+  const sec = $('#install');
+  const i = part.install;
+  sec.innerHTML = `<h2>Install</h2><p>${i ? 'One line with the shadcn CLI for a React project, or the files themselves for anything else.' : 'Copy the files and import one module. No build step, no package.'}</p><div class="c-two"><div data-a></div><div data-b></div></div>`;
+  const a = $('[data-a]', sec);
+  const b = $('[data-b]', sec);
+  if (i) {
+    a.innerHTML = '<h3>React, with the shadcn CLI</h3>';
+    a.append(commandLine(`npx shadcn@latest add ${i.url}`));
+    const p = document.createElement('p');
+    p.className = 'c-small';
+    p.innerHTML = `Adds <code>${esc(i.target)}</code> and the kit files it needs. The address is a placeholder until the registry is hosted: <a href="start.html#react">serve it yourself</a>.`;
+    a.append(p, codeBlock(part.examples.find((e) => e.react)?.react || reactCode()));
+  } else {
+    a.innerHTML = '<h3>React</h3><p class="c-small">No wrapper in the registry for this part yet. React 19 renders custom elements; pass objects and arrays through a ref.</p>';
+    a.append(codeBlock(reactCode()));
+  }
+  b.innerHTML = `<h3>Plain files <small>${part.files.length} files</small></h3>`;
+  b.append(codeBlock(`<link rel="stylesheet" href="tokens/tokens.css">\n<script type="module" src="${part.file}"></script>\n\n<${part.tag}></${part.tag}>`));
+  const ul = document.createElement('ul');
+  ul.className = 'c-files';
+  ul.innerHTML = [...part.files, 'tokens/tokens.css'].map((f) => `<li>${esc(f)}</li>`).join('');
+  b.append(ul);
+}
+
+/* ---------- reference ---------- */
+
+function api() {
+  const sec = $('#api');
+  const blocks = part.reference.blocks;
+  const of = (topic) => blocks.filter((b) => b.topic === topic);
+  const out = ['<h2>Reference</h2>'];
+
+  out.push(`<h3>Props <small>${part.props.length}</small></h3>`);
+  if (part.props.length) {
+    out.push(`<div class="c-table-wrap"><table class="c-table c-props"><thead><tr><th scope="col">Property</th><th scope="col">Attribute</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is</th></tr></thead><tbody>${part.props.map((p) => `
+      <tr><td><code>${esc(p.name)}</code></td><td>${p.type === 'Object' || p.type === 'Array' ? `<code>${esc(p.attr)}</code> <span class="dim">as JSON</span>` : `<code>${esc(p.attr)}</code>`}</td><td data-l="Type">${esc(p.type)}</td><td data-l="Default">${p.default ? `<code>${esc(p.default)}</code>` : '<span class="dim">none</span>'}</td><td>${esc(p.doc)}</td></tr>`).join('')}</tbody></table></div>`);
+  } else if (of('props').length) out.push(`<div class="c-prose">${of('props').map((b) => b.html).join('')}</div>`);
+  else out.push('<p class="c-small">This part takes no props.</p>');
+
+  out.push(`<h3>Events <small>${part.events.length}</small></h3>`);
+  if (of('events').length) out.push(`<div class="c-prose">${of('events').map((b) => b.html).join('')}</div>`);
+  else if (part.events.length) out.push(`<div class="c-table-wrap"><table class="c-table"><thead><tr><th scope="col">Event</th><th scope="col">Cancelable</th></tr></thead><tbody>${part.events.map((e) => `<tr><td><code>${esc(e.name)}</code></td><td>${e.cancelable ? 'Yes: call <code>preventDefault()</code> and the part stays as it was' : 'No'}</td></tr>`).join('')}</tbody></table></div>`);
+  else out.push('<p class="c-small">This part fires no events.</p>');
+  if (part.events.length) out.push('<p class="c-small">Every event bubbles and crosses shadow roots; the payload is in <code>event.detail</code>.</p>');
+
+  const slots = part.slots;
+  if (slots.length || of('slots').length) {
+    out.push(`<h3>Slots <small>${slots.length}</small></h3>`);
+    out.push(of('slots').length ? `<div class="c-prose">${of('slots').map((b) => b.html).join('')}</div>`
+      : `<div class="c-table-wrap"><table class="c-table"><thead><tr><th scope="col">Slot</th><th scope="col">How to fill it</th></tr></thead><tbody>${slots.map((s) => `<tr><td><code>${s.name || 'default'}</code></td><td>${s.name ? `<code>&lt;div slot="${esc(s.name)}"&gt;</code>` : 'Children of the element'}</td></tr>`).join('')}</tbody></table></div>`);
+  }
+
+  out.push('<h3>Keyboard and accessibility</h3>');
+  out.push(`<div class="c-prose">${of('keyboard').map((b) => b.html).join('') || ''}<p>Like every part of the kit: real buttons, links and labelled fields, a visible focus ring, status changes announced politely, colour never the only signal, targets of at least 24 px, and motion that stops under reduced motion.</p></div>`);
+
+  const rest = blocks.filter((b) => !['props', 'events', 'slots', 'keyboard'].includes(b.topic) || (b.topic === 'props' && false));
+  if (rest.length) out.push(`<h3>Notes</h3><div class="c-prose">${rest.map((b) => b.html).join('')}</div>`);
+  if (part.reference.from) out.push(`<p class="c-from">From ${esc(part.reference.from)} and ${esc(part.file)}</p>`);
+  sec.innerHTML = out.join('');
+}
+
+function used() {
+  const by = part.usedBy.map((t) => index.parts[t]).filter(Boolean);
+  if (!by.length && !part.usedIn.length) return;
+  const sec = $('#used');
+  sec.hidden = false;
+  sec.innerHTML = `<h2>Used in</h2><p>Where this part already works with others.</p><ul class="c-links">
+    ${part.usedIn.map((u) => (u.block ? `<li><a href="blocks.html#${esc(u.block)}"><span>BLOCK</span>${esc(u.label)}</a></li>` : `<li class="plain">${esc(u.label)}</li>`)).join('')}
+    ${by.map((p) => `<li><a href="c.html?c=${p.tag}"><span>${esc(p.code)}</span>${esc(p.name)}</a></li>`).join('')}</ul>`;
+}
+
+function prevNext() {
+  const link = (t, label) => (t && index.parts[t] ? `<a href="c.html?c=${t}"><span>${label} · ${esc(index.parts[t].code)}</span><strong>${esc(index.parts[t].name)}</strong></a>` : '<span></span>');
+  // Same order as the rail: by name inside the library, then on to the neighbouring library.
+  const order = index.libs.flatMap(byName);
+  const at = order.indexOf(part.tag);
+  $('#pn').innerHTML = link(order[at - 1], 'Previous') + link(order[at + 1], 'Next');
+}
+
+if (!part) missing(); else render();

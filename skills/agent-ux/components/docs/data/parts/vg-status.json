@@ -1,0 +1,117 @@
+{
+ "tag": "vg-status",
+ "name": "Status",
+ "d": "A small status indicator for an agent or a connection",
+ "lib": "presence",
+ "code": "PR·04",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Six states",
+   "note": "Agent or connection state in one line. Each state has its own silhouette, so it survives greyscale; Needs you and Failed use the same marks and colours as a waiting and a failed step.",
+   "stage": "pad",
+   "width": 640,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-status state=\"working\" pulse detail=\"Refunding order #4821 for Camille Durand\"></vg-status>\n  <vg-status state=\"needs-you\" label=\"Needs your approval\" detail=\"Send a prepaid label to 3 customers\"></vg-status>\n  <vg-status state=\"online\" detail=\"Last ran 14:02\"></vg-status>\n  <vg-status state=\"paused\" detail=\"Paused by Maya Lopez at 13:40\"></vg-status>\n  <vg-status state=\"failed\" detail=\"Could not reach the mail server. 2 replies were not sent\"></vg-status>\n  <vg-status state=\"offline\" detail=\"No connection since 13:55\"></vg-status>\n</div>",
+   "code": "<div class=\"ex-stack\">\n  <vg-status state=\"working\" pulse detail=\"Refunding order #4821 for Camille Durand\"></vg-status>\n  <vg-status state=\"needs-you\" label=\"Needs your approval\" detail=\"Send a prepaid label to 3 customers\"></vg-status>\n  <vg-status state=\"online\" detail=\"Last ran 14:02\"></vg-status>\n  <vg-status state=\"paused\" detail=\"Paused by Maya Lopez at 13:40\"></vg-status>\n  <vg-status state=\"failed\" detail=\"Could not reach the mail server. 2 replies were not sent\"></vg-status>\n  <vg-status state=\"offline\" detail=\"No connection since 13:55\"></vg-status>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long detail",
+   "note": "In a narrow column the detail truncates on one line and keeps the full text in a title; the state label never truncates.",
+   "stage": "pad",
+   "width": 300,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-status state=\"needs-you\" label=\"Needs your approval\" detail=\"Send a prepaid return label to 3 customers: Ana Ruiz, Bo Lindqvist and Cy Okafor\"></vg-status>\n  <vg-status state=\"failed\" detail=\"The payment provider did not answer within 30 seconds; the refund of 84,00 € was not sent\"></vg-status>\n</div>",
+   "code": "<div class=\"ex-stack\">\n  <vg-status state=\"needs-you\" label=\"Needs your approval\" detail=\"Send a prepaid return label to 3 customers: Ana Ruiz, Bo Lindqvist and Cy Okafor\"></vg-status>\n  <vg-status state=\"failed\" detail=\"The payment provider did not answer within 30 seconds; the refund of 84,00 € was not sent\"></vg-status>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "changing",
+   "title": "A state that changes",
+   "note": "A change to Needs you or Failed is announced politely to screen readers. The pulse on Working is optional and stops with reduced motion.",
+   "stage": "pad",
+   "width": 640,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-status id=\"st\" state=\"working\" pulse detail=\"Searching order history\"></vg-status>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" data-st=\"working\">Working</button>\n  <button type=\"button\" data-st=\"needs-you\">Needs you</button>\n  <button type=\"button\" data-st=\"failed\">Failed</button>\n  <button type=\"button\" id=\"st-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"st-ev\">state=\"working\"</p>\n</div>\n<script type=\"module\" data-nocode>\n  const status = document.getElementById('st');\n  const ev = document.getElementById('st-ev');\n  const details = { working: 'Searching order history', 'needs-you': 'Refund 84,00 € to Visa ending 4410', failed: 'The payment provider did not answer' };\n  const set = (s) => { status.state = s; status.detail = details[s]; ev.textContent = `state=\"${s}\"`; };\n  document.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => set(b.dataset.st)));\n  document.getElementById('st-reset').addEventListener('click', () => set('working'));\n</script>",
+   "code": "<vg-status id=\"st\" state=\"working\" pulse detail=\"Searching order history\"></vg-status>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 640,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "presence/status.js",
+ "module": "presence/index.js",
+ "props": [
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'online'",
+   "reflect": true,
+   "doc": "online | working | needs-you | paused | failed | offline"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Replaces the state's default label: \"Needs your approval\""
+  },
+  {
+   "name": "detail",
+   "attr": "detail",
+   "type": "String",
+   "reflect": false,
+   "doc": "Second, quieter part: what it is working on, since when"
+  },
+  {
+   "name": "pulse",
+   "attr": "pulse",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "Pulse the mark while working. Stops under reduced motion."
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "presence/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>state</code></td><td>String</td><td><code>online</code></td><td><code>online</code>, <code>working</code>, <code>needs-you</code>, <code>paused</code>, <code>failed</code>, <code>offline</code></td></tr><tr><td><code>label</code></td><td>String</td><td>state name</td><td>Replaces the default label</td></tr><tr><td><code>detail</code></td><td>String</td><td></td><td>Quieter second part; truncates with a title</td></tr><tr><td><code>pulse</code></td><td>Boolean</td><td><code>false</code></td><td>Pulse the mark while working; off under reduced motion</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Marks (14px, the kit icon style): solid disc, ring with core, the hand in <code>--vg-costly</code>, pause bars, circled X in <code>--vg-fail</code>, empty ring. They are the same marks <code>agent/</code> uses for running, waiting and failed. A change to <code>needs-you</code> or <code>failed</code> is announced politely. No events, not focusable.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "presence/status.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-presence",
+ "next": "vg-voice-bar"
+}

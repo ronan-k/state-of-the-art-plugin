@@ -1,0 +1,202 @@
+{
+ "tag": "vg-tool-call",
+ "name": "Tool call",
+ "d": "One tool call, named in the user's words",
+ "lib": "agent",
+ "code": "AG·24",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "done",
+   "title": "Done, details open",
+   "note": "One call in the user’s words, with the raw tool name, arguments and result one click away. Values print as a tree: nested objects indent, short lists stay on one line.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <p class=\"ex-ev\" id=\"tc-ev\">Fold the call or copy a block to see the event.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('tc');\n  el.call = {\n    id: 't1', label: 'Check the refund policy', targets: ['order #4821'], tool: 'policy.lookup', tier: 'read', status: 'done', durationMs: 640,\n    args: { topic: 'damaged goods', amount: 84 },\n    result: { allowed: true, rule: 'Refund in full, no return needed.', needs: ['photo', 'order number'] },\n  };\n  const ev = document.getElementById('tc-ev');\n  el.addEventListener('vg-tool-call-toggle', (e) => { ev.textContent = `vg-tool-call-toggle ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-copy', (e) => { ev.textContent = `vg-copy { what: \"${e.detail.what}\", ${e.detail.text.length} characters }`; });\n</script>",
+   "code": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n\n<script type=\"module\">\n  const el = document.getElementById('tc');\n  el.call = {\n    id: 't1', label: 'Check the refund policy', targets: ['order #4821'], tool: 'policy.lookup', tier: 'read', status: 'done', durationMs: 640,\n    args: { topic: 'damaged goods', amount: 84 },\n    result: { allowed: true, rule: 'Refund in full, no return needed.', needs: ['photo', 'order number'] },\n  };\n  const ev = document.getElementById('tc-ev');\n  el.addEventListener('vg-tool-call-toggle', (e) => { ev.textContent = `vg-tool-call-toggle ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-copy', (e) => { ev.textContent = `vg-copy { what: \"${e.detail.what}\", ${e.detail.text.length} characters }`; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "running",
+   "title": "Running and pending",
+   "note": "A call in progress and one not started yet. Fields can come from attributes one by one, without a call object.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-tool-call id=\"tc\" label=\"Search order history\" tool=\"orders.search\" tier=\"read\" status=\"running\"></vg-tool-call>\n  <vg-tool-call label=\"Refund 84,00 € to the original card\" tool=\"refunds.create\" tier=\"costly\" status=\"pending\"></vg-tool-call>\n</div>\n<script type=\"module\">\n  document.getElementById('tc').args = { customer: 'camille.durand@example.com', since: '2024-12-01', limit: 25 };\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <vg-tool-call id=\"tc\" label=\"Search order history\" tool=\"orders.search\" tier=\"read\" status=\"running\"></vg-tool-call>\n  <vg-tool-call label=\"Refund 84,00 € to the original card\" tool=\"refunds.create\" tier=\"costly\" status=\"pending\"></vg-tool-call>\n</div>\n<script type=\"module\">\n  document.getElementById('tc').args = { customer: 'camille.durand@example.com', since: '2024-12-01', limit: 25 };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Failed",
+   "note": "The error is said in plain words first; the arguments that were sent stay beside it, so the failed request can be checked or repeated.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n<script type=\"module\">\n  document.getElementById('tc').call = {\n    id: 't2', label: 'Refund 84,00 € to the original card', targets: ['order #4821'], tool: 'refunds.create', tier: 'costly', status: 'failed', durationMs: 620,\n    args: { order: '#4821', amount: 84, currency: 'EUR', reason: 'damaged', idempotencyKey: 'rf-4821-01' },\n    error: 'Finance API refused the request: this card was closed by the bank. Nothing was refunded. Ask Camille for another way to pay her back.',\n  };\n</script>",
+   "code": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n<script type=\"module\">\n  document.getElementById('tc').call = {\n    id: 't2', label: 'Refund 84,00 € to the original card', targets: ['order #4821'], tool: 'refunds.create', tier: 'costly', status: 'failed', durationMs: 620,\n    args: { order: '#4821', amount: 84, currency: 'EUR', reason: 'damaged', idempotencyKey: 'rf-4821-01' },\n    error: 'Finance API refused the request: this card was closed by the bank. Nothing was refunded. Ask Camille for another way to pay her back.',\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long result",
+   "note": "A long note folds after 160 characters and a list of 34 tickets after 20 items; Show all opens the rest.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n<script type=\"module\">\n  document.getElementById('tc').call = {\n    id: 't3', label: 'List this week’s refund requests', tool: 'tickets.search', tier: 'read', status: 'done', durationMs: 2310,\n    args: { queue: 'Refunds', openedAfter: '2026-12-14', status: ['open', 'pending'] },\n    result: {\n      total: 34,\n      note: 'Customer wrote on 12 December: the outer box arrived crushed on one corner and the lamp shade has a crack along the rim. She attached two photos and asked for a refund rather than a replacement because she has already bought another lamp locally.',\n      tickets: Array.from({ length: 34 }, (_, i) => ({ id: `#${9880 + i}`, order: `#${4790 + i}`, amount: 12 + ((i * 37) % 90) })),\n    },\n  };\n</script>",
+   "code": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n<script type=\"module\">\n  document.getElementById('tc').call = {\n    id: 't3', label: 'List this week’s refund requests', tool: 'tickets.search', tier: 'read', status: 'done', durationMs: 2310,\n    args: { queue: 'Refunds', openedAfter: '2026-12-14', status: ['open', 'pending'] },\n    result: {\n      total: 34,\n      note: 'Customer wrote on 12 December: the outer box arrived crushed on one corner and the lamp shade has a crack along the rim. She attached two photos and asked for a refund rather than a replacement because she has already bought another lamp locally.',\n      tickets: Array.from({ length: 34 }, (_, i) => ({ id: `#${9880 + i}`, order: `#${4790 + i}`, amount: 12 + ((i * 37) % 90) })),\n    },\n  };\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "done",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "agent/tool-call.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "call",
+   "attr": "call",
+   "type": "Object",
+   "reflect": false,
+   "doc": "A Step object. The attributes below override its fields one by one."
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the call does, in the user's words: \"Search order history\""
+  },
+  {
+   "name": "tool",
+   "attr": "tool",
+   "type": "String",
+   "reflect": false,
+   "doc": "Raw tool name: \"orders.search\""
+  },
+  {
+   "name": "tier",
+   "attr": "tier",
+   "type": "String",
+   "reflect": false,
+   "doc": "read | write | costly"
+  },
+  {
+   "name": "status",
+   "attr": "status",
+   "type": "String",
+   "reflect": false,
+   "doc": "pending | running | done | failed | skipped | waiting"
+  },
+  {
+   "name": "durationMs",
+   "attr": "duration-ms",
+   "type": "Number",
+   "reflect": false,
+   "doc": "How long the call took, in ms"
+  },
+  {
+   "name": "args",
+   "attr": "args",
+   "type": "Object",
+   "default": "undefined",
+   "reflect": false,
+   "doc": "Arguments sent to the tool (any JSON value)"
+  },
+  {
+   "name": "result",
+   "attr": "result",
+   "type": "Object",
+   "default": "undefined",
+   "reflect": false,
+   "doc": "What the tool returned (any JSON value)"
+  },
+  {
+   "name": "error",
+   "attr": "error",
+   "type": "String",
+   "reflect": false,
+   "doc": "Error message when the call failed"
+  },
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Details shown"
+  },
+  {
+   "name": "embedded",
+   "attr": "embedded",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Only the details, always open, no header: for use inside another component"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-tool-call-toggle",
+   "cancelable": false
+  },
+  {
+   "name": "vg-copy",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-live.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>call</code></td><td>Step</td><td>The whole call; the attributes below override single fields</td></tr><tr><td><code>label</code>, <code>tool</code>, <code>tier</code>, <code>status</code>, <code>duration-ms</code>, <code>args</code>, <code>result</code>, <code>error</code></td><td></td><td>The same fields one by one</td></tr><tr><td><code>open</code></td><td>Boolean</td><td>Details shown</td></tr><tr><td><code>embedded</code></td><td>Boolean</td><td>Details only, always open (used inside <code>&lt;vg-steps&gt;</code>)</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th></tr></thead><tbody><tr><td><code>vg-tool-call-toggle</code></td><td><code>{ open, tool }</code></td></tr><tr><td><code>vg-copy</code></td><td><code>{ what: 'args' | 'result', text }</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Values print as a tree: nested objects indent, short lists of plain values stay on one line, strings over 160 characters and lists over 20 items fold behind a button.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: the header is a button; Copy and &quot;Show all&quot; are buttons.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_live-util.js",
+  "agent/_tiers.js",
+  "agent/tool-call.js",
+  "core/element.js",
+  "core/icons.js"
+ ],
+ "install": null,
+ "usedBy": [
+  "vg-steps"
+ ],
+ "usedIn": [],
+ "prev": "vg-timeline",
+ "next": "vg-trust-metrics"
+}

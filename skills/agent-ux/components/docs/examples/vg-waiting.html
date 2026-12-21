@@ -1,0 +1,55 @@
+<vg-example id="running" title="Working on it" note="A wait told in steps the customer understands. The current step spins, done steps keep their detail, and the last step is the customer's own yes." stage="phone" card>
+  <vg-waiting id="wt"
+    heading="Working out your refund"
+    lede="Your teapot arrived cracked. Here is what your assistant is checking."
+    note="No money moves until you approve the amount."
+    pace="1100"></vg-waiting>
+  <script type="module">
+    const wait = document.getElementById('wt');
+    wait.steps = [
+      { label: 'Finding order #4821', detail: 'Delivered this morning at 09:02' },
+      { label: 'Looking at your photos', detail: 'Lid cracked, spout chipped' },
+      { label: 'Working out the amount', detail: '24,90 € for the teapot' },
+      { label: 'Waiting for your yes' },
+    ];
+    wait.play();
+  </script>
+  <script type="module" data-nocode>
+    // Replay so the preview stays alive.
+    const wait = document.getElementById('wt');
+    setInterval(() => wait.play(), 7000);
+  </script>
+  <template data-react>
+import { VgWaiting } from "@/components/agent-ux/waiting";
+
+<VgWaiting
+  heading="Working out your refund"
+  lede="Your teapot arrived cracked. Here is what your assistant is checking."
+  steps={run.steps.map((s) => ({ label: s.customerLabel, detail: s.result }))}
+  active={run.steps.findIndex((s) => s.status !== "done")}
+  note="No money moves until you approve the amount."
+/>
+  </template>
+</vg-example>
+
+<vg-example id="done" title="All done" note="With active equal to the number of steps, every step is ticked and the mark rests. The note stays: it is still true." stage="phone">
+  <vg-waiting id="wt-done"
+    heading="Your refund is ready to approve"
+    note="No money moves until you approve the amount."></vg-waiting>
+  <script type="module">
+    const wait = document.getElementById('wt-done');
+    wait.steps = [
+      { label: 'Found order #4821', detail: 'Delivered this morning at 09:02' },
+      { label: 'Looked at your photos', detail: 'Lid cracked, spout chipped' },
+      { label: 'Worked out the amount', detail: '24,90 € for the teapot' },
+    ];
+    wait.active = wait.steps.length;
+  </script>
+</vg-example>
+
+<vg-example id="still" title="Plain steps" note="The bare part, without play(): steps can be plain strings, active points at the one in progress, and the default note tells the customer they can leave." width="390">
+  <vg-waiting id="wt-still" heading="Checking with the carrier" active="1"></vg-waiting>
+  <script type="module">
+    document.getElementById('wt-still').steps = ['Sending your claim', 'Waiting for the carrier to answer', 'Telling you what they said'];
+  </script>
+</vg-example>

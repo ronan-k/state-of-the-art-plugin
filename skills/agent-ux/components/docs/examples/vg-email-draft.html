@@ -1,0 +1,105 @@
+<vg-example id="idle" title="A draft to read and send" note="Recipients are chips; anything you change is marked “edited by you” with a way back to the agent's version. Send only emits vg-email-send, cancelable, for the host to route through an approval: the part never sends by itself." card>
+  <vg-email-draft id="em-i" agent="Refund agent" from="refunds@maison-lune.example"></vg-email-draft>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="em-i-reset">Reset</button>
+    <p class="ex-ev" id="em-i-ev">Edit a field or press Send to see the event.</p>
+  </div>
+  <script type="module">
+    await customElements.whenDefined('vg-email-draft');
+    const mail = document.getElementById('em-i');
+    const ev = document.getElementById('em-i-ev');
+    const reset = () => {
+      mail.status = 'draft';
+      mail.draft = {
+        to: ['Camille Durand <camille.durand@example.com>'], cc: [], subject: 'Your refund for order #4821',
+        body: 'Hello Camille,\n\nThank you for the photos, and we are sorry your Lune kettle arrived with a cracked lid.\n\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account within 5 working days.\n\nYou do not need to send the kettle back.\n\nBest regards,\nInès Morel, refund desk',
+        attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }],
+      };
+      mail.reset();
+      mail.edit('subject', 'Your refund of 84,00 € for order #4821');
+      ev.textContent = 'Edit a field or press Send to see the event.';
+    };
+    mail.addEventListener('vg-email-change', (e) => { ev.textContent = `vg-email-change ${JSON.stringify({ field: e.detail.field, edited: e.detail.edited })}`; });
+    mail.addEventListener('vg-email-send', (e) => { ev.textContent = `vg-email-send ${JSON.stringify({ summary: e.detail.summary, recipients: e.detail.recipients, edited: e.detail.edited, tier: e.detail.tier })}`; });
+    document.getElementById('em-i-reset').addEventListener('click', reset);
+    reset();
+  </script>
+</vg-example>
+
+<vg-example id="running" title="The agent is still writing" note="While busy the message is read-only and Send waits; the recipients and the subject stay yours to change.">
+  <vg-email-draft id="em-r" agent="Refund agent" from="refunds@maison-lune.example" busy></vg-email-draft>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="em-r-reset">Reset</button>
+    <p class="ex-ev" id="em-r-ev">The agent writes for a few seconds.</p>
+  </div>
+  <script type="module">
+    await customElements.whenDefined('vg-email-draft');
+    const mail = document.getElementById('em-r');
+    const ev = document.getElementById('em-r-ev');
+    const body = 'Hello Jonas,\n\nThank you for your patience while we looked into order #5077. The carrier confirms the parcel was left at the wrong address on 9 March.\n\nWe have sent a new pour-over stand by tracked delivery today, at no cost. It should reach you by Friday.\n\nBest regards,\nInès Morel, refund desk';
+    let timer;
+    const start = () => {
+      clearInterval(timer);
+      const words = body.split(/(?<=\s)/);
+      let i = 0;
+      mail.status = 'draft';
+      mail.busy = true;
+      mail.draft = { to: ['Jonas Weber <jonas.weber@example.com>'], cc: [], subject: 'About your order #5077', body: '', attachments: [] };
+      mail.reset();
+      ev.textContent = 'The agent writes for a few seconds.';
+      timer = setInterval(() => {
+        i = Math.min(words.length, i + 2);
+        mail.draft = { ...mail.draft, body: words.slice(0, i).join('') };
+        if (i < words.length) return;
+        clearInterval(timer);
+        mail.busy = false;
+        ev.textContent = 'Done writing: Send is available.';
+      }, 160);
+    };
+    document.getElementById('em-r-reset').addEventListener('click', start);
+    start();
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="Not sent, draft kept" note="An invalid address blocks Send until it is fixed; many recipients wrap; a long attachment name truncates. The error says what the server answered, and Try again emits vg-email-send with retry: true.">
+  <vg-email-draft id="em-f" agent="Refund agent" from="refunds@maison-lune.example" status="failed"
+    error="The mail server refused the message (550: mailbox unavailable for finance-approvals@maison-lune.example)."></vg-email-draft>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="em-f-reset">Reset</button>
+    <p class="ex-ev" id="em-f-ev">Fix the invalid address, then press Try again.</p>
+  </div>
+  <script type="module">
+    await customElements.whenDefined('vg-email-draft');
+    const mail = document.getElementById('em-f');
+    const ev = document.getElementById('em-f-ev');
+    const reset = () => {
+      mail.status = 'failed';
+      mail.draft = {
+        to: ['Camille Durand <camille.durand@example.com>', 'finance-approvals@maison-lune.example', 'jonas.weber@example'],
+        cc: ['ines.morel@maison-lune.example', 'support-leads@maison-lune.example'],
+        subject: 'Refund confirmation and carrier damage report for order #4821 (Lune kettle, cracked lid, delivered 13 March)',
+        body: 'Hello Camille,\n\nPlease find attached the refund receipt and the carrier damage report for your records.\n\nBest regards,\nInès Morel, refund desk',
+        attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }, { name: 'carrier-damage-report-CD-2291-lyon-depot-photos-and-signature-2026-03-13.pdf', size: 2411724 }],
+      };
+      mail.reset();
+      ev.textContent = 'Fix the invalid address, then press Try again.';
+    };
+    mail.addEventListener('vg-email-send', (e) => { ev.textContent = `vg-email-send ${JSON.stringify({ retry: e.detail.retry, summary: e.detail.summary })}`; });
+    document.getElementById('em-f-reset').addEventListener('click', reset);
+    reset();
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Sent" note="Only the host sets status to sent, once its approval went through. The draft becomes read-only and says when it left.">
+  <vg-email-draft id="em-d" agent="Refund agent" from="refunds@maison-lune.example" status="sent"></vg-email-draft>
+  <script type="module">
+    await customElements.whenDefined('vg-email-draft');
+    const mail = document.getElementById('em-d');
+    mail.draft = {
+      to: ['Camille Durand <camille.durand@example.com>'], cc: [], subject: 'Your refund for order #4821',
+      body: 'Hello Camille,\n\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account within 5 working days.\n\nBest regards,\nInès Morel, refund desk',
+      attachments: [{ name: 'refund-receipt-4821.pdf', size: 48213 }],
+    };
+    mail.sentAt = String(Date.now() - 12 * 60000);
+  </script>
+</vg-example>

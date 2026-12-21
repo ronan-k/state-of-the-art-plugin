@@ -1,0 +1,110 @@
+{
+ "tag": "vg-presence-list",
+ "name": "Presence list",
+ "d": "Enter, exit and reorder for any list of elements (receipts, toasts, steps)",
+ "lib": "motion",
+ "code": "MO·04",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Receipts arriving and leaving",
+   "note": "Plain DOM calls drive it: prepend, remove, append in a new order. New receipts enter, removed ones leave in 120 ms, and the rest slide to their new place on the gentle spring. Click fast: nothing is left behind.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [
+    "../agent/index.js"
+   ],
+   "body": "<vg-presence-list id=\"pl\" role=\"list\" aria-label=\"Actions taken on ticket #9912\">\n  <vg-receipt role=\"listitem\" data-t=\"3\" action=\"Refunded order #4821\" target=\"Camille Durand · 84,00 €\" tier=\"costly\" agent=\"Refund agent\" no-undo-reason=\"Refunds are reversed by Finance only\"></vg-receipt>\n  <vg-receipt role=\"listitem\" data-t=\"2\" action=\"Labelled ticket as “Damaged item”\" target=\"Ticket #9912\" tier=\"write\" agent=\"Refund agent\"></vg-receipt>\n  <vg-receipt role=\"listitem\" data-t=\"1\" action=\"Read order history\" target=\"12 orders\" tier=\"read\" agent=\"Refund agent\"></vg-receipt>\n</vg-presence-list>\n<p class=\"ex-prose\" id=\"pl-empty\" hidden>No actions on this ticket yet.</p>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"pl-add\">Add a receipt</button>\n  <button type=\"button\" id=\"pl-add3\">Add three</button>\n  <button type=\"button\" id=\"pl-remove\">Remove the first</button>\n  <button type=\"button\" id=\"pl-sort\">Oldest first</button>\n  <button type=\"button\" id=\"pl-clear\">Clear</button>\n</div>\n<script type=\"module\">\n  const list = document.getElementById('pl');\n  for (const r of list.children) r.at = Date.now() - 60000 * (4 - r.dataset.t);\n  // The list only animates what you do to its children.\n  list.addEventListener('vg-exited', () => {\n    document.getElementById('pl-empty').hidden = list.items.length > 0;\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const list = document.getElementById('pl');\n  const POOL = [\n    ['Emailed Camille Durand: “Your refund is on its way”', 'camille.durand@example.com', 'costly', 'Sent emails can’t be recalled'],\n    ['Added an internal note to ticket #9912', 'Ticket #9912', 'write', ''],\n    ['Checked the carrier’s damage report', 'Parcel 6A 2219 8804 1173', 'read', ''],\n    ['Issued a 10,00 € goodwill voucher', 'Camille Durand', 'write', ''],\n    ['Closed ticket #9912', 'Ticket #9912', 'write', ''],\n  ];\n  let n = 3;\n  const make = () => {\n    const [action, target, tier, why] = POOL[n % POOL.length];\n    const r = document.createElement('vg-receipt');\n    r.setAttribute('role', 'listitem');\n    r.dataset.t = String(++n);\n    Object.assign(r, { action, target, tier, agent: 'Refund agent', at: Date.now() });\n    if (why) r.noUndoReason = why; else if (tier === 'write') r.undoUntil = Date.now() + 90000;\n    return r;\n  };\n  const empty = document.getElementById('pl-empty');\n  const on = (id, fn) => document.getElementById(id).addEventListener('click', () => { fn(); if (list.items.length) empty.hidden = true; });\n  let asc = true;\n  on('pl-add', () => list.prepend(make()));\n  on('pl-add3', () => list.prepend(make(), make(), make()));\n  on('pl-remove', () => list.items[0]?.remove());\n  on('pl-sort', () => {\n    list.append(...list.items.sort((a, b) => (asc ? a.dataset.t - b.dataset.t : b.dataset.t - a.dataset.t)));\n    document.getElementById('pl-sort').textContent = asc ? 'Newest first' : 'Oldest first';\n    asc = !asc;\n  });\n  on('pl-clear', () => list.items.forEach((el) => el.remove()));\n</script>",
+   "code": "<vg-presence-list id=\"pl\" role=\"list\" aria-label=\"Actions taken on ticket #9912\">\n  <vg-receipt role=\"listitem\" data-t=\"3\" action=\"Refunded order #4821\" target=\"Camille Durand · 84,00 €\" tier=\"costly\" agent=\"Refund agent\" no-undo-reason=\"Refunds are reversed by Finance only\"></vg-receipt>\n  <vg-receipt role=\"listitem\" data-t=\"2\" action=\"Labelled ticket as “Damaged item”\" target=\"Ticket #9912\" tier=\"write\" agent=\"Refund agent\"></vg-receipt>\n  <vg-receipt role=\"listitem\" data-t=\"1\" action=\"Read order history\" target=\"12 orders\" tier=\"read\" agent=\"Refund agent\"></vg-receipt>\n</vg-presence-list>\n<p class=\"ex-prose\" id=\"pl-empty\" hidden>No actions on this ticket yet.</p>\n\n<script type=\"module\">\n  const list = document.getElementById('pl');\n  for (const r of list.children) r.at = Date.now() - 60000 * (4 - r.dataset.t);\n  // The list only animates what you do to its children.\n  list.addEventListener('vg-exited', () => {\n    document.getElementById('pl-empty').hidden = list.items.length > 0;\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "initial",
+   "title": "Enter on first show",
+   "note": "With initial set, the children present when the list connects enter too, staggered by 40 ms and capped so the group has landed by 320 ms. Replay builds the list again.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div id=\"host\"></div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"pl-replay\">Replay</button>\n</div>\n<script type=\"module\">\n  const steps = ['Read the ticket and the two photos', 'Found order #4821 in Camille Durand’s history', 'Checked the refund policy: inside 30 days, under 150,00 €', 'Prepared a refund of 84,00 € for your approval'];\n  const build = () => {\n    const list = document.createElement('vg-presence-list');\n    list.setAttribute('initial', '');\n    list.setAttribute('role', 'list');\n    list.setAttribute('aria-label', 'What the agent did');\n    for (const text of steps) {\n      const p = document.createElement('p');\n      p.className = 'ex-panel';\n      p.setAttribute('role', 'listitem');\n      p.textContent = text;\n      list.append(p);\n    }\n    document.getElementById('host').replaceChildren(list);\n  };\n  build();\n  window.buildList = build;\n</script>\n<script type=\"module\" data-nocode>\n  document.getElementById('pl-replay').addEventListener('click', () => window.buildList());\n</script>",
+   "code": "<div id=\"host\"></div>\n\n<script type=\"module\">\n  const steps = ['Read the ticket and the two photos', 'Found order #4821 in Camille Durand’s history', 'Checked the refund policy: inside 30 days, under 150,00 €', 'Prepared a refund of 84,00 € for your approval'];\n  const build = () => {\n    const list = document.createElement('vg-presence-list');\n    list.setAttribute('initial', '');\n    list.setAttribute('role', 'list');\n    list.setAttribute('aria-label', 'What the agent did');\n    for (const text of steps) {\n      const p = document.createElement('p');\n      p.className = 'ex-panel';\n      p.setAttribute('role', 'listitem');\n      p.textContent = text;\n      list.append(p);\n    }\n    document.getElementById('host').replaceChildren(list);\n  };\n  build();\n  window.buildList = build;\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "motion/presence-list.js",
+ "module": "motion/index.js",
+ "props": [
+  {
+   "name": "initial",
+   "attr": "initial",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": false,
+   "doc": "Also play the enter for the children already there when the list connects. Off by default: what is on screen at load is not a change."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-exited",
+   "cancelable": false
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "motion/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Enter, exit and FLIP reorder for any children. Drive it with plain DOM calls (<code>append</code>, <code>remove</code>, <code>insertBefore</code>).</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>initial</code></td><td>Boolean</td><td>false</td><td>Also play the enter for children present at connect</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-exited</code></td><td><code>{ element }</code></td><td>A removed child has finished its exit and left the DOM</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "slots",
+    "html": "<table><thead><tr><th scope=\"col\">Slot</th><th scope=\"col\"></th></tr></thead><tbody><tr><td>default</td><td>The items</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Property <code>items</code>: the children that are really members (excludes those playing their exit). CSS: the host is a one-column grid with <code>gap: var(--vg-presence-gap, var(--vg-s-4))</code> and <code>position: relative</code>; restyle it from outside. Accessibility: a leaving child is <code>inert</code> and <code>aria-hidden</code> at once. The component sets no role: add <code>role=&quot;list&quot;</code> and <code>role=&quot;listitem&quot;</code> yourself when it is a list. If focus was inside a removed child, move it before removing (the browser drops it otherwise, as with any removal). Notes: a leaving child is put back out of flow (absolute, at its last position) for <code>--vg-dur-1</code>, then removed; its inline style is restored. The list's own height changes at once, so what follows the list moves without a transition (layout is not animated). Re-adding a child during its exit makes it a member again.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "motion/_flip.js",
+  "motion/_util.js",
+  "motion/presence-list.js",
+  "motion/spring.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-number",
+ "next": "vg-reveal"
+}

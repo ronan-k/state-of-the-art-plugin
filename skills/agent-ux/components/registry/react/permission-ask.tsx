@@ -1,5 +1,5 @@
 "use client";
-// <vg-permission-ask> for React: Permission ask. UNTESTED in a React app (see registry/README.md).
+// <vg-permission-ask> for React: Permission ask. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: client/permission-ask.js. Example:
 //   <VgPermissionAsk heading="Refund your two bags?" amount={9.8} what="We send 9,80 € back to your card" to="Visa ending 4410" undo="You can undo it for 30 minutes" onApprove={approve} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

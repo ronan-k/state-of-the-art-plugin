@@ -1,0 +1,280 @@
+// Shared by every page of the library site: the top bar, the command palette (⌘K), the page theme,
+// live preview frames, code blocks with copy. No dependency, no kit import: previews live in frames.
+
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const $ = (sel, root = document) => root.querySelector(sel);
+export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+/** Bring `item` into view inside its own scrolling `box`, without moving the page (scrollIntoView moves both). */
+export function reveal(item, box, pad = 12) {
+  if (!item || !box) return;
+  const a = item.getBoundingClientRect();
+  const b = box.getBoundingClientRect();
+  if (a.left < b.left + pad) box.scrollLeft -= b.left + pad - a.left;
+  else if (a.right > b.right - pad) box.scrollLeft += a.right - (b.right - pad);
+  if (box.scrollHeight > box.clientHeight + 1 && getComputedStyle(box).overflowY !== 'visible') {
+    if (a.top < b.top + pad) box.scrollTop -= b.top + pad - a.top;
+    else if (a.bottom > b.bottom - pad) box.scrollTop += a.bottom - (b.bottom - pad);
+  }
+}
+
+let indexPromise;
+/** docs/data/index.json: the kit, the libraries, every part. */
+export function loadIndex() {
+  indexPromise ||= fetch(new URL('data/index.json', import.meta.url)).then((r) => r.json());
+  return indexPromise;
+}
+export const loadPart = (tag) => fetch(new URL(`data/parts/${tag}.json`, import.meta.url)).then((r) => (r.ok ? r.json() : null));
+export const loadBlock = (id) => fetch(new URL(`data/blocks/${id}.json`, import.meta.url)).then((r) => (r.ok ? r.json() : null));
+
+/* ---------- theme (the page's; previews follow it unless told otherwise) ---------- */
+
+export function pageTheme() {
+  return document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+function setPageTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('vg-theme', t); } catch {}
+  document.dispatchEvent(new CustomEvent('l-theme', { detail: t }));
+}
+
+/* ---------- shell ---------- */
+
+const MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8.5 13.2 25 27 5" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON = {
+  sun: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.7M8 12.800v1.700M1.500 8h1.700M12.800 8h1.700M3.400 3.400l1.200 1.200M11.400 11.400l1.200 1.200M3.400 12.600l1.200-1.200M11.400 4.600l1.200-1.200"/></svg>',
+  moon: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.500 9.800A5.800 5.800 0 0 1 6.200 2.500 5.800 5.800 0 1 0 13.500 9.800z"/></svg>',
+  search: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.500"/><path d="m10.500 10.500 3.500 3.500"/></svg>',
+};
+
+const PAGES = [
+  { id: 'parts', href: 'index.html', label: 'Parts' },
+  { id: 'blocks', href: 'blocks.html', label: 'Blocks' },
+  { id: 'motion', href: 'choreography.html', label: 'Motion' },
+  { id: 'start', href: 'start.html', label: 'Start' },
+];
+
+/** Build the top bar and the palette. `active` is a page id from PAGES. */
+export async function mountShell(active) {
+  const index = await loadIndex();
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+  const top = document.createElement('header');
+  top.className = 'l-top';
+  top.innerHTML = `
+    <a class="l-skip" href="#main">Skip to content</a>
+    <div class="l-wrap l-top-in">
+      <a class="l-mark" href="index.html" aria-label="${esc(index.kit.name)}, all parts">${MARK}<span>${esc(index.kit.name.toLowerCase())}</span><small>parts</small></a>
+      <nav class="l-nav" aria-label="Sections">
+        ${PAGES.filter((p) => index.pages.includes(p.href.replace('.html', ''))).map((p) => `<a href="${p.href}"${p.id === active ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
+      </nav>
+      <button class="l-find" type="button" aria-label="Search parts" aria-keyshortcuts="${isMac ? 'Meta+K' : 'Control+K'}">${ICON.search}<span>Search ${Object.keys(index.parts).length} parts</span><kbd>${isMac ? '⌘K' : 'Ctrl K'}</kbd></button>
+      <button class="l-icon-btn" type="button" data-theme-toggle></button>
+    </div>`;
+  document.body.prepend(top);
+
+  const toggle = $('[data-theme-toggle]', top);
+  const paint = () => {
+    const dark = pageTheme() === 'dark';
+    toggle.innerHTML = dark ? ICON.sun : ICON.moon;
+    toggle.setAttribute('aria-label', dark ? 'Switch the page to light' : 'Switch the page to dark');
+  };
+  toggle.addEventListener('click', () => { setPageTheme(pageTheme() === 'dark' ? 'light' : 'dark'); paint(); });
+  paint();
+
+  const pal = buildPalette(index);
+  $('.l-find', top).addEventListener('click', () => pal.open());
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.open(); }
+    else if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') && !document.activeElement?.isContentEditable) { e.preventDefault(); pal.open(); }
+  });
+
+  if (!$('.l-foot')) {
+    const foot = document.createElement('footer');
+    foot.className = 'l-foot';
+    foot.innerHTML = `<div class="l-wrap l-foot-in"><p class="l-label">${esc(index.kit.name)}${index.kit.version ? ' ' + esc(index.kit.version) : ''} · ${Object.keys(index.parts).length} parts · Web Components, no dependencies</p><p class="l-label">${index.pages.includes('start') ? '<a href="start.html#agents">For coding agents</a> · <a href="llms.txt">llms.txt</a>' : ''}</p></div>`;
+    document.body.append(foot);
+  }
+  return index;
+}
+
+/* ---------- search ---------- */
+
+/** Rank parts against a query: tag, name, library, description. Empty query keeps catalogue order. */
+export function searchParts(index, query) {
+  const all = index.libs.flatMap((l) => l.parts.map((t) => index.parts[t]));
+  const q = query.trim().toLowerCase().replace(/^<|>$/g, '');
+  if (!q) return all;
+  const words = q.split(/\s+/);
+  const scored = [];
+  for (const p of all) {
+    const lib = index.libs.find((l) => l.id === p.lib);
+    const hay = { tag: p.tag, name: p.name.toLowerCase(), code: p.code.toLowerCase().replace('·', ''), lib: lib.name.toLowerCase(), d: p.d.toLowerCase() };
+    let score = 0;
+    for (const w of words) {
+      const s = hay.tag === w || hay.tag === 'vg-' + w ? 100 : hay.tag.startsWith('vg-' + w) || hay.name.startsWith(w) ? 60
+        : hay.tag.includes(w) || hay.name.includes(w) ? 40 : hay.code === w.replace(/[·\s-]/g, '') ? 50 : hay.lib === w ? 25 : hay.d.includes(w) ? 10 : -1;
+      if (s < 0) { score = -1; break; }
+      score += s;
+    }
+    if (score >= 0) scored.push([score, p]);
+  }
+  return scored.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+}
+
+function buildPalette(index) {
+  const dlg = document.createElement('dialog');
+  dlg.className = 'l-pal';
+  dlg.setAttribute('aria-label', 'Search parts');
+  dlg.innerHTML = `
+    <input type="text" role="combobox" aria-expanded="true" aria-controls="l-pal-list" aria-autocomplete="list" placeholder="Search parts: plan, receipt, voice…" autocomplete="off" spellcheck="false">
+    <ul id="l-pal-list" role="listbox" aria-label="Parts"></ul>
+    <footer><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></footer>`;
+  document.body.append(dlg);
+  const input = $('input', dlg);
+  const list = $('ul', dlg);
+  let rows = [];
+  let at = 0;
+  const pages = [
+    { tag: '', code: 'PAGE', name: 'Blocks', d: 'Whole screens built from parts', href: 'blocks.html' },
+    { tag: '', code: 'PAGE', name: 'Motion', d: 'Choreographies and moods', href: 'choreography.html' },
+    { tag: '', code: 'PAGE', name: 'Start', d: 'Install, tokens, theming, React', href: 'start.html' },
+  ].filter((p) => index.pages.includes(p.href.replace('.html', '')));
+  const paint = () => {
+    const q = input.value.trim().toLowerCase();
+    rows = [...searchParts(index, input.value).map((p) => ({ ...p, href: `c.html?c=${p.tag}` })), ...pages.filter((p) => !q || (p.name + ' ' + p.d).toLowerCase().includes(q))].slice(0, 60);
+    at = Math.min(at, Math.max(0, rows.length - 1));
+    list.innerHTML = rows.length
+      ? rows.map((r, i) => `<li role="option" id="l-pal-${i}" data-i="${i}" aria-selected="${i === at}"><span class="c">${esc(r.code)}</span><span class="n">${esc(r.name)}<small>${esc(r.d)}</small></span><span class="t">${r.tag ? '&lt;' + esc(r.tag) + '&gt;' : ''}</span></li>`).join('')
+      : `<li class="none" role="presentation">Nothing matches “${esc(input.value)}”.</li>`;
+    input.setAttribute('aria-activedescendant', rows.length ? `l-pal-${at}` : '');
+    list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+  };
+  const go = (i) => { if (rows[i]) location.href = rows[i].href; };
+  input.addEventListener('input', () => { at = 0; paint(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); at = Math.min(rows.length - 1, at + 1); paint(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); at = Math.max(0, at - 1); paint(); }
+    else if (e.key === 'Enter') { e.preventDefault(); go(at); }
+  });
+  list.addEventListener('click', (e) => { const li = e.target.closest('li[data-i]'); if (li) go(Number(li.dataset.i)); });
+  list.addEventListener('mousemove', (e) => { const li = e.target.closest('li[data-i]'); if (li && Number(li.dataset.i) !== at) { at = Number(li.dataset.i); paint(); } });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  return { open() { if (dlg.open) return; input.value = ''; at = 0; paint(); dlg.showModal(); input.focus(); } };
+}
+
+/* ---------- live preview frames ---------- */
+
+let frameSeq = 0;
+const frames = new Map();
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || e.data?.source !== 'vg-frame') return;
+  const f = frames.get(e.data.fid);
+  if (!f) return;
+  if (e.data.type === 'ready' || e.data.type === 'failed') { f.el.setAttribute('data-ready', ''); f.settled?.(); }
+  if (e.data.type === 'size') f.onSize?.(e.data.height);
+  if (e.data.type === 'error') { f.el.setAttribute('data-ready', ''); f.settled?.(); f.onError?.(e.data.text); }
+});
+
+/** Address of the preview frame for one example. Options: block, ex, brand, theme, rm, fit, scope. */
+export function frameUrl(id, o = {}) {
+  const q = new URLSearchParams();
+  q.set(o.block ? 'block' : 'c', id);
+  for (const k of ['ex', 'brand', 'theme', 'fit', 'scope', 'fid']) if (o[k]) q.set(k, o[k]);
+  if (o.rm) q.set('rm', '1');
+  return new URL(`frame.html?${q}`, import.meta.url).href;
+}
+
+/** An <iframe> for one example. `lazy` waits until it is near the viewport (`margin` says how near). Returns { el, set(options), replay() }. */
+export function liveFrame(id, options = {}, { lazy = false, margin = '500px 0px', inert = false, title = 'Live preview', onSize, onError } = {}) {
+  const fid = 'f' + ++frameSeq;
+  const el = document.createElement('iframe');
+  el.className = 'l-frame';
+  el.title = title;
+  if (inert) { el.inert = true; el.tabIndex = -1; el.setAttribute('aria-hidden', 'true'); }
+  let opts = { ...options };
+  let loaded = false;
+  // The frame page itself can fail to arrive (its script, its stylesheet). If it says nothing for a while, load it again, twice at most.
+  let watch = 0;
+  let tries = 0;
+  const load = () => {
+    loaded = true; el.removeAttribute('data-ready'); el.src = frameUrl(id, { ...opts, fid });
+    clearTimeout(watch);
+    watch = setTimeout(() => { if (!el.hasAttribute('data-ready') && el.isConnected && tries++ < 2) load(); }, 7000);
+  };
+  const api = {
+    el, onSize, onError,
+    settled() { clearTimeout(watch); tries = 0; },
+    set(next) { opts = { ...opts, ...next }; if (loaded) load(); },
+    replay() { if (!loaded) return; el.removeAttribute('data-ready'); el.contentWindow?.postMessage({ type: 'vg-replay' }, location.origin); },
+  };
+  frames.set(fid, api);
+  if (lazy && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => { if (entries.some((x) => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: margin });
+    queueMicrotask(() => io.observe(el));
+  } else queueMicrotask(load);
+  return api;
+}
+
+/* ---------- code ---------- */
+
+/** Small highlighter for HTML and TSX: tags, attributes, strings, comments. Output is escaped. */
+export function highlight(code) {
+  const out = [];
+  const re = /(<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|(?<![:"'\w])\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(<\/?)([A-Za-z][\w.-]*)|(\s)([a-zA-Z_:@][\w:.-]*)(=)(?=["'{])/g;
+  let last = 0;
+  for (let m; (m = re.exec(code)); ) {
+    out.push(esc(code.slice(last, m.index)));
+    if (m[1]) out.push(`<span class="cm">${esc(m[1])}</span>`);
+    else if (m[2]) out.push(`<span class="st">${esc(m[2])}</span>`);
+    else if (m[3]) out.push(`${esc(m[3])}<span class="tg">${esc(m[4])}</span>`);
+    else out.push(`${m[5]}<span class="at">${esc(m[6])}</span>${m[7]}`);
+    last = re.lastIndex;
+  }
+  out.push(esc(code.slice(last)));
+  return out.join('');
+}
+
+async function copyText(text, btn) {
+  try { await navigator.clipboard.writeText(text); } catch {
+    const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove();
+  }
+  if (!btn) return;
+  const was = btn.textContent;
+  btn.textContent = 'Copied'; btn.setAttribute('data-done', '');
+  setTimeout(() => { btn.textContent = was; btn.removeAttribute('data-done'); }, 1400);
+}
+
+/** A code block with a copy button. `fold: n` shows the first n lines of a longer block, with a control to open the rest (copy always takes all of it). */
+export function codeBlock(code, label = 'Copy', { fold = 0 } = {}) {
+  const box = document.createElement('div');
+  box.className = 'l-code';
+  box.innerHTML = `<pre tabindex="0"><code>${highlight(code)}</code></pre><button class="l-copy" type="button">${esc(label)}</button>`;
+  $('button', box).addEventListener('click', (e) => copyText(code, e.currentTarget));
+  const lines = code.split('\n').length;
+  if (fold && lines > fold + 3) {
+    box.style.setProperty('--l-fold', fold);
+    box.setAttribute('data-folded', '');
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'l-fold';
+    more.setAttribute('aria-expanded', 'false');
+    more.textContent = `Show all ${lines} lines`;
+    more.addEventListener('click', () => {
+      const open = box.toggleAttribute('data-folded') === false;
+      more.setAttribute('aria-expanded', String(open));
+      more.textContent = open ? 'Show less' : `Show all ${lines} lines`;
+      if (!open && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'center' });
+    });
+    box.append(more);
+  }
+  return box;
+}
+
+/** One shell line with a copy button. */
+export function commandLine(cmd) {
+  const box = document.createElement('div');
+  box.className = 'l-line';
+  box.innerHTML = `<span class="p" aria-hidden="true">$</span><code tabindex="0">${esc(cmd)}</code><button class="l-copy" type="button">Copy</button>`;
+  $('button', box).addEventListener('click', (e) => copyText(cmd, e.currentTarget));
+  return box;
+}

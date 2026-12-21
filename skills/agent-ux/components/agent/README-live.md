@@ -1,7 +1,7 @@
 # Agent library, part one: before it acts, while it works
 
 Eleven components. Import them all with `agent/index-live.js`, or one file at a time.
-Docs and live specimens: `docs/agent-live.html`. Pure logic and its tests: `agent/_live-util.js`, `tests/agent-live.test.mjs`.
+Docs and live examples: `docs/index.html?lib=agent` (one page per part, `docs/c.html?c=<tag>`). Pure logic and its tests: `agent/_live-util.js`, `tests/agent-live.test.mjs`.
 
 Object and array props accept a JS property or a JSON attribute. Every event bubbles and is composed.
 A **cancelable** event announces a change the host may refuse: call `preventDefault()` and the component stays as it was.
@@ -57,6 +57,7 @@ focus stays on the step that moved, and goes to the neighbouring step after a re
 | `approval` | Approval | `{ id, title, tier, tool, args, fields?, expiresAt, status }`, plus optional `toolLabel` (the tool in the user's words) and `consequence` (one sentence on what cannot be undone) |
 | `enforced-by` | String | Who refuses the action without this approval: "Finance API" |
 | `approve-label` | String | Label of the approve button, default "Approve" |
+| `currency` | String | ISO code of money arguments, default EUR; `approval.currency` wins. An argument is money when its field has `format: 'money'`, or its key is `amount`, `price`, `cost`, `total`, `fee`, `refund`, `subtotal` or `balance` with a numeric value; it then reads "84 €" in the kit locale |
 
 | Event | Detail | Cancelable |
 |---|---|---|
@@ -130,6 +131,8 @@ Keyboard: native radio group (arrows move and select), Enter submits, "Something
 | `selected` | String | id of the selected step |
 | `density` | `auto` \| `full` \| `mid` \| `lean` \| `dense` | Auto gives up detail in steps, by room per station: `full` (104px and more: name on two lines, tier), `mid` (72px: name on one line, tier), `lean` (52px: number and duration only), `dense` (number only). The shown level is the `data-d` attribute of the track and the `shownDensity` getter |
 | `blocked` | String | The run is held for the user although no step is `waiting`: `question`, `plan`, `budget`, `approval`, or your own words. The header then reads "Waiting for your answer" (and so on) in the costly colour instead of "Up next", and the next station is drawn held |
+| `names` | `current` \| `all` | Captions in the compact densities: `current` (default) names only the current station, `all` keeps a short name under every station |
+| `approvals` | Approval[] or `{ byId, order }` | Approvals already resolved (matched on `approval.stepId`), so an approved step that is executing says "Approved by you". A step may carry it itself as `step.approval: 'approved' \| 'edited'` |
 | `legend` | `auto` \| `off` | `auto` shows one quiet row with only the tiers this run uses, plus "Failed" when a step failed. `off` removes the row (use it when several tracks share a screen) |
 | `label` | String | Name of the run, used in the accessible name of the list |
 
@@ -192,7 +195,8 @@ Keyboard: the header is a button; Copy and "Show all" are buttons.
 
 | Prop | Type | Meaning |
 |---|---|---|
-| `status` | `running` \| `paused` \| `stopping` \| `stopped` \| `finished` | |
+| `status` | `running` \| `waiting` \| `paused` \| `stopping` \| `stopped` \| `finished` | `waiting`: the run is held for the user and no clock ticks |
+| `waiting-on` | String | With `status="waiting"`, what is waited for: `approval`, `question`, `plan`, `budget`, `failure`, or your own words |
 | `label` | String | What is running |
 | `partial-note` | String | What stopping does to partial work, shown before the user confirms |
 | `elapsed` | Number | Time so far in ms (the host updates it) |
@@ -218,6 +222,7 @@ Keyboard: Stop opens the confirmation in place with focus on "Keep running"; Esc
 | `currency` | String | ISO code, default EUR |
 | `extend-ms`, `extend-cost` | Number | Size of one extension, default 5 min and 2 |
 | `stopped` | Boolean | Set once the user chose "Stop here" |
+| `finished` | Boolean | The run is over: figures read "took" and "came to", meters say what share of the limit was used (never "left"), and a reached limit asks nothing |
 
 | Event | Detail | Cancelable |
 |---|---|---|

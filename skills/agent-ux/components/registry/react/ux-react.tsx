@@ -1,16 +1,17 @@
 "use client";
-// For React: the one helper every wrapper uses. UNTESTED in a React app (see registry/README.md).
+// For React: the one helper every wrapper uses. Tested with Next.js 16 and React 19 only (see registry/README.md).
 //
 // What it does, and why it is not just <vg-thing {...props}/>:
 //  - loads the element's module on the client (a dynamic import), because the kit touches
 //    HTMLElement and CSSStyleSheet at load and would crash a server render (Next.js, Remix);
-//  - sends strings and numbers as attributes (kebab-case), so the first paint and SSR output are right;
+//  - sends strings, numbers and booleans as attributes (kebab-case), so the first paint and SSR output are right;
+//    once the element is defined, React 19 itself assigns single-word names (`busy`, `at`) as typed properties;
 //  - sends objects, arrays and booleans that default to true as DOM properties, through the ref;
 //  - turns `vg-*` CustomEvents into onXxx props (React cannot subscribe to custom event names by itself);
 //  - leaves className, style, id, slot, aria-*, data-* and ordinary React handlers alone.
 import * as React from "react";
 
-export type VgBrand = "base" | "bonk" | "fern" | "orvelle" | "overprint" | "segfault";
+export type VgBrand = "base" | "bonk" | "fern" | "orvelle" | "overprint" | "segfault" | "wobble" | "atlas";
 export type VgTier = "read" | "write" | "costly";
 
 /** Handler for a `vg-*` CustomEvent. Events are cancelable where the host may refuse the change: call event.preventDefault(). */
@@ -94,10 +95,11 @@ export function VgHost({
     if (key in events || properties.includes(key) || value === undefined || value === null) continue;
     if (PASS_THROUGH.has(key) || key.startsWith("aria-") || key.startsWith("data-") || /^on[A-Z]/.test(key)) {
       attrs[key] = value;
-    } else if (typeof value === "boolean") {
-      if (value) attrs[kebab(key)] = "";
     } else {
-      attrs[kebab(key)] = String(value);
+      // The raw value, not String(value): once the element is defined, React 19 assigns a name the element
+      // owns (`busy`, `at`) as a DOM property, and the string "" would turn `busy={true}` into false.
+      // Before that (and on the server) React writes the attribute: true as "", false removed, numbers as text.
+      attrs[kebab(key)] = value;
     }
   }
   return React.createElement(spec.tag, attrs, children);

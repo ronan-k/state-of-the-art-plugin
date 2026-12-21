@@ -1,0 +1,34 @@
+<vg-example id="screen" title="Permission" note="Money moves only after a yes. The question says what happens, to whom, how much, and whether it can be taken back." stage="phone" imports="../client/index.js">
+
+  <vg-app-bar brand="bonk" back></vg-app-bar>
+  <vg-permission-ask id="ask"
+    heading="Refund your Chili Puffs?"
+    amount="8" currency="EUR"
+    what="We send the money back and add a free bag to your next order"
+    to="Your Visa ending 4410"
+    undo="Yes, for 30 minutes after you approve"
+    approve-label="Yes, refund me"></vg-permission-ask>
+  <script type="module">
+    // The part reports the decision; your server is what refuses a refund without one.
+    document.getElementById('ask').addEventListener('vg-approve', (e) => console.info('approve on your server', e.detail));
+  </script>
+  <script type="module" data-nocode>
+    // The preview frame can dress the phone in another brand: the app bar follows it.
+    const worn = document.querySelector('vg-phone')?.getAttribute('brand');
+    if (worn) document.querySelector('vg-app-bar').brand = worn;
+  </script>
+  <template data-react>
+import { ClientRefundScreen } from "@/components/agent-ux/client-refund-screen";
+
+<ClientRefundScreen
+  brand="bonk"
+  stage="asking"
+  amount={8}
+  currency="EUR"
+  method="Your Visa ending 4410"
+  onApprove={() => api.refunds.approve(order.id)}
+  onDecline={() => api.refunds.decline(order.id)}
+  onUndo={() => api.refunds.undo(order.id)}
+/>
+  </template>
+</vg-example>

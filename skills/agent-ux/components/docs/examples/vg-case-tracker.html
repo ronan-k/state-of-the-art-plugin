@@ -1,0 +1,67 @@
+<vg-example id="running" title="On its way" note="The expected date is the biggest thing on the screen. Each station is named, the current one pulses, and the last update says who it came from." stage="phone" card>
+  <vg-case-tracker id="ct"
+    heading="Your replacement teapot"
+    eta="Tuesday 22 December"
+    eta-label="Carrier estimate"
+    reference="Order #4821 · stoneware teapot, sand"
+    current="2"
+    note="Not there by Wednesday? Your assistant will ask you before it orders another one."></vg-case-tracker>
+  <script type="module">
+    const tracker = document.getElementById('ct');
+    tracker.stations = [
+      { label: 'Replacement approved', detail: 'You said yes', at: '14:02' },
+      { label: 'Packed at the warehouse', at: '17:45' },
+      { label: 'With the carrier', detail: 'Scanned in Lyon' },
+      { label: 'Out for delivery' },
+      { label: 'Delivered' },
+    ];
+    tracker.latest = { text: 'The carrier scanned your parcel in Lyon. Keep the cracked teapot: no return needed.', by: 'Your assistant', at: '08:15' };
+  </script>
+  <template data-react>
+import { VgCaseTracker } from "@/components/agent-ux/case-tracker";
+
+<VgCaseTracker
+  heading="Your replacement teapot"
+  eta={formatDay(shipment.eta)}
+  etaLabel="Carrier estimate"
+  reference={`Order ${order.number} · ${order.item}`}
+  stations={shipment.stations}
+  current={shipment.stations.findIndex((s) => !s.done)}
+  latest={{ text: shipment.lastScan.text, by: "Your assistant", at: shipment.lastScan.time }}
+/>
+  </template>
+</vg-example>
+
+<vg-example id="done" title="Delivered" note="With finished every station is ticked and the date label says Done. The last update closes the case in plain words." stage="phone">
+  <vg-case-tracker id="ct-done"
+    heading="Your replacement teapot"
+    eta="Tuesday 22 December"
+    reference="Order #4821 · stoneware teapot, sand"
+    finished></vg-case-tracker>
+  <script type="module">
+    const tracker = document.getElementById('ct-done');
+    tracker.stations = [
+      { label: 'Replacement approved', at: '18 Dec' },
+      { label: 'Packed at the warehouse', at: '18 Dec' },
+      { label: 'With the carrier', at: '19 Dec' },
+      { label: 'Out for delivery', at: '22 Dec' },
+      { label: 'Delivered', detail: 'Left with your neighbour', at: '11:40' },
+    ];
+    tracker.latest = { text: 'Delivered to your neighbour at number 16, as you asked. Your case is closed.', by: 'From the carrier', at: '11:40' };
+  </script>
+</vg-example>
+
+<vg-example id="started" title="Just started" note="The bare part, on the first station, with no update yet: the card ends after the stations instead of showing an empty box." width="390">
+  <vg-case-tracker id="ct-new"
+    heading="Your refund request"
+    eta="Friday 18 December"
+    eta-label="Answer by"
+    reference="Ticket #9912"></vg-case-tracker>
+  <script type="module">
+    document.getElementById('ct-new').stations = [
+      { label: 'Request received', detail: 'Photos attached' },
+      { label: 'Checked by the refund desk' },
+      { label: 'Refund sent' },
+    ];
+  </script>
+</vg-example>

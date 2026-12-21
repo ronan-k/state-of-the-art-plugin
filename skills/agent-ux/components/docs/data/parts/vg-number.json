@@ -1,0 +1,157 @@
+{
+ "tag": "vg-number",
+ "name": "Number",
+ "d": "A number that changes in front of the user",
+ "lib": "motion",
+ "code": "MO·03",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "The refund desk, today",
+   "note": "Only the digits that changed roll: up when the number grows, down when it shrinks, units first, all within 320 ms. Screen readers get the final value as text at once; the rolling digits are hidden from them.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium\">\n  <p class=\"ex-label\">Refunded today</p>\n  <p><vg-number id=\"n-spent\" locale=\"fr-FR\" value=\"1284.5\" format=\"currency\" currency=\"EUR\"></vg-number> of a 2 000,00 € daily limit</p>\n  <p class=\"ex-label\">Limit used</p>\n  <p><vg-number id=\"n-used\" locale=\"fr-FR\" value=\"0.64225\" format=\"percent\" digits=\"1\"></vg-number></p>\n  <p class=\"ex-label\">Tickets closed since 08:00</p>\n  <p><vg-number id=\"n-closed\" locale=\"fr-FR\" value=\"98\"></vg-number></p>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"n-refund\">Refund 84,00 €</button>\n  <button type=\"button\" id=\"n-undo\">Undo last refund</button>\n  <button type=\"button\" id=\"n-busy\">Jump to a busy day</button>\n  <button type=\"button\" id=\"n-reset\">Reset</button>\n</div>\n<script type=\"module\">\n  // Set value; only the digits that changed move.\n  const $ = (id) => document.getElementById(id);\n  function showDesk({ spent, closed }) {\n    $('n-spent').value = spent;\n    $('n-used').value = spent / 2000;\n    $('n-closed').value = closed;\n  }\n  document.getElementById('n-spent').closest('.ex-panel').showDesk = showDesk;\n</script>\n<script type=\"module\" data-nocode>\n  const start = { spent: 1284.5, closed: 98 };\n  let s = { ...start };\n  const go = () => document.getElementById('n-spent').closest('.ex-panel').showDesk(s);\n  const on = (id, fn) => document.getElementById(id).addEventListener('click', () => { fn(); go(); });\n  on('n-refund', () => { s.spent += 84; s.closed += 1; });\n  on('n-undo', () => { s.spent = Math.max(0, s.spent - 84); s.closed = Math.max(0, s.closed - 1); });\n  on('n-busy', () => { s = { spent: 11962.75, closed: 1204 }; });\n  on('n-reset', () => { s = { ...start }; });\n</script>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <p class=\"ex-label\">Refunded today</p>\n  <p><vg-number id=\"n-spent\" locale=\"fr-FR\" value=\"1284.5\" format=\"currency\" currency=\"EUR\"></vg-number> of a 2 000,00 € daily limit</p>\n  <p class=\"ex-label\">Limit used</p>\n  <p><vg-number id=\"n-used\" locale=\"fr-FR\" value=\"0.64225\" format=\"percent\" digits=\"1\"></vg-number></p>\n  <p class=\"ex-label\">Tickets closed since 08:00</p>\n  <p><vg-number id=\"n-closed\" locale=\"fr-FR\" value=\"98\"></vg-number></p>\n</div>\n\n<script type=\"module\">\n  // Set value; only the digits that changed move.\n  const $ = (id) => document.getElementById(id);\n  function showDesk({ spent, closed }) {\n    $('n-spent').value = spent;\n    $('n-used').value = spent / 2000;\n    $('n-closed').value = closed;\n  }\n  document.getElementById('n-spent').closest('.ex-panel').showDesk = showDesk;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "count",
+   "title": "Count mode",
+   "note": "mode=count runs through the values in between instead of rolling digits, for a total that climbs. min-digits keeps the width steady while it counts.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-narrow\">\n  <p class=\"ex-label\">Tokens spent today</p>\n  <p><vg-number id=\"n\" locale=\"fr-FR\" value=\"48200\" format=\"compact\" digits=\"1\" min-digits=\"1\" mode=\"count\"></vg-number></p>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"n-up\">Add a run</button>\n  <button type=\"button\" id=\"n-reset\">Reset</button>\n</div>\n<script type=\"module\" data-nocode>\n  const n = document.getElementById('n');\n  document.getElementById('n-up').addEventListener('click', () => { n.value += 21500; });\n  document.getElementById('n-reset').addEventListener('click', () => { n.value = 48200; });\n</script>",
+   "code": "<div class=\"ex-panel ex-narrow\">\n  <p class=\"ex-label\">Tokens spent today</p>\n  <p><vg-number id=\"n\" locale=\"fr-FR\" value=\"48200\" format=\"compact\" digits=\"1\" min-digits=\"1\" mode=\"count\"></vg-number></p>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Big and small values",
+   "note": "A refund total in the millions and one under a euro, in the page’s locale. The box widens with the new digits at once; only the digits move.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium\">\n  <p class=\"ex-label\">Refunded this year</p>\n  <p><vg-number id=\"n-big\" locale=\"fr-FR\" value=\"1284950.5\" format=\"currency\" currency=\"EUR\"></vg-number></p>\n  <p class=\"ex-label\">Average model cost per run</p>\n  <p><vg-number id=\"n-small\" locale=\"fr-FR\" value=\"0.088\" format=\"currency\" currency=\"EUR\" digits=\"3\"></vg-number></p>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"n-go\">Change both</button>\n</div>\n<script type=\"module\" data-nocode>\n  const big = document.getElementById('n-big');\n  const small = document.getElementById('n-small');\n  let up = true;\n  document.getElementById('n-go').addEventListener('click', () => {\n    big.value = up ? 10284950.5 : 1284950.5;\n    small.value = up ? 0.091 : 0.088;\n    up = !up;\n  });\n</script>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <p class=\"ex-label\">Refunded this year</p>\n  <p><vg-number id=\"n-big\" locale=\"fr-FR\" value=\"1284950.5\" format=\"currency\" currency=\"EUR\"></vg-number></p>\n  <p class=\"ex-label\">Average model cost per run</p>\n  <p><vg-number id=\"n-small\" locale=\"fr-FR\" value=\"0.088\" format=\"currency\" currency=\"EUR\" digits=\"3\"></vg-number></p>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "motion/number.js",
+ "module": "motion/index.js",
+ "props": [
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "The number to show. Percent takes a ratio: 0.42 shows 42 %."
+  },
+  {
+   "name": "format",
+   "attr": "format",
+   "type": "String",
+   "default": "'decimal'",
+   "reflect": false,
+   "doc": "decimal | currency | percent | compact"
+  },
+  {
+   "name": "currency",
+   "attr": "currency",
+   "type": "String",
+   "default": "'EUR'",
+   "reflect": false,
+   "doc": "ISO currency code when format is currency"
+  },
+  {
+   "name": "compact",
+   "attr": "compact",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": false,
+   "doc": "Compact notation (1.2K) combined with any format"
+  },
+  {
+   "name": "locale",
+   "attr": "locale",
+   "type": "String",
+   "reflect": false,
+   "doc": "BCP 47 locale; empty follows the page"
+  },
+  {
+   "name": "digits",
+   "attr": "digits",
+   "type": "String",
+   "default": "''",
+   "reflect": false,
+   "doc": "Maximum fraction digits; empty uses the format's default"
+  },
+  {
+   "name": "minDigits",
+   "attr": "min-digits",
+   "type": "String",
+   "default": "''",
+   "reflect": false,
+   "doc": "Minimum fraction digits; empty uses the format's default"
+  },
+  {
+   "name": "mode",
+   "attr": "mode",
+   "type": "String",
+   "default": "'roll'",
+   "reflect": false,
+   "doc": "roll (default): changed digits roll, up when the number grows. count: the number runs through intermediate values."
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "motion/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A number that changes in front of the user.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>value</code></td><td>Number</td><td>0</td><td>Percent takes a ratio (0.42 → 42 %)</td></tr><tr><td><code>format</code></td><td>String</td><td><code>decimal</code></td><td><code>decimal</code>, <code>currency</code>, <code>percent</code>, <code>compact</code></td></tr><tr><td><code>currency</code></td><td>String</td><td><code>EUR</code></td><td>ISO code</td></tr><tr><td><code>compact</code></td><td>Boolean</td><td>false</td><td>Compact notation with any format</td></tr><tr><td><code>locale</code></td><td>String</td><td>page <code>lang</code></td><td>BCP 47</td></tr><tr><td><code>digits</code></td><td>String</td><td>format default</td><td>Maximum fraction digits</td></tr><tr><td><code>min-digits</code></td><td>String</td><td>format default</td><td>Minimum fraction digits (set it in count mode so the width holds)</td></tr><tr><td><code>mode</code></td><td>String</td><td><code>roll</code></td><td><code>roll</code>: changed digits roll, up when the number grows. <code>count</code>: runs through the values in between</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Property <code>text</code>: the formatted value. Events, slots, keyboard: none. Accessibility: the formatted value is a text node, updated in the same task as the prop; the animated digits are <code>aria-hidden</code>. It is not a live region: wrap it in one, or call <code>announce()</code>, if a change must be spoken. Timing: each digit takes <code>--vg-spring-snappy-dur</code>, units first, the whole roll inside <code>--vg-dur-3</code>.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "motion/_number.js",
+  "motion/_util.js",
+  "motion/number.js",
+  "motion/spring.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-motion-lab",
+ "next": "vg-presence-list"
+}

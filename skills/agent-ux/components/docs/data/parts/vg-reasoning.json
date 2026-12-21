@@ -1,0 +1,146 @@
+{
+ "tag": "vg-reasoning",
+ "name": "Reasoning",
+ "d": "“Thought for 12 s”, collapsible",
+ "lib": "chat",
+ "code": "CH·06",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "running",
+   "title": "Thinking now",
+   "note": "Short reasons, not a transcript of thought. While the agent thinks the block is open, the time ticks and reasons arrive one line at a time. Finish thinking: it closes itself, unless you opened it by hand.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-stack-lg ex-medium\">\n  <vg-message id=\"rs-r-m\" role=\"agent\" author=\"Refund agent\" status=\"streaming\">\n    <vg-reasoning id=\"rs-r\" streaming reasons='[\"Reading ticket #9912\", \"Looking up order #4821\"]'></vg-reasoning>\n    <vg-markdown id=\"rs-r-md\" streaming></vg-markdown>\n  </vg-message>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"rs-r-toggle\">Finish thinking</button>\n  <button type=\"button\" id=\"rs-r-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"rs-r-ev\">Open or close it to see vg-toggle.</p>\n</div>\n<script type=\"module\">\n  const r = document.getElementById('rs-r');\n  const btn = document.getElementById('rs-r-toggle');\n  const ev = document.getElementById('rs-r-ev');\n  const more = ['Checking the damaged-item rule: delivered 6 days ago, photo attached', 'Comparing 84,00 € with the 100 € approval threshold', 'Preparing the orders.refund call for approval'];\n  const m = document.getElementById('rs-r-m');\n  const md = document.getElementById('rs-r-md');\n  m.at = Date.now();\n  const answer = (text) => { md.text = text; md.streaming = !text; m.status = text ? 'done' : 'streaming'; };\n  let i = 0;\n  setInterval(() => { if (r.streaming && i < more.length) r.reasons = [...r.reasons, more[i++]]; }, 1100);\n  r.addEventListener('vg-toggle', (e) => { ev.textContent = `vg-toggle ${JSON.stringify(e.detail)}`; });\n  btn.addEventListener('click', () => {\n    r.streaming = !r.streaming;\n    btn.textContent = r.streaming ? 'Finish thinking' : 'Think again';\n    if (r.streaming) { r.startedAt = String(Date.now()); r.durationMs = 0; r.reasons = ['Reading ticket #9912']; i = 0; answer(''); }\n    else answer('Order **#4821** qualifies for a full refund of 84,00 € under the damaged-item rule. Nothing has been sent yet.');\n  });\n  document.getElementById('rs-r-reset').addEventListener('click', () => {\n    r.open = false;\n    r.startedAt = String(Date.now());\n    r.durationMs = 0;\n    r.reasons = ['Reading ticket #9912', 'Looking up order #4821'];\n    r.streaming = true;\n    answer('');\n    i = 0;\n    btn.textContent = 'Finish thinking';\n    ev.textContent = 'Open or close it to see vg-toggle.';\n  });\n</script>",
+   "code": "<div class=\"ex-stack-lg ex-medium\">\n  <vg-message id=\"rs-r-m\" role=\"agent\" author=\"Refund agent\" status=\"streaming\">\n    <vg-reasoning id=\"rs-r\" streaming reasons='[\"Reading ticket #9912\", \"Looking up order #4821\"]'></vg-reasoning>\n    <vg-markdown id=\"rs-r-md\" streaming></vg-markdown>\n  </vg-message>\n</div>\n\n<script type=\"module\">\n  const r = document.getElementById('rs-r');\n  const btn = document.getElementById('rs-r-toggle');\n  const ev = document.getElementById('rs-r-ev');\n  const more = ['Checking the damaged-item rule: delivered 6 days ago, photo attached', 'Comparing 84,00 € with the 100 € approval threshold', 'Preparing the orders.refund call for approval'];\n  const m = document.getElementById('rs-r-m');\n  const md = document.getElementById('rs-r-md');\n  m.at = Date.now();\n  const answer = (text) => { md.text = text; md.streaming = !text; m.status = text ? 'done' : 'streaming'; };\n  let i = 0;\n  setInterval(() => { if (r.streaming && i < more.length) r.reasons = [...r.reasons, more[i++]]; }, 1100);\n  r.addEventListener('vg-toggle', (e) => { ev.textContent = `vg-toggle ${JSON.stringify(e.detail)}`; });\n  btn.addEventListener('click', () => {\n    r.streaming = !r.streaming;\n    btn.textContent = r.streaming ? 'Finish thinking' : 'Think again';\n    if (r.streaming) { r.startedAt = String(Date.now()); r.durationMs = 0; r.reasons = ['Reading ticket #9912']; i = 0; answer(''); }\n    else answer('Order **#4821** qualifies for a full refund of 84,00 € under the damaged-item rule. Nothing has been sent yet.');\n  });\n  document.getElementById('rs-r-reset').addEventListener('click', () => {\n    r.open = false;\n    r.startedAt = String(Date.now());\n    r.durationMs = 0;\n    r.reasons = ['Reading ticket #9912', 'Looking up order #4821'];\n    r.streaming = true;\n    answer('');\n    i = 0;\n    btn.textContent = 'Finish thinking';\n    ev.textContent = 'Open or close it to see vg-toggle.';\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Finished thinking",
+   "note": "Closed by default, with how long it took. Open it to read the reasons; the collapsed content is inert, so keyboard focus never lands inside it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack-lg ex-medium\">\n  <vg-reasoning duration-ms=\"12000\" reasons='[\"Order #4821 was delivered 6 days ago, inside the 30-day window\", \"The photo shows a cracked base: damaged item, not a change of mind\", \"84,00 € is under the 100 € approval threshold\"]'></vg-reasoning>\n  <vg-reasoning open duration-ms=\"94000\" reasons='[\"Three orders match “lamp” for this customer; #4821 is the only one delivered this month\", \"The other two were refunded in March and are not relevant\"]'></vg-reasoning>\n</div>",
+   "code": "<div class=\"ex-stack-lg ex-medium\">\n  <vg-reasoning duration-ms=\"12000\" reasons='[\"Order #4821 was delivered 6 days ago, inside the 30-day window\", \"The photo shows a cracked base: damaged item, not a change of mind\", \"84,00 € is under the 100 € approval threshold\"]'></vg-reasoning>\n  <vg-reasoning open duration-ms=\"94000\" reasons='[\"Three orders match “lamp” for this customer; #4821 is the only one delivered this month\", \"The other two were refunded in March and are not relevant\"]'></vg-reasoning>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No notes kept",
+   "note": "When the agent kept no reasons, the block still says how long it thought and, opened, says so in one line instead of showing an empty box.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-reasoning open duration-ms=\"2000\"></vg-reasoning>\n</div>",
+   "code": "<div class=\"ex-medium\">\n  <vg-reasoning open duration-ms=\"2000\"></vg-reasoning>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Many reasons, long lines",
+   "note": "Each reason is one line that wraps; a long list stays a list, not a paragraph.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-reasoning id=\"rs-l\" open duration-ms=\"41000\"></vg-reasoning>\n</div>\n<script type=\"module\">\n  document.getElementById('rs-l').reasons = [\n    'Ticket #9912 was opened by Camille Durand on 18 December at 13:58 with one photo attached',\n    'Order #4821 holds one Arc floor lamp, brass, 79,00 €, and standard delivery, 5,00 €',\n    'Delivery was scanned at the Lyon hub on 12 December at 06:14 and marked damaged, then released anyway',\n    'The damaged-item rule applies within 30 days of delivery with a photo: both conditions hold',\n    'Orders under 100 € need no return, so no return label is created',\n    'Camille asked for refunds on her two earlier tickets, so a refund is the likelier choice',\n    'The carrier claim is our side of the problem and does not delay her refund',\n    'The refund goes to the Visa ending 6411, the card used for the order',\n  ];\n</script>",
+   "code": "<div class=\"ex-medium\">\n  <vg-reasoning id=\"rs-l\" open duration-ms=\"41000\"></vg-reasoning>\n</div>\n<script type=\"module\">\n  document.getElementById('rs-l').reasons = [\n    'Ticket #9912 was opened by Camille Durand on 18 December at 13:58 with one photo attached',\n    'Order #4821 holds one Arc floor lamp, brass, 79,00 €, and standard delivery, 5,00 €',\n    'Delivery was scanned at the Lyon hub on 12 December at 06:14 and marked damaged, then released anyway',\n    'The damaged-item rule applies within 30 days of delivery with a photo: both conditions hold',\n    'Orders under 100 € need no return, so no return label is created',\n    'Camille asked for refunds on her two earlier tickets, so a refund is the likelier choice',\n    'The carrier claim is our side of the problem and does not delay her refund',\n    'The refund goes to the Visa ending 6411, the card used for the order',\n  ];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "running",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "chat/reasoning.js",
+ "module": "chat/index.js",
+ "props": [
+  {
+   "name": "streaming",
+   "attr": "streaming",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The agent is still thinking"
+  },
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Expanded. Set by the reader's click, or by you for a static page."
+  },
+  {
+   "name": "startedAt",
+   "attr": "started-at",
+   "type": "String",
+   "reflect": false,
+   "doc": "When thinking started (ms or ISO). Defaults to the moment `streaming` turned on."
+  },
+  {
+   "name": "durationMs",
+   "attr": "duration-ms",
+   "type": "Number",
+   "reflect": false,
+   "doc": "How long it took, once done (ms). Measured if not given."
+  },
+  {
+   "name": "reasons",
+   "attr": "reasons",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Short reasons, one line each: \"The order is outside the 30-day window\""
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-toggle",
+   "cancelable": false
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "chat/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop (attribute)</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>streaming</code></td><td>Boolean</td><td>false</td><td>Thinking now: opens itself and the time ticks. When it turns false the block closes, unless the reader opened it.</td></tr><tr><td><code>open</code></td><td>Boolean</td><td>false</td><td>Expanded.</td></tr><tr><td><code>startedAt</code> (<code>started-at</code>)</td><td>ms or ISO</td><td>now</td><td></td></tr><tr><td><code>durationMs</code> (<code>duration-ms</code>)</td><td>Number</td><td>measured</td><td>&quot;Thought for 12 s&quot;.</td></tr><tr><td><code>reasons</code></td><td>String[]</td><td><code>[]</code></td><td>Short reasons, one line each.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Slot: default, for richer content inside the disclosure. Event: <code>vg-toggle</code> <code>{ open }</code>. Keyboard: the summary is a button with <code>aria-expanded</code>; collapsed content is <code>inert</code>.</p>"
+   }
+  ]
+ },
+ "files": [
+  "chat/_icons.js",
+  "chat/_util.js",
+  "chat/reasoning.js",
+  "core/element.js",
+  "core/icons.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-prompt-input",
+ "next": "vg-suggestions"
+}

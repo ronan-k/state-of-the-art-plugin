@@ -1,5 +1,5 @@
 "use client";
-// <vg-empty> for React: Empty state. UNTESTED in a React app (see registry/README.md).
+// <vg-empty> for React: Empty state. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: states/empty.js. Example:
 //   <VgEmpty variant="first-use" heading="No refund requests yet" actionLabel="Import refund requests" onAction={importRequests} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

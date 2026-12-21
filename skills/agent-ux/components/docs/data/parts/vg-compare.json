@@ -1,0 +1,178 @@
+{
+ "tag": "vg-compare",
+ "name": "Compare",
+ "d": "Two outputs for the same case, side by side, differences marked",
+ "lib": "observe",
+ "code": "OB·03",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Two answers, one verdict",
+   "note": "The same case answered by two versions, with the words that differ marked on each side. Struck through means only in A, underlined means only in B; neither means better. Keys 1, 2 and 3 choose while focus is inside.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-compare id=\"cmp\"></vg-compare>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"cmp-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"cmp-ev\">Choose a verdict to see the event.</p>\n</div>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const suite = data.evalSuite;\n  const c = suite.cases.find((x) => x.id === 'case-16');\n  const el = document.getElementById('cmp');\n  Object.assign(el, {\n    caseId: c.id, caseTitle: c.title, input: c.input,\n    a: { label: 'v1.3', text: suite.results['v1.3'][c.id].output },\n    b: { label: 'v1.4', text: suite.results['v1.4'][c.id].output },\n  });\n  el.addEventListener('vg-compare-verdict', (e) => {\n    // Save e.detail.verdict for e.detail.caseId.\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const el = document.getElementById('cmp');\n  const ev = document.getElementById('cmp-ev');\n  el.addEventListener('vg-compare-verdict', (e) => { ev.textContent = `vg-compare-verdict { caseId: \"${e.detail.caseId}\", verdict: \"${e.detail.verdict}\" }`; });\n  document.getElementById('cmp-reset').addEventListener('click', () => { el.verdict = ''; ev.textContent = 'Choose a verdict to see the event.'; });\n</script>",
+   "code": "<vg-compare id=\"cmp\"></vg-compare>\n\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const suite = data.evalSuite;\n  const c = suite.cases.find((x) => x.id === 'case-16');\n  const el = document.getElementById('cmp');\n  Object.assign(el, {\n    caseId: c.id, caseTitle: c.title, input: c.input,\n    a: { label: 'v1.3', text: suite.results['v1.3'][c.id].output },\n    b: { label: 'v1.4', text: suite.results['v1.4'][c.id].output },\n  });\n  el.addEventListener('vg-compare-verdict', (e) => {\n    // Save e.detail.verdict for e.detail.caseId.\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "blind",
+   "title": "Blind until you choose",
+   "note": "Blind hides which version wrote which answer until a verdict is given, so the reviewer judges the text and not the version number.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-compare id=\"cmp\" blind></vg-compare>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const suite = data.evalSuite;\n  const c = suite.cases.find((x) => x.id === 'case-09');\n  Object.assign(document.getElementById('cmp'), {\n    caseId: c.id, caseTitle: c.title, input: c.input,\n    a: { label: 'v1.3', text: suite.results['v1.3'][c.id].output },\n    b: { label: 'v1.4', text: suite.results['v1.4'][c.id].output },\n  });\n</script>",
+   "code": "<vg-compare id=\"cmp\" blind></vg-compare>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const suite = data.evalSuite;\n  const c = suite.cases.find((x) => x.id === 'case-09');\n  Object.assign(document.getElementById('cmp'), {\n    caseId: c.id, caseTitle: c.title, input: c.input,\n    a: { label: 'v1.3', text: suite.results['v1.3'][c.id].output },\n    b: { label: 'v1.4', text: suite.results['v1.4'][c.id].output },\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Verdict given",
+   "note": "Once a verdict is set, the chosen side is marked and the radio group holds the answer.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-compare id=\"cmp\" verdict=\"b\"></vg-compare>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const suite = data.evalSuite;\n  const c = suite.cases.find((x) => x.id === 'case-06');\n  Object.assign(document.getElementById('cmp'), {\n    caseId: c.id, caseTitle: c.title, input: c.input,\n    a: { label: 'v1.3', text: suite.results['v1.3'][c.id].output },\n    b: { label: 'v1.4', text: suite.results['v1.4'][c.id].output },\n  });\n</script>",
+   "code": "<vg-compare id=\"cmp\" verdict=\"b\"></vg-compare>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const suite = data.evalSuite;\n  const c = suite.cases.find((x) => x.id === 'case-06');\n  Object.assign(document.getElementById('cmp'), {\n    caseId: c.id, caseTitle: c.title, input: c.input,\n    a: { label: 'v1.3', text: suite.results['v1.3'][c.id].output },\n    b: { label: 'v1.4', text: suite.results['v1.4'][c.id].output },\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "same",
+   "title": "Identical answers",
+   "note": "When both versions wrote the same words there is nothing to mark, and the part says so.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-compare id=\"cmp\"></vg-compare>\n<script type=\"module\">\n  const text = 'Hello Camille, 84,00 € is on its way back to the card you paid with. It should show within 3 to 5 working days.';\n  Object.assign(document.getElementById('cmp'), {\n    caseId: 'case-01', caseTitle: 'Damaged lamp, first contact', input: 'My desk lamp arrived with a cracked base. Order #4821.',\n    a: { label: 'v1.3', text }, b: { label: 'v1.4', text },\n  });\n</script>",
+   "code": "<vg-compare id=\"cmp\"></vg-compare>\n<script type=\"module\">\n  const text = 'Hello Camille, 84,00 € is on its way back to the card you paid with. It should show within 3 to 5 working days.';\n  Object.assign(document.getElementById('cmp'), {\n    caseId: 'case-01', caseTitle: 'Damaged lamp, first contact', input: 'My desk lamp arrived with a cracked base. Order #4821.',\n    a: { label: 'v1.3', text }, b: { label: 'v1.4', text },\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing to compare",
+   "note": "Without two outputs the part says what it needs.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-compare></vg-compare>",
+   "code": "<vg-compare></vg-compare>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "observe/compare.js",
+ "module": "observe/index.js",
+ "props": [
+  {
+   "name": "caseId",
+   "attr": "case-id",
+   "type": "String",
+   "reflect": false,
+   "doc": "Id of the case, passed back with the verdict"
+  },
+  {
+   "name": "caseTitle",
+   "attr": "case-title",
+   "type": "String",
+   "reflect": false,
+   "doc": "Title of the case"
+  },
+  {
+   "name": "input",
+   "attr": "input",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the agent was given"
+  },
+  {
+   "name": "a",
+   "attr": "a",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ label, text }: the first output (usually the baseline version)"
+  },
+  {
+   "name": "b",
+   "attr": "b",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ label, text }: the second output"
+  },
+  {
+   "name": "verdict",
+   "attr": "verdict",
+   "type": "String",
+   "reflect": false,
+   "doc": "a | b | same | ''"
+  },
+  {
+   "name": "blind",
+   "attr": "blind",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Hide the version labels so the judgement is not swayed by knowing which is newer"
+  },
+  {
+   "name": "highlight",
+   "attr": "highlight",
+   "type": "Boolean",
+   "default": "true",
+   "reflect": false,
+   "doc": "Mark the words that differ"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-compare-verdict",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "observe/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "notes",
+    "html": "<table><thead><tr><th scope=\"col\"></th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Props</td><td><code>caseId</code> · <code>caseTitle</code> · <code>input</code> · <code>a</code> <code>{ label, text }</code> · <code>b</code> <code>{ label, text }</code> · <code>verdict</code> <code>a</code>|<code>b</code>|<code>same</code> · <code>blind</code> (hide the labels until a verdict is given) · <code>highlight</code> (mark differences, default on)</td></tr><tr><td>Events</td><td><code>vg-compare-verdict</code> <code>{ verdict, caseId, a, b }</code></td></tr><tr><td>Slots</td><td>none</td></tr><tr><td>Keyboard</td><td>While focus is inside: <code>1</code> A is better, <code>2</code> B is better, <code>3</code> about the same, <code>D</code> switches the difference marking. The verdict is a radio group, so arrow keys work too. Shortcuts are ignored while typing in a field or with a modifier held.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>diff.js</code> (no DOM): <code>diffWords(a, b, { maxCells })</code> returns <code>{ ops: [{ type: 'equal'|'insert'|'delete', text }], bounded }</code>. It is an LCS over words; above <code>maxCells</code> it falls back to one delete and one insert and sets <code>bounded</code>. Differences are marked without green or red (strike for A, underline for B): a difference is not a verdict.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "observe/_base.js",
+  "observe/_util.js",
+  "observe/compare.js",
+  "observe/diff.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-autonomy-ledger",
+ "next": "vg-cost-chart"
+}

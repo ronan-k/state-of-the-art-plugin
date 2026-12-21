@@ -163,11 +163,11 @@ test('the wrappers do not import the kit statically (a server render would crash
   }
 });
 
-test('wrappers declare "use client" and say they are untested', () => {
+test('wrappers declare "use client" and say where they were tested', () => {
   for (const f of readdirSync(join(ROOT, 'registry/react')).filter((f) => f.endsWith('.tsx'))) {
     const src = read('registry/react/' + f);
     assert.match(src, /^"use client";/, f);
-    assert.match(src, /UNTESTED/, f);
+    assert.match(src, /Tested with Next\.js 16 and React 19 only/, f);
   }
   assert.match(read('registry/README.md'), /untested/i);
 });

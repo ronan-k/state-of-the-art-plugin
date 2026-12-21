@@ -1,0 +1,76 @@
+<vg-example id="overview" title="Two answers, one verdict" note="The same case answered by two versions, with the words that differ marked on each side. Struck through means only in A, underlined means only in B; neither means better. Keys 1, 2 and 3 choose while focus is inside." card>
+  <vg-compare id="cmp"></vg-compare>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="cmp-reset">Reset</button>
+    <p class="ex-ev" id="cmp-ev">Choose a verdict to see the event.</p>
+  </div>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    const suite = data.evalSuite;
+    const c = suite.cases.find((x) => x.id === 'case-16');
+    const el = document.getElementById('cmp');
+    Object.assign(el, {
+      caseId: c.id, caseTitle: c.title, input: c.input,
+      a: { label: 'v1.3', text: suite.results['v1.3'][c.id].output },
+      b: { label: 'v1.4', text: suite.results['v1.4'][c.id].output },
+    });
+    el.addEventListener('vg-compare-verdict', (e) => {
+      // Save e.detail.verdict for e.detail.caseId.
+    });
+  </script>
+  <script type="module" data-nocode>
+    const el = document.getElementById('cmp');
+    const ev = document.getElementById('cmp-ev');
+    el.addEventListener('vg-compare-verdict', (e) => { ev.textContent = `vg-compare-verdict { caseId: "${e.detail.caseId}", verdict: "${e.detail.verdict}" }`; });
+    document.getElementById('cmp-reset').addEventListener('click', () => { el.verdict = ''; ev.textContent = 'Choose a verdict to see the event.'; });
+  </script>
+</vg-example>
+
+<vg-example id="blind" title="Blind until you choose" note="Blind hides which version wrote which answer until a verdict is given, so the reviewer judges the text and not the version number.">
+  <vg-compare id="cmp" blind></vg-compare>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    const suite = data.evalSuite;
+    const c = suite.cases.find((x) => x.id === 'case-09');
+    Object.assign(document.getElementById('cmp'), {
+      caseId: c.id, caseTitle: c.title, input: c.input,
+      a: { label: 'v1.3', text: suite.results['v1.3'][c.id].output },
+      b: { label: 'v1.4', text: suite.results['v1.4'][c.id].output },
+    });
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Verdict given" note="Once a verdict is set, the chosen side is marked and the radio group holds the answer.">
+  <vg-compare id="cmp" verdict="b"></vg-compare>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    const suite = data.evalSuite;
+    const c = suite.cases.find((x) => x.id === 'case-06');
+    Object.assign(document.getElementById('cmp'), {
+      caseId: c.id, caseTitle: c.title, input: c.input,
+      a: { label: 'v1.3', text: suite.results['v1.3'][c.id].output },
+      b: { label: 'v1.4', text: suite.results['v1.4'][c.id].output },
+    });
+  </script>
+</vg-example>
+
+<vg-example id="same" title="Identical answers" note="When both versions wrote the same words there is nothing to mark, and the part says so.">
+  <vg-compare id="cmp"></vg-compare>
+  <script type="module">
+    const text = 'Hello Camille, 84,00 € is on its way back to the card you paid with. It should show within 3 to 5 working days.';
+    Object.assign(document.getElementById('cmp'), {
+      caseId: 'case-01', caseTitle: 'Damaged lamp, first contact', input: 'My desk lamp arrived with a cracked base. Order #4821.',
+      a: { label: 'v1.3', text }, b: { label: 'v1.4', text },
+    });
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing to compare" note="Without two outputs the part says what it needs.">
+  <vg-compare></vg-compare>
+</vg-example>

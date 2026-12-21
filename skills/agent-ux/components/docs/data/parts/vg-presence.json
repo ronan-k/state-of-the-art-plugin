@@ -1,0 +1,174 @@
+{
+ "tag": "vg-presence",
+ "name": "State gallery",
+ "d": "The agent's mark",
+ "lib": "presence",
+ "code": "PR·03",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "states",
+   "title": "Eight states, one trace",
+   "note": "Each state is a different geometry of the same seven strokes, so states are told apart without motion and without colour. Offline is the only one that leaves the agent colour.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\">\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"idle\"></vg-presence><p class=\"ex-label\">Idle</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"listening\" level=\"0.5\"></vg-presence><p class=\"ex-label\">Listening</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"thinking\"></vg-presence><p class=\"ex-label\">Thinking</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"speaking\" level=\"0.6\"></vg-presence><p class=\"ex-label\">Speaking</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"acting\"></vg-presence><p class=\"ex-label\">Acting</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"waiting\"></vg-presence><p class=\"ex-label\">Waiting</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"error\"></vg-presence><p class=\"ex-label\">Error</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"offline\"></vg-presence><p class=\"ex-label\">Offline</p></div>\n</div>",
+   "code": "<div class=\"ex-row-center\">\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"idle\"></vg-presence><p class=\"ex-label\">Idle</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"listening\" level=\"0.5\"></vg-presence><p class=\"ex-label\">Listening</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"thinking\"></vg-presence><p class=\"ex-label\">Thinking</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"speaking\" level=\"0.6\"></vg-presence><p class=\"ex-label\">Speaking</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"acting\"></vg-presence><p class=\"ex-label\">Acting</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"waiting\"></vg-presence><p class=\"ex-label\">Waiting</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"error\"></vg-presence><p class=\"ex-label\">Error</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"offline\"></vg-presence><p class=\"ex-label\">Offline</p></div>\n</div>",
+   "react": "import { VgPresence } from \"@/components/agent-ux/presence\";\n\n<VgPresence state={presence.state} label={presence.label} level={micLevel} size={40} />"
+  },
+  {
+   "id": "bench",
+   "title": "Switch state, move the level",
+   "note": "Change state twice quickly: the second transition starts from wherever the strokes are. Listening and speaking follow the level; acting shows real progress when the step reports it.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\">\n  <vg-presence id=\"pr\" size=\"96\" state=\"listening\" level=\"0.4\"></vg-presence>\n  <div class=\"ex-row-center\">\n    <vg-presence class=\"pr-mini\" size=\"40\" state=\"listening\" level=\"0.4\" decorative></vg-presence>\n    <vg-presence class=\"pr-mini\" size=\"24\" state=\"listening\" level=\"0.4\" decorative></vg-presence>\n    <vg-presence class=\"pr-mini\" size=\"16\" state=\"listening\" level=\"0.4\" decorative></vg-presence>\n  </div>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" data-state=\"idle\">Idle</button>\n  <button type=\"button\" data-state=\"listening\" aria-pressed=\"true\">Listening</button>\n  <button type=\"button\" data-state=\"thinking\">Thinking</button>\n  <button type=\"button\" data-state=\"speaking\">Speaking</button>\n  <button type=\"button\" data-state=\"acting\">Acting, 60 %</button>\n  <button type=\"button\" data-state=\"waiting\">Waiting</button>\n  <button type=\"button\" data-state=\"error\">Error</button>\n  <button type=\"button\" id=\"pr-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"pr-ev\">currentLabel: Listening</p>\n</div>\n<script type=\"module\">\n  const marks = [document.getElementById('pr'), ...document.querySelectorAll('.pr-mini')];\n  // A stand-in for a microphone level: a real app passes analyser values about 20 times a second.\n  let t = 0;\n  setInterval(() => {\n    t += 50;\n    const level = Math.min(1, Math.abs(Math.sin(t * 0.011)) * (0.45 + 0.55 * Math.abs(Math.sin(t * 0.0027))) + 0.05);\n    for (const m of marks) m.level = level;\n  }, 50);\n</script>\n<script type=\"module\" data-nocode>\n  const marks = [document.getElementById('pr'), ...document.querySelectorAll('.pr-mini')];\n  const ev = document.getElementById('pr-ev');\n  const buttons = [...document.querySelectorAll('[data-state]')];\n  const set = (state) => {\n    for (const m of marks) { m.state = state; m.progress = state === 'acting' ? 0.6 : -1; }\n    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.state === state)));\n    ev.textContent = `currentLabel: ${marks[0].currentLabel}`;\n  };\n  buttons.forEach((b) => b.addEventListener('click', () => set(b.dataset.state)));\n  document.getElementById('pr-reset').addEventListener('click', () => set('listening'));\n</script>",
+   "code": "<div class=\"ex-row-center\">\n  <vg-presence id=\"pr\" size=\"96\" state=\"listening\" level=\"0.4\"></vg-presence>\n  <div class=\"ex-row-center\">\n    <vg-presence class=\"pr-mini\" size=\"40\" state=\"listening\" level=\"0.4\" decorative></vg-presence>\n    <vg-presence class=\"pr-mini\" size=\"24\" state=\"listening\" level=\"0.4\" decorative></vg-presence>\n    <vg-presence class=\"pr-mini\" size=\"16\" state=\"listening\" level=\"0.4\" decorative></vg-presence>\n  </div>\n</div>\n\n<script type=\"module\">\n  const marks = [document.getElementById('pr'), ...document.querySelectorAll('.pr-mini')];\n  // A stand-in for a microphone level: a real app passes analyser values about 20 times a second.\n  let t = 0;\n  setInterval(() => {\n    t += 50;\n    const level = Math.min(1, Math.abs(Math.sin(t * 0.011)) * (0.45 + 0.55 * Math.abs(Math.sin(t * 0.0027))) + 0.05);\n    for (const m of marks) m.level = level;\n  }, 50);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "sizes",
+   "title": "Four sizes",
+   "note": "16, 24, 40 and 96 px; any other size snaps to the nearest. Small sizes thicken the stroke so the pose still reads.",
+   "stage": "center",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\">\n  <vg-presence size=\"16\" state=\"acting\" label=\"Refunding order #4821\"></vg-presence>\n  <vg-presence size=\"24\" state=\"acting\" label=\"Refunding order #4821\"></vg-presence>\n  <vg-presence size=\"40\" state=\"acting\" label=\"Refunding order #4821\"></vg-presence>\n  <vg-presence size=\"96\" state=\"acting\" label=\"Refunding order #4821\"></vg-presence>\n</div>",
+   "code": "<div class=\"ex-row-center\">\n  <vg-presence size=\"16\" state=\"acting\" label=\"Refunding order #4821\"></vg-presence>\n  <vg-presence size=\"24\" state=\"acting\" label=\"Refunding order #4821\"></vg-presence>\n  <vg-presence size=\"40\" state=\"acting\" label=\"Refunding order #4821\"></vg-presence>\n  <vg-presence size=\"96\" state=\"acting\" label=\"Refunding order #4821\"></vg-presence>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "still",
+   "title": "Still poses",
+   "note": "still freezes each state on its static pose: no loop, no level following. It is exactly what a user with reduced motion sees.",
+   "stage": "center",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\">\n  <vg-presence still size=\"40\" state=\"listening\" label=\"Listening\"></vg-presence>\n  <vg-presence still size=\"40\" state=\"thinking\" label=\"Planning\"></vg-presence>\n  <vg-presence still size=\"40\" state=\"speaking\" label=\"Replying\"></vg-presence>\n  <vg-presence still size=\"40\" state=\"waiting\" label=\"Waiting for your approval\"></vg-presence>\n</div>",
+   "code": "<div class=\"ex-row-center\">\n  <vg-presence still size=\"40\" state=\"listening\" label=\"Listening\"></vg-presence>\n  <vg-presence still size=\"40\" state=\"thinking\" label=\"Planning\"></vg-presence>\n  <vg-presence still size=\"40\" state=\"speaking\" label=\"Replying\"></vg-presence>\n  <vg-presence still size=\"40\" state=\"waiting\" label=\"Waiting for your approval\"></vg-presence>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "states",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "agent-ux-presence",
+ "file": "presence/presence.js",
+ "module": "presence/index.js",
+ "props": [
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'idle'",
+   "reflect": true,
+   "doc": "idle | listening | thinking | speaking | acting | waiting | error | offline"
+  },
+  {
+   "name": "level",
+   "attr": "level",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "0..1 input level (listening) or output level (speaking). Smoothed here; pass raw values."
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the state means right now, in plain words: \"Searching order history\". Defaults to the state's name."
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "Number",
+   "default": "24",
+   "reflect": true,
+   "doc": "16 | 24 | 40 | 96 (px). Other values snap to the nearest."
+  },
+  {
+   "name": "progress",
+   "attr": "progress",
+   "type": "Number",
+   "default": "-1",
+   "reflect": false,
+   "doc": "0..1 progress of the current action when it is known; leave unset for unknown."
+  },
+  {
+   "name": "still",
+   "attr": "still",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "Show the static pose only: no loop, no level following. For galleries and dense lists."
+  },
+  {
+   "name": "decorative",
+   "attr": "decorative",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": false,
+   "doc": "The label is already written next to the mark: hide the mark from assistive tech and do not announce."
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "presence/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>state</code></td><td>String</td><td><code>idle</code></td><td>One of <code>STATES</code></td></tr><tr><td><code>level</code></td><td>Number 0..1</td><td><code>0</code></td><td>Input level while listening, output level while speaking. Smoothed inside</td></tr><tr><td><code>label</code></td><td>String</td><td>state name</td><td>Plain words for the state; becomes the <code>aria-label</code></td></tr><tr><td><code>size</code></td><td>Number</td><td><code>24</code></td><td>16, 24, 40 or 96 px; other values snap to the nearest</td></tr><tr><td><code>progress</code></td><td>Number 0..1</td><td><code>-1</code></td><td>Progress of the current action when known; negative = unknown (the arrow loops)</td></tr><tr><td><code>still</code></td><td>Boolean</td><td><code>false</code></td><td>Static pose only, no loop and no level following</td></tr><tr><td><code>decorative</code></td><td>Boolean</td><td><code>false</code></td><td>The label is written next to the mark: hide it from assistive tech, do not announce</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>No events, no slots, not focusable. <code>role=&quot;img&quot;</code>; a change to <code>waiting</code> or <code>error</code> is announced politely. Transitions take <code>--vg-dur-2</code> (16 and 24 px) or <code>--vg-dur-3</code> (40 and 96 px) with <code>--vg-ease-out</code>, and restart from the current geometry when interrupted. Frames are requested only while something moves, and not while the element is off-screen or the tab is hidden. With reduced motion (or <code>still</code>) each state is a fixed pose.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "presence/_poses.js",
+  "presence/_util.js",
+  "presence/presence.js",
+  "presence/state-machine.js"
+ ],
+ "install": {
+  "item": "agent-ux-presence",
+  "url": "https://agent-ux.example/registry/r/agent-ux-presence.json",
+  "wrapper": "registry/react/presence.tsx",
+  "target": "components/agent-ux/presence.tsx",
+  "component": "VgPresence",
+  "handlers": []
+ },
+ "usedBy": [
+  "vg-agent-fill",
+  "vg-assistant-sheet",
+  "vg-not-sure",
+  "vg-permission-ask",
+  "vg-voice-mode",
+  "vg-waiting",
+  "vg-activity",
+  "vg-agent-badge",
+  "vg-voice-bar"
+ ],
+ "usedIn": [],
+ "prev": "vg-agent-badge",
+ "next": "vg-status"
+}

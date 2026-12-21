@@ -1,5 +1,5 @@
 "use client";
-// <vg-thread> for React: Chat thread. UNTESTED in a React app (see registry/README.md).
+// <vg-thread> for React: Chat thread. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: chat/thread.js. Example:
 //   <VgThread className="h-96"><VgMessage role="user" text="Refund my order" /></VgThread>
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

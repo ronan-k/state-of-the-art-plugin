@@ -1,0 +1,197 @@
+{
+ "tag": "vg-progress",
+ "name": "Progress",
+ "d": "How far along a process is, in words and numbers, never a lone spinner",
+ "lib": "states",
+ "code": "ST·07",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Sending refunds",
+   "note": "Always a label and numbers, “7 of 12 refunds”, and a line for what is happening now. It ends in a done state that is announced.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-progress id=\"pg\" label=\"Sending refunds\" value=\"7\" max=\"12\" unit=\"refund\" note=\"Now: 60,00 € to Hugo Marchand\"></vg-progress>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"pg-run\">Run again</button>\n</div>\n<script type=\"module\" data-nocode>\n  const bar = document.getElementById('pg');\n  const names = ['Camille Durand', 'Hugo Marchand', 'Nadia Benali', 'Bastien Leroy', 'Inès Roche', 'Julien Roche', 'Mei Chen', 'Léa Garnier', 'Tom Bertin', 'Sofia Alves', 'Yanis Haddad', 'Chloé Martin'];\n  let t;\n  document.getElementById('pg-run').addEventListener('click', () => {\n    clearInterval(t);\n    Object.assign(bar, { value: 0, state: 'running', label: 'Sending refunds', note: `Now: ${names[0]}` });\n    t = setInterval(() => {\n      bar.value++;\n      if (bar.value >= bar.max) { clearInterval(t); Object.assign(bar, { state: 'done', label: 'Sent refunds', note: '' }); }\n      else bar.note = `Now: ${names[bar.value]}`;\n    }, 450);\n  });\n</script>",
+   "code": "<div class=\"ex-medium\">\n  <vg-progress id=\"pg\" label=\"Sending refunds\" value=\"7\" max=\"12\" unit=\"refund\" note=\"Now: 60,00 € to Hugo Marchand\"></vg-progress>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "running",
+   "title": "Unknown length",
+   "note": "When the length is unknown it counts elapsed time instead of showing a bare spinner, and says whether you can keep working.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-progress variant=\"indeterminate\" label=\"Exporting the December refund report\" note=\"Large exports can take a few minutes. You can keep working.\"></vg-progress>\n</div>",
+   "code": "<div class=\"ex-medium\">\n  <vg-progress variant=\"indeterminate\" label=\"Exporting the December refund report\" note=\"Large exports can take a few minutes. You can keep working.\"></vg-progress>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "steps",
+   "title": "A process in steps",
+   "note": "Named steps with the current one marked, read out as “Step 2 of 4: Check the balance”.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-progress id=\"pg\" variant=\"steps\" label=\"Refund order #4821\" step=\"2\" steps='[\"Check the order\",\"Check the balance\",\"Send 84,00 €\",\"Email Camille\"]'></vg-progress>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"pg-next\">Next step</button>\n</div>\n<script type=\"module\" data-nocode>\n  const steps = document.getElementById('pg');\n  document.getElementById('pg-next').addEventListener('click', () => {\n    if (steps.state === 'done') Object.assign(steps, { state: 'running', step: 1 });\n    else if (steps.step >= steps.steps.length) steps.state = 'done';\n    else steps.step++;\n  });\n</script>",
+   "code": "<div class=\"ex-medium\">\n  <vg-progress id=\"pg\" variant=\"steps\" label=\"Refund order #4821\" step=\"2\" steps='[\"Check the order\",\"Check the balance\",\"Send 84,00 €\",\"Email Camille\"]'></vg-progress>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Done",
+   "note": "The finished state keeps the count, so the reader knows how much was done, not only that it ended.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-progress label=\"Sent refunds\" value=\"12\" max=\"12\" unit=\"refund\" state=\"done\"></vg-progress>\n</div>",
+   "code": "<div class=\"ex-medium\">\n  <vg-progress label=\"Sent refunds\" value=\"12\" max=\"12\" unit=\"refund\" state=\"done\"></vg-progress>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Stopped partway",
+   "note": "A failure says where it stopped and what happened to the rest.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-progress label=\"Sending refunds\" value=\"7\" max=\"12\" unit=\"refund\" state=\"failed\" note=\"The payments provider stopped answering. 7 refunds were sent; the other 5 were not charged and are still in the queue.\"></vg-progress>\n</div>",
+   "code": "<div class=\"ex-medium\">\n  <vg-progress label=\"Sending refunds\" value=\"7\" max=\"12\" unit=\"refund\" state=\"failed\" note=\"The payments provider stopped answering. 7 refunds were sent; the other 5 were not charged and are still in the queue.\"></vg-progress>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "states/progress.js",
+ "module": "states/index.js",
+ "props": [
+  {
+   "name": "variant",
+   "attr": "variant",
+   "type": "String",
+   "default": "'bar'",
+   "reflect": true,
+   "doc": "bar | indeterminate | steps"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is in progress: \"Sending refunds\""
+  },
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "bar: how many are done"
+  },
+  {
+   "name": "max",
+   "attr": "max",
+   "type": "Number",
+   "default": "100",
+   "reflect": false,
+   "doc": "bar: out of how many"
+  },
+  {
+   "name": "unit",
+   "attr": "unit",
+   "type": "String",
+   "reflect": false,
+   "doc": "bar: what is counted, singular: \"refund\". Without it the bar shows a percentage."
+  },
+  {
+   "name": "units",
+   "attr": "units",
+   "type": "String",
+   "reflect": false,
+   "doc": "bar: irregular plural of unit: \"entries\""
+  },
+  {
+   "name": "steps",
+   "attr": "steps",
+   "type": "Array",
+   "reflect": false,
+   "doc": "steps: the step names, in order"
+  },
+  {
+   "name": "step",
+   "attr": "step",
+   "type": "Number",
+   "default": "1",
+   "reflect": false,
+   "doc": "steps: the current step, 1-based"
+  },
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'running'",
+   "reflect": true,
+   "doc": "running | done | failed"
+  },
+  {
+   "name": "startedAt",
+   "attr": "started-at",
+   "type": "String",
+   "reflect": false,
+   "doc": "indeterminate: when it started (ms or ISO). Default: when the element appeared."
+  },
+  {
+   "name": "note",
+   "attr": "note",
+   "type": "String",
+   "reflect": false,
+   "doc": "A line under the bar: what is happening now, or why it stopped"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "states/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>variant</code></td><td>String</td><td><code>bar</code></td><td><code>bar</code>, <code>indeterminate</code>, <code>steps</code>.</td></tr><tr><td><code>label</code></td><td>String</td><td></td><td>What is in progress. Required.</td></tr><tr><td><code>value</code> / <code>max</code></td><td>Number</td><td>0 / 100</td><td><code>bar</code>.</td></tr><tr><td><code>unit</code> / <code>units</code></td><td>String</td><td></td><td>&quot;refund&quot; / irregular plural. Without a unit the bar shows a percentage.</td></tr><tr><td><code>steps</code></td><td>Array</td><td><code>[]</code></td><td><code>steps</code>: step names.</td></tr><tr><td><code>step</code></td><td>Number</td><td>1</td><td><code>steps</code>: current step, 1-based.</td></tr><tr><td><code>state</code></td><td>String</td><td><code>running</code></td><td><code>running</code>, <code>done</code>, <code>failed</code>.</td></tr><tr><td><code>started-at</code></td><td>String</td><td>on connect</td><td><code>indeterminate</code>: start time for the elapsed counter.</td></tr><tr><td><code>note</code></td><td>String</td><td></td><td>Line under the bar.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Accessibility: <code>role=&quot;progressbar&quot;</code> labelled by the label, <code>aria-valuetext</code> such as &quot;7 of 12 refunds, 58%&quot;, &quot;Step 2 of 4: Check the balance&quot;, &quot;Exporting report, 12 s elapsed&quot;; done and failed are announced.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "states/_util.js",
+  "states/format.js",
+  "states/progress.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-inline-edit",
+ "next": "vg-skeleton"
+}

@@ -1,169 +1,175 @@
 <!doctype html>
-<html lang="en" data-vg-locale="fr-FR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent UX components: libraries for agents that act</title>
-<link rel="stylesheet" href="../tokens/tokens.css">
-<link rel="stylesheet" href="docs.css">
-<script type="module" src="docs.js"></script>
-<script type="module" src="../agent/index.js"></script>
-<script type="module" src="../presence/index.js"></script>
+<title>Parts catalogue: components for agents that act</title>
+<meta name="description" content="Every part, live: plans to approve, steps to watch, receipts to undo, and the customer's side on a phone. Web Components with React wrappers.">
+<script>try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="lib.css">
 <style>
-  .ov-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--vg-s-9); align-items: start; }
-  .ov-live { border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); padding: var(--vg-s-6); display: grid; gap: var(--vg-s-5); }
-  .ov-live-head { display: flex; align-items: center; gap: var(--vg-s-4); font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
-  .ov-live-head strong { color: var(--vg-fg); font-weight: 600; }
-  .ov-tiers { width: 100%; border-collapse: collapse; }
-  .ov-tiers th, .ov-tiers td { text-align: left; vertical-align: top; padding: var(--vg-s-5) var(--vg-s-6) var(--vg-s-5) 0; border-bottom: var(--vg-border); }
-  .ov-tiers thead th { font-size: var(--vg-text-2xs); letter-spacing: var(--vg-tracking-caps); text-transform: uppercase; color: var(--vg-fg-3); font-weight: 600; }
-  .ov-tiers tbody th { font-weight: 600; white-space: nowrap; padding-left: var(--vg-s-5); border-left: 4px solid var(--vg-read); }
-  .ov-tiers tbody tr[data-tier="write"] th { border-left-color: var(--vg-write); }
-  .ov-tiers tbody tr[data-tier="costly"] th { border-left-color: var(--vg-costly); }
-  .ov-tiers td { color: var(--vg-fg-2); }
-  .ov-tiers td code { white-space: nowrap; }
-  .ov-libs { list-style: none; margin: 0; padding: 0; border-top: var(--vg-border); }
-  .ov-libs li { display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; gap: var(--vg-s-6); align-items: baseline; padding: var(--vg-s-5) 0; border-bottom: var(--vg-border); }
-  .ov-libs a.name { font: 650 var(--vg-text-lg) var(--vg-font-display); color: var(--vg-fg); text-decoration: none; }
-  .ov-libs a.name:hover { color: var(--vg-ink); }
-  .ov-libs p { margin: 0; color: var(--vg-fg-2); }
-  .ov-libs p span { display: block; margin-top: var(--vg-s-2); font: var(--vg-text-xs) var(--vg-font-mono); color: var(--vg-fg-3); }
-  .ov-libs p span i { font-style: normal; white-space: nowrap; color: var(--vg-fg-2); }
-  .ov-libs .count { font: var(--vg-text-sm) var(--vg-font-mono); color: var(--vg-fg-3); white-space: nowrap; }
-  .ov-code { margin: 0; padding: var(--vg-s-6); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); font: var(--vg-text-sm) / 1.65 var(--vg-font-mono); overflow: auto; color: var(--vg-fg-2); }
-  .ov-cta { display: inline-flex; align-items: center; gap: var(--vg-s-4); margin-top: var(--vg-s-7); height: 40px; padding: 0 var(--vg-s-6); border-radius: var(--vg-radius); background: var(--vg-ink); color: var(--vg-on-ink); font-weight: 600; text-decoration: none; }
-  .ov-cta:hover { background: var(--vg-ink-hover); }
-  .ov-cta:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }
-  @media (max-width: 980px) { .ov-hero { grid-template-columns: 1fr; gap: var(--vg-s-7); } .ov-libs li { grid-template-columns: 1fr; gap: var(--vg-s-2); } }
-</style>
-<script>
-  /* No flash of the default brand: the pack and the saved theme are on before the first paint. */
-  (function () { try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-    var b = new URLSearchParams(location.search).get('brand') || localStorage.getItem('vg-brand');
-    if (b && /^[a-z][a-z0-9-]*$/.test(b) && b !== 'base') { document.documentElement.dataset.brand = b;
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../themes/' + b + '.css';
-      l.setAttribute('data-vg-brand', b); l.setAttribute('blocking', 'render'); document.head.appendChild(l); } } catch (e) {} })();
-</script>
-</head>
-<body class="vg-page" data-docs>
-<main class="docs-main">
-  <header class="ov-hero">
-    <div>
-      <p class="docs-kicker">0.1 · Web Components · no dependencies</p>
-      <h1>The control surface for agents that act</h1>
-      <p class="docs-lede">An agent that answers can be wrong and you ask again. An agent that sends, pays or deletes needs a plan you can approve, steps you can watch, a stop that works and a receipt you can undo. This kit is twelve libraries of parts for that screen, and for the customer on the other side.</p>
-      <a class="ov-cta" href="../demo/index.html">Open the live refund desk</a>
-    </div>
-    <div class="ov-live" aria-label="A run in progress, replayed">
-      <div class="ov-live-head"><vg-presence id="ov-mark" size="24" state="acting"></vg-presence><span><strong>Refund agent</strong> · order #4821</span></div>
-      <vg-run-track id="ov-track"></vg-run-track>
-      <div id="ov-receipts" class="docs-stack"></div>
-    </div>
-  </header>
+  /* ---------- hero ---------- */
+  .h-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-top: clamp(36px, 5.5vw, 84px); padding-bottom: clamp(40px, 5vw, 72px); align-items: end; }
+  .h-text { grid-column: 1 / span 8; min-width: 0; }
+  .h-hero h1 { margin: 18px 0 0; font: 800 clamp(46px, 7.6vw, 124px) / 0.9 var(--l-head); letter-spacing: -0.04em; text-wrap: balance; }
+  .h-hero h1 .num { color: var(--l-signal); font-variant-numeric: tabular-nums; }
+  .h-lede { margin: clamp(20px, 2.4vw, 32px) 0 0; max-width: 33em; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.45; color: var(--l-fg-2); text-wrap: pretty; }
+  .h-install { margin-top: 28px; max-width: 720px; }
+  /* The command is the offer: it wraps rather than hiding its end behind a scroll. */
+  .h-install .l-line { height: auto; min-height: 46px; padding-top: 7px; padding-bottom: 7px; align-items: flex-start; }
+  .h-install .l-line .p { line-height: 32px; }
+  .h-install .l-line code { white-space: normal; overflow: visible; overflow-wrap: anywhere; line-height: 1.5; padding: 6px 0; }
+  .h-install + p { margin: 10px 0 0; font-size: 14px; color: var(--l-fg-3); }
+  .h-install + p a { color: var(--l-signal-text); }
 
-  <h2>One rule decides the shape of the screen</h2>
-  <p>List every tool the agent can call and give each a risk tier. The tier, not the designer's mood, decides what the interface owes the user. Every part takes a <code>tier</code>.</p>
-  <table class="ov-tiers">
-    <thead><tr><th scope="col">Tier</th><th scope="col">Examples</th><th scope="col">What the screen owes</th><th scope="col">Parts</th></tr></thead>
-    <tbody>
-      <tr data-tier="read"><th scope="row">Read only</th><td>search, fetch, summarise</td><td>A visible step and its sources</td><td><code>vg-steps</code> <code>vg-tool-call</code> <code>vg-evidence</code></td></tr>
-      <tr data-tier="write"><th scope="row">Reversible</th><td>draft, label, move, edit a record</td><td>A receipt with Undo, and when undo expires</td><td><code>vg-receipt</code> <code>vg-timeline</code> <code>vg-checkpoint</code></td></tr>
-      <tr data-tier="costly"><th scope="row">Needs approval</th><td>send, pay, delete, change permissions</td><td>A plan approved before it runs, enforced by the server, then a receipt</td><td><code>vg-plan</code> <code>vg-approval</code> <code>vg-autonomy</code></td></tr>
-    </tbody>
-  </table>
+  /* The libraries as a line with stations: the kit's run track, used as the table of contents */
+  .h-lines { grid-column: 10 / span 3; align-self: end; min-width: 0; }
+  .h-lines ol { list-style: none; margin: 10px 0 0; padding: 0; }
+  .h-lines a { position: relative; display: grid; grid-template-columns: 22px 30px minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 5px 0; text-decoration: none; font-size: 15px; }
+  .h-lines a::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 2.5px; background: var(--l-fg); }
+  .h-lines li:first-child a::before { top: 50%; }
+  .h-lines li:last-child a::before { bottom: 50%; }
+  .h-lines .dot { position: relative; z-index: 1; width: 12.5px; height: 12.5px; border: 2.5px solid var(--l-fg); border-radius: 50%; background: var(--l-page); transition: background 160ms var(--l-ease), transform 160ms var(--l-ease); }
+  .h-lines .c { font: 500 11.5px var(--l-mono); color: var(--l-fg-3); }
+  .h-lines .n { font-weight: 600; }
+  .h-lines .k { font: 12px var(--l-mono); color: var(--l-fg-3); font-variant-numeric: tabular-nums; }
+  .h-lines a:hover .dot, .h-lines a:focus-visible .dot { background: var(--l-signal); border-color: var(--l-signal); transform: scale(1.25); }
+  .h-lines a:hover .n { color: var(--l-signal-text); }
 
-  <h2>Twelve libraries</h2>
-  <p>Each is a folder of ES modules. Import one file and the tags exist. They share one base class, one token file and one data contract, so a plan, a step and a receipt mean the same thing everywhere.</p>
-  <ul class="ov-libs" id="ov-libs"></ul>
+  /* ---------- filter ---------- */
+  .h-filter { position: sticky; top: var(--l-bar); z-index: 30; background: var(--l-page); border-top: 1px solid var(--l-fg); border-bottom: 1px solid var(--l-rule); }
+  .h-filter-in { display: flex; align-items: center; gap: 16px; min-height: 54px; }
+  .h-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 9px 0; margin-right: auto; }
+  .h-chips button { flex: none; height: 32px; padding: 0 12px; border: 1px solid var(--l-rule-strong); border-radius: 999px; background: transparent; font-size: 14px; font-weight: 550; color: var(--l-fg-2); cursor: pointer; white-space: nowrap; }
+  .h-chips button span { margin-left: 6px; font: 11.5px var(--l-mono); color: var(--l-fg-3); }
+  .h-chips button:hover { border-color: var(--l-fg); color: var(--l-fg); }
+  .h-chips button[aria-pressed="true"] { background: var(--l-fg); border-color: var(--l-fg); color: var(--l-page); }
+  .h-chips button[aria-pressed="true"] span { color: inherit; opacity: 0.7; }
+  .h-q { flex: none; width: 220px; height: 34px; padding: 0 12px; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); font-size: 14px; }
+  .h-q::placeholder { color: var(--l-fg-3); }
 
-  <h2>Use it</h2>
-  <p>No build, no package manager. Copy the folder, link the tokens, import a library. It runs in plain HTML, inside React, Vue or Lightning Web Components, and inside a sandboxed card in someone else's assistant.</p>
-  <pre class="ov-code"><code>&lt;link rel="stylesheet" href="components/tokens/tokens.css"&gt;
-&lt;script type="module" src="components/agent/index.js"&gt;&lt;/script&gt;
+  /* ---------- gallery ---------- */
+  .h-lib { padding-top: clamp(40px, 5vw, 72px); }
+  .h-lib-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 18px; align-items: end; margin-bottom: 22px; }
+  .h-plate { grid-row: 1 / span 2; align-self: start; display: grid; place-items: center; width: 58px; height: 58px; background: var(--l-fg); color: var(--l-page); font: 600 19px var(--l-mono); letter-spacing: 0.02em; border-radius: 4px; }
+  .h-lib-head h2 { margin: 0; font: 800 clamp(34px, 3.6vw, 52px) / 0.95 var(--l-head); letter-spacing: -0.035em; }
+  .h-lib-head p { grid-column: 2; margin: 0; max-width: 46em; color: var(--l-fg-2); }
+  .h-lib-head .l-label { grid-column: 3; grid-row: 1; align-self: end; padding-bottom: 6px; }
+  .h-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: 20px; }
+  @media (max-width: 1320px) { .h-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 960px) { .h-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
 
-&lt;vg-receipt action="Refunded order #4821" target="Camille Durand · 84,00 €"
-            tier="costly" agent="Refund agent"&gt;&lt;/vg-receipt&gt;
+  .h-card { display: flex; flex-direction: column; border: 1px solid var(--l-rule); border-radius: 10px; background: var(--l-card); text-decoration: none; overflow: hidden; transition: border-color 160ms var(--l-ease), transform 160ms var(--l-ease); }
+  .h-card:hover { border-color: var(--l-fg); transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .h-card, .h-lines .dot { transition: none; } .h-card:hover { transform: none; } }
+  .h-flag { grid-column: span 2; }
+  .h-stage { position: relative; height: 252px; overflow: hidden; background: #f4f5f2; border-bottom: 1px solid var(--l-rule); }
+  :root[data-theme="dark"] .h-stage { background: #0e1012; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .h-stage { background: #0e1012; } }
+  .h-stage iframe { position: absolute; left: 0; top: 0; height: 390px; transform-origin: 0 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  /* Before the frame has drawn: the part's number, the outline of a part, its tag */
+  .h-ph { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: 9px; padding: 0 12%; transition: opacity 200ms var(--l-ease); }
+  .h-ph .k { font: 600 12px var(--l-mono); letter-spacing: 0.06em; color: var(--l-fg-2); margin-bottom: 4px; }
+  .h-ph .t { font: 11.5px var(--l-mono); color: var(--l-fg-3); margin-top: 4px; }
+  .h-ph i { display: block; height: 9px; width: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--l-well) 0 40%, var(--l-rule) 50%, var(--l-well) 60% 100%) 0 0 / 300% 100%; animation: h-ph 1.4s linear infinite; }
+  .h-ph i:nth-of-type(2) { width: 72%; }
+  .h-ph i:nth-of-type(3) { width: 44%; }
+  @keyframes h-ph { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  .h-stage iframe[data-ready] + .h-ph { opacity: 0; visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { .h-ph i { animation: none; } .h-ph { transition: none; } }
+  .h-stage .soon { position: absolute; inset: 0; display: grid; place-items: center; font: 500 13px var(--l-mono); color: var(--l-fg-3); }
+  .h-cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 13px 16px 15px; }
+  .h-cap strong { font: 700 17px / 1.25 var(--l-head); letter-spacing: -0.015em; }
+  .h-cap .c { font: 500 11.5px / 1.9 var(--l-mono); color: var(--l-fg-3); white-space: nowrap; }
+  .h-cap .c b { margin-right: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--l-signal-text); }
+  /* Flagships carry the library: wider, a heavier name, a signal edge */
+  .h-flag { box-shadow: inset 0 3px 0 var(--l-signal); }
+  .h-flag .h-cap strong { font-size: 21px; letter-spacing: -0.025em; }
+  .h-tail { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 150px; padding: 18px 20px; border: 1px dashed var(--l-rule-strong); border-radius: 10px; text-decoration: none; transition: border-color 160ms var(--l-ease), background 160ms var(--l-ease); }
+  .h-tail strong { display: flex; align-items: baseline; gap: 10px; font: 800 clamp(26px, 2.4vw, 36px) / 1 var(--l-head); letter-spacing: -0.035em; }
+  .h-tail strong::after { content: "→"; margin-left: auto; font-weight: 500; color: var(--l-signal); }
+  .h-tail .c { font: 500 12px var(--l-mono); letter-spacing: 0.02em; color: var(--l-fg-3); }
+  .h-tail small { font-size: 14px; color: var(--l-fg-2); }
+  .h-tail:hover { border-style: solid; border-color: var(--l-fg); background: var(--l-card); }
+  /* Filtering: the headers step back to one line each, the cards are the answer */
+  .h-count { flex: none; white-space: nowrap; color: var(--l-signal-text); }
+  .h-chips button[data-empty] { opacity: 0.45; }
+  #gallery[data-filtering] .h-lib { padding-top: 26px; }
+  #gallery[data-filtering] .h-lib-head { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0 12px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--l-rule); }
+  #gallery[data-filtering] .h-plate { grid-row: auto; width: 30px; height: 30px; font-size: 11.5px; }
+  #gallery[data-filtering] .h-lib-head h2 { font-size: 22px; letter-spacing: -0.025em; }
+  #gallery[data-filtering] .h-lib-head p { display: none; }
+  #gallery[data-filtering] .h-lib-head .l-label { grid-column: 3; grid-row: 1; justify-self: end; padding: 0; }
+  #gallery[data-filtering] .h-tail { display: none; }
+  .h-cap p { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.4; color: var(--l-fg-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .h-cap code { grid-column: 1 / -1; margin-top: 6px; font-size: 12px; color: var(--l-fg-3); }
+  .h-card:hover .h-cap code { color: var(--l-signal-text); }
+  .h-none { padding: 72px 0; }
+  .h-none h2 { margin: 0 0 8px; font: 800 34px / 1 var(--l-head); letter-spacing: -0.03em; }
+  .h-none button { margin-top: 14px; height: 36px; padding: 0 14px; border: 1px solid var(--l-fg); border-radius: 6px; background: transparent; font-weight: 600; cursor: pointer; }
 
-&lt;script type="module"&gt;
-  import { createRunStore } from './components/genui/index.js';
-  const store = createRunStore();
-  store.subscribe((run) =&gt; {
-    document.querySelector('vg-run-track').steps = run.steps;
-    document.querySelector('vg-timeline').receipts = run.receipts;
-  });
-  // feed it your agent's event stream: store.dispatch(event)
-&lt;/script&gt;</code></pre>
-
-  <h2>What it was built from</h2>
-  <p>The patterns come from published agent-UX work (plan preview, autonomy levels, receipts with undo, activity timeline, evidence, safe failure, budgets, stable streaming) and the vendor rules for cards inside a host assistant. The look comes from outside web UI: flight progress strips, station departure boards, lab notebooks and railway line diagrams. Details are in <code>DESIGN.md</code>.</p>
-</main>
-
-<script type="module">
-  const LIBS = [
-    { href: 'agent-live.html', name: 'Agent · live', text: 'The control surface before and while the agent acts: plan, approval, autonomy, the run track, steps, budget, stop.', tags: 'vg-plan vg-approval vg-autonomy vg-scope vg-run-track vg-steps vg-tool-call vg-run-controls vg-budget vg-clarify vg-rationale' },
-    { href: 'agent-after.html', name: 'Agent · after', text: 'What an action leaves behind, outside the transcript: receipts with undo, the activity timeline, evidence, failure as a state, tasks.', tags: 'vg-receipt vg-timeline vg-evidence vg-citation vg-failure vg-taskboard vg-checkpoint vg-subagent vg-queue vg-context-meter vg-trust-metrics vg-handoff' },
-    { href: '../kinetic/stage.html', name: 'Kinetic', text: 'Words become actions you can watch: key words fly to what they act on, costly ones wait at a gate, undo plays it backward.', tags: 'vg-kinetic-scene flightFrames personality' },
-    { href: '../client/gallery.html', name: 'Client', text: 'The customer on the other side, on a phone: permission in plain words, a form filled in front of you, voice, receipts, a person when needed.', tags: 'vg-phone vg-permission-ask vg-agent-fill vg-voice-mode vg-did-for-you vg-customer-receipt …' },
-    { href: 'chat.html', name: 'Chat', text: 'Conversation as the input, not the product. Markdown that streams without snapping, a scroller that never fights the reader.', tags: 'vg-thread vg-message vg-markdown vg-prompt-input vg-code-block …' },
-    { href: 'genui.html', name: 'GenUI', text: 'The protocol layer: a run store over an event stream, a mock agent that enforces approvals, and a renderer for UI the agent describes.', tags: 'createRunStore createMockAgent vg-surface vg-data-table vg-host-card …' },
-    { href: 'canvas.html', name: 'Canvas', text: 'The work surface beside the conversation: artifacts, diffs, tracked suggestions, a draft to approve, record changes, versions.', tags: 'vg-artifact vg-diff vg-suggest-doc vg-email-draft vg-record-diff vg-versions vg-split' },
-    { href: 'observe.html', name: 'Observe', text: 'After the fact and across runs: the trace of one run, cost and latency, evals, feedback to triage, an audit log that shows tampering.', tags: 'vg-trace vg-run-table vg-cost vg-latency vg-eval-scorecard vg-compare vg-feedback-inbox vg-audit-log' },
-    { href: 'presence.html', name: 'Presence', text: 'How an agent with a face or a voice shows its state. A precise mark, driven by real events.', tags: 'vg-presence vg-waveform vg-voice-bar vg-activity vg-agent-badge …' },
-    { href: 'states.html', name: 'States', text: 'Everything a screen is besides the happy path: loading without flicker, empty, error, offline, undo instead of “Are you sure?”.', tags: 'vg-async vg-skeleton vg-empty vg-error vg-toaster vg-banner …' },
-    { href: 'motion.html', name: 'Motion', text: 'Small primitives where motion only ever marks a state change.', tags: 'vg-collapse vg-swap vg-number vg-presence-list vg-stream-text …' },
-    { href: 'themes.html', name: 'Themes', text: 'One kit, several characters. A brand pack changes colour, type, shape and how things move, and nothing else.', tags: 'themes/&lt;brand&gt;.css vg-brand-switcher setBrand()' },
-  ];
-  const counts = window.__vgCounts || {};
-  document.getElementById('ov-libs').innerHTML = LIBS.map((l) => `
-    <li><a class="name" href="${l.href}">${l.name}</a><p>${l.text}<span>${l.tags.split(' ').map((t) => `<i>${t}</i>`).join(' ')}</span></p><span class="count">${counts[l.name] ? counts[l.name] + ' parts' : ''}</span></li>`).join('');
-
-  // A small replayed run, so the first screen shows the kit working rather than describing it.
-  const steps = () => [
-    { id: 's1', label: 'Read order history', tool: 'orders.search', tier: 'read', status: 'pending' },
-    { id: 's2', label: 'Check refund policy', tool: 'policy.lookup', tier: 'read', status: 'pending' },
-    { id: 's3', label: 'Label ticket', tool: 'tickets.label', tier: 'write', status: 'pending' },
-    { id: 's4', label: 'Refund 84,00 €', tool: 'payments.refund', tier: 'costly', status: 'pending' },
-    { id: 's5', label: 'Email customer', tool: 'mail.send', tier: 'costly', status: 'pending' },
-  ];
-  const RECEIPTS = {
-    s3: { action: 'Labelled ticket “Damaged item”', target: 'Ticket #9912', tier: 'write', undo: 600000 },
-    s4: { action: 'Refunded order #4821', target: 'Camille Durand · 84,00 €', tier: 'costly', why: 'Reversible by Finance only' },
-  };
-  const track = document.getElementById('ov-track');
-  const mark = document.getElementById('ov-mark');
-  const list = document.getElementById('ov-receipts');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
-
-  async function play() {
-    let s = steps();
-    list.replaceChildren();
-    for (let i = 0; i < s.length; i++) {
-      s = s.map((x, j) => (j === i ? { ...x, status: x.tier === 'costly' ? 'waiting' : 'running', startedAt: Date.now() } : x));
-      track.steps = s;
-      if (mark) mark.state = s[i].tier === 'costly' ? 'waiting' : 'acting';
-      await wait(s[i].tier === 'costly' ? 1500 : 1100);
-      if (s[i].tier === 'costly') {
-        s = s.map((x, j) => (j === i ? { ...x, status: 'running' } : x));
-        track.steps = s;
-        if (mark) mark.state = 'acting';
-        await wait(800);
-      }
-      s = s.map((x, j) => (j === i ? { ...x, status: 'done' } : x));
-      track.steps = s;
-      const r = RECEIPTS[s[i].id];
-      if (r) {
-        const el = document.createElement('vg-receipt');
-        Object.assign(el, { action: r.action, target: r.target, tier: r.tier, agent: 'Refund agent', at: Date.now() });
-        if (r.undo) el.undoUntil = Date.now() + r.undo;
-        if (r.why) el.noUndoReason = r.why;
-        list.prepend(el);
-      }
-    }
-    if (mark) mark.state = 'idle';
-    if (!reduced) { await wait(6000); play(); }
+  @media (max-width: 1100px) {
+    .h-text { grid-column: 1 / -1; }
+    .h-lines { grid-column: 1 / -1; margin-top: 40px; }
+    .h-lines ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 24px; }
+    .h-lines a::before { display: none; }
   }
-  play();
-</script>
+  /* Phone: an index of rows, a small live window on the left */
+  @media (max-width: 600px) {
+    .h-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .h-flag { grid-column: auto; box-shadow: inset 3px 0 0 var(--l-signal); }
+    .h-flag .h-cap strong { font-size: 15.5px; }
+    .h-cap .c b { display: none; }
+    .h-ph { padding: 0 12px; gap: 6px; }
+    .h-ph .t, .h-ph i:nth-of-type(3) { display: none; }
+    .h-ph i { height: 6px; }
+    .h-count { display: none; }
+    .h-card { flex-direction: row; align-items: stretch; }
+    .h-stage { flex: none; width: 132px; height: 99px; border-bottom: 0; border-right: 1px solid var(--l-rule); }
+    .h-cap { flex: 1; min-width: 0; padding: 9px 12px; align-content: start; }
+    .h-cap strong { font-size: 15.5px; }
+    .h-cap p { font-size: 13px; }
+    .h-cap code { display: none; }
+    .h-stage .soon { font-size: 10px; text-align: center; }
+  }
+  @media (max-width: 700px) {
+    .h-q { width: 132px; }
+    .h-lib-head { grid-template-columns: auto minmax(0, 1fr); }
+    .h-lib-head { align-items: center; }
+    .h-lib-head .l-label { grid-column: 1 / -1; grid-row: 3; padding: 0; }
+    .h-plate { width: 44px; height: 44px; font-size: 15px; grid-row: 1; }
+    .h-lib-head p { grid-column: 1 / -1; grid-row: 2; }
+    .h-chips { min-width: 0; }
+    .h-lines ol { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+<script type="module" src="index.js"></script>
+</head>
+<body>
+<main id="main">
+  <section class="h-hero l-wrap">
+    <div class="h-text">
+      <p class="l-label" id="h-kicker">Parts catalogue</p>
+      <h1><span class="num" id="h-num">97</span> parts for agents that act.</h1>
+      <p class="h-lede">A plan to approve, steps to watch, a stop that works, a receipt to undo, and the customer’s side of it on a phone. Every part below is running: pick one, play with it, copy the code.</p>
+      <div class="h-install" id="h-install"></div>
+      <p>Or copy a folder and import one file, no build step. <a href="start.html">Get started</a></p>
+    </div>
+    <nav class="h-lines" aria-label="Libraries">
+      <p class="l-label">Eleven libraries, one line</p>
+      <ol id="h-lines"></ol>
+    </nav>
+  </section>
+
+  <div class="h-filter">
+    <div class="l-wrap h-filter-in">
+      <div class="h-chips" id="h-chips" role="group" aria-label="Filter by library"></div>
+      <span class="h-count l-label" id="h-count" role="status" hidden></span>
+      <input class="h-q" id="h-q" type="search" placeholder="Filter parts" aria-label="Filter parts by name">
+    </div>
+  </div>
+
+  <div class="l-wrap" id="gallery" aria-live="polite"></div>
+</main>
 </body>
 </html>

@@ -1,5 +1,5 @@
 "use client";
-// <vg-case-tracker> for React: Case tracker. UNTESTED in a React app (see registry/README.md).
+// <vg-case-tracker> for React: Case tracker. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: client/case-tracker.js. Example:
 //   <VgCaseTracker heading="Your cardholder repair" eta="Thursday 7 January" stations={stations} current={2} latest={{ text: "Leather cut and matched", by: "Your assistant" }} />
 import { VgHost, type VgHostProps } from "./ux-react";

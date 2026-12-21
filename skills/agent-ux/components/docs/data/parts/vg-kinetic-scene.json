@@ -1,0 +1,178 @@
+{
+ "tag": "vg-kinetic-scene",
+ "name": "Kinetic scene",
+ "d": "Your words become actions you can watch, stop and take back",
+ "lib": "kinetic",
+ "code": "KI·01",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "refund",
+   "title": "Words go to work",
+   "note": "The whole story plays by itself and loops: key words lift out of the sentence and fly to what they act on, the costly one waits at a gate for a hold to approve, a receipt lands, then Undo plays it backward. The scene takes the brand's world and motion from the page.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-kinetic-scene></vg-kinetic-scene>",
+   "code": "<vg-kinetic-scene></vg-kinetic-scene>",
+   "react": "import { VgKineticScene } from \"@/components/agent-ux/kinetic-scene\";\n\n<VgKineticScene mood=\"relaxed\" className=\"block w-full\" />"
+  },
+  {
+   "id": "hurried",
+   "title": "In a hurry",
+   "note": "mood=\"hurried\": the sentence comes back short and in a different order, the reply is two words long, and every flight is faster with less squash.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-kinetic-scene mood=\"hurried\"></vg-kinetic-scene>",
+   "code": "<vg-kinetic-scene mood=\"hurried\"></vg-kinetic-scene>",
+   "react": ""
+  },
+  {
+   "id": "letdown",
+   "title": "Let down",
+   "note": "mood=\"letdown\": a softer sentence and a warmer reply; the words travel slowly and land gently.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-kinetic-scene mood=\"letdown\"></vg-kinetic-scene>",
+   "code": "<vg-kinetic-scene mood=\"letdown\"></vg-kinetic-scene>",
+   "react": ""
+  },
+  {
+   "id": "annoyed",
+   "title": "Annoyed",
+   "note": "mood=\"annoyed\": short, firm moves and no jokes. The gate still holds the costly word: being annoyed does not skip the approval.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-kinetic-scene mood=\"annoyed\"></vg-kinetic-scene>",
+   "code": "<vg-kinetic-scene mood=\"annoyed\"></vg-kinetic-scene>",
+   "react": ""
+  },
+  {
+   "id": "usecase",
+   "title": "Another use case",
+   "note": "usecase=\"train\" replaces the refund with moving a train ticket: money now flows out, and the gate holds the 14 € fare difference. Use cases belong to a brand world; under a brand without this case the scene plays its refund.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-kinetic-scene usecase=\"train\"></vg-kinetic-scene>",
+   "code": "<vg-kinetic-scene usecase=\"train\"></vg-kinetic-scene>",
+   "react": ""
+  },
+  {
+   "id": "paused",
+   "title": "Paused, played once",
+   "note": "paused waits for the Play button instead of starting when it scrolls into view, and once stops on the receipt instead of looping.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-kinetic-scene paused once></vg-kinetic-scene>",
+   "code": "<vg-kinetic-scene paused once></vg-kinetic-scene>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "refund",
+  "width": 0,
+  "height": 0,
+  "stage": "flush"
+ },
+ "registry": "agent-ux-kinetic-scene",
+ "file": "kinetic/scene.js",
+ "module": "kinetic/index.js",
+ "props": [
+  {
+   "name": "paused",
+   "attr": "paused",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Start without playing; Play starts it."
+  },
+  {
+   "name": "once",
+   "attr": "once",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Play once instead of looping."
+  },
+  {
+   "name": "brand",
+   "attr": "brand",
+   "type": "String",
+   "reflect": false,
+   "doc": "Force a brand world instead of reading it from the page (base, bonk, fern, orvelle, overprint, segfault, wobble, atlas)."
+  },
+  {
+   "name": "mood",
+   "attr": "mood",
+   "type": "String",
+   "reflect": false,
+   "doc": "How the user feels: relaxed (smooth), hurried (snap), letdown (soft), annoyed (curt). Changes the sentence, the reply and the motion."
+  },
+  {
+   "name": "usecase",
+   "attr": "usecase",
+   "type": "String",
+   "reflect": false,
+   "doc": "A use case other than the refund (see cases.js): reorder, party, pause, swap, fitting, engrave, clone, nightly, gift, tickets, train, table, birthday, rebook, upgrade."
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "",
+  "blocks": []
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "kinetic/_path.js",
+  "kinetic/cases.js",
+  "kinetic/choreo.js",
+  "kinetic/moods.js",
+  "kinetic/scene.js",
+  "kinetic/worlds.js",
+  "themes/brand.js"
+ ],
+ "install": {
+  "item": "agent-ux-kinetic-scene",
+  "url": "https://agent-ux.example/registry/r/agent-ux-kinetic-scene.json",
+  "wrapper": "registry/react/kinetic-scene.tsx",
+  "target": "components/agent-ux/kinetic-scene.tsx",
+  "component": "VgKineticScene",
+  "handlers": []
+ },
+ "usedBy": [
+  "vg-kinetic-voice"
+ ],
+ "usedIn": [
+  {
+   "label": "Kinetic scene",
+   "file": "kinetic/scene.js"
+  },
+  {
+   "label": "Voice scene",
+   "file": "kinetic/voice.js"
+  },
+  {
+   "label": "Kinetic scene",
+   "block": "kinetic-scene"
+  }
+ ],
+ "prev": "vg-waiting",
+ "next": "vg-kinetic-voice"
+}

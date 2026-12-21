@@ -1,0 +1,94 @@
+<vg-example id="overview" title="An email before and after review" note="Prose is set in proportional type with the changed words marked inside the paragraph. Press n and p to move between changes, a to accept, r to reject, u to undo a decision." card>
+  <vg-diff id="df-o" prose></vg-diff>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="df-o-reset">Reset</button>
+    <p class="ex-ev" id="df-o-ev">Accept or reject a change to see the event.</p>
+  </div>
+  <script type="module">
+    const diff = document.getElementById('df-o');
+    const ev = document.getElementById('df-o-ev');
+    const before = `Hello Camille,
+
+Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.
+
+We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.
+
+You do not need to send the kettle back.
+
+Best regards,
+The refund desk`;
+    const after = before
+      .replace('Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.', 'Thank you for the photos. We are sorry your Lune kettle arrived with a cracked lid.')
+      .replace('in 5 days', 'within 5 working days')
+      .replace('The refund desk', 'Inès Morel, refund desk');
+    const reset = () => { diff.before = ''; diff.after = ''; diff.before = before; diff.after = after; ev.textContent = 'Accept or reject a change to see the event.'; };
+    diff.addEventListener('vg-diff-change', (e) => { ev.textContent = `vg-diff-change ${JSON.stringify({ pending: e.detail.pending, decisions: e.detail.decisions })}`; });
+    document.getElementById('df-o-reset').addEventListener('click', reset);
+    reset();
+  </script>
+</vg-example>
+
+<vg-example id="split" title="Code, side by side" note="Code and data are monospace, line by line, and can go side by side. Unchanged stretches fold away; under 560 px the split falls back to one column.">
+  <vg-diff id="df-s" mode="split" context="2" before-label="Version 12" after-label="Proposed"></vg-diff>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="df-s-reset">Reset</button>
+    <p class="ex-ev" id="df-s-ev">Accept or reject a change to see the event.</p>
+  </div>
+  <script type="module">
+    const diff = document.getElementById('df-s');
+    const ev = document.getElementById('df-s-ev');
+    const rules = `# refund-rules.yaml
+version: 12
+currency: EUR
+
+auto_approve:
+  max_amount: 50.00
+  window_days: 30
+  reasons:
+    - damaged_item
+    - wrong_item
+
+needs_approval:
+  above_amount: 50.00
+  approvers:
+    - role: support_lead
+    - role: finance
+  expires_after_minutes: 30
+
+notify:
+  customer: true
+  template: refund_confirmed
+  channels:
+    - email
+`;
+    const proposed = rules.replace('version: 12', 'version: 13').replace('max_amount: 50.00', 'max_amount: 100.00')
+      .replace('    - wrong_item\n', '    - wrong_item\n    - late_delivery\n').replace('above_amount: 50.00', 'above_amount: 100.00')
+      .replace('    - role: finance\n', '').replace('    - email\n', '    - email\n    - sms\n');
+    const reset = () => { diff.before = ''; diff.after = ''; diff.before = rules; diff.after = proposed; ev.textContent = 'Accept or reject a change to see the event.'; };
+    for (const name of ['vg-diff-accept', 'vg-diff-reject']) diff.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify({ hunks: e.detail.hunks, all: e.detail.all })}`; });
+    document.getElementById('df-s-reset').addEventListener('click', reset);
+    reset();
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Whole lines, a long line" note="Line granularity marks whole lines; a long cell wraps instead of pushing the diff sideways.">
+  <vg-diff id="df-l" granularity="line" context="1" readonly></vg-diff>
+  <script type="module">
+    const diff = document.getElementById('df-l');
+    diff.before = 'order_id,customer,reason,amount\n4821,Camille Durand,damaged_item,84.00\n4410,Camille Durand,none,12.60\n3987,Camille Durand,late_delivery,39.00\n';
+    diff.after = 'order_id,customer,reason,amount,note\n4821,Camille Durand,damaged_item,84.00,"Carrier damage report CD-2291 attached; two photos from the customer show the crack along the hinge of the lid; no return requested"\n4410,Camille Durand,none,12.60,\n3987,Camille Durand,late_delivery,39.00,\n';
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No change, nothing yet" note="Identical texts say there is nothing to review; with no texts at all the diff says so instead of drawing an empty box.">
+  <div class="ex-grid-2">
+    <div>
+      <p class="ex-label">Identical texts</p>
+      <vg-diff before="Refund 84,00 € to Visa ··42" after="Refund 84,00 € to Visa ··42"></vg-diff>
+    </div>
+    <div>
+      <p class="ex-label">Nothing to compare yet</p>
+      <vg-diff></vg-diff>
+    </div>
+  </div>
+</vg-example>

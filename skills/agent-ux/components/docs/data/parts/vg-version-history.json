@@ -1,0 +1,138 @@
+{
+ "tag": "vg-version-history",
+ "name": "Version history",
+ "d": "The versions of one artifact as a line with stations",
+ "lib": "canvas",
+ "code": "CA·09",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Five versions of one email",
+   "note": "Each stop is a version: who, when and what changed, computed from the diff. Restore asks once, in place, and adds the old text as a new version. Tick two versions to compare them.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "  <vg-version-history id=\"vh-o\"></vg-version-history>\n  <div class=\"ex-bar\" data-nocode>\n    <button type=\"button\" id=\"vh-o-reset\">Reset</button>\n    <p class=\"ex-ev\" id=\"vh-o-ev\">Select, restore or compare versions to see the event.</p>\n  </div>\n  <script type=\"module\">\n    const hist = document.getElementById('vh-o');\n    const ev = document.getElementById('vh-o-ev');\n    const body = `Hello Camille,\n\nThank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.\n\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.\n\nYou do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.\n\nBest regards,\nThe refund desk`;\n    const first = body.split('\\n\\n').slice(0, 3).join('\\n\\n');\n    const shorter = body.replace('Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.', 'Thank you for the photos. We are sorry your Lune kettle arrived with a cracked lid.');\n    const days = shorter.replace('in 5 days', 'within 5 working days');\n    const reset = () => {\n      const t = Date.now();\n      hist.versions = [\n        { id: 'v1', text: first, author: 'Refund agent', at: t - 9 * 60000 },\n        { id: 'v2', text: body, author: 'Refund agent', at: t - 8 * 60000, label: 'Added the no-return paragraph and a sign-off' },\n        { id: 'v3', text: shorter, author: 'you', at: t - 5 * 60000, label: 'Shortened the opening' },\n        { id: 'v4', text: days, author: 'Refund agent', at: t - 4 * 60000, label: 'Working days, per policy R-12' },\n        { id: 'v5', text: days.replace('The refund desk', 'Inès Morel, refund desk'), author: 'you', at: t - 60000 },\n      ];\n      ev.textContent = 'Select, restore or compare versions to see the event.';\n    };\n    hist.addEventListener('vg-version-select', (e) => { ev.textContent = `vg-version-select ${JSON.stringify({ id: e.detail.id })}`; });\n    hist.addEventListener('vg-version-restore', (e) => { ev.textContent = `vg-version-restore ${JSON.stringify({ id: e.detail.id })}`; });\n    hist.addEventListener('vg-version-change', (e) => { ev.textContent = `vg-version-change ${JSON.stringify({ current: e.detail.current, restoredFrom: e.detail.restoredFrom, versions: e.detail.versions.length })}`; });\n    hist.addEventListener('vg-version-compare', (e) => { ev.textContent = `vg-version-compare ${JSON.stringify(e.detail)}`; });\n    document.getElementById('vh-o-reset').addEventListener('click', reset);\n    reset();\n  </script>",
+   "code": "  <vg-version-history id=\"vh-o\"></vg-version-history>\n  \n  <script type=\"module\">\n    const hist = document.getElementById('vh-o');\n    const ev = document.getElementById('vh-o-ev');\n    const body = `Hello Camille,\n\nThank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.\n\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.\n\nYou do not need to send the kettle back. If you would still like one, reply to this email and we will ship a replacement at no cost.\n\nBest regards,\nThe refund desk`;\n    const first = body.split('\\n\\n').slice(0, 3).join('\\n\\n');\n    const shorter = body.replace('Thank you for the photos, and we are very sorry that your Lune kettle arrived with a cracked lid after such a long wait for the delivery.', 'Thank you for the photos. We are sorry your Lune kettle arrived with a cracked lid.');\n    const days = shorter.replace('in 5 days', 'within 5 working days');\n    const reset = () => {\n      const t = Date.now();\n      hist.versions = [\n        { id: 'v1', text: first, author: 'Refund agent', at: t - 9 * 60000 },\n        { id: 'v2', text: body, author: 'Refund agent', at: t - 8 * 60000, label: 'Added the no-return paragraph and a sign-off' },\n        { id: 'v3', text: shorter, author: 'you', at: t - 5 * 60000, label: 'Shortened the opening' },\n        { id: 'v4', text: days, author: 'Refund agent', at: t - 4 * 60000, label: 'Working days, per policy R-12' },\n        { id: 'v5', text: days.replace('The refund desk', 'Inès Morel, refund desk'), author: 'you', at: t - 60000 },\n      ];\n      ev.textContent = 'Select, restore or compare versions to see the event.';\n    };\n    hist.addEventListener('vg-version-select', (e) => { ev.textContent = `vg-version-select ${JSON.stringify({ id: e.detail.id })}`; });\n    hist.addEventListener('vg-version-restore', (e) => { ev.textContent = `vg-version-restore ${JSON.stringify({ id: e.detail.id })}`; });\n    hist.addEventListener('vg-version-change', (e) => { ev.textContent = `vg-version-change ${JSON.stringify({ current: e.detail.current, restoredFrom: e.detail.restoredFrom, versions: e.detail.versions.length })}`; });\n    hist.addEventListener('vg-version-compare', (e) => { ev.textContent = `vg-version-compare ${JSON.stringify(e.detail)}`; });\n    document.getElementById('vh-o-reset').addEventListener('click', reset);\n    reset();\n  </script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "One version, and none",
+   "note": "A single version has nothing to restore or compare; with no versions the part says so instead of drawing an empty line.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-grid-2\">\n  <div>\n    <p class=\"ex-label\">One version</p>\n    <vg-version-history id=\"vh-one\"></vg-version-history>\n  </div>\n  <div>\n    <p class=\"ex-label\">No versions yet</p>\n    <vg-version-history></vg-version-history>\n  </div>\n</div>\n<script type=\"module\">\n  document.getElementById('vh-one').versions = [\n    { id: 'v1', text: 'Hello Camille,\\n\\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with.', author: 'Refund agent', at: Date.now() - 9 * 60000 },\n  ];\n</script>",
+   "code": "<div class=\"ex-grid-2\">\n  <div>\n    <p class=\"ex-label\">One version</p>\n    <vg-version-history id=\"vh-one\"></vg-version-history>\n  </div>\n  <div>\n    <p class=\"ex-label\">No versions yet</p>\n    <vg-version-history></vg-version-history>\n  </div>\n</div>\n<script type=\"module\">\n  document.getElementById('vh-one').versions = [\n    { id: 'v1', text: 'Hello Camille,\\n\\nWe have refunded the full 84,00 € for order #4821 to the Visa card you paid with.', author: 'Refund agent', at: Date.now() - 9 * 60000 },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "A long history, read-only",
+   "note": "Twelve versions of a refund macro, shown to someone who may look but not restore.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-version-history id=\"vh-l\" readonly></vg-version-history>\n<script type=\"module\">\n  const t = Date.now();\n  const lines = [\n    ['Refund agent', 'Hello {first name},\\n\\nWe have refunded {amount}.'],\n    ['Refund agent', 'Hello {first name},\\n\\nWe have refunded {amount} to your card.'],\n    ['you', 'Hello {first name},\\n\\nWe have refunded {amount} to the card you paid with.'],\n    ['Refund agent', 'Hello {first name},\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account in 5 days.'],\n    ['you', 'Hello {first name},\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.'],\n    ['Refund agent', 'Hello {first name},\\n\\nThank you for the photos.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.'],\n    ['you', 'Hello {first name},\\n\\nThank you for the photos, and we are sorry.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.'],\n    ['Refund agent', 'Hello {first name},\\n\\nThank you for the photos, and we are sorry.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\\n\\nYou do not need to return the item.'],\n    ['Refund agent', 'Hello {first name},\\n\\nThank you for the photos, and we are sorry.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\\n\\nYou do not need to return the item.\\n\\nBest regards,\\nThe refund desk'],\n    ['you', 'Hello {first name},\\n\\nThank you for the photos, and we are sorry.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\\n\\nYou do not need to return the item.\\n\\nBest regards,\\n{agent name}, refund desk'],\n    ['Refund agent', 'Hello {first name},\\n\\nThank you for the photos, and we are sorry.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\\n\\nYou do not need to return the item. If you would prefer a replacement, reply within 30 days.\\n\\nBest regards,\\n{agent name}, refund desk'],\n    ['you', 'Hello {first name},\\n\\nThank you for the photos, and we are sorry for the trouble.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\\n\\nYou do not need to return the item. If you would prefer a replacement, reply within 30 days.\\n\\nBest regards,\\n{agent name}, refund desk'],\n  ];\n  document.getElementById('vh-l').versions = lines.map(([author, text], i) => ({ id: `m${i + 1}`, author, text, at: t - (lines.length - i) * 25 * 60000 }));\n</script>",
+   "code": "<vg-version-history id=\"vh-l\" readonly></vg-version-history>\n<script type=\"module\">\n  const t = Date.now();\n  const lines = [\n    ['Refund agent', 'Hello {first name},\\n\\nWe have refunded {amount}.'],\n    ['Refund agent', 'Hello {first name},\\n\\nWe have refunded {amount} to your card.'],\n    ['you', 'Hello {first name},\\n\\nWe have refunded {amount} to the card you paid with.'],\n    ['Refund agent', 'Hello {first name},\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account in 5 days.'],\n    ['you', 'Hello {first name},\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.'],\n    ['Refund agent', 'Hello {first name},\\n\\nThank you for the photos.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.'],\n    ['you', 'Hello {first name},\\n\\nThank you for the photos, and we are sorry.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.'],\n    ['Refund agent', 'Hello {first name},\\n\\nThank you for the photos, and we are sorry.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\\n\\nYou do not need to return the item.'],\n    ['Refund agent', 'Hello {first name},\\n\\nThank you for the photos, and we are sorry.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\\n\\nYou do not need to return the item.\\n\\nBest regards,\\nThe refund desk'],\n    ['you', 'Hello {first name},\\n\\nThank you for the photos, and we are sorry.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\\n\\nYou do not need to return the item.\\n\\nBest regards,\\n{agent name}, refund desk'],\n    ['Refund agent', 'Hello {first name},\\n\\nThank you for the photos, and we are sorry.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\\n\\nYou do not need to return the item. If you would prefer a replacement, reply within 30 days.\\n\\nBest regards,\\n{agent name}, refund desk'],\n    ['you', 'Hello {first name},\\n\\nThank you for the photos, and we are sorry for the trouble.\\n\\nWe have refunded {amount} to the card you paid with. It reaches your account within 5 working days.\\n\\nYou do not need to return the item. If you would prefer a replacement, reply within 30 days.\\n\\nBest regards,\\n{agent name}, refund desk'],\n  ];\n  document.getElementById('vh-l').versions = lines.map(([author, text], i) => ({ id: `m${i + 1}`, author, text, at: t - (lines.length - i) * 25 * 60000 }));\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "canvas/version-history.js",
+ "module": "canvas/index.js",
+ "props": [
+  {
+   "name": "versions",
+   "attr": "versions",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Oldest first: [{ id?, text, author: 'you' | agent name, label?, at }]"
+  },
+  {
+   "name": "current",
+   "attr": "current",
+   "type": "String",
+   "reflect": false,
+   "doc": "Id of the version being viewed. Default: the latest."
+  },
+  {
+   "name": "prose",
+   "attr": "prose",
+   "type": "Boolean",
+   "default": "true",
+   "reflect": false,
+   "doc": "Versions are prose (proportional diff) rather than code"
+  },
+  {
+   "name": "readonly",
+   "attr": "readonly",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": false,
+   "doc": "No Restore buttons"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-version-compare",
+   "cancelable": false
+  },
+  {
+   "name": "vg-version-select",
+   "cancelable": true
+  },
+  {
+   "name": "vg-version-restore",
+   "cancelable": true
+  },
+  {
+   "name": "vg-version-change",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "canvas/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>versions</code></td><td>Array</td><td></td><td><code>[{ id, text, author: 'you' or agent name, label?, at }]</code> oldest first</td></tr><tr><td><code>current</code></td><td>String</td><td>latest</td><td>Id of the version being viewed</td></tr><tr><td><code>prose</code></td><td>Boolean</td><td>true</td><td>Passed to the comparison diff</td></tr><tr><td><code>readonly</code></td><td>Boolean</td><td>false</td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-version-select</code></td><td><code>{ id, version }</code></td><td>Cancelable</td></tr><tr><td><code>vg-version-restore</code></td><td><code>{ id, version }</code></td><td>Cancelable. Asked once inline; adds a new version</td></tr><tr><td><code>vg-version-change</code></td><td><code>{ versions, current, text, restoredFrom }</code></td><td></td></tr><tr><td><code>vg-version-compare</code></td><td><code>{ from, to, summary }</code></td><td>Tick two versions; opens a read-only <code>vg-diff</code></td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "canvas/_util.js",
+  "canvas/diff-view.js",
+  "canvas/diff.js",
+  "canvas/version-history.js",
+  "canvas/versions.js",
+  "core/element.js",
+  "core/icons.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-suggest-doc",
+ "next": "vg-audit-log"
+}

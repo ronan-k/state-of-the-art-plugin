@@ -1,0 +1,384 @@
+{
+ "vg-approval": {
+  "name": "Approval",
+  "d": "One costly action waiting for a yes",
+  "flagship": true
+ },
+ "vg-autonomy": {
+  "name": "Autonomy per task",
+  "d": "How much the agent may do, set per kind of task rather than by one global switch"
+ },
+ "vg-budget": {
+  "name": "Budget",
+  "d": "Time and cost so far against the limit the user set"
+ },
+ "vg-checkpoint": {
+  "name": "Checkpoint",
+  "d": "A restore point in a run"
+ },
+ "vg-citation": {
+  "name": "Citation",
+  "d": "Numbered marker inside a sentence"
+ },
+ "vg-clarify": {
+  "name": "Clarifying question",
+  "d": "The agent is unsure and asks instead of guessing"
+ },
+ "vg-context-meter": {
+  "name": "Context meter",
+  "d": "How full the context window is and with what"
+ },
+ "vg-evidence": {
+  "name": "Evidence",
+  "d": "What a result rests on, laid out like a lab notebook"
+ },
+ "vg-failure": {
+  "name": "Failure",
+  "d": "A failed run shown as a state, not an apology"
+ },
+ "vg-handoff": {
+  "name": "Hand-off",
+  "d": "Passing a task to a person"
+ },
+ "vg-plan": {
+  "name": "Plan preview",
+  "d": "What the agent intends to do, shown before it does anything",
+  "flagship": true
+ },
+ "vg-queue": {
+  "name": "Message queue",
+  "d": "Messages the user sent while the agent was busy"
+ },
+ "vg-rationale": {
+  "name": "Rationale",
+  "d": "One short reason, tied to what the user actually said"
+ },
+ "vg-receipt": {
+  "name": "Receipt",
+  "d": "The proof an action leaves behind",
+  "flagship": true
+ },
+ "vg-run-controls": {
+  "name": "Run controls",
+  "d": "Stop, pause and resume, always within reach while the agent works"
+ },
+ "vg-run-track": {
+  "name": "Run track",
+  "d": "A run drawn as a line with stations, like a railway line diagram"
+ },
+ "vg-scope": {
+  "name": "Scope and memory",
+  "d": "What the agent can reach, what it cannot, and what it remembers"
+ },
+ "vg-source": {
+  "name": "Source",
+  "d": "One source the agent read"
+ },
+ "vg-steps": {
+  "name": "Live steps",
+  "d": "The run as a vertical list in plan order, cut into honest sections",
+  "flagship": true
+ },
+ "vg-subagent": {
+  "name": "Sub-agent",
+  "d": "A delegated sub-agent"
+ },
+ "vg-subagent-group": {
+  "d": "Several sub-agents running in parallel under one summary line"
+ },
+ "vg-taskboard": {
+  "name": "Task board",
+  "d": "Who is doing what, outside the transcript"
+ },
+ "vg-timeline": {
+  "name": "Activity timeline",
+  "d": "Every receipt in order, outside the chat",
+  "flagship": true
+ },
+ "vg-tool-call": {
+  "name": "Tool call",
+  "d": "One tool call, named in the user's words"
+ },
+ "vg-trust-metrics": {
+  "name": "Trust measures",
+  "d": "Is the agent earning its autonomy? Five measures as one instrument panel"
+ },
+ "vg-agent-fill": {
+  "d": "A form the assistant fills in front of the customer, every field still editable",
+  "flagship": true
+ },
+ "vg-app-bar": {
+  "d": "The top of a client screen: back, the brand’s mark and name, one action"
+ },
+ "vg-assistant-sheet": {
+  "d": "The in-app assistant as a bottom sheet, typed or spoken"
+ },
+ "vg-case-tracker": {
+  "d": "An order or case the assistant keeps up to date, the current step alive"
+ },
+ "vg-customer-receipt": {
+  "d": "The confirmation the customer keeps: amount, what happened, when the money arrives"
+ },
+ "vg-did-for-you": {
+  "d": "What your assistant did on your account, by day, with Undo while it lasts",
+  "flagship": true
+ },
+ "vg-human-handoff": {
+  "d": "Handing over to a person who already knows the story"
+ },
+ "vg-not-sure": {
+  "d": "The assistant is not sure: what it understood, two or three choices, a person"
+ },
+ "vg-permission-ask": {
+  "d": "A plain question before anything that costs or cannot be taken back",
+  "flagship": true
+ },
+ "vg-phone": {
+  "d": "A device frame for client screens, with island, status bar and home bar"
+ },
+ "vg-voice-mode": {
+  "d": "Full-screen voice: the live transcript, key words turning into actions",
+  "flagship": true
+ },
+ "vg-waiting": {
+  "d": "A friendly wait with steps the customer understands, never a bare spinner"
+ },
+ "vg-kinetic-scene": {
+  "d": "Your words become actions you can watch, stop and take back",
+  "flagship": true
+ },
+ "vg-attachment": {
+  "name": "Attachment",
+  "d": "A file as a chip"
+ },
+ "vg-code-block": {
+  "name": "Code block",
+  "d": "Code with a language label, copy, optional line numbers and a wrap toggle"
+ },
+ "vg-markdown": {
+  "name": "Markdown",
+  "d": "Markdown that can be read while it is still being written"
+ },
+ "vg-message": {
+  "name": "Message",
+  "d": "One turn in a thread"
+ },
+ "vg-prompt-input": {
+  "name": "Prompt input",
+  "d": "The composer, with attachments and a stop button"
+ },
+ "vg-reasoning": {
+  "name": "Reasoning",
+  "d": "“Thought for 12 s”, collapsible"
+ },
+ "vg-suggestions": {
+  "name": "Suggestions",
+  "d": "Starter prompts or follow-ups, as a plain list of buttons"
+ },
+ "vg-thread": {
+  "name": "Thread",
+  "d": "The message scroller"
+ },
+ "vg-choice": {
+  "name": "Choice",
+  "d": "Pick one option (radio) or several (checkbox) from a short list an agent offered"
+ },
+ "vg-data-table": {
+  "name": "Data table",
+  "d": "A compact table for what an agent found"
+ },
+ "vg-form": {
+  "name": "Form",
+  "d": "A short form an agent asked for, built from a list of fields"
+ },
+ "vg-host-card": {
+  "name": "Host card",
+  "d": "The frame for a card shown inside someone else’s assistant"
+ },
+ "vg-run-debug": {
+  "d": "A plain, complete view of a run state, for docs pages and debugging"
+ },
+ "vg-run-inspector": {
+  "name": "Run store, mock agent and inspector",
+  "d": "A developer view of a run store"
+ },
+ "vg-surface": {
+  "name": "Surface",
+  "d": "Draws UI an agent describes, with this kit’s own parts"
+ },
+ "vg-artifact": {
+  "name": "Artifact",
+  "d": "The frame around one thing the agent produced, beside the conversation"
+ },
+ "vg-canvas-layout": {
+  "name": "One reply, start to send",
+  "d": "The two-pane shell"
+ },
+ "vg-checklist-artifact": {
+  "name": "Checklist",
+  "d": "A task list the agent keeps up to date and the person can correct"
+ },
+ "vg-diff": {
+  "name": "Diff",
+  "d": "Two texts, what changed between them, and a decision per change"
+ },
+ "vg-email-draft": {
+  "name": "Email draft",
+  "d": "An email to approve before it goes: the classic costly artifact"
+ },
+ "vg-inline-ask": {
+  "name": "Inline ask",
+  "d": "Select text inside the slotted content and ask the agent about exactly that"
+ },
+ "vg-record-diff": {
+  "name": "Record diff",
+  "d": "Before and after of a structured record (a CRM contact, an order, a ticket)"
+ },
+ "vg-suggest-doc": {
+  "name": "Suggested edits",
+  "d": "A document with the agent's proposed edits shown in place, like tracked changes"
+ },
+ "vg-version-history": {
+  "name": "Version history",
+  "d": "The versions of one artifact as a line with stations"
+ },
+ "vg-audit-log": {
+  "name": "Audit log",
+  "d": "The append-only record of consequential actions"
+ },
+ "vg-autonomy-ledger": {
+  "name": "Autonomy ledger",
+  "d": "The audit trail of trust"
+ },
+ "vg-compare": {
+  "name": "Compare",
+  "d": "Two outputs for the same case, side by side, differences marked"
+ },
+ "vg-cost-chart": {
+  "name": "Cost chart",
+  "d": "Spend over time as stacked bars, against a budget"
+ },
+ "vg-eval-scorecard": {
+  "name": "Eval scorecard",
+  "d": "The result of an eval suite for one agent version"
+ },
+ "vg-feedback-inbox": {
+  "name": "Feedback inbox",
+  "d": "What people said about the agent's work, as a triage list"
+ },
+ "vg-latency-chart": {
+  "name": "Latency chart",
+  "d": "How long things take"
+ },
+ "vg-run-table": {
+  "name": "Run table",
+  "d": "The past runs of an agent as a dense, sortable list"
+ },
+ "vg-tool-health": {
+  "name": "Tool health",
+  "d": "One row per tool"
+ },
+ "vg-trace": {
+  "name": "Trace",
+  "d": "One run, dissected"
+ },
+ "vg-activity": {
+  "name": "Activity",
+  "d": "What the agent is doing right now, in the user's words, instead of \"Thinking…\""
+ },
+ "vg-agent-badge": {
+  "name": "Agent badge",
+  "d": "The agent's identity wherever it works"
+ },
+ "vg-presence": {
+  "name": "State gallery",
+  "d": "The agent's mark"
+ },
+ "vg-status": {
+  "name": "Status",
+  "d": "A small status indicator for an agent or a connection"
+ },
+ "vg-voice-bar": {
+  "name": "Voice bar",
+  "d": "The control strip of a voice session"
+ },
+ "vg-waveform": {
+  "name": "Waveform",
+  "d": "The recent history of a voice level, as bars or as a trace"
+ },
+ "vg-async": {
+  "name": "Async region",
+  "d": "One region, every state it can be in"
+ },
+ "vg-banner": {
+  "name": "Banner",
+  "d": "A condition that affects the whole page"
+ },
+ "vg-confirm": {
+  "name": "Confirmation",
+  "d": "For the few actions that cannot be undone"
+ },
+ "vg-empty": {
+  "name": "Empty state",
+  "d": "An empty state that says why it is empty and what to do next"
+ },
+ "vg-error": {
+  "name": "Error state",
+  "d": "An error state"
+ },
+ "vg-inline-edit": {
+  "name": "Inline edit",
+  "d": "Edit one field in place with honest save feedback"
+ },
+ "vg-progress": {
+  "name": "Progress",
+  "d": "How far along a process is, in words and numbers, never a lone spinner"
+ },
+ "vg-skeleton": {
+  "name": "Skeleton",
+  "d": "A placeholder shaped like the content it replaces"
+ },
+ "vg-state-switcher": {
+  "name": "State switcher",
+  "d": "A development aid"
+ },
+ "vg-toaster": {
+  "name": "Toasts and Undo",
+  "d": "Feedback that does not block: “Deleted. Undo” instead of “Are you sure?”"
+ },
+ "vg-collapse": {
+  "name": "Collapse",
+  "d": "Animated disclosure of content whose height is not known"
+ },
+ "vg-motion-lab": {
+  "name": "Motion lab",
+  "d": "A review tool for docs and development"
+ },
+ "vg-number": {
+  "name": "Number",
+  "d": "A number that changes in front of the user"
+ },
+ "vg-presence-list": {
+  "name": "Presence list",
+  "d": "Enter, exit and reorder for any list of elements (receipts, toasts, steps)"
+ },
+ "vg-reveal": {
+  "name": "Reveal",
+  "d": "A one-time enter for content that scrolls into view"
+ },
+ "vg-stream-text": {
+  "name": "Stream text",
+  "d": "Text that arrives in pieces"
+ },
+ "vg-swap": {
+  "name": "Swap",
+  "d": "One small piece of UI that changes state in place"
+ },
+ "vg-brand-switcher": {
+  "d": "Choose the brand the page wears"
+ },
+ "vg-kinetic-voice": {
+  "name": "Voice scene",
+  "d": "A spoken request on a phone: the transcript is the screen, key words become actions"
+ }
+}

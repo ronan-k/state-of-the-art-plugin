@@ -1,0 +1,192 @@
+{
+ "tag": "vg-confirm",
+ "name": "Confirmation",
+ "d": "For the few actions that cannot be undone",
+ "lib": "states",
+ "code": "ST·03",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Only where Undo cannot exist",
+   "note": "It opens in place, names the exact object and what goes with it, and the button carries the verb. “This can’t be undone” is always added.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-medium ex-stack\">\n  <div class=\"ex-row\"><button type=\"button\" class=\"ex-btn\" id=\"cf-open\">Decline and notify Camille…</button></div>\n  <vg-confirm id=\"cf\" open heading=\"Decline Camille Durand’s refund of 84,00 €?\"\n    consequence=\"Camille gets an email saying the request for order #4821 was declined. A sent email can’t be recalled.\"\n    confirm-label=\"Decline and send email\" cancel-label=\"Keep the request\"></vg-confirm>\n</div>\n<p class=\"ex-ev\" id=\"cf-ev\" data-nocode data-nocard>Confirm or cancel to see the event.</p>\n<script type=\"module\">\n  const el = document.getElementById('cf');\n  document.getElementById('cf-open').addEventListener('click', () => el.show());\n  el.addEventListener('vg-confirm', async (e) => {\n    // Decline on your server. Call e.preventDefault() first to keep it open while you work.\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const el = document.getElementById('cf');\n  const ev = document.getElementById('cf-ev');\n  el.addEventListener('vg-confirm', (e) => { ev.textContent = `vg-confirm ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-cancel', () => { ev.textContent = 'vg-cancel'; });\n</script>",
+   "code": "<div class=\"ex-medium ex-stack\">\n  <div class=\"ex-row\"><button type=\"button\" class=\"ex-btn\" id=\"cf-open\">Decline and notify Camille…</button></div>\n  <vg-confirm id=\"cf\" open heading=\"Decline Camille Durand’s refund of 84,00 €?\"\n    consequence=\"Camille gets an email saying the request for order #4821 was declined. A sent email can’t be recalled.\"\n    confirm-label=\"Decline and send email\" cancel-label=\"Keep the request\"></vg-confirm>\n</div>\n\n<script type=\"module\">\n  const el = document.getElementById('cf');\n  document.getElementById('cf-open').addEventListener('click', () => el.show());\n  el.addEventListener('vg-confirm', async (e) => {\n    // Decline on your server. Call e.preventDefault() first to keep it open while you work.\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "typed",
+   "title": "Type the name",
+   "note": "For the highest stakes the confirm button waits for the exact name; Enter in the field confirms once it matches.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium ex-stack\">\n  <div class=\"ex-row\"><button type=\"button\" class=\"ex-btn\" id=\"cf-open\">Delete customer record…</button></div>\n  <vg-confirm id=\"cf\" open heading=\"Delete the customer record for Camille Durand?\"\n    consequence=\"Her 14 orders, 2 refunds and all notes are erased for everyone on the team.\"\n    typed=\"Camille Durand\" confirm-label=\"Delete Camille Durand’s record\" cancel-label=\"Keep the record\"></vg-confirm>\n</div>\n<script type=\"module\">\n  document.getElementById('cf-open').addEventListener('click', () => document.getElementById('cf').show());\n</script>",
+   "code": "<div class=\"ex-medium ex-stack\">\n  <div class=\"ex-row\"><button type=\"button\" class=\"ex-btn\" id=\"cf-open\">Delete customer record…</button></div>\n  <vg-confirm id=\"cf\" open heading=\"Delete the customer record for Camille Durand?\"\n    consequence=\"Her 14 orders, 2 refunds and all notes are erased for everyone on the team.\"\n    typed=\"Camille Durand\" confirm-label=\"Delete Camille Durand’s record\" cancel-label=\"Keep the record\"></vg-confirm>\n</div>\n<script type=\"module\">\n  document.getElementById('cf-open').addEventListener('click', () => document.getElementById('cf').show());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "modal",
+   "title": "When the page must wait",
+   "note": "The modal variant uses the platform dialog: the page behind is inert, Escape cancels, and focus returns to the button that opened it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<button type=\"button\" class=\"ex-btn\" id=\"cf-open\">Close the refund desk for today…</button>\n<vg-confirm id=\"cf\" modal heading=\"Close the refund desk for today?\"\n  consequence=\"6 open requests move to tomorrow and their customers are told to expect an answer by Monday 10:00.\"\n  confirm-label=\"Close desk and notify 6 customers\" cancel-label=\"Stay open\"></vg-confirm>\n<script type=\"module\">\n  document.getElementById('cf-open').addEventListener('click', () => document.getElementById('cf').show());\n</script>",
+   "code": "<button type=\"button\" class=\"ex-btn\" id=\"cf-open\">Close the refund desk for today…</button>\n<vg-confirm id=\"cf\" modal heading=\"Close the refund desk for today?\"\n  consequence=\"6 open requests move to tomorrow and their customers are told to expect an answer by Monday 10:00.\"\n  confirm-label=\"Close desk and notify 6 customers\" cancel-label=\"Stay open\"></vg-confirm>\n<script type=\"module\">\n  document.getElementById('cf-open').addEventListener('click', () => document.getElementById('cf').show());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "running",
+   "title": "Working",
+   "note": "While the host does the work, the buttons are held and the confirm button says what is happening.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-confirm open busy busy-label=\"Declining…\" heading=\"Decline Hugo Marchand’s refund of 60,00 €?\"\n    consequence=\"Hugo gets an email saying the request for order #4830 was declined.\"\n    confirm-label=\"Decline and send email\" cancel-label=\"Keep the request\"></vg-confirm>\n</div>",
+   "code": "<div class=\"ex-medium\">\n  <vg-confirm open busy busy-label=\"Declining…\" heading=\"Decline Hugo Marchand’s refund of 60,00 €?\"\n    consequence=\"Hugo gets an email saying the request for order #4830 was declined.\"\n    confirm-label=\"Decline and send email\" cancel-label=\"Keep the request\"></vg-confirm>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "states/confirm.js",
+ "module": "states/index.js",
+ "props": [
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Show it. Set by the opener; cleared on confirm or cancel."
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "The question, naming the object: \"Delete Camille Durand's customer record?\""
+  },
+  {
+   "name": "consequence",
+   "attr": "consequence",
+   "type": "String",
+   "reflect": false,
+   "doc": "What will happen and that it can't be undone: \"14 orders and 3 open refund requests go with it.\""
+  },
+  {
+   "name": "confirmLabel",
+   "attr": "confirm-label",
+   "type": "String",
+   "default": "'Delete'",
+   "reflect": false,
+   "doc": "The verb and object on the button: \"Delete record\". Never \"OK\" or \"Yes\"."
+  },
+  {
+   "name": "cancelLabel",
+   "attr": "cancel-label",
+   "type": "String",
+   "default": "'Cancel'",
+   "reflect": false,
+   "doc": "The safe way out"
+  },
+  {
+   "name": "typed",
+   "attr": "typed",
+   "type": "String",
+   "reflect": false,
+   "doc": "High stakes: the user must type this exact name before the button works"
+  },
+  {
+   "name": "modal",
+   "attr": "modal",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Use a modal dialog instead of the inline panel"
+  },
+  {
+   "name": "busy",
+   "attr": "busy",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "The action is in flight: the button shows busy-label and can't be pressed twice"
+  },
+  {
+   "name": "busyLabel",
+   "attr": "busy-label",
+   "type": "String",
+   "default": "'Working…'",
+   "reflect": false,
+   "doc": "Button text while busy: \"Deleting…\""
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-confirm",
+   "cancelable": true
+  },
+  {
+   "name": "vg-cancel",
+   "cancelable": false
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "states/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>open</code></td><td>Boolean</td><td>false</td><td></td></tr><tr><td><code>heading</code></td><td>String</td><td></td><td>The question, naming the object.</td></tr><tr><td><code>consequence</code></td><td>String</td><td></td><td>What goes with it. &quot;This can't be undone.&quot; is always added.</td></tr><tr><td><code>confirm-label</code></td><td>String</td><td><code>Delete</code></td><td>Verb and object.</td></tr><tr><td><code>cancel-label</code></td><td>String</td><td><code>Cancel</code></td><td></td></tr><tr><td><code>typed</code></td><td>String</td><td></td><td>The name the user must type exactly.</td></tr><tr><td><code>modal</code></td><td>Boolean</td><td>false</td><td>Use a native <code>&lt;dialog&gt;</code> opened with <code>showModal()</code>.</td></tr><tr><td><code>busy</code> / <code>busy-label</code></td><td>Boolean / String</td><td>false / <code>Working…</code></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Colour: a destructive confirm is a costly action, so the edge, the &quot;can't be undone&quot; line and the button use <code>--vg-costly</code>; <code>--vg-fail</code> appears only on the &quot;doesn't match&quot; hint. The modal backdrop is the page colour at 78% (<code>color-mix</code>), the same rule in light, dark and under <code>data-theme</code>; override it with <code>--vg-scrim</code>.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Methods: <code>show()</code>, <code>close()</code>. Slot: default (extra detail). Events: <code>vg-confirm</code> <code>{ typed }</code> (cancelable: <code>preventDefault()</code> keeps it open), <code>vg-cancel</code>. Keyboard: opens with focus on the name field, or on the safe button; <code>Escape</code> cancels; <code>Enter</code> in the name field confirms; focus returns to the opener. Opened in the markup at page load it does not take focus.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "states/_util.js",
+  "states/confirm.js"
+ ],
+ "install": null,
+ "usedBy": [
+  "vg-agent-fill"
+ ],
+ "usedIn": [
+  {
+   "label": "Agent fill",
+   "block": "agent-fill"
+  }
+ ],
+ "prev": "vg-banner",
+ "next": "vg-empty"
+}

@@ -1,0 +1,80 @@
+<vg-example id="overview" title="Today and yesterday" note="Every action in one plain sentence, grouped by day, with a receipt behind it. Undo shows only while it still works; when it cannot, the line says why." stage="phone" card>
+  <vg-did-for-you id="dfy"></vg-did-for-you>
+  <script type="module">
+    const MIN = 60_000;
+    const now = Date.now();
+    document.getElementById('dfy').items = [
+      { id: 'a1', at: now - 4 * MIN, text: 'Refunded the cracked teapot,', amount: 24.9, icon: 'coin', tone: 'write', href: '#receipt-a1', undoUntil: now + 26 * MIN },
+      { id: 'a2', at: now - 5 * MIN, text: 'Asked the courier to leave your parcels next door', icon: 'home', href: '#receipt-a2', undoUntil: now + 6 * 1440 * MIN },
+      { id: 'a3', at: now - 7 * MIN, text: 'Sent the photos of the damage to the carrier', icon: 'send', href: '#receipt-a3', noUndoReason: 'Already with the carrier' },
+      { id: 'a4', at: now - 26 * 60 * MIN, text: 'Moved your delivery to Tuesday', icon: 'calendar', href: '#receipt-a4', status: 'undone' },
+    ];
+  </script>
+  <template data-react>
+import { VgDidForYou } from "@/components/agent-ux/did-for-you";
+
+<VgDidForYou
+  items={actions.map((a) => ({
+    id: a.id,
+    at: a.createdAt,
+    text: a.sentence,
+    amount: a.amount,
+    href: `/account/receipts/${a.id}`,
+    undoUntil: a.undoUntil,
+    noUndoReason: a.noUndoReason,
+    status: a.undone ? "undone" : "done",
+  }))}
+  onUndo={async (e) => {
+    e.preventDefault();
+    await api.actions.undo(e.detail.id);
+    refresh();
+  }}
+/>
+  </template>
+</vg-example>
+
+<vg-example id="interactive" title="Undo a line" note="The bare part. vg-undo is cancelable: the host undoes the action on its server, and the row is struck through only if the event was not prevented." width="390">
+  <vg-did-for-you id="dfy-i" heading="Done for you today"></vg-did-for-you>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="dfy-i-reset">Reset</button>
+    <p class="ex-ev" id="dfy-i-ev">Press Undo on a line.</p>
+  </div>
+  <script type="module">
+    const MIN = 60_000;
+    const now = Date.now();
+    const feed = document.getElementById('dfy-i');
+    feed.items = [
+      { id: 'b1', at: now - 2 * MIN, text: 'Cancelled the 6 cups in order #4821,', amount: 36, icon: 'coin', tone: 'write', href: '#receipt-b1', undoUntil: now + 28 * MIN },
+      { id: 'b2', at: now - 3 * MIN, text: 'Changed your delivery address to 8 quai Rambaud, Lyon', icon: 'home', href: '#receipt-b2', undoUntil: now + 2 * 60 * MIN },
+    ];
+    feed.addEventListener('vg-undo', (e) => {
+      // Undo e.detail.id on your server; call e.preventDefault() if that fails.
+    });
+  </script>
+  <script type="module" data-nocode>
+    const feed = document.getElementById('dfy-i');
+    const first = feed.items;
+    const ev = document.getElementById('dfy-i-ev');
+    feed.addEventListener('vg-undo', (e) => { ev.textContent = `vg-undo ${JSON.stringify({ id: e.detail.id, text: e.detail.item.text })}`; });
+    document.getElementById('dfy-i-reset').addEventListener('click', () => { feed.items = first; ev.textContent = 'Press Undo on a line.'; });
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing yet" note="An empty account says what will appear here instead of showing a blank box." stage="phone">
+  <vg-did-for-you></vg-did-for-you>
+</vg-example>
+
+<vg-example id="long" title="A busy week" note="Older days get their date. Long sentences wrap, a detail line adds what the customer needs to know, and lines past their undo window keep only the receipt." width="390">
+  <vg-did-for-you id="dfy-long"></vg-did-for-you>
+  <script type="module">
+    const MIN = 60_000, DAY = 1440 * MIN;
+    const now = Date.now();
+    document.getElementById('dfy-long').items = [
+      { id: 'c1', at: now - 12 * MIN, text: 'Ordered a replacement stoneware teapot, sand, 1 l, and asked the warehouse to pack it in a double box with extra padding', icon: 'box', href: '#receipt-c1', undoUntil: now + 48 * MIN, detail: 'Usually arrives in 2 to 3 working days' },
+      { id: 'c2', at: now - DAY - 3 * 60 * MIN, text: 'Opened a damage claim with Colis Rapide for parcel 6A 2219 8804 1173', icon: 'send', href: '#receipt-c2', noUndoReason: 'The carrier has the claim' },
+      { id: 'c3', at: now - 3 * DAY, text: 'Refunded the delivery fee,', amount: 5.9, icon: 'coin', tone: 'write', href: '#receipt-c3', noUndoReason: 'Undo closed after 30 minutes' },
+      { id: 'c4', at: now - 3 * DAY - 10 * MIN, text: 'Saved your new phone number for couriers', icon: 'edit', href: '#receipt-c4' },
+      { id: 'c5', at: now - 5 * DAY, text: 'Paused your monthly tea box for January', icon: 'calendar', href: '#receipt-c5', status: 'undone' },
+    ];
+  </script>
+</vg-example>

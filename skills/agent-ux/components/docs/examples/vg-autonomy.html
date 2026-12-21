@@ -1,0 +1,50 @@
+<vg-example id="overview" title="A level per kind of task" note="Not one global switch: each kind of task has its own level, from watching to acting alone. Arrow keys move along a row. Costly tasks stop before “Act alone” and say why." card>
+  <vg-autonomy id="auto"></vg-autonomy>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="auto-reset">Reset</button>
+    <p class="ex-ev" id="auto-ev">Change a level to see the event.</p>
+  </div>
+  <script type="module">
+    const tasks = [
+      { id: 'lookup', label: 'Look up orders and tickets', tier: 'read', level: 'alone' },
+      { id: 'label', label: 'Label and route tickets', tier: 'write', level: 'alone' },
+      { id: 'draft', label: 'Draft replies to customers', tier: 'write', level: 'propose' },
+      { id: 'refund', label: 'Refund a customer', tier: 'costly', level: 'approve', lockReason: 'Refunds move money and only Finance can reverse them.' },
+      { id: 'email', label: 'Send email to customers', tier: 'costly', level: 'watch', lockReason: 'A sent email cannot be recalled.' },
+    ];
+    const el = document.getElementById('auto');
+    const ev = document.getElementById('auto-ev');
+    const reset = () => { el.tasks = structuredClone(tasks); ev.textContent = 'Change a level to see the event.'; };
+    reset();
+    el.addEventListener('vg-autonomy-change', (e) => { ev.textContent = `vg-autonomy-change ${JSON.stringify(e.detail)}`; });
+    document.getElementById('auto-reset').addEventListener('click', reset);
+  </script>
+</vg-example>
+
+<vg-example id="compact" title="Compact, read-only" note="The compact form shows the level in force wherever the agent works: all tasks, or one task with task-id.">
+  <div class="ex-stack">
+    <div>
+      <p class="ex-label">Every kind of task</p>
+      <vg-autonomy id="all" compact></vg-autonomy>
+    </div>
+    <div>
+      <p class="ex-label">One task, beside a refund</p>
+      <vg-autonomy id="one" compact task-id="refund"></vg-autonomy>
+    </div>
+  </div>
+  <script type="module">
+    const tasks = [
+      { id: 'lookup', label: 'Look up orders and tickets', tier: 'read', level: 'alone' },
+      { id: 'label', label: 'Label and route tickets', tier: 'write', level: 'alone' },
+      { id: 'draft', label: 'Draft replies to customers', tier: 'write', level: 'propose' },
+      { id: 'refund', label: 'Refund a customer', tier: 'costly', level: 'approve' },
+      { id: 'email', label: 'Send email to customers', tier: 'costly', level: 'watch' },
+    ];
+    document.getElementById('all').tasks = tasks;
+    document.getElementById('one').tasks = tasks;
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No tasks set up" note="Before any kind of task is configured the table says so instead of drawing empty rails.">
+  <vg-autonomy heading="What the returns agent may do"></vg-autonomy>
+</vg-example>

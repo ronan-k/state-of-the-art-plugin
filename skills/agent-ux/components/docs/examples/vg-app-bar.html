@@ -1,0 +1,38 @@
+<vg-example id="variants" title="Back, title, action" note="The top of a client screen: an optional back button, a page title, and one action on the right. Each button emits its own event; the host navigates." width="390">
+  <div class="ex-stack">
+    <vg-app-bar id="ab-1" heading="Order #4821" back></vg-app-bar>
+    <vg-app-bar id="ab-2" heading="Your refunds" action="Help"></vg-app-bar>
+    <vg-app-bar id="ab-3" heading="Replacement" back action="Cancel"></vg-app-bar>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="ab-reset">Reset</button>
+    <p class="ex-ev" id="ab-ev">Press back or an action.</p>
+  </div>
+  <script type="module">
+    document.getElementById('ab-1').addEventListener('vg-back', () => { /* navigate back in your router */ });
+    document.getElementById('ab-2').addEventListener('vg-action', () => { /* open help */ });
+  </script>
+  <script type="module" data-nocode>
+    const ev = document.getElementById('ab-ev');
+    for (const id of ['ab-1', 'ab-2', 'ab-3']) {
+      const bar = document.getElementById(id);
+      bar.addEventListener('vg-back', () => { ev.textContent = `vg-back from “${bar.heading}”`; });
+      bar.addEventListener('vg-action', (e) => { ev.textContent = `vg-action ${JSON.stringify(e.detail)}`; });
+    }
+    document.getElementById('ab-reset').addEventListener('click', () => { ev.textContent = 'Press back or an action.'; });
+  </script>
+</vg-example>
+
+<vg-example id="phone" title="Above a sheet" note="On a phone the bar sits under the status bar and the screen's content follows; here the assistant sheet rises from the bottom." stage="phone" card>
+  <vg-app-bar heading="Order #4821" back action="Help"></vg-app-bar>
+  <vg-assistant-sheet id="ab-sheet" heading="Your assistant"></vg-assistant-sheet>
+  <script type="module">
+    const sheet = document.getElementById('ab-sheet');
+    sheet.messages = [{ role: 'agent', text: 'Your new teapot is with the carrier. It should arrive on Tuesday.' }];
+    sheet.suggestions = ['Change the address', 'Talk to a person'];
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long title" note="A long title truncates on one line with an ellipsis; the back button and the action keep their size." width="390">
+  <vg-app-bar heading="Replacement for the stoneware teapot in order #4821" back action="Help"></vg-app-bar>
+</vg-example>

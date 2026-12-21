@@ -1,5 +1,5 @@
 "use client";
-// <vg-run-controls> for React: Run controls. UNTESTED in a React app (see registry/README.md).
+// <vg-run-controls> for React: Run controls. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: agent/run-controls.js. Example:
 //   <VgRunControls status={status} label="Refund for order #4821" startedAt={startedAt} onPause={pause} onResume={resume} onStop={stop} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";

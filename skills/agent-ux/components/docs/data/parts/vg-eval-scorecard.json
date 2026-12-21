@@ -1,0 +1,88 @@
+{
+ "tag": "vg-eval-scorecard",
+ "name": "Eval scorecard",
+ "d": "The result of an eval suite for one agent version",
+ "lib": "observe",
+ "code": "OB·05",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Version 1.4 against 1.3",
+   "note": "Twenty cases by four graders, each grade pass or fail with a written reason. Regressions and fixes against the baseline are listed by name; the open cell shows why one grade changed.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-eval-scorecard id=\"es\" version=\"v1.4\" baseline=\"v1.3\" cell=\"case-16:amount\"></vg-eval-scorecard>\n<p class=\"ex-ev\" id=\"es-ev\" data-nocode data-nocard>Open a cell to see the event.</p>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('es');\n  el.suite = data.evalSuite;\n  el.addEventListener('vg-eval-compare', (e) => {\n    // Show e.detail.a and e.detail.b side by side in a vg-compare.\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('es-ev');\n  const el = document.getElementById('es');\n  el.addEventListener('vg-eval-cell', (e) => { ev.textContent = `vg-eval-cell { caseId: \"${e.detail.caseId}\", graderId: \"${e.detail.graderId}\", pass: ${e.detail.pass}, change: \"${e.detail.change}\" }`; });\n  el.addEventListener('vg-eval-compare', (e) => { ev.textContent = `vg-eval-compare { caseId: \"${e.detail.caseId}\", a: \"${e.detail.a.label}\", b: \"${e.detail.b.label}\" }`; });\n</script>",
+   "code": "<vg-eval-scorecard id=\"es\" version=\"v1.4\" baseline=\"v1.3\" cell=\"case-16:amount\"></vg-eval-scorecard>\n\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('es');\n  el.suite = data.evalSuite;\n  el.addEventListener('vg-eval-compare', (e) => {\n    // Show e.detail.a and e.detail.b side by side in a vg-compare.\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "alone",
+   "title": "One version, no baseline",
+   "note": "Without a baseline the matrix shows grades only, and the summary says there is nothing to compare with.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-eval-scorecard id=\"es\" version=\"v1.4\"></vg-eval-scorecard>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('es').suite = data.evalSuite;\n</script>",
+   "code": "<vg-eval-scorecard id=\"es\" version=\"v1.4\"></vg-eval-scorecard>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('es').suite = data.evalSuite;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Not run yet",
+   "note": "A version the suite has not run against says so and what to do, instead of a grid of blanks.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-eval-scorecard id=\"es\" version=\"v1.5\" baseline=\"v1.4\"></vg-eval-scorecard>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('es').suite = data.evalSuite;\n</script>",
+   "code": "<vg-eval-scorecard id=\"es\" version=\"v1.5\" baseline=\"v1.4\"></vg-eval-scorecard>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('es').suite = data.evalSuite;\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "observe/eval-scorecard.js",
+ "module": "observe/index.js",
+ "props": [],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "observe/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "notes",
+    "html": "<table><thead><tr><th scope=\"col\"></th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Props</td><td><code>suite</code> <code>{ name, graders: [{ id, short, label }], cases: [{ id, title, input }], results: { [version]: { [caseId]: { output, grades: { [graderId]: { pass, reason } } } } } }</code> · <code>version</code> · <code>baseline</code> · <code>cell</code> (<code>&quot;caseId:graderId&quot;</code>)</td></tr><tr><td>Events</td><td><code>vg-eval-cell</code> <code>{ caseId, graderId, caseTitle, graderLabel, input, output, pass, reason, change, baseline }</code> · <code>vg-eval-compare</code> <code>{ caseId, caseTitle, input, a: {label, text}, b: {label, text} }</code></td></tr><tr><td>Slots</td><td>none</td></tr><tr><td>Keyboard</td><td>The matrix is one tab stop. Arrow keys move between cells, <code>Home</code>/<code>End</code> go to the row's ends, <code>Enter</code>/<code>Space</code> opens the grade.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Grades are pass or fail, each with a reason: there is no averaged score. Cells show <code>P</code> or <code>F</code>, with an arrow when the grade changed against the baseline on the same case. Regressions and fixes are listed by case name.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "observe/_base.js",
+  "observe/_util.js",
+  "observe/eval-scorecard.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-cost-chart",
+ "next": "vg-feedback-inbox"
+}

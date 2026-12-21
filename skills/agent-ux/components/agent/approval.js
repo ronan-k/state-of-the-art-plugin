@@ -1,8 +1,8 @@
 // <vg-approval> — one costly action waiting for a yes. It says exactly what will be sent,
 // lets the user correct it, counts down to its expiry, and states who enforces the gate.
-import { VgElement, define, html, css, announce, nextId, formatTime } from '../core/element.js';
+import { VgElement, define, html, css, announce, nextId, formatTime, formatMoney } from '../core/element.js';
 import { icon } from '../core/icons.js';
-import { liveSheet, tierOf, tierLabel, toMs, formatCountdown, countdownWords, countdownState, humanizeKey, displayValue, validateFields, argsChanged, optionLabel } from './_live-util.js';
+import { liveSheet, tierOf, tierLabel, toMs, formatCountdown, countdownWords, countdownState, humanizeKey, displayValue, isMoneyArg, validateFields, argsChanged, optionLabel } from './_live-util.js';
 
 const OUTCOME = {
   approved: { icon: 'circle-check', tone: 'ok', text: 'Approved by you' },
@@ -19,6 +19,8 @@ export class VgApproval extends VgElement {
     enforcedBy: String,
     /** Label of the approve button: "Approve refund" */
     approveLabel: { type: String, default: 'Approve' },
+    /** ISO currency of money arguments (amount, price, total… or a field with format: "money"); approval.currency wins */
+    currency: { type: String, default: 'EUR' },
   };
 
   static styles = [liveSheet(css), css`
@@ -123,7 +125,10 @@ export class VgApproval extends VgElement {
     const show = (k) => {
       const f = fields.find((x) => x.name === k && x.type === 'select');
       const o = f && (f.options || []).find((x) => String(x && typeof x === 'object' ? x.value : x) === String(args[k]));
-      return o !== undefined && o !== null ? String(optionLabel(o)) : displayValue(args[k]);
+      if (o !== undefined && o !== null) return String(optionLabel(o));
+      // Money reads as money ("84 €"), in the kit locale, not as a bare number.
+      const fd = fields.find((x) => x.name === k);
+      return isMoneyArg(k, args[k], fd) ? formatMoney(Number(args[k]), a.currency || this.currency) : displayValue(args[k]);
     };
     const args = a.args && typeof a.args === 'object' ? a.args : {};
     const editing = this._editing && st === 'pending';

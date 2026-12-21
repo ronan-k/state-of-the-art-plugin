@@ -1,0 +1,34 @@
+<vg-example id="overview" title="Complaints by reason" note="Thumbs down, “why did it do that?” and undone actions, grouped by reason. Each links to its run, and each can become an eval case: how a complaint turns into a test the next version must pass." card>
+  <vg-feedback-inbox id="fb" run-href="#run/"></vg-feedback-inbox>
+  <p class="ex-ev" id="fb-ev" data-nocode data-nocard>Open a run or turn an item into an eval case.</p>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    const el = document.getElementById('fb');
+    el.items = data.feedback;
+    el.addEventListener('vg-feedback-to-eval', async (e) => {
+      // Create the eval case on your server; call e.preventDefault() to keep the item open until it answers.
+    });
+  </script>
+  <script type="module" data-nocode>
+    const ev = document.getElementById('fb-ev');
+    const el = document.getElementById('fb');
+    el.addEventListener('vg-feedback-to-eval', (e) => { ev.textContent = `vg-feedback-to-eval { id: "${e.detail.item.id}", reason: "${e.detail.item.reason}" }`; });
+    el.addEventListener('vg-feedback-open', (e) => { e.preventDefault(); ev.textContent = `vg-feedback-open { runId: "${e.detail.runId}", spanId: "${e.detail.spanId || ''}" }`; });
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Already in the eval suite" note="Filtered to items that became eval cases, each with the case it feeds.">
+  <vg-feedback-inbox id="fb" only="done"></vg-feedback-inbox>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    document.getElementById('fb').items = data.feedback;
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No feedback yet" note="An empty inbox says what will arrive here.">
+  <vg-feedback-inbox></vg-feedback-inbox>
+</vg-example>

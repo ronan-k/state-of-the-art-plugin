@@ -2,7 +2,7 @@
 // from 80%; at the limit the meters give way to a question: extend, or stop here.
 import { VgElement, define, html, css, announce, nextId, formatMoney } from '../core/element.js';
 import { icon } from '../core/icons.js';
-import { liveSheet, budgetState, extendLimit, formatSpan } from './_live-util.js';
+import { liveSheet, budgetState, extendLimit, formatSpan, meterHint } from './_live-util.js';
 
 export class VgBudget extends VgElement {
   static props = {
@@ -76,9 +76,7 @@ export class VgBudget extends VgElement {
               aria-valuetext="${spentText} of ${limitText}, ${pct}">
             <div class="fill" style="--r:${Math.min(1, m.ratio).toFixed(4)}"></div>
           </div>
-          <p class="hint num">${m.level === 'over' ? html`${icon('alert', 14)} Limit reached`
-            : m.level === 'warn' ? html`${icon('alert', 14)} ${pct} used, ${leftText} left`
-            : html`${pct} used, ${leftText} left`}</p>` : ''}
+          ${((h) => html`<p class="hint num">${h.alert ? icon('alert', 14) : ''} ${h.text}</p>`)(meterHint(m, leftText, this.finished))}` : ''}
       </div>`;
   }
 
@@ -108,8 +106,10 @@ export class VgBudget extends VgElement {
           <div class="ask">
             <p tabindex="-1" data-ref="ask">${this.stopped
               ? html`<b>Stopped at the limit.</b> What was finished is kept.`
+              : this.finished
+              ? html`<b>Finished at the limit.</b> Nothing more runs.`
               : html`<b>${which} reached.</b> The agent is waiting. Nothing more runs until you choose.`}</p>
-            ${this.stopped ? '' : html`<div class="actions">
+            ${this.stopped || this.finished ? '' : html`<div class="actions">
               ${b.over.includes('time') ? html`<button class="btn" type="button" data-click="onBudgetExtend" data-kind="time">${icon('plus', 14)} Extend by ${formatSpan(this.extendMs)}</button>` : ''}
               ${b.over.includes('cost') ? html`<button class="btn" type="button" data-click="onBudgetExtend" data-kind="cost">${icon('plus', 14)} Extend by ${money(this.extendCost)}</button>` : ''}
               <button class="btn" type="button" data-click="onBudgetStop">${icon('stop', 14)} Stop here</button>

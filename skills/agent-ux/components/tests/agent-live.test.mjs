@@ -6,7 +6,7 @@ import {
   listWords, formatTargets, stepLine, parseTargets, humanizeKey,
   planSummary, moveItem, canMove, removeAt, validatePlanSteps,
   validateFields, argsChanged, displayValue,
-  meterState, budgetState, extendLimit,
+  meterState, budgetState, extendLimit, meterHint, isMoneyArg,
   trackSummary, segmentFilled, stationText,
   LEVELS, maxLevelOf, isLocked, effectiveLevel, stepLevel,
   flattenValue, toClipboardText,
@@ -392,4 +392,24 @@ test('one tier vocabulary', () => {
   assert.equal(liveTierLabel('write'), 'Reversible');
   assert.equal(liveTierLabel('costly', { ran: true }), 'Needed approval');
   assert.equal(trackSummary([step('a', 'costly', 'waiting')], 0).word, 'Waiting for your approval');
+});
+
+test('a finished run never says "left" under a meter', () => {
+  const m = meterState(41000, 300000);
+  assert.equal(meterHint(m, '4 min 19 s', false).text, '13% used, 4 min 19 s left');
+  assert.equal(meterHint(m, '4 min 19 s', true).text, '13% of the limit used');
+  assert.doesNotMatch(meterHint(meterState(290000, 300000), '10 s', true).text, /left/);
+  assert.deepEqual(meterHint(meterState(300000, 300000), '0 s', true), { alert: true, text: 'Limit reached' });
+  assert.equal(meterHint(meterState(250000, 300000), '50 s', false).alert, true);
+});
+
+test('approval arguments that hold money are recognised', () => {
+  assert.equal(isMoneyArg('amount', 84), true);
+  assert.equal(isMoneyArg('Total', '12.5'), true);
+  assert.equal(isMoneyArg('order', '#4821'), false);
+  assert.equal(isMoneyArg('amount', 'all'), false);
+  assert.equal(isMoneyArg('amount', ''), false);
+  assert.equal(isMoneyArg('qty', 3), false);
+  assert.equal(isMoneyArg('credit', 15, { format: 'money' }), true);
+  assert.equal(isMoneyArg('amount', 3, { format: 'number' }), false);
 });

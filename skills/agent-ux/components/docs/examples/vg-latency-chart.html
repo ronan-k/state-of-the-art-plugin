@@ -1,0 +1,32 @@
+<vg-example id="overview" title="Working time per run" note="The distribution of working time per run with the median and 95th percentile marked and written out, then one small histogram per tool on a shared log scale. The payment gateway's timeouts are the lump at 30 s." card>
+  <vg-latency-chart id="lc" heading="Working time per run" note="Time waiting for a person is left out"></vg-latency-chart>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    const el = document.getElementById('lc');
+    el.values = data.runs.map((r) => r.activeMs);
+    const tierOf = Object.fromEntries(data.calls.map((c) => [c.tool, c.tier]));
+    el.groups = Object.keys(tierOf).map((tool) => ({
+      id: tool, label: tool, tier: tierOf[tool],
+      values: data.calls.filter((c) => c.tool === tool && c.called !== false).map((c) => c.ms),
+    }));
+  </script>
+</vg-example>
+
+<vg-example id="single" title="One distribution, with its table" note="Without groups the chart is one histogram. The table under it gives each bin's range and count as text.">
+  <vg-latency-chart id="lc" heading="Refund calls to the payment gateway" unit="call" table></vg-latency-chart>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    document.getElementById('lc').values = data.calls.filter((c) => c.tool === 'payments.refund' && c.called !== false).map((c) => c.ms);
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No duration yet" note="With nothing finished, the chart says when the distribution will appear.">
+  <vg-latency-chart id="lc" heading="Working time per run"></vg-latency-chart>
+  <script type="module">
+    document.getElementById('lc').values = [];
+  </script>
+</vg-example>

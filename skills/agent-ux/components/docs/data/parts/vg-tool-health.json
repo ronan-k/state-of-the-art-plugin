@@ -1,0 +1,109 @@
+{
+ "tag": "vg-tool-health",
+ "name": "Tool health",
+ "d": "One row per tool",
+ "lib": "observe",
+ "code": "OB·09",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "One row per tool",
+   "note": "Calls, failures, timing and how people answered each tool's requests. The sentence under payments.refund is the point: when people keep changing what the agent proposes, the proposal is what needs fixing.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-tool-health id=\"th\"></vg-tool-health>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('th').calls = data.calls;\n</script>",
+   "code": "<vg-tool-health id=\"th\"></vg-tool-health>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('th').calls = data.calls;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No tool called yet",
+   "note": "Before the agent has called a tool, the table says when rows will appear.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-tool-health></vg-tool-health>",
+   "code": "<vg-tool-health></vg-tool-health>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "observe/tool-health.js",
+ "module": "observe/index.js",
+ "props": [
+  {
+   "name": "calls",
+   "attr": "calls",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ tool, tier, ms, status: 'ok'|'failed'|'timeout', at, approval?: 'approved'|'edited'|'refused'|'expired', called?: false }]"
+  },
+  {
+   "name": "flagAt",
+   "attr": "flag-at",
+   "type": "Number",
+   "default": "0.25",
+   "reflect": false,
+   "doc": "Share of approvals edited (or refused) from which a tool is flagged, 0 to 1"
+  },
+  {
+   "name": "minApprovals",
+   "attr": "min-approvals",
+   "type": "Number",
+   "default": "8",
+   "reflect": false,
+   "doc": "Fewest approvals before a pattern is called"
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "default": "'Tool health'",
+   "reflect": false,
+   "doc": "Heading of the panel"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "observe/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "notes",
+    "html": "<table><thead><tr><th scope=\"col\"></th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Props</td><td><code>calls</code> <code>[{ tool, tier, ms, status: 'ok'|'failed'|'timeout', at, approval?: 'approved'|'edited'|'refused'|'expired'|'auto', called? }]</code> · <code>flagAt</code> (share of approvals edited that raises the flag, default 0.25) · <code>minApprovals</code> (8) · <code>heading</code></td></tr><tr><td>Events</td><td>none</td></tr><tr><td>Slots</td><td>none</td></tr><tr><td>Keyboard</td><td>A table. Every figure is text; the sparkline is focusable and reads out its range.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A tool whose requests people keep editing is flagged with a sentence, not only a colour. Each trend line has its highest and lowest value beside it and a caption under the table saying what it covers.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_tiers.js",
+  "core/element.js",
+  "core/icons.js",
+  "observe/_base.js",
+  "observe/_palette.js",
+  "observe/_util.js",
+  "observe/tool-health.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-run-table",
+ "next": "vg-trace"
+}

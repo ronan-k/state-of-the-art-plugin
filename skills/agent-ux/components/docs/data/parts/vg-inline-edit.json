@@ -1,0 +1,163 @@
+{
+ "tag": "vg-inline-edit",
+ "name": "Inline edit",
+ "d": "Edit one field in place with honest save feedback",
+ "lib": "states",
+ "code": "ST·06",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Saved in place",
+   "note": "The new value shows at once, then Saving…, then Saved for two seconds. If the save fails the field reopens with what was typed, says why, and offers Retry. Enter saves, Escape cancels.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium ex-stack\">\n  <vg-inline-edit id=\"ie-note\" label=\"Internal note\" value=\"Customer sent photos of the damage\" placeholder=\"Add a note\"></vg-inline-edit>\n  <vg-inline-edit id=\"ie-ref\" label=\"Carrier claim number\" placeholder=\"Add a claim number\" maxlength=\"24\"></vg-inline-edit>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"ie-fail\" aria-pressed=\"true\">Fail the next save</button>\n  <p class=\"ex-ev\" id=\"ie-ev\">Edit a field to see the events.</p>\n</div>\n<script type=\"module\">\n  // Your request; throw an Error with a readable message to show it in the field.\n  const save = async (value, { previous }) => {\n    await new Promise((r) => setTimeout(r, 900));\n    if (window.failNext) { window.failNext = false; throw new Error('Order #4821 is locked while Finance reviews it.'); }\n  };\n  document.getElementById('ie-note').save = save;\n  document.getElementById('ie-ref').save = save;\n</script>\n<script type=\"module\" data-nocode>\n  window.failNext = true;\n  const b = document.getElementById('ie-fail');\n  const ev = document.getElementById('ie-ev');\n  b.addEventListener('click', () => { window.failNext = !window.failNext; b.setAttribute('aria-pressed', String(window.failNext)); });\n  for (const el of document.querySelectorAll('vg-inline-edit')) {\n    el.addEventListener('vg-saved', (e) => { ev.textContent = `vg-saved ${JSON.stringify(e.detail)}`; });\n    el.addEventListener('vg-save-failed', (e) => { ev.textContent = `vg-save-failed ${JSON.stringify(e.detail)}`; b.setAttribute('aria-pressed', 'false'); });\n  }\n</script>",
+   "code": "<div class=\"ex-panel ex-medium ex-stack\">\n  <vg-inline-edit id=\"ie-note\" label=\"Internal note\" value=\"Customer sent photos of the damage\" placeholder=\"Add a note\"></vg-inline-edit>\n  <vg-inline-edit id=\"ie-ref\" label=\"Carrier claim number\" placeholder=\"Add a claim number\" maxlength=\"24\"></vg-inline-edit>\n</div>\n\n<script type=\"module\">\n  // Your request; throw an Error with a readable message to show it in the field.\n  const save = async (value, { previous }) => {\n    await new Promise((r) => setTimeout(r, 900));\n    if (window.failNext) { window.failNext = false; throw new Error('Order #4821 is locked while Finance reviews it.'); }\n  };\n  document.getElementById('ie-note').save = save;\n  document.getElementById('ie-ref').save = save;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "waiting",
+   "title": "Saving",
+   "note": "While the save is in flight the new value is already shown, marked as saving. Set state=\"saving\" to show it from markup.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit label=\"Internal note\" value=\"Carrier accepted the claim; replacement ships Monday\" state=\"saving\"></vg-inline-edit>\n</div>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit label=\"Internal note\" value=\"Carrier accepted the claim; replacement ships Monday\" state=\"saving\"></vg-inline-edit>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Not saved",
+   "note": "A failed save keeps the field open with the typed text and says why, in words. Retry sends it again.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit id=\"ie\" label=\"Carrier claim number\" value=\"CR-2219-8804\" state=\"failed\"\n    error=\"Order #4821 is locked while Finance reviews it.\"></vg-inline-edit>\n</div>\n<script type=\"module\">\n  // Retry calls save again; this one goes through.\n  document.getElementById('ie').save = () => new Promise((r) => setTimeout(r, 600));\n</script>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit id=\"ie\" label=\"Carrier claim number\" value=\"CR-2219-8804\" state=\"failed\"\n    error=\"Order #4821 is locked while Finance reviews it.\"></vg-inline-edit>\n</div>\n<script type=\"module\">\n  // Retry calls save again; this one goes through.\n  document.getElementById('ie').save = () => new Promise((r) => setTimeout(r, 600));\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "A long value",
+   "note": "A long note wraps in its read view instead of running off the panel.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit label=\"Internal note\" value=\"Customer says the parcel was left outside in the rain at 8 quai Rambaud, Lyon, and the lamp shade is warped as well as the base being cracked. She would prefer a replacement to a refund if one can ship before Christmas.\"></vg-inline-edit>\n</div>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit label=\"Internal note\" value=\"Customer says the parcel was left outside in the rain at 8 quai Rambaud, Lyon, and the lamp shade is warped as well as the base being cracked. She would prefer a replacement to a refund if one can ship before Christmas.\"></vg-inline-edit>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "states/inline-edit.js",
+ "module": "states/index.js",
+ "props": [
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "reflect": false,
+   "doc": "The saved value"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the field is: \"Internal note\""
+  },
+  {
+   "name": "placeholder",
+   "attr": "placeholder",
+   "type": "String",
+   "default": "'Add'",
+   "reflect": false,
+   "doc": "Shown when the value is empty: \"Add a note\""
+  },
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'idle'",
+   "reflect": true,
+   "doc": "idle | editing | saving | saved | failed"
+  },
+  {
+   "name": "error",
+   "attr": "error",
+   "type": "String",
+   "reflect": false,
+   "doc": "Why the save failed, in plain words: \"The order is locked by Finance\""
+  },
+  {
+   "name": "maxlength",
+   "attr": "maxlength",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "Longest value accepted"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-discard",
+   "cancelable": false
+  },
+  {
+   "name": "vg-save",
+   "cancelable": false
+  },
+  {
+   "name": "vg-saved",
+   "cancelable": false
+  },
+  {
+   "name": "vg-save-failed",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "states/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>value</code></td><td>String</td><td></td><td>The saved value.</td></tr><tr><td><code>label</code></td><td>String</td><td></td><td>Field name.</td></tr><tr><td><code>placeholder</code></td><td>String</td><td><code>Add</code></td><td>Shown when empty.</td></tr><tr><td><code>state</code></td><td>String</td><td><code>idle</code></td><td><code>idle</code>, <code>editing</code>, <code>saving</code>, <code>saved</code>, <code>failed</code>.</td></tr><tr><td><code>error</code></td><td>String</td><td></td><td>Why the save failed.</td></tr><tr><td><code>maxlength</code></td><td>Number</td><td>0</td><td></td></tr><tr><td><code>save</code> (property)</td><td>Function</td><td></td><td><code>async (value, { previous })</code>; throw to fail.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Without <code>save</code>: listen to <code>vg-save</code> <code>{ value, previous }</code> and call <code>resolve()</code> or <code>reject(message)</code>. Getter: <code>draft</code>. Events: <code>vg-save</code>, <code>vg-saved</code> <code>{ value, previous }</code>, <code>vg-save-failed</code> <code>{ value, error }</code>, <code>vg-discard</code> <code>{ value }</code>. Keyboard: the value is a button (Enter or Space edits); <code>Enter</code> saves, <code>Escape</code> cancels. On failure the field reopens with the typed text; focus goes back to it only if it was still in the component.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "states/format.js",
+  "states/inline-edit.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-error",
+ "next": "vg-progress"
+}

@@ -278,6 +278,14 @@ export function displayValue(v) {
   return String(v);
 }
 
+/** True when an argument holds money: a field marked format "money", or a numeric value under a money-like key. */
+export function isMoneyArg(key, value, field) {
+  if (value === '' || value == null || typeof value === 'boolean' || !Number.isFinite(Number(value))) return false;
+  if (field && field.format === 'money') return true;
+  if (field && field.format) return false;
+  return /^(amount|price|cost|total|fee|refund|subtotal|balance)$/i.test(String(key));
+}
+
 /* ---------- budget ---------- */
 
 /** One meter: how far `spent` is into `limit`. level: 'ok' | 'warn' (from warnAt) | 'over' (at the limit). */
@@ -288,6 +296,13 @@ export function meterState(spent, limit, warnAt = 0.8) {
   const ratio = s / l;
   const level = ratio >= 1 - 1e-9 ? 'over' : ratio >= warnAt - 1e-9 ? 'warn' : 'ok';
   return { hasLimit: true, ratio, pct: Math.min(100, Math.floor(ratio * 100 + 1e-9)), level, left: Math.max(0, l - s) };
+}
+
+/** The line under a meter. A finished run has nothing "left": it reads what share of the limit it used. */
+export function meterHint(m, leftText, finished = false) {
+  if (m.level === 'over') return { alert: true, text: 'Limit reached' };
+  if (finished) return { alert: false, text: `${m.pct}% of the limit used` };
+  return { alert: m.level === 'warn', text: `${m.pct}% used, ${leftText} left` };
 }
 
 const RANK = { ok: 0, warn: 1, over: 2 };

@@ -1,0 +1,57 @@
+<vg-example id="overview" title="Sending refunds" note="Always a label and numbers, “7 of 12 refunds”, and a line for what is happening now. It ends in a done state that is announced." card>
+  <div class="ex-medium">
+    <vg-progress id="pg" label="Sending refunds" value="7" max="12" unit="refund" note="Now: 60,00 € to Hugo Marchand"></vg-progress>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="pg-run">Run again</button>
+  </div>
+  <script type="module" data-nocode>
+    const bar = document.getElementById('pg');
+    const names = ['Camille Durand', 'Hugo Marchand', 'Nadia Benali', 'Bastien Leroy', 'Inès Roche', 'Julien Roche', 'Mei Chen', 'Léa Garnier', 'Tom Bertin', 'Sofia Alves', 'Yanis Haddad', 'Chloé Martin'];
+    let t;
+    document.getElementById('pg-run').addEventListener('click', () => {
+      clearInterval(t);
+      Object.assign(bar, { value: 0, state: 'running', label: 'Sending refunds', note: `Now: ${names[0]}` });
+      t = setInterval(() => {
+        bar.value++;
+        if (bar.value >= bar.max) { clearInterval(t); Object.assign(bar, { state: 'done', label: 'Sent refunds', note: '' }); }
+        else bar.note = `Now: ${names[bar.value]}`;
+      }, 450);
+    });
+  </script>
+</vg-example>
+
+<vg-example id="running" title="Unknown length" note="When the length is unknown it counts elapsed time instead of showing a bare spinner, and says whether you can keep working.">
+  <div class="ex-medium">
+    <vg-progress variant="indeterminate" label="Exporting the December refund report" note="Large exports can take a few minutes. You can keep working."></vg-progress>
+  </div>
+</vg-example>
+
+<vg-example id="steps" title="A process in steps" note="Named steps with the current one marked, read out as “Step 2 of 4: Check the balance”.">
+  <div class="ex-medium">
+    <vg-progress id="pg" variant="steps" label="Refund order #4821" step="2" steps='["Check the order","Check the balance","Send 84,00 €","Email Camille"]'></vg-progress>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="pg-next">Next step</button>
+  </div>
+  <script type="module" data-nocode>
+    const steps = document.getElementById('pg');
+    document.getElementById('pg-next').addEventListener('click', () => {
+      if (steps.state === 'done') Object.assign(steps, { state: 'running', step: 1 });
+      else if (steps.step >= steps.steps.length) steps.state = 'done';
+      else steps.step++;
+    });
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Done" note="The finished state keeps the count, so the reader knows how much was done, not only that it ended.">
+  <div class="ex-medium">
+    <vg-progress label="Sent refunds" value="12" max="12" unit="refund" state="done"></vg-progress>
+  </div>
+</vg-example>
+
+<vg-example id="failed" title="Stopped partway" note="A failure says where it stopped and what happened to the rest.">
+  <div class="ex-medium">
+    <vg-progress label="Sending refunds" value="7" max="12" unit="refund" state="failed" note="The payments provider stopped answering. 7 refunds were sent; the other 5 were not charged and are still in the queue."></vg-progress>
+  </div>
+</vg-example>

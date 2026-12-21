@@ -1,5 +1,5 @@
 "use client";
-// <vg-presence> for React: Presence orb. UNTESTED in a React app (see registry/README.md).
+// <vg-presence> for React: Presence orb. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: presence/presence.js. Example:
 //   <VgPresence state="acting" label="Searching order history" size={40} />
 import { VgHost, type VgHostProps } from "./ux-react";

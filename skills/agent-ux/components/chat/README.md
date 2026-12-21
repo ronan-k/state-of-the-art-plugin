@@ -1,7 +1,7 @@
 # Chat
 
 The conversation library. `import '../chat/index.js'` registers every element and re-exports the classes
-and the pure logic. Demo and states: `docs/chat.html`. Tests: `node --test tests/chat.test.mjs`.
+and the pure logic. Demo and states: `docs/index.html?lib=chat` (one page per part, `docs/c.html?c=<tag>`). Tests: `node --test tests/chat.test.mjs`.
 
 ```html
 <vg-thread id="thread">

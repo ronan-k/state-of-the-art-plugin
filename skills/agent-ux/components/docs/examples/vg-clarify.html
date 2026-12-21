@@ -1,0 +1,70 @@
+<vg-example id="waiting" title="Waiting for an answer" note="Unsure, the agent asks instead of guessing: concrete options with their consequence, room for something else, and a way out to a person. Answer stays off until you choose.">
+  <vg-clarify id="cl"></vg-clarify>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="cl-reset">Reset</button>
+    <p class="ex-ev" id="cl-ev">Answer or hand off to see the event.</p>
+  </div>
+  <script type="module">
+    const question = {
+      id: 'q_4821', allowOther: true,
+      prompt: 'The photo shows a dented box, not a broken lamp. What should I do with order #4821?',
+      why: 'The policy covers damaged goods. I cannot tell from the photo whether the lamp itself is damaged.',
+      options: [
+        { id: 'refund', label: 'Refund 84,00 € in full', detail: 'Allowed for damaged goods under 100 €. Camille keeps the lamp.' },
+        { id: 'replace', label: 'Send a replacement', detail: 'Ships tomorrow from Lyon. Costs us 61 €, nothing for Camille.' },
+        { id: 'photo', label: 'Ask Camille for a photo of the lamp', detail: 'The ticket waits until she replies.' },
+      ],
+    };
+    const el = document.getElementById('cl');
+    const ev = document.getElementById('cl-ev');
+    const reset = () => { el.answer = null; el.handedOff = false; el.question = { ...question }; ev.textContent = 'Answer or hand off to see the event.'; };
+    reset();
+    el.addEventListener('vg-clarify-answer', (e) => { ev.textContent = `vg-clarify-answer ${JSON.stringify(e.detail)}`; });
+    el.addEventListener('vg-handoff', (e) => { ev.textContent = `vg-handoff { id: "${e.detail.id}" }`; });
+    document.getElementById('cl-reset').addEventListener('click', reset);
+  </script>
+</vg-example>
+
+<vg-example id="recommended" title="With a recommendation" note="When the agent recommends an option it says so and starts with it selected, so Answer is ready at once." card>
+  <vg-clarify id="cl"></vg-clarify>
+  <script type="module">
+    document.getElementById('cl').question = {
+      id: 'q_4830', recommended: 'card',
+      prompt: 'Hugo Marchand paid order #4830 half by gift card. Where should the 46,00 € refund go?',
+      options: [
+        { id: 'card', label: 'Back to each payment method', detail: '23,00 € to the card, 23,00 € to the gift card. This is what policy version 7 says.' },
+        { id: 'gift', label: 'All of it to the gift card' },
+      ],
+    };
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Answered" note="Once answered the card is a read-only record of the question and the choice.">
+  <vg-clarify id="cl"></vg-clarify>
+  <script type="module">
+    const el = document.getElementById('cl');
+    el.question = {
+      id: 'q_4790',
+      prompt: 'Order #4790 was refunded twice last month. Should I flag it to Finance?',
+      options: [
+        { id: 'flag', label: 'Flag it to Finance', detail: 'Opens a ticket in their queue with both refund receipts.' },
+        { id: 'skip', label: 'Leave it' },
+      ],
+    };
+    el.answer = { optionId: 'flag' };
+  </script>
+</vg-example>
+
+<vg-example id="handed-off" title="Handed off to a person" note="Choosing a person instead of an option is a final answer too; the card records it.">
+  <vg-clarify id="cl" handed-off></vg-clarify>
+  <script type="module">
+    document.getElementById('cl').question = {
+      id: 'q_4907',
+      prompt: 'Bastien Leroy’s card has expired. How should I pay back the 212,50 €?',
+      options: [
+        { id: 'transfer', label: 'Bank transfer', detail: 'Needs his bank details and Finance approval.' },
+        { id: 'voucher', label: 'Store credit', detail: 'Immediate, but he has to agree.' },
+      ],
+    };
+  </script>
+</vg-example>

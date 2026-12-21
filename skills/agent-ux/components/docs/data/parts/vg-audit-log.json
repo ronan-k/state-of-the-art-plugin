@@ -1,0 +1,188 @@
+{
+ "tag": "vg-audit-log",
+ "name": "Audit log",
+ "d": "The append-only record of consequential actions",
+ "lib": "observe",
+ "code": "OB·01",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Every consequential action",
+   "note": "Append-only: who approved what, the arguments before and after an edit, the agent and the receipt. Each hash is built from the one before. Export what is filtered as CSV or JSON, built in the page.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-audit-log id=\"au\" run-href=\"#run/\"></vg-audit-log>\n<p class=\"ex-ev\" id=\"au-ev\" data-nocode data-nocard>Filter, export or open a run to see the event.</p>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('au');\n  el.entries = data.audit;\n  el.addEventListener('vg-audit-open', (e) => {\n    // Call e.preventDefault() to open e.detail.runId in your own view instead of following the link.\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('au-ev');\n  const el = document.getElementById('au');\n  el.addEventListener('vg-audit-filter', (e) => { ev.textContent = `vg-audit-filter ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-audit-export', (e) => { e.preventDefault(); ev.textContent = `vg-audit-export { format: \"${e.detail.format}\", filename: \"${e.detail.filename}\", count: ${e.detail.count} }`; });\n  el.addEventListener('vg-audit-open', (e) => { e.preventDefault(); ev.textContent = `vg-audit-open { runId: \"${e.detail.runId}\" }`; });\n</script>",
+   "code": "<vg-audit-log id=\"au\" run-href=\"#run/\"></vg-audit-log>\n\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('au');\n  el.entries = data.audit;\n  el.addEventListener('vg-audit-open', (e) => {\n    // Call e.preventDefault() to open e.detail.runId in your own view instead of following the link.\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "tampered",
+   "title": "An old entry was changed",
+   "note": "One refund's amount was rewritten after the fact without recomputing its hash. The link breaks at that entry and the log says so: what a later edit looks like. The hash is a presentation aid, not cryptographic proof.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-audit-log id=\"au\"></vg-audit-log>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const refunds = data.audit.filter((x) => x.tool === 'payments.refund' && x.outcome === 'done');\n  const target = refunds[refunds.length - 4];\n  document.getElementById('au').entries = data.audit.map((x) => (x === target ? { ...x, argsBefore: { ...x.argsBefore, amount: x.argsBefore.amount * 10 } } : x));\n</script>",
+   "code": "<vg-audit-log id=\"au\"></vg-audit-log>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const refunds = data.audit.filter((x) => x.tool === 'payments.refund' && x.outcome === 'done');\n  const target = refunds[refunds.length - 4];\n  document.getElementById('au').entries = data.audit.map((x) => (x === target ? { ...x, argsBefore: { ...x.argsBefore, amount: x.argsBefore.amount * 10 } } : x));\n</script>",
+   "react": ""
+  },
+  {
+   "id": "edited",
+   "title": "Only edited approvals",
+   "note": "Filtered to requests a person changed before approving, with the arguments before and after.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-audit-log id=\"au\" decision=\"edited\"></vg-audit-log>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('au').entries = data.audit;\n</script>",
+   "code": "<vg-audit-log id=\"au\" decision=\"edited\"></vg-audit-log>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('au').entries = data.audit;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing recorded yet",
+   "note": "An empty log says when an entry is written.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-audit-log></vg-audit-log>",
+   "code": "<vg-audit-log></vg-audit-log>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "",
+ "file": "observe/audit-log.js",
+ "module": "observe/index.js",
+ "props": [
+  {
+   "name": "entries",
+   "attr": "entries",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Oldest first: [{ id, seq, at, decision: 'approved'|'edited'|'refused'|'expired'|'auto', by, agent, tool, action, target, argsBefore, argsAfter?, runId, receiptId?, outcome?, prev, hash }]"
+  },
+  {
+   "name": "decision",
+   "attr": "decision",
+   "type": "String",
+   "default": "'all'",
+   "reflect": false,
+   "doc": "Decision filter: all | approved | edited | refused | expired | auto"
+  },
+  {
+   "name": "tool",
+   "attr": "tool",
+   "type": "String",
+   "default": "'all'",
+   "reflect": false,
+   "doc": "Tool filter: all, or a raw tool name"
+  },
+  {
+   "name": "query",
+   "attr": "query",
+   "type": "String",
+   "reflect": false,
+   "doc": "Free-text filter"
+  },
+  {
+   "name": "pageSize",
+   "attr": "page-size",
+   "type": "Number",
+   "default": "30",
+   "reflect": false,
+   "doc": "Entries shown before \"Show more\""
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "default": "'Audit log'",
+   "reflect": false,
+   "doc": "Heading of the panel"
+  },
+  {
+   "name": "fileName",
+   "attr": "file-name",
+   "type": "String",
+   "default": "'audit-log'",
+   "reflect": false,
+   "doc": "File name of exports, without extension"
+  },
+  {
+   "name": "runHref",
+   "attr": "run-href",
+   "type": "String",
+   "default": "'#'",
+   "reflect": false,
+   "doc": "Prefix of run links: href = runHref + runId"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-audit-filter",
+   "cancelable": false
+  },
+  {
+   "name": "vg-audit-open",
+   "cancelable": true
+  },
+  {
+   "name": "vg-audit-export",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "observe/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "notes",
+    "html": "<table><thead><tr><th scope=\"col\"></th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Props</td><td><code>entries</code>, oldest first <code>[{ id, seq, at, decision: 'approved'|'edited'|'refused'|'expired'|'auto', by, agent, tool, action, target, argsBefore, argsAfter?, runId, spanId?, receiptId?, outcome?, prev, hash }]</code> · <code>decision</code> · <code>tool</code> · <code>query</code> · <code>pageSize</code> (30) · <code>heading</code> · <code>fileName</code> · <code>runHref</code></td></tr><tr><td>Events</td><td><code>vg-audit-filter</code> <code>{ decision, tool, query, count }</code> · <code>vg-audit-export</code> <code>{ format: 'csv'|'json', filename, count, text }</code> (cancelable: prevent it to handle the file yourself) · <code>vg-audit-open</code> <code>{ entry, runId, spanId }</code> (cancelable)</td></tr><tr><td>Slots</td><td>none</td></tr><tr><td>Keyboard</td><td>Filters are toggle buttons, a select and a search field. Each hash is focusable and shows the full hash, the previous one and the state of the link.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Export builds the file in the page (a <code>Blob</code> and a temporary link): nothing is sent over the network. CSV cells that start with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> are prefixed with an apostrophe so a spreadsheet does not run them.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><strong>The hash chain is a presentation aid, not cryptographic security.</strong> <code>hash-chain.js</code> uses a small non-cryptographic hash (cyrb53) so the interface can show that entry N was built from entry N−1 and make a later edit visible as a broken link. Anyone who can rewrite the log can recompute the hashes. For real tamper evidence, compute and verify signatures or a Merkle log on a server you trust, and pass those hashes in as <code>prev</code> and <code>hash</code>.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>hash-chain.js</code> (no DOM): <code>chain(entries)</code>, <code>append(chained, entry)</code>, <code>verifyChain(chained)</code> → <code>{ ok, brokenAt, checked, head, states }</code>, <code>hashEntry</code>, <code>hashString</code>, <code>shortHash</code>.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/icons.js",
+  "observe/_base.js",
+  "observe/_util.js",
+  "observe/audit-log.js",
+  "observe/hash-chain.js"
+ ],
+ "install": null,
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-version-history",
+ "next": "vg-autonomy-ledger"
+}

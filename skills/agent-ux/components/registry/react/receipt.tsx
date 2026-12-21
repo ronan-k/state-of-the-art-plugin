@@ -1,5 +1,5 @@
 "use client";
-// <vg-receipt> for React: Receipt and undo. UNTESTED in a React app (see registry/README.md).
+// <vg-receipt> for React: Receipt and undo. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: agent/receipt.js. Example:
 //   <VgReceipt action="Refunded order #4821" target="Camille Durand" tier="costly" at={Date.now()} undoUntil={Date.now() + 30 * 60_000} onUndo={() => api.undo(id)} />
 import { VgHost, type VgHostProps, type VgEventHandler, type VgTier } from "./ux-react";

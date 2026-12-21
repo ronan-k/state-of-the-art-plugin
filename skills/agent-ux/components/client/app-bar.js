@@ -6,8 +6,9 @@ import { brandInfo } from '../themes/brand.js';
 
 export class VgAppBar extends VgElement {
   static props = {
-    /** Brand id: its mark and name are shown (from themes/brand.js, trusted markup of this kit) */
-    brand: { type: String, default: 'base' },
+    /** Brand id: its mark and name are shown (from themes/brand.js, trusted markup of this kit).
+        Without it, the brand of the nearest [data-vg-brand] (the phone it sits in), else base. */
+    brand: String,
     /** Page title instead of the brand name */
     heading: String,
     /** Show a back button */
@@ -32,8 +33,24 @@ export class VgAppBar extends VgElement {
     .act { justify-self: end; height: 36px; padding: 0 var(--vg-s-4); font-size: var(--vg-text-sm); box-shadow: none; }
   `;
 
+  connected() {
+    // Follow the scoped brand of the phone (or page) around the bar when no brand is set on it.
+    const host = this.closest('[data-vg-brand]') || document.documentElement;
+    this._mo?.disconnect();
+    this._mo = new MutationObserver(() => { if (!this.brand) this.requestUpdate(); });
+    this._mo.observe(host, { attributes: true, attributeFilter: ['data-vg-brand', 'data-brand'] });
+  }
+
+  disconnected() { this._mo?.disconnect(); }
+
+  get brandId() {
+    if (this.brand) return this.brand;
+    const host = this.closest('[data-vg-brand]') || document.documentElement;
+    return host.getAttribute('data-vg-brand') || host.getAttribute('data-brand') || 'base';
+  }
+
   render() {
-    const b = brandInfo(this.brand);
+    const b = brandInfo(this.brandId);
     return html`
       <nav class="bar" aria-label="${b.name}">
         ${this.back ? html`<button class="btn btn-ghost ib" data-click="goBack" aria-label="Back">${icon('chevron-left', 22)}</button>` : html`<span></span>`}

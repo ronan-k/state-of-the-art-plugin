@@ -1,0 +1,173 @@
+{
+ "tag": "vg-skeleton",
+ "name": "Skeleton",
+ "d": "A placeholder shaped like the content it replaces",
+ "lib": "states",
+ "code": "ST·08",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Rows while a list loads",
+   "note": "Shaped like the rows it replaces: an avatar and two lines, at the real row height. Hidden from assistive tech; the container announces loading once. The sweep stops under reduced motion.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-skeleton variant=\"row\" rows=\"4\" row-height=\"56\"></vg-skeleton>\n</div>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-skeleton variant=\"row\" rows=\"4\" row-height=\"56\"></vg-skeleton>\n</div>",
+   "react": "import { VgSkeleton } from \"@/components/agent-ux/skeleton\";\n\n{isLoading ? <VgSkeleton variant=\"row\" rows={4} rowHeight={56} /> : <RefundList requests={requests} />}"
+  },
+  {
+   "id": "text",
+   "title": "Text and a line",
+   "note": "A single line for a title, then a text block with a ragged edge and a short last line, like a paragraph about to arrive.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium ex-stack\">\n  <vg-skeleton variant=\"line\" width=\"42%\"></vg-skeleton>\n  <vg-skeleton variant=\"text\" lines=\"4\"></vg-skeleton>\n</div>",
+   "code": "<div class=\"ex-panel ex-medium ex-stack\">\n  <vg-skeleton variant=\"line\" width=\"42%\"></vg-skeleton>\n  <vg-skeleton variant=\"text\" lines=\"4\"></vg-skeleton>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "table",
+   "title": "On the table's own grid",
+   "note": "The table variant takes the real table's grid tracks, so columns land where the data will.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-skeleton variant=\"table\" rows=\"5\" row-height=\"44\" columns=\"2fr 80px 1.4fr 92px\"></vg-skeleton>\n</div>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-skeleton variant=\"table\" rows=\"5\" row-height=\"44\" columns=\"2fr 80px 1.4fr 92px\"></vg-skeleton>\n</div>",
+   "react": "import { VgSkeleton } from \"@/components/agent-ux/skeleton\";\n\n<VgSkeleton variant=\"table\" rows={5} rowHeight={44} columns=\"2fr 80px 1.4fr 92px\" />"
+  },
+  {
+   "id": "shape",
+   "title": "Your own shape",
+   "note": "For a layout no variant covers, nest bones in the shape slot: here a product photo beside a title and three lines of an order summary.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-skeleton>\n    <div slot=\"shape\" class=\"ex-row\">\n      <vg-skeleton variant=\"box\" width=\"96px\" height=\"96px\"></vg-skeleton>\n      <div class=\"ex-stack\" style=\"flex: 1 1 200px\">\n        <vg-skeleton variant=\"line\" width=\"70%\"></vg-skeleton>\n        <vg-skeleton variant=\"text\" lines=\"3\"></vg-skeleton>\n      </div>\n    </div>\n  </vg-skeleton>\n</div>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-skeleton>\n    <div slot=\"shape\" class=\"ex-row\">\n      <vg-skeleton variant=\"box\" width=\"96px\" height=\"96px\"></vg-skeleton>\n      <div class=\"ex-stack\" style=\"flex: 1 1 200px\">\n        <vg-skeleton variant=\"line\" width=\"70%\"></vg-skeleton>\n        <vg-skeleton variant=\"text\" lines=\"3\"></vg-skeleton>\n      </div>\n    </div>\n  </vg-skeleton>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "registry": "agent-ux-skeleton",
+ "file": "states/skeleton.js",
+ "module": "states/index.js",
+ "props": [
+  {
+   "name": "variant",
+   "attr": "variant",
+   "type": "String",
+   "default": "'line'",
+   "reflect": true,
+   "doc": "line | text | row | table | box | circle. Ignored when the `shape` slot is filled."
+  },
+  {
+   "name": "lines",
+   "attr": "lines",
+   "type": "Number",
+   "default": "3",
+   "reflect": false,
+   "doc": "text: number of lines (the last one is short)"
+  },
+  {
+   "name": "rows",
+   "attr": "rows",
+   "type": "Number",
+   "default": "3",
+   "reflect": false,
+   "doc": "row, table: number of rows"
+  },
+  {
+   "name": "columns",
+   "attr": "columns",
+   "type": "String",
+   "default": "'2fr 1fr 1fr'",
+   "reflect": false,
+   "doc": "table: the grid tracks of the real table, e.g. \"2fr 1fr 96px\", so columns line up"
+  },
+  {
+   "name": "rowHeight",
+   "attr": "row-height",
+   "type": "Number",
+   "default": "48",
+   "reflect": false,
+   "doc": "row, table: height of one row in px, matching the real row"
+  },
+  {
+   "name": "width",
+   "attr": "width",
+   "type": "String",
+   "reflect": false,
+   "doc": "line, box, circle: CSS width (default 100%; circle: diameter)"
+  },
+  {
+   "name": "height",
+   "attr": "height",
+   "type": "String",
+   "reflect": false,
+   "doc": "box: CSS height"
+  },
+  {
+   "name": "noAvatar",
+   "attr": "no-avatar",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "row: hide the avatar circle"
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "shape"
+  }
+ ],
+ "reference": {
+  "from": "states/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>variant</code></td><td>String</td><td><code>line</code></td><td><code>line</code>, <code>text</code>, <code>row</code>, <code>table</code>, <code>box</code>, <code>circle</code>.</td></tr><tr><td><code>lines</code></td><td>Number</td><td>3</td><td><code>text</code>: number of lines; the last is short.</td></tr><tr><td><code>rows</code></td><td>Number</td><td>3</td><td><code>row</code>, <code>table</code>.</td></tr><tr><td><code>columns</code></td><td>String</td><td><code>2fr 1fr 1fr</code></td><td><code>table</code>: the real table's grid tracks.</td></tr><tr><td><code>row-height</code></td><td>Number</td><td>48</td><td><code>row</code>, <code>table</code>: px, to match the real row.</td></tr><tr><td><code>width</code> / <code>height</code></td><td>String</td><td></td><td><code>line</code>, <code>box</code>, <code>circle</code>.</td></tr><tr><td><code>no-avatar</code></td><td>Boolean</td><td>false</td><td><code>row</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Slot <code>shape</code>: your own layout made of nested <code>&lt;vg-skeleton&gt;</code> bones; the outer one only hides it from assistive tech. CSS: <code>--vg-skeleton-pad</code> sets the horizontal padding of rows. Always <code>aria-hidden</code>. The sweep stops under reduced motion.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "states/skeleton.js"
+ ],
+ "install": {
+  "item": "agent-ux-skeleton",
+  "url": "https://agent-ux.example/registry/r/agent-ux-skeleton.json",
+  "wrapper": "registry/react/skeleton.tsx",
+  "target": "components/agent-ux/skeleton.tsx",
+  "component": "VgSkeleton",
+  "handlers": []
+ },
+ "usedBy": [
+  "vg-async"
+ ],
+ "usedIn": [],
+ "prev": "vg-progress",
+ "next": "vg-state-switcher"
+}

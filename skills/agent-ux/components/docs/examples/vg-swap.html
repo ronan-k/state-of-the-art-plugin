@@ -1,0 +1,77 @@
+<vg-example id="overview" title="A label through three states" note="Save, Saving…, Saved: all three share one grid cell, so the button is as wide as its widest label from the start and never changes size. The old label leaves in 120 ms, the new one arrives on the snappy spring." card>
+  <div class="ex-row-center">
+    <button type="button" class="ex-btn vg-pressable" id="save">
+      <vg-swap id="sw" value="idle" style="--vg-swap-justify: center">
+        <span data-value="idle">Save reply</span>
+        <span data-value="busy">Saving…</span>
+        <span data-value="done">Reply saved</span>
+      </vg-swap>
+    </button>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="sw-replay">Replay</button>
+  </div>
+  <script type="module">
+    import { announce } from '../core/element.js';
+    const sw = document.getElementById('sw');
+    let timers = [];
+    const save = () => {
+      timers.forEach(clearTimeout);
+      sw.value = 'busy';
+      timers = [
+        setTimeout(() => { sw.value = 'done'; announce('Reply saved'); }, 700),
+        setTimeout(() => { sw.value = 'idle'; }, 2600),
+      ];
+    };
+    document.getElementById('save').addEventListener('click', save);
+  </script>
+  <script type="module" data-nocode>
+    document.getElementById('sw-replay').addEventListener('click', () => document.getElementById('save').click());
+  </script>
+</vg-example>
+
+<vg-example id="copy" title="Icon to check, after a copy" note="An icon swaps to a check for 1.6 s after the order number is copied. The swap says nothing to assistive tech, so the page announces “Copied” itself.">
+  <p class="ex-row-center">
+    <span>Order <strong>ORD-4821-FR</strong></span>
+    <button type="button" class="ex-btn vg-pressable" id="copy" aria-label="Copy order number ORD-4821-FR">
+      <vg-swap id="sw" value="idle" style="--vg-swap-justify: center">
+        <span data-value="idle" data-icon="copy"></span>
+        <span data-value="done" data-icon="check"></span>
+      </vg-swap>
+    </button>
+  </p>
+  <script type="module">
+    import { icon } from '../core/icons.js';
+    import { announce } from '../core/element.js';
+    for (const el of document.querySelectorAll('[data-icon]')) el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon, 16));
+    const sw = document.getElementById('sw');
+    let t;
+    document.getElementById('copy').addEventListener('click', () => {
+      navigator.clipboard?.writeText('ORD-4821-FR').catch(() => {});
+      sw.value = 'done';
+      announce('Copied order number ORD-4821-FR');
+      clearTimeout(t);
+      t = setTimeout(() => { sw.value = 'idle'; }, 1600);
+    });
+  </script>
+</vg-example>
+
+<vg-example id="status" title="A status word, fade only" note="With effect set to fade there is no travel: the status of a refund changes in place, and the longest wording sets the width from the start.">
+  <div class="ex-panel ex-medium ex-stack">
+    <p class="ex-label">Ticket #9912</p>
+    <vg-swap id="sw" value="running" effect="fade">
+      <span data-value="running">Refund running</span>
+      <span data-value="done">Refunded 84,00 €</span>
+      <span data-value="failed">The bank declined the refund</span>
+    </vg-swap>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" data-v="running">Running</button>
+    <button type="button" data-v="done">Done</button>
+    <button type="button" data-v="failed">Failed</button>
+  </div>
+  <script type="module" data-nocode>
+    const sw = document.getElementById('sw');
+    for (const b of document.querySelectorAll('[data-v]')) b.addEventListener('click', () => { sw.value = b.dataset.v; });
+  </script>
+</vg-example>

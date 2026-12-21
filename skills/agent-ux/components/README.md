@@ -22,8 +22,9 @@ Then open:
   Without `?tour` you drive it yourself; **Demo tools** in the left column holds the guided run and the forge button.
 - Add `&brand=bonk` (or `orvelle`, `segfault`, `fern`, `overprint`) to see the same console as five invented companies,
   or use the brand select in the top bar.
-- <http://localhost:4173/docs/index.html>: every component, live, with its markup; <http://localhost:4173/docs/themes.html>
-  for the brands side by side and a "make your own" editor.
+- <http://localhost:4173/docs/index.html>: every part, live, each with its own page (`docs/c.html?c=<tag>`: examples, code, API);
+  `docs/blocks.html`, `docs/choreography.html` and `docs/start.html` for composed screens, motion and setup;
+  <http://localhost:4173/docs/themes.html> for the brands side by side and a "make your own" editor.
 
 ```bash
 tools/test.sh
@@ -33,16 +34,16 @@ tools/test.sh
 
 | Folder | What it is | Page |
 |---|---|---|
-| `agent/` | The control surface. Before: plan, approval, autonomy, scope. During: run track, steps, tool call, run controls, budget, clarify, rationale. After: receipt, timeline, evidence, citation, failure, taskboard, checkpoint, sub-agents, queue, context meter, trust metrics, hand-off. | `docs/agent-live.html`, `docs/agent-after.html` |
-| `chat/` | Conversation as the input, not the product: Markdown that streams without snapping, a scroller that never fights the reader, message, composer. | `docs/chat.html` |
-| `genui/` | The protocol layer: a run store over an event stream, a mock agent whose approvals are enforced server-side, transports, and a validated renderer for UI the agent describes. | `docs/genui.html` |
+| `agent/` | The control surface. Before: plan, approval, autonomy, scope. During: run track, steps, tool call, run controls, budget, clarify, rationale. After: receipt, timeline, evidence, citation, failure, taskboard, checkpoint, sub-agents, queue, context meter, trust metrics, hand-off. | `docs/index.html?lib=agent` |
+| `chat/` | Conversation as the input, not the product: Markdown that streams without snapping, a scroller that never fights the reader, message, composer. | `docs/index.html?lib=chat` |
+| `genui/` | The protocol layer: a run store over an event stream, a mock agent whose approvals are enforced server-side, transports, and a validated renderer for UI the agent describes. | `docs/index.html?lib=genui` |
 | `kinetic/` | Words become actions: a sentence breaks apart and its key words fly to what they act on; read words pass, reversible ones snap in, costly ones wait at a gate; undo plays it backward. Each brand moves differently. | `kinetic/stage.html` |
 | `client/` | The customer's side, mobile first: a phone frame, assistant sheet, permission ask, a form the assistant fills live, voice mode, "what your assistant did", case tracker, not sure, hand-off to a person, receipt, waiting. | `client/gallery.html` |
-| `canvas/` | The work surface beside the chat: artifacts, diffs, tracked suggestions, email draft, record changes, versions. | `docs/canvas.html` |
-| `observe/` | After the fact and across runs: trace waterfall, run table, cost, latency, eval scorecard, comparison, feedback inbox, audit log. | `docs/observe.html` |
-| `presence/` | How an agent with a face or voice shows its state: a precise mark driven by real events. | `docs/presence.html` |
-| `states/` | Everything besides the happy path: loading without flicker, empty, error, offline, undo instead of "Are you sure?". | `docs/states.html` |
-| `motion/` | Small primitives where motion only marks a state change: springs, collapse, swap, number, list enter/exit, view transitions. | `docs/motion.html` |
+| `canvas/` | The work surface beside the chat: artifacts, diffs, tracked suggestions, email draft, record changes, versions. | `docs/index.html?lib=canvas` |
+| `observe/` | After the fact and across runs: trace waterfall, run table, cost, latency, eval scorecard, comparison, feedback inbox, audit log. | `docs/index.html?lib=observe` |
+| `presence/` | How an agent with a face or voice shows its state: a precise mark driven by real events. | `docs/index.html?lib=presence` |
+| `states/` | Everything besides the happy path: loading without flicker, empty, error, offline, undo instead of "Are you sure?". | `docs/index.html?lib=states` |
+| `motion/` | Small primitives where motion only marks a state change: springs, collapse, swap, number, list enter/exit, view transitions. | `docs/index.html?lib=motion` |
 | `themes/` | Brand packs: one kit, different characters in colour, type, shape and motion. | `docs/themes.html` |
 | `core/`, `tokens/` | The ~400-line base class (templates, DOM morph, props, delegated events), icons, and the token file every value comes from. | |
 
@@ -93,7 +94,7 @@ Nothing was copied from those libraries; the parts are written from scratch on t
   the refund-desk demo) and Claude Opus 5.5 (client screens, kinetic scene and voice mode, eight brands with their
   own choreography, moods, use cases, the React registry). Looks were checked by fresh agents playing non-technical
   judges scoring screenshots, not by real people.
-- The React registry in `registry/` was never run in a React app, and its host URL is a placeholder.
+- The React registry in `registry/` was tested in one stack only (Next.js 16, React 19; see `registry/README.md`), and its host URL is a placeholder.
 - Headless and pane captures come out black or frozen when the app window is hidden; check a capture before trusting it.
 
 - Two fresh design reviews were run; most of their findings are fixed. Open items from the second review, not done

@@ -41,7 +41,7 @@ Slot: the screen (fills 390 x 790 under the status bar). No events. Not focusabl
 
 | Prop | Type | | Events |
 |---|---|---|---|
-| `brand` | String | Mark and name from `themes/brand.js` | `vg-back`, `vg-action { label }` |
+| `brand` | String | Mark and name from `themes/brand.js`; without it, the brand of the nearest `[data-vg-brand]` (the phone it sits in), else base | `vg-back`, `vg-action { label }` |
 | `heading` | String | Page title instead of the brand name | |
 | `back` | Boolean | Show a back button | |
 | `action` | String | Label of the right-hand button | |

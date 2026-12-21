@@ -1,0 +1,84 @@
+<vg-example id="overview" title="Receipts arriving and leaving" note="Plain DOM calls drive it: prepend, remove, append in a new order. New receipts enter, removed ones leave in 120 ms, and the rest slide to their new place on the gentle spring. Click fast: nothing is left behind." imports="../agent/index.js" card>
+  <vg-presence-list id="pl" role="list" aria-label="Actions taken on ticket #9912">
+    <vg-receipt role="listitem" data-t="3" action="Refunded order #4821" target="Camille Durand · 84,00 €" tier="costly" agent="Refund agent" no-undo-reason="Refunds are reversed by Finance only"></vg-receipt>
+    <vg-receipt role="listitem" data-t="2" action="Labelled ticket as “Damaged item”" target="Ticket #9912" tier="write" agent="Refund agent"></vg-receipt>
+    <vg-receipt role="listitem" data-t="1" action="Read order history" target="12 orders" tier="read" agent="Refund agent"></vg-receipt>
+  </vg-presence-list>
+  <p class="ex-prose" id="pl-empty" hidden>No actions on this ticket yet.</p>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="pl-add">Add a receipt</button>
+    <button type="button" id="pl-add3">Add three</button>
+    <button type="button" id="pl-remove">Remove the first</button>
+    <button type="button" id="pl-sort">Oldest first</button>
+    <button type="button" id="pl-clear">Clear</button>
+  </div>
+  <script type="module">
+    const list = document.getElementById('pl');
+    for (const r of list.children) r.at = Date.now() - 60000 * (4 - r.dataset.t);
+    // The list only animates what you do to its children.
+    list.addEventListener('vg-exited', () => {
+      document.getElementById('pl-empty').hidden = list.items.length > 0;
+    });
+  </script>
+  <script type="module" data-nocode>
+    const list = document.getElementById('pl');
+    const POOL = [
+      ['Emailed Camille Durand: “Your refund is on its way”', 'camille.durand@example.com', 'costly', 'Sent emails can’t be recalled'],
+      ['Added an internal note to ticket #9912', 'Ticket #9912', 'write', ''],
+      ['Checked the carrier’s damage report', 'Parcel 6A 2219 8804 1173', 'read', ''],
+      ['Issued a 10,00 € goodwill voucher', 'Camille Durand', 'write', ''],
+      ['Closed ticket #9912', 'Ticket #9912', 'write', ''],
+    ];
+    let n = 3;
+    const make = () => {
+      const [action, target, tier, why] = POOL[n % POOL.length];
+      const r = document.createElement('vg-receipt');
+      r.setAttribute('role', 'listitem');
+      r.dataset.t = String(++n);
+      Object.assign(r, { action, target, tier, agent: 'Refund agent', at: Date.now() });
+      if (why) r.noUndoReason = why; else if (tier === 'write') r.undoUntil = Date.now() + 90000;
+      return r;
+    };
+    const empty = document.getElementById('pl-empty');
+    const on = (id, fn) => document.getElementById(id).addEventListener('click', () => { fn(); if (list.items.length) empty.hidden = true; });
+    let asc = true;
+    on('pl-add', () => list.prepend(make()));
+    on('pl-add3', () => list.prepend(make(), make(), make()));
+    on('pl-remove', () => list.items[0]?.remove());
+    on('pl-sort', () => {
+      list.append(...list.items.sort((a, b) => (asc ? a.dataset.t - b.dataset.t : b.dataset.t - a.dataset.t)));
+      document.getElementById('pl-sort').textContent = asc ? 'Newest first' : 'Oldest first';
+      asc = !asc;
+    });
+    on('pl-clear', () => list.items.forEach((el) => el.remove()));
+  </script>
+</vg-example>
+
+<vg-example id="initial" title="Enter on first show" note="With initial set, the children present when the list connects enter too, staggered by 40 ms and capped so the group has landed by 320 ms. Replay builds the list again.">
+  <div id="host"></div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="pl-replay">Replay</button>
+  </div>
+  <script type="module">
+    const steps = ['Read the ticket and the two photos', 'Found order #4821 in Camille Durand’s history', 'Checked the refund policy: inside 30 days, under 150,00 €', 'Prepared a refund of 84,00 € for your approval'];
+    const build = () => {
+      const list = document.createElement('vg-presence-list');
+      list.setAttribute('initial', '');
+      list.setAttribute('role', 'list');
+      list.setAttribute('aria-label', 'What the agent did');
+      for (const text of steps) {
+        const p = document.createElement('p');
+        p.className = 'ex-panel';
+        p.setAttribute('role', 'listitem');
+        p.textContent = text;
+        list.append(p);
+      }
+      document.getElementById('host').replaceChildren(list);
+    };
+    build();
+    window.buildList = build;
+  </script>
+  <script type="module" data-nocode>
+    document.getElementById('pl-replay').addEventListener('click', () => window.buildList());
+  </script>
+</vg-example>

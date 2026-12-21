@@ -1,5 +1,5 @@
 "use client";
-// <vg-timeline> for React: Activity timeline. UNTESTED in a React app (see registry/README.md).
+// <vg-timeline> for React: Activity timeline. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: agent/timeline.js. Example:
 //   <VgTimeline receipts={receipts} pending={[{ label: "Refund waits for you", kind: "approval" }]} since={lastSeen} onUndo={(e) => api.undo(e.detail)} />
 import { VgHost, type VgHostProps, type VgEventHandler, type VgTier } from "./ux-react";
