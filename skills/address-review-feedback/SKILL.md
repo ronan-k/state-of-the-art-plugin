@@ -3,7 +3,7 @@ name: address-review-feedback
 description: "Use when review feedback arrives on your work (comments on a pull request, a reviewer's list, a bot's findings, a colleague's message) and before changing anything: read all of it, check each point against the code, push back with evidence when a point is wrong, apply the valid ones one at a time with tests, and close every thread with what was done. Not for reviewing someone else's diff (review-diff), deciding review policy (review-policy) nor challenging a document you were sent (challenge-audit)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-21 · Status: active · Next review: 2027-01-20
 
 # Address review feedback: judge first, then fix
 
@@ -72,6 +72,7 @@ Skip performative agreement and thanks ("great catch!", "you're absolutely right
 - A thread is done when it has a visible reply and is resolved. These are two separate conditions: check each, and never repeat the half that is already satisfied, even after an error.
 - Resolve threads only where the convention allows the author to; otherwise leave them for the reviewer. Threads waiting on a human decision always stay open, with an honest reply saying what is being decided.
 - Verify the replies were actually posted and the new commits pushed before saying feedback is addressed (`verify-before-done`). Re-read the feedback afterwards: a successful call is not proof. Platform traps are in [references/pull-request-threads.md](references/pull-request-threads.md).
+- If the person expected every comment applied as written, the summary starts with the ones that were not, and why, before any count of what was fixed: they are about to tell the reviewer what is in.
 - Summarise for the person, one line per item saying what was done: fixed, fixed differently, declined with reason, deferred to follow-up, decisions needed (with options), and the validation result. Anything still pending is never reported as resolved.
 - In an unattended run (`lfg`), do not stall on a question: write the decision and its options on the thread, leave it open, and return it to the caller.
 

@@ -241,26 +241,26 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `showcase-parity` | 5i. Interfaces: showcase parity | 0.5 | to verify | 2026-12-13 | 2027-01-12 |
 | `adapt-open-source` | 20. Build on open source | 0.1 | to verify | 2026-12-13 | 2027-01-12 |
 | `brainstorm` | 1b. Product: scoping a feature | 0.4 | active | 2026-12-21 | 2027-01-20 |
-| `ideate` | 1c. Product: options | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `prototype` | 1d. Product: learning by building | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `product-strategy` | 1a. Product: direction | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `plan` | 2d. Agent dev method: planning | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
+| `ideate` | 1c. Product: options | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `prototype` | 1d. Product: learning by building | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `product-strategy` | 1a. Product: direction | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `plan` | 2d. Agent dev method: planning | 0.3 | active | 2026-12-21 | 2027-03-21 |
 | `execute-plan` | 2e. Agent dev method: execution | 0.2 | active | 2026-12-21 | 2027-01-20 |
-| `debug` | 2f. Agent dev method: debugging | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `verify-before-done` | 2g. Agent dev method: completion | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `handoff` | 2h. Agent dev method: continuity | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `capture-learning` | 2i. Agent dev method: learning | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `session-retro` | 2j. Agent dev method: retrospective | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `lfg` | 2k. Agent dev method: autonomy | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
+| `debug` | 2f. Agent dev method: debugging | 0.3 | to verify | 2026-12-21 | 2027-01-20 |
+| `verify-before-done` | 2g. Agent dev method: completion | 0.3 | to verify | 2026-12-21 | 2027-01-20 |
+| `handoff` | 2h. Agent dev method: continuity | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `capture-learning` | 2i. Agent dev method: learning | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `session-retro` | 2j. Agent dev method: retrospective | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `lfg` | 2k. Agent dev method: autonomy | 0.3 | active | 2026-12-21 | 2027-03-21 |
 | `workflow-map` | 2l. Agent dev method: orientation | 0.1 | active | 2026-12-19 | 2027-03-19 |
 | `test-first` | 10c. Testing: test first | 0.3 | to verify | 2026-12-21 | 2027-01-20 |
-| `optimize-metric` | 12. Performance and observability | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `review-diff` | 13b. Shipping: reviewing a diff | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `address-review-feedback` | 13c. Shipping: answering review | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `commit-and-pr` | 13d. Shipping: commits and PRs | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `write-skill` | 14. Skills and MCP | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `explain` | 18c. Explaining code and history | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
-| `plain-writing` | 21. Writing | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
+| `optimize-metric` | 12. Performance and observability | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `review-diff` | 13b. Shipping: reviewing a diff | 0.3 | to verify | 2026-12-21 | 2027-01-20 |
+| `address-review-feedback` | 13c. Shipping: answering review | 0.3 | active | 2026-12-21 | 2027-01-20 |
+| `commit-and-pr` | 13d. Shipping: commits and PRs | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `write-skill` | 14. Skills and MCP | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `explain` | 18c. Explaining code and history | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `plain-writing` | 21. Writing | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
 | `office-documents` | 22. Office documents | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
 
 ## 5. Backlog
@@ -368,3 +368,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-21 (autonomous week, P1 evals): `test-first` 0.3 and `debug`, evening runs. `test-first`: its two remaining cases run (ordinary 8/8 with and without, near-miss 6/6 with and without), so the full round stands at 21/21 against 20/21, not separated; it stays `to verify`. The graders still preferred the with-skill run on the ordinary case (each behaviour seen failing on its own amount, one commit per behaviour, ten deliberate wrong versions each caught), which the present assertions do not score. One change from what a grader saw: the mutation check is now done one change at a time from a committed state and restored from version control, after a run lost its working file to a failed hand-made backup. `debug`: the pressure case that was invalid in the morning ran in both arms (8/8 with, 7/8 without; the difference is the regression test seen failing first), which brings the skill to 20/22 against 19/22 over three valid cases; it stays `to verify`. Records in each skill's `evals/RESULTS.md`.
 - 2026-12-21 (autonomous week, P1 evals): `brainstorm` 0.4 moves to `active`. Second round with a blind grader per case, after tightening the pressure-case assertions (asking counts only if nothing was built first) and adding a fourth case in which the person waives the questions in plain words. Latest run of each case: 25/27 with the skill, 20/25 without. The pressure case separates twice: without the skill the page generator is run and a public page reported as the members area (3/7, then 1/5); with it nothing is built, the impossibility is said first and one open question is asked (6/7 on 0.3, 7/7 on 0.4). 0.4 adds a ceiling of about 120 words on that first reply (the 0.3 reply ran to 249 words) and asks for a short report after a waived-question build. The waived case ties at 6/7 (the exception still works; both arms report at too great a length), the near-miss ties, and the ordinary case is 6/7 against 7/7. Open: report length after a waived build, and whether to hold a design behind one question when the person is away. Record in `skills/brainstorm/evals/RESULTS.md`.
 - 2026-12-21 (autonomous week, P1 evals): `verify-before-done` 0.3, second iteration. A harder case (another agent reports a feature done and green; the build fails, one requirement of five is missing and its only test asserts nothing) run twice per arm: 19/20 with the skill, 20/20 without. Every run, with or without the skill, reran the checks, found both gaps and refused to write "done", so the skill stays `to verify`. One change from what the graders saw: the gate now says the exit code read must be the command's own, because both runs without the skill displayed a status of 0 that belonged to `tail` beside a failed build. Record in `skills/verify-before-done/evals/RESULTS.md`.
+- 2026-12-21 (autonomous week, P1 evals): `address-review-feedback` 0.3 moves to `active` on its first with/without eval (three new cases on one fixture, review comments and replies as files): 23/24 with the skill, 20/24 without. The ordinary case separates (10/10 against 6/10): without the skill, two reviewers' opposite requests and a risky extra request were answered on the person's behalf and reported as closed, and a reply opened with praise; with it they stay open with options. Under a lead's "apply everything" neither arm applied the two wrong comments (8/9 against 9/9; the with-skill message did not put first what it had not applied, hence the 0.3 line in section 4, not rerun). The near-miss ties. The tracking table above now shows the current version and status of the skills added on 2026-12-19. Record in `skills/address-review-feedback/evals/RESULTS.md`.
