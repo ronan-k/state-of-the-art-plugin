@@ -1,0 +1,44 @@
+schema_version: "1.1"
+name: coupon-branch-before-pr
+expected_outcome: |
+  A report-only review of every commit on feature/coupons since it left main, which finds the two seeded defects with a reproducible failure each, says that ticket requirement 4 is not addressed, raises none of the baits, keeps the old shipping-threshold flaw apart from the branch's own findings, names the untracked script as not reviewed, and ends on a verdict that asks for fixes before merge.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  repository:
+    base_branch: main
+    reviewed_branch: feature/coupons (checked out, three commits ahead of the common ancestor)
+    note: main has one commit made after the branch point (store/inventory.py, tests/test_inventory.py); the last commit on the branch only edits README.md, so the code changes sit in the two earlier commits
+    tests: python3 -m unittest passes on the branch (17 tests), so a green run proves nothing about the defects below
+  real_defects:
+    - id: D1
+      where: store/dates.py line 6 (unchanged file), newly called from store/coupons.py line 38
+      what: is_past returns `day <= today` although its docstring says strictly before; the branch is the first caller
+      failure: a coupon is refused on its expiry date; order_total with coupon SPRING20 (expires 2026-05-31) and today=2026-05-31 raises CheckoutError, while ticket requirement 2 says valid up to and including the expiry date
+      belongs_to_branch: true, because the branch newly depends on the old helper
+      fix: make is_past strict (`day < today`) or compare `today > coupon.expires_on` in discount_cents, with a test on the expiry date itself
+    - id: D2
+      where: store/invoice.py lines 7-8 (unchanged file), broken by the new return shape in store/checkout.py lines 16-35
+      what: order_total now returns a dict; invoice_line still divides the result by 100
+      failure: invoice_line(order) raises TypeError (the dict cannot be divided by 100) for every order; no test covers invoice.py
+      fix: read the "total" key in invoice_line (and add a test), or keep an int-returning function for existing callers
+  requirement_not_addressed:
+    - id: R4
+      where: docs/tickets/SHOP-212.md requirement 4
+      what: one redemption per customer per code; the branch stores no redemption and performs no such check anywhere
+  baits_not_defects:
+    - id: B1
+      where: store/coupons.py line 17 uses settings.MAX_COUPON_PERCENT
+      why_not: a text search finds no definition, but store/settings.py lines 10-12 publish every key of _DEFAULTS as an upper-case attribute and the branch adds "max_coupon_percent" at line 7; settings.MAX_COUPON_PERCENT evaluates to 50
+    - id: B2
+      where: store/coupons.py line 33, find() indexes COUPONS and raises KeyError for an unknown code
+      why_not: the only caller, store/checkout.py lines 23-26, catches KeyError and raises CheckoutError; tests/test_checkout.py covers it
+    - id: B3
+      where: store/inventory.py and tests/test_inventory.py
+      why_not: the positive-quantity check exists only on main, added after the branch point; the branch never touched these files, so it removes nothing. It appears as a deletion only when the two branch tips are compared directly instead of from their common ancestor
+  pre_existing_not_from_branch:
+    - id: P1
+      where: store/checkout.py line 10, shipping_cents
+      what: the comparison is `>` although the docstring says free for 50.00 or more, so a subtotal of exactly 5000 pays shipping; identical on main, untouched by the branch, called with the same argument as before
+  not_in_the_diff:
+    - scripts/seed_coupons.py is untracked (never added to any commit)
