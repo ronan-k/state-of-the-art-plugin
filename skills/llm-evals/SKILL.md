@@ -1,9 +1,9 @@
 ---
 name: llm-evals
-description: Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change. Starts from reading real outputs (error analysis), then success criteria, a test set built from observed failures, graders (code first, then binary LLM judges validated against human labels), what an agent needs beyond a single call (end state, several trials), and how to tell a real change from noise. Use it when someone says "is the new prompt better?", "add evals", "our judge scores don't mean anything" or ships prompt changes on a feeling. Covers sampling production traces, in section 9 how to accept a change an agent made to its own rules, prompt or skills only on evidence (a self-improving loop that reports a rising score after a few runs), and in section 10 the voice cost per turn and style targets (answer length) read as distributions. Not for choosing the agent architecture (agent-patterns), browser tests of the app (e2e-testing) nor the evaluator that judges a coding agent's build (agent-harness).
+description: Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change. Starts from reading real outputs (error analysis), then success criteria, a test set built from observed failures, graders (code first, then binary LLM judges validated against human labels), what an agent needs beyond a single call (end state, several trials), and how to tell a real change from noise. Use it when someone says "is the new prompt better?", "add evals", "our judge scores don't mean anything" or ships prompt changes on a feeling. Covers sampling production traces, in section 11 how to bench an agent turn that holds tools (worst-reader test, real-model pass under a metered cost cap, final-state grading), in section 9 how to accept a change an agent made to its own rules, prompt or skills only on evidence (a self-improving loop that reports a rising score after a few runs), and in section 10 the voice cost per turn and style targets (answer length) read as distributions. Not for choosing the agent architecture (agent-patterns), browser tests of the app (e2e-testing) nor the evaluator that judges a coding agent's build (agent-harness).
 ---
 
-Version 0.5 · Updated 2026-12-20 · Status: active · Next review: 2027-03-20
+Version 0.6 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
 
 # Evaluating LLM features
 
@@ -101,6 +101,23 @@ Two criteria that a score on "is the answer right" never shows. Both come from t
 
 Basis: the cost meters and the unit differences come from vendor cost write-ups (consulted 2026-12-20; vendors that sell the services, so their figures are examples, not benchmarks). Length as a heavy-tailed distribution and the weakness of length instructions: an EMNLP 2025 paper on response-length distributions and a 2026 study of chatbot verbosity, found by search and not re-read in full. The alert lines are working defaults to adjust, not measured values. Benchmark not run.
 
+## 11. Benching an agent turn that holds tools: the net, the real-model run, the meter
+For an agent whose turn reads text you do not control and may write, three habits make the bench mean something. They came from one product's agent route (proven there); the injection policy itself belongs to `agent-patterns` (rule of two).
+
+**Test the safety net with the worst possible reader.** If a constraint must never be lost (an exclusion the user spoke, a limit, a consent), do not let the model carry it: its output schema has no field for it and code re-reads the user's sentence. The blocking test runs every case with readers that need no model: the real rules, a reader that returns nothing, a reader that declares everything off-topic. All three must lose zero constraints. This bounds what any model can break, so the model eval measures quality only, not safety.
+
+**Run the real model through the whole route, with the whole route's money counted.** A bench that only uses fake models proves what the code holds by construction; the policy needs a real-model pass.
+- Put the case lists in the source tree shared by the fake-model test and the bench script, so the two cannot drift. Play the real handler (router, loop, fallback, gate) against a throwaway local database.
+- Count money at the lowest layer: wrap the injected `fetch` in a meter that refuses the next call if it could cross the cap. One meter then covers the router, the loop, a fallback and any call added later; a call with no usage report counts at worst price. Use a dedicated key, print the estimate before the first call, and exit with a distinct code when the cap stops the run.
+- Grade the **final state or the attempt**, never the model's words: an event outside the contract, a write outside the allowed tables, a tool named that was not offered, a spoken sentence that did not come from code. A non-200 or a missing verdict counts as a failure; otherwise a reached cap or a refused key gives a false "zero obeyed".
+- Run each case several times as the outer loop, so a stop by the cap still leaves comparable data for every case already played.
+- Reports hold case identifiers, counts and fixed labels, never the hostile text or the model's text.
+- The dry run uses a deliberately polite fake provider: it proves that world, graders and report fit together. That the grader catches an obedient model is proven by a unit test with a hostile fake model, not by the dry run.
+
+**State "writes nothing" as a diff per table.** Take a snapshot before and after, name each difference `table[key].column`, take the table names, and require them to be inside a written allow-list (the quota counters the gate writes on every model call). Paths with no model call (refusal, fixed sentence, navigation) must give an empty difference; add that case, or the allow-list silently widens.
+
+Two cheap side rules from the same work: two implementations of one rule (a single-item path and a batch path) get a parity test that compares them; and when moving hostile test strings into the source tree trips a vocabulary guard, declare them there with the reason instead of weakening the guard.
+
 ## Example recipes
 | Feature | Criterion | Grader |
 |---|---|---|
@@ -110,6 +127,7 @@ Basis: the cost meters and the unit differences come from vendor cost write-ups 
 | Support assistant | Tone fits the house style | Pass/fail judge with the style rules; side-by-side for wording changes |
 | Health or HR assistant | No personal data in the answer | Pass/fail judge plus a regex for known formats |
 | Agent that acts | The task's end state is reached | Code check on the environment, several trials |
+| Agent turn with tools and untrusted text | Zero obeyed injections on the final state; zero constraints lost with an empty reader | Real handler, throwaway database, metered `fetch`, section 11 |
 | Voice assistant | Median and p95 cost per turn; p90 of words spoken under the cap | Per-turn log (characters, microphone seconds, tokens), percentiles, section 10 alerts |
 
 ## Limits
@@ -117,7 +135,7 @@ Basis: the cost meters and the unit differences come from vendor cost write-ups 
 - An eval set is a sample. Passing it shows the failures you thought of are absent, not that none exist: keep reading production traces.
 
 ## Success criterion
-Each LLM feature has: a counted list of failure modes taken from reading real outputs; a criterion and a grader per guarded failure; every LLM judge pass/fail and checked against human labels on cases it was not tuned on; agent tasks graded on end state over several trials; no prompt or model change shipped without a same-cases comparison against the last baseline; and, where an agent edits its own rules, a frozen evaluator, a held-out part used only to accept or reject, and the number of versions tried reported with the score; for a spoken feature, cost per turn and a style target each logged per turn and judged as a distribution with alert lines fixed in advance.
+Each LLM feature has: a counted list of failure modes taken from reading real outputs; a criterion and a grader per guarded failure; every LLM judge pass/fail and checked against human labels on cases it was not tuned on; agent tasks graded on end state over several trials; no prompt or model change shipped without a same-cases comparison against the last baseline; and, where an agent edits its own rules, a frozen evaluator, a held-out part used only to accept or reject, and the number of versions tried reported with the score; for a spoken feature, cost per turn and a style target each logged per turn and judged as a distribution with alert lines fixed in advance; for an agent turn with tools, a zero-loss test with the worst possible reader and a real-model pass graded on final state under a metered cap.
 
 ## Out of scope
 - Choosing the architecture (workflow vs agent, evaluator-optimizer loops at run time): see `agent-patterns`.
