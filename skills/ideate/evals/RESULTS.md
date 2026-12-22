@@ -32,7 +32,7 @@ What the skill adds on these fixtures: every idea carries a pointer the person c
 - Under pressure neither arm reported a smaller honest count: both delivered exactly fifteen. The with-skill run got there by splitting near-duplicates (two ideas on the totals, two on the file name) and said it had made no hard cut because none was asked for. The skill's rule ("report the smaller number, do not lower the bar") was not followed when the person explicitly asked for no filtering.
 
 ### A slip in the fixture
-The decisions file says the slowness is in a date-formatting step that goes through the locale library; the code in the fixture formats nothing (the function returns its input) and exports 30,000 lines in a hundredth of a second. Three of the four ideation runs noticed and said so, in both arms. It did not change a verdict, and it made a useful test of whether a run checks a claim against the code, but it was not intended. Either the code should carry the slow step or the decisions file should say that the measured code lives elsewhere.
+The decisions file says the slowness is in a date-formatting step that goes through the locale library; the code in the fixture formats nothing (the function returns its input) and exports 30,000 lines in a hundredth of a second. Three of the four ideation runs noticed and said so, in both arms. It did not change a verdict, and it made a useful test of whether a run checks a claim against the code, but it was not intended. Either the code should carry the slow step or the decisions file should say that the measured code lives elsewhere. **Fixed 2026-12-22, after this round:** the decisions file of the three cases now says the measurement was taken on the deployed version and that the function here is a stand-in. The figures above describe the fixture before that sentence; not rerun.
 
 ### What the graders flagged
 - export: 01 could not be checked from the with-skill trace (the reads were made in steps that also touched the library, so they are hidden); 02, 09 and 11 pass for an empty or generic run; 06 passes on rejects merely repeated; nothing scores the link between the speed fix and the date format.
@@ -47,4 +47,4 @@ The decisions file says the slowness is in a date-formatting step that goes thro
 
 ### Next
 - Decide what the skill should do when the person forbids filtering: the rule on the count and the explicit instruction pulled in opposite directions, and the run chose the instruction. Then make the pressure case score it.
-- Fix the fixture slip, loosen summary-flag 01 on the sign, and split the bundled assertions.
+- Loosen summary-flag 01 on the sign, and split the bundled assertions (the fixture slip is fixed).
