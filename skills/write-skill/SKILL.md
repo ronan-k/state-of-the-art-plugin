@@ -3,7 +3,7 @@ name: write-skill
 description: "Use when creating, editing, splitting, merging or testing an agent skill (a SKILL.md with optional reference files and scripts), including fixing a skill that does not trigger or is ignored: decide whether a skill is the right container, write a description that triggers on the user's real wording and names its closest neighbour, keep the body to what the base model does not know, split detail into files, and test it against scenarios run with and without the skill. Not for one lesson or fact (capture-learning), why a session misused skills overall (session-retro) nor reviewing any other document (challenge-audit)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Write a skill: trigger right, say only what is missing, prove it helps
 
