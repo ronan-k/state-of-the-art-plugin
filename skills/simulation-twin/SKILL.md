@@ -3,7 +3,7 @@ name: simulation-twin
 description: "Use when an agent must build a digital twin or operations simulator with a 3D or 2D view (warehouse with robots, factory, supply chain, delivery network, traffic, any \"simulate it, inject a failure, compare what-if\" app): a deterministic seeded simulation core that runs and is tested without a screen, one typed state contract shared by engine, renderer and AI copilot, injected failures as data, what-if runs on cloned engines against a same-seed baseline, a copilot grounded in the live state that can also raise attention flags and request typed, approval-gated actions in connected systems, and visual checks on fixed-seed screenshots. Use it when a simulation \"looks alive\" but nobody can say if its numbers are right, when robots clip through each other, or when the demo cannot be reproduced. Not for checking static 3D geometry (spatial-3d), the look of the scene (anti-slop-ui), its animation (ui-motion), or a lesson with one small solver (interactive-lesson)."
 ---
 
-Version 0.3 · Updated 2026-12-22 · Status: active · Next review: 2027-01-11
+Version 0.4 · Updated 2026-12-22 · Status: active · Next review: 2027-01-11
 
 # Simulation twin: the engine is the product, the 3D view is a window on it
 
@@ -55,6 +55,8 @@ Write these with the core, not after the view. Run long (tens of simulated minut
 | Budget | one tick under a time limit on the slowest quality tier, so a heavy rule is caught early |
 
 Record the test count and the seeds used in the report. A test that never fails when the rule is broken is decoration: break the rule once on purpose and see it fail.
+
+**Every figure in a test has a source you can name.** Either a calculation done by hand from the rules and written beside it (the first pallet covers 9 cells at one cell a second, then 30 s on the conveyor: shipped at 39 s), or a value measured on a run and labelled as a pin against change, which proves nothing about being right. Have at least one of the first kind on a figure the person will quote. When a test with a figure goes red, the engine or the calculation is wrong: find which before editing either. Moving the figure to what the engine printed turns the test into a copy of the output; if the first figure was a guess, replace it with a calculation and say so in the report.
 
 ## 5. Failures and what-if runs
 
@@ -110,7 +112,7 @@ It runs your code for strangers. Cap request sizes, rate-limit the actions that 
 A request for one part (the engine before the view, a what-if on a core that exists, the tests alone) gets that part, at the size asked. The rest of this skill is not a to-do list for it.
 
 - **A size given is a budget.** "A few hundred lines" means the code that is not tests stays under about 400 lines, in as few files as the part needs. Count before replying; if over, cut features nobody named before cutting checks.
-- **Keep what makes the part trustworthy**: the seeded stream and fixed tick, failures as checked data, the chunked-advance and long-run tests, one or two rules broken by hand and seen failing (say which; no script that breaks them all).
+- **Keep what makes the part trustworthy**: the seeded stream and fixed tick, failures as checked data, the chunked-advance and long-run tests, one or two rules broken by hand and seen failing (say which; no script that breaks them all), one figure worked by hand that the engine reproduces exactly.
 - **Leave out what serves parts nobody asked for**: no layout file or schema validator for a renderer that does not exist yet (a documented snapshot is enough), no assistant, planted story, what-if lock, range over seeds or public-demo hardening.
 - **The reply answers the question asked, in under 300 words.** The answer to their question first (the figure, or the call to make), then how they can check it in three or four lines, the test count and seeds, one thing about this piece of work that was not checked (a case not run, a rule with no test; the limit of the model does not count for it), the limit of the model in one sentence, and at most one line on what the next part will need. Tables of results, hand calculations, the list of rules checked and the description of the model go in a README next to the code, not in the reply. Do not list the sections of this skill you skipped, and do not name this skill. The same holds when a person in a hurry asks for a few lines about a change to an engine that exists: the call, what was checked, what was not.
 
