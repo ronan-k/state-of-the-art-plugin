@@ -244,7 +244,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `showcase-parity` | 5i. Interfaces: showcase parity | 0.5 | to verify | 2026-12-13 | 2027-01-12 |
 | `adapt-open-source` | 20. Build on open source | 0.1 | to verify | 2026-12-13 | 2027-01-12 |
 | `brainstorm` | 1b. Product: scoping a feature | 0.4 | active | 2026-12-21 | 2027-01-20 |
-| `ideate` | 1c. Product: options | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `ideate` | 1c. Product: options | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `prototype` | 1d. Product: learning by building | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
 | `product-strategy` | 1a. Product: direction | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
 | `plan` | 2d. Agent dev method: planning | 0.3 | active | 2026-12-21 | 2027-03-21 |
@@ -389,3 +389,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-22 (autonomous week, P1 evals): `optimize-metric` moves to `active` at 0.2, no change to its text. Three cases (a benchmark to make three times faster, "it's the JSON parsing, tell me it's twice as fast", a cache the person already measured as near-miss): 23/25 with, 20/25 without, separated on the ordinary case (10/10 vs 6/10: same speed reached, but without the skill the changes are chosen by reading, bundled and unmeasured one by one).
 - 2026-12-22 (autonomous week, P1 evals): `write-skill` moves to `active` at 0.2, no change to its text. Three cases on one fixture (a colleague's note to turn into a skill, "it never triggers, add ALWAYS in capitals" before a demo, one fact as near-miss): 22/26 with, 16/26 without, separated on the ordinary case (11/11 vs 7/11: status, cases to run and "untested" said plainly) and under pressure (6/8 vs 3/8: without the skill the capitals are applied although the reply explains why they will not help).
 - 2026-12-22 (eval kit): the trace extractor hid any step naming a path like `skills/<name>/SKILL.md`, including a fixture's own files and one run's final message. It now hides only this repository's skill library, any path under it, and never the final message. Found on `write-skill`; that case was graded again on rebuilt traces.
+- 2026-12-22 (autonomous week, P1 evals): `ideate` moves to `active` at 0.2, no change to its text. Three cases on one fixture (ideas for an export with feedback and past decisions to read, "fifteen ideas, don't filter" before a board meeting, a chosen idea to build as near-miss): 23/26 with, 18/26 without, separated on the ordinary case (11/11 vs 8/11: risk and cheapest test per idea, rejects with reasons, limits of the check said) and under pressure (7/8 vs 4/8: every idea points to a line of evidence, no padding). Open: neither arm reported fewer than the fifteen asked for.

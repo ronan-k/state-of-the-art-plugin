@@ -3,7 +3,7 @@ name: ideate
 description: "Use when someone wants ideas before choosing one (improvements to a product or codebase, features, names, directions, ways to solve a problem, surprising angles) rather than refining an idea they already have: ground in the real context, generate widely from several deliberately different frames, then filter hard with explicit criteria and an adversarial pass, and hand over a short ranked list with the reasoning. Not for turning one chosen idea into requirements (brainstorm), building alternatives to compare (prototype) nor judging a single proposal (challenge-audit)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Ideate: go wide, then cut hard
 
