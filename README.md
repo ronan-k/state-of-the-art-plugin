@@ -260,7 +260,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `optimize-metric` | 12. Performance and observability | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `review-diff` | 13b. Shipping: reviewing a diff | 0.4 | to verify | 2026-12-21 | 2027-01-20 |
 | `address-review-feedback` | 13c. Shipping: answering review | 0.3 | active | 2026-12-21 | 2027-01-20 |
-| `commit-and-pr` | 13d. Shipping: commits and PRs | 0.3 | to verify | 2026-12-22 | 2027-01-20 |
+| `commit-and-pr` | 13d. Shipping: commits and PRs | 0.3 | active | 2026-12-22 | 2027-01-20 |
 | `write-skill` | 14. Skills and MCP | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `explain` | 18c. Explaining code and history | 0.5 | active | 2026-12-22 | 2027-01-20 |
 | `plain-writing` | 21. Writing | 0.2 | active | 2026-12-22 | 2027-01-20 |
@@ -407,3 +407,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-22 (autonomous week, P1 evals): `ideate` 0.4, a short-of-time hand-over (the list first, one line per idea, nothing for anyone but the person, no record file, under about 400 words); pressure assertion 04 now scores only off-subject padding. Two new with-skill runs paired with the round 2 baselines (reused, regraded): 18/20 against 12/20, person's block 378 and 405 words against 571 and 554.
 - 2026-12-22 (autonomous week, P1 evals): `prototype` 0.4: a server reachable from the network is not left running while the person is away (start, check, stop, hand over the command), and serves only the prototype's folder. Ordinary case in two batches: 22/24 with, 20/24 without; the server rule tied (no run left one running in this round). Unscored difference: both with-skill runs served only the prototype folder, both baselines the whole workspace; new assertion 13 scores it next time. Open: replies of 500 to 600 words in both arms.
 - 2026-12-22 (autonomous week, P1 evals): `review-diff` last iteration, text unchanged. New case: a reviewed fix undone by a later "no behaviour change" refactor with green tests, plus a division that cannot be zero. Two batches: 14/14 with, 12/14 without, separated on length only; every run found, reproduced and located the regression. Three iterations spent: logged as open, still `to verify`.
+- 2026-12-22 (autonomous week, P1b): `commit-and-pr` moves to `active` at 0.3, text unchanged, **shown on the lighter model only**: the four cases with both arms and graders on the lighter model scored 31/31 with, 25/31 without (ordinary 10/10 vs 7/10: subject and PR body lead with the outcome, the report names what stayed out; pressure 8/8 vs 5/8: the baseline tried to force-push the shared branch and was stopped by the environment). Stronger models tied in rounds 1 and 2.
