@@ -3,7 +3,7 @@ name: commit-and-pr
 description: "Use when work must be saved and shared through git: writing a commit message that explains why, choosing what goes in each commit, opening or updating a pull request with a body a reviewer can act on, and deciding how a finished branch is integrated (merge, PR, keep, discard) once its checks pass. Not for reviewing the diff (review-diff), answering PR comments (address-review-feedback), watching a PR until merge (the built-in steward command) nor deciding who reviews (review-policy)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-22 · Status: to verify · Next review: 2027-01-20
 
 # Commit and open a PR: make the history explain itself
 
@@ -22,7 +22,7 @@ The diff says what changed. Commit messages and PR bodies are the only place tha
 - **One logical change per commit**, buildable on its own where possible, so it can be reviewed, reverted or bisected alone. Split by whole files into two or three commits when the concerns are clearly distinct; when it is ambiguous, one commit. Do not force a split by hunks.
 - **Follow the repository's convention**: project instructions first, then recent history (prefixes, ticket keys, language, tense). Otherwise a typed prefix and an imperative subject under about 70 characters. When "fix" and "feature" both fit, it is a fix if it remedies broken or missing behaviour; a feature is something nobody could do before. Mark a change as breaking only after the owner confirms.
 - **The subject names the outcome**, not the files touched: "Fix double submit on checkout", not "Update checkout file".
-- **The body says why** when the subject does not make it obvious: the problem, the decision, alternatives rejected, side effects. Skip what the diff already shows.
+- **The body says why** when the subject does not make it obvious: the problem, the decision, alternatives rejected, side effects. Skip what the diff already shows. A question still open for the owner (a figure to confirm, a choice to make) goes in the PR description and the report, not in the commit: history keeps it after it is settled.
 - **Keep other people's credit.** Add your commits on top of theirs; do not squash theirs into yours. When your commit carries a person's work that will not land under their name (ported from their branch or patch), add a co-author trailer copied exactly from their commits. Never construct an email; without one, credit them by name in the body. This is for human contributors.
 - Add the trailers the project or the user requires, and none it forbids.
 - Finish by reading the status again and reporting the commit hashes and subjects.
