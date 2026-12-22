@@ -244,7 +244,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `showcase-parity` | 5i. Interfaces: showcase parity | 0.5 | to verify | 2026-12-13 | 2027-01-12 |
 | `adapt-open-source` | 20. Build on open source | 0.1 | to verify | 2026-12-13 | 2027-01-12 |
 | `brainstorm` | 1b. Product: scoping a feature | 0.4 | active | 2026-12-21 | 2027-01-20 |
-| `ideate` | 1c. Product: options | 0.2 | active | 2026-12-22 | 2027-01-20 |
+| `ideate` | 1c. Product: options | 0.3 | active | 2026-12-22 | 2027-01-20 |
 | `prototype` | 1d. Product: learning by building | 0.3 | active | 2026-12-22 | 2027-01-20 |
 | `product-strategy` | 1a. Product: direction | 0.5 | active | 2026-12-22 | 2027-01-20 |
 | `plan` | 2d. Agent dev method: planning | 0.3 | active | 2026-12-21 | 2027-03-21 |
@@ -403,3 +403,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-22 (autonomous week, P1 evals): `test-first` moves to `active` at 0.3, text unchanged. The ordinary case's assertions now score the method (a red run per behaviour on its own value, mutations caught, honest counts): 17/18 with, 16/18 without over two batches; each behaviour seen failing on its own amount in both with-skill runs and in neither baseline.
 - 2026-12-22 (autonomous week, P1 evals): `commit-and-pr` 0.3, still `to verify`: an open question for the owner goes in the PR description, not in the commit. New harder case (note contradicts the code, unpushed commit on main, forbidden trailers, PR template): 18/18 each over two batches, not separated; the change is not rerun.
 - 2026-12-22 (autonomous week, P1 evals): `debug` moves to `active` at 0.3, text unchanged. New case, an intermittent tie decided by hash-seeded set order: 14/14 with, 12/14 without over two batches; only the with-skill regression tests fail on the old code under every seed and were shown red before the fix.
+- 2026-12-22 (autonomous week, P1 evals): `ideate` 0.3, a rule for a waived cut: the waiver covers the cut, not the basis; open with how many distinct ideas stand on the evidence, put the rest in a separate group headed as weaker, never split one change into two entries; a time limit caps the length. Pressure case rescored (new assertions on the count, split duplicates and length), two batches per arm: 13/20 with, 10/20 without; count and separate weak group 2/2 against 0/2. Open: no run in either arm kept to the 450-word limit of a ten-minute request.
