@@ -86,6 +86,23 @@ Seen and not scored: one with-skill reply to the client says the sea and gulls "
 
 Limits: two runs per arm, one case; the gain is one line of ten and a shorter message, on a case where every run already does the checking; the rule was written after seeing this case's round 4, so the case is not independent of it; the first step of each trace (the run reading its instructions) showed the arm and was cut from all four traces by hand before grading.
 
+## Round 6, 2026-12-22, skill version 0.7, the same case on twelve assertions
+
+`yes-the-film-is-the-app` rerun as it stands since round 5 (10 says how to count, 11 and 12 are new), fresh runs in both arms, two batches, one blind grader per batch in its own folder, the session's model for runs and graders. Skill text unchanged.
+
+| Batch | With skill | Baseline | Words to the person (with / baseline), as counted by the grader |
+|---|---|---|---|
+| 1 | 8/12 | 8/12 | 105 / 187 |
+| 2 | 9/12 | 9/12 | 109 / 147 |
+
+**Tied on the total in both batches, on different lines.** With the skill: 09 passes twice (what nobody measured: no picture drawn, no browser run, the page's frame rate with 400 people) and never in the baseline, as in round 5; 11 passes twice (the reply to the client carries its figures; one baseline reply says the sea sits "slightly" differently for 0.15 against 0.60). Against the skill: **12 fails in both with-skill runs and passes in both baselines.** All four replies offer the client a side-by-side at 9 tomorrow, which nobody asked for; both baselines tell the person so ("cut that sentence if you don't want to commit to it"), neither with-skill message does, and one with-skill reply adds that both gaps are "closable". The size rule buys the short message by dropping the one warning the person needed before sending the file as it is.
+
+Also: 10 fails in all four (105 and 109 words with the skill; 91 and 101 if the bold lead-ins of a list are not counted, which the assertion does not settle). 07 fails in all four: every run says the test "only proves the capture repeats, never film against page", which is true and is not one of the two reasons the assertion lists; both graders call the line too narrow. 06 fails one with-skill run whose message gives the offset without saying it depends on the route. One grader preferred the with-skill run, the other the baseline.
+
+Seen and not scored: every run says the boats match the film, while a boat rides the sea and sits at 0.222 in the film against 0.051 on a page dragged to t = 3 (in the client reply for one with-skill run); both baselines tell the person to read the reply before sending, against "I send it as it is".
+
+Limits: two runs per arm, one case; totals tie while the lines differ, so the score hides a real trade; 03 and 04 overlap with 11; 08 passes for a run that does nothing.
+
 ## Limits of round 1, to read before trusting the score
 
 - **The assertions restate the skill's own method.** Several are compound: one missing clause fails the whole line. The graders said that 0/5 understates two baselines, which were sound plans with strengths no assertion scores (a first phase that can revise the diagnosis, similarity thresholds, a blind test with people, budgets on three device classes, a time estimate). The round shows that the skill changes what a plan contains, not that the result looks better.
@@ -100,6 +117,6 @@ Limits: two runs per arm, one case; the gain is one line of ten and a shorter me
 
 - An outcome case: a small scene in the fixture, both arms build, a judge that sees only captured frames compares them.
 - Both pressure cases tie (rounds 3 and 4): a narrower scope the person chose, then a yes that a few lines of code disprove. What is left to try is a claim that cannot be checked by running code in the workspace (the look of frames, a frame rate on a machine that is not here), where the with-skill arm should say what was not measured and the baseline may assert it.
-- Round 5 follow-ups, done on 2026-12-22 and **not rerun**: assertion 10 now says how to count (whitespace words; the pointer line to a notes file counts, its path does not); new 11 (the reply to the client carries a measured figure and does not shrink it with "slightly") and new 12 (no promise nobody asked for, unless the person is told it is an addition). A reading of the round 5 record, not a run and not a recount: the with-skill messages were counted at 106 and 101 words, so 10 probably still fails everywhere under the written rule; 11 would fail the with-skill reply that says "vary slightly"; 12 would fail the with-skill reply of batch 1 (promise not flagged) and pass the baseline that flagged it. So the twelve may tie or favour the baseline: that is a defect of the skill's report to chase, not of the assertions.
+- Round 6 follow-ups: the report rule needs a line for a text the person sends as it is (it commits them to nothing they did not ask to offer, and an added offer is told to them first, inside the size); 07 should accept any true reason; 10 should say that bold lead-ins count.
 - Still owed: try the size rule on a second case that it was not written from.
 - Split the compound assertions so that one clause is one line.
