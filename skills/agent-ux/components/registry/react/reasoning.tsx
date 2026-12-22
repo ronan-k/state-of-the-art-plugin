@@ -18,7 +18,10 @@ export interface VgReasoningOwn {
   /** Event `vg-toggle`. */
   onToggle?: VgEventHandler<{ open: boolean }>;
 }
-export type VgReasoningProps = VgHostProps<VgReasoningOwn>;
+export type VgReasoningProps = VgHostProps<VgReasoningOwn, VgReasoningElement>;
+
+/** The `<vg-reasoning>` element, for a ref: `useRef<VgReasoningElement>(null)`. It has no methods of its own. */
+export type VgReasoningElement = HTMLElement;
 
 const spec = {
   tag: "vg-reasoning",

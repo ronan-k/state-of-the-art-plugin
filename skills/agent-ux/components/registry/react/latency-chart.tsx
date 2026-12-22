@@ -28,7 +28,10 @@ export interface VgLatencyChartOwn {
   /** Show the tables under the charts */
   table?: boolean;
 }
-export type VgLatencyChartProps = VgHostProps<VgLatencyChartOwn>;
+export type VgLatencyChartProps = VgHostProps<VgLatencyChartOwn, VgLatencyChartElement>;
+
+/** The `<vg-latency-chart>` element, for a ref: `useRef<VgLatencyChartElement>(null)`. It has no methods of its own. */
+export type VgLatencyChartElement = HTMLElement;
 
 const spec = {
   tag: "vg-latency-chart",

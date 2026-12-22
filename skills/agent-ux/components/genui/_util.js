@@ -3,13 +3,13 @@
 // Times go through the core formatter with that locale. Amounts cannot: core `formatMoney` rounds
 // to whole units from 10 up, which is right for a budget line and wrong for a ledger, so a table
 // or a card that states what will be refunded prints cents with `formatAmount`.
-import { formatTime, formatMoney } from '../core/element.js';
+import { formatTime, formatMoney, numberFormat } from '../core/element.js';
 
 export const KIT_LOCALE = 'fr-FR';
 
 /** 84 -> "84,00 €", 63107.76 -> "63 107,76 €". Always two decimals. */
 export function formatAmount(amount, currency = 'EUR', locale = KIT_LOCALE) {
-  return new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(amount) || 0);
+  return numberFormat(locale, { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(amount) || 0);
 }
 
 /** "14:02", 24 h. */

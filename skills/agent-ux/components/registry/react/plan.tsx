@@ -32,7 +32,10 @@ export interface VgPlanOwn {
   /** Event `vg-plan-decide`. Cancelable: preventDefault() keeps the plan undecided. */
   onDecide?: VgEventHandler<{ decision: VgPlanDecision; plan: VgPlanData }>;
 }
-export type VgPlanProps = VgHostProps<VgPlanOwn>;
+export type VgPlanProps = VgHostProps<VgPlanOwn, VgPlanElement>;
+
+/** The `<vg-plan>` element, for a ref: `useRef<VgPlanElement>(null)`. It has no methods of its own. */
+export type VgPlanElement = HTMLElement;
 
 const spec = {
   tag: "vg-plan",

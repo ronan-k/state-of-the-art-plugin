@@ -31,7 +31,13 @@ export interface VgDiffOwn {
   /** Event `vg-diff-change`. Text is the result with the decisions applied. */
   onChange?: VgEventHandler<{ text: string; decisions: Record<string, "accepted" | "rejected">; pending: number }>;
 }
-export type VgDiffProps = VgHostProps<VgDiffOwn>;
+export type VgDiffProps = VgHostProps<VgDiffOwn, VgDiffElement>;
+
+/** The `<vg-diff>` element, for a ref: `useRef<VgDiffElement>(null)`. Its methods exist once the element is defined. */
+export interface VgDiffElement extends HTMLElement {
+  /** Accept, reject or reopen changes by id. The host may refuse by cancelling vg-diff-accept / vg-diff-reject. */
+  decide(ids: string[], state: "accepted" | "rejected" | "pending", all?: boolean): boolean;
+}
 
 const spec = {
   tag: "vg-diff",

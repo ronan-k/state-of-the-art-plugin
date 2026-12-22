@@ -28,7 +28,15 @@ export interface VgConfirmOwn {
   /** Event `vg-cancel`. */
   onCancel?: VgEventHandler<Record<string, never>>;
 }
-export type VgConfirmProps = VgHostProps<VgConfirmOwn>;
+export type VgConfirmProps = VgHostProps<VgConfirmOwn, VgConfirmElement>;
+
+/** The `<vg-confirm>` element, for a ref: `useRef<VgConfirmElement>(null)`. Its methods exist once the element is defined. */
+export interface VgConfirmElement extends HTMLElement {
+  /** Open it. Focus returns to whatever had it. */
+  show(): void;
+  /** Close without confirming. */
+  close(): void;
+}
 
 const spec = {
   tag: "vg-confirm",

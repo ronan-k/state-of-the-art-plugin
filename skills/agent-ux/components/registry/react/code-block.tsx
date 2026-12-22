@@ -19,7 +19,10 @@ export interface VgCodeBlockOwn {
   /** Event `vg-copy`. Cancelable: preventDefault() refuses it. PreventDefault() to copy it yourself. */
   onCopy?: VgEventHandler<{ text: string; language: string }>;
 }
-export type VgCodeBlockProps = VgHostProps<VgCodeBlockOwn>;
+export type VgCodeBlockProps = VgHostProps<VgCodeBlockOwn, VgCodeBlockElement>;
+
+/** The `<vg-code-block>` element, for a ref: `useRef<VgCodeBlockElement>(null)`. It has no methods of its own. */
+export type VgCodeBlockElement = HTMLElement;
 
 const spec = {
   tag: "vg-code-block",

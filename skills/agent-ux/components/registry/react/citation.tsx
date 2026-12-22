@@ -12,7 +12,10 @@ export interface VgCitationOwn {
   /** Event `vg-citation-toggle`. */
   onToggle?: VgEventHandler<{ open: boolean; index: number; source: VgSource | null }>;
 }
-export type VgCitationProps = VgHostProps<VgCitationOwn>;
+export type VgCitationProps = VgHostProps<VgCitationOwn, VgCitationElement>;
+
+/** The `<vg-citation>` element, for a ref: `useRef<VgCitationElement>(null)`. It has no methods of its own. */
+export type VgCitationElement = HTMLElement;
 
 const spec = {
   tag: "vg-citation",

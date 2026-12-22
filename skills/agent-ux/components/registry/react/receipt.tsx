@@ -34,7 +34,10 @@ export interface VgReceiptOwn {
   /** Event `vg-open`. Cancelable: preventDefault() stops the link from navigating. */
   onOpen?: VgEventHandler<{ href: string }>;
 }
-export type VgReceiptProps = VgHostProps<VgReceiptOwn>;
+export type VgReceiptProps = VgHostProps<VgReceiptOwn, VgReceiptElement>;
+
+/** The `<vg-receipt>` element, for a ref: `useRef<VgReceiptElement>(null)`. It has no methods of its own. */
+export type VgReceiptElement = HTMLElement;
 
 const spec = {
   tag: "vg-receipt",

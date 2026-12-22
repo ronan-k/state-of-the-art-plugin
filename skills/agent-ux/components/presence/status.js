@@ -45,7 +45,7 @@ export class VgStatus extends VgElement {
   };
 
   static styles = css`
-    :host { display: inline-flex; max-width: 100%; vertical-align: middle; }
+    :host { display: inline-flex; min-width: 0; max-width: 100%; vertical-align: middle; }
     .st { display: inline-flex; align-items: center; gap: var(--vg-s-3); min-width: 0; font-size: var(--vg-text-sm); line-height: var(--vg-leading-tight); }
     svg { flex: none; display: block; color: var(--vg-ok); }
     :host([state="working"]) svg { color: var(--vg-ink); }

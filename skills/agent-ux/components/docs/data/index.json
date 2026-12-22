@@ -1227,7 +1227,8 @@
     "ex": "overview",
     "width": 0,
     "height": 0,
-    "stage": "pad"
+    "stage": "pad",
+    "min": 520
    },
    "k": "split pane shell workspace side by side resize",
    "registry": "agent-ux-canvas-layout"
@@ -1550,7 +1551,10 @@
     "ex": "full",
     "width": 640,
     "height": 0,
-    "stage": "pad"
+    "stage": "pad",
+    "whole": {
+     "open": 560
+    }
    },
    "k": "avatar identity profile label ai disclosure",
    "registry": "agent-ux-agent-badge"
@@ -1788,7 +1792,8 @@
     "ex": "overview",
     "width": 0,
     "height": 0,
-    "stage": "pad"
+    "stage": "pad",
+    "whole": true
    },
    "k": "toast undo notification snackbar alert message",
    "registry": "agent-ux-toaster"

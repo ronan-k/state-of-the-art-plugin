@@ -2,7 +2,9 @@
 // - html`` : escaped string templates
 // - morph() : DOM diff so re-rendering keeps focus, selection and scroll
 // - VgElement : props <-> attributes, batched updates, delegated events
-// - helpers : define, announce, formatters, focus trap
+// - helpers : define, announce, formatters (the ones that must survive a bad currency or locale: format.js), focus trap
+import { kitLocale, safeLocale, numberFormat } from './format.js';
+export { kitLocale, safeLocale, numberFormat };
 
 /* ---------- templates ---------- */
 
@@ -451,15 +453,9 @@ export function formatDuration(ms) {
   return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
 }
 
-/** The kit-wide locale for money and dates: <html data-vg-locale="fr-FR">, else the page language. */
-export function kitLocale() {
-  const el = typeof document !== 'undefined' ? document.documentElement : null;
-  return el?.dataset.vgLocale || el?.lang || undefined;
-}
-
 /** 14:02, always on a 24-hour clock */
 export function formatTime(t, locale = kitLocale()) {
-  return new Date(t).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  return new Date(t).toLocaleTimeString(safeLocale(locale), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 }
 
 /** "just now", "3 min ago", else the clock time */
@@ -474,7 +470,7 @@ export function formatAgo(t, now = Date.now()) {
 /** Whole amounts from 10 up drop the cents; everything else keeps two decimals. */
 export function formatMoney(amount, currency = 'EUR', locale = kitLocale()) {
   const whole = Number.isInteger(amount) && Math.abs(amount) >= 10;
-  return new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 }).format(amount);
+  return numberFormat(locale, { style: 'currency', currency, minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 }).format(amount);
 }
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';

@@ -31,6 +31,7 @@ body.vg-page { min-height: 0; background: var(--vg-bg); }
 
 /* Gallery card: no scrolling, content pinned to the top, nothing to click */
 .fr-fit-card, .fr-fit-card body { overflow: hidden; }
+html.fr-fit-card body.vg-page { min-height: 100vh; } /* a popup below a short example is inside the body, not cut by it */
 .fr-fit-card .fr-stage { padding: var(--vg-s-6); }
 .fr-fit-card .fr-stage[data-stage="flush"], .fr-fit-card .fr-stage[data-stage="dark"] { padding: 0; }
 .fr-stage[data-stage="phone"] > .ex-bar { width: min(100%, 410px); }
@@ -38,7 +39,7 @@ body.vg-page { min-height: 0; background: var(--vg-bg); }
 .fr-screen > * { flex: none; }
 .fr-screen > :not(vg-app-bar):last-child { flex: 1 0 auto; }
 .fr-fit-card .fr-stage[data-stage="center"], .fr-fit-card .fr-stage[data-stage="phone"] { min-height: 100vh; padding: 0; }
-.fr-fit-card [data-nocard] { display: none !important; }
+.fr-fit-card :is([data-nocard], .ex-bar, .ex-ev) { display: none !important; }
 
 /* Example helpers */
 .ex-stack { display: grid; gap: var(--vg-s-5); }
@@ -63,7 +64,7 @@ body.vg-page { min-height: 0; background: var(--vg-bg); }
 .ex-chat { height: 420px; }
 .ex-pad { padding: var(--vg-s-6); }
 .ex-btn {
-  display: inline-flex; align-items: center; height: var(--vg-control-h-sm); padding: 0 var(--vg-s-4); border: 1px solid var(--vg-line-strong); border-radius: var(--vg-radius);
+  display: inline-flex; align-items: center; min-height: var(--vg-control-h-sm); padding: var(--vg-s-2) var(--vg-s-4); border: 1px solid var(--vg-line-strong); border-radius: var(--vg-radius);
   background: var(--vg-surface); color: var(--vg-fg); font: 550 var(--vg-text-xs) var(--vg-font-sans); cursor: pointer; text-decoration: none;
 }
 .ex-btn:hover { background: var(--vg-surface-2); }

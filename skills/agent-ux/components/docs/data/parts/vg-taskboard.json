@@ -120,6 +120,7 @@
   "agent/_tiers.js",
   "agent/taskboard.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

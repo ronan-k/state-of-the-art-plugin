@@ -36,7 +36,23 @@ export interface VgFormOwn {
   /** Event `vg-form-submit`. */
   onSubmit?: VgEventHandler<{ name: string; values: Record<string, unknown> }>;
 }
-export type VgFormProps = VgHostProps<VgFormOwn>;
+export type VgFormProps = VgHostProps<VgFormOwn, VgFormElement>;
+
+/** The `<vg-form>` element, for a ref: `useRef<VgFormElement>(null)`. Its methods exist once the element is defined. */
+export interface VgFormElement extends HTMLElement {
+  /** Back to the initial values, errors cleared. */
+  reset(): void;
+  /** Typed values by field name: numbers as numbers (null when empty), checkboxes as booleans, the rest as trimmed strings. */
+  getValues(): Record<string, string | number | boolean | null>;
+  /** [{ name, label, value }] with values as a person would read them: for a read-only summary. */
+  describe(): Array<{ name: string; label: string; value: string }>;
+  /** Check every field. Returns { ok, errors: [{ name, label, message }] }. On failure the error summary appears and, unless focus is false, takes focus. */
+  validate(options?: { focus?: boolean }): { ok: boolean; errors: Array<{ name: string; label: string; message: string }> };
+  /** Move focus to the error summary (it is announced because it is an alert). */
+  focusError(): void;
+  /** Validate and, when everything is fine, emit vg-form-submit. Returns true when it was emitted. */
+  submit(): boolean;
+}
 
 const spec = {
   tag: "vg-form",

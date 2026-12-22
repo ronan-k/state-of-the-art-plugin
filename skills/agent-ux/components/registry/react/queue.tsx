@@ -17,7 +17,10 @@ export interface VgQueueOwn {
   /** Event `vg-queue-send-now`. Cancelable: preventDefault() refuses it. The item leaves the queue when accepted. */
   onSendNow?: VgEventHandler<{ id: string; text: string }>;
 }
-export type VgQueueProps = VgHostProps<VgQueueOwn>;
+export type VgQueueProps = VgHostProps<VgQueueOwn, VgQueueElement>;
+
+/** The `<vg-queue>` element, for a ref: `useRef<VgQueueElement>(null)`. It has no methods of its own. */
+export type VgQueueElement = HTMLElement;
 
 const spec = {
   tag: "vg-queue",

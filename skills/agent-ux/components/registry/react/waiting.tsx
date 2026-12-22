@@ -20,7 +20,13 @@ export interface VgWaitingOwn {
   /** Start playing when attached. */
   autoplay?: boolean;
 }
-export type VgWaitingProps = VgHostProps<VgWaitingOwn>;
+export type VgWaitingProps = VgHostProps<VgWaitingOwn, VgWaitingElement>;
+
+/** The `<vg-waiting>` element, for a ref: `useRef<VgWaitingElement>(null)`. Its methods exist once the element is defined. */
+export interface VgWaitingElement extends HTMLElement {
+  /** Walk through the steps at `pace`. Resolves when all are done. */
+  play(): Promise<void>;
+}
 
 const spec = {
   tag: "vg-waiting",

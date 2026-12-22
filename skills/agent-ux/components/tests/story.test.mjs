@@ -17,7 +17,7 @@ const ORDERS = {
   orvelle: { number: '1188', what: 'cardholder, cognac calf, 420 EUR', amount: 420, product: /cardholder/i, label: 'Commission 1188' },
   overprint: { number: '3092', what: 'subscription, Issue 14, 12 EUR', amount: 12, product: /issue 14/i, label: 'Sub. 3092' },
   // Segfault's scene shows the account; its credit is written on invoice INV-7740.
-  segfault: { number: '7740', what: 'credit for fra-2 on invoice INV-7740', product: /fra-2|bm-xl-17/i, label: 'acct/8812' },
+  segfault: { number: '7740', what: 'credit for fra-2 on invoice INV-7740, 84 EUR', amount: 84, product: /fra-2|bm-xl-17/i, label: 'acct/8812' },
   wobble: { number: '4410', what: 'Gummy Bears, jumbo jar, 9 EUR', amount: 9, product: /gummy bears/i, label: 'Box #4410' },
   // Atlas Air has a booking reference instead of a number.
   atlas: { number: 'K7Q2XA', what: 'flight AT 482 to Lisbon, 129 EUR', amount: 129, product: /AT 482|lisbon flight/i, label: 'PNR K7Q2XA' },
@@ -31,7 +31,7 @@ const OTHERS = {
   6111: 'batch of refunds', 6112: 'batch of refunds', 6113: 'batch of refunds', 6114: 'batch of refunds', 6115: 'batch of refunds', 6116: 'batch of refunds',
 };
 
-const DIRS = ['docs/blocks', 'docs/examples', 'agent', 'canvas', 'chat', 'client', 'core', 'genui', 'kinetic', 'motion', 'observe', 'presence', 'states', 'themes', 'demo'];
+const DIRS = ['registry/react', 'docs/blocks', 'docs/examples', 'agent', 'canvas', 'chat', 'client', 'core', 'genui', 'kinetic', 'motion', 'observe', 'presence', 'states', 'themes', 'demo'];
 const FILES = ['README.md', 'CONVENTIONS.md', 'DESIGN.md', 'registry/README.md', 'docs/start.html', 'docs/start.js'];
 
 function sources() {
@@ -39,7 +39,7 @@ function sources() {
   for (const dir of DIRS) {
     for (const f of readdirSync(new URL(dir, ROOT), { recursive: true })) {
       // Files starting with "_" are private test pages and helpers, not something a reader sees.
-      if (/\.(js|mjs|html|md)$/.test(f) && !/(^|\/)_/.test(f)) out.push(`${dir}/${f}`);
+      if (/\.(js|mjs|tsx|html|md)$/.test(f) && !/(^|\/)_/.test(f)) out.push(`${dir}/${f}`);
     }
   }
   return out.map((path) => ({ path, text: readFileSync(new URL(path, ROOT), 'utf8') }));
@@ -88,14 +88,46 @@ export function storyProblems(files) {
   return [...problems];
 }
 
+// How the kit writes money: "84 €", "84,00 €", "€84", "84 EUR", "84 euros", "amount: 84", "amount='84'".
+const MONEY = /(?:€\s?|\bamount['"]?\s*[:=]\s*\{?['"]?)(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)(?:\s|&nbsp;|\\u00a0)?(?:€|EUR\b|euros?\b)/g;
+const amountsIn = (text) => [...text.matchAll(MONEY)].map((m) => Number((m[1] || m[2]).replace(',', '.')));
+
+/** Lines that write a brand's own order next to money, but never next to the amount of that order.
+ *  The base brand is left out: its order is the kit's worked example, told with limits, fees and part refunds on the same line. */
+export function amountProblems(files) {
+  const problems = new Set();
+  for (const { path, text } of files) {
+    for (const { number, line, at } of orderMentions(text)) {
+      const own = Object.values(ORDERS).find((o) => o.number === number);
+      const amounts = own && own !== ORDERS.base ? amountsIn(line) : [];
+      if (amounts.length && !amounts.includes(own.amount)) problems.add(`${path}:${at} #${number} is ${own.what}, but the line says ${amounts.join(', ')}`);
+    }
+  }
+  return [...problems];
+}
+
 test('the table itself: one number per order', () => {
   const all = [...Object.values(ORDERS).map((o) => o.number), ...Object.keys(OTHERS)];
   assert.equal(new Set(all).size, all.length);
   assert.deepEqual(Object.keys(ORDERS).sort(), brands.map((b) => b.id).sort(), 'every brand has its order');
+  for (const [id, o] of Object.entries(ORDERS)) {
+    assert.ok(o.amount > 0, `${id}: the order pins its amount`);
+    assert.ok(o.what.endsWith(`${o.amount} EUR`), `${id}: ${o.what}`);
+  }
 });
 
 test('one order number, one order, in every kit and docs source', () => {
   assert.deepEqual(storyProblems(sources()), []);
+});
+
+test('a canonical order costs the same everywhere it is written with its price', () => {
+  assert.deepEqual(amountProblems(sources()), []);
+  const p = (text) => amountProblems([{ path: 'x.html', text }]).length;
+  assert.equal(p("{ label: 'Applying it to invoice INV-7740', detail: 'Credit of €37' }"), 1);
+  assert.equal(p("amount: 9.8, currency: 'EUR', order: 'order #5307'"), 1);
+  assert.equal(p('<p>Order #5307: 9,80 € back to your card</p>'), 1);
+  assert.equal(p("{ label: 'Applying it to invoice INV-7740', detail: 'Credit of €84' }"), 0);
+  assert.equal(p('Order #5307, 8,00 € of 15,50 €'), 0);
 });
 
 test('the check does catch a number used twice', () => {
@@ -113,10 +145,12 @@ test('each brand keeps its number in the kinetic scene and in its desk sample', 
   for (const b of brands) {
     const o = ORDERS[b.id];
     assert.equal(worlds[b.id].order, o.label, `${b.id}: scene`);
-    if (o.amount) assert.equal(worlds[b.id].amount, o.amount, `${b.id}: scene amount`);
+    assert.equal(worlds[b.id].amount, o.amount, `${b.id}: scene amount`);
+    assert.deepEqual(amountsIn(worlds[b.id].sentence), [o.amount], `${b.id}: the sentence says "${worlds[b.id].sentence}"`);
+    assert.equal(worlds[b.id].items[0].price, o.amount, `${b.id}: price of the item the sentence names`);
     assert.ok(b.desk.order.includes(o.number), `${b.id}: desk sample says ${b.desk.order}`);
     assert.match(b.desk.item + ' ' + b.desk.title, o.product, `${b.id}: desk sample item`);
-    if (o.amount) assert.equal(b.desk.amount, o.amount, `${b.id}: desk sample amount`);
+    assert.equal(b.desk.amount, o.amount, `${b.id}: desk sample amount`);
     // No use case of one brand shows another brand's number.
     for (const c of Object.values(CASES[b.id] || {})) {
       for (const other of Object.values(ORDERS)) if (other !== o) assert.ok(!c.order.includes(other.number), `${b.id}: ${c.order}`);

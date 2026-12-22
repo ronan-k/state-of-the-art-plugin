@@ -16,7 +16,10 @@ export interface VgScopeOwn {
   /** Event `vg-memory-forget`. Cancelable: preventDefault() refuses it. */
   onMemoryForget?: VgEventHandler<{ id: string; item: { id: string; text: string; source?: string; at?: string | number } }>;
 }
-export type VgScopeProps = VgHostProps<VgScopeOwn>;
+export type VgScopeProps = VgHostProps<VgScopeOwn, VgScopeElement>;
+
+/** The `<vg-scope>` element, for a ref: `useRef<VgScopeElement>(null)`. It has no methods of its own. */
+export type VgScopeElement = HTMLElement;
 
 const spec = {
   tag: "vg-scope",

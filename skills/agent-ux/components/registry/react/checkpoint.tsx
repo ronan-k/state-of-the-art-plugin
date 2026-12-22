@@ -23,7 +23,10 @@ export interface VgCheckpointOwn {
   /** Event `vg-checkpoint-restore`. Cancelable: preventDefault() refuses it. Fired after the inline confirmation. */
   onRestore?: VgEventHandler<{ id: string; label: string; restores: number; discards: number }>;
 }
-export type VgCheckpointProps = VgHostProps<VgCheckpointOwn>;
+export type VgCheckpointProps = VgHostProps<VgCheckpointOwn, VgCheckpointElement>;
+
+/** The `<vg-checkpoint>` element, for a ref: `useRef<VgCheckpointElement>(null)`. It has no methods of its own. */
+export type VgCheckpointElement = HTMLElement;
 
 const spec = {
   tag: "vg-checkpoint",

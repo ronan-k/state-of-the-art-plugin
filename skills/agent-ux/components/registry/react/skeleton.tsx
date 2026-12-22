@@ -22,7 +22,10 @@ export interface VgSkeletonOwn {
   /** row: hide the avatar circle. */
   noAvatar?: boolean;
 }
-export type VgSkeletonProps = VgHostProps<VgSkeletonOwn>;
+export type VgSkeletonProps = VgHostProps<VgSkeletonOwn, VgSkeletonElement>;
+
+/** The `<vg-skeleton>` element, for a ref: `useRef<VgSkeletonElement>(null)`. It has no methods of its own. */
+export type VgSkeletonElement = HTMLElement;
 
 const spec = {
   tag: "vg-skeleton",

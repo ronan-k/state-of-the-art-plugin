@@ -17,7 +17,10 @@ export interface VgContextMeterOwn {
   /** Event `vg-context-compact`. Cancelable: preventDefault() refuses it. */
   onCompact?: VgEventHandler<{ used: number; total: number; conversation: number }>;
 }
-export type VgContextMeterProps = VgHostProps<VgContextMeterOwn>;
+export type VgContextMeterProps = VgHostProps<VgContextMeterOwn, VgContextMeterElement>;
+
+/** The `<vg-context-meter>` element, for a ref: `useRef<VgContextMeterElement>(null)`. It has no methods of its own. */
+export type VgContextMeterElement = HTMLElement;
 
 const spec = {
   tag: "vg-context-meter",

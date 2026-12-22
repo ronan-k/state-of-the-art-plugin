@@ -19,7 +19,13 @@ export interface VgActivityOwn {
   /** Event `vg-stop`. Cancelable: preventDefault() refuses it. The host stops the run, then sets done. */
   onStop?: VgEventHandler<{ label: string; elapsedMs: number }>;
 }
-export type VgActivityProps = VgHostProps<VgActivityOwn>;
+export type VgActivityProps = VgHostProps<VgActivityOwn, VgActivityElement>;
+
+/** The `<vg-activity>` element, for a ref: `useRef<VgActivityElement>(null)`. Its methods exist once the element is defined. */
+export interface VgActivityElement extends HTMLElement {
+  /** Queue an activity label. Text on screen never changes faster than every 600 ms. */
+  push(label: string): void;
+}
 
 const spec = {
   tag: "vg-activity",

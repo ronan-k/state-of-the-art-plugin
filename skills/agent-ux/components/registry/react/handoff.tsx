@@ -22,7 +22,10 @@ export interface VgHandoffOwn {
   /** Event `vg-handoff-cancel`. Cancelable: preventDefault() refuses it. Status becomes cancelled. */
   onCancel?: VgEventHandler<{ to: { name: string; role?: string } }>;
 }
-export type VgHandoffProps = VgHostProps<VgHandoffOwn>;
+export type VgHandoffProps = VgHostProps<VgHandoffOwn, VgHandoffElement>;
+
+/** The `<vg-handoff>` element, for a ref: `useRef<VgHandoffElement>(null)`. It has no methods of its own. */
+export type VgHandoffElement = HTMLElement;
 
 const spec = {
   tag: "vg-handoff",

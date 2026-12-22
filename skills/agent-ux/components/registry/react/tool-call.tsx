@@ -31,7 +31,10 @@ export interface VgToolCallOwn {
   /** Event `vg-copy`. */
   onCopy?: VgEventHandler<{ what: "args" | "result"; text: string }>;
 }
-export type VgToolCallProps = VgHostProps<VgToolCallOwn>;
+export type VgToolCallProps = VgHostProps<VgToolCallOwn, VgToolCallElement>;
+
+/** The `<vg-tool-call>` element, for a ref: `useRef<VgToolCallElement>(null)`. It has no methods of its own. */
+export type VgToolCallElement = HTMLElement;
 
 const spec = {
   tag: "vg-tool-call",

@@ -47,7 +47,13 @@ export interface VgAuditLogOwn {
   /** Event `vg-audit-export`. Cancelable: preventDefault() refuses it. */
   onExport?: VgEventHandler<{ format: string; filename: string; count: number; text: string }>;
 }
-export type VgAuditLogProps = VgHostProps<VgAuditLogOwn>;
+export type VgAuditLogProps = VgHostProps<VgAuditLogOwn, VgAuditLogElement>;
+
+/** The `<vg-audit-log>` element, for a ref: `useRef<VgAuditLogElement>(null)`. Its methods exist once the element is defined. */
+export interface VgAuditLogElement extends HTMLElement {
+  /** The export as text: what is filtered, oldest first, every field. */
+  exportText(format: "csv" | "json"): string;
+}
 
 const spec = {
   tag: "vg-audit-log",

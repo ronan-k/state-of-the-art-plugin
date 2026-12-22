@@ -10,7 +10,10 @@ export interface VgPresenceListOwn {
   /** Event `vg-exited`. A removed child has finished its exit and left the DOM. */
   onExited?: VgEventHandler<{ element: Element }>;
 }
-export type VgPresenceListProps = VgHostProps<VgPresenceListOwn>;
+export type VgPresenceListProps = VgHostProps<VgPresenceListOwn, VgPresenceListElement>;
+
+/** The `<vg-presence-list>` element, for a ref: `useRef<VgPresenceListElement>(null)`. It has no methods of its own. */
+export type VgPresenceListElement = HTMLElement;
 
 const spec = {
   tag: "vg-presence-list",

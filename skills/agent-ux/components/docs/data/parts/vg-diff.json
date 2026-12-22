@@ -193,6 +193,7 @@
   "canvas/diff-view.js",
   "canvas/diff.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

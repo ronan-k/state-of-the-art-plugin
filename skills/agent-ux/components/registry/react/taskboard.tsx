@@ -24,7 +24,10 @@ export interface VgTaskboardOwn {
   /** Event `vg-task-select`. Cancelable: preventDefault() refuses it. */
   onTaskSelect?: VgEventHandler<{ id: string; task: VgTaskboardTask | null }>;
 }
-export type VgTaskboardProps = VgHostProps<VgTaskboardOwn>;
+export type VgTaskboardProps = VgHostProps<VgTaskboardOwn, VgTaskboardElement>;
+
+/** The `<vg-taskboard>` element, for a ref: `useRef<VgTaskboardElement>(null)`. It has no methods of its own. */
+export type VgTaskboardElement = HTMLElement;
 
 const spec = {
   tag: "vg-taskboard",

@@ -159,6 +159,7 @@
   "chat/code-block.js",
   "chat/highlight.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

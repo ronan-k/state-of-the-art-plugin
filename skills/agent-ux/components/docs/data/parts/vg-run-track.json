@@ -189,6 +189,7 @@
   "agent/_tiers.js",
   "agent/run-track.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

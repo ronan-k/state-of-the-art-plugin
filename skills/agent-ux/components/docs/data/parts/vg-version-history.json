@@ -129,6 +129,7 @@
   "canvas/version-history.js",
   "canvas/versions.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

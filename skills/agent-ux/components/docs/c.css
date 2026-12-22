@@ -74,7 +74,7 @@
 .c-bar .push { margin-left: auto; }
 .c-brands { display: inline-flex; align-items: center; gap: 5px; }
 .c-brands button { position: relative; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-.c-brands button i { position: absolute; inset: 3px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); background: linear-gradient(135deg, var(--a) 0 50%, var(--b) 50% 100%); }
+.c-brands button i { position: absolute; inset: 3px; border-radius: 50%; box-shadow: 0 0 0 1px var(--l-rule-strong); background: linear-gradient(135deg, var(--a) 0 50%, var(--b) 50% 100%); }
 .c-brands button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--l-fg); }
 .c-brands button:hover i { inset: 2px; }
 /* The brand's name on hover and keyboard focus (the selected one is also named beside the swatches) */
@@ -127,8 +127,8 @@
 .c-kind { font: 500 11px/1.4 var(--l-mono); color: var(--l-fg-3); }
 .c-field :is(input:not([type="checkbox"]), select, textarea) { grid-column: 1 / -1; width: 100%; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-page); color: var(--l-fg); font-size: 14px; }
 .c-field :is(input, select, textarea):hover:not(:disabled) { border-color: var(--l-fg-2); }
-.c-field textarea { display: block; height: auto; padding: 10px 12px; border-color: transparent; background: var(--l-code-bg); color: var(--l-code-fg); font: 12.5px/1.55 var(--l-mono); resize: vertical; tab-size: 2; }
-.c-field textarea:hover:not(:disabled) { border-color: var(--l-code-dim); }
+.c-field textarea:not([type]) { display: block; height: auto; padding: 10px 12px; border-color: transparent; background: var(--l-code-bg); color: var(--l-code-fg); font: 12.5px/1.55 var(--l-mono); resize: vertical; tab-size: 2; }
+.c-field textarea:not([type]):hover:not(:disabled) { border-color: var(--l-code-dim); }
 .c-field[data-opaque] textarea { color: var(--l-code-dim); white-space: normal; resize: none; }
 .c-field :is(input, select, textarea)[aria-invalid] { border-color: var(--l-signal); box-shadow: 0 0 0 1px var(--l-signal); }
 /* The switch sits on the name's line, in place of the type */
@@ -166,9 +166,14 @@
 .c-thumb[aria-pressed="true"] .cap strong { color: var(--l-signal-text); }
 .c-showing { display: none; flex: none; padding: 4px 7px; border-radius: 4px; background: var(--l-signal); color: var(--l-on-signal); font: 600 10.5px / 1 var(--l-mono); letter-spacing: 0.08em; text-transform: uppercase; font-style: normal; }
 .c-thumb[aria-pressed="true"] .c-showing { display: block; }
-.c-thumb .st { position: relative; height: 210px; overflow: hidden; background: #f4f5f2; border-bottom: 1px solid var(--l-rule); }
+.c-thumb .st { position: relative; height: 210px; overflow: clip; background: #f4f5f2; border-bottom: 1px solid var(--l-rule); }
 .c-thumb .st[data-theme="dark"] { background: #0e1012; }
-.c-thumb iframe { position: absolute; left: 0; top: 0; height: 390px; transform-origin: 0 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+.c-thumb iframe { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+/* A phone screen needs more of its height to tell one state from another */
+.c-thumb .st[data-phone] { height: 340px; }
+/* Taller than its well: the cut edge fades */
+.c-thumb .st:is([data-tall], [data-crop])::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 36px; background: linear-gradient(transparent, #f4f5f2); }
+.c-thumb .st[data-theme="dark"]:is([data-tall], [data-crop])::after { background: linear-gradient(transparent, #0e1012); }
 .c-thumb .cap { padding: 11px 14px 13px; }
 .c-thumb .cap strong { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 650 15px / 1.3 var(--l-body); }
 .c-thumb .cap span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: var(--l-fg-2); }
@@ -264,4 +269,11 @@
   .c-props td:nth-child(3) { grid-column: 1 / span 2; grid-row: 2; }
   .c-props td:nth-child(4) { grid-column: 3; grid-row: 2; }
   .c-props td:nth-child(5) { grid-column: 1 / -1; }
+  .c-prose table[data-stack] thead { display: none; }
+  .c-prose table[data-stack], .c-prose table[data-stack] :is(tbody, tr, td) { display: block; }
+  .c-prose table[data-stack] tr { padding: 12px 0; border-bottom: 1px solid var(--l-rule); }
+  .c-prose table[data-stack] td { padding: 0 0 4px; border: 0; }
+  .c-prose table[data-stack] td[data-l]::before { content: attr(data-l) " "; font: 500 11px var(--l-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--l-fg-3); }
+  .c-prose :is(td, li, p) { overflow-wrap: anywhere; }
+  .c-prose td:first-child { overflow-wrap: break-word; } /* its words set the column's width: never a column of letters */
 }

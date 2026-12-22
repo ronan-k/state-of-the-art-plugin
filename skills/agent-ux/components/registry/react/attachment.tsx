@@ -23,7 +23,10 @@ export interface VgAttachmentOwn {
   /** Event `vg-remove`. The owner removes the chip. */
   onRemove?: VgEventHandler<{ name: string }>;
 }
-export type VgAttachmentProps = VgHostProps<VgAttachmentOwn>;
+export type VgAttachmentProps = VgHostProps<VgAttachmentOwn, VgAttachmentElement>;
+
+/** The `<vg-attachment>` element, for a ref: `useRef<VgAttachmentElement>(null)`. It has no methods of its own. */
+export type VgAttachmentElement = HTMLElement;
 
 const spec = {
   tag: "vg-attachment",

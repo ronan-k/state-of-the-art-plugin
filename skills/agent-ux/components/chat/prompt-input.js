@@ -58,8 +58,8 @@ export class VgPromptInput extends VgElement {
 
     /* One row: controls, attach, the field, the hint, send. The field starts at one line and grows;
        the buttons stay on its last line. */
-    .row { display: flex; align-items: flex-end; gap: var(--vg-s-2); min-width: 0; }
-    .field-wrap { position: relative; flex: 1 1 0; min-width: 0; }
+    .row { position: relative; display: flex; align-items: flex-end; gap: var(--vg-s-2); min-width: 0; }
+    .field-wrap { flex: 1 1 0; min-width: 0; }
     textarea {
       display: block; width: 100%; min-height: var(--vg-control-h); padding: var(--vg-s-3) var(--vg-s-3);
       border: 0; background: none; resize: none; overflow-y: hidden;
@@ -69,9 +69,10 @@ export class VgPromptInput extends VgElement {
     /* The box shows focus for the field (border), so the inner ring is not doubled. */
     textarea:focus-visible { box-shadow: none; }
 
+    /* Anchored to the row, not to the field that starts after the attach button: on a phone it stays inside the box. */
     .pop {
       position: absolute; left: 0; bottom: calc(100% + var(--vg-s-4)); z-index: 5;
-      width: min(100cqw - var(--vg-s-4), 380px); max-height: 264px; overflow-y: auto; padding: var(--vg-s-2);
+      width: min(100%, 380px); max-height: 264px; overflow-y: auto; padding: var(--vg-s-2);
       border-radius: var(--vg-radius); background: var(--vg-surface); box-shadow: var(--vg-shadow-pop);
       animation: pop var(--vg-dur-1) var(--vg-ease-out);
     }

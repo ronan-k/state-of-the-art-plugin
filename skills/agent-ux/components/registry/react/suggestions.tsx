@@ -12,7 +12,10 @@ export interface VgSuggestionsOwn {
   /** Event `vg-suggest`. */
   onSuggest?: VgEventHandler<{ item: string | { label: string; detail?: string; prompt?: string; id?: string }; index: number; prompt: string }>;
 }
-export type VgSuggestionsProps = VgHostProps<VgSuggestionsOwn>;
+export type VgSuggestionsProps = VgHostProps<VgSuggestionsOwn, VgSuggestionsElement>;
+
+/** The `<vg-suggestions>` element, for a ref: `useRef<VgSuggestionsElement>(null)`. It has no methods of its own. */
+export type VgSuggestionsElement = HTMLElement;
 
 const spec = {
   tag: "vg-suggestions",

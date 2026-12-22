@@ -15,7 +15,19 @@ export interface VgWaveformOwn {
   /** Event `vg-level`. One per analyser sample after attach(). */
   onLevel?: VgEventHandler<{ level: number }>;
 }
-export type VgWaveformProps = VgHostProps<VgWaveformOwn>;
+export type VgWaveformProps = VgHostProps<VgWaveformOwn, VgWaveformElement>;
+
+/** The `<vg-waveform>` element, for a ref: `useRef<VgWaveformElement>(null)`. Its methods exist once the element is defined. */
+export interface VgWaveformElement extends HTMLElement {
+  /** Add one level sample (0..1). Call it at a steady rate, around 20 per second. */
+  push(level: number): void;
+  /** Forget the history. */
+  clear(): void;
+  /** Read levels from a MediaStream the host already obtained. This never asks for the microphone. Returns false when Web Audio is not available. Fires vg-level { level } for each sample. */
+  attach(stream: MediaStream): boolean;
+  /** Stop reading the stream (the stream itself is the host's to stop). */
+  detach(): void;
+}
 
 const spec = {
   tag: "vg-waveform",

@@ -28,7 +28,10 @@ export interface VgSubagentGroupOwn {
   /** Event `vg-subagent-toggle`. Bubbles up from a part inside this one. */
   onToggle?: VgEventHandler<{ id: string; open: boolean }>;
 }
-export type VgSubagentGroupProps = VgHostProps<VgSubagentGroupOwn>;
+export type VgSubagentGroupProps = VgHostProps<VgSubagentGroupOwn, VgSubagentGroupElement>;
+
+/** The `<vg-subagent-group>` element, for a ref: `useRef<VgSubagentGroupElement>(null)`. It has no methods of its own. */
+export type VgSubagentGroupElement = HTMLElement;
 
 const spec = {
   tag: "vg-subagent-group",

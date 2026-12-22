@@ -57,7 +57,20 @@ export interface VgPromptInputOwn {
   /** Event `vg-attachment-remove`. */
   onAttachmentRemove?: VgEventHandler<{ attachment: VgAttachmentInfo }>;
 }
-export type VgPromptInputProps = VgHostProps<VgPromptInputOwn>;
+export type VgPromptInputProps = VgHostProps<VgPromptInputOwn, VgPromptInputElement>;
+
+/** The `<vg-prompt-input>` element, for a ref: `useRef<VgPromptInputElement>(null)`. Its methods exist once the element is defined. */
+export interface VgPromptInputElement extends HTMLElement {
+  /** Empty the field and drop the attachments. */
+  clear(): void;
+  /** Send what is in the field: vg-submit, or vg-queue while busy. A listener may preventDefault() to keep the text. */
+  submit(): boolean;
+  /** Attach files after checking type, size and count. Rejections are explained under the field. */
+  addFiles(files: File[]): string[];
+  /** Update one attachment, e.g. { status: 'uploading', progress: 0.4 } or { status: 'error', error: '…' }. */
+  updateAttachment(id: string, patch: { status?: string; progress?: number; error?: string; [field: string]: unknown }): void;
+  removeAttachment(id: string): void;
+}
 
 const spec = {
   tag: "vg-prompt-input",

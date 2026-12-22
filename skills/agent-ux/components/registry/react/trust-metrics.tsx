@@ -21,7 +21,10 @@ export interface VgTrustMetricsOwn {
   /** Event `vg-autonomy-review`. */
   onAutonomyReview?: VgEventHandler<{ type: string; actions: number; undone: number }>;
 }
-export type VgTrustMetricsProps = VgHostProps<VgTrustMetricsOwn>;
+export type VgTrustMetricsProps = VgHostProps<VgTrustMetricsOwn, VgTrustMetricsElement>;
+
+/** The `<vg-trust-metrics>` element, for a ref: `useRef<VgTrustMetricsElement>(null)`. It has no methods of its own. */
+export type VgTrustMetricsElement = HTMLElement;
 
 const spec = {
   tag: "vg-trust-metrics",

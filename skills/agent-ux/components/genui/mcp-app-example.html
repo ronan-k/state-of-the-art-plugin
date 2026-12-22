@@ -36,10 +36,10 @@
 </style>
 <script type="module">
   import './host-card.js';
+  import { formatAmount as money } from './_util.js';
 
   const card = document.getElementById('card');
   const order = { id: 4821, customer: 'Camille Durand', amount: 84, currency: 'EUR', reason: 'Damaged on arrival' };
-  const money = (n, c) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: c }).format(n);
 
   function paint() {
     card.heading = `Refund order #${order.id}`;

@@ -1,4 +1,5 @@
 // Number formatting and the rolling-digit plan for <vg-number>. DOM-free and tested.
+import { numberFormat } from '../core/format.js';
 
 /** Intl.NumberFormat options from the component's props.
  *  format: 'decimal' | 'currency' | 'percent' | 'compact' (compact = decimal in compact notation). */
@@ -25,8 +26,7 @@ export function formatNumber(value, opts = {}) {
   const key = JSON.stringify([opts.locale || '', opts.format, opts.currency, opts.compact, opts.digits, opts.minDigits]);
   let f = cache.get(key);
   if (!f) {
-    try { f = new Intl.NumberFormat(opts.locale || undefined, numberFormatOptions(opts)); }
-    catch { f = new Intl.NumberFormat(opts.locale || undefined); }
+    f = numberFormat(opts.locale, numberFormatOptions(opts));
     cache.set(key, f);
   }
   return f.format(n);

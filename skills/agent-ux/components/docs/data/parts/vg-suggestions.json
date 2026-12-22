@@ -123,6 +123,7 @@
   "chat/_icons.js",
   "chat/suggestions.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

@@ -13,7 +13,13 @@ export interface VgStepsOwn {
   /** Event `vg-step-toggle`. */
   onToggle?: VgEventHandler<{ stepId: string; open: boolean }>;
 }
-export type VgStepsProps = VgHostProps<VgStepsOwn>;
+export type VgStepsProps = VgHostProps<VgStepsOwn, VgStepsElement>;
+
+/** The `<vg-steps>` element, for a ref: `useRef<VgStepsElement>(null)`. Its methods exist once the element is defined. */
+export interface VgStepsElement extends HTMLElement {
+  /** Let the list follow the run again after the user opened or closed steps. */
+  follow(): void;
+}
 
 const spec = {
   tag: "vg-steps",

@@ -235,6 +235,83 @@ export function liveFrame(id, options = {}, { lazy = false, margin = '1500px 0px
   return api;
 }
 
+/* ---------- a preview in a card ---------- */
+
+// A card's part is drawn at READ_SCALE or larger (14 px text reads at 11 px): small parts grow to fill the well, large ones shrink to fit it,
+// and either way they sit in its middle. Only a part taller than the well keeps its top edge.
+// Phone screens are never shrunk to fit: the well is a window onto the device at reading size, placed where the part is (crop.top).
+const READ_SCALE = 0.8;
+const MAX_SCALE = 1.1;
+const PHONE = { w: 410, h: 864, bezel: 10 };
+const THUMB = 200; // a well narrower than this is a phone row's thumbnail
+/** Place a frame (fit: "card") in its well. `card`: { stage, top, width, zoom, min, whole }, as in docs/data/index.json. */
+export function fitCard(stage, frame, card) {
+  const W = stage.clientWidth;
+  const H = stage.clientHeight;
+  if (!W || !H) return;
+  const el = frame.el;
+  const thumb = W < THUMB;
+  const put = (x, y, s) => { el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) scale(${s})`; };
+  if (card.stage === 'phone') {
+    const fh = PHONE.h + 24;
+    const top = 12 + (card.top || 0);
+    // A thumbnail looks at the left of the screen, inside the bezel; a wide well shows the device's width with its edges.
+    const s = thumb ? 0.62 : Math.min(1.15, (W - 24) / PHONE.w);
+    // Tall enough for the device at full size (frame.js keeps 12 px around it), wide enough that its shadow is not cut.
+    const fw = Math.max(PHONE.w + 24, thumb ? 0 : Math.ceil(W / s));
+    el.style.width = fw + 'px';
+    el.style.height = fh + 'px';
+    const y = Math.max(-top * s, H - (fh - 12) * s - 10);
+    put(thumb ? -(12 + PHONE.bezel + 4) * s : (W - fw * s) / 2, y, s);
+    stage.setAttribute('data-crop', '');
+    return;
+  }
+  // A thumbnail is a crop too: the part laid out as on a phone, its top left corner at a readable size.
+  // A part that changes shape below some width (two panes) asks for that much room (crop.min), at a smaller scale.
+  const base = thumb ? 0.7 : Math.min(READ_SCALE, card.min ? W / card.min : 1);
+  // A wide well does not stretch the part: past 640 px it keeps its width and is centred. crop.width narrows it, to enlarge a small part.
+  const narrow = card.width && card.zoom;
+  const lw = narrow ? card.width : thumb ? 340 : Math.min(Math.ceil(W / base), 640);
+  const lh = Math.ceil(H / base);
+  el.style.width = lw + 'px';
+  el.style.height = lh + 'px';
+  // Toasts and popups are outside the example's box: the well shows the page as it is, from its top left corner (crop.whole:
+  // true for every example of the part, or { id: width } for some, drawn that wide).
+  try { const d = el.contentDocument; d.documentElement.scrollTop = 0; d.body.scrollTop = 0; } catch {} // an example that opens with focus inside scrolls its page
+  if (card.whole === true) { put(0, 0, base); return; }
+  let box = null;
+  try {
+    const doc = el.contentDocument;
+    const root = doc?.getElementById('stage');
+    if (root && el.hasAttribute('data-ready')) {
+      for (const n of root.children) {
+        const r = n.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        box = box ? { l: Math.min(box.l, r.left), t: Math.min(box.t, r.top), r: Math.max(box.r, r.right), b: Math.max(box.b, r.bottom) } : { l: r.left, t: r.top, r: r.right, b: r.bottom };
+      }
+    }
+  } catch { box = null; }
+  if (!box) { el.style.transform = `scale(${base})`; stage.removeAttribute('data-tall'); return; }
+  const bw = box.r - box.l;
+  const bh = box.b - box.t;
+  const tall = bh * base > H - 8;
+  stage.toggleAttribute('data-tall', tall);
+  stage.toggleAttribute('data-wide', thumb && bw * base > W - 10);
+  if (thumb) {
+    put(8 - box.l * base, tall ? 8 - box.t * base : (H - bh * base) / 2 - box.t * base, base);
+    return;
+  }
+  if (tall) {
+    // Keep the top, centre across.
+    const s = Math.min(base, (W - 16) / bw);
+    put((W - bw * s) / 2 - box.l * s, Math.min(12, 12 - box.t * s), s);
+    return;
+  }
+  const pad = 22;
+  const s = Math.max(Math.min(narrow ? card.zoom : MAX_SCALE, (W - 2 * pad) / bw, (H - 2 * pad) / bh), Math.min(base, (W - 8) / bw));
+  put((W - bw * s) / 2 - box.l * s, (H - bh * s) / 2 - box.t * s, s);
+}
+
 /* ---------- code ---------- */
 
 /** Small highlighter for HTML and TSX: tags, attributes, strings, comments. Output is escaped. */

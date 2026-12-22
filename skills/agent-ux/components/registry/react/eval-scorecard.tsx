@@ -23,7 +23,10 @@ export interface VgEvalScorecardOwn {
   /** Event `vg-eval-compare`. */
   onCompare?: VgEventHandler<{ caseId: string; caseTitle: string; input: string; a: { label: string; text: string }; b: { label: string; text: string } }>;
 }
-export type VgEvalScorecardProps = VgHostProps<VgEvalScorecardOwn>;
+export type VgEvalScorecardProps = VgHostProps<VgEvalScorecardOwn, VgEvalScorecardElement>;
+
+/** The `<vg-eval-scorecard>` element, for a ref: `useRef<VgEvalScorecardElement>(null)`. It has no methods of its own. */
+export type VgEvalScorecardElement = HTMLElement;
 
 const spec = {
   tag: "vg-eval-scorecard",

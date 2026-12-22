@@ -48,7 +48,10 @@ export interface VgRunTableOwn {
   /** Event `vg-run-select`. */
   onSelect?: VgEventHandler<{ id: string; run: VgRunTableRun }>;
 }
-export type VgRunTableProps = VgHostProps<VgRunTableOwn>;
+export type VgRunTableProps = VgHostProps<VgRunTableOwn, VgRunTableElement>;
+
+/** The `<vg-run-table>` element, for a ref: `useRef<VgRunTableElement>(null)`. It has no methods of its own. */
+export type VgRunTableElement = HTMLElement;
 
 const spec = {
   tag: "vg-run-table",

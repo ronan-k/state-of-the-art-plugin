@@ -149,6 +149,7 @@
  },
  "files": [
   "core/element.js",
+  "core/format.js",
   "core/icons.js",
   "genui/form.js"
  ],

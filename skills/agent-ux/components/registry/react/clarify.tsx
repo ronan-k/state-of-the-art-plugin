@@ -30,7 +30,10 @@ export interface VgClarifyOwn {
   /** Event `vg-handoff`. Cancelable: preventDefault() refuses it. */
   onHandoff?: VgEventHandler<{ id: string; prompt: string }>;
 }
-export type VgClarifyProps = VgHostProps<VgClarifyOwn>;
+export type VgClarifyProps = VgHostProps<VgClarifyOwn, VgClarifyElement>;
+
+/** The `<vg-clarify>` element, for a ref: `useRef<VgClarifyElement>(null)`. It has no methods of its own. */
+export type VgClarifyElement = HTMLElement;
 
 const spec = {
   tag: "vg-clarify",

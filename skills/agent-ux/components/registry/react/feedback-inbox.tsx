@@ -30,7 +30,10 @@ export interface VgFeedbackInboxOwn {
   /** Event `vg-feedback-to-eval`. Cancelable: preventDefault() refuses it. */
   onToEval?: VgEventHandler<{ item: VgFeedbackInboxItem }>;
 }
-export type VgFeedbackInboxProps = VgHostProps<VgFeedbackInboxOwn>;
+export type VgFeedbackInboxProps = VgHostProps<VgFeedbackInboxOwn, VgFeedbackInboxElement>;
+
+/** The `<vg-feedback-inbox>` element, for a ref: `useRef<VgFeedbackInboxElement>(null)`. It has no methods of its own. */
+export type VgFeedbackInboxElement = HTMLElement;
 
 const spec = {
   tag: "vg-feedback-inbox",

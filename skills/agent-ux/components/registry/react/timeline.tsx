@@ -47,7 +47,10 @@ export interface VgTimelineOwn {
   /** Event `vg-timeline-filter`. The user changed search or filters. */
   onFilter?: VgEventHandler<{ query?: string; [key: string]: unknown }>;
 }
-export type VgTimelineProps = VgHostProps<VgTimelineOwn>;
+export type VgTimelineProps = VgHostProps<VgTimelineOwn, VgTimelineElement>;
+
+/** The `<vg-timeline>` element, for a ref: `useRef<VgTimelineElement>(null)`. It has no methods of its own. */
+export type VgTimelineElement = HTMLElement;
 
 const spec = {
   tag: "vg-timeline",

@@ -34,7 +34,10 @@ export interface VgCostChartOwn {
   /** Event `vg-cost-bucket`. */
   onBucket?: VgEventHandler<{ start: number; end: number; label: string; total: number; runs: number }>;
 }
-export type VgCostChartProps = VgHostProps<VgCostChartOwn>;
+export type VgCostChartProps = VgHostProps<VgCostChartOwn, VgCostChartElement>;
+
+/** The `<vg-cost-chart>` element, for a ref: `useRef<VgCostChartElement>(null)`. It has no methods of its own. */
+export type VgCostChartElement = HTMLElement;
 
 const spec = {
   tag: "vg-cost-chart",

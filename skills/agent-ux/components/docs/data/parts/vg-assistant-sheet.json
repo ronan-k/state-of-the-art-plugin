@@ -145,6 +145,7 @@
   "client/_styles.js",
   "client/assistant-sheet.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js",
   "presence/_poses.js",
   "presence/_util.js",

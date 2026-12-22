@@ -25,7 +25,17 @@ export interface VgSurfaceOwn {
   /** Event `vg-surface-submit`. Cancelable: preventDefault() refuses it. */
   onSubmit?: VgEventHandler<{ surfaceId: string; actionId: string; data: Record<string, unknown> }>;
 }
-export type VgSurfaceProps = VgHostProps<VgSurfaceOwn>;
+export type VgSurfaceProps = VgHostProps<VgSurfaceOwn, VgSurfaceElement>;
+
+/** The `<vg-surface>` element, for a ref: `useRef<VgSurfaceElement>(null)`. Its methods exist once the element is defined. */
+export interface VgSurfaceElement extends HTMLElement {
+  /** Apply a data patch from the agent (see applyDataPatch). Bound text, lists and rows update; what the user typed is kept. */
+  patchData(patch: unknown): { ok: boolean; data: unknown; errors: Array<{ code: string; path: string; message: string }> };
+  /** Forget what was sent and show the surface again, as it was first drawn. */
+  reset(): void;
+  /** What would be sent right now: { data, lines } (lines are label/value pairs for people). */
+  collect(): { data: Record<string, unknown>; lines: Array<{ label: string; value: string }> };
+}
 
 const spec = {
   tag: "vg-surface",

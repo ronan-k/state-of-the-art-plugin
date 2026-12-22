@@ -1,4 +1,5 @@
 // Pure logic of the client library. No DOM: tests/client.test.mjs imports this file in node.
+import { safeLocale } from '../core/format.js';
 
 const DAY = 86400000;
 
@@ -12,7 +13,7 @@ export function dayLabel(t, now = Date.now(), locale) {
   const diff = Math.round((dayStart(now) - dayStart(toMs(t))) / DAY);
   if (diff === 0) return 'Today';
   if (diff === 1) return 'Yesterday';
-  return new Date(toMs(t)).toLocaleDateString(locale || 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  return new Date(toMs(t)).toLocaleDateString(safeLocale(locale || 'en-GB'), { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
 /** Items with an `at` grouped by calendar day, newest day first, newest item first inside a day. */

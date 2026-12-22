@@ -26,7 +26,19 @@ export interface VgCanvasLayoutOwn {
   /** Event `vg-pane-change`. */
   onPaneChange?: VgEventHandler<{ active: "conversation" | "artifact"; stacked: boolean }>;
 }
-export type VgCanvasLayoutProps = VgHostProps<VgCanvasLayoutOwn>;
+export type VgCanvasLayoutProps = VgHostProps<VgCanvasLayoutOwn, VgCanvasLayoutElement>;
+
+/** The `<vg-canvas-layout>` element, for a ref: `useRef<VgCanvasLayoutElement>(null)`. Its methods exist once the element is defined. */
+export interface VgCanvasLayoutElement extends HTMLElement {
+  /** Move the separator. `done` is false while dragging; the split is stored and announced when it settles. */
+  setSplit(fraction: number, done?: boolean): void;
+  /** Show one pane when only one fits. With both visible it only moves focus there. */
+  show(pane: "conversation" | "artifact", options?: { focus?: boolean }): void;
+  /** An artifact just opened: bring it into view and put focus on it, so the next Tab lands inside. */
+  focusArtifact(): void;
+  /** Close the artifact pane and return focus to the conversation. */
+  closeArtifact(): void;
+}
 
 const spec = {
   tag: "vg-canvas-layout",

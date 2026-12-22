@@ -26,7 +26,15 @@ export interface VgAsyncOwn {
   /** Event `vg-async-state`. */
   onState?: VgEventHandler<{ state: string; from: string; data: unknown; error: unknown }>;
 }
-export type VgAsyncProps = VgHostProps<VgAsyncOwn>;
+export type VgAsyncProps = VgHostProps<VgAsyncOwn, VgAsyncElement>;
+
+/** The `<vg-async>` element, for a ref: `useRef<VgAsyncElement>(null)`. Its methods exist once the element is defined. */
+export interface VgAsyncElement extends HTMLElement {
+  /** Load (again). Stale content stays visible while it refreshes. */
+  run(): Promise<unknown> | undefined;
+  /** Load again after an error, counting the attempt. */
+  retry(): Promise<unknown> | undefined;
+}
 
 const spec = {
   tag: "vg-async",

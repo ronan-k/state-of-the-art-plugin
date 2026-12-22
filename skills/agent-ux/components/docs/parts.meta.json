@@ -311,7 +311,10 @@
  "vg-canvas-layout": {
   "name": "One reply, start to send",
   "d": "The two-pane shell",
-  "k": "split pane shell workspace side by side resize"
+  "k": "split pane shell workspace side by side resize",
+  "crop": {
+   "min": 520
+  }
  },
  "vg-checklist-artifact": {
   "name": "Checklist",
@@ -419,7 +422,12 @@
  "vg-agent-badge": {
   "name": "Agent badge",
   "d": "The agent's identity wherever it works",
-  "k": "avatar identity profile label ai disclosure"
+  "k": "avatar identity profile label ai disclosure",
+  "crop": {
+   "whole": {
+    "open": 560
+   }
+  }
  },
  "vg-presence": {
   "name": "State gallery",
@@ -489,7 +497,10 @@
  "vg-toaster": {
   "name": "Toasts and Undo",
   "d": "Feedback that does not block: “Deleted. Undo” instead of “Are you sure?”",
-  "k": "toast undo notification snackbar alert message"
+  "k": "toast undo notification snackbar alert message",
+  "crop": {
+   "whole": true
+  }
  },
  "vg-collapse": {
   "name": "Collapse",

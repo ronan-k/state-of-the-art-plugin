@@ -179,6 +179,7 @@
   "client/_styles.js",
   "client/voice-mode.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js",
   "presence/_icons.js",
   "presence/_poses.js",

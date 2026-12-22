@@ -64,7 +64,7 @@
    "type": "String",
    "default": "'base'",
    "reflect": false,
-   "doc": "Brand id from themes/brand.js: base | bonk | fern | orvelle | overprint | segfault",
+   "doc": "Brand id from themes/brand.js: base | bonk | fern | orvelle | overprint | segfault | wobble | atlas",
    "values": [
     "base",
     "bonk",
@@ -134,7 +134,8 @@
  },
  "files": [
   "client/phone.js",
-  "core/element.js"
+  "core/element.js",
+  "core/format.js"
  ],
  "install": {
   "item": "agent-ux-phone",

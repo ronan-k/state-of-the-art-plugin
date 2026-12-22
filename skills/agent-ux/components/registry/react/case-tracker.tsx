@@ -35,7 +35,10 @@ export interface VgCaseTrackerOwn {
   /** A last reassurance line: what happens if it goes wrong. */
   note?: string;
 }
-export type VgCaseTrackerProps = VgHostProps<VgCaseTrackerOwn>;
+export type VgCaseTrackerProps = VgHostProps<VgCaseTrackerOwn, VgCaseTrackerElement>;
+
+/** The `<vg-case-tracker>` element, for a ref: `useRef<VgCaseTrackerElement>(null)`. It has no methods of its own. */
+export type VgCaseTrackerElement = HTMLElement;
 
 const spec = {
   tag: "vg-case-tracker",

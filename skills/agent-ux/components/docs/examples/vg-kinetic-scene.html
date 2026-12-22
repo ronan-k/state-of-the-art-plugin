@@ -23,6 +23,6 @@ import { VgKineticScene } from "@/components/agent-ux/kinetic-scene";
   <vg-kinetic-scene usecase="train"></vg-kinetic-scene>
 </vg-example>
 
-<vg-example id="paused" title="Paused, played once" note="paused waits for the Play button instead of starting when it scrolls into view, and once stops on the receipt instead of looping." stage="flush">
+<vg-example id="paused" title="Paused, played once" note="paused holds the first frame until Play is pressed or the attribute is removed, and once plays the story a single time instead of looping." stage="flush">
   <vg-kinetic-scene paused once></vg-kinetic-scene>
 </vg-example>

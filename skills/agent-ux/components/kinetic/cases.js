@@ -84,14 +84,14 @@ export const CASES = {
   segfault: {
     clone: {
       label: 'Scale up', kind: 'infra', flow: 'out',
-      sentence: '[Clone] the [fra-2 node] to [Amsterdam], max [74 euros], [page me]',
+      sentence: '[Clone] the [fra-2 node] to [Amsterdam], max [168 euros], [page me]',
       roles: ['action', 'item', 'defect', 'amount', 'notify'],
       title: 'Your servers', sub: 'Billing period: December · 3 items', order: 'acct/8812', clock: '08:47',
-      items: [{ name: 'fra-2 node', qty: '4 vCPU · Frankfurt', price: 37 }, { name: 'ams-1 node', qty: '2 vCPU · Amsterdam', price: 21 }, { name: 'Backups', qty: 'Daily, 30 days', price: 9 }],
-      sticker: '→ ams', amount: 74, actionLabel: 'Clone', verb: 'clone', notifyLabel: 'Page me when it’s live',
-      receiptKicker: 'Provisioning', stamp: 'LIVE', eta: 'ams-2 boots in about 4 minutes. Capped at 74 € a month.',
+      items: [{ name: 'fra-2 node', qty: '4 vCPU · Frankfurt', price: 84 }, { name: 'ams-1 node', qty: '2 vCPU · Amsterdam', price: 21 }, { name: 'Backups', qty: 'Daily, 30 days', price: 9 }],
+      sticker: '→ ams', amount: 168, actionLabel: 'Clone', verb: 'clone', notifyLabel: 'Page me when it’s live',
+      receiptKicker: 'Provisioning', stamp: 'LIVE', eta: 'ams-2 boots in about 4 minutes. Capped at 168 € a month.',
       courier: 'on-call', courierNote: 'You get paged when ams-2 is up',
-      greet: 'Traffic is climbing in NL. Want more capacity?', doneMsg: 'ams-2 is booting. 74 € cap. I’ll page you.',
+      greet: 'Traffic is climbing in NL. Want more capacity?', doneMsg: 'ams-2 is booting. 168 € cap. I’ll page you.',
       hints: ['Add capacity', 'Set a spend cap', 'Show latency'],
     },
     nightly: {

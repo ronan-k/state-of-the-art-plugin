@@ -21,7 +21,10 @@ export interface VgTraceOwn {
   /** Event `vg-span-select`. */
   onSpanSelect?: VgEventHandler<{ id: string | null; span: VgTraceData["spans"][number] | null; traceId?: string }>;
 }
-export type VgTraceProps = VgHostProps<VgTraceOwn>;
+export type VgTraceProps = VgHostProps<VgTraceOwn, VgTraceElement>;
+
+/** The `<vg-trace>` element, for a ref: `useRef<VgTraceElement>(null)`. It has no methods of its own. */
+export type VgTraceElement = HTMLElement;
 
 const spec = {
   tag: "vg-trace",

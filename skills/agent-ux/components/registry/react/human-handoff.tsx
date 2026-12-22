@@ -25,7 +25,10 @@ export interface VgHumanHandoffOwn {
   /** Event `vg-callback`. The customer asks to be called back. */
   onCallback?: VgEventHandler<{}>;
 }
-export type VgHumanHandoffProps = VgHostProps<VgHumanHandoffOwn>;
+export type VgHumanHandoffProps = VgHostProps<VgHumanHandoffOwn, VgHumanHandoffElement>;
+
+/** The `<vg-human-handoff>` element, for a ref: `useRef<VgHumanHandoffElement>(null)`. It has no methods of its own. */
+export type VgHumanHandoffElement = HTMLElement;
 
 const spec = {
   tag: "vg-human-handoff",

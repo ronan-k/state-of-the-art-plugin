@@ -133,6 +133,7 @@
   "client/_styles.js",
   "client/waiting.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js",
   "presence/_poses.js",
   "presence/_util.js",

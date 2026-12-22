@@ -33,7 +33,16 @@ export interface VgAgentBadgeOwn {
   /** Event `vg-badge-toggle`. */
   onToggle?: VgEventHandler<{ open: boolean }>;
 }
-export type VgAgentBadgeProps = VgHostProps<VgAgentBadgeOwn>;
+export type VgAgentBadgeProps = VgHostProps<VgAgentBadgeOwn, VgAgentBadgeElement>;
+
+/** The `<vg-agent-badge>` element, for a ref: `useRef<VgAgentBadgeElement>(null)`. Its methods exist once the element is defined. */
+export interface VgAgentBadgeElement extends HTMLElement {
+  toggle(): void;
+  /** Open the details popover. */
+  show(): void;
+  /** Close it; focus returns to the button that opened it. */
+  close(): void;
+}
 
 const spec = {
   tag: "vg-agent-badge",

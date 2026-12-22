@@ -10,7 +10,10 @@ export interface VgSwapOwn {
   /** "slide" (default): the new state rises in as the old one leaves upward. "fade": opacity only. */
   effect?: "slide" | "fade";
 }
-export type VgSwapProps = VgHostProps<VgSwapOwn>;
+export type VgSwapProps = VgHostProps<VgSwapOwn, VgSwapElement>;
+
+/** The `<vg-swap>` element, for a ref: `useRef<VgSwapElement>(null)`. It has no methods of its own. */
+export type VgSwapElement = HTMLElement;
 
 const spec = {
   tag: "vg-swap",

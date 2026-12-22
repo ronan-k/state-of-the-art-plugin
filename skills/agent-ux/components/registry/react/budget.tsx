@@ -31,7 +31,10 @@ export interface VgBudgetOwn {
   /** Event `vg-run-stop`. Cancelable: preventDefault() refuses it. */
   onRunStop?: VgEventHandler<{ reason: "budget" }>;
 }
-export type VgBudgetProps = VgHostProps<VgBudgetOwn>;
+export type VgBudgetProps = VgHostProps<VgBudgetOwn, VgBudgetElement>;
+
+/** The `<vg-budget>` element, for a ref: `useRef<VgBudgetElement>(null)`. It has no methods of its own. */
+export type VgBudgetElement = HTMLElement;
 
 const spec = {
   tag: "vg-budget",

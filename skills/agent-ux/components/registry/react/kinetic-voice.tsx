@@ -11,9 +11,15 @@ export interface VgKineticVoiceOwn {
   /** relaxed (default), hurried, letdown, annoyed: the sentence, the reply, the voice and the motion follow. */
   mood?: "relaxed" | "hurried" | "letdown" | "annoyed";
   /** A use case from cases.js other than the refund. */
-  usecase?: "reorder" | "party" | "pause" | "swap" | "fitting" | "engrave" | "clone" | "nightly" | "gift" | "tickets" | "train" | "table";
+  usecase?: "reorder" | "party" | "pause" | "swap" | "fitting" | "engrave" | "clone" | "nightly" | "gift" | "tickets" | "train" | "table" | "birthday" | "rebook" | "upgrade";
 }
-export type VgKineticVoiceProps = VgHostProps<VgKineticVoiceOwn>;
+export type VgKineticVoiceProps = VgHostProps<VgKineticVoiceOwn, VgKineticVoiceElement>;
+
+/** The `<vg-kinetic-voice>` element, for a ref: `useRef<VgKineticVoiceElement>(null)`. Its methods exist once the element is defined. */
+export interface VgKineticVoiceElement extends HTMLElement {
+  /** Back to the first word, then play. */
+  restart(): Promise<void>;
+}
 
 const spec = {
   tag: "vg-kinetic-voice",

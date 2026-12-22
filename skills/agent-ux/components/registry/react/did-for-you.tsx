@@ -30,7 +30,10 @@ export interface VgDidForYouOwn {
   /** Event `vg-undo`. Cancelable. */
   onUndo?: VgEventHandler<{ id: string; item: VgDidItem }>;
 }
-export type VgDidForYouProps = VgHostProps<VgDidForYouOwn>;
+export type VgDidForYouProps = VgHostProps<VgDidForYouOwn, VgDidForYouElement>;
+
+/** The `<vg-did-for-you>` element, for a ref: `useRef<VgDidForYouElement>(null)`. It has no methods of its own. */
+export type VgDidForYouElement = HTMLElement;
 
 const spec = {
   tag: "vg-did-for-you",

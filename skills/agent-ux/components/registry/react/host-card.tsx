@@ -41,7 +41,10 @@ export interface VgHostCardOwn {
   /** Event `vg-card-action`. */
   onAction?: VgEventHandler<{ id: string }>;
 }
-export type VgHostCardProps = VgHostProps<VgHostCardOwn>;
+export type VgHostCardProps = VgHostProps<VgHostCardOwn, VgHostCardElement>;
+
+/** The `<vg-host-card>` element, for a ref: `useRef<VgHostCardElement>(null)`. It has no methods of its own. */
+export type VgHostCardElement = HTMLElement;
 
 const spec = {
   tag: "vg-host-card",

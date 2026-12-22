@@ -131,6 +131,7 @@
   "client/_styles.js",
   "client/human-handoff.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

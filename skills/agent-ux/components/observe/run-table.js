@@ -51,7 +51,8 @@ export class VgRunTable extends VgObserveElement {
     .search { position: relative; flex: 1 1 200px; max-width: 320px; margin-left: auto; }
     .search svg { position: absolute; left: var(--vg-s-4); top: 50%; margin-top: -7px; color: var(--vg-fg-3); pointer-events: none; }
     .search .field { height: var(--vg-control-h-sm); padding-left: calc(var(--vg-s-4) + 20px); font-size: var(--vg-text-xs); }
-    .scroll { max-height: var(--vg-run-table-max-h, 440px); overflow: auto; }
+    /* Positioned, so the hidden status words of a narrow table (.st-l) scroll inside it instead of stretching the page */
+    .scroll { position: relative; max-height: var(--vg-run-table-max-h, 440px); overflow: auto; }
     table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--vg-text-sm); font-variant-numeric: tabular-nums; table-layout: auto; }
     th { position: sticky; top: 0; z-index: 1; background: var(--vg-surface); text-align: left; padding: 0; border-bottom: var(--vg-border-w, 1px) solid var(--vg-line-strong); white-space: nowrap; }
     th button { display: inline-flex; align-items: center; gap: var(--vg-s-2); width: 100%; min-height: 30px; padding: 0 var(--vg-s-4); border: 0; background: none; cursor: pointer; font-size: var(--vg-text-2xs); font-weight: var(--vg-caps-weight, 600); letter-spacing: var(--vg-tracking-caps); text-transform: var(--vg-caps-transform, uppercase); color: var(--vg-fg-3); }

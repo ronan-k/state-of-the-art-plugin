@@ -41,7 +41,17 @@ export interface VgEmailDraftOwn {
   /** Event `vg-email-send`. Cancelable: preventDefault() refuses it. Nothing is sent; the row then reads "Send requested… waits for approval". */
   onSend?: VgEventHandler<{ to: string[]; cc: string[]; subject: string; body: string; attachments: Array<{ name: string; size?: number; href?: string }> } & { from: string; edited: string[]; recipients: string[]; summary: string; tier: "costly"; retry: boolean }>;
 }
-export type VgEmailDraftProps = VgHostProps<VgEmailDraftOwn>;
+export type VgEmailDraftProps = VgHostProps<VgEmailDraftOwn, VgEmailDraftElement>;
+
+/** The `<vg-email-draft>` element, for a ref: `useRef<VgEmailDraftElement>(null)`. Its methods exist once the element is defined. */
+export interface VgEmailDraftElement extends HTMLElement {
+  /** Drop the person's changes and go back to the agent's draft. */
+  reset(): void;
+  /** Change a field as the person would: edit('subject', 'Refund for your kettle'). Marks it "edited by you". */
+  edit(field: "to" | "cc" | "subject" | "body", value: string | string[]): void;
+  /** Replace the message text from outside (an inline "Shorten" the user accepted, for example). Counts as the user's edit. */
+  setBody(text: string): void;
+}
 
 const spec = {
   tag: "vg-email-draft",
