@@ -3,7 +3,7 @@ name: agent-ux
 description: "Use whenever you design or build the screen of a product where an AI agent acts for the user (copilot panel, agent console, chat with tool calls, background agent, a card inside another assistant): what to show before it acts (plan, autonomy level, approvals), while it works (steps, tool calls, stop and pause, streaming that stays stable), and after (receipts, undo, evidence, escalation), which trust signals to measure, plus which ready-made components and generative-UI protocols to build it from. Use it when someone asks for \"a chat UI for our agent\", \"show what the agent is doing\", \"human approval\", \"agent activity log\" or says users don't trust the agent. Not for choosing the agent's architecture or where checkpoints go in the workflow (agent-patterns), general loading, empty and error states (ui-states-feedback), animation timing (ui-motion) nor the visual identity (anti-slop-ui)."
 ---
 
-Version 0.2 · Updated 2026-12-08 · Status: to verify · Next review: 2027-01-07
+Version 0.3 · Updated 2026-12-22 · Status: to verify · Next review: 2027-01-07
 
 # Agent UX: the control surface, not the chat box
 
@@ -30,6 +30,7 @@ If every tool is in the first row (the agent only reads and answers), a good cha
 - **Plan preview**: the steps in plain words, with three exits: go, edit, or do it myself. Show the real targets ("email 3 people: A, B, C"), not a summary of intent.
 - **Autonomy level** per kind of task, not one global switch: watch only, propose, act after approval, act alone on tasks approved before. New workflows start low; the user raises it as trust builds. Show the current level wherever the agent works.
 - **Scope**: say what the agent can and cannot reach (accounts, tools, data) before the first run, and let the user see and edit what it remembers.
+- **The product checks the proposal, not only the person**: before a costly action is offered for approval, code outside the agent compares its target and amount with the records the request came from (the ticket, the order, the invoice), shows that comparison beside the plan, and blocks approval on a mismatch until a person picks the right target. The agent's own account of why it chose a target is not a check.
 - **An approval is enforced by the server, not by the button** (same reason as the checks that live inside the tool in `agent-patterns`: a control the client can skip is not a control). The tool call waits on the server until an approval arrives that the client can't forge; a modified page must not be able to skip it. An approval offers approve, edit (the user's corrected arguments replace the agent's) and cancel, and expires if left unanswered.
 
 ## 3. While it works
