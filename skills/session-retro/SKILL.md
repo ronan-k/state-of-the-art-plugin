@@ -3,7 +3,7 @@ name: session-retro
 description: "Use when an agent session went worse than it should (repeated work, ignored instructions or plans, wrong turns, too many tokens, a skill that did not trigger, the same correction given twice, \"why did that take so long?\"), or periodically on recent sessions: reconstruct what happened from the transcript and the repo, find the causes in the environment (instructions, skills, tools, repo structure, missing checks), and change those so it does not recur. Not for one bug's root cause (debug), recording one lesson (capture-learning) nor judging a document (challenge-audit)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Session retro: fix the environment, not the agent
 

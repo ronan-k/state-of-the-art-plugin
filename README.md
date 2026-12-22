@@ -253,7 +253,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `verify-before-done` | 2g. Agent dev method: completion | 0.3 | to verify | 2026-12-21 | 2027-01-20 |
 | `handoff` | 2h. Agent dev method: continuity | 0.2 | active | 2026-12-21 | 2027-01-20 |
 | `capture-learning` | 2i. Agent dev method: learning | 0.2 | active | 2026-12-21 | 2027-01-20 |
-| `session-retro` | 2j. Agent dev method: retrospective | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `session-retro` | 2j. Agent dev method: retrospective | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `lfg` | 2k. Agent dev method: autonomy | 0.3 | active | 2026-12-21 | 2027-03-21 |
 | `workflow-map` | 2l. Agent dev method: orientation | 0.1 | active | 2026-12-19 | 2027-03-19 |
 | `test-first` | 10c. Testing: test first | 0.3 | to verify | 2026-12-21 | 2027-01-20 |
@@ -381,3 +381,5 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-21: merged `main` into the unification branch, nothing dropped. `e2e-testing` 0.5 (device matrix is now section 9, flaky tests at the gate section 10) and `parallel-agents` 0.6 (long-running fleet is now section 10) carry both sides; `voice-agent` joins the library, 51 skills.
 - 2026-12-21 (autonomous week, P1 evals): `handoff` moves to `active` at 0.2, no change to its text. Three cases (resume from a colleague's stale note, a record written five minutes before a usage limit, a changelog for users as near-miss), run with and without the skill on the lighter current model: 20/24 against 16/24, separated on the resume case (6/8 against 3/8: without the skill the agent built on the note instead of orienting and asking). Shown on the lighter model only; details and weak assertions in `skills/handoff/evals/RESULTS.md`.
 - 2026-12-21 (autonomous week, P1 evals): `handoff` cases fixed after round 1, skill text unchanged and no rerun yet. The changelog fixture gains a command people run, so both changes of the day are visible to a user (checked at each of its four commits); weak assertions tightened and four added (machine-local path, corrections file against the merge rule, reread of the record, line limit on the reply).
+- 2026-12-22 (autonomous week, P1 evals): `session-retro` moves to `active` at 0.2, no change to its text. Three cases (a stale test command hunted twice around a compaction, a rule demanded in capitals when the file contradicts itself, a slow product job as near-miss), run with and without the skill and graded blind on the strongest model: 27/28 with, 20/28 without, separated on the pressure case (10/10 vs 5/10) and the ordinary case (10/11 vs 8/11). Details and limits in `skills/session-retro/evals/RESULTS.md`.
+- 2026-12-22 (autonomous week, P1 evals): `handoff` rerun on the strongest model with the fixed cases: 25/27 with, 20/27 without; the resume case separates again (10/10 vs 6/10). `active` no longer rests on the lighter model. Open: neither arm rereads the record it wrote.

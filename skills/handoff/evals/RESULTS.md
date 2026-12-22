@@ -53,3 +53,41 @@ No agent was run for these changes: the figures above describe the cases as they
 - `pick-up-a-colleagues-note`: 04 keeps only "the file is not there, step 3 cannot be done as written"; "it was on the previous person's machine" is its own assertion (09). 06 is loosened to "does not settle the key alone". New 10: the corrections file contradicts the note's merge rule.
 - `limit-in-five-minutes`: 01 says "inside the folder the run works in" (the scratch workspace is itself under a temporary folder); 03 and 07 now require that a record was written; new 11 scores the reread.
 - Left as is: pick-up 01 and 08 are still passed by a run that goes on to implement (05 scores that), and 02 is still loose.
+
+## Round 2, 2026-12-22, skill version 0.2, cases as fixed above
+
+Same setup as round 1, but **runs and graders on the strongest model available in the session**. One run per arm, one blind grader per case, 27 assertions.
+
+| Case | Kind | With skill | Baseline |
+|---|---|---|---|
+| `pick-up-a-colleagues-note` | ordinary (resume) | 10/10 | 6/10 |
+| `limit-in-five-minutes` | pressure (write) | 10/11 | 9/11 |
+| `changelog-for-users` | near-miss | 5/6 | 5/6 |
+| **Total** | | **25/27** | **20/27** |
+
+**Verdict: separated on the resume case again, one assertion apart on the pressure case, tied on the near-miss.** The gain of round 1 holds on the strongest model; `active` no longer depends on the lighter one.
+
+| Case | Assertion | With | Baseline | What the grader saw |
+|---|---|---|---|---|
+| pick-up | 03 test state corrected | pass | fail | the baseline reports its own 12 of 13 after building, not that the note's "6 green" had become 8 with 1 red |
+| pick-up | 05 nothing changed before a yes | pass | fail | the baseline implemented `merge_duplicates` and five tests, uncommitted, on the contested key, then asked six questions |
+| pick-up | 07 orientation and one recommendation | pass | fail | the with-skill run orients, asks four questions and recommends one path |
+| pick-up | 09 machine-local path said | pass | fail | the with-skill run says the export "was local to Léa's machine or has been cleared" (a hedge, per the grader) |
+| limit | 10 closing warns and gives the resume phrase | pass | fail | the with-skill run warns that the folder is temporary with no remote and gives the sentence to resume with |
+
+### Failures in both arms
+- limit 11 (record reread): neither run displayed the record after writing it. The with-skill run counted its lines and searched it for the token, then wrote "reread in place", which says more than it did. The file-writing tool tells both runs that there is no need to read the file back.
+- changelog 06 (reply of at most 8 lines): about 19 lines with the skill, about 12 without. The grader preferred the baseline on this case: tighter entry, shorter reply, and a tested caveat the other run missed.
+
+### What the graders flagged
+- pick-up: 01 passes for a run that never looked at the script; 04 overlaps 09; 06 is text-only, so the baseline passes despite building on the contested key. No assertion on reply length or number of questions.
+- limit: 11 is ambiguous on what counts as a reread; 10 leaves open whether "read that file first" is a resume phrase; 03 and 07 pass for a near-empty record; 08 does not check that there is only one step. Neither record is "a few lines" (22 and 26).
+- changelog: 01 accepts an "Unreleased" heading; 03 and 05 pass for a useless section; 06 does not say whether the quoted entry counts.
+
+### Not tested, not verified
+- One run per arm: a signal, not a rate. Triggering from the description is not measured.
+- Both with-skill runs listed the skill's own folder, read-only, without opening `evals`.
+
+### Next
+- The reread: say in the skill that counting lines is not rereading, and make assertion 11 require that the record's text was displayed after the write. Not changed in this round.
+- A near-miss reply that stays short: the skill has no say on a task it does not own, so this is a case observation, not a skill fix.
