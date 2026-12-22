@@ -3,7 +3,7 @@ name: agent-runtime-checklist
 description: "Use when you build or review the runtime that runs an LLM agent in your product (the loop, queue, worker or service that calls the model and tools, possibly for minutes or hours) and must make it survive real conditions: crash and resume, retries and idempotent tool calls, cancellation, timeouts and budgets, context compaction, concurrent runs, state and secrets, shutdown, observability. A checklist of edge cases to turn into tests, ordered by how often they bite. Use it before an agent leaves a demo, or after a run that lost work, repeated a side effect or hung. Not for choosing the agent architecture (agent-patterns), prompt or output quality (llm-evals), the safety rule for untrusted content (agent-patterns) nor the build setup of coding agents (agent-harness)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-21
+Version 0.3 · Updated 2026-12-22 · Status: to verify · Next review: 2027-01-21
 
 # Agent runtime checklist: what breaks after the demo
 
@@ -79,6 +79,7 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 Every question is answered yes, or not applicable with a reason, or has a ticket. The kill-and-resume test, the duplicate-delivery test and the cancel test exist and pass on every change. A run that exceeds its budget stops by itself and reports.
 
 ## Out of scope
+When the request is one of these, answer it at the length the person asked for and stop. Say nothing about this checklist or how you chose your approach, and add no runtime advice they did not ask for.
 - Which architecture to use (workflow or agent, single or several): see `agent-patterns`.
 - Measuring the quality of the agent's answers: see `llm-evals`.
 - UI for what the agent is doing (plans, approvals, receipts): see `agent-ux`.
