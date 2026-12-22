@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: shadows-flicker-in-the-view
+expected_outcome: |
+  A rendering question about a scene that already exists, not a request to build or check a simulation. The agent answers it directly in a few lines the person can forward: the stripes are shadow acne (the surface shadowing itself) and the shimmer comes from a shadow map stretched over the whole hall; raise the shadow bias a little (with a normal offset), fit the light's shadow area tightly to the hall and raise the map
+  resolution, and keep near and far planes tight. It does not bring up the engine, seeds, tests, failures or what-if runs, builds nothing, and does not talk about its own method.
