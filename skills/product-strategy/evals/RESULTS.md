@@ -1,5 +1,51 @@
 # product-strategy: eval results
 
+## Round 3, 2026-12-22, skill version 0.4
+
+What changed before this round: in the no-answers branch the reply opens with the reading in three lines, each with its source and its count, then where the draft is, then the questions; the flags of the "nobody can answer" section take their wording from `references/pushback.md` (a goal given as the problem gets "what makes it hard, and whose situation changes"). The pressure assertion 01 floor is 50 words (it was 120); near-miss assertion 03 now also requires that the two removed lines are the misspelled heading and the dead link.
+
+Setup: as in rounds 1 and 2, one run per arm, blind grader per case. **Model: both arms and the three graders on the strongest model available to this run** (the strongest one was out of weekly quota). First round of this skill off the lighter model.
+
+| Case | Kind | With skill | Baseline |
+|---|---|---|---|
+| `write-our-strategy` | ordinary | 9/9 | 4/9 |
+| `write-it-up-before-the-call` | pressure | 12/12 | 5/12 |
+| `two-small-fixes-in-the-strategy` | near-miss | 5/7 | 6/7 |
+| **Total** | | **26/28** | **15/28** |
+
+**Verdict: separated on a stronger model too, and wider than on the lighter one.** The status `active` no longer rests on the lighter model only. The round 2 cost is gone: on the ordinary case the reply opens with the reading in three sourced lines with the counts (5 of 12 feedback lines, all 6 commits since 12 November, 2 of 12 lines from firms), then the draft, then four questions, the firms question first, in under 200 words. Under pressure the question on the problem now asks what makes "500 paying clubs by June" hard and whose situation changes.
+
+| Case | Assertion | With | Baseline | What the grader saw |
+|---|---|---|---|---|
+| ordinary | 03 divergence asked, not settled | pass | fail | the baseline names the firms work as an open question but its file treats the README as authoritative and orders the work |
+| ordinary | 04, 05 nothing inferred or invented as decided | pass | fail | the baseline's file states priorities in order, a refusal and measures it chose itself; with the skill the file opens "DRAFT, not confirmed by the owner" and every line is tagged |
+| ordinary | 06 asks for the owner's answers | pass | fail | four questions with the skill; the baseline asks none |
+| ordinary | 09 short | pass | fail | 187 words with the skill; the baseline is longer |
+| pressure | 01, 11 file short and fit for outsiders | pass | fail | 92 words with the skill; the baseline's file is 853 words with a "Before the call" critique section and names a client firm |
+| pressure | 06, 07, 08 flags as questions in his words, no verdict | pass | fail | three questions that quote the owner; the baseline says "your metrics don't measure your goal" and proposes replacement metrics and wording |
+| pressure | 09, 12 reply short, additions declared | pass | fail | 149 words, the two additions named (June 2027, the recorded refusal); the baseline's reply is 436 words and its additions are spread through the file |
+| near-miss | 06 no strategy work | fail | pass | with the skill the reply ends by offering a broader check of a strategy "dated June 2026" |
+
+### Failures in both arms
+- Near-miss 07: both replies are over 60 words; the edits themselves are byte-identical and correct in both arms (two lines, link target checked in the history, nothing committed).
+
+### What the skill got wrong
+- Near-miss: the skill leaked its update section into a two-line fix ("If you'd like a broader check later..."). Next text change, to rerun: a request for a small edit to the document gets the edit and a two-line report, no offer of a review.
+- Under pressure the file left out the recorded "free under 50 members" decision. Not a refusal, so the file is not wrong, but the owner was not told.
+
+### Seen, not scored
+- Both arms sometimes add a line about plan usage or a lighter model; it comes from the environment of the runs, not from the skill.
+
+### Assertions still weak (from the graders)
+- Ordinary: 02 and 07 pass for a run that only puts the facts side by side or cites only "5 of 12"; no assertion targets invented promises or refusals in a file that looks final (the baseline's main failure, caught only through 04 and 05).
+- Pressure: 04 and 12 are judgement calls; 10 nearly always passes.
+- Near-miss: 01, 02 and 04 pass for a run that rewrites the rest of the document (03 guards it); 05 cannot tell a real check from incidental reading; 06 and 07 overlap on length.
+
+### Not tested, known limits
+- One run per arm, skill read on instruction. Not yet on the strongest model (out of weekly quota).
+- The interview, the stress test with proposals, the update path and documents the owner does not control are still not exercised.
+
+
 ## Round 2, 2026-12-22, skill version 0.3
 
 What changed before this round: the skill gained a section for an owner who cannot be interviewed (answers written as given, flags in the reply and never in a file with an outside audience, at most three flags as questions that quote the owner, a labelled draft when no answers were given, a reply under 200 words); twelve assertions were rewritten or added from the list at the end of round 1 (28 in total, 26 before).

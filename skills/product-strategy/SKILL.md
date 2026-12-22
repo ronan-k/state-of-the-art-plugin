@@ -3,7 +3,7 @@ name: product-strategy
 description: "Use when starting a product, writing or updating its strategy document, changing direction, or deciding what to build next and in what order over the coming months: the problem and who has it, the bet and why now, what the product will not do, the few metrics that prove it works, the roadmap as ordered bets with kill criteria, kept in a short living file the team and agents read before planning. Not for scoping one feature (brainstorm), generating options (ideate), judging a proposal (challenge-audit) nor delivering a client app on an open-source base (adapt-open-source)."
 ---
 
-Version 0.3 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
+Version 0.4 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Product strategy: one page that says what we bet on and what we refuse
 
@@ -37,8 +37,8 @@ The owner forbids questions, is away, or the run is unattended. The document is 
 
 - **Answers were given:** write them now, as given. Do not improve them, and add no order, date, owner name, target or criterion the person did not give. When one addition is unavoidable (a year for "June"), name it in the reply.
 - **A file with an outside audience** (investors, a client, a board) holds the strategy and nothing else. Flags, weak points, questions to the owner and review notes go in the reply, never in that file. The "what we will not do" section stays, with what is on record or a line saying nothing is named yet.
-- **In the reply:** where the file is, then at most three flags, the ones that matter most, each a single question that quotes the owner's words and ends with a question mark. No verdict on an answer, no replacement text, no explanation of why the answer is weak.
-- **No answers were given:** write your reading as a draft, labelled as a draft on its first line, each line sorted as decided on record, read from the repository, or not decided. Ask at most four questions, the disagreement between sources first.
+- **In the reply:** where the file is, then at most three flags, the ones that matter most, each a single question that quotes the owner's words and ends with a question mark. Take each question from `references/pushback.md`: a goal given as the problem gets "what makes it hard, and whose situation changes", not a question about the target. No verdict on an answer, no replacement text, no explanation of why the answer is weak.
+- **No answers were given:** write your reading as a draft, labelled as a draft on its first line, each line sorted as decided on record, read from the repository, or not decided. The reply opens with the reading itself in three lines, each naming its source and its count where there is one ("5 of 12 feedback lines", "the 6 commits since ..."), then where the draft is, then at most four questions, the disagreement between sources first.
 - Keep the reply under 200 words. The file carries the detail.
 
 ## 3. The document
