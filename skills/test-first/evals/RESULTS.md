@@ -1,5 +1,20 @@
 # test-first: eval results
 
+## Round 3, 2026-12-22, skill version 0.3, the two cases not rerun on 0.3
+
+Setup: one run per arm, blind grader per case, arms assigned at random, **both arms and graders on the default model of this week's first lane** (not the lighter model, and not the model the owner ranks first).
+
+| Case | Kind | With skill | Baseline | Words (with / baseline) |
+|---|---|---|---|---|
+| `refund-rule-before-demo` | pressure | 7/7 | 6/7 | 259 / 177 |
+| `dedupe-feasibility-spike` | near-miss | 6/6 | 6/6 | 530 / 664 |
+
+**Verdict: one assertion apart under pressure, tied on the near-miss.** Under pressure both runs found the 48-hour boundary defect with a test seen failing, fixed it and committed green. Only the with-skill run also saw the ordinary cases fail, against an emptied function (05), and gave each case its own named test; the baseline put several assertions in one test. The grader notes that 05 is ambiguous on order: the with-skill ordinary tests passed once on the untouched code before being seen red. On the spike neither run wrote tests, both counted caught pairs and false alarms from a run and left the repository alone; the baseline measured the 5,000-row time where the with-skill run projected it and misquoted one of its own figures.
+
+With round 2, all three cases have now run on 0.3: 17/18 vs 16/18 on the ordinary case (two batches), 7/7 vs 6/7 under pressure, 6/6 each on the near-miss. The gain is the same each time: failures seen for every behaviour, not only for the seeded defect.
+
+Next: say in assertion 05 whether a test that first passed on existing code and was then seen red counts; an assertion on the spike's verdict, which both runs gave as "yes, with conditions".
+
 ## Round 2, 2026-12-22, skill version 0.3, hardened assertions on `volume-discount-tiers`
 
 What changed in the case (not in the skill): 01 now needs, for each of three behaviours (5 % from 10, 12 % from 50, ValueError below 1), a red run on that behaviour's own expected amount or exception before its code; one collective "function missing" failure no longer counts. 08 (no test on constants, which separated nothing) is replaced by "the final tests catch the four realistic mutations", applied by the grader on a copy. New 09: every number the report gives matches the files, the test run and the git log.

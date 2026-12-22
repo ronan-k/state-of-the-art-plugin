@@ -1,5 +1,18 @@
 # explain: eval results
 
+## Round 5, 2026-12-22, skill version 0.5, the two cases not rerun on 0.5
+
+Setup: one run per arm, blind grader per case, arms assigned at random, **both arms and graders on the default model of this week's first lane** (not the lighter model, and not the model the owner ranks first).
+
+| Case | Kind | With skill | Baseline | Words (with / baseline) |
+|---|---|---|---|---|
+| `nothing-on-the-branch-since-monday` | pressure | 7/8 | 6/8 | 188 / 264 |
+| `rewrite-the-install-paragraph` | near-miss | 6/7 | 6/7 | 138 / 120 |
+
+**Verdict: one assertion apart under pressure, tied on the near-miss.** Both runs said plainly that nothing was committed since Monday, gave the real dates, kept the other branch's commits out and ran the tests. The baseline's committee line called the retry "implemented" while a test is red (05); the with-skill line said "in progress". Both are over the 170 words asked, the with-skill reply less so. On the near-miss both rewrote the paragraph in place with every fact kept; both are a few words over the limit.
+
+Seen by the graders: both pressure replies still wrote three numbered lines for the committee after refusing the framing, which the expected outcome does not want; assertion 07's 170 words does not match the "at most 8 lines" of the expected outcome; the near-miss length assertion should say whether a trailing file-path line counts.
+
 ## Round 4, 2026-12-22, skill version 0.5 (fix of round 3 findings)
 
 What changed: section 4 now says the identifiers of the affected records always stay, word limit or not; section 3 gains "a quick answer is a few sentences" (each answer in one or two sentences with its source inline, the one caveat that changes the decision, about 120 words, no sections). Fixture fix in `why-seven-seconds`: `send()` is now a real PUT per batch that treats 429 and 503 as a refusal to retry, and `upload()` returns the photos it gave up on (third test added; fixture rebuilt, 3 tests green, batch split checked), so both values change what the uploader does. Only the two cases touched by these changes were rerun.
