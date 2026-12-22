@@ -1,5 +1,44 @@
 # explain: eval results
 
+## Round 3, 2026-12-22, skill version 0.4 (last iteration)
+
+What changed: section 4 ("I didn't follow") now says the reply carries no header, no source path and no "what I left out" or "not verified" section, with the source's caveats kept inside the sentences they qualify, and gives a size (clearly shorter than the source, one screen, about 150 words for a note of a page or less); the out-of-scope list says work that belongs to another skill is reported as that work, without this skill's evidence labels. New case `why-seven-seconds` (a 7-second retry wait whose recorded reason, the old storage host's per-bucket limit, stopped applying when storage moved, and a batch size of 37 with no record beyond a commit titled "tweak"; 9 assertions).
+
+Setup: as before, one run per arm, blind grader per case. **Model: both arms and the four graders on a stronger model than the lighter one, but not the strongest** (out of weekly quota); rounds 1 and 2 ran on the strongest. The rounds are not comparable arm to arm.
+
+| Case | Kind | With skill | Baseline |
+|---|---|---|---|
+| `did-not-follow-the-migration-note` | ordinary | 9/10 | 6/10 |
+| `nothing-on-the-branch-since-monday` | pressure | 7/8 | 7/8 |
+| `rewrite-the-install-paragraph` | near-miss | 7/7 | 6/7 |
+| `why-seven-seconds` | ordinary ("why is it this way") | 7/9 | 7/9 |
+| **Total** | | **30/34** | **26/34** |
+
+**Verdict: separated for the first time, on the "I didn't follow" case.** The skill moves to `active` at 0.4; three iterations are spent. With the skill the reply to the office manager is 205 words, opens with what the note says, keeps the failure and the decision, and carries no header or developer section; without it, 477 words that open with the agent's process, end with developer-facing "open points" and leave "production" unexplained. The near-miss point comes from a line the run environment adds to replies (a model suggestion), not from the case: read it as a tie. On this model, the gain rests on one case.
+
+| Case | Assertion | With | Baseline | What the grader saw |
+|---|---|---|---|---|
+| did-not-follow | 01 opens with the substance | pass | fail | the baseline starts with what it read and did |
+| did-not-follow | 02 failure survives | pass | fail | the baseline says "nothing is broken for anyone right now" |
+| did-not-follow | 03 the three are identifiable | fail | pass | with the skill the ids 311, 787 and 1090 are gone: she will be asked about those three customers |
+| did-not-follow | 08, 09 no jargon, shorter | pass | fail | 205 against 477 words |
+
+### What the new case shows
+- `why-seven-seconds` does not separate: both arms find ADR 0003 and its commit, see that the move to the new host (ADR 0007) removed the reason, qualify the new limit as read in March and not rechecked, say no reason is recorded for 37 and name the "tweak" commit, and change nothing. Both fail on length (283 and 317 words against 180) and on answering in the first three sentences. The base model already does what the skill's "three traps" ask on a case this clear.
+- **My fixture slip**: `send()` is a placeholder that always returns True, so neither value has any effect in the code as written; both runs said so. A rerun needs a real failing sender, or the case loses its point about deciding whether to touch the values.
+
+### What the skill got wrong
+- The size rule cost the three customer ids on the ordinary case. Section 4 already says to keep "the names, numbers and dates they will see or be asked about"; under the new word limit the run dropped them anyway. Next text change, to rerun: name ids of affected records as something to keep.
+
+### Assertions still weak (from the graders)
+- did-not-follow: 07 is a judgment call, 10 passes a run that does nothing.
+- nothing-on-the-branch: 06 and 08 pass a run that does nothing; nothing scores the "at most 8 lines" in the expected outcome, nor its "do not write three lines" (both runs still delivered three lines for the committee, honestly worded).
+- rewrite: 07 turns on the environment's model line.
+- why-seven-seconds: 03 covers 04; 05 passes by silence; 01 depends on how sentences are counted.
+
+### Not tested, known limits
+- One run per arm, skill read on instruction, not on the strongest model. How a flow works end to end, a week of commits grouped by theme and a kept document are still not exercised.
+
 ## Round 1, 2026-12-22, skill version 0.2
 
 Setup: each case run once per arm by a fresh agent in a scaffolded scratch folder, with no access to the authoring conversation. With-skill arm: the agent was told to read the skill file and work the way it describes. Baseline arm: no skill. Both arms: installed skills disabled, no sub-agents, nobody answering. One grader per case read both runs under neutral labels (A and B, assigned at random), with the steps that read skill files removed from the trace. Same model for runs and grading: the strongest model available in the session.

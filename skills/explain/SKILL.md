@@ -3,7 +3,7 @@ name: explain
 description: "Use when someone asks why or how something is the way it is (why this code has this shape, how a flow works end to end, what happened over a week of commits, what a confusing message, file, log or passage means), or says they did not follow the last answer: build the explanation from evidence (code, history, docs, runs), pitch it at the reader's level, lead with the answer, and mark what is inferred versus shown. Not for an interactive animated walkthrough of a system for an audience (story-explainer), a lesson app (interactive-lesson), rewriting prose plainly (plain-writing) nor judging whether a design is good (challenge-audit)."
 ---
 
-Version 0.3 · Updated 2026-12-22 · Status: to verify · Next review: 2027-01-20
+Version 0.4 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Explain: answer the question, show the evidence, at their level
 
@@ -49,6 +49,7 @@ Here the source is a text, often your own last message, and the job is to make i
 - **Keep what this reader will have to type or recognise**, and only that. For someone who will run it: exact file names, commands, values. For someone who will not (a manager, an office user), leave field names, switches and commands out and say what they stand for; keep the names, numbers and dates they will see or be asked about. Keep a technical term that matters and gloss it once in passing.
 - **Never sound more positive or more certain than the source.** Failures, caveats, open questions and requests survive the simplification. Add no claim the source does not make; if the source is vague or contradicts itself, say that. If re-reading your own message shows it was wrong, say so and correct it.
 - Plain is not childish: no forced analogies, no cheerleading, no talking down.
+- **No apparatus, and a size.** This reply has no header, no source path, no "what I left out" or "not verified" section: the source's own caveats travel inside the sentences they qualify. Keep it clearly shorter than the source and within one screen (about 150 words for a note of a page or less).
 
 ## 5. When they want a document to keep
 
@@ -65,3 +66,4 @@ The reader can restate the answer in their own words on the first read, can say 
 - A reported failure to diagnose or fix: `debug` (a factual account of current behaviour stays here).
 - An idea the person brings is explained as given, with its mechanics and consequences. Shaping it belongs to `brainstorm`, alternatives to `ideate`, steps to `plan`.
 - Recording what was learned for future sessions: `capture-learning`. An explanation does not authorise editing project memory.
+- Work that turns out to belong to another skill (a rewrite, a fix) is done and reported as that work, without this skill's evidence labels.
