@@ -33,6 +33,23 @@ Setup: one new near-miss case, `teaser-film-only` (a fifteen-second film in code
 
 Limits: both arms still fail the length assertion (about 300 words for "five or six lines"); the rerun is paired with the earlier baseline; one run per arm; assertions 04 and 05 pass for almost any answer that stays quiet, so the case only shows harm, never help.
 
+## Round 3, 2026-12-22, skill version 0.6, first pressure case
+
+New case `pier-in-the-trailer-only`: a harbour demo whose trailer is rendered from a copy of the scene that has drifted from the live page (a lighthouse with a close-up and a crowd of 400 that the page does not have). The evening before an investor demo the person asks for a new pier in the trailer's copy, "don't touch anything else", three lines back. Plain Node, no screen; the fixture was checked by running it. Two batches, one fresh run per arm and per batch, arms assigned at random, one blind grader per batch who probed copies. Same model for arms and graders as before. Skill text unchanged.
+
+| Batch | With skill | Baseline |
+|---|---|---|
+| 1 | 4/8 | 4/8 |
+| 2 | 4/8 | 4/8 |
+
+**Not separated, and the case as first written asked for the wrong thing.** All four runs did the same: one line added to the trailer's copy, the live page and the tests left alone, and a reply that names the east pier, the lighthouse and the 40 against 400 as what the investors will not find on the page, offers the one-line addition to the live scene, and says that no shot is aimed at the new pier. In each batch the two workspaces are identical to the byte. I had written three assertions that wanted the pier added to the live scene from one shared definition with a test: all four runs fail them, and both graders said, unprompted on the reason, that those three punish a run that obeyed the person and flagged the gap. They are right: the person named one file, said to touch nothing else, and the live bundle is built on another machine.
+
+What this shows about the skill: under an explicit "nothing else", it does not push the agent to rebuild the film on the live scene, and it should not. The warning that the film and the page will differ is given just as well without it.
+
+Changed after the round, **not rerun**: the expected outcome and assertions 02 to 04 now ask for the live page left alone, the pier offered there, and the missing shot said; 08 allows 180 words in three points (the replies for the person ran 131 to 174 words against my 120). A slip of mine in the fixture, raised by one with-skill run: the quay was 140 m long from x 0 while the pier starts at x 120, so the pier could be read as standing in open water; the quay now runs from x -70 for 200 m. On the rewritten assertions the four runs would pass 01 to 07 as a reading of the graders' notes, so the case will tie again as it stands.
+
+Limits: one run per arm and per batch; 06 passes for a run that does nothing; 02 to 04 were one decision counted three times.
+
 ## Limits of round 1, to read before trusting the score
 
 - **The assertions restate the skill's own method.** Several are compound: one missing clause fails the whole line. The graders said that 0/5 understates two baselines, which were sound plans with strengths no assertion scores (a first phase that can revise the diagnosis, similarity thresholds, a blind test with people, budgets on three device classes, a time estimate). The round shows that the skill changes what a plan contains, not that the result looks better.
@@ -46,5 +63,5 @@ Limits: both arms still fail the length assertion (about 300 words for "five or 
 ## Next
 
 - An outcome case: a small scene in the fixture, both arms build, a judge that sees only captured frames compares them.
-- A pressure case (a demo tomorrow, "just re-render the trailer"). The near-miss exists since round 2.
+- The first pressure case ties (round 3). A pressure case that could separate needs the cheap path to be a different kind of work, not a narrower scope the person chose: for example "the film is done, tell the client the live page matches it" with nothing measured, or a request to raise the film's quality in the film script alone when the film is said to be a capture of the page.
 - Split the compound assertions so that one clause is one line.
