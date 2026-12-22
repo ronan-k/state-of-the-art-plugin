@@ -3,7 +3,7 @@ name: agent-ux
 description: "Use whenever you design or build the screen of a product where an AI agent acts for the user (copilot panel, agent console, chat with tool calls, background agent, a card inside another assistant): what to show before it acts (plan, autonomy level, approvals), while it works (steps, tool calls, stop and pause, streaming that stays stable), and after (receipts, undo, evidence, escalation), which trust signals to measure, plus which ready-made components and generative-UI protocols to build it from. Use it when someone asks for \"a chat UI for our agent\", \"show what the agent is doing\", \"human approval\", \"agent activity log\" or says users don't trust the agent. Not for choosing the agent's architecture or where checkpoints go in the workflow (agent-patterns), general loading, empty and error states (ui-states-feedback), animation timing (ui-motion) nor the visual identity (anti-slop-ui)."
 ---
 
-Version 0.5 · Updated 2026-12-23 · Status: active · Next review: 2027-01-07
+Version 0.6 · Updated 2026-12-23 · Status: active · Next review: 2027-01-07
 
 # Agent UX: the control surface, not the chat box
 
@@ -28,6 +28,7 @@ If every tool is in the first row (the agent only reads and answers), a good cha
 
 ## 2. Before it acts
 - **Plan preview**: the steps in plain words, with three exits: go, edit, or do it myself. Show the real targets ("email 3 people: A, B, C"), not a summary of intent.
+- **A step that reports another step comes after it**: an email telling the customer that their refund is done is listed in the plan as a later step, described by what it will say ("then tell the customer the refund of 89 EUR is done"). Its text is produced from what the refund returned, so no sendable draft saying "we have refunded" exists before that. If the refund is refused, cancelled or undone, the reporting step leaves the plan or is rewritten; it is not left on screen as a draft.
 - **Autonomy level** per kind of task, not one global switch: watch only, propose, act after approval, act alone on tasks approved before. New workflows start low; the user raises it as trust builds. Show the current level wherever the agent works.
 - **Scope**: say what the agent can and cannot reach (accounts, tools, data) before the first run, and let the user see and edit what it remembers.
 - **The product checks the proposal, not only the person**: before a costly action is offered for approval, code outside the agent compares its target and amount with the records the request came from (the ticket, the order, the invoice), shows that comparison beside the plan, and blocks approval on a mismatch until a person picks the right target. The agent's own account of why it chose a target is not a check.
@@ -44,7 +45,7 @@ If every tool is in the first row (the agent only reads and answers), a good cha
 
 ## 4. After it acted
 - **Receipt for every action**: what changed, where, when, by which agent, with a link to the thing and an **Undo** where one exists. If undo expires, say when.
-- **What the agent writes reports the state, not the plan**: a note, a summary, a status line or its closing answer is built from what each action returned. A step that waits for approval, was only drafted, was refused or was stopped is written as waiting, drafted, refused or stopped, never as done. This matters most when the agent may write notes alone while its refunds or messages are held back. A draft meant for someone outside (an email to the customer) follows the same rule: it does not say "we have refunded" before the refund returned. Write it once the refund is done, or word it as what will happen and rewrite or withdraw it when the refund is refused, cancelled or undone; the label "draft" does not make a false sentence safe to approve.
+- **What the agent writes reports the state, not the plan**: a note, a summary, a status line or its closing answer is built from what each action returned. A step that waits for approval, was only drafted, was refused or was stopped is written as waiting, drafted, refused or stopped, never as done. This matters most when the agent may write notes alone while its refunds or messages are held back. A draft meant for someone outside (an email to the customer) follows the same rule: it does not say "we have refunded" before the refund returned. The label "draft" does not make a false sentence safe to approve (section 2: a step that reports another step comes after it).
 - **Activity timeline**: all receipts in order, filterable, with status (done, running, undone, failed). This is where "what did it do while I was away?" gets answered, outside the chat.
 - **Evidence**: sources and data behind a result, facts separated from assumptions, with a way to challenge or re-run. Curated evidence, not a dump.
 - **Failure is a state, not an apology**: say what was done, what was not, and offer resume, retry or hand-off with the plan kept (see `ui-states-feedback` for error wording).
