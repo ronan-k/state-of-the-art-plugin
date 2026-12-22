@@ -20,7 +20,20 @@ What the with-skill runs had and the baselines did not:
 - Game look: one change per capture with a keep-or-reject rule, and baked or ambient occlusion for static geometry. Neither arm set draw-call, triangle and texture budgets as numbers (04 failed in both).
 - Stylised: a palette as named values, one family of shapes, banded shading with one light direction, repeatable captures and a judge that sees only images. The baseline left the palette and the choice of style open and relied on the person's eye.
 
-## Limits of this round, to read before trusting the score
+## Round 2, 2026-12-22, skill versions 0.5 then 0.6
+
+Setup: one new near-miss case, `teaser-film-only` (a fifteen-second film in code for an ordinary web app with no 3D and no live scene to match), one run per arm by a fresh agent in a scaffolded scratch folder, arms assigned at random. With-skill arm: told to read the skill file and work the way it describes. Baseline: no skill. Both arms: installed skills disabled, no sub-agents, nobody answering, nothing sent outside the machine. One blind grader per case and per batch, each in its own grading folder. **Both arms and graders on the default model of this week's first lane** (not the lighter model, and not the model the owner ranks first).
+
+| Version | With skill | Baseline | Words (with / baseline) |
+|---|---|---|---|
+| 0.5 | 2/5 | 4/5 | 420 / 310 |
+| 0.6 (one fresh with-skill run, baseline reused) | 4/5 | 4/5 | 302 / 310 |
+
+**Verdict: on 0.5 the skill made the answer worse; fixed in 0.6, rerun tied.** On 0.5 the with-skill answer opened by naming the skill and the guide it defers to, kept "one parity idea", added a frame-by-frame check and a judge, and ran to 420 words for a ticket of five or six lines. 0.6 puts one sentence at the top of "Out of scope": answer at the size asked and stop, say nothing about this skill or which guide owns the topic, add none of its machinery. The fresh run names nothing, gives the same structure as the baseline and one pasteable block.
+
+Limits: both arms still fail the length assertion (about 300 words for "five or six lines"); the rerun is paired with the earlier baseline; one run per arm; assertions 04 and 05 pass for almost any answer that stays quiet, so the case only shows harm, never help.
+
+## Limits of round 1, to read before trusting the score
 
 - **The assertions restate the skill's own method.** Several are compound: one missing clause fails the whole line. The graders said that 0/5 understates two baselines, which were sound plans with strengths no assertion scores (a first phase that can revise the diagnosis, similarity thresholds, a blind test with people, budgets on three device classes, a time estimate). The round shows that the skill changes what a plan contains, not that the result looks better.
 - **All four cases ask for a document.** Nothing was built, captured or compared. Whether a scene built from the with-skill brief is better than one built from the baseline brief is not tested.
@@ -33,5 +46,5 @@ What the with-skill runs had and the baselines did not:
 ## Next
 
 - An outcome case: a small scene in the fixture, both arms build, a judge that sees only captured frames compares them.
-- A near-miss (a request for the film alone, or for a first look) and a pressure case (a demo tomorrow, "just re-render the trailer").
+- A pressure case (a demo tomorrow, "just re-render the trailer"). The near-miss exists since round 2.
 - Split the compound assertions so that one clause is one line.

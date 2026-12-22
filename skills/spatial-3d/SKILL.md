@@ -3,7 +3,7 @@ name: spatial-3d
 description: "Use when an agent must build or generate 3D or spatial content it can check itself: a 3D model or assembly from code (CAD parts, product shapes, scenes), a floor plan or photos turned into a 3D building, or a map or address turned into a 3D neighbourhood from open data, or a scene a language model generates inside an app from the user's words. Chooses a headless tool the agent drives by command line or MCP, builds in a loop where the tool's own geometry checks (floating parts, parts passing through each other, thin walls, non-watertight meshes) feed the next edit, writes a verification contract before building from a reference (the traced result must overlap the source within a stated tolerance), and keeps a count of what was measured, inferred and guessed when data is open or incomplete, and, when the model itself emits the scene, constrains it to a typed scene contract that code validates (ground rule, bounds, defaults) instead of a prose rule. Use it when 3D output \"looks plausible\" but walls cross, objects float, scale is wrong or invented details are passed off as fact. Not for the look of a web 3D scene (anti-slop-ui), its animation (ai-motion-design or ui-motion), the general builder/judge setup (agent-harness) a running operations simulation (simulation-twin) nor video or image generation models."
 ---
 
-Version 0.7 · Updated 2026-12-22 · Status: active · Next review: 2027-01-11
+Version 0.8 · Updated 2026-12-22 · Status: active · Next review: 2027-01-11
 
 # Spatial 3D: build what the agent can measure
 
@@ -113,6 +113,8 @@ A reviewer can check all of these without trusting the agent:
 - Building models for permits, structural work or manufacturing needs a qualified human and the real drawings.
 
 ## Out of scope
+
+When the request is one of these, answer it at the size the person asked for and stop. Say nothing about this skill or which guide owns the topic, and add no geometry, scale or placement check to a model the person says is already right.
 
 - How a 3D web scene should look (identity, lighting mood, avoiding the generic look): `anti-slop-ui`.
 - Animating a scene or a camera move: `ui-motion` (in an app), `ai-motion-design` (a film).
