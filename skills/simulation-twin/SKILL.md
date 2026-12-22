@@ -3,7 +3,7 @@ name: simulation-twin
 description: "Use when an agent must build a digital twin or operations simulator with a 3D or 2D view (warehouse with robots, factory, supply chain, delivery network, traffic, any \"simulate it, inject a failure, compare what-if\" app): a deterministic seeded simulation core that runs and is tested without a screen, one typed state contract shared by engine, renderer and AI copilot, injected failures as data, what-if runs on cloned engines against a same-seed baseline, a copilot grounded in the live state that can also raise attention flags and request typed, approval-gated actions in connected systems, and visual checks on fixed-seed screenshots. Use it when a simulation \"looks alive\" but nobody can say if its numbers are right, when robots clip through each other, or when the demo cannot be reproduced. Not for checking static 3D geometry (spatial-3d), the look of the scene (anti-slop-ui), its animation (ui-motion), or a lesson with one small solver (interactive-lesson)."
 ---
 
-Version 0.2 · Updated 2026-12-12 · Status: to verify · Next review: 2027-01-11
+Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-01-11
 
 # Simulation twin: the engine is the product, the 3D view is a window on it
 
