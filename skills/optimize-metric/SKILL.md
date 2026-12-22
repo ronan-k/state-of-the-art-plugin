@@ -3,7 +3,7 @@ name: optimize-metric
 description: "Use when a working system must get measurably better on a named metric (latency, throughput, memory, bundle size, cost per request, token spend, build or test time, an eval score, conversion) and the win must be proven rather than assumed: define the metric and the workload, measure a baseline with its noise, attribute where the cost goes, try one change at a time, keep only changes that beat the noise, and guard the other metrics. Not for something broken (debug), quality of LLM outputs as a discipline (llm-evals), database schema changes (database-migrations) nor front-end feel measured as a user (persona-testing)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Optimise a metric: measure, attribute, change one thing, keep winners
 
