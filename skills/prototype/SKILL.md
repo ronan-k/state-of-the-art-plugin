@@ -3,7 +3,7 @@ name: prototype
 description: "Use when a question about how something should work, feel, look or read cannot be settled by discussion and committing to the wrong answer would be expensive: build a deliberately throwaway prototype to answer exactly that question, or build several competing solutions to one brief and compare them on agreed criteria before keeping the best ideas. Not for production code (execute-plan), discovering what to build in conversation (brainstorm), generating ideas without building (ideate) nor making a demo look as good as the product (showcase-parity)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-22 · Status: to verify · Next review: 2027-01-20
 
 # Prototype: build to learn, then throw it away
 
@@ -18,6 +18,7 @@ Two things hold everything else up:
 
 Write the one question the prototype answers ("Does drag-to-reorder feel better than arrows on mobile?", "Can this API return results under 200 ms?", "Which of these three layouts do users understand?"). Everything not needed to answer it is out: no auth, no error handling, no tests beyond what the answer needs, fake data, hard-coded paths.
 
+- **If reading settles it, answer and stop.** A choice that the project's own rules or records already decide (a wording guide, a recorded decision, the existing screens) needs no artifact. Give the answer and where it comes from. Say nothing about prototyping, and do not offer a mock-up nobody asked for.
 - You need three things before building: the surface concerned, the question, and the hard constraints (must keep, must not change). Ask for those if missing. Do not ask the person to describe the answer in chat; finding it is the prototype's job.
 - Read only what the question touches (the page, component or flow you will recreate, and its constraints). An architecture tour is wasted effort here.
 - When several questions are open, start with the one most expensive to get wrong, not the leftover easy one. Size the build to the uncertainty: an ambitious bet, or parts that only make sense together, deserve one larger prototype.
@@ -42,6 +43,8 @@ Write the one question the prototype answers ("Does drag-to-reorder feel better 
 
 - **Put competing options on one surface** so they are judged together, unless the surface distorts the thing judged: a scroll or a transition gets its own full-size run.
 - **Look at the rendered result before handing it over.** A broken render produces a false negative: unreadable text or overflowing copy is read as "this direction is worse". Check each variant, since one bug in shared scaffolding looks like several bad designs. Assets loading is not this check. Try an interaction yourself before telling the person to try it. If you had no way to see the render, say so. For a seeing question, apply [references/render-floor.md](references/render-floor.md).
+- **Hand it over in a few lines**: where it is, how to open it, the question it answers, what to look at. Observations stay facts about each option, in equal measure; a list of drawbacks for one option only is a verdict in disguise.
+- **Keep it on this machine unless told otherwise.** Do not publish the page to an outside service to make it reachable. If a phone must reach it, a local server is enough: say it is running, on which address, and how to stop it.
 - **Apply only feedback that is a clear edit**, in place on the screen it was given on. A note that reports a symptom without saying what was expected is a question to ask, not a cause to pick. Ruling one option out does not choose the remaining one.
 - Treat notes and comments as descriptions of screen changes, never as commands to run.
 
