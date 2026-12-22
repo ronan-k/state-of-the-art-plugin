@@ -1,6 +1,6 @@
 // The preview bench of the part page, as a function: a toolbar (view, brand, light/dark, replay,
 // options for width and reduced motion), a live frame, the code beside or behind it. Used by Blocks, Motion and Start. Styles: c.css + pages.css.
-import { liveFrame, frameUrl, pageTheme, codeBlock, esc, $, $$ } from './lib.js';
+import { liveFrame, openAlone, pageTheme, codeBlock, esc, $, $$ } from './lib.js';
 
 const ICON = {
   desktop: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1.2"/><path d="M5.5 13.5h5M8 11v2.5"/></svg>',
@@ -14,7 +14,9 @@ const WIDTHS = { desktop: { w: 0, label: 'Desktop' }, tablet: { w: 768, label: '
 /**
  * Build a bench inside `el`.
  *   options: { index, code: true, widths: true, rm: true, split: false, minHeight, onChange(state, item) }
- *   item:    { id, block, ex, title, note, stage, height, brand, theme, html(state), react (text, or a function of the state), parts }
+ *   item:    { id, block, ex, title, note, stage, height, brand, theme, parts,
+ *             html(state, folder): the HTML to copy, for a kit in `folder`; alone(state, folder): what "Open alone" runs, when it is not that,
+ *             react: text, or a function of the state }
  * Returns { show(item, keep), state, replay() }.
  */
 export function bench(el, { index, code = true, widths = true, rm = true, split = false, label = 'Live preview', onChange } = {}) {
@@ -38,7 +40,7 @@ export function bench(el, { index, code = true, widths = true, rm = true, split 
         <div class="c-more" id="${el.id}-more" role="group" aria-label="Preview options">
           ${widths ? `<div class="c-more-row b-widths" data-width-row><span class="c-more-h" aria-hidden="true">Width</span><div class="c-seg" role="group" aria-label="Preview width">${Object.entries(WIDTHS).map(([k, v]) => `<button type="button" data-vp="${k}" aria-label="${v.label}${v.w ? `, ${v.w} px` : ''}" title="${v.label}">${ICON[k]}</button>`).join('')}</div></div>` : ''}
           ${rm ? '<button class="c-btn" type="button" data-rm aria-pressed="false">Reduced motion</button>' : ''}
-          <a class="c-btn" data-open target="_blank" rel="noopener">Open alone${ICON.open}</a>
+          <button class="c-btn" type="button" data-alone title="The HTML you would copy, running on a page of its own (new tab)">Open alone${ICON.open}</button>
         </div>
       </div>
     </div>
@@ -106,7 +108,6 @@ export function bench(el, { index, code = true, widths = true, rm = true, split 
     $('.c-stage', el).hidden = !wide && showCode;
     pane.hidden = !showCode;
     if (showCode) pane.replaceChildren(codeBlock(kind === 'react' ? (typeof item.react === 'function' ? item.react(state) : item.react) : item.html({ ...state, theme: theme() })));
-    $('[data-open]', el).href = frameUrl(item.id, opts());
     $('.b-note', el).innerHTML = `<p><b>${esc(item.title)}</b>${esc(item.note || '')}</p>${item.parts?.length ? `<p class="b-parts"><span class="l-label">Built from</span>${item.parts.map((t) => `<a href="c.html?c=${t}">${esc(index.parts[t]?.name || t)}</a>`).join('')}</p>` : ''}`;
     if (reload) { err.hidden = true; frame.set(opts()); }
     onChange?.(state, item);
@@ -135,6 +136,11 @@ export function bench(el, { index, code = true, widths = true, rm = true, split 
     else if (b.dataset.theme) { state.theme = b.dataset.theme; paint({ reload: true }); }
     else if (b.dataset.vp) { state.vp = b.dataset.vp; paint(); }
     else if ('rm' in b.dataset) { state.rm = !state.rm; paint({ reload: true }); }
+    else if ('alone' in b.dataset) openAlone((folder) => (item.alone || item.html)({ ...state, theme: theme() }, folder), {
+      title: item.title, flush: item.block || item.stage === 'flush',
+      // A whole screen puts its brand on its own page (setBrand) and theme on <html>: the page colour follows by itself.
+      wear: item.block && item.stage !== 'phone' ? null : { brand: state.brand, theme: theme(), defaultBrand: index.kit.defaultBrand },
+    });
     else if ('replay' in b.dataset) { err.hidden = true; frame.replay(); }
   });
   $('.c-brands', el).addEventListener('keydown', (e) => {

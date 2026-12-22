@@ -227,6 +227,10 @@
   {
    "label": "Refund desk",
    "block": "refund-desk"
+  },
+  {
+   "label": "Run review",
+   "block": "run-review"
   }
  ],
  "prev": "vg-activity",

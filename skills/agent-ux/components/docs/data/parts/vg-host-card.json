@@ -191,8 +191,8 @@
    },
    {
     "kind": "prose",
-    "topic": "keyboard",
-    "html": "<p>Slot: default, the card body. Events: <code>vg-card-action { id }</code>, <code>vg-card-violation { violations }</code>. Property <code>violations</code> (strings). A third action, a second text input, tabs or a scrolling region in the slot are recorded in <code>violations</code> and announced by the event; the card <strong>never writes to the console</strong> (it used to <code>console.warn</code>); set <code>dev</code> to see them in the card. Only the third action is actually removed. Actions are inert while <code>working</code> and hidden when <code>done</code>. The consequence and enforcement lines show only while an action is still on offer.</p>"
+    "topic": "notes",
+    "html": "<p>Slot: default, the card body. Events: <code>vg-card-action { id }</code>, <code>vg-card-violation { violations }</code>. Property <code>violations</code> (strings). A third action, a second text input, tabs or a scrolling region in the slot are recorded in <code>violations</code> and reported by the event; the card <strong>never writes to the console</strong> (it used to <code>console.warn</code>); set <code>dev</code> to see them in the card. Only the third action is actually removed. Actions are inert while <code>working</code> and hidden when <code>done</code>. The consequence and enforcement lines show only while an action is still on offer.</p>"
    },
    {
     "kind": "prose",

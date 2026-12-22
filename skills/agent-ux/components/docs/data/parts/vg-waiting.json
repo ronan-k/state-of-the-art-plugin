@@ -123,8 +123,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Method <code>play()</code>. No events.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Method <code>play()</code>. No events. Progress changes are announced politely.</p>"
+    "html": "<p>Accessibility: progress changes are announced politely.</p>"
    }
   ]
  },

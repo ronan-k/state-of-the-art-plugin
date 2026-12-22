@@ -415,6 +415,18 @@ test('station shapes do not read a radius token, so a brand cannot change them',
   for (const line of steps.split('\n')) if (/^\s*\.mark\b.*border-radius/.test(line)) assert.match(line, /border-radius: 50%/, line.trim());
 });
 
+test('a step’s label never shares its line with the tier in a narrow list', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../agent/steps.js', import.meta.url), 'utf8');
+  const at = (px) => src.match(new RegExp(`@container \\(max-width: ${px}px\\) \\{\\n([\\s\\S]*?)\\n    \\}`))?.[1] || '';
+  // Measured in Bonk and Segfault: beside a time and a tier chip the label had 32 px at 401 and was still cramped at 520.
+  assert.match(at(540), /\.lab \{ grid-column: 1 \/ 4; \}/);
+  assert.match(at(540), /\.tgl \.tier \{ grid-area: 2 \//);
+  assert.match(at(540), /\.dur \{ grid-area: 2 \//);
+  assert.match(at(400), /\.tgl \.tier \{ display: none; \}/);
+  assert.ok(src.indexOf('max-width: 540px') < src.indexOf('max-width: 400px'), 'the narrower rule comes last, or it loses');
+});
+
 test('a finished run never says "left" under a meter', () => {
   const m = meterState(41000, 300000);
   assert.equal(meterHint(m, '4 min 19 s', false).text, '13% used, 4 min 19 s left');

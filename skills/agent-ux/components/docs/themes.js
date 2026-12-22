@@ -42,6 +42,18 @@ const screen = stageFrame('The parts of the kit in the brand picked', worn(), PA
 });
 stage.append(screen);
 
+// Up to 900 px the brands sit under the screen (themes.css): there they come after it in the page too, so Tab follows the eye.
+// The picker moves, not the screen: a frame that is moved loads again.
+const narrow = matchMedia('(max-width: 900px)');
+function place() {
+  const held = document.activeElement;
+  const now = $('.th-now');
+  if (narrow.matches) stage.after(pick, now); else stage.before(pick, now);
+  if (held !== document.activeElement) held.focus({ preventScroll: true });
+}
+place();
+narrow.addEventListener('change', place);
+
 function play() {
   screen.contentWindow?.replay?.();
   sceneOf(scene)?.restart?.();

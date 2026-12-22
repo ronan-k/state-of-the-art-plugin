@@ -2,7 +2,7 @@
 // Names, mood profiles, sentences and replies are read from the kit's own modules, not typed again here.
 import { mountShell, loadPart, codeBlock, esc, $, $$ } from './lib.js';
 import { bench } from './bench.js';
-import { htmlSnippet, wearing } from './code.js';
+import { htmlSnippet, moodScript, wearing } from './code.js';
 import { CHOREO_NAMES } from '../kinetic/choreo.js';
 import { MOODS, moodWorld, readMood } from '../kinetic/moods.js';
 import { worldFor } from '../kinetic/worlds.js';
@@ -91,7 +91,7 @@ board.innerHTML = ORDER.map((id, i) => {
 }).join('');
 
 /** The scene as copied: in the brand and theme on show, by the same function as the part pages. */
-const sceneHtml = (id, s) => htmlSnippet(scene, scene.examples.find((e) => e.id === id), {}, { folder: index.kit.folder, wear: { brand: s.brand, theme: s.theme, defaultBrand: index.kit.defaultBrand } });
+const sceneHtml = (id, s, folder = index.kit.folder) => htmlSnippet(scene, scene.examples.find((e) => e.id === id), {}, { folder, wear: { brand: s.brand, theme: s.theme, defaultBrand: index.kit.defaultBrand } });
 const sceneReact = (s, mood = '') => {
   const w = wearing({ brand: s.brand, theme: s.theme, defaultBrand: index.kit.defaultBrand });
   const tag = `<VgKineticScene brand="${s.brand || index.kit.defaultBrand}"${mood ? ` mood="${mood}"` : ''} className="block w-full" />`;
@@ -102,7 +102,7 @@ const sceneItem = () => ({
   id: 'vg-kinetic-scene', block: false, ex: exOf('refund'), stage: 'flush', brand: page.brand,
   title: `${CHOREO_NAMES[page.brand]}, worn by ${brandOf(page.brand).name}`,
   note: `${CHOREO[page.brand].line} The scene loops by itself; Replay starts it again from the sentence, Reduced motion shows what a customer who asked for less motion gets.`,
-  html: (s) => sceneHtml(exOf('refund'), s),
+  html: (s, folder) => sceneHtml(exOf('refund'), s, folder),
   react: (s) => sceneReact(s),
 });
 
@@ -197,7 +197,7 @@ const moodItem = () => ({
   id: 'vg-kinetic-scene', block: false, ex: exOf(page.mood === 'relaxed' ? 'refund' : page.mood), stage: 'flush', brand: page.brand,
   title: `${MOODS[page.mood].label}: ${MOODS[page.mood].feel}`,
   note: page.mood === 'relaxed' ? 'The brand’s own sentence and its own tempo, unchanged.' : 'Same brand, same story. Compare the sentence, how long a word stays in the air, and how hard it lands.',
-  html: (s) => `${sceneHtml(exOf(page.mood === 'relaxed' ? 'refund' : page.mood), s)}\n\n<!-- Or read the mood from what the customer typed. readMood also says why: { id, cues } -->\n<script type="module">\n  import { readMood } from './${index.kit.folder}/kinetic/moods.js';\n  const setMood = (message) => {\n    const { id } = readMood(message);\n    document.querySelector('vg-kinetic-scene').mood = id === 'relaxed' ? '' : id;\n  };\n  // setMood('The Chili Puffs came squashed AGAIN. Refund me now.');\n</script>`,
+  html: (s, folder) => `${sceneHtml(exOf(page.mood === 'relaxed' ? 'refund' : page.mood), s, folder)}\n\n${moodScript(folder || index.kit.folder)}`,
   react: (s) => sceneReact(s, page.mood === 'relaxed' ? '' : page.mood),
 });
 function paintMoods() {

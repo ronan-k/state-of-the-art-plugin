@@ -112,7 +112,9 @@ Empty list shows a sentence, not a blank box.
 | `latest` | Object | | `{ text, by?, at? }`, the last update |
 | `note` | String | | A reassurance line at the bottom |
 
-No events. `aria-current="step"` on the current station.
+No events.
+
+Accessibility: `aria-current="step"` on the current station.
 
 ## `<vg-voice-mode>`
 
@@ -174,7 +176,9 @@ Events: `vg-undo` (cancelable), `vg-share`, `vg-save`.
 | `pace` | Number | `1300` | ms per step while playing |
 | `autoplay` | Boolean | `false` | |
 
-Method `play()`. No events. Progress changes are announced politely.
+Method `play()`. No events.
+
+Accessibility: progress changes are announced politely.
 
 ## Gallery
 

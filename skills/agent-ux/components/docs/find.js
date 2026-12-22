@@ -1,14 +1,14 @@
 // What the search palette can find besides parts, and which parts are new. No DOM: the tests import it as the pages do.
 import { searchParts } from './code.js';
 
-/** The site's pages. `nav`: in the top bar too. `k`: the words a visitor may type for it. A page shows once docs/build.mjs lists it. */
+/** The site's pages. `nav`: in the top bar too, under its label. `name`: what the palette calls it when the bar's one word is not enough. `k`: the words a visitor may type for it. A page shows once docs/build.mjs lists it. */
 export const PAGES = [
   { id: 'parts', page: 'index', label: 'Parts', nav: true, d: 'Every part, live', k: 'home gallery components library all' },
   { id: 'blocks', page: 'blocks', label: 'Blocks', nav: true, d: 'Whole screens built from parts', k: 'screens templates examples phone desk' },
   { id: 'motion', page: 'choreography', label: 'Motion', nav: true, d: 'Eight choreographies, four moods', k: 'animation choreography kinetic mood easing' },
-  { id: 'brand', page: 'brand', label: 'Brand', nav: true, d: 'Make a brand of your own', k: 'builder theme colours colors font contrast customise customize css' },
+  { id: 'brand', page: 'brand', label: 'Brand', name: 'Brand builder', nav: true, d: 'Make a brand of your own', k: 'make create own theme themes brands colour colours color colors font contrast customise customize css' },
   { id: 'start', page: 'start', label: 'Start', nav: true, d: 'Install, tokens, brands, React', k: 'docs documentation setup get started guide' },
-  { id: 'themes', page: 'themes', label: 'Themes', d: 'The brands that ship, on one live screen', k: 'brands skins dark light colours colors' },
+  { id: 'themes', page: 'themes', label: 'The eight brands', d: 'The brands that ship, on one live screen', k: 'theme themes brand brands skins dark light colours colors' },
   { id: 'changelog', page: 'changelog', label: 'What changed', d: 'Dated, newest first', k: 'changelog release news history version new' },
 ];
 /** The tabs of the Start page, each a place of its own. */
@@ -46,7 +46,7 @@ export function findAll(index, query) {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const pick = (rows) => rows.map((r) => [score(words, r), r]).filter(([s]) => s >= 0).sort((a, b) => b[0] - a[0] || (words.length ? a[1].name.length - b[1].name.length : 0)).map(([, r]) => r);
   const has = (page) => index.pages.includes(page);
-  const pages = PAGES.filter((p) => has(p.page)).map((p) => ({ code: 'PAGE', name: p.label, d: p.d, k: p.k, href: `${p.page}.html` }));
+  const pages = PAGES.filter((p) => has(p.page)).map((p) => ({ code: 'PAGE', name: p.name || p.label, d: p.d, k: p.k, href: `${p.page}.html` }));
   const tabs = has('start') ? START.map((t) => ({ code: 'START', name: t.label, d: t.d, k: t.k, href: `start.html#${t.hash}` })) : [];
   const blocks = has('blocks') ? index.blocks.map((b) => ({ code: 'BLOCK', name: b.title, d: b.note.split(/(?<=[.?!])\s/)[0], k: `${b.id.replace(/-/g, ' ')} ${BLOCK_WORDS[b.id] || ''}`, href: `blocks.html#${b.id}` })) : [];
   return [

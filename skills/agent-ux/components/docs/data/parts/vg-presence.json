@@ -148,8 +148,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>No events, no slots. Transitions take <code>--vg-dur-2</code> (16 and 24 px) or <code>--vg-dur-3</code> (40 and 96 px) with <code>--vg-ease-out</code>, and restart from the current geometry when interrupted. Frames are requested only while something moves, and not while the element is off-screen or the tab is hidden. With reduced motion (or <code>still</code>) each state is a fixed pose.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>No events, no slots, not focusable. <code>role=&quot;img&quot;</code>; a change to <code>waiting</code> or <code>error</code> is announced politely. Transitions take <code>--vg-dur-2</code> (16 and 24 px) or <code>--vg-dur-3</code> (40 and 96 px) with <code>--vg-ease-out</code>, and restart from the current geometry when interrupted. Frames are requested only while something moves, and not while the element is off-screen or the tab is hidden. With reduced motion (or <code>still</code>) each state is a fixed pose.</p>"
+    "html": "<p>Accessibility: <code>role=&quot;img&quot;</code>, not focusable; a change to <code>waiting</code> or <code>error</code> is announced politely.</p>"
    }
   ]
  },

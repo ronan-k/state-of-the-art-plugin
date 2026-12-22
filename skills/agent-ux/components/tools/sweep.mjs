@@ -7,6 +7,7 @@
 //   --out <dir>       where report.json and summary.txt go (default: an "agent-ux-sweep" folder in the system's temp folder)
 //   --shots <dir>     also save each part page as a half-scale picture, <tag>-<width>.png
 //   --only a,b        these parts only (vg-plan,vg-steps)
+//   --w 768,1024      pages at these widths instead of 1440 and 390
 //   --pages           pages only                 --frames    examples in every brand only
 //   --dark            part pages in the dark theme
 //   --contrast        also list text under 4.5:1 (3:1 when large) in part pages and their previews (advice, never a failure)
@@ -40,6 +41,8 @@ const SHOTS = flag('shots') ? resolve(flag('shots')) : '';
 const JOBS = Math.max(1, Number(flag('jobs', '6')) || 6);
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const only = flag('only').split(',').filter(Boolean);
+const widths = on('w') ? flag('w').split(',').map(Number) : null;
+if (widths?.some((w) => !(w >= 280 && w <= 4000))) { console.error('--w takes widths in px, from 280 to 4000: --w 768,1024'); process.exit(2); }
 if (!existsSync(join(ROOT, 'docs/data/index.json'))) { console.error('No docs/data yet. Run: node docs/build.mjs'); process.exit(2); }
 for (const d of [OUT, SHOTS].filter(Boolean)) mkdirSync(d, { recursive: true });
 
@@ -189,6 +192,14 @@ function probe() {
     const d = document.documentElement;
     return { ok: !why, why, made: Boolean(el), size: q ? [Math.round(q.width), Math.round(q.height)] : null, paint: p, sw: Math.max(d.scrollWidth, document.body.scrollWidth), cw: d.clientWidth, sh: d.scrollHeight, ch: d.clientHeight };
   };
+
+  /** Previews that should have started and have not. One further along a row that scrolls sideways has not been asked for yet: not counted. `now`: only those on the screen. */
+  S.unready = (now) => [...document.querySelectorAll('.l-frame:not([data-ready])')].filter((f) => {
+    const r = f.getBoundingClientRect();
+    let [left, right] = [0, innerWidth];
+    for (let n = f.parentElement; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).overflowX !== 'visible') { const b = n.getBoundingClientRect(); left = Math.max(left, b.left); right = Math.min(right, b.right); }
+    return r.width && r.right > left && r.left < right && (!now || (r.bottom > 0 && r.top < innerHeight));
+  }).map((f) => f.title);
 
   /** The part page itself. */
   S.page = (want) => {
@@ -397,10 +408,10 @@ async function sitePage(tab, { file, w, h }) {
   // Walk down so that what loads as it comes near does load.
   for (let y = 0; y < (await tab.eval('document.documentElement.scrollHeight') || 0); y += h * 0.8) {
     await tab.eval(`scrollTo(0, ${y})`);
-    await tab.until('![...document.querySelectorAll(".l-frame")].some((f) => { const r = f.getBoundingClientRect(); return r.width && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight && !f.hasAttribute("data-ready"); })', 10000);
+    await tab.until('!window.__sweep.unready(true).length', 10000);
   }
-  // Some previews start again by themselves: wait for them. Frames further along a row that scrolls sideways have not been asked for yet: not counted.
-  const unready = '[...document.querySelectorAll(".l-frame")].filter((f) => { const r = f.getBoundingClientRect(); return r.width && r.right > 0 && r.left < innerWidth; }).filter((f) => !f.hasAttribute("data-ready")).map((f) => f.title)';
+  // Some previews start again by themselves: wait for them.
+  const unready = 'window.__sweep.unready()';
   await tab.until(`!(${unready}).length`, 8000);
   const waiting = await tab.eval(unready) || [];
   for (const t of waiting) row.problems.push({ kind: 'notready', text: t });
@@ -449,7 +460,8 @@ async function exampleFrame(tab, { part, ex, brand, theme }) {
 
 const started = Date.now();
 if (!on('frames')) {
-  const sizes = quick ? [[1440, 900]] : [[1440, 900], [390, 844]];
+  const HEIGHTS = { 390: 844, 768: 1024, 1024: 768 }; // a phone, a tablet upright and on its side
+  const sizes = (widths || (quick ? [1440] : [1440, 390])).map((w) => [w, HEIGHTS[w] || 900]);
   await pool(sizes.flatMap(([w, h]) => parts.map((part) => ({ id: `${part.tag} @${w}`, part, w, h }))), partPage, 'part pages');
   const others = readdirSync(join(ROOT, 'docs')).filter((f) => f.endsWith('.html') && !['c.html', 'frame.html'].includes(f));
   if (!only.length) await pool(sizes.flatMap(([w, h]) => others.filter((f) => !quick || f === 'index.html').map((file) => ({ id: `${file} @${w}`, file, w, h }))), sitePage, 'other pages');

@@ -195,7 +195,12 @@
   ]
  },
  "usedBy": [],
- "usedIn": [],
+ "usedIn": [
+  {
+   "label": "Document workspace",
+   "block": "document-workspace"
+  }
+ ],
  "prev": "vg-artifact",
  "next": "vg-checklist-artifact"
 }

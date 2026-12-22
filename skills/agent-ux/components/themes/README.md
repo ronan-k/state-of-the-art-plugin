@@ -125,9 +125,10 @@ No flash on load: put this in `<head>` before the stylesheets (as `board.html` d
 |---|---|---|
 | `vg-brand-change` | `{ brand, previous, info }` | On the element, cancelable, not bubbling. Unless prevented (or `manual`), `setBrand()` then fires the same event name on `document` |
 
-Method: `select(id)`. Keyboard: a radio group with one tab stop; arrows move and select (wrapping),
-Home and End jump. Each option carries the mark, the name, a two-swatch chip (hidden from assistive
-tech) and what the brand is; the change is announced politely.
+Method: `select(id)`. Each option carries the mark, the name, a two-swatch chip and what the brand is.
+
+Keyboard: a radio group with one tab stop; arrows move and select (wrapping), Home and End jump. The chip is
+hidden from assistive tech; the change is announced politely.
 
 ## Limits (what a brand cannot reach today)
 

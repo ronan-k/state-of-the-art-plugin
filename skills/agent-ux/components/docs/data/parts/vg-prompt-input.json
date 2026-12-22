@@ -270,6 +270,10 @@
    "file": "demo/index.html"
   },
   {
+   "label": "Document workspace",
+   "block": "document-workspace"
+  },
+  {
    "label": "Refund desk",
    "block": "refund-desk"
   }

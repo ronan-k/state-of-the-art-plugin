@@ -107,12 +107,28 @@ if (hero) {
 
 /* ---------- cards ---------- */
 
+// The flagships wear the brands, so colour marks them on shelves that otherwise keep the kit's own look. In page order, neighbours
+// contrast on the full page and two across on the flagships' own shelf. A flagship without a line here stays in the default brand.
+const WORN = {
+  'vg-approval': 'wobble', 'vg-plan': 'overprint', 'vg-receipt': 'orvelle', 'vg-steps': 'segfault', 'vg-timeline': 'atlas',
+  'vg-agent-fill': 'bonk', 'vg-did-for-you': 'fern', 'vg-permission-ask': 'wobble', 'vg-voice-mode': 'segfault', 'vg-kinetic-scene': 'overprint',
+};
+// The brands known by their dark side (their swatch in themes/brand.js) show it on a light page too; on a dark page every card is dark.
+const NIGHT = new Set(['segfault', 'wobble', 'atlas']);
+const themeOf = (brand) => (NIGHT.has(brand) ? 'dark' : pageTheme());
+
 function card(p) {
+  const brand = (p.flagship && WORN[p.tag]) || '';
+  const brandName = brand && index.kit.brands.find((b) => b.id === brand)?.name;
+  const href = `c.html?c=${p.tag}${brand ? `&brand=${brand}` : ''}${NIGHT.has(brand) ? '&theme=dark' : ''}`;
+  // A flagship fills its well; the kinetic scene also needs the width that puts its phone beside the sentence,
+  // and voice mode is seen from its orb down to the words heard.
+  const fit = p.card && { ...p.card, fill: Boolean(p.flagship), ...(p.tag === 'vg-kinetic-scene' ? { min: HERO_W } : p.tag === 'vg-voice-mode' ? { top: 120 } : {}) };
   // The card is a box, not a link: its name is the link and covers the whole card (::after), and Copy sits above that.
   const a = document.createElement('article');
   a.className = 'h-card' + (p.flagship ? ' h-flag' : '');
   a.dataset.tag = p.tag;
-  a.innerHTML = `<div class="h-stage"></div><div class="h-cap"><strong><a href="c.html?c=${p.tag}">${esc(p.name)}</a></strong><span class="c">${fresh.has(p.tag) ? '<b class="new">New</b>' : ''}${p.flagship ? '<b>Flagship</b>' : ''}${esc(p.code)}</span><p>${esc(p.d)}</p><div class="h-foot"><code>&lt;${esc(p.tag)}&gt;</code>${p.card ? `<button class="h-copy" type="button" aria-label="Copy HTML: ${esc(p.name)}">Copy HTML</button>` : ''}</div></div>`;
+  a.innerHTML = `<div class="h-stage"></div><div class="h-cap"><strong><a href="${href}">${esc(p.name)}</a></strong><span class="c">${fresh.has(p.tag) ? '<b class="new">New</b>' : ''}${p.flagship ? '<b>Flagship</b>' : ''}${esc(p.code)}</span><p>${esc(p.d)}</p><div class="h-foot"><code>&lt;${esc(p.tag)}&gt;</code>${brandName ? `<span class="h-worn">in ${esc(brandName)}</span>` : ''}${p.card ? `<button class="h-copy" type="button" aria-label="Copy HTML: ${esc(p.name)}">Copy HTML</button>` : ''}</div></div>`;
   const stage = $('.h-stage', a);
   if (!p.card) {
     stage.innerHTML = '<span class="soon">example on its way</span>';
@@ -127,24 +143,31 @@ function card(p) {
   copy.addEventListener('click', async () => {
     const full = await warm();
     if (!full) { data = null; copy.textContent = 'Not copied'; setTimeout(() => { copy.textContent = 'Copy HTML'; }, 1600); return; }
-    copyText(htmlSnippet(full, full.examples.find((e) => e.id === p.card.ex) || full.examples[0]), copy);
+    copyText(htmlSnippet(full, full.examples.find((e) => e.id === p.card.ex) || full.examples[0], undefined, brand ? { wear: { brand, theme: themeOf(brand), defaultBrand: index.kit.defaultBrand } } : undefined), copy);
   });
   // About two rows ahead of the reader (lib.js queues the loads, nearest first, a few at a time).
   let settle = 0;
-  const refit = () => { clearTimeout(settle); settle = setTimeout(() => fitCard(stage, frame, p.card), 250); };
-  const frame = liveFrame(p.tag, { fit: 'card', theme: pageTheme(), scope: p.card.stage === 'phone' ? 'phone' : '' }, {
+  const refit = () => { clearTimeout(settle); settle = setTimeout(() => fitCard(stage, frame, fit), 250); };
+  const frame = liveFrame(p.tag, { fit: 'card', brand, theme: themeOf(brand), scope: p.card.stage === 'phone' && !brand ? 'phone' : '' }, {
     lazy: true, margin: '1500px 0px', inert: true, title: `${p.name}, live`,
-    onReady: () => { fitCard(stage, frame, p.card); refit(); },
-    onSize: refit,
+    onReady: () => { wearPage(); fitCard(stage, frame, fit); refit(); },
+    onSize: (h) => { if (p.tag === 'vg-kinetic-scene') { sceneH = h; tallAsScene(); } refit(); },
   });
+  // The kinetic scene is one composition: its well is as tall as the scene, whatever the width, so nothing of it is cut.
+  let sceneH = 0;
+  const tallAsScene = () => { if (sceneH) stage.style.height = Math.ceil(sceneH * Math.min(1, stage.clientWidth / HERO_W)) + 'px'; };
+  // The well takes the page colour of the brand inside, so the card reads as one object.
+  const wearPage = () => {
+    if (brand) stage.style.background = frame.el.contentWindow.getComputedStyle(frame.el.contentDocument.body).backgroundColor;
+  };
   // Until the frame has drawn: the part's number and the outline of a part, never an empty box.
   const ph = document.createElement('div');
   ph.className = 'h-ph';
   ph.setAttribute('aria-hidden', 'true');
   ph.innerHTML = `<span class="k">${esc(p.code)}</span><i></i><i></i><i></i><span class="t">&lt;${esc(p.tag)}&gt;</span>`;
   stage.append(frame.el, ph);
-  live.push(frame);
-  new ResizeObserver(() => fitCard(stage, frame, p.card)).observe(stage);
+  live.push(brand ? { set: () => frame.set({ theme: themeOf(brand) }) } : frame);
+  new ResizeObserver(() => { tallAsScene(); fitCard(stage, frame, fit); }).observe(stage);
   let last = 0;
   a.addEventListener('mouseenter', () => { if (Date.now() - last > 2500) { last = Date.now(); frame.replay(); } });
   return a;

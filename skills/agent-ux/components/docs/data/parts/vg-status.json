@@ -108,8 +108,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Marks (14px, the kit icon style): solid disc, ring with core, the hand in <code>--vg-costly</code>, pause bars, circled X in <code>--vg-fail</code>, empty ring. They are the same marks <code>agent/</code> uses for running, waiting and failed. No events.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Marks (14px, the kit icon style): solid disc, ring with core, the hand in <code>--vg-costly</code>, pause bars, circled X in <code>--vg-fail</code>, empty ring. They are the same marks <code>agent/</code> uses for running, waiting and failed. A change to <code>needs-you</code> or <code>failed</code> is announced politely. No events, not focusable.</p>"
+    "html": "<p>Accessibility: not focusable; a change to <code>needs-you</code> or <code>failed</code> is announced politely.</p>"
    }
   ]
  },

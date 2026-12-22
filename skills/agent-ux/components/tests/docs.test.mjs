@@ -5,7 +5,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { addedDays, build, choices, parseProps, parseEvents, parseExamples, mdBlocks } from '../docs/build.mjs';
-import { searchParts, brief, htmlSnippet, htmlWithProps, jsxWithProps, reactCode, literal, addCommand, MANAGERS } from '../docs/code.js';
+import { searchParts, brief, htmlSnippet, htmlWithProps, literal, addCommand, MANAGERS } from '../docs/code.js';
 import { PAGES, findAll, newParts } from '../docs/find.js';
 import { keepStill, shift } from '../docs/quiet.js';
 
@@ -172,7 +172,8 @@ test('the palette lists parts, then blocks, then pages, and every address exists
   assert.equal(names('').Parts.length, Object.keys(index.parts).length);
   assert.equal(names('').Blocks.length, index.blocks.length);
   assert.equal(names('voice').Blocks[0], 'Voice mode');
-  assert.ok(names('brand').Pages.includes('Brand') && names('brand').Pages.includes('Themes'));
+  for (const q of ['brand', 'brands', 'theme', 'themes']) for (const page of ['Brand builder', 'The eight brands']) assert.ok(names(q).Pages.includes(page), `“${q}” does not find ${page}`);
+  for (const q of ['make', 'colour', 'color', 'own', 'builder']) assert.ok(names(q).Pages.includes('Brand builder'), `“${q}” does not find the brand builder`);
   assert.equal(names('changelog').Pages[0], 'What changed');
   assert.deepEqual(findAll(index, 'zzzz'), []);
   const start = readFileSync(join(ROOT, 'docs/start.html'), 'utf8');
@@ -281,18 +282,6 @@ test('htmlWithProps sets rich props, and what the example’s script sets, after
   assert.ok(out.endsWith('<script type="module">\n  const el = document.querySelector("vg-x");\n  el.label = "y";\n  el.plan = { id: 1, note: "<\\/script>" };\n</script>'), out);
 });
 
-test('jsxWithProps replaces, adds and removes props of the first component', () => {
-  const code = '<VgXList />\n<VgX\n  plan={{ a: "}" }}\n  open\n  onOpen={(e) => go(e)}\n/>';
-  assert.equal(jsxWithProps(PART, code, { plan: { b: 2 }, open: false, label: 'Hi "you"', maxRows: 4 }),
-    '<VgXList />\n<VgX\n  plan={{ b: 2 }}\n  onOpen={(e) => go(e)}\n  label={"Hi \\"you\\""}\n  maxRows={4}\n/>');
-  assert.equal(jsxWithProps(PART, '<VgX label="a">b</VgX>', { label: 'c', wrap: false }), '<VgX label="c" wrap={false}>b</VgX>');
-});
-
-test('reactCode prints the props an example holds and leaves out defaults', () => {
-  const out = reactCode(PART, { label: 'Hi', maxRows: 3, open: true, wrap: true, plan: { a: 1 }, tone: 'calm' });
-  assert.ok(out.endsWith('<VgX label="Hi" open plan={plan} onOpen={(e) => console.log(e.detail)} />'), out);
-});
-
 test('literal prints data that reads back the same', () => {
   const v = { id: 'a', 'kebab-key': [1, null, true, { deep: 'x'.repeat(90) }], none: [], text: 'line\n"q"' };
   assert.deepEqual(new Function(`return ${literal(v)}`)(), v);
@@ -303,6 +292,15 @@ test('choices reads the values a comment lists', () => {
   assert.deepEqual(choices("'' | 'resuming' | 'failed'. Set by the part"), { values: ['', 'resuming', 'failed'], open: false });
   assert.deepEqual(choices('observe | ask, or your own sentence'), { values: ['observe', 'ask'], open: true });
   assert.equal(choices('A sentence, no list'), null);
+});
+
+test('the eight brands: where the picker sits under the screen, it follows it in the page too', () => {
+  const css = readFileSync(join(ROOT, 'docs/themes.css'), 'utf8');
+  const js = readFileSync(join(ROOT, 'docs/themes.js'), 'utf8');
+  const narrow = css.match(/@media \(max-width: (\d+)px\) \{\n(?:  .*\n)*?  \.th-show \.th-stage \{ order: -1;/)?.[1];
+  assert.ok(narrow, 'the screen comes first on a narrow page');
+  assert.ok(js.includes(`matchMedia('(max-width: ${narrow}px)')`), 'the script and the stylesheet turn at the same width');
+  assert.match(js, /if \(narrow\.matches\) stage\.after\(pick, now\); else stage\.before\(pick, now\);/);
 });
 
 /* ---------- previews do not move the page ---------- */

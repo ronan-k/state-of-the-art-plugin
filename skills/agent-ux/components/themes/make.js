@@ -1,5 +1,6 @@
 // "Make your own brand": turns a handful of choices into the tokens of a brand pack and the text
-// of its themes/<id>.css. DOM-free (the editor in docs/themes.html and the tests both use it).
+// of its themes/<id>.css. DOM-free: the brand builder (docs/brand.html, through docs/brand-core.js) takes its colour
+// helpers and motion tokens from here; scripts and the tests call makeBrand().
 // Whatever accent is picked, the result passes checkBrand() in light and dark: the accent is
 // darkened or lightened until it reads, never used as given when it would not.
 import { parseHex, contrast, luminance, TEXT_MIN, UI_MIN } from './contrast.js';
@@ -25,7 +26,7 @@ export function readable(colour, backgrounds, min = TEXT_MIN, toward = '#000000'
   return c;
 }
 
-/** Defaults the editor starts from (the kit neutrals), per mode. */
+/** Defaults makeBrand() starts from (the kit neutrals), per mode. */
 export const NEUTRALS = {
   light: { bg: '#f4f5f2', surface: '#ffffff', 'surface-2': '#eceee9', 'line-strong': '#b4b9ad', 'fg-3': '#666d74' },
   dark: { bg: '#0e1012', surface: '#16191c', 'surface-2': '#1e2226', 'line-strong': '#454d56', 'fg-3': '#8b949d' },
@@ -128,7 +129,7 @@ export function makeBrand(opts = {}) {
   const dark = modeTokens('dark');
   const allBase = [...base, ...light];
 
-  const comment = `${id}: made with the editor in docs/themes.html. Accent ${accent}, radius ${radius}px, ` +
+  const comment = `${id}: made with makeBrand() in themes/make.js. Accent ${accent}, radius ${radius}px, ` +
     `border ${borderWidth}px, ${density} density, ${FONTS[font].label.toLowerCase()} type, ${motion ? motion.name.toLowerCase() : 'quiet'} motion.`;
   const css = packCss({ id, comment, base: allBase, dark, springs: motion?.springs || {} });
 

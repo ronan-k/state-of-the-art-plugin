@@ -136,8 +136,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>No events.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>No events. <code>aria-current=&quot;step&quot;</code> on the current station.</p>"
+    "html": "<p>Accessibility: <code>aria-current=&quot;step&quot;</code> on the current station.</p>"
    }
   ]
  },

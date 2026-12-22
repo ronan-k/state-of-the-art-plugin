@@ -229,6 +229,10 @@
    "file": "demo/index.html"
   },
   {
+   "label": "Overnight queue",
+   "block": "overnight-queue"
+  },
+  {
    "label": "Refund desk",
    "block": "refund-desk"
   }

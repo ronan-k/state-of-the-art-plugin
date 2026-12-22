@@ -226,7 +226,7 @@ export function mdBlocks(md) {
     for (i++; i < lines.length && lines[i].trim() && !/^(\||```|#{2,6}\s|\s*([-*]|\d+\.)\s)/.test(lines[i]); i++) para.push(lines[i]);
     i--;
     const text = para.join(' ');
-    blocks.push({ kind: 'prose', topic: /^(keyboard|accessibility|focus|screen reader)|\bTab\b|arrow keys|Escape\b|aria-|live region|announce/i.test(text) ? 'keyboard' : 'notes', html: `<p>${inline(text)}</p>` });
+    blocks.push({ kind: 'prose', topic: /^(keyboard|accessibility|focus|screen reader)|arrow keys|escape\b|aria-|live region|announce/i.test(text) || /\bTab\b/.test(text) ? 'keyboard' : 'notes', html: `<p>${inline(text)}</p>` });
   }
   return blocks;
 }

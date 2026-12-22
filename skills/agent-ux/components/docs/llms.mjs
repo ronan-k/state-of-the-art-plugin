@@ -24,7 +24,7 @@ out.push('- Never set colours, font sizes or durations on a part: brands and lig
 out.push('- Sort every tool by how hard it is to take back: `read` shows a step and its sources, `write` leaves a receipt with Undo, `costly` needs an approved plan before it runs.', '');
 out.push('## Where the facts are', '');
 out.push('- `docs/data/index.json`: every part, library and block, machine readable.');
-out.push('- `docs/data/parts/<tag>.json`: props (name, attribute, type, default, doc), events, slots, the reference text, runnable examples with their HTML and React code, the files to copy, the registry item.');
+out.push('- `docs/data/parts/<tag>.json`: props (name, attribute, type, default, doc), events, slots, the reference text, runnable examples with their HTML, the files to copy, the registry item. No React code: the React tab of `docs/c.html` writes it from the running example.');
 out.push('- `docs/frame.html?c=<tag>&ex=<example id>&brand=<id>&theme=light|dark`: one example alone on a page, to look at or screenshot.');
 out.push('- `CONVENTIONS.md`: rules every part follows, shared data shapes (plan, step, receipt, approval), the run event stream. `DESIGN.md`: the look and its reasons.');
 out.push('- `registry/README.md`: React wrappers; install with `npx shadcn@latest add ' + (index.kit.registryBase || '<registry base>') + '/<item>.json` (the host is a placeholder until the registry is published).', '');
@@ -32,9 +32,9 @@ out.push('## Pages', '');
 out.push('- [All parts](index.html): live gallery with search');
 if (index.pages.includes('blocks')) out.push(`- [Blocks](blocks.html): ${index.blocks.length} whole screens built from parts, with code`);
 if (index.pages.includes('choreography')) out.push('- [Motion](choreography.html): eight brand choreographies and four moods of the kinetic scene');
-if (index.pages.includes('brand')) out.push('- [Brand](brand.html): make a brand of your own on real parts, check its contrast, copy the pack as CSS');
+if (index.pages.includes('brand')) out.push('- [Brand builder](brand.html): make a brand of your own on real parts, check its contrast, copy the pack as CSS');
 if (index.pages.includes('start')) out.push('- [Start](start.html): install, tokens, theming, brands, React, coding agents');
-if (index.pages.includes('themes')) out.push(`- [Themes](themes.html): the ${index.kit.brands.length} brands that ship, on one live screen, each with its tokens, contrast and pack`);
+if (index.pages.includes('themes')) out.push(`- [The eight brands](themes.html): the ${index.kit.brands.length} brands that ship, on one live screen, each with its tokens, contrast and pack`);
 if (index.pages.includes('changelog')) out.push('- [What changed](changelog.html): dated, newest first');
 out.push('');
 for (const lib of index.libs) {

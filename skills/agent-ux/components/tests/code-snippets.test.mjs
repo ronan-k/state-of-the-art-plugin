@@ -90,6 +90,21 @@ test('standalonePage holds the snippet unchanged', () => {
   assert.ok(page.startsWith('<!doctype html>') && page.includes(`\n${snippet}\n`) && page.includes('<title>A &lt; B</title>'));
 });
 
+test('the page behind a snippet has the page colour of the brand it wears, without lending it the brand', () => {
+  const behind = (options, snippet = '<p>x</p>') => standalonePage(snippet, options).match(/<div aria-hidden="true"([^>]*)><\/div>/)[1];
+  assert.match(behind({ wear: wear('bonk', 'dark') }), /^ data-vg-brand="bonk" data-vg-theme="dark" style="[^"]*background: var\(--vg-bg\)"$/);
+  assert.doesNotMatch(behind({ wear: wear('') }), /data-vg/);
+  assert.doesNotMatch(behind({}), /data-vg/);
+  assert.match(behind({ wear: wear('bonk') }, '<vg-phone brand="bonk"></vg-phone>'), new RegExp(`data-vg-brand="${defaultBrand}"`), 'a device stands on the kit’s page');
+  assert.match(standalonePage('<p>x</p>', { wear: wear('bonk') }), /<body style="[^"]*">/, 'the body wears nothing');
+});
+
+test('"Open alone" runs the pasted snippet on every page that has it', () => {
+  const src = (f) => readFileSync(join(ROOT, 'docs', f), 'utf8');
+  for (const f of ['c.js', 'bench.js']) { assert.match(src(f), /data-alone/, f); assert.match(src(f), /openAlone\(/, f); assert.doesNotMatch(src(f), /frameUrl/, f); }
+  for (const f of ['blocks.js', 'choreography.js']) assert.match(src(f), /html: \(s, folder/, `${f}: the kit’s address must reach the snippet`);
+});
+
 /* ---------- React ---------- */
 
 /** Names a TSX file uses as values: identifiers in its JSX expressions and tags, strings and comments aside. */

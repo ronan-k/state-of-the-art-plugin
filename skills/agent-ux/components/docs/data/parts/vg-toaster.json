@@ -132,7 +132,7 @@
    },
    {
     "kind": "prose",
-    "topic": "keyboard",
+    "topic": "notes",
     "html": "<p>Behaviour: 3 visible, the rest queue (their timers start when they appear); timers pause on hover, on focus inside, and while the tab is hidden.</p>"
    },
    {

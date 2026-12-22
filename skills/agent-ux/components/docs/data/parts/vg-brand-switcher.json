@@ -122,8 +122,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Method: <code>select(id)</code>. Each option carries the mark, the name, a two-swatch chip and what the brand is.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Method: <code>select(id)</code>. Keyboard: a radio group with one tab stop; arrows move and select (wrapping), Home and End jump. Each option carries the mark, the name, a two-swatch chip (hidden from assistive tech) and what the brand is; the change is announced politely.</p>"
+    "html": "<p>Keyboard: a radio group with one tab stop; arrows move and select (wrapping), Home and End jump. The chip is hidden from assistive tech; the change is announced politely.</p>"
    }
   ]
  },

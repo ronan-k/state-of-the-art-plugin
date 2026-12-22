@@ -124,7 +124,12 @@
   "vg-clarify",
   "vg-failure"
  ],
- "usedIn": [],
+ "usedIn": [
+  {
+   "label": "Overnight queue",
+   "block": "overnight-queue"
+  }
+ ],
  "prev": "vg-failure",
  "next": "vg-plan"
 }

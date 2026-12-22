@@ -51,10 +51,10 @@ The frame for one artifact. The title prop is `heading` (`title` is a native too
 | `vg-artifact-edited` | `{ from, source }` | Cancelable. A change inside the body |
 | `vg-artifact-flush` | `{ edits }` | Edits made while `drafting`, released when it ends |
 
-Slots: default (body, marked `aria-busy` while drafting), `footer`.
+Slots: default (body), `footer`.
 Methods: `queueEdit(edit)`, `heldEdits`.
 
-Keyboard: Escape leaves the full view; focus stays inside it and returns to the button.
+Keyboard: Escape leaves the full view; focus stays inside it and returns to the button. The body is `aria-busy` while drafting.
 
 ## `<vg-diff>`
 

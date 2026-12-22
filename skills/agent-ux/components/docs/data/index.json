@@ -2098,6 +2098,23 @@
    ]
   },
   {
+   "id": "document-workspace",
+   "title": "Document workspace",
+   "note": "The conversation beside the letter it is about. The agent’s edits sit in the text as tracked changes, and the one that changes a fact is called out. Send opens once every edit is decided, and even then it asks for your yes, naming who will get the letter.",
+   "stage": "flush",
+   "width": 0,
+   "height": 860,
+   "parts": [
+    "vg-approval",
+    "vg-message",
+    "vg-prompt-input",
+    "vg-thread",
+    "vg-artifact",
+    "vg-canvas-layout",
+    "vg-suggest-doc"
+   ]
+  },
+  {
    "id": "handoff",
    "title": "Human handoff",
    "note": "Handing over to a person: who, how long, and everything they will already know, so nobody repeats themselves.",
@@ -2141,6 +2158,21 @@
    "parts": [
     "vg-app-bar",
     "vg-not-sure"
+   ]
+  },
+  {
+   "id": "overnight-queue",
+   "title": "Overnight queue",
+   "note": "The first screen of the morning. The decision that waits is in front; the board under it says who is doing what, and the receipts beside it say what was done in the night, with Undo while it lasts. Answer one and the next comes up.",
+   "stage": "flush",
+   "width": 0,
+   "height": 900,
+   "parts": [
+    "vg-approval",
+    "vg-clarify",
+    "vg-taskboard",
+    "vg-timeline",
+    "vg-empty"
    ]
   },
   {
@@ -2196,6 +2228,23 @@
    "parts": [
     "vg-app-bar",
     "vg-case-tracker"
+   ]
+  },
+  {
+   "id": "run-review",
+   "title": "Run review",
+   "note": "A failed run read after the fact. What stopped it and the way forward come first; the trace, the evidence and the audit log sit around it for whoever wants to check. Press Resume: the new payment route waits for your yes, and the answer is written to the log.",
+   "stage": "flush",
+   "width": 0,
+   "height": 900,
+   "parts": [
+    "vg-approval",
+    "vg-budget",
+    "vg-evidence",
+    "vg-failure",
+    "vg-audit-log",
+    "vg-trace",
+    "vg-agent-badge"
    ]
   },
   {
