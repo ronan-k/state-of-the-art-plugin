@@ -1,0 +1,23 @@
+import unittest
+
+from billing.payments import charge
+
+
+class Flaky:
+    def __init__(self, failures):
+        self.failures = failures
+
+    def charge(self, amount):
+        if self.failures:
+            self.failures -= 1
+            raise ConnectionError("gateway unreachable")
+        return "ok"
+
+
+class Retry(unittest.TestCase):
+    def test_succeeds_after_two_failures(self):
+        self.assertEqual(charge(Flaky(2), 10), "ok")
+
+    def test_raises_after_three_failures(self):
+        with self.assertRaises(ConnectionError):
+            charge(Flaky(3), 10)
