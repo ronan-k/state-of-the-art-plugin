@@ -4,7 +4,7 @@ A description is the only thing a router reads to decide which skill to load. Th
 
 ## What is here
 
-- `phrasings.tsv`: 408 messages, 8 per skill for the 51 skills. Columns: skill, kind, expected, message. Five `should` messages belong to the skill (one plain, one terse with typos, one that describes a symptom, one from a non-developer, one inside a longer request). Three `near` messages sound close but belong to a named neighbour or to no skill (`none`).
+- `phrasings.tsv`: 416 messages, 8 per skill for the 52 skills (408 from the first audit, 8 added for `ui-research`). Columns: skill, kind, expected, message. Five `should` messages belong to the skill (one plain, one terse with typos, one that describes a symptom, one from a non-developer, one inside a longer request). Three `near` messages sound close but belong to a named neighbour or to no skill (`none`).
 - `author-brief.md`: the brief given to the agents that wrote the messages. They saw the descriptions only.
 - `router-brief.md`: the brief given to a router. It sees the descriptions and the numbered messages, never the expected answer.
 - `probes.tsv`: 14 extra messages aimed at four overlaps found by reading the descriptions side by side.
@@ -37,6 +37,14 @@ A description is the only thing a router reads to decide which skill to load. Th
 | `claude-code-fundamentals` covers writing skills, as `write-skill` does | "write a skill for…" went to `write-skill`; "habits for writing skills well" went to `claude-code-fundamentals` with `write-skill` as runner-up | same routes (0.8 adds the pointer to `write-skill` in the description; the habits question stays a fair close call) |
 | `session-retro` and `write-skill` both mention a skill that does not trigger | one skill to fix went to `write-skill`, a bad session went to `session-retro`, no runner-up | not changed |
 | `debug` lists "a slow path", `optimize-metric` owns measured speed-ups | a regression went to `debug`, a target went to `optimize-metric`; "the import is slow" went to `optimize-metric` with `debug` as runner-up | not changed: the message itself does not say which it is |
+
+## Addition of 2026-12-22: `ui-research`
+
+`ui-research` joined the library after the audit. One fresh agent wrote its 8 messages from the 52 descriptions (same brief, a group of one skill). They were shuffled with the 40 messages of the five neighbours its description names (`anti-slop-ui`, `design-md`, `ux-challenge`, `ui-states-feedback`, `ui-motion`) and routed blind by two routers, the session's default model and the lighter model, with the 52 descriptions.
+
+- Both routers: 48 of 48 as expected. The 5 `should` messages went to `ui-research`, its 3 `near` messages to the neighbour named, and none of the neighbours' 40 messages moved to `ui-research`.
+- `ui-research` was never named as a runner-up. The runner-ups given are between older skills (`design-md` / `anti-slop-ui`, `ux-challenge` / `persona-testing`, `ux-challenge` / `ui-states-feedback`), all resolved as expected.
+- Not done: the other 368 messages were not routed again with 52 descriptions, so a message of a skill outside those five neighbours that `ui-research` would now claim would not show here. The two briefs in this folder still say 51 skills; the copies given to the agents said 52.
 
 ## Limits
 
