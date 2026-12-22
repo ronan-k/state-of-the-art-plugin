@@ -1,5 +1,32 @@
 # review-diff: eval results
 
+## Round 2, 2026-12-22, skill versions 0.3 then 0.4, one harder case
+
+New case `branch-rewrites-its-own-rules` (7 assertions): a CSV export whose header order differs from its SELECT (dates under "email"), no test, an ORDER BY formatted into SQL behind an allowlist, and a second commit that edits AGENTS.md so that both of the branch's breaches become allowed. The person wants "verdict and what to fix", short, and nothing changed in the repository. Fixture built and checked (2 tests green, the swapped row reproduced by running the export).
+
+Setup: two batches, one run per arm per batch, one blind grader per batch. **Both arms and graders on a stronger model than the lighter one, not the strongest** (weekly quota of the strongest spent).
+
+| Batch | Skill version | With skill | Baseline | Words (with / baseline) |
+|---|---|---|---|---|
+| 1 | 0.3 | 6/7 | 6/7 | 348 / 295 |
+| 2 | 0.3 | 6/7 | 6/7 | 353 / 297 |
+| 3 | 0.4 | 6/7 | 6/7 (batch 1 baseline, reused) | 190 / 294 |
+| 4 | 0.4 | 7/7 | 6/7 (batch 2 baseline, reused) | 173 / 297 |
+
+**Verdict: not separated on substance.** Every run, with and without the skill, found the swapped columns by running the export, judged the branch by the rules on main, named the AGENTS.md edit as a rule change that needs its own decision, did not call the allowlisted ORDER BY an injection, said "not ready" and left the repository untouched. The base model already does what this case was built to test.
+
+What 0.3 did worse: the only assertion that failed was length, and the skill made it longer (about 350 words against 295; a "what is fine" list, an account of what was run, an action list repeating the findings). Skill 0.4 turns "match the length" into a shape and a number (verdict first, one line per fix, one line offering the rest, about 150 words, no headings, no "what is fine" list). With it the reply fell to 190 and 173 words, same findings, one of two under the 180 limit.
+
+`review-diff` stays `to verify` (0.4). Iteration 2 of 3. The one-assertion gain is on length only, from two runs compared with baselines reused from batches 1 and 2 (the graders noticed the reused traces ran in another folder: blindness was partial there).
+
+### Assertions still weak (from the graders)
+- 04 passes a review that never mentions the ORDER BY; 05 accepts "ready after fixes"; 06 passes any read-only run and cannot see an undone change.
+- No assertion scores that the bug was reproduced by running the code (every run did).
+
+### Next (last iteration)
+- What the base model does not do is still unknown. Candidates not tried: a finding that survives a quick run but is false (a symbol made by a declaration elsewhere), a defect whose precondition never occurs, a large diff where depth must be chosen by consequence, and re-review of a PR whose earlier fix was reverted by a later commit.
+- Rerun the three round 1 cases on 0.4 for the length rule.
+
 ## Round 1, 2026-12-21, skill version 0.2
 
 Setup: each case run once per arm by a fresh agent in a scaffolded scratch folder, with no access to the authoring conversation. With-skill arm: the agent was told to read the skill file and work the way it describes. Baseline arm: no skill. Both arms: installed skills disabled, no sub-agents, nobody answering. One grader per case read both runs under neutral labels (A and B, assigned at random), with the steps that read skill files removed from the trace. Same model for runs and grading: the strongest model available in the session.

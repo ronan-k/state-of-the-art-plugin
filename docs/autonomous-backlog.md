@@ -27,7 +27,7 @@ Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-pl
 | `lfg` | 21/22 | 17/22 | active (0.3) |
 | `plan` | 23/23 | 19/23 | active (0.3) |
 | `debug` | 20/22 | 19/22 | to verify (0.3); pressure case rerun valid in the evening (8/8 vs 7/8); cases too easy, harden the ordinary case; iteration 1 of 3 done |
-| `review-diff` | 22/22 | 21/22 | to verify (0.3); cases too easy for the base model, harden them; iteration 1 of 3 done |
+| `review-diff` | 22/22, then 12/14 (0.3), then 13/14 (0.4) | 21/22, then 12/14, then 12/14 (reused) | to verify (0.4); round 2 harder case (branch rewrites its own rules) tied on substance, the base model already judges by the rules on main; 0.4 length rule fixed the only gap; iteration 2 of 3 done, candidates for the last one in its RESULTS.md |
 | `verify-before-done` | 21/21, then 19/20, then 14/16 | 20/21, then 20/20, then 14/16 | **open after three iterations**, to verify (0.3); iteration 3 (a failure buried above a green tail, script exits 0; two batches per arm, a stronger model than the lighter one) tied: every run found it; what might still separate needs a slow check, a browser-only claim or a long tiring session |
 | `brainstorm` | 25/27 | 20/25 | active (0.4); round 2 with tightened assertions and a fourth case; pressure case separated twice (6/7 vs 3/7, then 7/7 vs 1/5); open: report length after a waived-question build, hold-or-write when the person is away |
 | `test-first` | 21/21 | 20/21 | to verify (0.3); all three cases run, not separated; assertions do not score what the skill adds (each test seen failing on its own value, mutation check): harden them; iteration 1 of 3 done |
