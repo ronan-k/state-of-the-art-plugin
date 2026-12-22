@@ -3,7 +3,7 @@ name: debug
 description: "Use when something fails or behaves wrong (a bug, a failing or flaky test, an error in logs, a slow path, a build that breaks) and before proposing any fix: reproduce it, read the evidence, form one hypothesis at a time, prove the root cause, fix it with a regression test, and know when to step back after repeated failed fixes. Not for planned feature work (execute-plan), measured performance tuning of a working system (optimize-metric), flaky end-to-end browser test specifics (e2e-testing) nor why an agent session went badly (session-retro)."
 ---
 
-Version 0.3 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Debug: find the cause before touching the code
 
