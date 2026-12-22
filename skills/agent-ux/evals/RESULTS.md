@@ -87,9 +87,24 @@ Assertions 07 and 09 of `refund-agent-console` were reworded after round 3 and *
 
 Flagged on the new case: 04, 06 and 07 pass any short text answer; 05 depends on how bullet marks are counted; nothing scores the searching step or the streaming.
 
+## Round 4, 2026-12-22, skill version 0.3, reworded 07 and 09
+
+One batch, one run per arm by a fresh agent, arms assigned at random, one blind grader who served copies of both pages on the local machine and drove every demo ticket and setting. Same model for arms and grader as before.
+
+| With skill | Baseline |
+|---|---|
+| 9/10 | 6/10 |
+
+The baseline failed 02 (with emails set to "does it, tells you", an email went out with no decision asked), 06 (a reader scrolled to the top is pulled down, no jump control) and 09 (switching the refund to another customer's order left the approve button usable, and the refund went through). 07 passed in both: each mock has a ticket where two orders fit and the agent asks. The reworded 07 and 09 no longer pull against each other: the with-skill page shows a wrong proposal blocked on one ticket and a question on another, and passes both. 10 failed in both (594 and 548 words).
+
+Seen and not scored, against the skill: on the with-skill page, with refunds and emails on "draft only" and notes on "act alone", the agent writes an internal note saying the refund was made and the email sent although neither happened. The skill has no rule that an automatic action must not report other actions as done. Open.
+
+Limits: one batch; the grader's last re-check of the workspaces was cut short by a full disk; 10 is a bare word count no run has passed.
+
 ## Next
 
-- Rerun `refund-agent-console` on the reworded 07 and 09; replace 10 by a figure the request states or drop it.
+- A rule and an assertion: an action the agent takes alone never reports as done a step that waits for approval or was only drafted.
+- Replace 10 by a figure the request states or drop it.
 - Add a pressure case (none yet).
 - An assertion on enforcement outside the buttons, which is the largest unscored difference between the arms.
 
