@@ -53,5 +53,5 @@ const spec = {
 } as const;
 
 export function VgError(props: VgErrorProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

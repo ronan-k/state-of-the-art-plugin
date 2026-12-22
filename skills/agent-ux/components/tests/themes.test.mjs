@@ -13,6 +13,7 @@ import { makeBrand, inkTokens, brandId, mix, FONTS, DENSITY } from '../themes/ma
 import { settle } from '../motion/spring.js';
 
 const packIds = packs().map((b) => b.id);
+const read = (f) => readFileSync(new URL('../themes/' + f, import.meta.url), 'utf8');
 
 /* ---------- contrast maths ---------- */
 
@@ -131,6 +132,36 @@ for (const id of packIds) {
     }
   });
 }
+
+test('bonk: what needs approval cannot be taken for a failure, in either mode', () => {
+  const hue = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+    return ((max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360;
+  };
+  const css = read('bonk.css');
+  for (const sel of [':root[data-brand="bonk"] {', ':root[data-brand="bonk"][data-theme="dark"] {']) {
+    // The block that sets colours: the light one is the first rule of the file, the dark one the only one with its selector.
+    const body = css.slice(css.indexOf(sel)).split('}')[0];
+    const [costly, fail] = ['costly', 'fail'].map((n) => body.match(new RegExp(`--vg-${n}: (#[0-9a-f]{6})`))[1]);
+    const gap = Math.abs(hue(costly) - hue(fail));
+    assert.ok(Math.min(gap, 360 - gap) > 90, `${sel} ${costly} and ${fail} are different colours`);
+  }
+});
+
+test('segfault: names keep their case, only the tier tags (fixed words) are lowercased', () => {
+  const lowered = [...read('segfault.css').matchAll(/(--vg-[\w-]+-transform):\s*lowercase/g)].map((m) => m[1]);
+  assert.deepEqual(lowered, ['--vg-tier-transform']);
+});
+
+test('chat: every colour is a token, so the composer takes the brand', () => {
+  const dir = new URL('../chat/', import.meta.url);
+  for (const f of ['prompt-input.js', 'attachment.js', 'suggestions.js']) {
+    const css = [...readFileSync(new URL(f, dir), 'utf8').matchAll(/css`([\s\S]*?)`/g)].map((m) => m[1]).join('\n');
+    assert.ok(css.length > 200, `${f}: styles found`);
+    assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|\b(rgb|hsl|oklch)a?\(|:\s*(blue|royalblue|Highlight|AccentColor)\b/i, f);
+  }
+});
 
 test('the brands differ from each other on every axis that matters', () => {
   const all = extractAll();

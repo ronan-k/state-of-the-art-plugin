@@ -9,14 +9,14 @@
   {
    "id": "listening",
    "title": "Listening",
-   "note": "The transcript arrives word by word. Key words are marked as they are understood, and each one raises an action card. The refund arrives as a card that still needs the customer's yes.",
+   "note": "The transcript arrives word by word. Key words are marked as they are understood, and each one raises an action card. The refund arrives as a card that still needs the customer's yes. The customer has not finished, so the mark keeps listening.",
    "stage": "phone",
    "width": 0,
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<vg-voice-mode id=\"vm\"\n  heading=\"Your assistant\"\n  transcript=\"My parcel came on Wednesday and the lamp is cracked. Can you refund it and leave the new one with my neighbour?\"\n  pace=\"170\"></vg-voice-mode>\n<script type=\"module\">\n  const voice = document.getElementById('vm');\n  voice.keywords = ['parcel', 'lamp is cracked', 'refund it', 'with my neighbour'];\n  voice.actions = [\n    { label: 'Found order #4821: desk lamp', at: 10, icon: 'search', note: 'Delivered on 9 December at 11:42' },\n    { label: 'Refund 84,00 € to your card', at: 14, needsYes: true },\n    { label: 'Note for the courier: leave it next door', at: 21, icon: 'edit', note: 'Saved to your account, undo any time' },\n  ];\n  voice.play();\n</script>\n<script type=\"module\" data-nocode>\n  // Replay so the preview stays alive.\n  const voice = document.getElementById('vm');\n  setInterval(() => voice.play(), 9500);\n</script>",
-   "code": "<vg-voice-mode id=\"vm\"\n  heading=\"Your assistant\"\n  transcript=\"My parcel came on Wednesday and the lamp is cracked. Can you refund it and leave the new one with my neighbour?\"\n  pace=\"170\"></vg-voice-mode>\n<script type=\"module\">\n  const voice = document.getElementById('vm');\n  voice.keywords = ['parcel', 'lamp is cracked', 'refund it', 'with my neighbour'];\n  voice.actions = [\n    { label: 'Found order #4821: desk lamp', at: 10, icon: 'search', note: 'Delivered on 9 December at 11:42' },\n    { label: 'Refund 84,00 € to your card', at: 14, needsYes: true },\n    { label: 'Note for the courier: leave it next door', at: 21, icon: 'edit', note: 'Saved to your account, undo any time' },\n  ];\n  voice.play();\n</script>",
+   "body": "<vg-voice-mode id=\"vm\"\n  heading=\"Your assistant\"\n  transcript=\"My parcel came on Wednesday and the lamp is cracked. Can you refund it\"\n  pace=\"170\"></vg-voice-mode>\n<script type=\"module\">\n  const voice = document.getElementById('vm');\n  voice.keywords = ['parcel', 'lamp is cracked', 'refund it'];\n  voice.actions = [\n    { label: 'Found order #4821: desk lamp', at: 10, icon: 'search', note: 'Delivered on 9 December at 11:42' },\n    { label: 'Refund 84,00 € to your card', at: 14, needsYes: true },\n  ];\n  // play() ends on “thinking”. This customer is mid-sentence: go back to listening.\n  voice.play().then(() => { voice.state = 'listening'; });\n</script>\n<script type=\"module\" data-nocode>\n  // Replay so the preview stays alive.\n  const voice = document.getElementById('vm');\n  setInterval(() => voice.play().then(() => { voice.state = 'listening'; }), 9500);\n</script>",
+   "code": "<vg-voice-mode id=\"vm\"\n  heading=\"Your assistant\"\n  transcript=\"My parcel came on Wednesday and the lamp is cracked. Can you refund it\"\n  pace=\"170\"></vg-voice-mode>\n<script type=\"module\">\n  const voice = document.getElementById('vm');\n  voice.keywords = ['parcel', 'lamp is cracked', 'refund it'];\n  voice.actions = [\n    { label: 'Found order #4821: desk lamp', at: 10, icon: 'search', note: 'Delivered on 9 December at 11:42' },\n    { label: 'Refund 84,00 € to your card', at: 14, needsYes: true },\n  ];\n  // play() ends on “thinking”. This customer is mid-sentence: go back to listening.\n  voice.play().then(() => { voice.state = 'listening'; });\n</script>",
    "react": ""
   },
   {
@@ -76,9 +76,11 @@
   "ex": "listening",
   "width": 0,
   "height": 0,
-  "stage": "phone"
+  "stage": "phone",
+  "top": 250
  },
- "registry": "",
+ "k": "speech microphone mic talk listen audio transcript mute call",
+ "registry": "agent-ux-voice-mode",
  "file": "client/voice-mode.js",
  "module": "client/index.js",
  "props": [
@@ -178,7 +180,18 @@
   "presence/presence.js",
   "presence/state-machine.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-voice-mode",
+  "url": "https://agent-ux.example/registry/r/agent-ux-voice-mode.json",
+  "wrapper": "registry/react/voice-mode.tsx",
+  "target": "components/agent-ux/voice-mode.tsx",
+  "component": "VgVoiceMode",
+  "handlers": [
+   "onMute",
+   "onType",
+   "onEnd"
+  ]
+ },
  "usedBy": [],
  "usedIn": [
   {

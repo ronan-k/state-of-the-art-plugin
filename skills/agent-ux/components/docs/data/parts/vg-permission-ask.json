@@ -89,8 +89,10 @@
   "ex": "waiting",
   "width": 0,
   "height": 0,
-  "stage": "phone"
+  "stage": "phone",
+  "top": 62
  },
+ "k": "approve confirm consent yes refund decline allow",
  "registry": "agent-ux-permission-ask",
  "file": "client/permission-ask.js",
  "module": "client/index.js",

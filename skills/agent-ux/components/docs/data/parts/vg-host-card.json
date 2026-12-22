@@ -78,7 +78,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "embed widget iframe mcp app plugin",
+ "registry": "agent-ux-host-card",
  "file": "genui/host-card.js",
  "module": "genui/index.js",
  "props": [
@@ -194,7 +195,17 @@
   "core/icons.js",
   "genui/host-card.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-host-card",
+  "url": "https://agent-ux.example/registry/r/agent-ux-host-card.json",
+  "wrapper": "registry/react/host-card.tsx",
+  "target": "components/agent-ux/host-card.tsx",
+  "component": "VgHostCard",
+  "handlers": [
+   "onViolation",
+   "onAction"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-form",

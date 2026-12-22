@@ -394,6 +394,27 @@ test('one tier vocabulary', () => {
   assert.equal(trackSummary([step('a', 'costly', 'waiting')], 0).word, 'Waiting for your approval');
 });
 
+test('a running step is never told in the past tense', async () => {
+  const { stepTierLabel } = await import('../agent/_tiers.js');
+  const run = (status, approval) => stepTierLabel({ id: 'r', tier: 'costly', status, approval });
+  assert.equal(run('pending'), 'Needs approval');
+  assert.equal(run('pending', 'approved'), 'Approved by you');
+  assert.equal(run('running', 'approved'), 'With your approval');
+  assert.equal(run('running', 'edited'), 'With your changes');
+  assert.equal(run('running'), 'With approval');
+  assert.equal(run('done', 'approved'), 'Needed approval');
+  assert.equal(stepTierLabel({ id: 'r', tier: 'costly', status: 'running' }, [{ stepId: 'r', status: 'approved' }]), 'With your approval');
+});
+
+test('station shapes do not read a radius token, so a brand cannot change them', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../agent/run-track.js', import.meta.url), 'utf8');
+  assert.match(src, /read: html`<circle /); assert.match(src, /write: html`<rect [^`]*rx="1\.5"/); assert.match(src, /costly: html`<path d="M12 1\.5/);
+  for (const line of src.split('\n')) if (/^\s*\.(node|shape|ring|stn)\b/.test(line)) assert.doesNotMatch(line, /radius/, line.trim());
+  const steps = readFileSync(new URL('../agent/steps.js', import.meta.url), 'utf8');
+  for (const line of steps.split('\n')) if (/^\s*\.mark\b.*border-radius/.test(line)) assert.match(line, /border-radius: 50%/, line.trim());
+});
+
 test('a finished run never says "left" under a meter', () => {
   const m = meterState(41000, 300000);
   assert.equal(meterHint(m, '4 min 19 s', false).text, '13% used, 4 min 19 s left');

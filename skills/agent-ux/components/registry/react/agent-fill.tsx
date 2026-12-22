@@ -39,5 +39,5 @@ const spec = {
 } as const;
 
 export function VgAgentFill(props: VgAgentFillProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

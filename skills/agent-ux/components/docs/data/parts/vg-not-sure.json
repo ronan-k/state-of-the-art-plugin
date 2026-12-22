@@ -50,8 +50,10 @@
   "ex": "choosing",
   "width": 0,
   "height": 0,
-  "stage": "phone"
+  "stage": "phone",
+  "top": 62
  },
+ "k": "clarify ambiguous choose options question unsure",
  "registry": "agent-ux-not-sure",
  "file": "client/not-sure.js",
  "module": "client/index.js",

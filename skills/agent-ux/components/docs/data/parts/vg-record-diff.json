@@ -54,7 +54,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "crm changes before after revert accept fields",
+ "registry": "agent-ux-record-diff",
  "file": "canvas/record-diff.js",
  "module": "canvas/index.js",
  "props": [
@@ -154,7 +155,18 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-record-diff",
+  "url": "https://agent-ux.example/registry/r/agent-ux-record-diff.json",
+  "wrapper": "registry/react/record-diff.tsx",
+  "target": "components/agent-ux/record-diff.tsx",
+  "component": "VgRecordDiff",
+  "handlers": [
+   "onAccept",
+   "onRevert",
+   "onChange"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-inline-ask",

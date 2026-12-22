@@ -78,7 +78,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "a/b evaluate judge winner side by side vote",
+ "registry": "agent-ux-compare",
  "file": "observe/compare.js",
  "module": "observe/index.js",
  "props": [
@@ -170,7 +171,16 @@
   "observe/compare.js",
   "observe/diff.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-compare",
+  "url": "https://agent-ux.example/registry/r/agent-ux-compare.json",
+  "wrapper": "registry/react/compare.tsx",
+  "target": "components/agent-ux/compare.tsx",
+  "component": "VgCompare",
+  "handlers": [
+   "onVerdict"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-autonomy-ledger",

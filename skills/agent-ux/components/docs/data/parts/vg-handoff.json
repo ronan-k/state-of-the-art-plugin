@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "escalate transfer human person agent support",
+ "registry": "agent-ux-handoff",
  "file": "agent/handoff.js",
  "module": "agent/index.js",
  "props": [
@@ -106,7 +107,18 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-handoff",
+  "url": "https://agent-ux.example/registry/r/agent-ux-handoff.json",
+  "wrapper": "registry/react/handoff.tsx",
+  "target": "components/agent-ux/handoff.tsx",
+  "component": "VgHandoff",
+  "handlers": [
+   "onContext",
+   "onRequest",
+   "onCancel"
+  ]
+ },
  "usedBy": [
   "vg-clarify",
   "vg-failure"

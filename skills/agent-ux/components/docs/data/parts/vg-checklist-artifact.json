@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "todo tasks tick check list",
+ "registry": "agent-ux-checklist-artifact",
  "file": "canvas/checklist-artifact.js",
  "module": "canvas/index.js",
  "props": [
@@ -143,7 +144,17 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-checklist-artifact",
+  "url": "https://agent-ux.example/registry/r/agent-ux-checklist-artifact.json",
+  "wrapper": "registry/react/checklist-artifact.tsx",
+  "target": "components/agent-ux/checklist-artifact.tsx",
+  "component": "VgChecklistArtifact",
+  "handlers": [
+   "onChange",
+   "onSeen"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-canvas-layout",

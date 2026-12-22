@@ -349,6 +349,9 @@ export class VgKineticScene extends VgElement {
     @container (max-width: 480px) {
       .phone { zoom: 0.72; }
       .listen .caps { font-size: var(--vg-text-2xs); }
+      /* The mood pill takes its own row: beside the caption it would run under the Pause button. */
+      .listen { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+      .listen .mood { grid-column: 1 / -1; justify-self: start; margin-left: 0; }
     }
   `;
 

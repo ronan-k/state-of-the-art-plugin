@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "permissions access memory forget privacy data tools",
+ "registry": "agent-ux-scope",
  "file": "agent/scope.js",
  "module": "agent/index.js",
  "props": [
@@ -102,7 +103,17 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-scope",
+  "url": "https://agent-ux.example/registry/r/agent-ux-scope.json",
+  "wrapper": "registry/react/scope.tsx",
+  "target": "components/agent-ux/scope.tsx",
+  "component": "VgScope",
+  "handlers": [
+   "onMemoryEdit",
+   "onMemoryForget"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-run-track",

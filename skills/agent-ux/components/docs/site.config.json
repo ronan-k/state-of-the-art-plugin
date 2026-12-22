@@ -1,1 +1,6 @@
-{ "name": "Agent UX", "version": "0.1" }
+{
+ "name": "Agent UX",
+ "version": "0.1",
+ "folder": "components",
+ "registryIsPlaceholder": true
+}

@@ -1,22 +1,22 @@
-<vg-example id="listening" title="Listening" note="The transcript arrives word by word. Key words are marked as they are understood, and each one raises an action card. The refund arrives as a card that still needs the customer's yes." stage="phone" card>
+<vg-example id="listening" title="Listening" note="The transcript arrives word by word. Key words are marked as they are understood, and each one raises an action card. The refund arrives as a card that still needs the customer's yes. The customer has not finished, so the mark keeps listening." stage="phone" card>
   <vg-voice-mode id="vm"
     heading="Your assistant"
-    transcript="My parcel came on Wednesday and the lamp is cracked. Can you refund it and leave the new one with my neighbour?"
+    transcript="My parcel came on Wednesday and the lamp is cracked. Can you refund it"
     pace="170"></vg-voice-mode>
   <script type="module">
     const voice = document.getElementById('vm');
-    voice.keywords = ['parcel', 'lamp is cracked', 'refund it', 'with my neighbour'];
+    voice.keywords = ['parcel', 'lamp is cracked', 'refund it'];
     voice.actions = [
       { label: 'Found order #4821: desk lamp', at: 10, icon: 'search', note: 'Delivered on 9 December at 11:42' },
       { label: 'Refund 84,00 € to your card', at: 14, needsYes: true },
-      { label: 'Note for the courier: leave it next door', at: 21, icon: 'edit', note: 'Saved to your account, undo any time' },
     ];
-    voice.play();
+    // play() ends on “thinking”. This customer is mid-sentence: go back to listening.
+    voice.play().then(() => { voice.state = 'listening'; });
   </script>
   <script type="module" data-nocode>
     // Replay so the preview stays alive.
     const voice = document.getElementById('vm');
-    setInterval(() => voice.play(), 9500);
+    setInterval(() => voice.play().then(() => { voice.state = 'listening'; }), 9500);
   </script>
 </vg-example>
 

@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "selection highlight edit rewrite comment",
+ "registry": "agent-ux-inline-ask",
  "file": "canvas/inline-ask.js",
  "module": "canvas/index.js",
  "props": [
@@ -167,7 +168,19 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-inline-ask",
+  "url": "https://agent-ux.example/registry/r/agent-ux-inline-ask.json",
+  "wrapper": "registry/react/inline-ask.tsx",
+  "target": "components/agent-ux/inline-ask.tsx",
+  "component": "VgInlineAsk",
+  "handlers": [
+   "onAsk",
+   "onAccept",
+   "onReject",
+   "onCancel"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-email-draft",

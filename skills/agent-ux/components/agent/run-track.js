@@ -35,7 +35,7 @@ export class VgRunTrack extends VgElement {
     names: { type: String, default: 'current' },
     /** Key of the shapes under the line: auto (only the tiers this run uses) | off */
     legend: { type: String, default: 'auto' },
-    /** Approvals already resolved, so an approved step that is executing says "Approved by you": Approval[] or the run store's { byId, order } (matched on approval.stepId). A step may carry it itself as step.approval: 'approved' | 'edited'. */
+    /** Approvals already resolved, so an approved step says "Approved by you" until it starts and "With your approval" while it runs: Approval[] or the run store's { byId, order } (matched on approval.stepId). A step may carry it itself as step.approval: 'approved' | 'edited'. */
     approvals: Object,
   };
 

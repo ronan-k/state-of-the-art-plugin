@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "devtools events store mock debug",
+ "registry": "agent-ux-run-inspector",
  "file": "genui/run-inspector.js",
  "module": "genui/index.js",
  "props": [
@@ -121,7 +122,16 @@
   "genui/run-inspector.js",
   "genui/run-store.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-run-inspector",
+  "url": "https://agent-ux.example/registry/r/agent-ux-run-inspector.json",
+  "wrapper": "registry/react/run-inspector.tsx",
+  "target": "components/agent-ux/run-inspector.tsx",
+  "component": "VgRunInspector",
+  "handlers": [
+   "onInspect"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-run-debug",

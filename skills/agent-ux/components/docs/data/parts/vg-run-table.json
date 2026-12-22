@@ -78,7 +78,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "history list sort filter runs",
+ "registry": "agent-ux-run-table",
  "file": "observe/run-table.js",
  "module": "observe/index.js",
  "props": [
@@ -191,7 +192,17 @@
   "observe/_util.js",
   "observe/run-table.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-run-table",
+  "url": "https://agent-ux.example/registry/r/agent-ux-run-table.json",
+  "wrapper": "registry/react/run-table.tsx",
+  "target": "components/agent-ux/run-table.tsx",
+  "component": "VgRunTable",
+  "handlers": [
+   "onFilter",
+   "onSelect"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-latency-chart",

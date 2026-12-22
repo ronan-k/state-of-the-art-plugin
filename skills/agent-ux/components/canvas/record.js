@@ -67,14 +67,32 @@ export function recordCounts(fields) {
   return c;
 }
 
-/** "3 fields changed, 1 added, 1 removed" */
+const KINDS = ['changed', 'added', 'removed'];
+const nFields = (n) => `${n} ${n === 1 ? 'field' : 'fields'}`;
+const kindsOf = (c) => KINDS.filter((k) => c[k]);
+const totalOf = (c) => KINDS.reduce((n, k) => n + c[k], 0);
+const split = (c) => kindsOf(c).map((k) => `${c[k]} ${k}`).join(', ');
+
+/** The total first, always the number of rows listed: "5 fields: 3 changed, 1 added, 1 removed", or "3 fields changed". */
 export function recordSummary(fields) {
-  const c = recordCounts(fields);
-  const parts = [];
-  if (c.changed) parts.push(`${c.changed} ${c.changed === 1 ? 'field' : 'fields'} changed`);
-  if (c.added) parts.push(`${c.added} added`);
-  if (c.removed) parts.push(`${c.removed} removed`);
-  return parts.length ? parts.join(', ') : 'No fields changed';
+  const c = recordCounts(fields), kinds = kindsOf(c), n = totalOf(c);
+  if (!n) return 'No fields changed';
+  return kinds.length === 1 ? `${nFields(n)} ${kinds[0]}` : `${nFields(n)}: ${split(c)}`;
+}
+
+/**
+ * The line under the heading: who did what to how many fields, then what was decided since.
+ * "Refund agent changed 7 fields: 4 changed, 2 added, 1 removed · 2 reverted · 11 unchanged"
+ * `decided` counts the decisions by name: { reverted: 2 } or { accepted: 1, rejected: 1 }.
+ */
+export function recordHeadline(fields, { agent = 'The agent', proposed = false, decided = {} } = {}) {
+  const c = recordCounts(fields), kinds = kindsOf(c), n = totalOf(c);
+  const same = c.unchanged ? ` · ${c.unchanged} unchanged` : '';
+  if (!n) return `No fields changed${same}`;
+  const kind = kinds.length === 1 ? kinds[0] : 'changed';
+  const verb = proposed ? `proposes to ${{ changed: 'change', added: 'add', removed: 'remove' }[kind]}` : kind;
+  const so = Object.entries(decided).filter(([, v]) => v).map(([k, v]) => `${v} ${k}`).join(', ');
+  return `${agent} ${verb} ${nFields(n)}${kinds.length > 1 ? `: ${split(c)}` : ''}${so ? ` · ${so}` : ''}${same}`;
 }
 
 /**

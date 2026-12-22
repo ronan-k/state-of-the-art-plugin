@@ -78,6 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
+ "k": "composer textarea send chat box attach stop slash command",
  "registry": "agent-ux-prompt-input",
  "file": "chat/prompt-input.js",
  "module": "chat/index.js",

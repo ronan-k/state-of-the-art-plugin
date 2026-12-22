@@ -40,5 +40,5 @@ const spec = {
 } as const;
 
 export function VgEmpty(props: VgEmptyProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

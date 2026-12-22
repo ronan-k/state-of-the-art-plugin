@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "counter ticker animate count digits",
+ "registry": "agent-ux-number",
  "file": "motion/number.js",
  "module": "motion/index.js",
  "props": [
@@ -149,7 +150,14 @@
   "motion/number.js",
   "motion/spring.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-number",
+  "url": "https://agent-ux.example/registry/r/agent-ux-number.json",
+  "wrapper": "registry/react/number.tsx",
+  "target": "components/agent-ux/number.tsx",
+  "component": "VgNumber",
+  "handlers": []
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-motion-lab",

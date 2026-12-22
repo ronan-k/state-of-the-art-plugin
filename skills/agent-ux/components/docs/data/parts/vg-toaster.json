@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "toast undo notification snackbar alert message",
+ "registry": "agent-ux-toaster",
  "file": "states/toaster.js",
  "module": "states/index.js",
  "props": [
@@ -136,7 +137,14 @@
   "states/toaster.js",
   "states/undoable.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-toaster",
+  "url": "https://agent-ux.example/registry/r/agent-ux-toaster.json",
+  "wrapper": "registry/react/toaster.tsx",
+  "target": "components/agent-ux/toaster.tsx",
+  "component": "VgToaster",
+  "handlers": []
+ },
  "usedBy": [],
  "usedIn": [
   {

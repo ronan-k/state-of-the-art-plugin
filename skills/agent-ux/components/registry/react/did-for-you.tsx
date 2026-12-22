@@ -12,6 +12,8 @@ export interface VgDidItem {
   amount?: number;
   currency?: string;
   icon?: string;
+  /** Colour of the icon tile. */
+  tone?: "ok" | "write" | "costly" | "plain";
   href?: string;
   undoUntil?: number | string;
   noUndoReason?: string;
@@ -38,5 +40,5 @@ const spec = {
 } as const;
 
 export function VgDidForYou(props: VgDidForYouProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

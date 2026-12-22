@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "kanban tasks board assign todo",
+ "registry": "agent-ux-taskboard",
  "file": "agent/taskboard.js",
  "module": "agent/index.js",
  "props": [
@@ -121,7 +122,16 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-taskboard",
+  "url": "https://agent-ux.example/registry/r/agent-ux-taskboard.json",
+  "wrapper": "registry/react/taskboard.tsx",
+  "target": "components/agent-ux/taskboard.tsx",
+  "component": "VgTaskboard",
+  "handlers": [
+   "onTaskSelect"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-subagent-group",

@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "link document reference url read",
+ "registry": "agent-ux-source",
  "file": "agent/source.js",
  "module": "agent/index.js",
  "props": [
@@ -119,7 +120,16 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-source",
+  "url": "https://agent-ux.example/registry/r/agent-ux-source.json",
+  "wrapper": "registry/react/source.tsx",
+  "target": "components/agent-ux/source.tsx",
+  "component": "VgSource",
+  "handlers": [
+   "onOpen"
+  ]
+ },
  "usedBy": [
   "vg-citation",
   "vg-evidence"

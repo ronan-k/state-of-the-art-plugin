@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "avatar identity profile label ai disclosure",
+ "registry": "agent-ux-agent-badge",
  "file": "presence/agent-badge.js",
  "module": "presence/index.js",
  "props": [
@@ -192,7 +193,16 @@
   "presence/presence.js",
   "presence/state-machine.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-agent-badge",
+  "url": "https://agent-ux.example/registry/r/agent-ux-agent-badge.json",
+  "wrapper": "registry/react/agent-badge.tsx",
+  "target": "components/agent-ux/agent-badge.tsx",
+  "component": "VgAgentBadge",
+  "handlers": [
+   "onToggle"
+  ]
+ },
  "usedBy": [],
  "usedIn": [
   {

@@ -39,7 +39,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "errors uptime status reliability monitoring",
+ "registry": "agent-ux-tool-health",
  "file": "observe/tool-health.js",
  "module": "observe/index.js",
  "props": [
@@ -101,7 +102,14 @@
   "observe/_util.js",
   "observe/tool-health.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-tool-health",
+  "url": "https://agent-ux.example/registry/r/agent-ux-tool-health.json",
+  "wrapper": "registry/react/tool-health.tsx",
+  "target": "components/agent-ux/tool-health.tsx",
+  "component": "VgToolHealth",
+  "handlers": []
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-run-table",

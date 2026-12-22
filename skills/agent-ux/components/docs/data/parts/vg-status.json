@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "dot online offline indicator badge connected",
+ "registry": "agent-ux-status",
  "file": "presence/status.js",
  "module": "presence/index.js",
  "props": [
@@ -109,7 +110,14 @@
   "core/icons.js",
   "presence/status.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-status",
+  "url": "https://agent-ux.example/registry/r/agent-ux-status.json",
+  "wrapper": "registry/react/status.tsx",
+  "target": "components/agent-ux/status.tsx",
+  "component": "VgStatus",
+  "handlers": []
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-presence",

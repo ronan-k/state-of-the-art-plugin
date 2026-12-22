@@ -31,5 +31,5 @@ const spec = {
 } as const;
 
 export function VgPresence(props: VgPresenceProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

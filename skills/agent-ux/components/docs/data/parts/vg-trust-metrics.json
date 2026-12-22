@@ -39,7 +39,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "kpi stats score dashboard measures accuracy",
+ "registry": "agent-ux-trust-metrics",
  "file": "agent/trust-metrics.js",
  "module": "agent/index.js",
  "props": [],
@@ -72,7 +73,16 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-trust-metrics",
+  "url": "https://agent-ux.example/registry/r/agent-ux-trust-metrics.json",
+  "wrapper": "registry/react/trust-metrics.tsx",
+  "target": "components/agent-ux/trust-metrics.tsx",
+  "component": "VgTrustMetrics",
+  "handlers": [
+   "onAutonomyReview"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-tool-call",

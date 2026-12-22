@@ -65,6 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
+ "k": "avatar orb thinking listening speaking face logo state",
  "registry": "agent-ux-presence",
  "file": "presence/presence.js",
  "module": "presence/index.js",

@@ -39,7 +39,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "debug preview force test",
+ "registry": "agent-ux-state-switcher",
  "file": "states/state-switcher.js",
  "module": "states/index.js",
  "props": [
@@ -105,7 +106,16 @@
   "core/element.js",
   "states/state-switcher.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-state-switcher",
+  "url": "https://agent-ux.example/registry/r/agent-ux-state-switcher.json",
+  "wrapper": "registry/react/state-switcher.tsx",
+  "target": "components/agent-ux/state-switcher.tsx",
+  "component": "VgStateSwitcher",
+  "handlers": [
+   "onForceState"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-skeleton",

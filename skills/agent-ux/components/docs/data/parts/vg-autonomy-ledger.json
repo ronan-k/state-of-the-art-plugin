@@ -39,7 +39,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "permissions history trust audit",
+ "registry": "agent-ux-autonomy-ledger",
  "file": "observe/autonomy-ledger.js",
  "module": "observe/index.js",
  "props": [
@@ -112,7 +113,16 @@
   "observe/_util.js",
   "observe/autonomy-ledger.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-autonomy-ledger",
+  "url": "https://agent-ux.example/registry/r/agent-ux-autonomy-ledger.json",
+  "wrapper": "registry/react/autonomy-ledger.tsx",
+  "target": "components/agent-ux/autonomy-ledger.tsx",
+  "component": "VgAutonomyLedger",
+  "handlers": [
+   "onSelect"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-audit-log",

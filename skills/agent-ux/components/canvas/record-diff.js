@@ -3,7 +3,7 @@
 // refused on its own: "Revert" for a reversible write the agent already made (pairs with a receipt's
 // Undo), "Accept / Reject" for a write it proposes.
 import { VgElement, define, html, css, announce } from '../core/element.js';
-import { diffRecord, recordCounts, recordSummary, resolveRecord } from './record.js';
+import { diffRecord, recordSummary, recordHeadline, resolveRecord } from './record.js';
 import { cicon, changeStyles, plural, marks } from './_util.js';
 
 const KIND = { added: { sign: '+', label: 'Added' }, removed: { sign: '−', label: 'Removed' }, changed: { sign: '±', label: 'Changed' } };
@@ -30,6 +30,7 @@ export class VgRecordDiff extends VgElement {
     :host { display: block; container-type: inline-size; }
     .rec { border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); overflow: hidden; }
     .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-3) var(--vg-s-5); padding: var(--vg-s-4) var(--vg-s-5); border-bottom: var(--vg-border); }
+    .top > div:first-child { flex: 1 1 24ch; min-width: 0; }
     h3 { font: 600 var(--vg-text-md) / var(--vg-leading-tight) var(--vg-font-sans); overflow-wrap: anywhere; }
     .sum { font-size: var(--vg-text-xs); color: var(--vg-fg-2); }
     .bulk { display: flex; gap: var(--vg-s-3); margin-left: auto; }
@@ -106,23 +107,24 @@ export class VgRecordDiff extends VgElement {
   get decisions() { return Object.fromEntries(this._decisions); }
 
   render() {
-    const fields = this.fields, c = recordCounts(fields);
+    const fields = this.fields;
     const changed = fields.filter((f) => f.kind !== 'unchanged'), same = fields.filter((f) => f.kind === 'unchanged');
     const proposed = this.mode === 'proposed';
     const open = changed.filter((f) => (proposed ? !this._decisions.has(f.path) : this.isOn(f.path)));
     const acts = !this.readonly;
+    const decided = { accepted: 0, rejected: 0, reverted: 0 };
+    for (const d of this._decisions.values()) decided[d]++;
     return html`
       <section class="rec" aria-label="${this.heading || 'Record'}: ${recordSummary(fields)}">
         <header class="top">
           <div>
             ${this.heading ? html`<h3>${this.heading}</h3>` : ''}
-            <p class="sum">${!fields.length ? 'No record to compare' : !changed.length ? `No fields changed · ${c.unchanged} unchanged`
-              : `${this.agent} ${proposed ? 'proposes' : 'changed'}: ${recordSummary(fields).toLowerCase()}${c.unchanged ? ` · ${c.unchanged} unchanged` : ''}`}</p>
+            <p class="sum">${fields.length ? recordHeadline(fields, { agent: this.agent, proposed, decided }) : 'No record to compare'}</p>
           </div>
           ${acts && open.length > 1 ? html`
             <div class="bulk">
               ${proposed ? html`
-                <button class="btn btn-sm" data-click="onRecordRejectAll">Reject all</button>
+                <button class="btn btn-sm" data-click="onRecordRejectAll">Reject ${open.length === changed.length ? 'all' : `remaining ${open.length}`}</button>
                 <button class="btn btn-sm btn-primary" data-click="onRecordAcceptAll">${cicon('check', 14)} Accept ${open.length === changed.length ? 'all' : `remaining ${open.length}`}</button>`
               : html`<button class="btn btn-sm" data-click="onRecordRejectAll">${cicon('undo', 14)} Revert ${open.length === changed.length ? `all ${open.length}` : `remaining ${open.length}`}</button>`}
             </div>` : ''}

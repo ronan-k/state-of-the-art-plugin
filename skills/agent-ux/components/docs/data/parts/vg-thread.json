@@ -78,6 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
+ "k": "chat conversation scroll messages list",
  "registry": "agent-ux-thread",
  "file": "chat/thread.js",
  "module": "chat/index.js",

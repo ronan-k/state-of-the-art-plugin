@@ -37,5 +37,5 @@ const spec = {
 } as const;
 
 export function VgNotSure(props: VgNotSureProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "rename save text field edit",
+ "registry": "agent-ux-inline-edit",
  "file": "states/inline-edit.js",
  "module": "states/index.js",
  "props": [
@@ -155,7 +156,19 @@
   "states/format.js",
   "states/inline-edit.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-inline-edit",
+  "url": "https://agent-ux.example/registry/r/agent-ux-inline-edit.json",
+  "wrapper": "registry/react/inline-edit.tsx",
+  "target": "components/agent-ux/inline-edit.tsx",
+  "component": "VgInlineEdit",
+  "handlers": [
+   "onDiscard",
+   "onSave",
+   "onSaved",
+   "onSaveFailed"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-error",

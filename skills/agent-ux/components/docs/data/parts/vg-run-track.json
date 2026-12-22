@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "progress timeline stepper stations steps stages",
+ "registry": "agent-ux-run-track",
  "file": "agent/run-track.js",
  "module": "agent/index.js",
  "props": [
@@ -126,7 +127,7 @@
    "attr": "approvals",
    "type": "Object",
    "reflect": false,
-   "doc": "Approvals already resolved, so an approved step that is executing says \"Approved by you\": Approval[] or the run store's { byId, order } (matched on approval.stepId). A step may carry it itself as step.approval: 'approved' | 'edited'."
+   "doc": "Approvals already resolved, so an approved step says \"Approved by you\" until it starts and \"With your approval\" while it runs: Approval[] or the run store's { byId, order } (matched on approval.stepId). A step may carry it itself as step.approval: 'approved' | 'edited'."
   }
  ],
  "events": [
@@ -142,7 +143,7 @@
    {
     "kind": "table",
     "topic": "props",
-    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>steps</code></td><td>Step[]</td><td>In run order</td></tr><tr><td><code>selected</code></td><td>String</td><td>id of the selected step</td></tr><tr><td><code>density</code></td><td><code>auto</code> | <code>full</code> | <code>mid</code> | <code>lean</code> | <code>dense</code></td><td>Auto gives up detail in steps, by room per station: <code>full</code> (104px and more: name on two lines, tier), <code>mid</code> (72px: name on one line, tier), <code>lean</code> (52px: number and duration only), <code>dense</code> (number only). The shown level is the <code>data-d</code> attribute of the track and the <code>shownDensity</code> getter</td></tr><tr><td><code>blocked</code></td><td>String</td><td>The run is held for the user although no step is <code>waiting</code>: <code>question</code>, <code>plan</code>, <code>budget</code>, <code>approval</code>, or your own words. The header then reads &quot;Waiting for your answer&quot; (and so on) in the costly colour instead of &quot;Up next&quot;, and the next station is drawn held</td></tr><tr><td><code>names</code></td><td><code>current</code> | <code>all</code></td><td>Captions in the compact densities: <code>current</code> (default) names only the current station, <code>all</code> keeps a short name under every station</td></tr><tr><td><code>approvals</code></td><td>Approval[] or <code>{ byId, order }</code></td><td>Approvals already resolved (matched on <code>approval.stepId</code>), so an approved step that is executing says &quot;Approved by you&quot;. A step may carry it itself as <code>step.approval: 'approved' | 'edited'</code></td></tr><tr><td><code>legend</code></td><td><code>auto</code> | <code>off</code></td><td><code>auto</code> shows one quiet row with only the tiers this run uses, plus &quot;Failed&quot; when a step failed. <code>off</code> removes the row (use it when several tracks share a screen)</td></tr><tr><td><code>label</code></td><td>String</td><td>Name of the run, used in the accessible name of the list</td></tr></tbody></table>"
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>steps</code></td><td>Step[]</td><td>In run order</td></tr><tr><td><code>selected</code></td><td>String</td><td>id of the selected step</td></tr><tr><td><code>density</code></td><td><code>auto</code> | <code>full</code> | <code>mid</code> | <code>lean</code> | <code>dense</code></td><td>Auto gives up detail in steps, by room per station: <code>full</code> (104px and more: name on two lines, tier), <code>mid</code> (72px: name on one line, tier), <code>lean</code> (52px: number and duration only), <code>dense</code> (number only). The shown level is the <code>data-d</code> attribute of the track and the <code>shownDensity</code> getter</td></tr><tr><td><code>blocked</code></td><td>String</td><td>The run is held for the user although no step is <code>waiting</code>: <code>question</code>, <code>plan</code>, <code>budget</code>, <code>approval</code>, or your own words. The header then reads &quot;Waiting for your answer&quot; (and so on) in the costly colour instead of &quot;Up next&quot;, and the next station is drawn held</td></tr><tr><td><code>names</code></td><td><code>current</code> | <code>all</code></td><td>Captions in the compact densities: <code>current</code> (default) names only the current station, <code>all</code> keeps a short name under every station</td></tr><tr><td><code>approvals</code></td><td>Approval[] or <code>{ byId, order }</code></td><td>Approvals already resolved (matched on <code>approval.stepId</code>), so an approved step says &quot;Approved by you&quot; until it starts and &quot;With your approval&quot; while it runs. A step may carry it itself as <code>step.approval: 'approved' | 'edited'</code></td></tr><tr><td><code>legend</code></td><td><code>auto</code> | <code>off</code></td><td><code>auto</code> shows one quiet row with only the tiers this run uses, plus &quot;Failed&quot; when a step failed. <code>off</code> removes the row (use it when several tracks share a screen)</td></tr><tr><td><code>label</code></td><td>String</td><td>Name of the run, used in the accessible name of the list</td></tr></tbody></table>"
    },
    {
     "kind": "table",
@@ -168,7 +169,16 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-run-track",
+  "url": "https://agent-ux.example/registry/r/agent-ux-run-track.json",
+  "wrapper": "registry/react/run-track.tsx",
+  "target": "components/agent-ux/run-track.tsx",
+  "component": "VgRunTrack",
+  "handlers": [
+   "onStepSelect"
+  ]
+ },
  "usedBy": [
   "vg-steps",
   "vg-status"

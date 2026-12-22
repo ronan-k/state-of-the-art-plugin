@@ -39,7 +39,8 @@
   "height": 0,
   "stage": "flush"
  },
- "registry": "",
+ "k": "easing curves spring animation debug",
+ "registry": "agent-ux-motion-lab",
  "file": "motion/motion-lab.js",
  "module": "motion/index.js",
  "props": [
@@ -91,7 +92,16 @@
   "motion/motion-lab.js",
   "motion/spring.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-motion-lab",
+  "url": "https://agent-ux.example/registry/r/agent-ux-motion-lab.json",
+  "wrapper": "registry/react/motion-lab.tsx",
+  "target": "components/agent-ux/motion-lab.tsx",
+  "component": "VgMotionLab",
+  "handlers": [
+   "onCurveChange"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-collapse",

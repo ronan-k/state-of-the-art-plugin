@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "flush"
  },
- "registry": "",
+ "k": "offline alert notice warning session",
+ "registry": "agent-ux-banner",
  "file": "states/banner.js",
  "module": "states/index.js",
  "props": [
@@ -201,7 +202,22 @@
   "states/banner.js",
   "states/format.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-banner",
+  "url": "https://agent-ux.example/registry/r/agent-ux-banner.json",
+  "wrapper": "registry/react/banner.tsx",
+  "target": "components/agent-ux/banner.tsx",
+  "component": "VgBanner",
+  "handlers": [
+   "onOffline",
+   "onOnline",
+   "onExpired",
+   "onAction",
+   "onStay",
+   "onSignin",
+   "onDismiss"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-async",

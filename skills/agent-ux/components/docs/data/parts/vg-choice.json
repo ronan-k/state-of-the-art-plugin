@@ -78,7 +78,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "radio checkbox select options poll pick",
+ "registry": "agent-ux-choice",
  "file": "genui/choice.js",
  "module": "genui/index.js",
  "props": [
@@ -173,7 +174,16 @@
   "core/icons.js",
   "genui/choice.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-choice",
+  "url": "https://agent-ux.example/registry/r/agent-ux-choice.json",
+  "wrapper": "registry/react/choice.tsx",
+  "target": "components/agent-ux/choice.tsx",
+  "component": "VgChoice",
+  "handlers": [
+   "onChange"
+  ]
+ },
  "usedBy": [
   "vg-surface"
  ],

@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "file upload document image remove",
+ "registry": "agent-ux-attachment",
  "file": "chat/attachment.js",
  "module": "chat/index.js",
  "props": [
@@ -156,7 +157,16 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-attachment",
+  "url": "https://agent-ux.example/registry/r/agent-ux-attachment.json",
+  "wrapper": "registry/react/attachment.tsx",
+  "target": "components/agent-ux/attachment.tsx",
+  "component": "VgAttachment",
+  "handlers": [
+   "onRemove"
+  ]
+ },
  "usedBy": [
   "vg-prompt-input"
  ],

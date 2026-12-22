@@ -552,12 +552,12 @@
   --vg-control-h: 26px;
   --vg-control-h-sm: 24px;
   --vg-btn-weight: 700;
-  --vg-btn-transform: lowercase;
+  --vg-btn-transform: none;
   --vg-tier-border-w: 1px;
   --vg-tier-weight: 400;
   --vg-tier-transform: lowercase;
   --vg-tier-tracking: 0em;
-  --vg-caps-transform: lowercase;
+  --vg-caps-transform: none;
   --vg-caps-weight: 400;
   --vg-heading-weight: 700;
   --vg-dur-1: 60ms;

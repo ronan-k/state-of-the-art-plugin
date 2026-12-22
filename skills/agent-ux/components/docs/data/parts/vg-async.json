@@ -78,7 +78,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "loading error empty fetch retry states",
+ "registry": "agent-ux-async",
  "file": "states/async.js",
  "module": "states/index.js",
  "props": [
@@ -194,7 +195,17 @@
   "states/format.js",
   "states/skeleton.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-async",
+  "url": "https://agent-ux.example/registry/r/agent-ux-async.json",
+  "wrapper": "registry/react/async.tsx",
+  "target": "components/agent-ux/async.tsx",
+  "component": "VgAsync",
+  "handlers": [
+   "onSettled",
+   "onState"
+  ]
+ },
  "usedBy": [
   "vg-error",
   "vg-skeleton",

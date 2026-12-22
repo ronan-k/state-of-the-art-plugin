@@ -3,7 +3,8 @@
    like a commit: terse, timestamped, greppable."
 
    Type     One monospace family for titles, text and data, at 13 px. Hierarchy comes from
-            weight and from lowercase labels, never from size.
+            weight, never from size. Only the risk tags, whose words are the kit's own, are
+            lowercase: any other label may carry a customer's name, which keeps its case.
    Colour   One phosphor. Green on near-black in the dark (its home), a green-bar listing on
             paper in the light. Amber is reserved for what needs approval.
    Motion   Stepped. Nothing eases: a change is repainted in two or three frames inside
@@ -44,12 +45,12 @@
   --vg-control-h-sm: 24px;
 
   --vg-btn-weight: 700;
-  --vg-btn-transform: lowercase;
+  --vg-btn-transform: none;       /* "Reply to Inès Martin": a button often names a person */
   --vg-tier-border-w: 1px;
   --vg-tier-weight: 400;
   --vg-tier-transform: lowercase;
   --vg-tier-tracking: 0em;
-  --vg-caps-transform: lowercase;
+  --vg-caps-transform: none;      /* labels carry names too: people, apps, record fields */
   --vg-caps-weight: 400;
   --vg-heading-weight: 700;
   /* Headings keep their case: they carry customer names, emails and amounts. */

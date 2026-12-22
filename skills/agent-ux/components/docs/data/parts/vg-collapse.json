@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "accordion disclosure expand details toggle",
+ "registry": "agent-ux-collapse",
  "file": "motion/collapse.js",
  "module": "motion/index.js",
  "props": [
@@ -118,7 +119,16 @@
   "core/element.js",
   "motion/collapse.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-collapse",
+  "url": "https://agent-ux.example/registry/r/agent-ux-collapse.json",
+  "wrapper": "registry/react/collapse.tsx",
+  "target": "components/agent-ux/collapse.tsx",
+  "component": "VgCollapse",
+  "handlers": [
+   "onToggle"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-toaster",

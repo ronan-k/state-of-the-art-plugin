@@ -13,7 +13,7 @@
    "stage": "pad",
    "width": 390,
    "height": 0,
-   "card": false,
+   "card": true,
    "imports": [],
    "body": "<div class=\"ex-stack\">\n  <vg-app-bar id=\"ab-1\" heading=\"Order #4821\" back></vg-app-bar>\n  <vg-app-bar id=\"ab-2\" heading=\"Your refunds\" action=\"Help\"></vg-app-bar>\n  <vg-app-bar id=\"ab-3\" heading=\"Replacement\" back action=\"Cancel\"></vg-app-bar>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"ab-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"ab-ev\">Press back or an action.</p>\n</div>\n<script type=\"module\">\n  document.getElementById('ab-1').addEventListener('vg-back', () => { /* navigate back in your router */ });\n  document.getElementById('ab-2').addEventListener('vg-action', () => { /* open help */ });\n</script>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('ab-ev');\n  for (const id of ['ab-1', 'ab-2', 'ab-3']) {\n    const bar = document.getElementById(id);\n    bar.addEventListener('vg-back', () => { ev.textContent = `vg-back from “${bar.heading}”`; });\n    bar.addEventListener('vg-action', (e) => { ev.textContent = `vg-action ${JSON.stringify(e.detail)}`; });\n  }\n  document.getElementById('ab-reset').addEventListener('click', () => { ev.textContent = 'Press back or an action.'; });\n</script>",
    "code": "<div class=\"ex-stack\">\n  <vg-app-bar id=\"ab-1\" heading=\"Order #4821\" back></vg-app-bar>\n  <vg-app-bar id=\"ab-2\" heading=\"Your refunds\" action=\"Help\"></vg-app-bar>\n  <vg-app-bar id=\"ab-3\" heading=\"Replacement\" back action=\"Cancel\"></vg-app-bar>\n</div>\n\n<script type=\"module\">\n  document.getElementById('ab-1').addEventListener('vg-back', () => { /* navigate back in your router */ });\n  document.getElementById('ab-2').addEventListener('vg-action', () => { /* open help */ });\n</script>",
@@ -26,7 +26,7 @@
    "stage": "phone",
    "width": 0,
    "height": 0,
-   "card": true,
+   "card": false,
    "imports": [],
    "body": "<vg-app-bar heading=\"Order #4821\" back action=\"Help\"></vg-app-bar>\n<vg-assistant-sheet id=\"ab-sheet\" heading=\"Your assistant\"></vg-assistant-sheet>\n<script type=\"module\">\n  const sheet = document.getElementById('ab-sheet');\n  sheet.messages = [{ role: 'agent', text: 'Your new lamp is with the carrier. It should arrive on Tuesday.' }];\n  sheet.suggestions = ['Change the address', 'Talk to a person'];\n</script>",
    "code": "<vg-app-bar heading=\"Order #4821\" back action=\"Help\"></vg-app-bar>\n<vg-assistant-sheet id=\"ab-sheet\" heading=\"Your assistant\"></vg-assistant-sheet>\n<script type=\"module\">\n  const sheet = document.getElementById('ab-sheet');\n  sheet.messages = [{ role: 'agent', text: 'Your new lamp is with the carrier. It should arrive on Tuesday.' }];\n  sheet.suggestions = ['Change the address', 'Talk to a person'];\n</script>",
@@ -47,12 +47,14 @@
   }
  ],
  "card": {
-  "ex": "phone",
-  "width": 0,
+  "ex": "variants",
+  "width": 300,
   "height": 0,
-  "stage": "phone"
+  "stage": "pad",
+  "zoom": 1.6
  },
- "registry": "",
+ "k": "header navigation back title toolbar navbar",
+ "registry": "agent-ux-app-bar",
  "file": "client/app-bar.js",
  "module": "client/index.js",
  "props": [
@@ -113,7 +115,17 @@
   "core/icons.js",
   "themes/brand.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-app-bar",
+  "url": "https://agent-ux.example/registry/r/agent-ux-app-bar.json",
+  "wrapper": "registry/react/app-bar.tsx",
+  "target": "components/agent-ux/app-bar.tsx",
+  "component": "VgAppBar",
+  "handlers": [
+   "onBack",
+   "onAction"
+  ]
+ },
  "usedBy": [],
  "usedIn": [
   {

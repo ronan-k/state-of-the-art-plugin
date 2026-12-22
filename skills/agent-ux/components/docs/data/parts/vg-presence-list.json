@@ -41,7 +41,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "animate enter exit reorder flip list",
+ "registry": "agent-ux-presence-list",
  "file": "motion/presence-list.js",
  "module": "motion/index.js",
  "props": [
@@ -102,7 +103,16 @@
   "motion/presence-list.js",
   "motion/spring.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-presence-list",
+  "url": "https://agent-ux.example/registry/r/agent-ux-presence-list.json",
+  "wrapper": "registry/react/presence-list.tsx",
+  "target": "components/agent-ux/presence-list.tsx",
+  "component": "VgPresenceList",
+  "handlers": [
+   "onExited"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-number",

@@ -78,7 +78,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "spans waterfall observability debug timeline",
+ "registry": "agent-ux-trace",
  "file": "observe/trace.js",
  "module": "observe/index.js",
  "props": [
@@ -154,7 +155,16 @@
   "observe/trace-layout.js",
   "observe/trace.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-trace",
+  "url": "https://agent-ux.example/registry/r/agent-ux-trace.json",
+  "wrapper": "registry/react/trace.tsx",
+  "target": "components/agent-ux/trace.tsx",
+  "component": "VgTrace",
+  "handlers": [
+   "onSpanSelect"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-tool-health",

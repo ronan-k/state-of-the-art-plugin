@@ -5,6 +5,9 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+/** “1 part”, “2 parts”. */
+export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+
 /** Bring `item` into view inside its own scrolling `box`, without moving the page (scrollIntoView moves both). */
 export function reveal(item, box, pad = 12) {
   if (!item || !box) return;
@@ -99,7 +102,7 @@ export async function mountShell(active) {
 
 /* ---------- search ---------- */
 
-/** Rank parts against a query: tag, name, library, description. Empty query keeps catalogue order. */
+/** Rank parts against a query: tag, name, search words (parts.meta.json), library, description. Empty query keeps catalogue order. */
 export function searchParts(index, query) {
   const all = index.libs.flatMap((l) => l.parts.map((t) => index.parts[t]));
   const q = query.trim().toLowerCase().replace(/^<|>$/g, '');
@@ -108,11 +111,11 @@ export function searchParts(index, query) {
   const scored = [];
   for (const p of all) {
     const lib = index.libs.find((l) => l.id === p.lib);
-    const hay = { tag: p.tag, name: p.name.toLowerCase(), code: p.code.toLowerCase().replace('·', ''), lib: lib.name.toLowerCase(), d: p.d.toLowerCase() };
+    const hay = { tag: p.tag, name: p.name.toLowerCase(), code: p.code.toLowerCase().replace('·', ''), lib: lib.name.toLowerCase(), d: p.d.toLowerCase(), k: (p.k || '').split(' ') };
     let score = 0;
     for (const w of words) {
       const s = hay.tag === w || hay.tag === 'vg-' + w ? 100 : hay.tag.startsWith('vg-' + w) || hay.name.startsWith(w) ? 60
-        : hay.tag.includes(w) || hay.name.includes(w) ? 40 : hay.code === w.replace(/[·\s-]/g, '') ? 50 : hay.lib === w ? 25 : hay.d.includes(w) ? 10 : -1;
+        : hay.tag.includes(w) || hay.name.includes(w) ? 40 : hay.code === w.replace(/[·\s-]/g, '') ? 50 : hay.k.includes(w) ? 35 : hay.lib === w ? 25 : w.length > 2 && hay.k.some((k) => k.startsWith(w)) ? 20 : hay.d.includes(w) ? 10 : -1;
       if (s < 0) { score = -1; break; }
       score += s;
     }
@@ -267,14 +270,24 @@ export function highlight(code) {
   return out.join('');
 }
 
-async function copyText(text, btn) {
+let sayBox;
+function say(text) {
+  if (!sayBox) { sayBox = document.createElement('p'); sayBox.className = 'l-sr'; sayBox.setAttribute('role', 'status'); document.body.append(sayBox); }
+  sayBox.textContent = '';
+  setTimeout(() => { sayBox.textContent = text; }, 30);
+}
+
+export async function copyText(text, btn) {
   try { await navigator.clipboard.writeText(text); } catch {
     const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove();
   }
-  if (!btn) return;
+  // The button says so, on screen and by name; a second press while it does only copies again.
+  if (!btn || btn.hasAttribute('data-done')) return;
   const was = btn.textContent;
-  btn.textContent = 'Copied'; btn.setAttribute('data-done', '');
-  setTimeout(() => { btn.textContent = was; btn.removeAttribute('data-done'); }, 1400);
+  const name = btn.getAttribute('aria-label');
+  btn.textContent = 'Copied'; btn.setAttribute('data-done', ''); btn.removeAttribute('aria-label');
+  say('Copied');
+  setTimeout(() => { btn.textContent = was; btn.removeAttribute('data-done'); if (name) btn.setAttribute('aria-label', name); }, 1400);
 }
 
 /** A code block with a copy button. `fold: n` shows the first n lines of a longer block, with a control to open the rest (copy always takes all of it). */
@@ -303,11 +316,31 @@ export function codeBlock(code, label = 'Copy', { fold = 0 } = {}) {
   return box;
 }
 
-/** One shell line with a copy button. */
-export function commandLine(cmd) {
+/** One shell line with a copy button. `mark` is a piece of it to underline (a placeholder to replace). */
+export function commandLine(cmd, { mark = '' } = {}) {
   const box = document.createElement('div');
   box.className = 'l-line';
-  box.innerHTML = `<span class="p" aria-hidden="true">$</span><code tabindex="0">${esc(cmd)}</code><button class="l-copy" type="button">Copy</button>`;
+  box.innerHTML = `<span class="p" aria-hidden="true">$</span><code tabindex="0">${mark ? esc(cmd).replace(esc(mark), `<mark>${esc(mark)}</mark>`) : esc(cmd)}</code><button class="l-copy" type="button">Copy</button>`;
   $('button', box).addEventListener('click', (e) => copyText(cmd, e.currentTarget));
   return box;
+}
+
+/* ---------- the registry: one address, from docs/data (docs/site.config.json or registry/build.mjs) ---------- */
+
+/** The host in the registry's address, when that address is only a placeholder; '' once it is real. */
+export const placeholderHost = (index) => (index.kit.registryIsPlaceholder && index.kit.registryBase ? new URL(index.kit.registryBase).host : '');
+
+/** The shadcn line for one registry item, its placeholder host marked. */
+export const registryLine = (index, item) => commandLine(`npx shadcn@latest add ${index.kit.registryBase}/${item}.json`, { mark: placeholderHost(index) });
+
+/** What to say under such a line (HTML), or '' once the address is real. */
+export function registryNote(index) {
+  const host = placeholderHost(index);
+  return host ? `<b class="l-swap">${esc(host)} is a placeholder.</b> Replace it with the address where you serve <code>registry/</code>: <a href="start.html#react">how to serve it</a>.` : '';
+}
+
+/** The HTML to paste for one example of a part: what it loads, then the markup (paths from the kit's root). */
+export function htmlSnippet(part, ex) {
+  const extra = ex.imports.map((src) => `<script type="module" src="${src.replace(/^\.\.\//, '')}"></script>`);
+  return [`<link rel="stylesheet" href="tokens/tokens.css">`, `<script type="module" src="${part.file}"></script>`, ...extra, '', ex.code].join('\n');
 }

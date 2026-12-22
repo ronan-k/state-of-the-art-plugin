@@ -24,5 +24,5 @@ const spec = {
 } as const;
 
 export function VgPhone(props: VgPhoneProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

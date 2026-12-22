@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "compare changes accept reject redline",
+ "registry": "agent-ux-diff",
  "file": "canvas/diff-view.js",
  "module": "canvas/index.js",
  "props": [
@@ -190,7 +191,18 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-diff",
+  "url": "https://agent-ux.example/registry/r/agent-ux-diff.json",
+  "wrapper": "registry/react/diff.tsx",
+  "target": "components/agent-ux/diff.tsx",
+  "component": "VgDiff",
+  "handlers": [
+   "onAccept",
+   "onReject",
+   "onChange"
+  ]
+ },
  "usedBy": [
   "vg-version-history"
  ],

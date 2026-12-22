@@ -14,7 +14,7 @@ import {
 import {
   createHistory, addVersion, restore, compare, step, select, describe, changeSummary, currentVersion, authorLabel,
 } from '../canvas/versions.js';
-import { flatten, diffRecord, recordSummary, recordCounts, resolveRecord, labelFor, formatValue } from '../canvas/record.js';
+import { flatten, diffRecord, recordSummary, recordHeadline, recordCounts, resolveRecord, labelFor, formatValue } from '../canvas/record.js';
 import {
   isValidEmail, parseAddress, parseRecipients, addRecipients, invalidRecipients, sendLabel, editedFields, sendBlocker, formatBytes,
 } from '../canvas/email.js';
@@ -510,7 +510,13 @@ test('diffRecord: changed, added, removed, unchanged, long values', () => {
   assert.ok(by.notes.words.some((o) => o.op === 'ins' && o.text.includes('Refunded')));
   assert.equal(by.status.words, undefined);
   assert.deepEqual(recordCounts(fields), { changed: 4, added: 2, removed: 1, unchanged: 3 });
-  assert.equal(recordSummary(fields), '4 fields changed, 2 added, 1 removed');
+  // The first number is the number of rows listed (changed, added and removed), whatever was decided since.
+  assert.equal(recordSummary(fields), '7 fields: 4 changed, 2 added, 1 removed');
+  assert.equal(recordSummary(fields.filter((f) => f.kind === 'added')), '2 fields added');
+  assert.equal(recordHeadline(fields, { agent: 'Refund agent' }), 'Refund agent changed 7 fields: 4 changed, 2 added, 1 removed · 3 unchanged');
+  assert.equal(recordHeadline(fields, { agent: 'Refund agent', decided: { reverted: 2 } }), 'Refund agent changed 7 fields: 4 changed, 2 added, 1 removed · 2 reverted · 3 unchanged');
+  assert.equal(recordHeadline(fields.filter((f) => f.path === 'status'), { proposed: true, decided: { accepted: 1, rejected: 0 } }), 'The agent proposes to change 1 field · 1 accepted');
+  assert.equal(recordHeadline(diffRecord(before, before)), 'No fields changed · 8 unchanged');
   assert.equal(recordSummary(diffRecord(before, before)), 'No fields changed');
   assert.deepEqual(fields.map((f) => f.path).slice(0, 3), ['name', 'email', 'status'], 'order of the record is kept');
   // Per-field decisions: keep only the status change.

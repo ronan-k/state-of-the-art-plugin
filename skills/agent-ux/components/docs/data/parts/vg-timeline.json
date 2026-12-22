@@ -78,6 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
+ "k": "undo history log feed activity receipts audit filter",
  "registry": "agent-ux-timeline",
  "file": "agent/timeline.js",
  "module": "agent/index.js",
@@ -207,6 +208,7 @@
   "component": "VgTimeline",
   "handlers": [
    "onUndo",
+   "onOpen",
    "onFilter"
   ]
  },

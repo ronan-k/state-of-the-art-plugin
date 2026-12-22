@@ -16,7 +16,7 @@ export class VgSteps extends VgElement {
     steps: Array,
     /** id of a step to open and mark, for example the one picked on <vg-run-track> */
     selected: { type: String, reflect: true },
-    /** Approvals already resolved, so an approved step that is executing says "Approved by you": Approval[] or the run store's { byId, order } (matched on approval.stepId). A step may carry it itself as step.approval: 'approved' | 'edited'. */
+    /** Approvals already resolved, so an approved step says "Approved by you" until it starts and "With your approval" while it runs: Approval[] or the run store's { byId, order } (matched on approval.stepId). A step may carry it itself as step.approval: 'approved' | 'edited'. */
     approvals: Object,
   };
 

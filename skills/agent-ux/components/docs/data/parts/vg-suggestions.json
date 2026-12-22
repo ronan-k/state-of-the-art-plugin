@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "prompts chips quick replies starters follow-up",
+ "registry": "agent-ux-suggestions",
  "file": "chat/suggestions.js",
  "module": "chat/index.js",
  "props": [
@@ -124,7 +125,16 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-suggestions",
+  "url": "https://agent-ux.example/registry/r/agent-ux-suggestions.json",
+  "wrapper": "registry/react/suggestions.tsx",
+  "target": "components/agent-ux/suggestions.tsx",
+  "component": "VgSuggestions",
+  "handlers": [
+   "onSuggest"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-reasoning",

@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "permissions level control trust slider settings",
+ "registry": "agent-ux-autonomy",
  "file": "agent/autonomy.js",
  "module": "agent/index.js",
  "props": [
@@ -125,7 +126,16 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-autonomy",
+  "url": "https://agent-ux.example/registry/r/agent-ux-autonomy.json",
+  "wrapper": "registry/react/autonomy.tsx",
+  "target": "components/agent-ux/autonomy.tsx",
+  "component": "VgAutonomy",
+  "handlers": [
+   "onChange"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-approval",

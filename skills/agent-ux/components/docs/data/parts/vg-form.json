@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "input fields validation submit errors",
+ "registry": "agent-ux-form",
  "file": "genui/form.js",
  "module": "genui/index.js",
  "props": [
@@ -151,7 +152,17 @@
   "core/icons.js",
   "genui/form.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-form",
+  "url": "https://agent-ux.example/registry/r/agent-ux-form.json",
+  "wrapper": "registry/react/form.tsx",
+  "target": "components/agent-ux/form.tsx",
+  "component": "VgForm",
+  "handlers": [
+   "onInvalid",
+   "onSubmit"
+  ]
+ },
  "usedBy": [
   "vg-surface"
  ],

@@ -78,6 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
+ "k": "blank zero no results first use onboarding",
  "registry": "agent-ux-empty",
  "file": "states/empty.js",
  "module": "states/index.js",

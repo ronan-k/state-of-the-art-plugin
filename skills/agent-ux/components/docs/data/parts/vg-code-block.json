@@ -78,7 +78,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "syntax snippet copy highlight pre",
+ "registry": "agent-ux-code-block",
  "file": "chat/code-block.js",
  "module": "chat/index.js",
  "props": [
@@ -160,7 +161,16 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-code-block",
+  "url": "https://agent-ux.example/registry/r/agent-ux-code-block.json",
+  "wrapper": "registry/react/code-block.tsx",
+  "target": "components/agent-ux/code-block.tsx",
+  "component": "VgCodeBlock",
+  "handlers": [
+   "onCopy"
+  ]
+ },
  "usedBy": [
   "vg-markdown"
  ],

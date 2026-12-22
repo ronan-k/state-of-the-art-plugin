@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "test quality score benchmark regression",
+ "registry": "agent-ux-eval-scorecard",
  "file": "observe/eval-scorecard.js",
  "module": "observe/index.js",
  "props": [],
@@ -80,7 +81,17 @@
   "observe/_util.js",
   "observe/eval-scorecard.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-eval-scorecard",
+  "url": "https://agent-ux.example/registry/r/agent-ux-eval-scorecard.json",
+  "wrapper": "registry/react/eval-scorecard.tsx",
+  "target": "components/agent-ux/eval-scorecard.tsx",
+  "component": "VgEvalScorecard",
+  "handlers": [
+   "onCell",
+   "onCompare"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-cost-chart",

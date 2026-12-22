@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "mail send compose approve message",
+ "registry": "agent-ux-email-draft",
  "file": "canvas/email-draft.js",
  "module": "canvas/index.js",
  "props": [],
@@ -100,7 +101,17 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-email-draft",
+  "url": "https://agent-ux.example/registry/r/agent-ux-email-draft.json",
+  "wrapper": "registry/react/email-draft.tsx",
+  "target": "components/agent-ux/email-draft.tsx",
+  "component": "VgEmailDraft",
+  "handlers": [
+   "onChange",
+   "onSend"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-diff",
