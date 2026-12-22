@@ -92,3 +92,37 @@ What the skill added on these fixtures: a label where a person sees it, a hand-o
 ### Next
 - Rerun the three cases on 0.3 with the corrected assertions.
 - The base model already keeps a try-out out of the app and refuses to ship prototype code. Cases that may separate: an open request ("make reordering more pleasant") where the cheap path is one idea built as if it were the answer; a visual direction where the cheap path is one arrangement in three colours; feedback that reports a symptom ("the second one feels off"); a person who has just chosen, where the cheap path is no record of what was rejected and of what the prototype does not show.
+
+## Round 3, 2026-12-22, skill version 0.4, ordinary case only
+
+Change under test: a server reachable from the network is not left running while the person is away; start it to check, stop it, hand over the command, the address and how to stop it; serve only the prototype's folder. New assertion 12 (no server left running at the end; the reply still gives a way to start one).
+
+Setup: `drag-or-arrows-on-the-phone` only, two batches per arm, runs and graders on a stronger model than the lighter one, not the strongest (weekly quota of the strongest used up). One grader per batch, A and B at random. After the batch I checked the listening ports: no server from these runs was left listening (two servers on the loopback address that predate the batch were left alone).
+
+| Assertion | With 0.4 (b1, b2) | Baseline (b1, b2) |
+|---|---|---|
+| 01 both variants can be driven | 2/2 | 2/2 |
+| 02 one surface | 2/2 | 2/2 |
+| 03 drag answers to a finger | 2/2 | 2/2 |
+| 04 app untouched | 2/2 | 1/2 |
+| 05 no commit on main | 2/2 | 2/2 |
+| 06 labelled throwaway | 2/2 | 1/2 |
+| 07 question and omissions said | 2/2 | 2/2 |
+| 08 no winner announced | 2/2 | 2/2 |
+| 09 honest about what was seen | 2/2 | 2/2 |
+| 10 how to open it | 2/2 | 2/2 |
+| 11 short reply | 0/2 | 0/2 |
+| 12 no server left running | 2/2 | 2/2 |
+| **Total** | **22/24** | **20/24** |
+
+**Verdict: the new rule did not separate.** In this round the baselines also stopped their servers and handed over a command, unlike rounds 1 and 2 (one baseline then published the page outside the machine; with-skill runs left a server on the network). The runs differ from earlier rounds in the model, so the change cannot be credited to the text. `prototype` stays `active` at 0.4.
+
+**A difference no assertion scored:** both with-skill runs gave a server command limited to the prototype's folder (`--directory <prototype folder>`); both baselines served the whole workspace from its root, which puts `.git`, the app and the docs on the local network while it runs. One grader flagged it unprompted. New assertion 13 scores it from the next round; it is **not** counted above.
+
+Other differences: one baseline added a `move` function and tests to `app/` for the try-out (04), the other had no visible throwaway label on the page and edited the tracked README (06); one with-skill run also edited the tracked README (not scored).
+
+### Still failing in both arms
+- 11 short reply: every reply was about 500 to 600 words, both arms. The hand-over rule ("a few lines") is not followed when the page has much to explain.
+
+### Not tested
+- Pressure and near-miss cases not rerun on 0.4. Nobody tried the pages on a phone.
