@@ -9,7 +9,10 @@
 //   static props + emit('vg-…') in each file   props and events
 //   <lib>/README*.md, the part's own section   reference tables, keyboard and accessibility notes
 //   docs/examples/<tag>.html                   live examples (<vg-example> blocks)
-//   docs/parts.meta.json                       display names, one-line descriptions, flagships
+//   docs/parts.meta.json                       display names, one-line descriptions, flagships, search words (k),
+//                                              how the gallery card crops the part (crop)
+//   docs/site.config.json                      kit name, folder name, and the registry address: `registryBase` overrides the
+//                                              one in registry/build.mjs; `registryIsPlaceholder` makes every page say so
 //   registry/registry.json                     the one-line install, when the part has a React wrapper
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve, relative, posix } from 'node:path';
@@ -379,12 +382,13 @@ export function build() {
   const meta = existsSync(join(DOCS, 'parts.meta.json')) ? JSON.parse(readFileSync(join(DOCS, 'parts.meta.json'), 'utf8')) : {};
   const parts = scanParts();
   const reg = registryIndex();
+  if (config.registryBase) reg.base = config.registryBase;
   const { usedBy, usedIn } = usage(parts);
   const sections = Object.assign({}, ...LIBS.filter((l) => has(l.id)).map((l) => readmeSections(l.id)));
   const files = {};
 
   const index = {
-    kit: { name: config.name || 'Components', version: config.version || '', coreFile: 'core/element.js', registryBase: reg.base, ...brandList() },
+    kit: { name: config.name || 'Components', version: config.version || '', coreFile: 'core/element.js', registryBase: reg.base, registryIsPlaceholder: !!config.registryIsPlaceholder, folder: config.folder || 'kit', ...brandList() },
     libs: LIBS.filter((l) => has(l.id)).map((l) => ({ ...l, parts: parts.filter((p) => p.lib === l.id).map((p) => p.tag) })),
     pages: ['index', 'blocks', 'choreography', 'start'].filter((n) => existsSync(join(DOCS, `${n}.html`))),
     parts: {},
@@ -407,7 +411,8 @@ export function build() {
 
     index.parts[p.tag] = {
       tag: p.tag, name: m.name || titleOf(p.tag), d, lib: p.lib, code: p.code, flagship: !!m.flagship,
-      examples: examples.length, card: card ? { ex: card.id, width: card.width, height: card.height, stage: card.stage } : null,
+      examples: examples.length, card: card ? { ex: card.id, width: card.width, height: card.height, stage: card.stage, ...m.crop } : null,
+      k: m.k || '',
       registry: r ? r.name : '',
     };
     files[`parts/${p.tag}.json`] = {

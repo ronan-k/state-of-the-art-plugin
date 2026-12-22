@@ -191,7 +191,7 @@ export const worlds = {
     sticker: 'Cracked',
     amount: 84,
     items: [
-      { name: 'Desk lamp', qty: 'Matte black', price: 84 },
+      { name: 'Desk lamp', qty: 'Brass', price: 84 },
       { name: 'Monitor arm', qty: 'Single, steel', price: 129 },
     ],
   },

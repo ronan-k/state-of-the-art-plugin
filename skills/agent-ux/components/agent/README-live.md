@@ -22,6 +22,8 @@ Every component in `agent/` takes its tier words from `agent/_tiers.js` (pure, i
 
 `tierLabel(tier, { ran })` returns the word; `hasRun(status)` is true for done, failed and undone. A done receipt therefore
 reads "Done · Needed approval", never "Done · Approval". The library itself never uses `short`.
+Between the yes and the end, a costly step says what became of the approval (`stepTierLabel(step, approvals)`): "Approved by you"
+until it starts, "With your approval" while it runs. A step in progress never carries a past tense.
 Waiting for the user is always "Waiting for you" (`WAITING_SHORT`), or the longer `WAITING_ON[kind]`:
 "Waiting for your approval", "Waiting for your answer", "Plan waiting for your review", "Waiting for you: limit reached",
 "Failed, waiting for your decision". It is drawn in the costly colour everywhere, task board included.
@@ -132,7 +134,7 @@ Keyboard: native radio group (arrows move and select), Enter submits, "Something
 | `density` | `auto` \| `full` \| `mid` \| `lean` \| `dense` | Auto gives up detail in steps, by room per station: `full` (104px and more: name on two lines, tier), `mid` (72px: name on one line, tier), `lean` (52px: number and duration only), `dense` (number only). The shown level is the `data-d` attribute of the track and the `shownDensity` getter |
 | `blocked` | String | The run is held for the user although no step is `waiting`: `question`, `plan`, `budget`, `approval`, or your own words. The header then reads "Waiting for your answer" (and so on) in the costly colour instead of "Up next", and the next station is drawn held |
 | `names` | `current` \| `all` | Captions in the compact densities: `current` (default) names only the current station, `all` keeps a short name under every station |
-| `approvals` | Approval[] or `{ byId, order }` | Approvals already resolved (matched on `approval.stepId`), so an approved step that is executing says "Approved by you". A step may carry it itself as `step.approval: 'approved' \| 'edited'` |
+| `approvals` | Approval[] or `{ byId, order }` | Approvals already resolved (matched on `approval.stepId`), so an approved step says "Approved by you" until it starts and "With your approval" while it runs. A step may carry it itself as `step.approval: 'approved' \| 'edited'` |
 | `legend` | `auto` \| `off` | `auto` shows one quiet row with only the tiers this run uses, plus "Failed" when a step failed. `off` removes the row (use it when several tracks share a screen) |
 | `label` | String | Name of the run, used in the accessible name of the list |
 

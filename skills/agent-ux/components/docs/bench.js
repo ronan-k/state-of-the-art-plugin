@@ -1,5 +1,5 @@
-// The preview bench of the part page, as a function: a toolbar (view, brand, light/dark, width, reduced motion,
-// replay), a live frame, the code beside or behind it. Used by Blocks, Motion and Start. Styles: c.css + pages.css.
+// The preview bench of the part page, as a function: a toolbar (view, brand, light/dark, replay,
+// options for width and reduced motion), a live frame, the code beside or behind it. Used by Blocks, Motion and Start. Styles: c.css + pages.css.
 import { liveFrame, frameUrl, pageTheme, codeBlock, esc, $, $$ } from './lib.js';
 
 const ICON = {
@@ -32,10 +32,15 @@ export function bench(el, { index, code = true, widths = true, rm = true, split 
         ${brands.map((b) => `<button type="button" role="radio" data-brand="${b.id === index.kit.defaultBrand ? '' : b.id}" title="${esc(b.name)}" aria-label="${esc(b.name)}" style="--a:${b.swatches[0] || '#fff'};--b:${b.swatches[1] || '#000'}"><i></i></button>`).join('')}
       </div>
       <div class="c-seg" role="group" aria-label="Preview theme"><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button></div>
-      ${widths ? `<div class="c-seg b-widths" role="group" aria-label="Preview width">${Object.entries(WIDTHS).map(([k, v]) => `<button type="button" data-vp="${k}" aria-label="${v.label}${v.w ? `, ${v.w} px` : ''}" title="${v.label}">${ICON[k]}</button>`).join('')}</div>` : ''}
-      ${rm ? '<button class="c-btn" type="button" data-rm aria-pressed="false">Reduced motion</button>' : ''}
-      <button class="c-btn" type="button" data-replay>${ICON.replay}Replay</button>
-      <a class="c-btn b-open" data-open target="_blank" rel="noopener" aria-label="Open the preview alone in a new tab" title="Open alone">${ICON.open}</a>
+      <button class="c-btn" type="button" data-replay aria-label="Replay">${ICON.replay}<span>Replay</span></button>
+      <div class="c-optwrap">
+        <button class="c-btn c-opt" type="button" data-options aria-expanded="false" aria-controls="${el.id}-more">Options</button>
+        <div class="c-more" id="${el.id}-more" role="group" aria-label="Preview options">
+          ${widths ? `<div class="c-more-row b-widths" data-width-row><span class="c-more-h" aria-hidden="true">Width</span><div class="c-seg" role="group" aria-label="Preview width">${Object.entries(WIDTHS).map(([k, v]) => `<button type="button" data-vp="${k}" aria-label="${v.label}${v.w ? `, ${v.w} px` : ''}" title="${v.label}">${ICON[k]}</button>`).join('')}</div></div>` : ''}
+          ${rm ? '<button class="c-btn" type="button" data-rm aria-pressed="false">Reduced motion</button>' : ''}
+          <a class="c-btn" data-open target="_blank" rel="noopener">Open alone${ICON.open}</a>
+        </div>
+      </div>
     </div>
     <div class="b-body">
       <div class="c-stage" role="group" aria-label="${esc(label)}"><div class="c-sheet"></div><span class="c-vp" aria-hidden="true"></span></div>
@@ -92,9 +97,24 @@ export function bench(el, { index, code = true, widths = true, rm = true, split 
     onChange?.(state, item);
   }
 
+  // Options, as on the part pages: closes on Escape (focus back on its button), on a click elsewhere, or when focus leaves.
+  const bar = $('.c-bar', el);
+  const optWrap = $('.c-optwrap', el);
+  const optBtn = $('[data-options]', el);
+  const phone = matchMedia('(max-width: 600px)');
+  const setMenu = (open, focus = false) => {
+    optBtn.setAttribute('aria-expanded', String(open));
+    bar.toggleAttribute('data-open', open);
+    if (focus) optBtn.focus();
+  };
+  bar.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.hasAttribute('data-open')) { e.preventDefault(); setMenu(false, true); } });
+  document.addEventListener('pointerdown', (e) => { if (!phone.matches && bar.hasAttribute('data-open') && !optWrap.contains(e.target)) setMenu(false); });
+  optWrap.addEventListener('focusout', (e) => { if (!phone.matches && e.relatedTarget && !optWrap.contains(e.relatedTarget)) setMenu(false); });
+
   el.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b || !item) return;
+    if ('options' in b.dataset) { setMenu(b.getAttribute('aria-expanded') !== 'true'); return; }
     if (b.dataset.view) { state.view = b.dataset.view === 'preview' ? 'preview' : 'code'; if (b.dataset.view !== 'preview') state.kind = b.dataset.view; paint(); }
     else if ('brand' in b.dataset) { state.brand = b.dataset.brand; paint({ reload: true }); }
     else if (b.dataset.theme) { state.theme = b.dataset.theme; paint({ reload: true }); }

@@ -91,6 +91,7 @@
   "height": 0,
   "stage": "pad"
  },
+ "k": "approve confirm permission yes decline reject gate consent human-in-the-loop hitl refund",
  "registry": "agent-ux-approval",
  "file": "agent/approval.js",
  "module": "agent/index.js",

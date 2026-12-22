@@ -18,7 +18,7 @@ routes it through an approval. Agent replies are always supplied by the host.
 | `diff.js` | `splitLines`, `splitWords`, `diffTokens`, `diffLines`, `diffWords`, `tidyWords`, `patch`, `buildBlocks`, `resolveBlocks`, `pairRows`, `diffStats`, `summarize`, `summarizeShort`. Myers O(ND) with prefix/suffix trim; the search is bounded (`maxD`), and falls back to remove-all/add-all on huge unrelated inputs, so the result is always correct but not always minimal. |
 | `suggestions.js` | `createDoc`, `accept`, `reject`, `acceptAll`, `rejectAll`, `undo`, `redo`, `canUndo`, `canRedo`, `conflicts`, `overlaps`, `counts`, `reviewLabel`, `segments`, `paragraphs`, `get`, `rangeOf`. Immutable state; accepting rebases later ranges and rejects pending suggestions that overlapped (`supersededBy`). |
 | `versions.js` | `createHistory`, `addVersion`, `getVersion`, `currentVersion`, `select`, `step`, `restore` (adds a version, never deletes), `compare`, `changeSummary`, `authorLabel`, `describe`. |
-| `record.js` | `flatten` (dotted paths), `formatValue`, `labelFor`, `diffRecord`, `recordCounts`, `recordSummary`, `resolveRecord`. |
+| `record.js` | `flatten` (dotted paths), `formatValue`, `labelFor`, `diffRecord`, `recordCounts`, `recordSummary`, `recordHeadline` (the total is always the number of rows listed), `resolveRecord`. |
 | `email.js` | `isValidEmail`, `parseAddress`, `parseRecipients`, `addRecipients`, `invalidRecipients`, `sendLabel`, `editedFields`, `sendBlocker`, `formatBytes`. |
 | `split.js` | `clampSplit`, `splitBounds`, `splitKey`, `isStacked`; checklist reducers `changedSince`, `setItemStatus`, `setItemOwner`, `addItem`, `progressLabel`. |
 | `_util.js` | Internal: extra icons (`cicon`), `marks()` word-diff markup, shared change styles. |

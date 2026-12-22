@@ -91,6 +91,7 @@
   "height": 0,
   "stage": "pad"
  },
+ "k": "approve steps preview review edit todo intent",
  "registry": "agent-ux-plan",
  "file": "agent/plan.js",
  "module": "agent/index.js",

@@ -65,6 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
+ "k": "stop pause resume cancel abort kill interrupt",
  "registry": "agent-ux-run-controls",
  "file": "agent/run-controls.js",
  "module": "agent/index.js",

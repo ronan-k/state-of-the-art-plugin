@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "delegate worker child task",
+ "registry": "agent-ux-subagent",
  "file": "agent/subagent.js",
  "module": "agent/index.js",
  "props": [
@@ -125,7 +126,16 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-subagent",
+  "url": "https://agent-ux.example/registry/r/agent-ux-subagent.json",
+  "wrapper": "registry/react/subagent.tsx",
+  "target": "components/agent-ux/subagent.tsx",
+  "component": "VgSubagent",
+  "handlers": [
+   "onToggle"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-steps",

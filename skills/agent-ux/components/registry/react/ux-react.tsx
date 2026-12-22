@@ -14,6 +14,47 @@ import * as React from "react";
 export type VgBrand = "base" | "bonk" | "fern" | "orvelle" | "overprint" | "segfault" | "wobble" | "atlas";
 export type VgTier = "read" | "write" | "costly";
 
+/** One step of a run, as plans, step lists and tool calls exchange it (CONVENTIONS.md, "Shared data shapes"). */
+export interface VgStep {
+  id: string;
+  /** In the user's words: "Search order history". */
+  label: string;
+  /** Raw tool name: "orders.search". */
+  tool?: string;
+  tier?: VgTier;
+  /** "waiting" means it needs an approval. */
+  status?: "pending" | "running" | "done" | "failed" | "skipped" | "waiting";
+  /** The real things touched: ["Camille Durand", "order #4821"]. */
+  targets?: string[];
+  args?: unknown;
+  result?: unknown;
+  reason?: string;
+  startedAt?: string | number;
+  durationMs?: number;
+  error?: string;
+  /** Set when the user approved the step. */
+  approval?: "approved" | "edited";
+  [key: string]: unknown;
+}
+
+/** A resolved approval, matched to its step by stepId. */
+export interface VgStepApproval {
+  id?: string;
+  stepId?: string;
+  status?: string;
+  [key: string]: unknown;
+}
+
+/** Something a claim rests on. */
+export interface VgSource {
+  id: string;
+  title: string;
+  url?: string;
+  kind?: "doc" | "web" | "record" | "file" | "tool";
+  snippet?: string;
+  retrievedAt?: string | number;
+}
+
 /** Handler for a `vg-*` CustomEvent. Events are cancelable where the host may refuse the change: call event.preventDefault(). */
 export type VgEventHandler<Detail = unknown> = (event: CustomEvent<Detail>) => void;
 
@@ -42,11 +83,12 @@ const PASS_THROUGH = new Set([
 const kebab = (name: string) => name.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
 
 export function VgHost({
-  spec,
+  // Not `spec`: <vg-surface> has a prop of that name, and the caller's props are spread after this one.
+  element: spec,
   ref,
   children,
   ...props
-}: { spec: VgSpec; ref?: React.Ref<HTMLElement>; children?: React.ReactNode } & Record<string, unknown>) {
+}: { element: VgSpec; ref?: React.Ref<HTMLElement>; children?: React.ReactNode } & Record<string, unknown>) {
   const el = React.useRef<HTMLElement | null>(null);
   const handlers = React.useRef<Record<string, unknown>>({});
   const events = spec.events ?? {};

@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "proof sources facts reasoning why citations",
+ "registry": "agent-ux-evidence",
  "file": "agent/evidence.js",
  "module": "agent/index.js",
  "props": [
@@ -119,7 +120,17 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-evidence",
+  "url": "https://agent-ux.example/registry/r/agent-ux-evidence.json",
+  "wrapper": "registry/react/evidence.tsx",
+  "target": "components/agent-ux/evidence.tsx",
+  "component": "VgEvidence",
+  "handlers": [
+   "onChallenge",
+   "onRerun"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-context-meter",

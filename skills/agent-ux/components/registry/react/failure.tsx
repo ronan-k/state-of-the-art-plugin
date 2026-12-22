@@ -40,5 +40,5 @@ const spec = {
 } as const;
 
 export function VgFailure(props: VgFailureProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "restore revert versions rollback undo compare",
+ "registry": "agent-ux-version-history",
  "file": "canvas/version-history.js",
  "module": "canvas/index.js",
  "props": [
@@ -130,7 +131,19 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-version-history",
+  "url": "https://agent-ux.example/registry/r/agent-ux-version-history.json",
+  "wrapper": "registry/react/version-history.tsx",
+  "target": "components/agent-ux/version-history.tsx",
+  "component": "VgVersionHistory",
+  "handlers": [
+   "onCompare",
+   "onSelect",
+   "onRestore",
+   "onChange"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-suggest-doc",

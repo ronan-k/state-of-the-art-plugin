@@ -10,15 +10,21 @@
 <style>
   /* ---------- hero ---------- */
   /* Words on the left, one flagship running on the right: the first screen shows a part, not a list of names. */
-  .h-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "text live" "act live"; column-gap: clamp(32px, 4vw, 72px); padding-top: clamp(28px, 3.4vw, 52px); padding-bottom: clamp(28px, 3vw, 44px); }
+  .h-hero { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); grid-template-areas: "text live" "act live"; column-gap: clamp(32px, 4vw, 72px); padding-top: clamp(28px, 3.4vw, 52px); padding-bottom: clamp(28px, 3vw, 44px); }
   .h-text { grid-area: text; min-width: 0; align-self: end; }
   .h-act { grid-area: act; min-width: 0; }
-  .h-hero h1 { margin: 14px 0 0; font: 800 clamp(46px, 7vw, 116px) / 0.9 var(--l-head); letter-spacing: -0.04em; text-wrap: balance; }
+  .h-hero h1 { margin: 14px 0 0; font: 800 clamp(46px, 6.7vw, 112px) / 0.9 var(--l-head); letter-spacing: -0.04em; text-wrap: balance; }
   .h-hero h1 .num { color: var(--l-signal); font-variant-numeric: tabular-nums; }
   .h-lede { margin: clamp(18px, 2vw, 28px) 0 0; max-width: 33em; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; color: var(--l-fg-2); text-wrap: pretty; }
-  .h-install { margin-top: 24px; max-width: 720px; }
-  .h-install + p { margin: 10px 0 0; font-size: 14px; color: var(--l-fg-3); }
-  .h-install + p a { color: var(--l-signal-text); white-space: nowrap; }
+  .h-install { margin-top: 24px; max-width: 720px; display: grid; gap: 14px; }
+  .h-install > div { min-width: 0; }
+  .h-way { margin: 0 0 7px; font-size: 14px; color: var(--l-fg-2); }
+  .h-way b { color: var(--l-fg); }
+  .h-install .l-code pre { padding: 11px 90px 11px 16px; }
+  .h-install .l-copy { top: 8px; right: 6px; }
+  .h-swapnote { margin: 7px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--l-fg-2); }
+  .h-swapnote a, .h-more a { color: var(--l-signal-text); }
+  .h-more { margin: 12px 0 0; font-size: 14px; }
 
   /* The live flagship: a well like the cards', the part drawn inside at its own size (or scaled down to fit) */
   .h-live { grid-area: live; align-self: end; min-width: 0; margin: 0; }
@@ -72,7 +78,14 @@
   .h-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 20px; }
   @media (max-width: 960px) { .h-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
 
-  .h-card { display: flex; flex-direction: column; border: 1px solid var(--l-rule); border-radius: 10px; background: var(--l-card); text-decoration: none; overflow: hidden; transition: border-color 160ms var(--l-ease), transform 160ms var(--l-ease); }
+  .h-card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--l-rule); border-radius: 10px; background: var(--l-card); text-decoration: none; overflow: hidden; transition: border-color 160ms var(--l-ease), transform 160ms var(--l-ease); }
+  .h-cap strong a { text-decoration: none; }
+  .h-cap strong a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 10px; }
+  .h-cap strong a:focus-visible { outline: none; }
+  .h-card:has(strong a:focus-visible) { outline: 2px solid var(--l-signal); outline-offset: 2px; }
+  .h-copy { position: relative; z-index: 2; flex: none; height: 26px; padding: 0 9px; border: 1px solid var(--l-rule-strong); border-radius: 5px; background: var(--l-card); font-size: 12px; font-weight: 550; color: var(--l-fg-2); cursor: pointer; white-space: nowrap; }
+  .h-copy:hover { border-color: var(--l-fg); color: var(--l-fg); }
+  .h-copy[data-done] { border-color: var(--l-signal); color: var(--l-signal-text); }
   .h-card:hover { border-color: var(--l-fg); transform: translateY(-2px); }
   @media (prefers-reduced-motion: reduce) { .h-card { transition: none; } .h-card:hover { transform: none; } }
   .h-flag { grid-column: span 2; }
@@ -82,6 +95,8 @@
   /* index.js scales the part to its own size and centres it in the well; a part taller than the well keeps its top and fades out. */
   .h-stage iframe { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
   .h-stage[data-tall] iframe { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  @media (min-width: 601px) { #lib-client .h-stage { height: 340px; } }
+  .h-stage[data-crop] iframe { -webkit-mask-image: none; mask-image: none; }
   /* Before the frame has drawn: the part's number, the outline of a part, its tag */
   .h-ph { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: 9px; padding: 0 12%; transition: opacity 200ms var(--l-ease); }
   .h-ph .k { font: 600 12px var(--l-mono); letter-spacing: 0.06em; color: var(--l-fg-2); margin-bottom: 4px; }
@@ -117,7 +132,8 @@
   #gallery[data-filtering] .h-lib-head .l-label { grid-column: 3; grid-row: 1; justify-self: end; padding: 0; }
   #gallery[data-filtering] .h-tail { display: none; }
   .h-cap p { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.4; color: var(--l-fg-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .h-cap code { grid-column: 1 / -1; margin-top: 6px; font-size: 12px; color: var(--l-fg-3); }
+  .h-foot { grid-column: 1 / -1; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+  .h-cap code { min-width: 0; line-height: 26px; font-size: 12px; color: var(--l-fg-3); }
   .h-card:hover .h-cap code { color: var(--l-signal-text); }
   .h-none { padding: 72px 0; }
   .h-none h2 { margin: 0 0 8px; font: 800 34px / 1 var(--l-head); letter-spacing: -0.03em; }
@@ -133,18 +149,23 @@
   @media (max-width: 600px) {
     .h-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .h-flag { grid-column: auto; box-shadow: inset 3px 0 0 var(--l-signal); }
-    .h-flag .h-cap strong { font-size: 15.5px; }
     .h-cap .c b { display: none; }
-    .h-ph { padding: 0 12px; gap: 6px; }
-    .h-ph .t, .h-ph i:nth-of-type(3) { display: none; }
-    .h-ph i { height: 6px; }
+    .h-card:not(.h-flag) .h-ph { padding: 0 12px; gap: 6px; }
+    .h-card:not(.h-flag) :is(.h-ph .t, .h-ph i:nth-of-type(3)) { display: none; }
+    .h-card:not(.h-flag) .h-ph i { height: 6px; }
     .h-count { display: none; }
-    .h-card { flex-direction: row; align-items: stretch; }
-    .h-stage { flex: none; width: 132px; height: 99px; border-bottom: 0; border-right: 1px solid var(--l-rule); }
-    .h-cap { flex: 1; min-width: 0; padding: 9px 12px; align-content: start; }
-    .h-cap strong { font-size: 15.5px; }
-    .h-cap p { font-size: 13px; }
-    .h-cap code { display: none; }
+    /* Flagships keep a whole-width window; the others are rows with a readable crop of the part */
+    .h-flag .h-stage { height: 250px; }
+    .h-flag .h-cap strong { font-size: 18px; }
+    .h-card:not(.h-flag) { flex-direction: row; align-items: stretch; }
+    .h-card:not(.h-flag) .h-stage { flex: none; width: 140px; height: auto; min-height: 128px; border-bottom: 0; border-right: 1px solid var(--l-rule); }
+    .h-stage[data-wide]::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 22px; background: linear-gradient(90deg, transparent, #f4f5f2); }
+    :root[data-theme="dark"] .h-stage[data-wide]::after { background: linear-gradient(90deg, transparent, #0e1012); }
+    .h-cap { flex: 1; min-width: 0; padding: 10px 12px; align-content: start; }
+    .h-card:not(.h-flag) .h-cap { grid-template-rows: auto 1fr auto; }
+    .h-card:not(.h-flag) .h-cap strong { font-size: 15.5px; }
+    .h-cap p { align-self: start; font-size: 13px; }
+    .h-cap code { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .h-stage .soon { font-size: 10px; text-align: center; }
   }
   @media (max-width: 700px) {
@@ -155,13 +176,11 @@
     .h-filter[data-q-open] .h-qbox { flex: 1; min-width: 0; gap: 8px; }
     .h-filter[data-q-open] .h-q { display: block; flex: 1; width: auto; min-width: 0; }
     .h-filter[data-q-open] .h-chips { display: none; }
+    .h-install .l-code pre { padding: 42px 16px 12px; }
     .h-install .l-line code { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); padding-right: 16px; }
-    .h-live-well { min-height: 260px; }
+    .h-live-well { min-height: 240px; }
     .h-live { margin-top: 22px; }
     .h-install { margin-top: 20px; }
-    /* The way on gets a line of its own on purpose rather than by wrapping */
-    .h-install + p a { display: inline-block; margin-top: 4px; font-weight: 600; }
-    .h-install + p a::after { content: " →"; }
     .h-lib-head { grid-template-columns: auto minmax(0, 1fr); }
     .h-lib-head { align-items: center; }
     .h-lib-head .l-label { grid-column: 1 / -1; grid-row: 3; padding: 0; }
@@ -188,7 +207,7 @@
     </figure>
     <div class="h-act">
       <div class="h-install" id="h-install"></div>
-      <p>Or copy a folder and import one file, no build step. <a href="start.html">Get&nbsp;started</a></p>
+      <p class="h-more"><a href="start.html">Get started, step by step</a></p>
     </div>
   </section>
 

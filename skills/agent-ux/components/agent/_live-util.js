@@ -1,7 +1,7 @@
 // Pure helpers for the "before it acts" and "while it works" components.
 // No DOM (its one import, _tiers.js, is pure too), so tests/agent-live.test.mjs can load this file in node.
-import { TIER_NAMES, TIER_TEXT, APPROVED_TEXT, tierLabel, stepTierLabel, approvalOf, hasRun, WAITING_ON, WAITING_SHORT } from './_tiers.js';
-export { TIER_NAMES, TIER_TEXT, APPROVED_TEXT, tierLabel, stepTierLabel, approvalOf, hasRun, WAITING_ON, WAITING_SHORT };
+import { TIER_NAMES, TIER_TEXT, APPROVED_TEXT, RUNNING_TEXT, tierLabel, stepTierLabel, approvalOf, hasRun, WAITING_ON, WAITING_SHORT } from './_tiers.js';
+export { TIER_NAMES, TIER_TEXT, APPROVED_TEXT, RUNNING_TEXT, tierLabel, stepTierLabel, approvalOf, hasRun, WAITING_ON, WAITING_SHORT };
 
 /* ---------- vocabulary ---------- */
 

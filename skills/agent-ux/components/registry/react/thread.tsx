@@ -21,5 +21,5 @@ const spec = {
 } as const;
 
 export function VgThread(props: VgThreadProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

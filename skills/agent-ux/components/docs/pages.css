@@ -44,7 +44,13 @@
 /* ---------- bench additions ---------- */
 .b-bench { margin-top: 0; scroll-margin-top: calc(var(--l-bar) + 16px); }
 .b-bench .c-seg button[hidden] { display: none; }
-.b-open { width: 32px; padding: 0; justify-content: center; text-decoration: none; }
+/* The toolbar stays on one row: gaps close up, then Replay keeps only its icon (its name stays in aria-label) */
+.b-bench { container-type: inline-size; }
+.b-bench .c-bar { gap: 8px; }
+.b-bench .c-optwrap { margin-left: 0; }
+.c-more a.c-btn { text-decoration: none; }
+@container (max-width: 740px) { .b-bench .c-btn[data-replay] { width: 32px; padding: 0; justify-content: center; } .b-bench .c-btn[data-replay] span { display: none; } .b-bench .c-brands { gap: 2px; } .b-bench .c-bar { gap: 6px; padding-inline: 10px; } }
+@container (max-width: 680px) { .b-bench .c-optwrap { margin-left: auto; } }
 .b-note p { margin: 0; }
 .b-note .b-parts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
 .b-parts .l-label { margin-right: 6px; }
@@ -56,6 +62,7 @@
 .b-bench[data-wide] .c-codepane .l-code { position: absolute; inset: 0; border-radius: 0; }
 .b-bench[data-wide] .c-codepane .l-code pre { height: 100%; max-height: none; padding: 22px 24px; }
 .b-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 12px; }
+.b-title.p-gap { margin-top: clamp(48px, 5vw, 72px); }
 .b-title h3 { margin: 0; font: 750 24px / 1.1 var(--l-head); letter-spacing: -0.025em; }
 .b-title span { font: 500 11.5px var(--l-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--l-fg-3); }
 
@@ -211,6 +218,19 @@
 .s-step:last-child::after { display: none; }
 .s-step h3 { margin: 0 0 6px; }
 .s-step > p { margin: 0 0 4px; }
+/* The code on the left, what it makes on the right; the result stays in view while the steps scroll */
+.s-with { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 24px clamp(24px, 3.4vw, 56px); align-items: start; }
+.s-with > * { min-width: 0; }
+.s-live { margin: 18px 0 0; }
+.s-with > div > .s-live { margin-top: 0; }
+.s-with > .s-live { position: sticky; top: calc(var(--l-bar) + 66px); }
+.s-live figcaption { margin-bottom: 8px; }
+.s-live .dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--l-signal); vertical-align: 1px; }
+.s-live .l-label { text-transform: none; letter-spacing: 0.02em; }
+.s-live-well { overflow: hidden; border: 1px solid var(--l-rule-strong); border-radius: 10px; background: var(--l-card); box-shadow: inset 0 3px 0 var(--l-signal); }
+.s-live-well iframe { width: 100%; height: 120px; }
+.s-live-in { margin-top: 14px; }
+.s-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
 .s-callout { margin: 18px 0 0; padding: 14px 18px; border-left: 4px solid var(--l-signal); background: var(--l-card); color: var(--l-fg-2); max-width: 46em; }
 .s-callout b { color: var(--l-fg); }
 .s-more { margin: 10px 0 0; }
@@ -275,7 +295,8 @@
   .m-says td { padding: 0 0 4px; border: 0; white-space: normal !important; }
   .m-says td:first-child { width: auto; }
   .m-read { grid-template-columns: minmax(0, 1fr); }
-  .s-pair, .s-agents, .s-next, .s-two, .s-path { grid-template-columns: minmax(0, 1fr); }
+  .s-with > .s-live { position: static; }
+  .s-pair, .s-agents, .s-next, .s-two, .s-path, .s-with, .s-three { grid-template-columns: minmax(0, 1fr); }
   .s-path { border-top: 0; border-left: 2.5px solid var(--l-fg); margin-left: 6px; }
   .s-path li { padding: 0 0 22px 22px; }
   .s-path li:last-child { padding-bottom: 4px; }
@@ -287,7 +308,6 @@
   .s-intro { font-size: 16px; }
   .s-step { padding-left: 34px; }
   .s-next { gap: 10px; }
-  .b-bench .c-bar .c-btn[data-rm] { display: none; }
 }
 @media (max-width: 600px) {
   /* Phone: the three steps fit the first screen; each keeps its code and its link */

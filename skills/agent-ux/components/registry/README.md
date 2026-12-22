@@ -1,21 +1,30 @@
 # Registry (React + Tailwind, shadcn format)
 
-The kit is dependency-free Web Components (`vg-` prefix). This folder distributes the signature
-and agent-UX pieces to React projects, and to coding agents that install through `npx shadcn add`,
+The kit is dependency-free Web Components (`vg-` prefix). This folder distributes all 97 parts
+to React projects, and to coding agents that install through `npx shadcn add`,
 as a registry in the shadcn format.
 
-> **Tested once, in one stack.** On 2026-12-21 every item was installed with `npx shadcn@4.24.1 add` from a
-> local server into a fresh Next.js 16.5.3 app (React 19.3.1, TypeScript 5, Tailwind 4.3, App Router,
-> Turbopack, `shadcn init -d`). A page rendering all 24 wrappers and both blocks passed `tsc --noEmit`
-> (with `allowJs` on and off), `next build`, and loaded in headless Chrome under `next dev` and `next start`:
-> every element upgraded and rendered, no console, hydration or network errors, events reached the
-> `onXxx` props (also through the blocks), booleans and numbers toggled after upgrade, `data-vg-brand`
-> themed a phone through `scoped.css`.
-> Still **untested**: React 18, Remix, Vite, a `src/` layout, a published host, and anything beyond that one page.
-> The source comments in the wrappers still say UNTESTED (`tests/registry.test.mjs` pins that wording).
-> What `node --test tests/` checks: the registry JSON, that every file exists, that the generated `r/*.json`
-> matches its sources, that each wrapper names a real element, event and prop of the kit, and that each item
-> ships the whole import closure of its files. The Web Components themselves are tested (see the rest of `tests/`).
+> **Tested in one stack.** On 2026-12-22 all 101 items were installed in one `npx shadcn@4.24.1 add` from a local
+> server into a fresh Next.js 16.5.3 app (React 19.3.1, TypeScript 5 strict, Tailwind 4.3, App Router, Turbopack,
+> `shadcn init -d`), on one Mac, in headless Chrome:
+>
+> - **Types**: `tsc --noEmit` passes with `allowJs` on and off, on two pages and on 517 elements that carry the
+>   props of the 365 examples in `docs/examples` (all 97 wrappers). Sample fields no element reads, and one
+>   deliberately invalid surface, were removed from that data first.
+> - **Render**: `next build` passes. One page holds one of each of the 97 wrappers, another the ten flagships and ten more
+>   parts. Under `next start` and `next dev` every element upgraded and rendered (the toaster is empty until a toast is
+>   shown), with no console, hydration or network error.
+> - **Behaviour**, on the second page only: 16 event props of 15 parts received their event with its detail (all flagships
+>   but the kinetic scene, which has none), and props changed after upgrade, booleans that default to true included.
+>
+> **Not tested**: React 18, Remix, Vite, a `src/` layout, a published host, other browsers, the remaining event props
+> (their names are checked against the source, their `detail` types come from the kit's documentation), and slots beyond
+> plain children in `vg-async`, `vg-canvas-layout`, `vg-swap`, `vg-presence-list` and `vg-phone`. The two blocks
+> were installed, type-checked and compiled on 2026-12-22; they were last rendered on 2026-12-21.
+>
+> What `node --test tests/` checks: the registry JSON, one item per part, that generated files match their sources, that
+> each wrapper offers every prop of the running element and every event it emits, and that each item ships the whole
+> import closure of its files. The Web Components themselves are tested (see the rest of `tests/`).
 
 ## What a wrapper does
 
@@ -88,66 +97,152 @@ branch on the brand. Load the tokens once, then optionally a brand:
 Put these right after `@import "tailwindcss";`. Under `next dev` (Turbopack), restart the dev server after adding
 an `@import`: the running server kept serving the old stylesheet in our test.
 
-Two ways to wear a brand (item `agent-ux-themes` installs the five packs, `scoped.css` and `brand.js`):
+Two ways to wear a brand (item `agent-ux-themes` installs the seven packs, `scoped.css` and `brand.js`):
 
 1. **The whole page.** Import one pack, for example `themes/bonk.css`, and set `data-brand="bonk"` on `<html>`
    (`setBrand("bonk")` from `kit/themes/brand.js` does both, remembers the choice and fires `vg-brand-change`).
-   Dark mode is `data-theme="dark"` on `<html>`.
+   Dark mode is `data-theme="dark"` on `<html>`. Without it the kit follows the system setting, while shadcn's own
+   dark mode is a `.dark` class: set `data-theme` to `light` or `dark` along with that class, or the two can disagree.
 2. **One element.** Import `themes/scoped.css`, then put `data-vg-brand="bonk"` (and optionally
    `data-vg-theme="dark"`) on any element: everything inside it wears that brand. `VgKineticScene` and `VgPhone`
    read the nearest `data-vg-brand` (or the page's `data-brand`), or take a `brand` prop.
 
 Brands: `base` (default), `bonk` (loud, springy, hard shadows), `fern`, `orvelle`, `overprint`, `segfault`, `wobble`, `atlas`
-(the last five ship as CSS in `agent-ux-themes`; `base` is the default in `tokens.css`).
+(all but `base` ship as CSS in `agent-ux-themes`; `base` is the default in `tokens.css`).
 
 ## Items
 
-28 items: the core, the brands, 24 wrappers and 2 blocks. `Events` are the `vg-*` CustomEvents turned into props;
+101 items: the core, the brands, 97 wrappers (one per part) and 2 blocks. `Events` are the `vg-*` CustomEvents turned into props;
 cancelable ones accept `event.preventDefault()`.
 
+<!-- items:start, written by registry/build.mjs -->
 | Item | What it is | Events |
 |---|---|---|
-| `agent-ux-core` | Base class, icons, tokens, motion CSS and the React helper. Everything depends on it. | |
-| `agent-ux-themes` | The seven brand packs, `scoped.css`, `brand.js`. | |
-| `agent-ux-kinetic-scene` | Signature: words fly to what they act on, a gate for costly steps, money leaves, receipt, undo played backward. Props `brand`, `mood`, `usecase`, `paused`, `once`. | none |
-| `agent-ux-plan` | Plan preview: steps, targets, risk tier each, three exits. | `onDecide` |
-| `agent-ux-approval` | Approval gate for one costly action: editable arguments, expiry countdown. | `onResolve` |
-| `agent-ux-run-controls` | Pause, resume, stop, clock, what the run waits for. | `onPause` `onResume` `onStop` |
-| `agent-ux-receipt` | What was done, with tier and an Undo that exists only while it can. | `onUndo` `onOpen` |
-| `agent-ux-timeline` | Activity timeline: groups, "While you were away", pending first, filters. | `onUndo` `onFilter` |
-| `agent-ux-presence` | Presence orb: idle, listening, thinking, speaking, acting, waiting, error, offline. | none |
-| `agent-ux-thread` | Chat scroller: follows the bottom only while you are there, "Jump to latest". | `onFollowChange` `onEarlierChange` |
-| `agent-ux-message` | One chat message: streaming, copy, retry, edit, feedback, branches. | `onCopy` `onRetry` `onFeedback` `onBranchChange` `onEdit` |
-| `agent-ux-prompt-input` | Composer: commands, attachments, queue while busy, Stop. | `onSubmit` `onQueue` `onStop` `onCommand` `onQueueRemove` `onAttach` `onAttachmentRemove` |
-| `agent-ux-phone` | Phone frame for client screens, with its own brand and theme. | none |
-| `agent-ux-assistant-sheet` | The in-site assistant for a customer, text and voice. | `onSend` `onMic` |
-| `agent-ux-permission-ask` | Plain-language permission question before an action on the customer's account. | `onApprove` `onDecline` `onChangeRequest` |
-| `agent-ux-did-for-you` | What the assistant did on the customer's account, with undo. | `onUndo` |
-| `agent-ux-customer-receipt` | The confirmation the customer keeps: reference, honest arrival time, undo, share, save. | `onUndo` `onShare` `onSave` |
-| `agent-ux-case-tracker` | Order or case tracker updated by the agent. | none |
-| `agent-ux-human-handoff` | Ask for a person: wait, what they will already know. | `onStay` `onCallback` |
-| `agent-ux-agent-fill` | The assistant fills a form in front of the customer; every value editable and sourced. | `onConfirm` |
-| `agent-ux-not-sure` | The assistant is unsure: what it heard, two or three readings, a person. | `onChoose` `onPerson` |
-| `agent-ux-waiting` | Customer-facing wait: steps in plain words, what to do meanwhile. | none |
-| `agent-ux-skeleton` | Loading state shaped like the content. | none |
-| `agent-ux-empty` | Empty state with a reason: first use, no results, cleared, no access. | `onAction` `onSecondary` `onClearFilters` `onRemoveFilter` |
-| `agent-ux-error` | Error as a state: what is safe, what was not saved, retry with backoff. | `onRetry` `onAlt` |
-| `agent-ux-failure` | A failed agent run: done, not done, not confirmed; resume, retry, hand off. | `onResume` `onRetry` `onHandoff` |
-| `agent-ux-agent-run-panel` | Block: plan, approval, run controls and timeline wired together (operator side). | via props |
-| `agent-ux-client-refund-screen` | Block: permission question then receipt, in a phone frame (customer side). | via props |
+| `agent-ux-core` | Base class and icons of the kit Web Components kit, the design tokens and motion CSS, and the React helper every wrapper uses. Install first; every other item depends on it. |  |
+| `agent-ux-themes` | The seven brand packs (bonk, fern, orvelle, overprint, segfault, wobble, atlas) as token stylesheets, the scoped.css that themes one element through data-vg-brand and data-vg-theme, and brand.js to switch the whole page. |  |
+| `agent-ux-kinetic-scene` | Signature piece: a sentence is said, its key words fly to the parts of the app they act on, costly steps halt at a gate, money visibly leaves, a receipt lands, and Undo plays it backward. Reads its brand from the page or from the brand prop. | none |
+| `agent-ux-plan` | What the agent intends to do, shown before it does anything: steps with targets and a risk tier each, editable, with three exits (run, do it by hand, edit). | `onDecide` |
+| `agent-ux-approval` | One costly action waiting for a yes: tier, arguments (editable), a countdown to expiry, and who enforces the gate server-side. Resolve events are cancelable. | `onResolve` |
+| `agent-ux-run-controls` | Pause, resume and stop for a running agent, with a clock, what is waited for, and what stopping does to partial work. | `onPause` `onResume` `onStop` |
+| `agent-ux-receipt` | What the agent did, in the user's words, with tier, target, time, and an Undo button that is offered only while undo is still possible (or says why not). | `onUndo` `onOpen` |
+| `agent-ux-timeline` | Everything the agent did, grouped by time gaps, with a "While you were away" group, what is waiting for you stated first, search and filter chips. Receipts inside it raise vg-undo. | `onUndo` `onOpen` `onFilter` |
+| `agent-ux-presence` | The agent's mark: idle, listening, thinking, speaking, acting, waiting, error, offline. Follows an audio level, shows known progress, announces its state to assistive tech. | none |
+| `agent-ux-thread` | The message scroller: follows the bottom only while the reader is there, offers "Jump to latest" with a count, says how many earlier messages are hidden, announces streaming politely. Put VgMessage children inside. | `onFollowChange` `onEarlierChange` |
+| `agent-ux-message` | One message: user, agent or system, with streaming/done/stopped/failed states, copy, retry, edit, feedback and reply branches. Children are the rich body; text is the plain source for Copy and Edit. | `onCopy` `onRetry` `onFeedback` `onBranchChange` `onEdit` |
+| `agent-ux-prompt-input` | The composer: grows to a limit, "/" and "@" commands, attachments with limits, a queue while the agent is busy, Stop. | `onSubmit` `onQueue` `onStop` `onCommand` `onQueueRemove` `onAttach` `onAttachmentRemove` |
+| `agent-ux-phone` | A device frame for client screens, with its own brand and light/dark theme. Children are the screen. Drop the client pieces inside it. | none |
+| `agent-ux-assistant-sheet` | The in-site assistant for a customer, text and voice: messages, tappable suggestions, a mic, and the assistant's presence mark. | `onSend` `onMic` |
+| `agent-ux-permission-ask` | A plain-language question before an action on the customer's account: what happens, to whom, how much, and whether it can be undone. The caution line is shown, never hidden, when it cannot. | `onApprove` `onDecline` `onChangeRequest` |
+| `agent-ux-did-for-you` | The customer's view of what an agent did on their account, grouped by day, each line with an undo while undo is possible. | `onUndo` |
+| `agent-ux-customer-receipt` | The confirmation the customer keeps: amount, reference, when the money arrives said honestly, method, undo window, share and save. | `onUndo` `onShare` `onSave` |
+| `agent-ux-case-tracker` | Order or case progress updated by the agent: a date in plain words, stations, the latest update and who made it, and a reassurance line. | none |
+| `agent-ux-human-handoff` | Ask for a person: who, the expected wait in plain words, what they will already know, and how many messages are kept for them. | `onStay` `onCallback` |
+| `agent-ux-agent-fill` | The assistant types into a form in front of the customer; every value says where it came from and stays editable until the customer confirms. | `onConfirm` |
+| `agent-ux-not-sure` | The assistant is unsure and says so: what it heard, what it understood, two or three readings to pick from, and a way to reach a person. | `onChoose` `onPerson` |
+| `agent-ux-waiting` | A customer-facing wait: the steps being taken in the customer's words, which one is active, and what the customer can do meanwhile. | none |
+| `agent-ux-skeleton` | Loading state shaped like the real content (line, text, row, table, box, circle) so nothing jumps when data arrives. A "shape" slot takes your own shape. | none |
+| `agent-ux-empty` | Four kinds of empty, each saying why: first use, no results (with removable filters), cleared, no access. Primary and quiet secondary actions. | `onAction` `onSecondary` `onClearFilters` `onRemoveFilter` |
+| `agent-ux-error` | An error as a state, not an apology: what happened, what is safe, what was not saved, retry with backoff and a countdown, an alternative route, and a reference for support. | `onRetry` `onAlt` |
+| `agent-ux-failure` | A failed agent run as a state: what was done, what was not, what could not be confirmed, and Resume, Retry or Hand off, each a cancelable event. | `onResume` `onRetry` `onHandoff` |
+| `agent-ux-agent-run-panel` | One agent run, operator side: plan preview, approval gate, run controls and an activity timeline with undo, wired in the order the user decides things. | via props |
+| `agent-ux-client-refund-screen` | What an end customer sees when an agent refunds for them, in a phone frame: a plain-language permission question, then the receipt they keep. | via props |
+| `agent-ux-autonomy` | How much the agent may do, set per kind of task rather than by one global switch. | `onChange` |
+| `agent-ux-budget` | Time and cost so far against the limit the user set. | `onExtend` `onRunStop` |
+| `agent-ux-checkpoint` | A restore point in a run. | `onRestore` |
+| `agent-ux-citation` | Numbered marker inside a sentence. | `onToggle` |
+| `agent-ux-clarify` | The agent is unsure and asks instead of guessing. | `onAnswer` `onHandoff` |
+| `agent-ux-context-meter` | How full the context window is and with what. | `onCompact` |
+| `agent-ux-evidence` | What a result rests on, laid out like a lab notebook. | `onChallenge` `onRerun` |
+| `agent-ux-handoff` | Passing a task to a person. | `onContext` `onRequest` `onCancel` |
+| `agent-ux-queue` | Messages the user sent while the agent was busy. | `onChange` `onSendNow` |
+| `agent-ux-rationale` | One short reason, tied to what the user actually said. | none |
+| `agent-ux-run-track` | A run drawn as a line with stations, like a railway line diagram. | `onStepSelect` |
+| `agent-ux-scope` | What the agent can reach, what it cannot, and what it remembers. | `onMemoryEdit` `onMemoryForget` |
+| `agent-ux-source` | One source the agent read. | `onOpen` |
+| `agent-ux-steps` | The run as a vertical list in plan order, cut into honest sections. | `onToggle` |
+| `agent-ux-subagent` | A delegated sub-agent. | `onToggle` |
+| `agent-ux-subagent-group` | Several sub-agents running in parallel under one summary line. | `onToggle` |
+| `agent-ux-taskboard` | Who is doing what, outside the transcript. | `onTaskSelect` |
+| `agent-ux-tool-call` | One tool call, named in the user's words. | `onToggle` `onCopy` |
+| `agent-ux-trust-metrics` | Is the agent earning its autonomy? Five measures as one instrument panel. | `onAutonomyReview` |
+| `agent-ux-app-bar` | The top of a client screen: back, the brand’s mark and name, one action. | `onBack` `onAction` |
+| `agent-ux-voice-mode` | Full-screen voice: the live transcript, key words turning into actions. | `onMute` `onType` `onEnd` |
+| `agent-ux-kinetic-voice` | A spoken request on a phone: the transcript is the screen, key words become actions. | none |
+| `agent-ux-attachment` | A file as a chip. | `onRemove` |
+| `agent-ux-code-block` | Code with a language label, copy, optional line numbers and a wrap toggle. | `onCopy` |
+| `agent-ux-markdown` | Markdown that can be read while it is still being written. | `onCiteOpen` `onCopy` |
+| `agent-ux-reasoning` | “Thought for 12 s”, collapsible. | `onToggle` |
+| `agent-ux-suggestions` | Starter prompts or follow-ups, as a plain list of buttons. | `onSuggest` |
+| `agent-ux-choice` | Pick one option (radio) or several (checkbox) from a short list an agent offered. | `onChange` |
+| `agent-ux-data-table` | A compact table for what an agent found. | `onSort` `onSelect` |
+| `agent-ux-form` | A short form an agent asked for, built from a list of fields. | `onInvalid` `onSubmit` |
+| `agent-ux-host-card` | The frame for a card shown inside someone else’s assistant. | `onViolation` `onAction` |
+| `agent-ux-run-debug` | A plain, complete view of a run state, for docs pages and debugging. | `onCommand` |
+| `agent-ux-run-inspector` | A developer view of a run store. | `onInspect` |
+| `agent-ux-surface` | Draws UI an agent describes, with this kit’s own parts. | `onInvalid` `onSubmit` |
+| `agent-ux-artifact` | The frame around one thing the agent produced, beside the conversation. | `onFlush` `onEdited` `onAction` `onVersion` `onExpand` |
+| `agent-ux-canvas-layout` | The two-pane shell. | `onSplitChange` `onPaneChange` |
+| `agent-ux-checklist-artifact` | A task list the agent keeps up to date and the person can correct. | `onChange` `onSeen` |
+| `agent-ux-diff` | Two texts, what changed between them, and a decision per change. | `onAccept` `onReject` `onChange` |
+| `agent-ux-email-draft` | An email to approve before it goes: the classic costly artifact. | `onChange` `onSend` |
+| `agent-ux-inline-ask` | Select text inside the slotted content and ask the agent about exactly that. | `onAsk` `onAccept` `onReject` `onCancel` |
+| `agent-ux-record-diff` | Before and after of a structured record (a CRM contact, an order, a ticket). | `onAccept` `onRevert` `onChange` |
+| `agent-ux-suggest-doc` | A document with the agent's proposed edits shown in place, like tracked changes. | `onChange` `onSuggestionResolve` |
+| `agent-ux-version-history` | The versions of one artifact as a line with stations. | `onCompare` `onSelect` `onRestore` `onChange` |
+| `agent-ux-audit-log` | The append-only record of consequential actions. | `onFilter` `onOpen` `onExport` |
+| `agent-ux-autonomy-ledger` | The audit trail of trust. | `onSelect` |
+| `agent-ux-compare` | Two outputs for the same case, side by side, differences marked. | `onVerdict` |
+| `agent-ux-cost-chart` | Spend over time as stacked bars, against a budget. | `onView` `onBucket` |
+| `agent-ux-eval-scorecard` | The result of an eval suite for one agent version. | `onCell` `onCompare` |
+| `agent-ux-feedback-inbox` | What people said about the agent's work, as a triage list. | `onOpen` `onToEval` |
+| `agent-ux-latency-chart` | How long things take. | none |
+| `agent-ux-run-table` | The past runs of an agent as a dense, sortable list. | `onFilter` `onSelect` |
+| `agent-ux-tool-health` | One row per tool. | none |
+| `agent-ux-trace` | One run, dissected. | `onSpanSelect` |
+| `agent-ux-activity` | What the agent is doing right now, in the user's words, instead of "Thinking…". | `onStop` |
+| `agent-ux-agent-badge` | The agent's identity wherever it works. | `onToggle` |
+| `agent-ux-status` | A small status indicator for an agent or a connection. | none |
+| `agent-ux-voice-bar` | The control strip of a voice session. | `onMute` `onEnd` `onType` `onRetry` |
+| `agent-ux-waveform` | The recent history of a voice level, as bars or as a trace. | `onLevel` |
+| `agent-ux-async` | One region, every state it can be in. | `onSettled` `onState` |
+| `agent-ux-banner` | A condition that affects the whole page. | `onOffline` `onOnline` `onExpired` `onAction` `onStay` `onSignin` `onDismiss` |
+| `agent-ux-confirm` | For the few actions that cannot be undone. | `onConfirm` `onCancel` |
+| `agent-ux-inline-edit` | Edit one field in place with honest save feedback. | `onDiscard` `onSave` `onSaved` `onSaveFailed` |
+| `agent-ux-progress` | How far along a process is, in words and numbers, never a lone spinner. | none |
+| `agent-ux-state-switcher` | A development aid. | `onForceState` |
+| `agent-ux-toaster` | Feedback that does not block: “Deleted. Undo” instead of “Are you sure?”. | none |
+| `agent-ux-collapse` | Animated disclosure of content whose height is not known. | `onToggle` |
+| `agent-ux-motion-lab` | A review tool for docs and development. | `onCurveChange` |
+| `agent-ux-number` | A number that changes in front of the user. | none |
+| `agent-ux-presence-list` | Enter, exit and reorder for any list of elements (receipts, toasts, steps). | `onExited` |
+| `agent-ux-reveal` | A one-time enter for content that scrolls into view. | `onReveal` |
+| `agent-ux-stream-text` | Text that arrives in pieces. | `onSettled` |
+| `agent-ux-swap` | One small piece of UI that changes state in place. | none |
+| `agent-ux-brand-switcher` | Choose the brand the page wears. | `onChange` |
+<!-- items:end -->
 
-The kit has 96 parts in all (see `docs/`); the other ones are used as Web Components for now.
-To wrap another one, copy a wrapper, change the tag, the module path and the typed props
-(its `static props` and `emit()` calls are the source of truth), then add it to `registry.json` and the table above.
+Some parts also have methods (`show()` on `vg-confirm`, `append()` on `vg-markdown`, `attach()` on `vg-waveform`). Reach them
+through `ref`, which is typed as a plain `HTMLElement`: the methods are not typed. `toast()` and `createRunStore()` are
+functions of the kit modules; import them on the client, for example
+`const { toast } = await import("@/components/agent-ux/kit/states/toaster.js")`.
+
+## Where the wrappers come from
+
+24 wrappers are hand-written (the first ones). The other 73 are written by `registry/generate.mjs` and say so on their
+third line. It reads each element's `static props` with their comments, its `emit()` calls and the events table of its
+library README. What those cannot say is in `registry/overrides.mjs`. A field it cannot type stops the build.
+A new part gets its wrapper and item by running the build. To take one over by hand, delete the "Generated by" line.
 
 ## Build
 
-`registry.json` is the source of truth. `r/*.json` is what `shadcn add` reads: the same items with every file's
+The build writes the generated wrappers, their entries in `registry.json` (the core, the brands, the blocks and the
+hand-written items keep their own text there) and the table above. `r/*.json` is what `shadcn add` reads: the same items with every file's
 content inlined and dependencies as absolute URLs. Do not edit `r/` by hand.
+Run it after changing anything in the kit, then `node docs/build.mjs`.
 
 ```bash
-node registry/build.mjs                    # write registry/r/*.json
-node registry/build.mjs --check            # exit 1 if registry/r is stale
+node registry/build.mjs                    # write everything
+node registry/build.mjs --check            # exit 1 if anything is stale
 REGISTRY_BASE=http://localhost:3000/registry/r node registry/build.mjs   # dependencies point at your host
 node --test tests/                         # includes tests/registry.test.mjs
 ```

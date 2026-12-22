@@ -39,7 +39,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "restore rollback undo snapshot revert history",
+ "registry": "agent-ux-checkpoint",
  "file": "agent/checkpoint.js",
  "module": "agent/index.js",
  "props": [
@@ -136,7 +137,16 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-checkpoint",
+  "url": "https://agent-ux.example/registry/r/agent-ux-checkpoint.json",
+  "wrapper": "registry/react/checkpoint.tsx",
+  "target": "components/agent-ux/checkpoint.tsx",
+  "component": "VgCheckpoint",
+  "handlers": [
+   "onRestore"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-budget",

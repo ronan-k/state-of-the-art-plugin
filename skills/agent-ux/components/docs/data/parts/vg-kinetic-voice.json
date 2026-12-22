@@ -58,7 +58,8 @@
   "height": 0,
   "stage": "flush"
  },
- "registry": "",
+ "k": "speech microphone talk animation motion booking transcript",
+ "registry": "agent-ux-kinetic-voice",
  "file": "kinetic/voice.js",
  "module": "kinetic/index.js",
  "props": [
@@ -105,7 +106,14 @@
   "kinetic/voice.js",
   "kinetic/worlds.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-kinetic-voice",
+  "url": "https://agent-ux.example/registry/r/agent-ux-kinetic-voice.json",
+  "wrapper": "registry/react/kinetic-voice.tsx",
+  "target": "components/agent-ux/kinetic-voice.tsx",
+  "component": "VgKineticVoice",
+  "handlers": []
+ },
  "usedBy": [],
  "usedIn": [
   {

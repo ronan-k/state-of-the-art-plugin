@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "audio voice sound microphone level visualizer",
+ "registry": "agent-ux-waveform",
  "file": "presence/waveform.js",
  "module": "presence/index.js",
  "props": [
@@ -138,7 +139,16 @@
   "presence/_util.js",
   "presence/waveform.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-waveform",
+  "url": "https://agent-ux.example/registry/r/agent-ux-waveform.json",
+  "wrapper": "registry/react/waveform.tsx",
+  "target": "components/agent-ux/waveform.tsx",
+  "component": "VgWaveform",
+  "handlers": [
+   "onLevel"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-voice-bar",

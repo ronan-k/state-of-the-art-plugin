@@ -80,7 +80,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "document panel preview output file",
+ "registry": "agent-ux-artifact",
  "file": "canvas/artifact.js",
  "module": "canvas/index.js",
  "props": [
@@ -252,7 +253,20 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-artifact",
+  "url": "https://agent-ux.example/registry/r/agent-ux-artifact.json",
+  "wrapper": "registry/react/artifact.tsx",
+  "target": "components/agent-ux/artifact.tsx",
+  "component": "VgArtifact",
+  "handlers": [
+   "onFlush",
+   "onEdited",
+   "onAction",
+   "onVersion",
+   "onExpand"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-surface",

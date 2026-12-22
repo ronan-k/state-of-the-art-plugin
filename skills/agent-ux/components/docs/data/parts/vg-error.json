@@ -65,6 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
+ "k": "failed retry problem validation",
  "registry": "agent-ux-error",
  "file": "states/error.js",
  "module": "states/index.js",

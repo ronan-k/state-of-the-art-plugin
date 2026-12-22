@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "microphone mic mute call hang up audio",
+ "registry": "agent-ux-voice-bar",
  "file": "presence/voice-bar.js",
  "module": "presence/index.js",
  "props": [
@@ -201,7 +202,19 @@
   "presence/state-machine.js",
   "presence/voice-bar.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-voice-bar",
+  "url": "https://agent-ux.example/registry/r/agent-ux-voice-bar.json",
+  "wrapper": "registry/react/voice-bar.tsx",
+  "target": "components/agent-ux/voice-bar.tsx",
+  "component": "VgVoiceBar",
+  "handlers": [
+   "onMute",
+   "onEnd",
+   "onType",
+   "onRetry"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-status",

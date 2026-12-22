@@ -1,6 +1,6 @@
 // Start: a three-step path, then the longer topics as tabs (install, tokens, theming, brands, React, agents).
 // Each tab is a deep link: #install … #agents opens it on load, on hashchange and from any in-page link.
-import { mountShell, loadPart, liveFrame, codeBlock, commandLine, esc, $, $$ } from './lib.js';
+import { mountShell, loadPart, liveFrame, codeBlock, commandLine, registryLine, registryNote, pageTheme, esc, $, $$ } from './lib.js';
 import { bench } from './bench.js';
 
 const index = await mountShell('start');
@@ -8,10 +8,62 @@ const total = Object.keys(index.parts).length;
 const base = index.kit.registryBase;
 
 /* Code samples are written in the page as plain text and dressed here. Long ones open on their first lines. */
+const samples = {}; // by panel id, in page order: what the live results below are made of
 for (const s of $$('script[data-code]')) {
   const lines = s.textContent.replace(/<\\\/script>/g, '</script>').replace(/^\s*\n/, '').replace(/\s+$/, '').split('\n');
   const pad = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length));
-  s.replaceWith(codeBlock(lines.map((l) => l.slice(pad)).join('\n'), 'Copy', { fold: Number(s.dataset.fold) || 6 }));
+  const code = lines.map((l) => l.slice(pad)).join('\n');
+  (samples[s.closest('.s-panel').id] ||= []).push(code);
+  s.replaceWith(codeBlock(code, 'Copy', { fold: Number(s.dataset.fold) || 6 }));
+}
+
+/* ---------- live results ---------- */
+
+/* Each result is a frame whose document is the code printed on this page, so the two cannot drift apart. The only change is
+   the folder: the samples say `components/`, here the kit is one level up. `send` stands in for the reader's server call. */
+const KIT = `${index.kit.folder}/`;
+const local = (code) => code.replaceAll(`"${KIT}`, '"../');
+const LINKS = '<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="../motion/motion.css">';
+const PART = '<script type="module" src="../agent/index.js"></script>';
+const RECEIPT = (extra = '') => `<vg-receipt action="Refunded order #4821" target="Camille Durand" tier="costly"${extra}></vg-receipt>`;
+const ASK = `${PART}<vg-approval id="a"></vg-approval><script type="module">
+  document.getElementById('a').approval = { id: 'a1', title: 'Refund 84,00 € to Camille Durand', tier: 'costly', args: { order: '#4821' }, status: 'pending' };</script>`;
+const LIVE = {
+  install: { title: 'What that code makes', note: 'The two samples of step a, running. Press a button of the plan to see what your code receives.', body: () => `${local(samples.install[0])}\n<div style="height:16px"></div>\n${samples.install[1]}\n<output id="got">e.detail appears here</output>` },
+  tokens: { title: 'That panel', body: () => `${LINKS}<style>${samples.tokens[0]}</style><div class="panel">Refund sent to Camille Durand <time>11:42</time></div>` },
+  dark: { title: 'data-theme="dark"', theme: 'dark', body: () => LINKS + ASK },
+  value: { title: 'Ink and radius changed', body: () => `${LINKS}<style>${samples.theming[1]}</style>${ASK}` },
+  tide: { title: 'data-brand="tide"', theme: 'light', attrs: 'data-brand="tide"', body: () => `${LINKS}<style>${samples.theming[2]}</style>${ASK}` },
+  react: { title: 'What RefundRun renders', note: 'The same two elements the wrappers put on the page, running here without React.', body: () => `${LINKS}${PART}${samples.install[1]}\n<div style="height:16px"></div>\n<vg-receipt id="r" action="Refunded order #4821" target="Camille Durand" tier="costly"></vg-receipt><script type="module">
+    const r = document.getElementById('r'); r.at = String(Date.now()); r.undoUntil = String(Date.now() + 30 * 60_000);</script>\n<output id="got">e.detail appears here</output>` },
+};
+function buildLive(panel) {
+  for (const fig of $$('[data-live]', document.getElementById(panel))) {
+    const it = LIVE[fig.dataset.live];
+    fig.innerHTML = `<figcaption><span class="l-label"><i class="dot" aria-hidden="true"></i>${esc(it.title)}</span></figcaption><div class="s-live-well"></div>${it.note ? `<p class="c-small">${esc(it.note)}</p>` : ''}`;
+    const f = document.createElement('iframe');
+    f.title = `${it.title}, live`;
+    f.className = 'l-frame';
+    const write = () => {
+      const theme = it.theme || pageTheme();
+      f.removeAttribute('data-ready');
+      f.srcdoc = `<!doctype html><html lang="en" data-vg-locale="fr-FR" data-theme="${theme}" ${it.attrs || ''}><meta charset="utf-8"><style>
+        body { margin: 0; padding: 18px; background: var(--vg-bg); color: var(--vg-fg); font-family: var(--vg-font-sans); overflow: hidden; }
+        #got { display: block; margin-top: 14px; font: 12px/1.5 var(--vg-font-mono); color: var(--vg-fg-3); overflow-wrap: anywhere; }</style>
+        <script>function send(d) { document.getElementById('got').textContent = 'e.detail = ' + JSON.stringify(d).slice(0, 160); }</script>
+        <body>${it.body()}</body></html>`;
+    };
+    f.addEventListener('load', () => {
+      const body = f.contentDocument.body;
+      const size = () => { f.style.height = Math.ceil(body.getBoundingClientRect().height) + 'px'; };
+      new f.contentWindow.ResizeObserver(size).observe(body);
+      size();
+      f.setAttribute('data-ready', '');
+    });
+    $('.s-live-well', fig).append(f);
+    write();
+    if (!it.theme) document.addEventListener('l-theme', write);
+  }
 }
 
 /* ---------- tabs (WAI-ARIA tabs pattern, automatic activation) ---------- */
@@ -20,7 +72,7 @@ const ids = tabs.map((t) => t.getAttribute('aria-controls'));
 const strip = $('#s-topics');
 const opened = new Set();
 let ready = false; // the brands bench needs the part data, loaded below
-const onOpen = { brands: () => ready && buildBrands() };
+const onOpen = { brands: () => ready && buildBrands(), ...Object.fromEntries(['install', 'tokens', 'theming', 'react'].map((id) => [id, () => buildLive(id)])) };
 
 function select(id, { focus = false } = {}) {
   if (!ids.includes(id)) return false;
@@ -78,7 +130,8 @@ if (plan) {
   $('#s-one-files').innerHTML = files.map((f) => `<code>${esc(f)}</code>`).join(', ').replace(/, ([^,]+)$/, ' and $1');
 }
 const flagship = Object.values(index.parts).find((p) => p.registry && p.flagship) || Object.values(index.parts).find((p) => p.registry);
-if (base && flagship) $('#s-npx').append(commandLine(`npx shadcn@latest add ${base}/${flagship.registry}.json`));
+if (base && flagship) $('#s-npx').append(registryLine(index, flagship.registry));
+for (const n of $$('[data-registry-note]')) { n.innerHTML = registryNote(index); if (!n.innerHTML) n.remove(); }
 
 /* ---------- tokens: live swatches ---------- */
 const ROLES = [
@@ -148,7 +201,7 @@ if (opened.has('brands')) buildBrands();
 
 /* ---------- react ---------- */
 $('#s-react-n').textContent = Object.values(index.parts).filter((p) => p.registry).length;
-if (base) for (const item of ['agent-ux-kinetic-scene', 'agent-ux-agent-run-panel', 'agent-ux-client-refund-screen']) $('#s-react-lines').append(commandLine(`npx shadcn@latest add ${base}/${item}.json`));
+if (base) for (const item of ['agent-ux-kinetic-scene', 'agent-ux-agent-run-panel', 'agent-ux-client-refund-screen']) $('#s-react-lines').append(registryLine(index, item));
 
 /* ---------- agents ---------- */
 $('#s-next-parts').textContent = `All ${total} parts`;

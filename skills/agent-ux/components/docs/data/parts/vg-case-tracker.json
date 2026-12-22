@@ -50,8 +50,10 @@
   "ex": "running",
   "width": 0,
   "height": 0,
-  "stage": "phone"
+  "stage": "phone",
+  "top": 62
  },
+ "k": "order delivery shipping parcel status progress",
  "registry": "agent-ux-case-tracker",
  "file": "client/case-tracker.js",
  "module": "client/index.js",

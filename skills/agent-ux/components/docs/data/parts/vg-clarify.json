@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "question ask ambiguous choose options unsure",
+ "registry": "agent-ux-clarify",
  "file": "agent/clarify.js",
  "module": "agent/index.js",
  "props": [
@@ -142,7 +143,17 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-clarify",
+  "url": "https://agent-ux.example/registry/r/agent-ux-clarify.json",
+  "wrapper": "registry/react/clarify.tsx",
+  "target": "components/agent-ux/clarify.tsx",
+  "component": "VgClarify",
+  "handlers": [
+   "onAnswer",
+   "onHandoff"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-citation",

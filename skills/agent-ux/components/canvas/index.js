@@ -18,7 +18,7 @@ export {
 } from './diff.js';
 export * as suggestions from './suggestions.js';
 export * as versions from './versions.js';
-export { flatten, diffRecord, recordCounts, recordSummary, resolveRecord, labelFor, formatValue } from './record.js';
+export { flatten, diffRecord, recordCounts, recordSummary, recordHeadline, resolveRecord, labelFor, formatValue } from './record.js';
 export {
   isValidEmail, parseAddress, parseRecipients, addRecipients, invalidRecipients, sendLabel, sendBlocker, editedFields, formatBytes,
 } from './email.js';

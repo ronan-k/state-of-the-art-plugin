@@ -39,7 +39,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "reference footnote source link quote",
+ "registry": "agent-ux-citation",
  "file": "agent/citation.js",
  "module": "agent/index.js",
  "props": [
@@ -101,7 +102,16 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-citation",
+  "url": "https://agent-ux.example/registry/r/agent-ux-citation.json",
+  "wrapper": "registry/react/citation.tsx",
+  "target": "components/agent-ux/citation.tsx",
+  "component": "VgCitation",
+  "handlers": [
+   "onToggle"
+  ]
+ },
  "usedBy": [
   "vg-evidence"
  ],

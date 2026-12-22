@@ -49,5 +49,5 @@ const spec = {
 } as const;
 
 export function VgMessage(props: VgMessageProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

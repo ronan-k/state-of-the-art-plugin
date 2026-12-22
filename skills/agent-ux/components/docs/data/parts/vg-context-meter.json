@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "tokens window memory usage compact gauge",
+ "registry": "agent-ux-context-meter",
  "file": "agent/context-meter.js",
  "module": "agent/index.js",
  "props": [
@@ -126,7 +127,16 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-context-meter",
+  "url": "https://agent-ux.example/registry/r/agent-ux-context-meter.json",
+  "wrapper": "registry/react/context-meter.tsx",
+  "target": "components/agent-ux/context-meter.tsx",
+  "component": "VgContextMeter",
+  "handlers": [
+   "onCompact"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-clarify",

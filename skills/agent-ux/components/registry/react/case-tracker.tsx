@@ -44,5 +44,5 @@ const spec = {
 } as const;
 
 export function VgCaseTracker(props: VgCaseTrackerProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

@@ -65,6 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
+ "k": "bubble chat reply feedback retry copy edit thumbs",
  "registry": "agent-ux-message",
  "file": "chat/message.js",
  "module": "chat/index.js",

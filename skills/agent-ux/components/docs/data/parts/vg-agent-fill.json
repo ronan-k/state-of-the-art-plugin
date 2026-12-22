@@ -63,8 +63,10 @@
   "ex": "running",
   "width": 0,
   "height": 0,
-  "stage": "phone"
+  "stage": "phone",
+  "top": 62
  },
+ "k": "form autofill input fields typing complete confirm",
  "registry": "agent-ux-agent-fill",
  "file": "client/agent-fill.js",
  "module": "client/index.js",

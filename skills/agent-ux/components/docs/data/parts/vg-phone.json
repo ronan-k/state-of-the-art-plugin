@@ -50,8 +50,10 @@
   "ex": "overview",
   "width": 0,
   "height": 0,
-  "stage": "phone"
+  "stage": "phone",
+  "top": -14
  },
+ "k": "device mockup mobile iphone frame screen",
  "registry": "agent-ux-phone",
  "file": "client/phone.js",
  "module": "client/index.js",

@@ -8,8 +8,9 @@
 //   short  one word, for a host column narrower than about 80px. The library's own
 //          components do not use it, so one screen never shows two names for one tier.
 //
-// A costly step that the user has already approved and that has not finished yet says so
-// ("Approved by you"): "Needs approval" on a step that is executing would read as still waiting.
+// A costly step that the user has already approved and that has not finished yet says so: "Needs approval"
+// on a step that is executing would read as still waiting. Queued, it is "Approved by you"; running, it is
+// "With your approval", because a past tense under a step in progress reads as if the work were over.
 
 export const TIER_NAMES = ['read', 'write', 'costly'];
 
@@ -28,11 +29,17 @@ export function tierLabel(tier, { ran = false } = {}) {
   return ran ? t.ran : t.label;
 }
 
-/** What a costly step says between the yes and the end of the step, by what is known of the approval. */
+/** What a costly step says between the yes and its start, by what is known of the approval. */
 export const APPROVED_TEXT = {
   approved: 'Approved by you',
   edited: 'Approved with your changes',
-  given: 'Approved', // it is running, so the gate is behind it, but nobody said who opened it
+};
+
+/** The same while the step runs: no past tense, the work is not over. */
+export const RUNNING_TEXT = {
+  approved: 'With your approval',
+  edited: 'With your changes',
+  given: 'With approval', // it is running, so the gate is behind it, but nobody said who opened it
 };
 
 /**
@@ -56,8 +63,9 @@ export function approvalOf(step, approvals) {
 /**
  * The tier words for one step, in the right tense for where the step is:
  *   not started or waiting           "Needs approval"
- *   approved, queued or running      "Approved by you" / "Approved with your changes"
- *   running, approval not reported   "Approved" (a costly step only runs behind its gate)
+ *   approved, not started yet        "Approved by you" / "Approved with your changes"
+ *   running                          "With your approval" / "With your changes"
+ *   running, approval not reported   "With approval" (a costly step only runs behind its gate)
  *   done, failed, undone             "Needed approval"
  * Read-only and reversible steps keep their one name.
  */
@@ -68,8 +76,8 @@ export function stepTierLabel(step, approvals) {
   if (hasRun(status)) return TIER_TEXT.costly.ran;
   if (status === 'waiting' || status === 'skipped') return TIER_TEXT.costly.label;
   const given = approvalOf(step, approvals);
-  if (given) return APPROVED_TEXT[given];
-  return status === 'running' ? APPROVED_TEXT.given : TIER_TEXT.costly.label;
+  if (status === 'running') return RUNNING_TEXT[given || 'given'];
+  return given ? APPROVED_TEXT[given] : TIER_TEXT.costly.label;
 }
 
 /** Has a thing in this status already run (so its tier is told in the past)? */

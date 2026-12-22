@@ -63,8 +63,10 @@
   "ex": "overview",
   "width": 0,
   "height": 0,
-  "stage": "phone"
+  "stage": "phone",
+  "top": 62
  },
+ "k": "undo history activity feed log actions",
  "registry": "agent-ux-did-for-you",
  "file": "client/did-for-you.js",
  "module": "client/index.js",

@@ -42,6 +42,8 @@ export interface VgTimelineOwn {
   filters?: "auto" | "always" | "never";
   /** Event `vg-undo`. Bubbles up from a receipt in the list. Cancelable. */
   onUndo?: VgEventHandler<{ action: string; target: string }>;
+  /** Event `vg-open`. Bubbles up from a receipt in the list. Cancelable: preventDefault() stops the link from navigating. */
+  onOpen?: VgEventHandler<{ href: string }>;
   /** Event `vg-timeline-filter`. The user changed search or filters. */
   onFilter?: VgEventHandler<{ query?: string; [key: string]: unknown }>;
 }
@@ -50,10 +52,10 @@ export type VgTimelineProps = VgHostProps<VgTimelineOwn>;
 const spec = {
   tag: "vg-timeline",
   load: () => import("./kit/agent/timeline.js"),
-  events: { onUndo: "vg-undo", onFilter: "vg-timeline-filter" },
+  events: { onUndo: "vg-undo", onOpen: "vg-open", onFilter: "vg-timeline-filter" },
   properties: ["receipts", "pending"],
 } as const;
 
 export function VgTimeline(props: VgTimelineProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

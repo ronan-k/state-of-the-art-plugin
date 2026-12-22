@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "function api arguments json result mcp",
+ "registry": "agent-ux-tool-call",
  "file": "agent/tool-call.js",
  "module": "agent/index.js",
  "props": [
@@ -192,7 +193,17 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-tool-call",
+  "url": "https://agent-ux.example/registry/r/agent-ux-tool-call.json",
+  "wrapper": "registry/react/tool-call.tsx",
+  "target": "components/agent-ux/tool-call.tsx",
+  "component": "VgToolCall",
+  "handlers": [
+   "onToggle",
+   "onCopy"
+  ]
+ },
  "usedBy": [
   "vg-steps"
  ],

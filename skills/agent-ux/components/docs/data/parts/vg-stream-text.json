@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "typing typewriter streaming tokens",
+ "registry": "agent-ux-stream-text",
  "file": "motion/stream-text.js",
  "module": "motion/index.js",
  "props": [
@@ -120,7 +121,16 @@
   "motion/_words.js",
   "motion/stream-text.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-stream-text",
+  "url": "https://agent-ux.example/registry/r/agent-ux-stream-text.json",
+  "wrapper": "registry/react/stream-text.tsx",
+  "target": "components/agent-ux/stream-text.tsx",
+  "component": "VgStreamText",
+  "handlers": [
+   "onSettled"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-reveal",

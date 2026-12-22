@@ -30,5 +30,5 @@ const spec = {
 } as const;
 
 export function VgSkeleton(props: VgSkeletonProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "speed performance duration percentile p95 graph",
+ "registry": "agent-ux-latency-chart",
  "file": "observe/latency-chart.js",
  "module": "observe/index.js",
  "props": [
@@ -143,7 +144,14 @@
   "observe/_util.js",
   "observe/latency-chart.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-latency-chart",
+  "url": "https://agent-ux.example/registry/r/agent-ux-latency-chart.json",
+  "wrapper": "registry/react/latency-chart.tsx",
+  "target": "components/agent-ux/latency-chart.tsx",
+  "component": "VgLatencyChart",
+  "handlers": []
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-feedback-inbox",

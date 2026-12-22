@@ -35,6 +35,8 @@ export interface VgApprovalOwn {
   enforcedBy?: string;
   /** Label of the approve button. Default "Approve". */
   approveLabel?: string;
+  /** ISO currency of money arguments (amount, price, total). `approval.currency` wins. Default "EUR". */
+  currency?: string;
   /** Event `vg-approval-resolve`. Cancelable (not when the decision is "expired"). Enforce the approval on your server too: this event is a request, not a permission. */
   onResolve?: VgEventHandler<{ id: string; decision: VgApprovalDecision; args: Record<string, unknown> }>;
 }
@@ -48,5 +50,5 @@ const spec = {
 } as const;
 
 export function VgApproval(props: VgApprovalProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

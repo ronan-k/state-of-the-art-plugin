@@ -50,8 +50,10 @@
   "ex": "running",
   "width": 0,
   "height": 0,
-  "stage": "phone"
+  "stage": "phone",
+  "top": 62
  },
+ "k": "loading progress spinner steps patience",
  "registry": "agent-ux-waiting",
  "file": "client/waiting.js",
  "module": "client/index.js",

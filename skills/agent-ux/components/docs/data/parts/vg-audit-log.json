@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "compliance history record export trail tamper",
+ "registry": "agent-ux-audit-log",
  "file": "observe/audit-log.js",
  "module": "observe/index.js",
  "props": [
@@ -180,7 +181,18 @@
   "observe/audit-log.js",
   "observe/hash-chain.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-audit-log",
+  "url": "https://agent-ux.example/registry/r/agent-ux-audit-log.json",
+  "wrapper": "registry/react/audit-log.tsx",
+  "target": "components/agent-ux/audit-log.tsx",
+  "component": "VgAuditLog",
+  "handlers": [
+   "onFilter",
+   "onOpen",
+   "onExport"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-version-history",

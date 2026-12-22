@@ -56,6 +56,8 @@
 
     <section class="s-panel" role="tabpanel" id="install" aria-labelledby="t-install" tabindex="0">
       <p class="s-intro">Three ways in, from the least machinery to the most. They mix: the files are the same.</p>
+      <div class="s-with">
+      <div>
       <ol class="s-steps">
         <li class="s-step">
           <h3>Copy the folder<small>any page, any stack</small></h3>
@@ -93,9 +95,15 @@
           <h3>One line, in a React project<small>shadcn registry</small></h3>
           <p>The CLI copies the wrapper, the unchanged Web Component source and the tokens under <code>components/agent-ux/</code>. The rest is under <a href="#react">React</a>.</p>
           <div id="s-npx"></div>
+          <p class="c-small" data-registry-note></p>
         </li>
       </ol>
+      </div>
+      <div>
+      <figure class="s-live" data-live="install"></figure>
       <p class="s-callout"><b>The one rule the parts are built around.</b> Sort every tool the agent can call by how hard it is to take back. <code>read</code> owes a visible step and its sources, <code>write</code> owes a receipt with Undo, <code>costly</code> owes a plan approved before it runs. A part reports the decision; your server is what refuses a costly action without one.</p>
+      </div>
+      </div>
     </section>
 
     <section class="s-panel" role="tabpanel" id="tokens" aria-labelledby="t-tokens" tabindex="0" hidden>
@@ -120,6 +128,7 @@
 }
 .panel time { font-family: var(--vg-font-mono); color: var(--vg-fg-3); }
           </script>
+          <figure class="s-live s-live-in" data-live="tokens"></figure>
         </div>
       </div>
     </section>
@@ -156,6 +165,11 @@
           </script>
         </div>
       </div>
+      <div class="s-three">
+        <figure class="s-live s-live-in" data-live="dark"></figure>
+        <figure class="s-live s-live-in" data-live="value"></figure>
+        <figure class="s-live s-live-in" data-live="tide"></figure>
+      </div>
     </section>
 
     <section class="s-panel" role="tabpanel" id="brands" aria-labelledby="t-brands" tabindex="0" hidden>
@@ -186,12 +200,14 @@
 
     <section class="s-panel" role="tabpanel" id="react" aria-labelledby="t-react" tabindex="0" hidden>
       <p class="s-intro"><span id="s-react-n">24</span> parts and two blocks have a typed wrapper, distributed as a registry in the shadcn format. A wrapper turns props into attributes or properties, <code>vg-*</code> events into <code>onXxx</code> handlers, and loads the kit in an effect so a server render never touches <code>HTMLElement</code>.</p>
-      <p class="s-callout"><b>Tested once, in one stack.</b> On 2026-12-21 all 28 registry items were installed with <code>npx shadcn add</code> into a fresh Next.js 16.5.3 app (React 19.3.1, TypeScript 5, Tailwind 4.3, App Router). A page rendering all 24 wrappers and both blocks passed <code>tsc --noEmit</code> and <code>next build</code>, and rendered under <code>next dev</code> and <code>next start</code> with no console, hydration or network errors. Not tested: React 18, Remix, Vite, a <code>src/</code> layout, a published host. <code>agent-ux.example</code> is a placeholder host until the registry is published.</p>
+      <p class="s-callout"><b>Tested once, in one stack.</b> On 2026-12-21 the 28 registry items of that day (24 parts, two blocks, the core and the themes) were installed with <code>npx shadcn add</code> into a fresh Next.js 16.5.3 app (React 19.3.1, TypeScript 5, Tailwind 4.3, App Router). A page rendering those 24 wrappers and both blocks passed <code>tsc --noEmit</code> and <code>next build</code>, and rendered under <code>next dev</code> and <code>next start</code> with no console, hydration or network errors. Not tested: wrappers added since, React 18, Remix, Vite, a <code>src/</code> layout, a published host.</p>
+      <div class="s-with">
       <ol class="s-steps">
         <li class="s-step">
           <h3>Add a part</h3>
           <p>Every item depends on <code>agent-ux-core</code>, which the CLI fetches by itself. The line for each part is on its page.</p>
           <div id="s-react-lines"></div>
+          <p class="c-small" data-registry-note></p>
           <details class="s-more">
             <summary>Try it before it is published</summary>
             <p>Serve the kit and build the registry for that address:</p>
@@ -247,6 +263,8 @@ export function RefundRun({ run }) {
           </details>
         </li>
       </ol>
+      <figure class="s-live" data-live="react"></figure>
+      </div>
     </section>
 
     <section class="s-panel" role="tabpanel" id="agents" aria-labelledby="t-agents" tabindex="0" hidden>

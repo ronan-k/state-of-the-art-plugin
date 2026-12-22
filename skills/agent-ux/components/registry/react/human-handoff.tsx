@@ -35,5 +35,5 @@ const spec = {
 } as const;
 
 export function VgHumanHandoff(props: VgHumanHandoffProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

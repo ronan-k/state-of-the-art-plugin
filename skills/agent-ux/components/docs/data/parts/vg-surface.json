@@ -78,7 +78,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "generative ui render schema json dynamic",
+ "registry": "agent-ux-surface",
  "file": "genui/surface.js",
  "module": "genui/index.js",
  "props": [
@@ -159,7 +160,17 @@
   "genui/surface-spec.js",
   "genui/surface.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-surface",
+  "url": "https://agent-ux.example/registry/r/agent-ux-surface.json",
+  "wrapper": "registry/react/surface.tsx",
+  "target": "components/agent-ux/surface.tsx",
+  "component": "VgSurface",
+  "handlers": [
+   "onInvalid",
+   "onSubmit"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-run-inspector",

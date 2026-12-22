@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "grid rows sort select columns spreadsheet",
+ "registry": "agent-ux-data-table",
  "file": "genui/data-table.js",
  "module": "genui/index.js",
  "props": [
@@ -184,7 +185,17 @@
   "genui/_util.js",
   "genui/data-table.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-data-table",
+  "url": "https://agent-ux.example/registry/r/agent-ux-data-table.json",
+  "wrapper": "registry/react/data-table.tsx",
+  "target": "components/agent-ux/data-table.tsx",
+  "component": "VgDataTable",
+  "handlers": [
+   "onSort",
+   "onSelect"
+  ]
+ },
  "usedBy": [
   "vg-surface"
  ],

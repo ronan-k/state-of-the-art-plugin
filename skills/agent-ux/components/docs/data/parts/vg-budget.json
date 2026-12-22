@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "cost spend limit money time cap tokens usage",
+ "registry": "agent-ux-budget",
  "file": "agent/budget.js",
  "module": "agent/index.js",
  "props": [
@@ -165,7 +166,17 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-budget",
+  "url": "https://agent-ux.example/registry/r/agent-ux-budget.json",
+  "wrapper": "registry/react/budget.tsx",
+  "target": "components/agent-ux/budget.tsx",
+  "component": "VgBudget",
+  "handlers": [
+   "onExtend",
+   "onRunStop"
+  ]
+ },
  "usedBy": [],
  "usedIn": [
   {

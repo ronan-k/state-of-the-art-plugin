@@ -78,7 +78,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "loading bar percent steps spinner",
+ "registry": "agent-ux-progress",
  "file": "states/progress.js",
  "module": "states/index.js",
  "props": [
@@ -189,7 +190,14 @@
   "states/format.js",
   "states/progress.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-progress",
+  "url": "https://agent-ux.example/registry/r/agent-ux-progress.json",
+  "wrapper": "registry/react/progress.tsx",
+  "target": "components/agent-ux/progress.tsx",
+  "component": "VgProgress",
+  "handlers": []
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-inline-edit",

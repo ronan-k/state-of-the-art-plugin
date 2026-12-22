@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "thumbs complaints triage ratings review",
+ "registry": "agent-ux-feedback-inbox",
  "file": "observe/feedback-inbox.js",
  "module": "observe/index.js",
  "props": [
@@ -116,7 +117,17 @@
   "observe/_util.js",
   "observe/feedback-inbox.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-feedback-inbox",
+  "url": "https://agent-ux.example/registry/r/agent-ux-feedback-inbox.json",
+  "wrapper": "registry/react/feedback-inbox.tsx",
+  "target": "components/agent-ux/feedback-inbox.tsx",
+  "component": "VgFeedbackInbox",
+  "handlers": [
+   "onOpen",
+   "onToEval"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-eval-scorecard",

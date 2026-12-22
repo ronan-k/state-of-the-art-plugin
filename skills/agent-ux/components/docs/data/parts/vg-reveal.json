@@ -39,7 +39,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "scroll animation fade enter",
+ "registry": "agent-ux-reveal",
  "file": "motion/reveal.js",
  "module": "motion/index.js",
  "props": [
@@ -99,7 +100,16 @@
   "motion/reveal.js",
   "motion/spring.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-reveal",
+  "url": "https://agent-ux.example/registry/r/agent-ux-reveal.json",
+  "wrapper": "registry/react/reveal.tsx",
+  "target": "components/agent-ux/reveal.tsx",
+  "component": "VgReveal",
+  "handlers": [
+   "onReveal"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-presence-list",

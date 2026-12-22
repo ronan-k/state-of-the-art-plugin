@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "icon label transition morph copy",
+ "registry": "agent-ux-swap",
  "file": "motion/swap.js",
  "module": "motion/index.js",
  "props": [
@@ -109,7 +110,14 @@
   "motion/_util.js",
   "motion/swap.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-swap",
+  "url": "https://agent-ux.example/registry/r/agent-ux-swap.json",
+  "wrapper": "registry/react/swap.tsx",
+  "target": "components/agent-ux/swap.tsx",
+  "component": "VgSwap",
+  "handlers": []
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-stream-text",

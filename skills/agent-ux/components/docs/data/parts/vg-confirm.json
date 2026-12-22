@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "delete dialog modal danger irreversible destructive",
+ "registry": "agent-ux-confirm",
  "file": "states/confirm.js",
  "module": "states/index.js",
  "props": [
@@ -177,7 +178,17 @@
   "states/_util.js",
   "states/confirm.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-confirm",
+  "url": "https://agent-ux.example/registry/r/agent-ux-confirm.json",
+  "wrapper": "registry/react/confirm.tsx",
+  "target": "components/agent-ux/confirm.tsx",
+  "component": "VgConfirm",
+  "handlers": [
+   "onConfirm",
+   "onCancel"
+  ]
+ },
  "usedBy": [
   "vg-agent-fill"
  ],

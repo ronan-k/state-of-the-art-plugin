@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "tracked changes review accept reject comment redline",
+ "registry": "agent-ux-suggest-doc",
  "file": "canvas/suggest-doc.js",
  "module": "canvas/index.js",
  "props": [
@@ -154,7 +155,17 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-suggest-doc",
+  "url": "https://agent-ux.example/registry/r/agent-ux-suggest-doc.json",
+  "wrapper": "registry/react/suggest-doc.tsx",
+  "target": "components/agent-ux/suggest-doc.tsx",
+  "component": "VgSuggestDoc",
+  "handlers": [
+   "onChange",
+   "onSuggestionResolve"
+  ]
+ },
  "usedBy": [
   "vg-email-draft"
  ],

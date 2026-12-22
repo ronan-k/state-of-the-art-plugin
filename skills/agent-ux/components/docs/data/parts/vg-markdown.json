@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "rich text streaming format render",
+ "registry": "agent-ux-markdown",
  "file": "chat/markdown.js",
  "module": "chat/index.js",
  "props": [
@@ -160,7 +161,17 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-markdown",
+  "url": "https://agent-ux.example/registry/r/agent-ux-markdown.json",
+  "wrapper": "registry/react/markdown.tsx",
+  "target": "components/agent-ux/markdown.tsx",
+  "component": "VgMarkdown",
+  "handlers": [
+   "onCiteOpen",
+   "onCopy"
+  ]
+ },
  "usedBy": [
   "vg-message"
  ],

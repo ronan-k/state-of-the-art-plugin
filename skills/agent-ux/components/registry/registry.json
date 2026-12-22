@@ -1021,6 +1021,2522 @@
           "target": "components/agent-ux/client-refund-screen.tsx"
         }
       ]
+    },
+    {
+      "name": "agent-ux-autonomy",
+      "type": "registry:ui",
+      "title": "Autonomy per task",
+      "description": "How much the agent may do, set per kind of task rather than by one global switch.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/autonomy.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/autonomy.tsx"
+        },
+        {
+          "path": "agent/autonomy.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/autonomy.js"
+        },
+        {
+          "path": "agent/_live-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_live-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-budget",
+      "type": "registry:ui",
+      "title": "Budget",
+      "description": "Time and cost so far against the limit the user set.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/budget.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/budget.tsx"
+        },
+        {
+          "path": "agent/budget.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/budget.js"
+        },
+        {
+          "path": "agent/_live-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_live-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-checkpoint",
+      "type": "registry:ui",
+      "title": "Checkpoint",
+      "description": "A restore point in a run.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/checkpoint.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/checkpoint.tsx"
+        },
+        {
+          "path": "agent/checkpoint.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/checkpoint.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-citation",
+      "type": "registry:ui",
+      "title": "Citation",
+      "description": "Numbered marker inside a sentence.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/citation.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/citation.tsx"
+        },
+        {
+          "path": "agent/citation.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/citation.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        },
+        {
+          "path": "agent/source.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/source.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-clarify",
+      "type": "registry:ui",
+      "title": "Clarifying question",
+      "description": "The agent is unsure and asks instead of guessing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/clarify.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/clarify.tsx"
+        },
+        {
+          "path": "agent/clarify.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/clarify.js"
+        },
+        {
+          "path": "agent/_live-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_live-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-context-meter",
+      "type": "registry:ui",
+      "title": "Context meter",
+      "description": "How full the context window is and with what.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/context-meter.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/context-meter.tsx"
+        },
+        {
+          "path": "agent/context-meter.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/context-meter.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-evidence",
+      "type": "registry:ui",
+      "title": "Evidence",
+      "description": "What a result rests on, laid out like a lab notebook.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/evidence.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/evidence.tsx"
+        },
+        {
+          "path": "agent/evidence.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/evidence.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        },
+        {
+          "path": "agent/citation.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/citation.js"
+        },
+        {
+          "path": "agent/source.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/source.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-handoff",
+      "type": "registry:ui",
+      "title": "Hand-off",
+      "description": "Passing a task to a person.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/handoff.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/handoff.tsx"
+        },
+        {
+          "path": "agent/handoff.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/handoff.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-queue",
+      "type": "registry:ui",
+      "title": "Message queue",
+      "description": "Messages the user sent while the agent was busy.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/queue.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/queue.tsx"
+        },
+        {
+          "path": "agent/queue.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/queue.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-rationale",
+      "type": "registry:ui",
+      "title": "Rationale",
+      "description": "One short reason, tied to what the user actually said.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/rationale.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/rationale.tsx"
+        },
+        {
+          "path": "agent/rationale.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/rationale.js"
+        },
+        {
+          "path": "agent/_live-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_live-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-run-track",
+      "type": "registry:ui",
+      "title": "Run track",
+      "description": "A run drawn as a line with stations, like a railway line diagram.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/run-track.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/run-track.tsx"
+        },
+        {
+          "path": "agent/run-track.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/run-track.js"
+        },
+        {
+          "path": "agent/_live-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_live-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-scope",
+      "type": "registry:ui",
+      "title": "Scope and memory",
+      "description": "What the agent can reach, what it cannot, and what it remembers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/scope.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/scope.tsx"
+        },
+        {
+          "path": "agent/scope.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/scope.js"
+        },
+        {
+          "path": "agent/_live-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_live-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-source",
+      "type": "registry:ui",
+      "title": "Source",
+      "description": "One source the agent read.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/source.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/source.tsx"
+        },
+        {
+          "path": "agent/source.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/source.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-steps",
+      "type": "registry:ui",
+      "title": "Live steps",
+      "description": "The run as a vertical list in plan order, cut into honest sections.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/steps.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/steps.tsx"
+        },
+        {
+          "path": "agent/steps.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/steps.js"
+        },
+        {
+          "path": "agent/_live-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_live-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        },
+        {
+          "path": "agent/tool-call.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/tool-call.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-subagent",
+      "type": "registry:ui",
+      "title": "Sub-agent",
+      "description": "A delegated sub-agent.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/subagent.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/subagent.tsx"
+        },
+        {
+          "path": "agent/subagent.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/subagent.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-subagent-group",
+      "type": "registry:ui",
+      "title": "Subagent group",
+      "description": "Several sub-agents running in parallel under one summary line.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/subagent-group.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/subagent-group.tsx"
+        },
+        {
+          "path": "agent/subagent.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/subagent.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-taskboard",
+      "type": "registry:ui",
+      "title": "Task board",
+      "description": "Who is doing what, outside the transcript.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/taskboard.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/taskboard.tsx"
+        },
+        {
+          "path": "agent/taskboard.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/taskboard.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-tool-call",
+      "type": "registry:ui",
+      "title": "Tool call",
+      "description": "One tool call, named in the user's words.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/tool-call.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/tool-call.tsx"
+        },
+        {
+          "path": "agent/tool-call.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/tool-call.js"
+        },
+        {
+          "path": "agent/_live-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_live-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-trust-metrics",
+      "type": "registry:ui",
+      "title": "Trust measures",
+      "description": "Is the agent earning its autonomy? Five measures as one instrument panel.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/trust-metrics.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/trust-metrics.tsx"
+        },
+        {
+          "path": "agent/trust-metrics.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/trust-metrics.js"
+        },
+        {
+          "path": "agent/_after-util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_after-util.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-app-bar",
+      "type": "registry:ui",
+      "title": "App bar",
+      "description": "The top of a client screen: back, the brand’s mark and name, one action.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/app-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/app-bar.tsx"
+        },
+        {
+          "path": "client/app-bar.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/app-bar.js"
+        },
+        {
+          "path": "client/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_icons.js"
+        },
+        {
+          "path": "themes/brand.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/brand.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-voice-mode",
+      "type": "registry:ui",
+      "title": "Voice mode",
+      "description": "Full-screen voice: the live transcript, key words turning into actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/voice-mode.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/voice-mode.tsx"
+        },
+        {
+          "path": "client/voice-mode.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/voice-mode.js"
+        },
+        {
+          "path": "client/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_icons.js"
+        },
+        {
+          "path": "presence/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_icons.js"
+        },
+        {
+          "path": "client/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_styles.js"
+        },
+        {
+          "path": "client/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/client/_logic.js"
+        },
+        {
+          "path": "presence/presence.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/presence.js"
+        },
+        {
+          "path": "presence/state-machine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/state-machine.js"
+        },
+        {
+          "path": "presence/_poses.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_poses.js"
+        },
+        {
+          "path": "presence/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-kinetic-voice",
+      "type": "registry:ui",
+      "title": "Voice scene",
+      "description": "A spoken request on a phone: the transcript is the screen, key words become actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/kinetic-voice.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/kinetic-voice.tsx"
+        },
+        {
+          "path": "kinetic/voice.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/voice.js"
+        },
+        {
+          "path": "kinetic/_path.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/_path.js"
+        },
+        {
+          "path": "kinetic/worlds.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/worlds.js"
+        },
+        {
+          "path": "kinetic/moods.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/moods.js"
+        },
+        {
+          "path": "kinetic/choreo.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/choreo.js"
+        },
+        {
+          "path": "kinetic/cases.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/cases.js"
+        },
+        {
+          "path": "themes/brand.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/brand.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file as a chip.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/attachment.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/attachment.tsx"
+        },
+        {
+          "path": "chat/attachment.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/attachment.js"
+        },
+        {
+          "path": "chat/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/_icons.js"
+        },
+        {
+          "path": "chat/prompt-logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/prompt-logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code with a language label, copy, optional line numbers and a wrap toggle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/code-block.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/code-block.tsx"
+        },
+        {
+          "path": "chat/code-block.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/code-block.js"
+        },
+        {
+          "path": "chat/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/_icons.js"
+        },
+        {
+          "path": "chat/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/_util.js"
+        },
+        {
+          "path": "chat/highlight.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/highlight.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-markdown",
+      "type": "registry:ui",
+      "title": "Markdown",
+      "description": "Markdown that can be read while it is still being written.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/markdown.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/markdown.tsx"
+        },
+        {
+          "path": "chat/markdown.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/markdown.js"
+        },
+        {
+          "path": "chat/stream.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/stream.js"
+        },
+        {
+          "path": "chat/markdown-parse.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/markdown-parse.js"
+        },
+        {
+          "path": "chat/code-block.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/code-block.js"
+        },
+        {
+          "path": "chat/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/_icons.js"
+        },
+        {
+          "path": "chat/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/_util.js"
+        },
+        {
+          "path": "chat/highlight.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/highlight.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "description": "“Thought for 12 s”, collapsible.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/reasoning.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/reasoning.tsx"
+        },
+        {
+          "path": "chat/reasoning.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/reasoning.js"
+        },
+        {
+          "path": "chat/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/_icons.js"
+        },
+        {
+          "path": "chat/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-suggestions",
+      "type": "registry:ui",
+      "title": "Suggestions",
+      "description": "Starter prompts or follow-ups, as a plain list of buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/suggestions.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/suggestions.tsx"
+        },
+        {
+          "path": "chat/suggestions.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/suggestions.js"
+        },
+        {
+          "path": "chat/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/chat/_icons.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-choice",
+      "type": "registry:ui",
+      "title": "Choice",
+      "description": "Pick one option (radio) or several (checkbox) from a short list an agent offered.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/choice.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/choice.tsx"
+        },
+        {
+          "path": "genui/choice.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/choice.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "A compact table for what an agent found.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/data-table.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/data-table.tsx"
+        },
+        {
+          "path": "genui/data-table.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/data-table.js"
+        },
+        {
+          "path": "genui/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/_icons.js"
+        },
+        {
+          "path": "genui/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "A short form an agent asked for, built from a list of fields.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/form.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/form.tsx"
+        },
+        {
+          "path": "genui/form.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/form.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-host-card",
+      "type": "registry:ui",
+      "title": "Host card",
+      "description": "The frame for a card shown inside someone else’s assistant.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/host-card.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/host-card.tsx"
+        },
+        {
+          "path": "genui/host-card.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/host-card.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-run-debug",
+      "type": "registry:ui",
+      "title": "Run debug",
+      "description": "A plain, complete view of a run state, for docs pages and debugging.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/run-debug.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/run-debug.tsx"
+        },
+        {
+          "path": "genui/run-debug.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/run-debug.js"
+        },
+        {
+          "path": "genui/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/_util.js"
+        },
+        {
+          "path": "genui/run-store.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/run-store.js"
+        },
+        {
+          "path": "genui/form.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/form.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-run-inspector",
+      "type": "registry:ui",
+      "title": "Run store, mock agent and inspector",
+      "description": "A developer view of a run store.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/run-inspector.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/run-inspector.tsx"
+        },
+        {
+          "path": "genui/run-inspector.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/run-inspector.js"
+        },
+        {
+          "path": "genui/run-store.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/run-store.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-surface",
+      "type": "registry:ui",
+      "title": "Surface",
+      "description": "Draws UI an agent describes, with this kit’s own parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/surface.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/surface.tsx"
+        },
+        {
+          "path": "genui/surface.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/surface.js"
+        },
+        {
+          "path": "genui/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/_util.js"
+        },
+        {
+          "path": "genui/surface-spec.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/surface-spec.js"
+        },
+        {
+          "path": "genui/choice.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/choice.js"
+        },
+        {
+          "path": "genui/form.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/form.js"
+        },
+        {
+          "path": "genui/data-table.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/data-table.js"
+        },
+        {
+          "path": "genui/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/genui/_icons.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-artifact",
+      "type": "registry:ui",
+      "title": "Artifact",
+      "description": "The frame around one thing the agent produced, beside the conversation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/artifact.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/artifact.tsx"
+        },
+        {
+          "path": "canvas/artifact.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/artifact.js"
+        },
+        {
+          "path": "canvas/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-canvas-layout",
+      "type": "registry:ui",
+      "title": "One reply, start to send",
+      "description": "The two-pane shell.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/canvas-layout.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/canvas-layout.tsx"
+        },
+        {
+          "path": "canvas/canvas-layout.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/canvas-layout.js"
+        },
+        {
+          "path": "canvas/split.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/split.js"
+        },
+        {
+          "path": "canvas/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-checklist-artifact",
+      "type": "registry:ui",
+      "title": "Checklist",
+      "description": "A task list the agent keeps up to date and the person can correct.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/checklist-artifact.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/checklist-artifact.tsx"
+        },
+        {
+          "path": "canvas/checklist-artifact.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/checklist-artifact.js"
+        },
+        {
+          "path": "canvas/split.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/split.js"
+        },
+        {
+          "path": "canvas/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-diff",
+      "type": "registry:ui",
+      "title": "Diff",
+      "description": "Two texts, what changed between them, and a decision per change.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/diff.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/diff.tsx"
+        },
+        {
+          "path": "canvas/diff-view.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/diff-view.js"
+        },
+        {
+          "path": "canvas/diff.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/diff.js"
+        },
+        {
+          "path": "canvas/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-email-draft",
+      "type": "registry:ui",
+      "title": "Email draft",
+      "description": "An email to approve before it goes: the classic costly artifact.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/email-draft.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/email-draft.tsx"
+        },
+        {
+          "path": "canvas/email-draft.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/email-draft.js"
+        },
+        {
+          "path": "canvas/email.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/email.js"
+        },
+        {
+          "path": "canvas/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/_util.js"
+        },
+        {
+          "path": "canvas/suggest-doc.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/suggest-doc.js"
+        },
+        {
+          "path": "canvas/suggestions.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/suggestions.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-inline-ask",
+      "type": "registry:ui",
+      "title": "Inline ask",
+      "description": "Select text inside the slotted content and ask the agent about exactly that.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/inline-ask.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/inline-ask.tsx"
+        },
+        {
+          "path": "canvas/inline-ask.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/inline-ask.js"
+        },
+        {
+          "path": "canvas/diff.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/diff.js"
+        },
+        {
+          "path": "canvas/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-record-diff",
+      "type": "registry:ui",
+      "title": "Record diff",
+      "description": "Before and after of a structured record (a CRM contact, an order, a ticket).",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/record-diff.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/record-diff.tsx"
+        },
+        {
+          "path": "canvas/record-diff.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/record-diff.js"
+        },
+        {
+          "path": "canvas/record.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/record.js"
+        },
+        {
+          "path": "canvas/diff.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/diff.js"
+        },
+        {
+          "path": "canvas/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-suggest-doc",
+      "type": "registry:ui",
+      "title": "Suggested edits",
+      "description": "A document with the agent's proposed edits shown in place, like tracked changes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/suggest-doc.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/suggest-doc.tsx"
+        },
+        {
+          "path": "canvas/suggest-doc.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/suggest-doc.js"
+        },
+        {
+          "path": "canvas/suggestions.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/suggestions.js"
+        },
+        {
+          "path": "canvas/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-version-history",
+      "type": "registry:ui",
+      "title": "Version history",
+      "description": "The versions of one artifact as a line with stations.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/version-history.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/version-history.tsx"
+        },
+        {
+          "path": "canvas/version-history.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/version-history.js"
+        },
+        {
+          "path": "canvas/versions.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/versions.js"
+        },
+        {
+          "path": "canvas/diff.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/diff.js"
+        },
+        {
+          "path": "canvas/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/_util.js"
+        },
+        {
+          "path": "canvas/diff-view.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/canvas/diff-view.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-audit-log",
+      "type": "registry:ui",
+      "title": "Audit log",
+      "description": "The append-only record of consequential actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/audit-log.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/audit-log.tsx"
+        },
+        {
+          "path": "observe/audit-log.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/audit-log.js"
+        },
+        {
+          "path": "observe/_base.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_base.js"
+        },
+        {
+          "path": "observe/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_util.js"
+        },
+        {
+          "path": "observe/hash-chain.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/hash-chain.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-autonomy-ledger",
+      "type": "registry:ui",
+      "title": "Autonomy ledger",
+      "description": "The audit trail of trust.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/autonomy-ledger.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/autonomy-ledger.tsx"
+        },
+        {
+          "path": "observe/autonomy-ledger.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/autonomy-ledger.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        },
+        {
+          "path": "observe/_base.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_base.js"
+        },
+        {
+          "path": "observe/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-compare",
+      "type": "registry:ui",
+      "title": "Compare",
+      "description": "Two outputs for the same case, side by side, differences marked.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/compare.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/compare.tsx"
+        },
+        {
+          "path": "observe/compare.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/compare.js"
+        },
+        {
+          "path": "observe/_base.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_base.js"
+        },
+        {
+          "path": "observe/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_util.js"
+        },
+        {
+          "path": "observe/diff.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/diff.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-cost-chart",
+      "type": "registry:ui",
+      "title": "Cost chart",
+      "description": "Spend over time as stacked bars, against a budget.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/cost-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/cost-chart.tsx"
+        },
+        {
+          "path": "observe/cost-chart.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/cost-chart.js"
+        },
+        {
+          "path": "observe/_base.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_base.js"
+        },
+        {
+          "path": "observe/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_util.js"
+        },
+        {
+          "path": "observe/_palette.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_palette.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-eval-scorecard",
+      "type": "registry:ui",
+      "title": "Eval scorecard",
+      "description": "The result of an eval suite for one agent version.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/eval-scorecard.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/eval-scorecard.tsx"
+        },
+        {
+          "path": "observe/eval-scorecard.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/eval-scorecard.js"
+        },
+        {
+          "path": "observe/_base.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_base.js"
+        },
+        {
+          "path": "observe/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-feedback-inbox",
+      "type": "registry:ui",
+      "title": "Feedback inbox",
+      "description": "What people said about the agent's work, as a triage list.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/feedback-inbox.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/feedback-inbox.tsx"
+        },
+        {
+          "path": "observe/feedback-inbox.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/feedback-inbox.js"
+        },
+        {
+          "path": "observe/_base.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_base.js"
+        },
+        {
+          "path": "observe/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-latency-chart",
+      "type": "registry:ui",
+      "title": "Latency chart",
+      "description": "How long things take.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/latency-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/latency-chart.tsx"
+        },
+        {
+          "path": "observe/latency-chart.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/latency-chart.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        },
+        {
+          "path": "observe/_base.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_base.js"
+        },
+        {
+          "path": "observe/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_util.js"
+        },
+        {
+          "path": "observe/_palette.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_palette.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-run-table",
+      "type": "registry:ui",
+      "title": "Run table",
+      "description": "The past runs of an agent as a dense, sortable list.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/run-table.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/run-table.tsx"
+        },
+        {
+          "path": "observe/run-table.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/run-table.js"
+        },
+        {
+          "path": "observe/_base.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_base.js"
+        },
+        {
+          "path": "observe/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-tool-health",
+      "type": "registry:ui",
+      "title": "Tool health",
+      "description": "One row per tool.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/tool-health.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/tool-health.tsx"
+        },
+        {
+          "path": "observe/tool-health.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/tool-health.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        },
+        {
+          "path": "observe/_base.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_base.js"
+        },
+        {
+          "path": "observe/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_util.js"
+        },
+        {
+          "path": "observe/_palette.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_palette.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "One run, dissected.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/trace.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/trace.tsx"
+        },
+        {
+          "path": "observe/trace.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/trace.js"
+        },
+        {
+          "path": "agent/_tiers.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/agent/_tiers.js"
+        },
+        {
+          "path": "observe/_base.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_base.js"
+        },
+        {
+          "path": "observe/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/_util.js"
+        },
+        {
+          "path": "observe/trace-layout.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/observe/trace-layout.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-activity",
+      "type": "registry:ui",
+      "title": "Activity",
+      "description": "What the agent is doing right now, in the user's words, instead of \"Thinking…\".",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/activity.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/activity.tsx"
+        },
+        {
+          "path": "presence/activity.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/activity.js"
+        },
+        {
+          "path": "presence/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_util.js"
+        },
+        {
+          "path": "presence/presence.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/presence.js"
+        },
+        {
+          "path": "presence/state-machine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/state-machine.js"
+        },
+        {
+          "path": "presence/_poses.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_poses.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-agent-badge",
+      "type": "registry:ui",
+      "title": "Agent badge",
+      "description": "The agent's identity wherever it works.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/agent-badge.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/agent-badge.tsx"
+        },
+        {
+          "path": "presence/agent-badge.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/agent-badge.js"
+        },
+        {
+          "path": "presence/state-machine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/state-machine.js"
+        },
+        {
+          "path": "presence/presence.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/presence.js"
+        },
+        {
+          "path": "presence/_poses.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_poses.js"
+        },
+        {
+          "path": "presence/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-status",
+      "type": "registry:ui",
+      "title": "Status",
+      "description": "A small status indicator for an agent or a connection.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/status.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/status.tsx"
+        },
+        {
+          "path": "presence/status.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/status.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-voice-bar",
+      "type": "registry:ui",
+      "title": "Voice bar",
+      "description": "The control strip of a voice session.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/voice-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/voice-bar.tsx"
+        },
+        {
+          "path": "presence/voice-bar.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/voice-bar.js"
+        },
+        {
+          "path": "presence/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_icons.js"
+        },
+        {
+          "path": "presence/state-machine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/state-machine.js"
+        },
+        {
+          "path": "presence/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_util.js"
+        },
+        {
+          "path": "presence/presence.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/presence.js"
+        },
+        {
+          "path": "presence/_poses.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_poses.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-waveform",
+      "type": "registry:ui",
+      "title": "Waveform",
+      "description": "The recent history of a voice level, as bars or as a trace.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/waveform.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/waveform.tsx"
+        },
+        {
+          "path": "presence/waveform.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/waveform.js"
+        },
+        {
+          "path": "presence/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-async",
+      "type": "registry:ui",
+      "title": "Async region",
+      "description": "One region, every state it can be in.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/async.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/async.tsx"
+        },
+        {
+          "path": "states/async.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/async.js"
+        },
+        {
+          "path": "states/async-machine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/async-machine.js"
+        },
+        {
+          "path": "states/clock.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/clock.js"
+        },
+        {
+          "path": "states/format.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/format.js"
+        },
+        {
+          "path": "states/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/_util.js"
+        },
+        {
+          "path": "states/skeleton.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/skeleton.js"
+        },
+        {
+          "path": "states/error.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/error.js"
+        },
+        {
+          "path": "states/backoff.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/backoff.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "A condition that affects the whole page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/banner.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/banner.tsx"
+        },
+        {
+          "path": "states/banner.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/banner.js"
+        },
+        {
+          "path": "states/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/_icons.js"
+        },
+        {
+          "path": "states/format.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/format.js"
+        },
+        {
+          "path": "states/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-confirm",
+      "type": "registry:ui",
+      "title": "Confirmation",
+      "description": "For the few actions that cannot be undone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/confirm.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/confirm.tsx"
+        },
+        {
+          "path": "states/confirm.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/confirm.js"
+        },
+        {
+          "path": "states/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "Edit one field in place with honest save feedback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/inline-edit.tsx"
+        },
+        {
+          "path": "states/inline-edit.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/inline-edit.js"
+        },
+        {
+          "path": "states/format.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/format.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How far along a process is, in words and numbers, never a lone spinner.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/progress.tsx"
+        },
+        {
+          "path": "states/progress.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/progress.js"
+        },
+        {
+          "path": "states/format.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/format.js"
+        },
+        {
+          "path": "states/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-state-switcher",
+      "type": "registry:ui",
+      "title": "State switcher",
+      "description": "A development aid.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/state-switcher.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/state-switcher.tsx"
+        },
+        {
+          "path": "states/state-switcher.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/state-switcher.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-toaster",
+      "type": "registry:ui",
+      "title": "Toasts and Undo",
+      "description": "Feedback that does not block: “Deleted. Undo” instead of “Are you sure?”.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/toaster.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/toaster.tsx"
+        },
+        {
+          "path": "states/toaster.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/toaster.js"
+        },
+        {
+          "path": "states/toast-queue.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/toast-queue.js"
+        },
+        {
+          "path": "states/clock.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/clock.js"
+        },
+        {
+          "path": "states/undoable.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/undoable.js"
+        },
+        {
+          "path": "states/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-collapse",
+      "type": "registry:ui",
+      "title": "Collapse",
+      "description": "Animated disclosure of content whose height is not known.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/collapse.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/collapse.tsx"
+        },
+        {
+          "path": "motion/collapse.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/collapse.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-motion-lab",
+      "type": "registry:ui",
+      "title": "Motion lab",
+      "description": "A review tool for docs and development.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/motion-lab.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/motion-lab.tsx"
+        },
+        {
+          "path": "motion/motion-lab.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/motion-lab.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-number",
+      "type": "registry:ui",
+      "title": "Number",
+      "description": "A number that changes in front of the user.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/number.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/number.tsx"
+        },
+        {
+          "path": "motion/number.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/number.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "motion/_number.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_number.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-presence-list",
+      "type": "registry:ui",
+      "title": "Presence list",
+      "description": "Enter, exit and reorder for any list of elements (receipts, toasts, steps).",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/presence-list.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/presence-list.tsx"
+        },
+        {
+          "path": "motion/presence-list.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/presence-list.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "motion/_flip.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_flip.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-reveal",
+      "type": "registry:ui",
+      "title": "Reveal",
+      "description": "A one-time enter for content that scrolls into view.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/reveal.tsx"
+        },
+        {
+          "path": "motion/reveal.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/reveal.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-stream-text",
+      "type": "registry:ui",
+      "title": "Stream text",
+      "description": "Text that arrives in pieces.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/stream-text.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/stream-text.tsx"
+        },
+        {
+          "path": "motion/stream-text.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/stream-text.js"
+        },
+        {
+          "path": "motion/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_words.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-swap",
+      "type": "registry:ui",
+      "title": "Swap",
+      "description": "One small piece of UI that changes state in place.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/swap.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/swap.tsx"
+        },
+        {
+          "path": "motion/swap.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/swap.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-brand-switcher",
+      "type": "registry:ui",
+      "title": "Brand switcher",
+      "description": "Choose the brand the page wears.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/brand-switcher.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/brand-switcher.tsx"
+        },
+        {
+          "path": "themes/brand-switcher.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/brand-switcher.js"
+        },
+        {
+          "path": "themes/brand.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/brand.js"
+        }
+      ]
     }
   ]
 }

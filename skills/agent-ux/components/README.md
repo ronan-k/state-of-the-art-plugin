@@ -97,11 +97,14 @@ Nothing was copied from those libraries; the parts are written from scratch on t
 - The React registry in `registry/` was tested in one stack only (Next.js 16, React 19; see `registry/README.md`), and its host URL is a placeholder.
 - Headless and pane captures come out black or frozen when the app window is hidden; check a capture before trusting it.
 
-- Two fresh design reviews were run; most of their findings are fixed. Open items from the second review, not done
-  because the build stopped at a model limit: brand packs (Bonk's approval colour is too close to its failure red;
-  Segfault lowercases customer names; Orvelle leaks the default blue in the composer), canvas layout bugs (an attachment
-  chip cut by the footer, inconsistent field counts in the record diff), and parts of the agent round 2 (station shapes
-  that must not depend on a brand's radius, "Approved by you" tense on a running step).
+- Two fresh design reviews were run. The items left open by the second one were each reproduced again on 2026-12-22:
+  Segfault now keeps the case of names everywhere (only its risk tags are lowercase), an email draft's attachments sit in
+  the send bar so it cannot cover them, the record diff counts exactly the fields it lists, and a running step says
+  "With your approval". Bonk's approval colour and the run track's shapes were already right and now have tests.
+- The reported blue in Orvelle's composer could not be reproduced (light, dark, scoped, brand switched live, focused, busy,
+  command list open), nor in the reviewed revision. A test now refuses literal colours there. Links a page puts inside a
+  part's slot (`vg-message` sources, for example) keep the browser's blue unless the page styles them.
+- `vg-audit-log` draws its rail marks with the brand's small radius, so they are square in some brands and round in others.
 - No real-browser interaction test pass: keyboard, drag and focus behaviour were checked by script in a few places only.
 
 - Verified in Chrome only. No screen-reader pass was run; ARIA and keyboard behaviour are tested by script.

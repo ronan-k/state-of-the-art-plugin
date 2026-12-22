@@ -4,6 +4,8 @@
   "version": "0.1",
   "coreFile": "core/element.js",
   "registryBase": "https://agent-ux.example/registry/r",
+  "registryIsPlaceholder": true,
+  "folder": "components",
   "defaultBrand": "base",
   "brands": [
    {
@@ -280,6 +282,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "approve confirm permission yes decline reject gate consent human-in-the-loop hitl refund",
    "registry": "agent-ux-approval"
   },
   "vg-autonomy": {
@@ -296,7 +299,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "permissions level control trust slider settings",
+   "registry": "agent-ux-autonomy"
   },
   "vg-budget": {
    "tag": "vg-budget",
@@ -312,7 +316,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "cost spend limit money time cap tokens usage",
+   "registry": "agent-ux-budget"
   },
   "vg-checkpoint": {
    "tag": "vg-checkpoint",
@@ -328,7 +333,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "restore rollback undo snapshot revert history",
+   "registry": "agent-ux-checkpoint"
   },
   "vg-citation": {
    "tag": "vg-citation",
@@ -344,7 +350,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "reference footnote source link quote",
+   "registry": "agent-ux-citation"
   },
   "vg-clarify": {
    "tag": "vg-clarify",
@@ -360,7 +367,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "question ask ambiguous choose options unsure",
+   "registry": "agent-ux-clarify"
   },
   "vg-context-meter": {
    "tag": "vg-context-meter",
@@ -376,7 +384,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "tokens window memory usage compact gauge",
+   "registry": "agent-ux-context-meter"
   },
   "vg-evidence": {
    "tag": "vg-evidence",
@@ -392,7 +401,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "proof sources facts reasoning why citations",
+   "registry": "agent-ux-evidence"
   },
   "vg-failure": {
    "tag": "vg-failure",
@@ -408,6 +418,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "error failed crash retry stopped",
    "registry": "agent-ux-failure"
   },
   "vg-handoff": {
@@ -424,7 +435,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "escalate transfer human person agent support",
+   "registry": "agent-ux-handoff"
   },
   "vg-plan": {
    "tag": "vg-plan",
@@ -440,6 +452,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "approve steps preview review edit todo intent",
    "registry": "agent-ux-plan"
   },
   "vg-queue": {
@@ -456,7 +469,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "pending messages waiting backlog send",
+   "registry": "agent-ux-queue"
   },
   "vg-rationale": {
    "tag": "vg-rationale",
@@ -472,7 +486,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "why reason explanation confidence because",
+   "registry": "agent-ux-rationale"
   },
   "vg-receipt": {
    "tag": "vg-receipt",
@@ -488,6 +503,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "undo revert proof confirmation done action log reversible",
    "registry": "agent-ux-receipt"
   },
   "vg-run-controls": {
@@ -504,6 +520,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "stop pause resume cancel abort kill interrupt",
    "registry": "agent-ux-run-controls"
   },
   "vg-run-track": {
@@ -520,7 +537,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "progress timeline stepper stations steps stages",
+   "registry": "agent-ux-run-track"
   },
   "vg-scope": {
    "tag": "vg-scope",
@@ -536,7 +554,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "permissions access memory forget privacy data tools",
+   "registry": "agent-ux-scope"
   },
   "vg-source": {
    "tag": "vg-source",
@@ -552,7 +571,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "link document reference url read",
+   "registry": "agent-ux-source"
   },
   "vg-steps": {
    "tag": "vg-steps",
@@ -568,7 +588,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "progress run timeline stepper tasks running status log live",
+   "registry": "agent-ux-steps"
   },
   "vg-subagent": {
    "tag": "vg-subagent",
@@ -584,7 +605,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "delegate worker child task",
+   "registry": "agent-ux-subagent"
   },
   "vg-subagent-group": {
    "tag": "vg-subagent-group",
@@ -600,7 +622,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "delegate parallel workers multi-agent",
+   "registry": "agent-ux-subagent-group"
   },
   "vg-taskboard": {
    "tag": "vg-taskboard",
@@ -616,7 +639,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "kanban tasks board assign todo",
+   "registry": "agent-ux-taskboard"
   },
   "vg-timeline": {
    "tag": "vg-timeline",
@@ -632,6 +656,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "undo history log feed activity receipts audit filter",
    "registry": "agent-ux-timeline"
   },
   "vg-tool-call": {
@@ -648,7 +673,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "function api arguments json result mcp",
+   "registry": "agent-ux-tool-call"
   },
   "vg-trust-metrics": {
    "tag": "vg-trust-metrics",
@@ -664,7 +690,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "kpi stats score dashboard measures accuracy",
+   "registry": "agent-ux-trust-metrics"
   },
   "vg-agent-fill": {
    "tag": "vg-agent-fill",
@@ -678,8 +705,10 @@
     "ex": "running",
     "width": 0,
     "height": 0,
-    "stage": "phone"
+    "stage": "phone",
+    "top": 62
    },
+   "k": "form autofill input fields typing complete confirm",
    "registry": "agent-ux-agent-fill"
   },
   "vg-app-bar": {
@@ -691,12 +720,14 @@
    "flagship": false,
    "examples": 3,
    "card": {
-    "ex": "phone",
-    "width": 0,
+    "ex": "variants",
+    "width": 300,
     "height": 0,
-    "stage": "phone"
+    "stage": "pad",
+    "zoom": 1.6
    },
-   "registry": ""
+   "k": "header navigation back title toolbar navbar",
+   "registry": "agent-ux-app-bar"
   },
   "vg-assistant-sheet": {
    "tag": "vg-assistant-sheet",
@@ -710,8 +741,10 @@
     "ex": "conversation",
     "width": 0,
     "height": 0,
-    "stage": "phone"
+    "stage": "phone",
+    "top": 430
    },
+   "k": "chat drawer bottom sheet chatbot message",
    "registry": "agent-ux-assistant-sheet"
   },
   "vg-case-tracker": {
@@ -726,8 +759,10 @@
     "ex": "running",
     "width": 0,
     "height": 0,
-    "stage": "phone"
+    "stage": "phone",
+    "top": 62
    },
+   "k": "order delivery shipping parcel status progress",
    "registry": "agent-ux-case-tracker"
   },
   "vg-customer-receipt": {
@@ -742,8 +777,10 @@
     "ex": "done",
     "width": 0,
     "height": 0,
-    "stage": "phone"
+    "stage": "phone",
+    "top": 62
    },
+   "k": "refund undo confirmation share save payment",
    "registry": "agent-ux-customer-receipt"
   },
   "vg-did-for-you": {
@@ -758,8 +795,10 @@
     "ex": "overview",
     "width": 0,
     "height": 0,
-    "stage": "phone"
+    "stage": "phone",
+    "top": 62
    },
+   "k": "undo history activity feed log actions",
    "registry": "agent-ux-did-for-you"
   },
   "vg-human-handoff": {
@@ -774,8 +813,10 @@
     "ex": "queued",
     "width": 0,
     "height": 0,
-    "stage": "phone"
+    "stage": "phone",
+    "top": 62
    },
+   "k": "support agent person escalate callback queue transfer",
    "registry": "agent-ux-human-handoff"
   },
   "vg-not-sure": {
@@ -790,8 +831,10 @@
     "ex": "choosing",
     "width": 0,
     "height": 0,
-    "stage": "phone"
+    "stage": "phone",
+    "top": 62
    },
+   "k": "clarify ambiguous choose options question unsure",
    "registry": "agent-ux-not-sure"
   },
   "vg-permission-ask": {
@@ -806,8 +849,10 @@
     "ex": "waiting",
     "width": 0,
     "height": 0,
-    "stage": "phone"
+    "stage": "phone",
+    "top": 62
    },
+   "k": "approve confirm consent yes refund decline allow",
    "registry": "agent-ux-permission-ask"
   },
   "vg-phone": {
@@ -822,8 +867,10 @@
     "ex": "overview",
     "width": 0,
     "height": 0,
-    "stage": "phone"
+    "stage": "phone",
+    "top": -14
    },
+   "k": "device mockup mobile iphone frame screen",
    "registry": "agent-ux-phone"
   },
   "vg-voice-mode": {
@@ -838,9 +885,11 @@
     "ex": "listening",
     "width": 0,
     "height": 0,
-    "stage": "phone"
+    "stage": "phone",
+    "top": 250
    },
-   "registry": ""
+   "k": "speech microphone mic talk listen audio transcript mute call",
+   "registry": "agent-ux-voice-mode"
   },
   "vg-waiting": {
    "tag": "vg-waiting",
@@ -854,8 +903,10 @@
     "ex": "running",
     "width": 0,
     "height": 0,
-    "stage": "phone"
+    "stage": "phone",
+    "top": 62
    },
+   "k": "loading progress spinner steps patience",
    "registry": "agent-ux-waiting"
   },
   "vg-kinetic-scene": {
@@ -872,6 +923,7 @@
     "height": 0,
     "stage": "flush"
    },
+   "k": "animation motion undo refund typography hero gate words choreography",
    "registry": "agent-ux-kinetic-scene"
   },
   "vg-kinetic-voice": {
@@ -888,7 +940,8 @@
     "height": 0,
     "stage": "flush"
    },
-   "registry": ""
+   "k": "speech microphone talk animation motion booking transcript",
+   "registry": "agent-ux-kinetic-voice"
   },
   "vg-attachment": {
    "tag": "vg-attachment",
@@ -904,7 +957,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "file upload document image remove",
+   "registry": "agent-ux-attachment"
   },
   "vg-code-block": {
    "tag": "vg-code-block",
@@ -920,7 +974,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "syntax snippet copy highlight pre",
+   "registry": "agent-ux-code-block"
   },
   "vg-markdown": {
    "tag": "vg-markdown",
@@ -936,7 +991,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "rich text streaming format render",
+   "registry": "agent-ux-markdown"
   },
   "vg-message": {
    "tag": "vg-message",
@@ -952,6 +1008,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "bubble chat reply feedback retry copy edit thumbs",
    "registry": "agent-ux-message"
   },
   "vg-prompt-input": {
@@ -968,6 +1025,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "composer textarea send chat box attach stop slash command",
    "registry": "agent-ux-prompt-input"
   },
   "vg-reasoning": {
@@ -984,7 +1042,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "thinking thoughts chain collapse",
+   "registry": "agent-ux-reasoning"
   },
   "vg-suggestions": {
    "tag": "vg-suggestions",
@@ -1000,7 +1059,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "prompts chips quick replies starters follow-up",
+   "registry": "agent-ux-suggestions"
   },
   "vg-thread": {
    "tag": "vg-thread",
@@ -1016,6 +1076,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "chat conversation scroll messages list",
    "registry": "agent-ux-thread"
   },
   "vg-choice": {
@@ -1032,7 +1093,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "radio checkbox select options poll pick",
+   "registry": "agent-ux-choice"
   },
   "vg-data-table": {
    "tag": "vg-data-table",
@@ -1048,7 +1110,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "grid rows sort select columns spreadsheet",
+   "registry": "agent-ux-data-table"
   },
   "vg-form": {
    "tag": "vg-form",
@@ -1064,7 +1127,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "input fields validation submit errors",
+   "registry": "agent-ux-form"
   },
   "vg-host-card": {
    "tag": "vg-host-card",
@@ -1080,7 +1144,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "embed widget iframe mcp app plugin",
+   "registry": "agent-ux-host-card"
   },
   "vg-run-debug": {
    "tag": "vg-run-debug",
@@ -1096,7 +1161,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "state json developer inspect",
+   "registry": "agent-ux-run-debug"
   },
   "vg-run-inspector": {
    "tag": "vg-run-inspector",
@@ -1112,7 +1178,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "devtools events store mock debug",
+   "registry": "agent-ux-run-inspector"
   },
   "vg-surface": {
    "tag": "vg-surface",
@@ -1128,7 +1195,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "generative ui render schema json dynamic",
+   "registry": "agent-ux-surface"
   },
   "vg-artifact": {
    "tag": "vg-artifact",
@@ -1144,7 +1212,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "document panel preview output file",
+   "registry": "agent-ux-artifact"
   },
   "vg-canvas-layout": {
    "tag": "vg-canvas-layout",
@@ -1160,7 +1229,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "split pane shell workspace side by side resize",
+   "registry": "agent-ux-canvas-layout"
   },
   "vg-checklist-artifact": {
    "tag": "vg-checklist-artifact",
@@ -1176,7 +1246,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "todo tasks tick check list",
+   "registry": "agent-ux-checklist-artifact"
   },
   "vg-diff": {
    "tag": "vg-diff",
@@ -1192,7 +1263,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "compare changes accept reject redline",
+   "registry": "agent-ux-diff"
   },
   "vg-email-draft": {
    "tag": "vg-email-draft",
@@ -1208,7 +1280,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "mail send compose approve message",
+   "registry": "agent-ux-email-draft"
   },
   "vg-inline-ask": {
    "tag": "vg-inline-ask",
@@ -1224,7 +1297,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "selection highlight edit rewrite comment",
+   "registry": "agent-ux-inline-ask"
   },
   "vg-record-diff": {
    "tag": "vg-record-diff",
@@ -1240,7 +1314,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "crm changes before after revert accept fields",
+   "registry": "agent-ux-record-diff"
   },
   "vg-suggest-doc": {
    "tag": "vg-suggest-doc",
@@ -1256,7 +1331,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "tracked changes review accept reject comment redline",
+   "registry": "agent-ux-suggest-doc"
   },
   "vg-version-history": {
    "tag": "vg-version-history",
@@ -1272,7 +1348,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "restore revert versions rollback undo compare",
+   "registry": "agent-ux-version-history"
   },
   "vg-audit-log": {
    "tag": "vg-audit-log",
@@ -1288,7 +1365,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "compliance history record export trail tamper",
+   "registry": "agent-ux-audit-log"
   },
   "vg-autonomy-ledger": {
    "tag": "vg-autonomy-ledger",
@@ -1304,7 +1382,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "permissions history trust audit",
+   "registry": "agent-ux-autonomy-ledger"
   },
   "vg-compare": {
    "tag": "vg-compare",
@@ -1320,7 +1399,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "a/b evaluate judge winner side by side vote",
+   "registry": "agent-ux-compare"
   },
   "vg-cost-chart": {
    "tag": "vg-cost-chart",
@@ -1336,7 +1416,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "spend money bar graph budget tokens usage",
+   "registry": "agent-ux-cost-chart"
   },
   "vg-eval-scorecard": {
    "tag": "vg-eval-scorecard",
@@ -1352,7 +1433,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "test quality score benchmark regression",
+   "registry": "agent-ux-eval-scorecard"
   },
   "vg-feedback-inbox": {
    "tag": "vg-feedback-inbox",
@@ -1368,7 +1450,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "thumbs complaints triage ratings review",
+   "registry": "agent-ux-feedback-inbox"
   },
   "vg-latency-chart": {
    "tag": "vg-latency-chart",
@@ -1384,7 +1467,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "speed performance duration percentile p95 graph",
+   "registry": "agent-ux-latency-chart"
   },
   "vg-run-table": {
    "tag": "vg-run-table",
@@ -1400,7 +1484,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "history list sort filter runs",
+   "registry": "agent-ux-run-table"
   },
   "vg-tool-health": {
    "tag": "vg-tool-health",
@@ -1416,7 +1501,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "errors uptime status reliability monitoring",
+   "registry": "agent-ux-tool-health"
   },
   "vg-trace": {
    "tag": "vg-trace",
@@ -1432,7 +1518,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "spans waterfall observability debug timeline",
+   "registry": "agent-ux-trace"
   },
   "vg-activity": {
    "tag": "vg-activity",
@@ -1448,7 +1535,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "thinking status loading typing indicator working stop",
+   "registry": "agent-ux-activity"
   },
   "vg-agent-badge": {
    "tag": "vg-agent-badge",
@@ -1464,7 +1552,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "avatar identity profile label ai disclosure",
+   "registry": "agent-ux-agent-badge"
   },
   "vg-presence": {
    "tag": "vg-presence",
@@ -1480,6 +1569,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "avatar orb thinking listening speaking face logo state",
    "registry": "agent-ux-presence"
   },
   "vg-status": {
@@ -1496,7 +1586,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "dot online offline indicator badge connected",
+   "registry": "agent-ux-status"
   },
   "vg-voice-bar": {
    "tag": "vg-voice-bar",
@@ -1512,7 +1603,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "microphone mic mute call hang up audio",
+   "registry": "agent-ux-voice-bar"
   },
   "vg-waveform": {
    "tag": "vg-waveform",
@@ -1528,7 +1620,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "audio voice sound microphone level visualizer",
+   "registry": "agent-ux-waveform"
   },
   "vg-async": {
    "tag": "vg-async",
@@ -1544,7 +1637,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "loading error empty fetch retry states",
+   "registry": "agent-ux-async"
   },
   "vg-banner": {
    "tag": "vg-banner",
@@ -1560,7 +1654,8 @@
     "height": 0,
     "stage": "flush"
    },
-   "registry": ""
+   "k": "offline alert notice warning session",
+   "registry": "agent-ux-banner"
   },
   "vg-confirm": {
    "tag": "vg-confirm",
@@ -1576,7 +1671,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "delete dialog modal danger irreversible destructive",
+   "registry": "agent-ux-confirm"
   },
   "vg-empty": {
    "tag": "vg-empty",
@@ -1592,6 +1688,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "blank zero no results first use onboarding",
    "registry": "agent-ux-empty"
   },
   "vg-error": {
@@ -1608,6 +1705,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "failed retry problem validation",
    "registry": "agent-ux-error"
   },
   "vg-inline-edit": {
@@ -1624,7 +1722,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "rename save text field edit",
+   "registry": "agent-ux-inline-edit"
   },
   "vg-progress": {
    "tag": "vg-progress",
@@ -1640,7 +1739,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "loading bar percent steps spinner",
+   "registry": "agent-ux-progress"
   },
   "vg-skeleton": {
    "tag": "vg-skeleton",
@@ -1656,6 +1756,7 @@
     "height": 0,
     "stage": "pad"
    },
+   "k": "loading placeholder shimmer",
    "registry": "agent-ux-skeleton"
   },
   "vg-state-switcher": {
@@ -1672,7 +1773,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "debug preview force test",
+   "registry": "agent-ux-state-switcher"
   },
   "vg-toaster": {
    "tag": "vg-toaster",
@@ -1688,7 +1790,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "toast undo notification snackbar alert message",
+   "registry": "agent-ux-toaster"
   },
   "vg-collapse": {
    "tag": "vg-collapse",
@@ -1704,7 +1807,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "accordion disclosure expand details toggle",
+   "registry": "agent-ux-collapse"
   },
   "vg-motion-lab": {
    "tag": "vg-motion-lab",
@@ -1720,7 +1824,8 @@
     "height": 0,
     "stage": "flush"
    },
-   "registry": ""
+   "k": "easing curves spring animation debug",
+   "registry": "agent-ux-motion-lab"
   },
   "vg-number": {
    "tag": "vg-number",
@@ -1736,7 +1841,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "counter ticker animate count digits",
+   "registry": "agent-ux-number"
   },
   "vg-presence-list": {
    "tag": "vg-presence-list",
@@ -1752,7 +1858,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "animate enter exit reorder flip list",
+   "registry": "agent-ux-presence-list"
   },
   "vg-reveal": {
    "tag": "vg-reveal",
@@ -1768,7 +1875,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "scroll animation fade enter",
+   "registry": "agent-ux-reveal"
   },
   "vg-stream-text": {
    "tag": "vg-stream-text",
@@ -1784,7 +1892,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "typing typewriter streaming tokens",
+   "registry": "agent-ux-stream-text"
   },
   "vg-swap": {
    "tag": "vg-swap",
@@ -1800,7 +1909,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "icon label transition morph copy",
+   "registry": "agent-ux-swap"
   },
   "vg-brand-switcher": {
    "tag": "vg-brand-switcher",
@@ -1816,7 +1926,8 @@
     "height": 0,
     "stage": "pad"
    },
-   "registry": ""
+   "k": "theme skin colours picker dark",
+   "registry": "agent-ux-brand-switcher"
   }
  },
  "blocks": [

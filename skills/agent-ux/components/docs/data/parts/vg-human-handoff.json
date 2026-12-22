@@ -50,8 +50,10 @@
   "ex": "queued",
   "width": 0,
   "height": 0,
-  "stage": "phone"
+  "stage": "phone",
+  "top": 62
  },
+ "k": "support agent person escalate callback queue transfer",
  "registry": "agent-ux-human-handoff",
  "file": "client/human-handoff.js",
  "module": "client/index.js",

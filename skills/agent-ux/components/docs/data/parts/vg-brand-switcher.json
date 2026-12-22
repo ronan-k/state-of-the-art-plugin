@@ -54,7 +54,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "theme skin colours picker dark",
+ "registry": "agent-ux-brand-switcher",
  "file": "themes/brand-switcher.js",
  "module": "themes/brand-switcher.js",
  "props": [
@@ -125,7 +126,16 @@
   "themes/brand-switcher.js",
   "themes/brand.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-brand-switcher",
+  "url": "https://agent-ux.example/registry/r/agent-ux-brand-switcher.json",
+  "wrapper": "registry/react/brand-switcher.tsx",
+  "target": "components/agent-ux/brand-switcher.tsx",
+  "component": "VgBrandSwitcher",
+  "handlers": [
+   "onChange"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-swap",

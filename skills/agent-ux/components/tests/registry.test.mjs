@@ -5,7 +5,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, normalize } from 'node:path';
-import { ROOT, OUT, DEFAULT_BASE, buildItem } from '../registry/build.mjs';
+import { ROOT, OUT, DEFAULT_BASE, buildItem, sources } from '../registry/build.mjs';
+import { allParts, closure, componentName, handlerName, shapeType, choices, MARK } from '../registry/generate.mjs';
+
+// Enough of a browser to load the elements and read their real `static props`.
+const defined = new Map();
+globalThis.window ??= globalThis;
+globalThis.HTMLElement ??= class { attachShadow() { return {}; } };
+globalThis.CSSStyleSheet ??= class { replaceSync() {} };
+globalThis.customElements ??= { get: (t) => defined.get(t), define: (t, c) => defined.set(t, c) };
 
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const registry = JSON.parse(read('registry/registry.json'));
@@ -28,7 +36,7 @@ function kitTags() {
   return tags;
 }
 
-/** The relative imports of a JS or TS source, resolved from the repository root. */
+/** The static relative imports of a JS or TS source, resolved from the repository root. */
 const importsOf = (path) =>
   [...read(path).matchAll(/^\s*import\s+(?:[^'"]*?from\s+)?['"](\.[^'"]+)['"]/gm)].map((m) => normalize(join(dirname(path), m[1])));
 
@@ -38,7 +46,7 @@ test('registry.json parses and follows the shadcn registry schema keys', () => {
   assert.equal(registry.$schema, 'https://ui.shadcn.com/schema/registry.json');
   assert.equal(registry.name, 'agent-ux');
   assert.match(registry.homepage, /^https?:\/\//);
-  assert.ok(Array.isArray(items) && items.length >= 20, 'expected the core, the themes and 15 to 25 wrappers');
+  assert.ok(Array.isArray(items) && items.length >= 101, 'expected the core, the themes, 97 wrappers and 2 blocks');
   assert.equal(new Set(items.map((i) => i.name)).size, items.length, 'item names are unique');
   for (const item of items) {
     assert.match(item.name, /^agent-ux-[a-z0-9-]+$/, item.name);
@@ -55,8 +63,79 @@ test('registry.json parses and follows the shadcn registry schema keys', () => {
   }
 });
 
-test('the React wrappers number between 15 and 25', () => {
-  assert.ok(wrapperItems.length >= 15 && wrapperItems.length <= 25, `found ${wrapperItems.length}`);
+test('every part of the kit has exactly one item, with one wrapper named after it', () => {
+  const tags = [...kitTags()].filter((t) => t.startsWith('vg-')).sort();
+  assert.ok(tags.length >= 97, `found ${tags.length} parts`);
+  assert.deepEqual(wrapperItems.map((i) => i.name).sort(), tags.map((t) => 'agent-ux-' + t.slice(3)));
+  for (const tag of tags) {
+    const src = read(`registry/react/${tag.slice(3)}.tsx`);
+    assert.ok(src.includes(`tag: "${tag}"`), `${tag}: the wrapper renders another tag`);
+    assert.ok(src.includes(`export function ${componentName(tag)}(`), `${tag}: no ${componentName(tag)}`);
+  }
+});
+
+test('the generated wrappers, registry.json and the README table match the kit', () => {
+  for (const [path, text] of Object.entries(sources())) assert.equal(read(path), text, `${path} is stale: run node registry/build.mjs`);
+});
+
+/** Props interface members, event map and property list of a wrapper. */
+function readWrapper(tag) {
+  const src = read(`registry/react/${tag.slice(3)}.tsx`);
+  const own = src.match(/export interface \w+Own \{([\s\S]*?)\n\}/)[1];
+  return {
+    src,
+    types: Object.fromEntries([...own.matchAll(/^ {2}(\w+)\?: (.*);$/gm)].map((m) => [m[1], m[2]])),
+    events: Object.fromEntries([...(src.match(/^ {2}events: \{([^}]*)\}/m)?.[1] || '').matchAll(/(\w+): "([^"]+)"/g)].map((m) => [m[1], m[2]])),
+    properties: [...(src.match(/properties: \[([^\]]*)\]/)?.[1] || '').matchAll(/"(\w+)"/g)].map((m) => m[1]),
+  };
+}
+
+test('every wrapper offers every prop of the running element, with the right kind of type', async () => {
+  for (const part of allParts()) {
+    await import(`../${part.file}`);
+    const defs = customElements.get(part.tag)._defs;
+    const w = readWrapper(part.tag);
+    const accessors = [...part.body.matchAll(/^ {2}set (\w+)\(/gm)].map((m) => m[1]);
+    assert.deepEqual(Object.keys(defs).filter((n) => !(n in w.types)), [], `${part.tag}: props missing from the wrapper`);
+    for (const [name, type] of Object.entries(w.types)) {
+      if (name in w.events) { assert.match(type, /^VgEventHandler</, `${part.tag}.${name}`); continue; }
+      assert.ok(name in defs || accessors.includes(name), `${part.tag}: ${name} is not a prop of the element`);
+      if (!(name in defs)) continue;
+      const kind = defs[name].type;
+      // Set as a property: objects, arrays, anything without an attribute, and booleans an attribute cannot turn off.
+      const rich = kind === Object || kind === Array || defs[name].attr === null || (kind === Boolean && defs[name].default === true);
+      assert.equal(w.properties.includes(name), rich, `${part.tag}.${name}: ${rich ? 'must' : 'need not'} be set as a property`);
+      if (kind === Boolean) assert.equal(type, 'boolean', `${part.tag}.${name}`);
+      if (kind === Number) assert.doesNotMatch(type, /boolean/, `${part.tag}.${name}`);
+    }
+  }
+});
+
+test('every wrapper offers every event its element emits', () => {
+  for (const part of allParts()) {
+    const offered = new Set(Object.values(readWrapper(part.tag).events));
+    assert.deepEqual(part.events.map((e) => e.name).filter((n) => !offered.has(n)), [], `${part.tag}: events missing from the wrapper`);
+  }
+});
+
+test('no prop of a part collides with a name the React helper uses for itself', () => {
+  const own = read('registry/react/ux-react.tsx').match(/export function VgHost\(\{\s*([\s\S]*?)\.\.\.props/)[1].replace(/\/\/.*$/gm, '');
+  const names = own.split(',').map((s) => s.trim().split(':')[0]).filter((n) => n && n !== 'children' && n !== 'ref');
+  assert.deepEqual(names, ['element']);
+  for (const part of allParts()) for (const p of part.props) assert.ok(!names.includes(p.name), `${part.tag}.${p.name}`);
+});
+
+test('the generator reads shapes, choices and handler names', () => {
+  assert.equal(shapeType("[{ id, label, status: 'todo'|'done', evidence?: { label, href } }]", 't'), 'Array<{ id: string; label: string; status: "todo" | "done"; evidence?: { label: string; href: string } }>');
+  assert.equal(shapeType("{ author: 'you' | agent name, at }", 't'), '{ author: "you" | (string & {}); at: string | number }');
+  assert.equal(shapeType('{ type?: text|number|date, sum?: true }', 't'), '{ type?: "text" | "number" | "date"; sum?: boolean }');
+  assert.equal(shapeType('Free text', 't'), null);
+  assert.throws(() => shapeType('{ zorglub }', 't'), /no type known for the field "zorglub"/);
+  assert.deepEqual(choices('Where it sits: top (default) | bottom'), { values: ['top', 'bottom'], open: false });
+  assert.deepEqual(choices('observe | ask, or your own sentence'), { values: ['observe', 'ask'], open: true });
+  assert.equal(handlerName('vg-plan', 'vg-plan-decide'), 'onDecide');
+  assert.equal(handlerName('vg-steps', 'vg-step-toggle'), 'onToggle');
+  assert.equal(handlerName('vg-confirm', 'vg-confirm'), 'onConfirm');
 });
 
 test('every file path in registry.json exists', () => {
@@ -114,20 +193,14 @@ test('every event and property a wrapper names exists in its element', () => {
     const wrapper = item.files.find((f) => /^registry\/react\/[^/]+\.tsx$/.test(f.path)).path;
     const src = read(wrapper);
     const mod = src.match(/import\("\.\/kit\/([^"]+)"\)/)[1];
-    const kit = read(mod);
+    const kit = [...closure(mod)].map(read).join('\n');
     const events = [...(src.match(/events:\s*\{([^}]*)\}/)?.[1] || '').matchAll(/(\w+):\s*"([^"]+)"/g)];
     for (const [, prop, type] of events) {
       assert.match(type, /^vg-/, `${wrapper}: ${prop} -> ${type}`);
       assert.ok(kit.includes(`'${type}'`), `${wrapper}: ${mod} never emits ${type}`);
     }
-    // Props: the interface members that are not event handlers must be declared in the element's static props.
-    const own = src.match(/export interface \w+Own \{([\s\S]*?)\n\}/)[1];
-    const members = [...own.matchAll(/^ {2}(\w+)\?:/gm)].map((m) => m[1]);
-    const handlers = new Set(events.map((e) => e[1]));
-    const propsBlock = kit.match(/static props = \{([\s\S]*?)\n {2}\};/)?.[1] || '';
-    for (const name of members.filter((m) => !handlers.has(m))) {
-      assert.match(propsBlock, new RegExp(`^ {4}${name}:`, 'm'), `${wrapper}: ${mod} has no prop ${name}`);
-    }
+    // Props are checked against the running element above.
+    const members = Object.keys(readWrapper(src.match(/tag: "([^"]+)"/)[1]).types);
     const forced = [...(src.match(/properties:\s*\[([^\]]*)\]/)?.[1] || '').matchAll(/"(\w+)"/g)].map((m) => m[1]);
     for (const name of forced) assert.ok(members.includes(name), `${wrapper}: property ${name} is not in the interface`);
   }
@@ -145,6 +218,7 @@ test('every item ships the whole import closure of its kit files', () => {
     const have = shipped(item);
     for (const f of item.files) {
       if (!/\.(js|tsx)$/.test(f.path)) continue;
+      if (f.path.endsWith('.js')) for (const dep of closure(f.path)) assert.ok(have.has(dep), `${item.name}: ${f.path} needs ${dep}, which neither it nor its dependencies ship`);
       for (const dep of importsOf(f.path)) {
         // Wrappers import their kit module dynamically (checked above); static imports must be shipped.
         const resolved = /^registry\/react\//.test(f.path) ? dep.replace(/^registry\/react\/ux-react$/, 'registry/react/ux-react.tsx') : dep;
@@ -169,7 +243,7 @@ test('wrappers declare "use client" and say where they were tested', () => {
     assert.match(src, /^"use client";/, f);
     assert.match(src, /Tested with Next\.js 16 and React 19 only/, f);
   }
-  assert.match(read('registry/README.md'), /untested/i);
+  assert.match(read('registry/README.md'), /\*\*Not tested\*\*/);
 });
 
 test('every wrapper is listed in the README table', () => {

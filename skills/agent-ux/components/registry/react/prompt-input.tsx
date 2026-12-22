@@ -67,5 +67,5 @@ const spec = {
 } as const;
 
 export function VgPromptInput(props: VgPromptInputProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

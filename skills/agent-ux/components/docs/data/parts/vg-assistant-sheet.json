@@ -63,8 +63,10 @@
   "ex": "conversation",
   "width": 0,
   "height": 0,
-  "stage": "phone"
+  "stage": "phone",
+  "top": 430
  },
+ "k": "chat drawer bottom sheet chatbot message",
  "registry": "agent-ux-assistant-sheet",
  "file": "client/assistant-sheet.js",
  "module": "client/index.js",

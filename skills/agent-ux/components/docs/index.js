@@ -1,5 +1,5 @@
 // Home: every part as a live card, grouped by library, with library chips and a text filter.
-import { mountShell, searchParts, liveFrame, pageTheme, commandLine, reveal, esc, $ } from './lib.js';
+import { mountShell, searchParts, liveFrame, loadPart, pageTheme, codeBlock, registryLine, registryNote, htmlSnippet, copyText, plural, reveal, esc, $ } from './lib.js';
 
 const index = await mountShell('parts');
 const total = Object.keys(index.parts).length;
@@ -10,57 +10,90 @@ $('#h-num').textContent = total;
 $('#h-kicker').textContent = `Parts catalogue · ${index.libs.length} libraries · Web Components and React`;
 document.title = `${index.kit.name}: ${total} parts for agents that act`;
 
-const first = Object.values(index.parts).find((p) => p.registry && p.flagship) || Object.values(index.parts).find((p) => p.registry);
-if (first && index.kit.registryBase) $('#h-install').append(commandLine(`npx shadcn@latest add ${index.kit.registryBase}/${first.registry}.json`));
-else $('#h-install').remove();
-
 const live = [];
 
 /* ---------- the hero's running part ---------- */
 
-// One flagship, live and usable, in the first screen. Drawn at the width of its column (never narrower than
-// HERO_MIN, scaled down below that) and as tall as the part says it is.
-const HERO_MIN = 440;
-const hero = index.parts['vg-approval']?.card ? index.parts['vg-approval'] : Object.values(index.parts).find((p) => p.flagship && p.card && p.card.stage === 'pad');
+// The signature piece, playing in the first screen. It is a whole scene (sentence left, phone right), drawn at
+// HERO_W and scaled to its column, so every flight can be followed at any width.
+const HERO_W = 880;
+const HERO_BRAND = 'bonk';
+const hero = index.parts['vg-kinetic-scene']?.card ? index.parts['vg-kinetic-scene'] : Object.values(index.parts).find((p) => p.flagship && p.card);
 if (hero) {
   const well = $('#h-live-well');
   let height = 0;
-  const frame = liveFrame(hero.tag, { ex: hero.card.ex, fit: 'card', theme: pageTheme() }, {
+  const frame = liveFrame(hero.tag, { ex: hero.card.ex, fit: 'card', brand: HERO_BRAND, theme: pageTheme() }, {
     title: `${hero.name}, live example`,
     onSize: (h) => { height = h; size(); },
   });
   well.prepend(frame.el);
   const size = () => {
-    const w = well.clientWidth;
-    const logical = Math.max(w, HERO_MIN);
-    const scale = w / logical;
-    frame.el.style.width = logical + 'px';
-    frame.el.style.transform = scale < 1 ? `scale(${scale})` : '';
+    const scale = well.clientWidth / HERO_W;
+    frame.el.style.width = HERO_W + 'px';
+    frame.el.style.transform = `scale(${scale})`;
     if (height) { frame.el.style.height = height + 'px'; well.style.height = Math.ceil(height * scale) + 'px'; }
   };
   new ResizeObserver(size).observe(well);
   $('#h-live-code').textContent = `${hero.code} ${hero.name}`;
-  $('#h-live-link').href = `c.html?c=${hero.tag}`;
-  $('#h-live-link').setAttribute('aria-label', `Open the ${hero.name} part`);
+  $('#h-live-link').href = `c.html?c=${hero.tag}&brand=${HERO_BRAND}`;
+  $('#h-live-link').setAttribute('aria-label', `Open the part: ${hero.name}`);
   $('#h-live').hidden = false;
   live.push(frame);
+
+  // The two ways to have it: the folder first, because it works as pasted.
+  const folder = index.kit.folder;
+  const box = $('#h-install');
+  const way = (title, note, node) => {
+    const d = document.createElement('div');
+    d.innerHTML = `<p class="h-way"><b>${title}</b> ${note}</p>`;
+    d.append(node);
+    box.append(d);
+    return d;
+  };
+  const file = `${hero.lib}/index.js`;
+  way('Any page:', `copy the kit’s folder next to it as <code>${esc(folder)}/</code> and import one file.`, codeBlock(`<link rel="stylesheet" href="${folder}/tokens/tokens.css">\n<link rel="stylesheet" href="${folder}/themes/scoped.css">\n<script type="module" src="${folder}/${file}"></script>\n<${hero.tag} brand="${HERO_BRAND}"></${hero.tag}>`));
+  if (hero.registry && index.kit.registryBase) {
+    const d = way('React:', 'one line with the shadcn CLI.', registryLine(index, hero.registry));
+    const note = registryNote(index);
+    if (note) { const p = document.createElement('p'); p.className = 'h-swapnote'; p.innerHTML = note; d.append(p); }
+  }
 }
 
 /* ---------- cards ---------- */
 
 // A card's part is drawn at READ_SCALE or larger (14 px text reads at 11 px): small parts grow to fill the well, large ones shrink to fit it,
 // and either way they sit in its middle. Only a part taller than the well keeps its top edge.
+// Phone screens are never shrunk to fit: the well is a window onto the device at reading size, placed where the part is (crop.top).
 const READ_SCALE = 0.8;
 const MAX_SCALE = 1.1;
-function fitCard(stage, frame) {
+const PHONE = { w: 410, h: 864, bezel: 10 };
+const THUMB = 200; // a well narrower than this is a phone row's thumbnail
+function fitCard(stage, frame, p) {
   const W = stage.clientWidth;
   const H = stage.clientHeight;
   if (!W || !H) return;
   const el = frame.el;
-  // On a phone row the well is a thumbnail: no minimum, the part is shrunk to fit.
-  const base = W < 200 ? H / 390 : READ_SCALE;
-  // A wide well does not stretch the part: past 640 px it keeps its width and is centred.
-  const lw = Math.min(Math.ceil(W / base), W < 200 ? Infinity : 640);
+  const thumb = W < THUMB;
+  const put = (x, y, s) => { el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) scale(${s})`; };
+  if (p.card.stage === 'phone') {
+    const fh = PHONE.h + 24;
+    const top = 12 + (p.card.top || 0);
+    // A thumbnail looks at the left of the screen, inside the bezel; a wide well shows the device's width with its edges.
+    const s = thumb ? 0.62 : Math.min(1.15, (W - 24) / PHONE.w);
+    // Tall enough for the device at full size (frame.js keeps 12 px around it), wide enough that its shadow is not cut.
+    const fw = Math.max(PHONE.w + 24, thumb ? 0 : Math.ceil(W / s));
+    el.style.width = fw + 'px';
+    el.style.height = fh + 'px';
+    const y = Math.max(-top * s, H - (fh - 12) * s - 10);
+    put(thumb ? -(12 + PHONE.bezel + 4) * s : (W - fw * s) / 2, y, s);
+    stage.setAttribute('data-crop', '');
+    return;
+  }
+  // A thumbnail is a crop too: the part laid out as on a phone, its top left corner at a readable size.
+  const base = thumb ? 0.7 : READ_SCALE;
+  // A wide well does not stretch the part: past 640 px it keeps its width and is centred. crop.width narrows it, to enlarge a small part.
+  const narrow = p.card.width && p.card.zoom;
+  const lw = narrow ? p.card.width : thumb ? 340 : Math.min(Math.ceil(W / base), 640);
   const lh = Math.ceil(H / base);
   el.style.width = lw + 'px';
   el.style.height = lh + 'px';
@@ -81,37 +114,50 @@ function fitCard(stage, frame) {
   const bh = box.b - box.t;
   const tall = bh * base > H - 8;
   stage.toggleAttribute('data-tall', tall);
+  stage.toggleAttribute('data-wide', thumb && bw * base > W - 10);
+  if (thumb) {
+    put(8 - box.l * base, tall ? 8 - box.t * base : (H - bh * base) / 2 - box.t * base, base);
+    return;
+  }
   if (tall) {
     // Keep the top, centre across.
     const s = Math.min(base, (W - 16) / bw);
-    const x = (W - bw * s) / 2 - box.l * s;
-    el.style.transform = `translate(${Math.round(x)}px, ${Math.round(Math.min(12, 12 - box.t * s))}px) scale(${s})`;
+    put((W - bw * s) / 2 - box.l * s, Math.min(12, 12 - box.t * s), s);
     return;
   }
-  const pad = W < 200 ? 6 : 22;
-  const s = Math.max(Math.min(MAX_SCALE, (W - 2 * pad) / bw, (H - 2 * pad) / bh), W < 200 ? 0 : Math.min(base, (W - 8) / bw));
-  const x = (W - bw * s) / 2 - box.l * s;
-  const y = (H - bh * s) / 2 - box.t * s;
-  el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) scale(${s})`;
+  const pad = 22;
+  const s = Math.max(Math.min(narrow ? p.card.zoom : MAX_SCALE, (W - 2 * pad) / bw, (H - 2 * pad) / bh), Math.min(base, (W - 8) / bw));
+  put((W - bw * s) / 2 - box.l * s, (H - bh * s) / 2 - box.t * s, s);
 }
 
 function card(p) {
-  const a = document.createElement('a');
+  // The card is a box, not a link: its name is the link and covers the whole card (::after), and Copy sits above that.
+  const a = document.createElement('article');
   a.className = 'h-card' + (p.flagship ? ' h-flag' : '');
-  a.href = `c.html?c=${p.tag}`;
   a.dataset.tag = p.tag;
-  a.innerHTML = `<div class="h-stage"></div><div class="h-cap"><strong>${esc(p.name)}</strong><span class="c">${p.flagship ? '<b>Flagship</b>' : ''}${esc(p.code)}</span><p>${esc(p.d)}</p><code>&lt;${esc(p.tag)}&gt;</code></div>`;
+  a.innerHTML = `<div class="h-stage"></div><div class="h-cap"><strong><a href="c.html?c=${p.tag}">${esc(p.name)}</a></strong><span class="c">${p.flagship ? '<b>Flagship</b>' : ''}${esc(p.code)}</span><p>${esc(p.d)}</p><div class="h-foot"><code>&lt;${esc(p.tag)}&gt;</code>${p.card ? `<button class="h-copy" type="button" aria-label="Copy HTML: ${esc(p.name)}">Copy HTML</button>` : ''}</div></div>`;
   const stage = $('.h-stage', a);
   if (!p.card) {
     stage.innerHTML = '<span class="soon">example on its way</span>';
     return a;
   }
+  // The snippet is the example the card shows; its data is fetched on the way to the button, so the press copies at once.
+  const copy = $('.h-copy', a);
+  let data = null;
+  const warm = () => { data ||= loadPart(p.tag).catch(() => null); return data; };
+  copy.addEventListener('pointerenter', warm);
+  copy.addEventListener('focus', warm);
+  copy.addEventListener('click', async () => {
+    const full = await warm();
+    if (!full) { data = null; copy.textContent = 'Not copied'; setTimeout(() => { copy.textContent = 'Copy HTML'; }, 1600); return; }
+    copyText(htmlSnippet(full, full.examples.find((e) => e.id === p.card.ex) || full.examples[0]), copy);
+  });
   // About two rows ahead of the reader (lib.js queues the loads, nearest first, a few at a time).
   let settle = 0;
-  const refit = () => { clearTimeout(settle); settle = setTimeout(() => fitCard(stage, frame), 250); };
+  const refit = () => { clearTimeout(settle); settle = setTimeout(() => fitCard(stage, frame, p), 250); };
   const frame = liveFrame(p.tag, { fit: 'card', theme: pageTheme(), scope: p.card.stage === 'phone' ? 'phone' : '' }, {
     lazy: true, margin: '1500px 0px', inert: true, title: `${p.name}, live`,
-    onReady: () => { fitCard(stage, frame); refit(); },
+    onReady: () => { fitCard(stage, frame, p); refit(); },
     onSize: refit,
   });
   // Until the frame has drawn: the part's number and the outline of a part, never an empty box.
@@ -121,7 +167,7 @@ function card(p) {
   ph.innerHTML = `<span class="k">${esc(p.code)}</span><i></i><i></i><i></i><span class="t">&lt;${esc(p.tag)}&gt;</span>`;
   stage.append(frame.el, ph);
   live.push(frame);
-  new ResizeObserver(() => fitCard(stage, frame)).observe(stage);
+  new ResizeObserver(() => fitCard(stage, frame, p)).observe(stage);
   let last = 0;
   a.addEventListener('mouseenter', () => { if (Date.now() - last > 2500) { last = Date.now(); frame.replay(); } });
   return a;
@@ -139,7 +185,7 @@ const sections = index.libs.map((l, i, all) => {
   tail.className = 'h-tail';
   tail.href = next ? `#lib-${next.id}` : 'blocks.html';
   tail.innerHTML = next
-    ? `<span class="l-label">Next library</span><strong><span class="c">${next.code}</span>${esc(next.name)}</strong><small>${next.parts.length} parts</small>`
+    ? `<span class="l-label">Next library</span><strong><span class="c">${next.code}</span>${esc(next.name)}</strong><small>${plural(next.parts.length, 'part')}</small>`
     : `<span class="l-label">Then</span><strong>Blocks</strong><small>whole screens built from these parts</small>`;
   const grid = $('.h-grid', s);
   grid.append(...Object.values(cards), tail);
@@ -178,7 +224,7 @@ function apply() {
       if (on) n++;
     }
     s.el.hidden = n === 0;
-    $('[data-n]', s.el).textContent = n === s.lib.parts.length ? `${n} parts` : `${n} of ${s.lib.parts.length}`;
+    $('[data-n]', s.el).textContent = n === s.lib.parts.length ? plural(n, 'part') : `${n} of ${s.lib.parts.length}`;
     shown += n;
     s.fit();
   }

@@ -52,7 +52,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "pending messages waiting backlog send",
+ "registry": "agent-ux-queue",
  "file": "agent/queue.js",
  "module": "agent/index.js",
  "props": [
@@ -109,7 +110,17 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-queue",
+  "url": "https://agent-ux.example/registry/r/agent-ux-queue.json",
+  "wrapper": "registry/react/queue.tsx",
+  "target": "components/agent-ux/queue.tsx",
+  "component": "VgQueue",
+  "handlers": [
+   "onChange",
+   "onSendNow"
+  ]
+ },
  "usedBy": [
   "vg-prompt-input"
  ],

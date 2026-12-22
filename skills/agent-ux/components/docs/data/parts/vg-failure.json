@@ -52,6 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
+ "k": "error failed crash retry stopped",
  "registry": "agent-ux-failure",
  "file": "agent/failure.js",
  "module": "agent/index.js",

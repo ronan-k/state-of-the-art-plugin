@@ -29,5 +29,5 @@ const spec = {
 } as const;
 
 export function VgWaiting(props: VgWaitingProps) {
-  return <VgHost spec={spec} {...props} />;
+  return <VgHost element={spec} {...props} />;
 }

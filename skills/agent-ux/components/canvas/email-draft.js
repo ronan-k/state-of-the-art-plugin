@@ -90,7 +90,8 @@ export class VgEmailDraft extends VgElement {
       display: inline-flex; align-items: center; gap: var(--vg-s-3); max-width: 100%; min-height: var(--vg-control-h); padding: 0 var(--vg-s-2) 0 var(--vg-s-4);
       border: var(--vg-border); border-radius: var(--vg-radius); font-size: var(--vg-text-sm); color: var(--vg-fg);
     }
-    .file .truncate { max-width: 28ch; }
+    .file .truncate { max-width: 28ch; min-width: 0; }
+    .file .faint { flex: none; white-space: nowrap; }
     .file a { color: inherit; }
     .ledger {
       display: flex; flex-wrap: wrap; gap: var(--vg-s-1) var(--vg-s-5); padding: var(--vg-s-3) var(--vg-s-6);
@@ -108,6 +109,14 @@ export class VgEmailDraft extends VgElement {
       padding: var(--vg-s-5) var(--vg-s-6); border-top: var(--vg-border); background: var(--vg-surface);
       position: sticky; bottom: 0; z-index: 2;   /* the point of no return stays in view while the message scrolls */
     }
+    /* What leaves with the message sits in the send bar, so the bar can never cover it. Past two rows the list
+       scrolls inside itself, a whole row at a time. */
+    .send .files { grid-column: 1 / -1; padding: 0; }
+    .send .files[data-many] {
+      max-height: calc(var(--vg-control-h) * 2 + var(--vg-s-3)); overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: thin;
+    }
+    .send .files[data-many] .file { scroll-snap-align: start; }
+    .send .count { grid-column: 1 / -1; font-size: var(--vg-text-xs); color: var(--vg-fg-2); }
     .who { font-size: var(--vg-text-sm); overflow-wrap: anywhere; }
     .who b { font-weight: 600; }
     .who[data-blocked] { color: var(--vg-fail); display: flex; gap: var(--vg-s-3); align-items: center; }
@@ -122,7 +131,7 @@ export class VgEmailDraft extends VgElement {
       .rowline > .val, .rowline > .chips, .rowline > .subject { grid-column: 1 / -1; grid-row: 2; }
       .err { grid-column: 1 / -1; }
       .send { grid-template-columns: minmax(0, 1fr); }
-      .send .btn { width: 100%; }
+      .send > .btn { width: 100%; }
       textarea.body, .sentbody { font-size: var(--vg-text-md); padding-left: var(--vg-s-5); padding-right: var(--vg-s-5); }
       .bodyhead, .files, .ledger, .send, .banner, .review { padding-left: var(--vg-s-5); padding-right: var(--vg-s-5); }
     }
@@ -192,21 +201,14 @@ export class VgEmailDraft extends VgElement {
             </div>`
           : html`<textarea class="body" id="body" data-field="body" data-input="onEmailInput" aria-busy="${this.busy ? 'true' : 'false'}" ${this.busy ? html`readonly` : ''}
               placeholder="${this.busy ? '' : 'Write the message'}">${c.body}</textarea>`}
-        ${c.attachments.length ? html`
-          <ul class="files" aria-label="${plural(c.attachments.length, 'attachment')}">
-            ${c.attachments.map((f, i) => html`
-              <li class="file" data-key="f-${f.name}">${cicon('clip', 14)}
-                ${f.href ? html`<a class="truncate" href="${f.href}" title="${f.name}">${f.name}</a>` : html`<span class="truncate" title="${f.name}">${f.name}</span>`}
-                ${f.size != null ? html`<span class="faint mono">${formatBytes(f.size)}</span>` : ''}
-                ${sent ? html`<span></span>` : html`<button class="btn btn-ghost btn-sm btn-icon" type="button" data-click="onEmailFileRemove" data-i="${i}" aria-label="Remove attachment ${f.name}">${cicon('x', 14)}</button>`}
-              </li>`)}
-          </ul>` : ''}
+        ${sent ? this.renderFiles(sent) : ''}
         <p class="ledger">
           ${filled.length ? html`<span>${this.agent} filled in <b>${filled.map((f) => NAMES[f]).join(', ')}</b></span>` : html`<span>${this.agent} has not filled in anything yet</span>`}
           ${edited.length ? html`<span>${cicon('edit', 12)} Edited by you: <b>${edited.map((f) => NAMES[f]).join(', ')}</b></span>` : filled.length ? html`<span>Nothing changed by you</span>` : ''}
         </p>
         ${sent ? '' : html`
           <div class="send">
+            ${this.renderFiles(sent)}
             <div>
               ${blocker ? html`<p class="who" data-blocked id="who">${cicon('alert', 14)} ${blocker}</p>`
                 : html`<p class="who" id="who"><b>${lead}</b> ${rest}</p>`}
@@ -221,6 +223,21 @@ export class VgEmailDraft extends VgElement {
           </div>`}
       </form>
     `;
+  }
+
+  renderFiles(sent) {
+    const files = this._cur.attachments, many = !sent && files.length > 2;
+    if (!files.length) return '';
+    return html`
+      ${many ? html`<p class="count" aria-hidden="true">${plural(files.length, 'attachment')}</p>` : ''}
+      <ul class="files" ${many ? html`data-many` : ''} aria-label="${plural(files.length, 'attachment')}">
+        ${files.map((f, i) => html`
+          <li class="file" data-key="f-${f.name}">${cicon('clip', 14)}
+            ${f.href ? html`<a class="truncate" href="${f.href}" title="${f.name}">${f.name}</a>` : html`<span class="truncate" title="${f.name}">${f.name}</span>`}
+            ${f.size != null ? html`<span class="faint mono">${formatBytes(f.size)}</span>` : ''}
+            ${sent ? html`<span></span>` : html`<button class="btn btn-ghost btn-sm btn-icon" type="button" data-click="onEmailFileRemove" data-i="${i}" aria-label="Remove attachment ${f.name}">${cicon('x', 14)}</button>`}
+          </li>`)}
+      </ul>`;
   }
 
   renderMark(field, edited, sent) {

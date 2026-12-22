@@ -65,7 +65,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "thinking status loading typing indicator working stop",
+ "registry": "agent-ux-activity",
  "file": "presence/activity.js",
  "module": "presence/index.js",
  "props": [
@@ -156,7 +157,16 @@
   "presence/presence.js",
   "presence/state-machine.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-activity",
+  "url": "https://agent-ux.example/registry/r/agent-ux-activity.json",
+  "wrapper": "registry/react/activity.tsx",
+  "target": "components/agent-ux/activity.tsx",
+  "component": "VgActivity",
+  "handlers": [
+   "onStop"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-trace",

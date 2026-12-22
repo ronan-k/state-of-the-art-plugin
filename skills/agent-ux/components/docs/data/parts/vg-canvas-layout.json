@@ -58,7 +58,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "split pane shell workspace side by side resize",
+ "registry": "agent-ux-canvas-layout",
  "file": "canvas/canvas-layout.js",
  "module": "canvas/index.js",
  "props": [
@@ -171,7 +172,17 @@
   "core/element.js",
   "core/icons.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-canvas-layout",
+  "url": "https://agent-ux.example/registry/r/agent-ux-canvas-layout.json",
+  "wrapper": "registry/react/canvas-layout.tsx",
+  "target": "components/agent-ux/canvas-layout.tsx",
+  "component": "VgCanvasLayout",
+  "handlers": [
+   "onSplitChange",
+   "onPaneChange"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-artifact",

@@ -78,7 +78,8 @@
   "height": 0,
   "stage": "pad"
  },
- "registry": "",
+ "k": "state json developer inspect",
+ "registry": "agent-ux-run-debug",
  "file": "genui/run-debug.js",
  "module": "genui/index.js",
  "props": [
@@ -122,7 +123,16 @@
   "genui/run-debug.js",
   "genui/run-store.js"
  ],
- "install": null,
+ "install": {
+  "item": "agent-ux-run-debug",
+  "url": "https://agent-ux.example/registry/r/agent-ux-run-debug.json",
+  "wrapper": "registry/react/run-debug.tsx",
+  "target": "components/agent-ux/run-debug.tsx",
+  "component": "VgRunDebug",
+  "handlers": [
+   "onCommand"
+  ]
+ },
  "usedBy": [],
  "usedIn": [],
  "prev": "vg-host-card",

@@ -78,6 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
+ "k": "undo revert proof confirmation done action log reversible",
  "registry": "agent-ux-receipt",
  "file": "agent/receipt.js",
  "module": "agent/index.js",

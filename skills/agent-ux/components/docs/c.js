@@ -1,6 +1,6 @@
 // Part page: c.html?c=vg-plan[&ex=waiting&brand=bonk&theme=dark&vp=phone&view=html]
 // One template for every part, driven by docs/data/parts/<tag>.json.
-import { mountShell, loadPart, liveFrame, pageTheme, codeBlock, commandLine, reveal, esc, $, $$ } from './lib.js';
+import { mountShell, loadPart, liveFrame, pageTheme, codeBlock, copyText, registryLine, registryNote, htmlSnippet, plural, reveal, esc, $, $$ } from './lib.js';
 
 const params = new URLSearchParams(location.search);
 const tag = params.get('c') || '';
@@ -46,7 +46,7 @@ function rail(lib) {
   const others = [index.libs[i - 1], index.libs[i + 1]].filter(Boolean);
   $('#rail').innerHTML = `
     <div class="c-rail-top">
-      <a class="c-rail-lib" href="index.html#lib-${lib.id}"><span class="c-plate" aria-hidden="true">${lib.code}</span><span><strong>${esc(lib.name)}</strong><small>${lib.parts.length} parts</small></span></a>
+      <a class="c-rail-lib" href="index.html#lib-${lib.id}"><span class="c-plate" aria-hidden="true">${lib.code}</span><span><strong>${esc(lib.name)}</strong><small>${plural(lib.parts.length, 'part')}</small></span></a>
       <select class="c-rail-select" aria-label="Go to a part of ${esc(lib.name)}">${parts.map((t) => `<option value="${t}"${t === part.tag ? ' selected' : ''}>${esc(index.parts[t].name)}</option>`).join('')}</select>
     </div>
     <ol>${parts.map((t) => `<li><a href="c.html?c=${t}"${t === part.tag ? ' aria-current="page"' : ''}><span class="dot"></span><span>${esc(index.parts[t].name)}</span></a></li>`).join('')}</ol>
@@ -62,11 +62,37 @@ function head(lib) {
     <p class="c-lede">${esc(part.d)}${/[.?!”"]$/.test(part.d) ? '' : '.'}</p>
     <div class="c-tagline">
       <span class="c-tag"><code>&lt;${esc(part.tag)}&gt;</code><button type="button" data-copy="${esc(part.tag)}">Copy</button></span>
-      <span class="c-jump"><a href="#install">Install</a><a href="#api">Reference</a>${part.examples.length > 1 ? '<a href="#states">States</a>' : ''}</span>
+      <button class="c-btn c-agent" type="button" data-brief>Copy for your agent</button>
+      <span class="c-jump"><a href="#install">Install</a><a href="#api">Reference</a>${part.examples.length > 1 ? '<a href="#states">States</a>' : ''}<a href="../${esc(part.file)}" target="_blank" rel="noopener">Source</a></span>
     </div>`;
-  $('[data-copy]', $('#head')).addEventListener('click', async (e) => {
-    try { await navigator.clipboard.writeText(e.currentTarget.dataset.copy); e.currentTarget.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy'; }, 1200); } catch {}
-  });
+  $('[data-copy]', $('#head')).addEventListener('click', (e) => copyText(part.tag, e.currentTarget));
+  $('[data-brief]', $('#head')).addEventListener('click', (e) => copyText(brief(), e.currentTarget));
+}
+
+/** Rows a reference table shows, as text cells. The README's events and slots tables say more than the source scan. */
+function rowsOf(blocks) {
+  const box = document.createElement('template');
+  box.innerHTML = blocks.map((b) => b.html).join('');
+  return [...box.content.querySelectorAll('tbody tr')].map((tr) => [...tr.cells].map((c) => c.textContent.trim()));
+}
+const refBlocks = (topic) => part.reference.blocks.filter((b) => b.topic === topic);
+
+/** The part in one short Markdown brief, for a coding agent's prompt. */
+function brief() {
+  const ex = part.examples.find((e) => e.card) || part.examples[0];
+  const documented = rowsOf(refBlocks('events'));
+  const events = documented.length ? documented.map(([n, ...rest]) => `- \`${n}\`: ${rest.filter(Boolean).join('. ')}`)
+    : part.events.map((e) => `- \`${e.name}\`${e.cancelable ? ' (cancelable)' : ''}`);
+  const props = part.props.map((p) => `- \`${p.name}\` (${p.type}${p.type === 'Object' || p.type === 'Array' ? ', set as a property' : `, attribute \`${p.attr}\``}${p.default ? `, default \`${p.default}\`` : ''})${p.doc ? `: ${p.doc}` : ''}`);
+  const out = [`# <${part.tag}> (${part.name})`, '', part.d + (/[.?!”"]$/.test(part.d) ? '' : '.'), '',
+    `Web Component from the ${index.kit.name} kit, no dependencies. Paths are relative to the kit's root folder. Theme it with \`--vg-*\` tokens only.`, '',
+    '## Files', ...[...part.files, 'tokens/tokens.css'].map((f) => `- ${f}`), '',
+    '## Props', ...(props.length ? props : ['None.']), '',
+    '## Events', ...(events.length ? [...events, '', 'They bubble and cross shadow roots; the payload is in `event.detail`.'] : ['None.'])];
+  if (part.slots.length) out.push('', '## Slots', ...part.slots.map((s) => `- ${s.name ? `\`${s.name}\`` : 'default'}`));
+  if (part.install?.component) out.push('', '## React', `\`${part.install.component}\` from \`@/${part.install.target.replace(/\.tsx$/, '')}\`: same props, events as ${part.install.handlers.map((h) => `\`${h}\``).join(', ') || 'none'}.`);
+  if (ex) out.push('', `## Example: ${ex.title}`, '```html', htmlSnippet(part, ex), '```');
+  return out.join('\n') + '\n';
 }
 
 /* ---------- bench ---------- */
@@ -170,7 +196,7 @@ function bench() {
         p.textContent = part.install?.component ? 'Generated from the wrapper’s props: adapt the values.' : 'No wrapper for this part yet. React 19 renders the element as is; objects and arrays go through a ref.';
         pane.append(p);
       }
-      const block = codeBlock(state.view === 'html' ? htmlCode(ex) : ex.react || reactCode());
+      const block = codeBlock(state.view === 'html' ? htmlSnippet(part, ex) : ex.react || reactCode());
       pane.append(block);
       edgeFade(block, state.view === 'html' ? 'HTML code' : 'React code');
     }
@@ -259,11 +285,6 @@ function edgeFade(block, name) {
 
 const classOf = (t) => t.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());
 
-function htmlCode(ex) {
-  const extra = ex.imports.map((src) => `<script type="module" src="${src.replace(/^\.\.\//, '')}"></script>`);
-  return [`<link rel="stylesheet" href="tokens/tokens.css">`, `<script type="module" src="${part.file}"></script>`, ...extra, '', ex.code].join('\n');
-}
-
 function sample(p) {
   if (p.type === 'Boolean') return '';
   if (p.type === 'Number') return '{0}';
@@ -312,7 +333,7 @@ function states() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'c-thumb';
-    b.innerHTML = `<span class="st"><span class="c-showing" aria-hidden="true">Showing</span></span><span class="cap"><strong>${esc(ex.title)}</strong><span>${esc(ex.note)}</span></span>`;
+    b.innerHTML = `<span class="st"></span><span class="cap"><strong>${esc(ex.title)}<em class="c-showing" aria-hidden="true">Showing</em></strong><span>${esc(ex.note)}</span></span>`;
     const st = $('.st', b);
     const f = liveFrame(part.tag, { ex: ex.id, fit: 'card', theme: pageTheme(), scope: ex.stage === 'phone' ? 'phone' : '' }, { lazy: true, inert: true, title: `${ex.title}, live` });
     st.dataset.theme = pageTheme();
@@ -342,20 +363,20 @@ function install() {
   const b = $('[data-b]', sec);
   if (i) {
     a.innerHTML = '<h3>React, with the shadcn CLI</h3>';
-    a.append(commandLine(`npx shadcn@latest add ${i.url}`));
+    a.append(registryLine(index, i.item));
     const p = document.createElement('p');
     p.className = 'c-small';
-    p.innerHTML = `Adds <code>${esc(i.target)}</code> and the kit files it needs. The address is a placeholder until the registry is hosted: <a href="start.html#react">serve it yourself</a>.`;
+    p.innerHTML = `Adds <code>${esc(i.target)}</code> and the kit files it needs. ${registryNote(index)}`;
     a.append(p, codeBlock(part.examples.find((e) => e.react)?.react || reactCode()));
   } else {
     a.innerHTML = '<h3>React</h3><p class="c-small">No wrapper in the registry for this part yet. React 19 renders custom elements; pass objects and arrays through a ref.</p>';
     a.append(codeBlock(reactCode()));
   }
-  b.innerHTML = `<h3>Plain files <small>${part.files.length} files</small></h3>`;
+  b.innerHTML = `<h3>Plain files <small>${plural(part.files.length + 1, 'file')}</small></h3>`;
   b.append(codeBlock(`<link rel="stylesheet" href="tokens/tokens.css">\n<script type="module" src="${part.file}"></script>\n\n<${part.tag}></${part.tag}>`));
   const ul = document.createElement('ul');
   ul.className = 'c-files';
-  ul.innerHTML = [...part.files, 'tokens/tokens.css'].map((f) => `<li>${esc(f)}</li>`).join('');
+  ul.innerHTML = [...part.files, 'tokens/tokens.css'].map((f) => `<li><a href="../${esc(f)}" target="_blank" rel="noopener">${esc(f)}</a></li>`).join('');
   b.append(ul);
 }
 
@@ -364,25 +385,27 @@ function install() {
 function api() {
   const sec = $('#api');
   const blocks = part.reference.blocks;
-  const of = (topic) => blocks.filter((b) => b.topic === topic);
+  const of = refBlocks;
   const out = ['<h2>Reference</h2>'];
 
-  out.push(`<h3>Props <small>${part.props.length}</small></h3>`);
+  out.push(`<h3>Props <small>${part.props.length || rowsOf(of('props')).length}</small></h3>`);
   if (part.props.length) {
     out.push(`<div class="c-table-wrap"><table class="c-table c-props"><thead><tr><th scope="col">Property</th><th scope="col">Attribute</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is</th></tr></thead><tbody>${part.props.map((p) => `
       <tr><td><code>${esc(p.name)}</code></td><td>${p.type === 'Object' || p.type === 'Array' ? `<code>${esc(p.attr)}</code> <span class="dim">as JSON</span>` : `<code>${esc(p.attr)}</code>`}</td><td data-l="Type">${esc(p.type)}</td><td data-l="Default">${p.default ? `<code>${esc(p.default)}</code>` : '<span class="dim">none</span>'}</td><td>${esc(p.doc)}</td></tr>`).join('')}</tbody></table></div>`);
   } else if (of('props').length) out.push(`<div class="c-prose">${of('props').map((b) => b.html).join('')}</div>`);
   else out.push('<p class="c-small">This part takes no props.</p>');
 
-  out.push(`<h3>Events <small>${part.events.length}</small></h3>`);
+  // The count is of the rows shown: the documented table also lists events that bubble up from parts inside this one.
+  const eventRows = rowsOf(of('events')).length || part.events.length;
+  out.push(`<h3>Events <small>${eventRows}</small></h3>`);
   if (of('events').length) out.push(`<div class="c-prose">${of('events').map((b) => b.html).join('')}</div>`);
   else if (part.events.length) out.push(`<div class="c-table-wrap"><table class="c-table"><thead><tr><th scope="col">Event</th><th scope="col">Cancelable</th></tr></thead><tbody>${part.events.map((e) => `<tr><td><code>${esc(e.name)}</code></td><td>${e.cancelable ? 'Yes: call <code>preventDefault()</code> and the part stays as it was' : 'No'}</td></tr>`).join('')}</tbody></table></div>`);
   else out.push('<p class="c-small">This part fires no events.</p>');
-  if (part.events.length) out.push('<p class="c-small">Every event bubbles and crosses shadow roots; the payload is in <code>event.detail</code>.</p>');
+  if (eventRows) out.push('<p class="c-small">Every event bubbles and crosses shadow roots; the payload is in <code>event.detail</code>.</p>');
 
   const slots = part.slots;
   if (slots.length || of('slots').length) {
-    out.push(`<h3>Slots <small>${slots.length}</small></h3>`);
+    out.push(`<h3>Slots <small>${rowsOf(of('slots')).length || slots.length}</small></h3>`);
     out.push(of('slots').length ? `<div class="c-prose">${of('slots').map((b) => b.html).join('')}</div>`
       : `<div class="c-table-wrap"><table class="c-table"><thead><tr><th scope="col">Slot</th><th scope="col">How to fill it</th></tr></thead><tbody>${slots.map((s) => `<tr><td><code>${s.name || 'default'}</code></td><td>${s.name ? `<code>&lt;div slot="${esc(s.name)}"&gt;</code>` : 'Children of the element'}</td></tr>`).join('')}</tbody></table></div>`);
   }
