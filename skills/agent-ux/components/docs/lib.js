@@ -170,7 +170,7 @@ addEventListener('message', (e) => {
   if (e.origin !== location.origin || e.data?.source !== 'vg-frame') return;
   const f = frames.get(e.data.fid);
   if (!f) return;
-  if (e.data.type === 'ready' || e.data.type === 'failed') { f.el.setAttribute('data-ready', ''); f.settled?.(); }
+  if (e.data.type === 'ready' || e.data.type === 'failed') { f.el.setAttribute('data-ready', ''); f.settled?.(); if (e.data.type === 'ready') f.onReady?.(); }
   if (e.data.type === 'size') f.onSize?.(e.data.height);
   if (e.data.type === 'error') { f.el.setAttribute('data-ready', ''); f.settled?.(); f.onError?.(e.data.text); }
 });
@@ -184,8 +184,29 @@ export function frameUrl(id, o = {}) {
   return new URL(`frame.html?${q}`, import.meta.url).href;
 }
 
+/* Lazy frames start through one queue: a few at a time (the local server drops connections under a burst),
+   the one nearest the viewport first, and a frame that leaves the zone before its turn is dropped, so a fast
+   scroll does not leave a backlog of cards nobody is looking at. */
+const MAX_LOADING = 4;
+const waiting = new Set();
+let loading = 0;
+function distance(el) {
+  if (!el.isConnected || !el.getClientRects().length) return Infinity;
+  const r = el.getBoundingClientRect();
+  return r.bottom < 0 ? -r.bottom : r.top > innerHeight ? r.top - innerHeight : 0;
+}
+function pump() {
+  while (loading < MAX_LOADING && waiting.size) {
+    let best = null;
+    let near = Infinity;
+    for (const w of waiting) { const d = distance(w.el); if (d < near || !best) { near = d; best = w; } }
+    waiting.delete(best);
+    best.start();
+  }
+}
+
 /** An <iframe> for one example. `lazy` waits until it is near the viewport (`margin` says how near). Returns { el, set(options), replay() }. */
-export function liveFrame(id, options = {}, { lazy = false, margin = '500px 0px', inert = false, title = 'Live preview', onSize, onError } = {}) {
+export function liveFrame(id, options = {}, { lazy = false, margin = '1500px 0px', inert = false, title = 'Live preview', onSize, onError, onReady } = {}) {
   const fid = 'f' + ++frameSeq;
   const el = document.createElement('iframe');
   el.className = 'l-frame';
@@ -193,23 +214,35 @@ export function liveFrame(id, options = {}, { lazy = false, margin = '500px 0px'
   if (inert) { el.inert = true; el.tabIndex = -1; el.setAttribute('aria-hidden', 'true'); }
   let opts = { ...options };
   let loaded = false;
+  // A loading frame holds one of the queue's places until it reports, or for a few seconds at most.
+  let holding = false;
+  let hold = 0;
+  const release = () => { clearTimeout(hold); if (holding) { holding = false; loading--; pump(); } };
   // The frame page itself can fail to arrive (its script, its stylesheet). If it says nothing for a while, load it again, twice at most.
   let watch = 0;
   let tries = 0;
   const load = () => {
     loaded = true; el.removeAttribute('data-ready'); el.src = frameUrl(id, { ...opts, fid });
+    if (!holding) { holding = true; loading++; }
+    clearTimeout(hold);
+    hold = setTimeout(release, 4000);
     clearTimeout(watch);
     watch = setTimeout(() => { if (!el.hasAttribute('data-ready') && el.isConnected && tries++ < 2) load(); }, 7000);
   };
   const api = {
-    el, onSize, onError,
-    settled() { clearTimeout(watch); tries = 0; },
+    el, onSize, onError, onReady,
+    settled() { clearTimeout(watch); tries = 0; release(); },
     set(next) { opts = { ...opts, ...next }; if (loaded) load(); },
     replay() { if (!loaded) return; el.removeAttribute('data-ready'); el.contentWindow?.postMessage({ type: 'vg-replay' }, location.origin); },
   };
   frames.set(fid, api);
   if (lazy && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => { if (entries.some((x) => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: margin });
+    const ticket = { el, start: () => { io.disconnect(); load(); } };
+    const io = new IntersectionObserver((entries) => {
+      const near = entries[entries.length - 1].isIntersecting;
+      if (near) waiting.add(ticket); else waiting.delete(ticket);
+      pump();
+    }, { rootMargin: margin });
     queueMicrotask(() => io.observe(el));
   } else queueMicrotask(load);
   return api;

@@ -13,20 +13,15 @@
 </head>
 <body>
 <main id="main">
-  <section class="p-hero l-wrap">
+  <!-- The hero is the picker and the scene: the first screen plays. -->
+  <section class="p-hero m-hero l-wrap" aria-label="Pick a choreography">
     <div class="p-text">
       <p class="l-label">Motion · 8 choreographies · 4 moods · undo plays them backward</p>
       <h1>One sentence, <span class="num">eight</span> ways to move.</h1>
       <p class="p-lede">A brand is not a new colour on the same animation. Each one has its own way of turning a word into an action, and the customer’s mood sets the tempo on top. Pick one, watch it, read what it does.</p>
     </div>
-    <nav class="p-lines" aria-label="On this page">
-      <p class="l-label">The brand sets the voice, the mood the tempo</p>
-      <ol>
-        <li><a href="#choreographies"><span class="dot"></span><span class="c">08</span><span class="n">Choreographies</span><span class="k">by brand</span></a></li>
-        <li><a href="#hooks"><span class="dot"></span><span class="c">04</span><span class="n">Hooks</span><span class="k">speak, travel, pay, stamp</span></a></li>
-        <li><a href="#moods"><span class="dot"></span><span class="c">04</span><span class="n">Moods</span><span class="k">by customer</span></a></li>
-      </ol>
-    </nav>
+    <ol class="m-board m-chor" id="m-board" role="radiogroup" aria-label="Choreography"></ol>
+    <div class="m-live" id="m-stage"></div>
   </section>
 
   <section class="p-sec l-wrap" id="choreographies">
@@ -36,10 +31,6 @@
       <p>The same story every time: the customer says a sentence, its key words go to what they act on, the money waits at a gate, a receipt lands, Undo takes it all back. What changes is how each of those moves.</p>
       <p class="l-label">kinetic/choreo.js</p>
     </header>
-    <div class="m-duo">
-      <ol class="m-board m-chor" id="m-board" role="radiogroup" aria-label="Choreography"></ol>
-      <div id="m-stage"></div>
-    </div>
 
     <h3 class="m-sub" id="hooks"><span id="m-hooks-title">Four hooks</span><small>what each one does, in plain words</small></h3>
     <ol class="m-hooks" id="m-hooks" aria-live="polite"></ol>

@@ -97,15 +97,25 @@ function bench() {
       <div class="c-seg" role="group" aria-label="View">
         <button type="button" data-view="preview">Preview</button><button type="button" data-view="html">HTML</button><button type="button" data-view="react">React</button>
       </div>
-      <button class="c-btn c-opt" type="button" data-options aria-expanded="false" aria-controls="c-more">Options</button>
-      <div class="c-more" id="c-more">
-        <div class="c-brands push" role="radiogroup" aria-label="Brand worn by the preview">
-          ${brands.map((b) => `<button type="button" role="radio" data-brand="${b.id === index.kit.defaultBrand ? '' : b.id}" title="${esc(b.name)}" aria-label="${esc(b.name)}" style="--a:${b.swatches[0] || '#fff'};--b:${b.swatches[1] || '#000'}"><i></i></button>`).join('')}
+      <div class="c-pv" data-preview-only>
+        <i class="c-sep" aria-hidden="true"></i>
+        <div class="c-brandset">
+          <div class="c-brands" role="radiogroup" aria-label="Brand worn by the preview">
+            ${brands.map((b) => `<button type="button" role="radio" data-brand="${b.id === index.kit.defaultBrand ? '' : b.id}" data-name="${esc(b.name)}" aria-label="${esc(b.name)}" style="--a:${b.swatches[0] || '#fff'};--b:${b.swatches[1] || '#000'}"><i></i></button>`).join('')}
+          </div>
+          <span class="c-brand-name" aria-hidden="true"></span>
         </div>
+        <i class="c-sep" aria-hidden="true"></i>
         <div class="c-seg" role="group" aria-label="Preview theme"><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button></div>
-        <div class="c-seg" role="group" aria-label="Preview width">${Object.entries(VIEWPORTS).map(([k, v]) => `<button type="button" data-vp="${k}" aria-label="${v.label}${v.w ? `, ${v.w} px` : ''}" title="${v.label}">${ICON[k]}</button>`).join('')}</div>
-        <button class="c-btn" type="button" data-rm aria-pressed="false">Reduced motion</button>
+        <i class="c-sep" aria-hidden="true"></i>
         <button class="c-btn" type="button" data-replay>${ICON.replay}Replay</button>
+      </div>
+      <div class="c-optwrap" data-preview-only>
+        <button class="c-btn c-opt" type="button" data-options aria-expanded="false" aria-controls="c-more">Options</button>
+        <div class="c-more" id="c-more" role="group" aria-label="Preview options">
+          <div class="c-more-row" data-width-row><span class="c-more-h" aria-hidden="true">Width</span><div class="c-seg" role="group" aria-label="Preview width">${Object.entries(VIEWPORTS).map(([k, v]) => `<button type="button" data-vp="${k}" aria-label="${v.label}${v.w ? `, ${v.w} px` : ''}" title="${v.label}">${ICON[k]}</button>`).join('')}</div></div>
+          <button class="c-btn" type="button" data-rm aria-pressed="false">Reduced motion</button>
+        </div>
       </div>
     </div>
     <div class="c-stage" role="tabpanel"><div class="c-sheet"></div><span class="c-vp" aria-hidden="true"></span></div>
@@ -135,7 +145,11 @@ function bench() {
     const ex = example();
     for (const b of $$('[data-ex]', el)) { b.setAttribute('aria-selected', String(b.dataset.ex === state.ex)); b.tabIndex = b.dataset.ex === state.ex ? 0 : -1; }
     for (const b of $$('[data-view]', el)) b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
-    for (const b of $$('[data-brand]', el)) { b.setAttribute('aria-checked', String(b.dataset.brand === state.brand)); }
+    for (const b of $$('[data-brand]', el)) { const on = b.dataset.brand === state.brand; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; if (on) $('.c-brand-name', el).textContent = b.dataset.name; }
+    // Brand, theme, width, motion and replay only act on the preview: out of the way while code is shown.
+    for (const g of $$('[data-preview-only]', el)) g.hidden = state.view !== 'preview';
+    if (state.view !== 'preview') setMenu(false);
+    stage.dataset.vp = state.vp;
     for (const b of $$('[data-theme]', el)) b.setAttribute('aria-pressed', String(b.dataset.theme === theme()));
     for (const b of $$('[data-vp]', el)) b.setAttribute('aria-pressed', String(b.dataset.vp === state.vp));
     $('[data-rm]', el).setAttribute('aria-pressed', String(state.rm));
@@ -156,7 +170,9 @@ function bench() {
         p.textContent = part.install?.component ? 'Generated from the wrapper’s props: adapt the values.' : 'No wrapper for this part yet. React 19 renders the element as is; objects and arrays go through a ref.';
         pane.append(p);
       }
-      pane.append(codeBlock(state.view === 'html' ? htmlCode(ex) : ex.react || reactCode()));
+      const block = codeBlock(state.view === 'html' ? htmlCode(ex) : ex.react || reactCode());
+      pane.append(block);
+      edgeFade(block, state.view === 'html' ? 'HTML code' : 'React code');
     }
     if (reload) { err.hidden = true; frame.set(opts()); }
     const q = new URLSearchParams({ c: part.tag });
@@ -179,12 +195,30 @@ function bench() {
   tabs.addEventListener('scroll', cue, { passive: true });
   new ResizeObserver(cue).observe(tabs);
 
+  // Options: a disclosure button. Above phone width it opens a small panel over the stage, which
+  // closes on Escape (focus back on the button), on a click elsewhere or when focus leaves it.
+  // On a phone it opens a row under the bar that also holds brand, theme and replay.
+  const optBtn = $('[data-options]', el);
+  const optWrap = $('.c-optwrap', el);
+  const bar = $('.c-bar', el);
+  const phone = matchMedia('(max-width: 600px)');
+  function setMenu(open, { focus = false } = {}) {
+    optBtn.setAttribute('aria-expanded', String(open));
+    bar.toggleAttribute('data-open', open);
+    if (focus) optBtn.focus();
+  }
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && bar.hasAttribute('data-open')) { e.preventDefault(); setMenu(false, { focus: bar.contains(document.activeElement) || document.activeElement === document.body }); }
+  });
+  document.addEventListener('pointerdown', (e) => { if (!phone.matches && bar.hasAttribute('data-open') && !optWrap.contains(e.target)) setMenu(false); });
+  optWrap.addEventListener('focusout', (e) => { if (!phone.matches && e.relatedTarget && !optWrap.contains(e.relatedTarget)) setMenu(false); });
+
   selectExample = (id) => { state.ex = id; paint({ reload: true }); };
   el.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     if ('moreTabs' in b.dataset) tabs.scrollBy({ left: tabs.clientWidth * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    else if ('options' in b.dataset) { const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(open)); $('.c-bar', el).toggleAttribute('data-open', open); }
+    else if ('options' in b.dataset) setMenu(b.getAttribute('aria-expanded') !== 'true');
     else if (b.dataset.ex) selectExample(b.dataset.ex);
     else if (b.dataset.view) { state.view = b.dataset.view; paint(); }
     else if ('brand' in b.dataset) { state.brand = b.dataset.brand; try { localStorage.setItem('l-brand', state.brand); } catch {} paint({ reload: true }); }
@@ -211,6 +245,17 @@ function bench() {
 }
 
 /* ---------- code ---------- */
+
+/** A long line runs past the right edge: fade that edge while there is more to the right. The block scrolls with the keyboard (its pre is focusable) and is named. */
+function edgeFade(block, name) {
+  const pre = $('pre', block);
+  pre.setAttribute('aria-label', name);
+  pre.tabIndex = 0;
+  const check = () => block.toggleAttribute('data-more-right', pre.scrollLeft + pre.clientWidth < pre.scrollWidth - 2);
+  pre.addEventListener('scroll', check, { passive: true });
+  new ResizeObserver(check).observe(pre);
+  check();
+}
 
 const classOf = (t) => t.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());
 
@@ -267,7 +312,7 @@ function states() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'c-thumb';
-    b.innerHTML = `<span class="st"></span><span class="cap"><strong>${esc(ex.title)}</strong><span>${esc(ex.note)}</span></span>`;
+    b.innerHTML = `<span class="st"><span class="c-showing" aria-hidden="true">Showing</span></span><span class="cap"><strong>${esc(ex.title)}</strong><span>${esc(ex.note)}</span></span>`;
     const st = $('.st', b);
     const f = liveFrame(part.tag, { ex: ex.id, fit: 'card', theme: pageTheme(), scope: ex.stage === 'phone' ? 'phone' : '' }, { lazy: true, inert: true, title: `${ex.title}, live` });
     st.dataset.theme = pageTheme();
