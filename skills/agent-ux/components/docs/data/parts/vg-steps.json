@@ -91,7 +91,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "progress run timeline stepper tasks running status log live",
+ "k": "progress run timeline stepper tasks running status log live wait waiting loading error failed failure",
  "registry": "agent-ux-steps",
  "file": "agent/steps.js",
  "module": "agent/index.js",

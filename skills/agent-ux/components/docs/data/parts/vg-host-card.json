@@ -78,7 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "embed widget iframe mcp app plugin",
+ "k": "embed widget iframe mcp app plugin chat",
  "registry": "agent-ux-host-card",
  "file": "genui/host-card.js",
  "module": "genui/index.js",

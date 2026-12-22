@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<vg-approval id=\"ap\" enforced-by=\"Finance API\" approve-label=\"Approve refund\"></vg-approval>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"ap-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"ap-ev\">Approve, edit or cancel to see the event.</p>\n</div>\n<script type=\"module\">\n  const refund = () => ({\n    id: 'apr_7f3k', title: 'Refund 84,00 € to Camille Durand', tier: 'costly', tool: 'refunds.create',\n    toolLabel: 'Money goes back to the card used for order #4821',\n    consequence: 'Only Finance can reverse a refund.',\n    args: { order: '#4821', amount: 84, reason: 'damaged' },\n    fields: [\n      { name: 'amount', label: 'Amount in euros', type: 'number', min: 0.01, max: 84 },\n      { name: 'reason', label: 'Reason', type: 'select', options: [{ value: 'damaged', label: 'Arrived damaged' }, { value: 'late', label: 'Arrived late' }, { value: 'wrong', label: 'Wrong item' }] },\n    ],\n    expiresAt: Date.now() + 5 * 60000, status: 'pending',\n  });\n  const el = document.getElementById('ap');\n  const ev = document.getElementById('ap-ev');\n  const reset = () => { el.approval = refund(); ev.textContent = 'Approve, edit or cancel to see the event.'; };\n  reset();\n  el.addEventListener('vg-approval-resolve', (e) => {\n    ev.textContent = `vg-approval-resolve ${JSON.stringify({ decision: e.detail.decision, args: e.detail.args })}`;\n  });\n  document.getElementById('ap-reset').addEventListener('click', reset);\n</script>",
    "code": "<vg-approval id=\"ap\" enforced-by=\"Finance API\" approve-label=\"Approve refund\"></vg-approval>\n<button type=\"button\" id=\"ap-reset\">Reset</button>\n<p id=\"ap-ev\">Approve, edit or cancel to see the event.</p>\n<script type=\"module\">\n  const refund = () => ({\n    id: 'apr_7f3k', title: 'Refund 84,00 € to Camille Durand', tier: 'costly', tool: 'refunds.create',\n    toolLabel: 'Money goes back to the card used for order #4821',\n    consequence: 'Only Finance can reverse a refund.',\n    args: { order: '#4821', amount: 84, reason: 'damaged' },\n    fields: [\n      { name: 'amount', label: 'Amount in euros', type: 'number', min: 0.01, max: 84 },\n      { name: 'reason', label: 'Reason', type: 'select', options: [{ value: 'damaged', label: 'Arrived damaged' }, { value: 'late', label: 'Arrived late' }, { value: 'wrong', label: 'Wrong item' }] },\n    ],\n    expiresAt: Date.now() + 5 * 60000, status: 'pending',\n  });\n  const el = document.getElementById('ap');\n  const ev = document.getElementById('ap-ev');\n  const reset = () => { el.approval = refund(); ev.textContent = 'Approve, edit or cancel to see the event.'; };\n  reset();\n  el.addEventListener('vg-approval-resolve', (e) => {\n    ev.textContent = `vg-approval-resolve ${JSON.stringify({ decision: e.detail.decision, args: e.detail.args })}`;\n  });\n  document.getElementById('ap-reset').addEventListener('click', reset);\n</script>",
-   "react": "import { VgApproval } from \"@/components/agent-ux/approval\";\n\n<VgApproval\n  approval={approval}\n  enforcedBy=\"Finance API\"\n  approveLabel=\"Approve refund\"\n  onResolve={(e) => api.resolveApproval(e.detail.id, e.detail.decision, e.detail.args)}\n/>"
+   "react": ""
   },
   {
    "id": "expiring",
@@ -91,7 +91,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "approve confirm permission yes decline reject gate consent human-in-the-loop hitl refund",
+ "k": "approve confirm permission yes decline reject gate consent human-in-the-loop hitl refund money pay payment cost price amount approval wait waiting dialog modal popup",
  "registry": "agent-ux-approval",
  "file": "agent/approval.js",
  "module": "agent/index.js",
@@ -149,13 +149,13 @@
    },
    {
     "kind": "prose",
-    "topic": "keyboard",
-    "html": "<p><code>fields</code> (<code>{ name, label, type: 'text'|'number'|'textarea'|'select', options?, required?, min?, max?, maxLength? }</code>) decide which arguments Edit opens. Validation runs on submit; the first invalid field takes focus. Submitting the form without a change resolves as <code>approve</code>. At <code>expiresAt</code> the card becomes <code>expired</code>, its buttons are disabled and it says &quot;Expired, ask the agent to request it again&quot;. The line under the title is <code>toolLabel</code> when the host gives one. Without it there is no subtitle: the tool id is never turned into words (&quot;Payments refund&quot;); it appears only under &quot;Technical details&quot;. The countdown is not a live region; one polite announcement is made 30 seconds before expiry, and every outcome is announced.</p>"
+    "topic": "notes",
+    "html": "<p><code>fields</code> (<code>{ name, label, type: 'text'|'number'|'textarea'|'select', options?, required?, min?, max?, maxLength? }</code>) decide which arguments Edit opens. Submitting the form without a change resolves as <code>approve</code>. At <code>expiresAt</code> the card becomes <code>expired</code>, its buttons are disabled and it says &quot;Expired, ask the agent to request it again&quot;. The line under the title is <code>toolLabel</code> when the host gives one. Without it there is no subtitle: the tool id is never turned into words (&quot;Payments refund&quot;); it appears only under &quot;Technical details&quot;.</p>"
    },
    {
     "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Keyboard: Tab to Approve, Edit, Cancel; Enter in a field submits; &quot;Technical details&quot; is a native disclosure.</p>"
+    "html": "<p>Keyboard: Tab to Approve, Edit, Cancel; Enter in a field submits, and the first invalid field takes focus; &quot;Technical details&quot; is a native disclosure. The countdown is not a live region; one polite announcement is made 30 seconds before expiry, and every outcome is announced.</p>"
    }
   ]
  },

@@ -39,7 +39,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "restore rollback undo snapshot revert history",
+ "k": "restore rollback undo snapshot revert history reverse log",
  "registry": "agent-ux-checkpoint",
  "file": "agent/checkpoint.js",
  "module": "agent/index.js",

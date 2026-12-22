@@ -47,22 +47,6 @@
     document.getElementById('th-r-reset').addEventListener('click', () => { composer.queued = []; ev.textContent = 'Scroll up while it streams to see vg-follow-change.'; play(); });
     play();
   </script>
-  <template data-react>
-import { VgThread } from "@/components/agent-ux/thread";
-import { VgMessage } from "@/components/agent-ux/message";
-import { VgPromptInput } from "@/components/agent-ux/prompt-input";
-
-<div className="grid h-[480px] grid-rows-[1fr_auto]">
-  <VgThread label="Refund desk conversation" onFollowChange={(e) => setFollowing(e.detail.following)}>
-    {messages.map((m) => (
-      <VgMessage key={m.id} role={m.role} author={m.role === "agent" ? "Refund agent" : undefined}
-        at={m.at} status={m.status} text={m.text} onRetry={() => retry(m.id)} />
-    ))}
-  </VgThread>
-  <VgPromptInput label="Message the refund agent" busy={running}
-    onSubmit={(e) => send(e.detail.text)} onQueue={(e) => queue(e.detail.text)} onStop={stop} />
-</div>
-  </template>
 </vg-example>
 
 <vg-example id="idle" title="Ask, then follow up" note="A settled conversation with follow-ups under the last answer. Send a message or pick a follow-up: it streams in, and you can stop it from the composer.">

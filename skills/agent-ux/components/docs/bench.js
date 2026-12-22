@@ -14,7 +14,7 @@ const WIDTHS = { desktop: { w: 0, label: 'Desktop' }, tablet: { w: 768, label: '
 /**
  * Build a bench inside `el`.
  *   options: { index, code: true, widths: true, rm: true, split: false, minHeight, onChange(state, item) }
- *   item:    { id, block, ex, title, note, stage, height, brand, theme, html(state), react, parts }
+ *   item:    { id, block, ex, title, note, stage, height, brand, theme, html(state), react (text, or a function of the state), parts }
  * Returns { show(item, keep), state, replay() }.
  */
 export function bench(el, { index, code = true, widths = true, rm = true, split = false, label = 'Live preview', onChange } = {}) {
@@ -62,10 +62,25 @@ export function bench(el, { index, code = true, widths = true, rm = true, split 
       title: `${item.title}, live preview`,
       onSize: (h) => { if (!item.height) frame.el.style.height = Math.max(160, Math.min(h, 1100)) + 'px'; },
       onError: (text) => { err.hidden = false; err.textContent = text; },
+      onReady: () => roundSheet(),
     });
     frame.el.style.height = (item.height || 420) + 'px';
     sheet.replaceChildren(frame.el);
   }
+
+  /** An example that fills the frame and has round corners of its own (the kinetic scene): the sheet takes the same corners, or the page behind shows at the four of them. */
+  let corner = 0;
+  function roundSheet() {
+    cancelAnimationFrame(corner);
+    corner = requestAnimationFrame(() => {
+      const first = item?.stage === 'flush' && frame?.el.contentDocument?.querySelector('#stage > *');
+      const box = first && (first.shadowRoot?.querySelector('[part="stage"]') || first);
+      const r = box ? parseFloat(frame.el.contentWindow.getComputedStyle(box).borderTopLeftRadius) || 0 : 0;
+      const scale = frame ? frame.el.getBoundingClientRect().width / (frame.el.offsetWidth || 1) : 1;
+      sheet.style.borderRadius = r ? `${(r * scale).toFixed(1)}px` : '';
+    });
+  }
+  new ResizeObserver(roundSheet).observe(sheet);
 
   function paint({ reload = false } = {}) {
     if (!item) return;
@@ -90,7 +105,7 @@ export function bench(el, { index, code = true, widths = true, rm = true, split 
     $('.c-vp', el).textContent = px ? `${px} px` : '';
     $('.c-stage', el).hidden = !wide && showCode;
     pane.hidden = !showCode;
-    if (showCode) pane.replaceChildren(codeBlock(kind === 'react' ? item.react : item.html(state)));
+    if (showCode) pane.replaceChildren(codeBlock(kind === 'react' ? (typeof item.react === 'function' ? item.react(state) : item.react) : item.html({ ...state, theme: theme() })));
     $('[data-open]', el).href = frameUrl(item.id, opts());
     $('.b-note', el).innerHTML = `<p><b>${esc(item.title)}</b>${esc(item.note || '')}</p>${item.parts?.length ? `<p class="b-parts"><span class="l-label">Built from</span>${item.parts.map((t) => `<a href="c.html?c=${t}">${esc(index.parts[t]?.name || t)}</a>`).join('')}</p>` : ''}`;
     if (reload) { err.hidden = true; frame.set(opts()); }
@@ -147,20 +162,4 @@ export function bench(el, { index, code = true, widths = true, rm = true, split 
     set(patch) { Object.assign(state, patch); paint({ reload: true }); },
     replay() { frame?.replay(); },
   };
-}
-
-/** HTML a reader can paste for a block or an example: the links it needs, then the markup (paths from the kit's root). */
-export function pasteable(ex, { phone = null, extra = [] } = {}) {
-  const fix = (s) => s.replace(/(["'(])\.\.\//g, '$1');
-  const head = [
-    '<link rel="stylesheet" href="tokens/tokens.css">',
-    '<link rel="stylesheet" href="motion/motion.css">',
-    ...(phone ? ['<link rel="stylesheet" href="themes/scoped.css">'] : []),
-    ...extra,
-    ...ex.imports.map((src) => `<script type="module" src="${src.replace(/^\.\.\//, '')}"></script>`),
-  ];
-  const body = fix(ex.code);
-  if (!phone) return `${head.join('\n')}\n\n${body}`;
-  const attrs = [`brand="${phone.brand}"`, ...(phone.theme === 'dark' ? ['theme="dark"'] : []), `label="${phone.label}"`].join(' ');
-  return `${head.join('\n')}\n\n<vg-phone ${attrs}>\n${body.split('\n').map((l) => (l ? '  ' + l : l)).join('\n')}\n</vg-phone>`;
 }

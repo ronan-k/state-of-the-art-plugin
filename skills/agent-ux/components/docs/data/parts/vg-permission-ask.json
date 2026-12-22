@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<vg-permission-ask\n  heading=\"Refund your cracked lamp?\"\n  amount=\"84\"\n  what=\"We send the money back for the lamp in order #4821, delivery included\"\n  to=\"Your Visa ending 4410\"\n  undo=\"Yes, for 30 minutes after you approve\"\n  approve-label=\"Yes, refund me\"></vg-permission-ask>",
    "code": "<vg-permission-ask\n  heading=\"Refund your cracked lamp?\"\n  amount=\"84\"\n  what=\"We send the money back for the lamp in order #4821, delivery included\"\n  to=\"Your Visa ending 4410\"\n  undo=\"Yes, for 30 minutes after you approve\"\n  approve-label=\"Yes, refund me\"></vg-permission-ask>",
-   "react": "import { VgPermissionAsk } from \"@/components/agent-ux/permission-ask\";\n\n<VgPermissionAsk\n  heading=\"Refund your cracked lamp?\"\n  amount={84}\n  what=\"We send the money back for the lamp in order #4821, delivery included\"\n  to=\"Your Visa ending 4410\"\n  undo=\"Yes, for 30 minutes after you approve\"\n  approveLabel=\"Yes, refund me\"\n  onApprove={(e) => api.refunds.approve(order.id, e.detail)}\n  onDecline={() => api.refunds.decline(order.id)}\n  onChangeRequest={() => openChat(\"Change the refund\")}\n/>"
+   "react": ""
   },
   {
    "id": "final",
@@ -92,7 +92,7 @@
   "stage": "phone",
   "top": 62
  },
- "k": "approve confirm consent yes refund decline allow",
+ "k": "approve confirm consent yes refund decline allow money pay payment cost price amount approval permission mobile phone app customer dialog modal popup",
  "registry": "agent-ux-permission-ask",
  "file": "client/permission-ask.js",
  "module": "client/index.js",

@@ -1,5 +1,6 @@
 // Home: every part as a live card, grouped by library, with library chips and a text filter.
 import { mountShell, searchParts, liveFrame, loadPart, pageTheme, codeBlock, registryLine, registryNote, htmlSnippet, copyText, plural, reveal, esc, $, fitCard } from './lib.js';
+import { newParts } from './find.js';
 
 const index = await mountShell('parts');
 const total = Object.keys(index.parts).length;
@@ -11,6 +12,8 @@ $('#h-kicker').textContent = `Parts catalogue · ${index.libs.length} libraries 
 document.title = `${index.kit.name}: ${total} parts for agents that act`;
 
 const live = [];
+const fresh = newParts(index);
+const flagships = Object.values(index.parts).filter((p) => p.flagship).length;
 
 /* ---------- the hero's running part ---------- */
 
@@ -27,6 +30,7 @@ const hero = index.parts['vg-kinetic-scene']?.card ? index.parts['vg-kinetic-sce
 if (hero) {
   const well = $('#h-live-well');
   let height = 0;
+  let scene = null;
   const frame = liveFrame(hero.tag, { ex: hero.card.ex, fit: 'card', brand: HERO_BRAND, theme: pageTheme() }, {
     title: `${hero.name}, live example`,
     onSize: (h) => { height = h; size(); },
@@ -38,6 +42,9 @@ if (hero) {
     frame.el.style.width = HERO_W + 'px';
     frame.el.style.transform = `scale(${scale})`;
     if (height) { frame.el.style.height = height + 'px'; well.style.height = Math.ceil(height * scale) + 'px'; }
+    // The scene has corners of its own (they differ per brand): the well takes the same ones, or its page colour shows outside them.
+    const box = scene?.shadowRoot?.querySelector('.stage');
+    if (box) well.style.borderRadius = parseFloat(frame.el.contentWindow.getComputedStyle(box).borderTopLeftRadius) * scale + 1 + 'px';
   };
   new ResizeObserver(size).observe(well);
   $('#h-live-code').textContent = `${hero.code} ${hero.name}`;
@@ -51,7 +58,6 @@ if (hero) {
   const controls = $('#h-live-controls');
   const toggle = $('[data-hero="toggle"]', controls);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let scene = null;
   let watch = null;
   const paint = () => {
     const paused = Boolean(scene?.paused);
@@ -71,6 +77,7 @@ if (hero) {
       watch = new MutationObserver(paint);
       watch.observe(scene, { attributes: true, attributeFilter: ['paused'] });
     }
+    size();
     paint();
   }
   controls.addEventListener('click', (e) => {
@@ -105,7 +112,7 @@ function card(p) {
   const a = document.createElement('article');
   a.className = 'h-card' + (p.flagship ? ' h-flag' : '');
   a.dataset.tag = p.tag;
-  a.innerHTML = `<div class="h-stage"></div><div class="h-cap"><strong><a href="c.html?c=${p.tag}">${esc(p.name)}</a></strong><span class="c">${p.flagship ? '<b>Flagship</b>' : ''}${esc(p.code)}</span><p>${esc(p.d)}</p><div class="h-foot"><code>&lt;${esc(p.tag)}&gt;</code>${p.card ? `<button class="h-copy" type="button" aria-label="Copy HTML: ${esc(p.name)}">Copy HTML</button>` : ''}</div></div>`;
+  a.innerHTML = `<div class="h-stage"></div><div class="h-cap"><strong><a href="c.html?c=${p.tag}">${esc(p.name)}</a></strong><span class="c">${fresh.has(p.tag) ? '<b class="new">New</b>' : ''}${p.flagship ? '<b>Flagship</b>' : ''}${esc(p.code)}</span><p>${esc(p.d)}</p><div class="h-foot"><code>&lt;${esc(p.tag)}&gt;</code>${p.card ? `<button class="h-copy" type="button" aria-label="Copy HTML: ${esc(p.name)}">Copy HTML</button>` : ''}</div></div>`;
   const stage = $('.h-stage', a);
   if (!p.card) {
     stage.innerHTML = '<span class="soon">example on its way</span>';
@@ -143,11 +150,17 @@ function card(p) {
   return a;
 }
 
+// The first route for someone new: the flagships alone, as one shelf (index.html drops the library frames around them).
+const intro = document.createElement('header');
+intro.className = 'h-first';
+intro.innerHTML = `<h2>${flagships} to start with</h2><p>The parts the others are built around: what the agent plans, what it asks, what it did, and how to take it back.</p>`;
+gallery.append(intro);
+
 const sections = index.libs.map((l, i, all) => {
   const s = document.createElement('section');
   s.className = 'h-lib';
   s.id = `lib-${l.id}`;
-  s.innerHTML = `<header class="h-lib-head"><span class="h-plate" aria-hidden="true">${l.code}</span><h2>${esc(l.name)}</h2><p>${esc(l.blurb)}</p><span class="l-label" data-n></span></header><div class="h-grid"></div>`;
+  s.innerHTML = `<header class="h-lib-head"><span class="h-plate" aria-hidden="true">${l.code}</span><h2 tabindex="-1">${esc(l.name)}</h2><p>${esc(l.blurb)}</p><span class="l-label" data-n></span></header><div class="h-grid"></div>`;
   const cards = Object.fromEntries(l.parts.map((t) => [t, card(index.parts[t])]));
   // The last row rarely ends on the right edge: the way on to the next library takes the cells that are left.
   const next = all[i + 1];
@@ -178,7 +191,7 @@ gallery.append(none);
 /* ---------- filter ---------- */
 
 const chips = $('#h-chips');
-chips.innerHTML = `<button type="button" data-lib="">All<span>${total}</span></button>` + index.libs.map((l) => `<button type="button" data-lib="${l.id}">${esc(l.name)}<span>${l.parts.length}</span></button>`).join('');
+chips.innerHTML = `<button type="button" data-lib="">All<span>${total}</span></button><button type="button" data-lib="flagships">Flagships<span>${flagships}</span></button>` + index.libs.map((l) => `<button type="button" data-lib="${l.id}">${esc(l.name)}<span>${l.parts.length}</span></button>`).join('');
 const input = $('#h-q');
 const count = $('#h-count');
 input.value = state.q;
@@ -189,7 +202,7 @@ function apply() {
   for (const s of sections) {
     let n = 0;
     for (const [tag, el] of Object.entries(s.cards)) {
-      const on = (!state.lib || state.lib === s.lib.id) && match.has(tag);
+      const on = (!state.lib || state.lib === s.lib.id || (state.lib === 'flagships' && index.parts[tag].flagship)) && match.has(tag);
       el.hidden = !on;
       if (on) n++;
     }
@@ -200,18 +213,19 @@ function apply() {
   }
   // While a query is typed the chips count matches, and the library headers shrink to a line.
   const filtering = Boolean(state.q.trim());
-  const inQuery = sections.reduce((n, s) => n + Object.keys(s.cards).filter((t) => match.has(t)).length, 0);
   gallery.toggleAttribute('data-filtering', filtering);
+  gallery.toggleAttribute('data-flagships', state.lib === 'flagships' && shown > 0);
   for (const b of chips.children) {
-    const s = sections.find((x) => x.lib.id === b.dataset.lib);
-    const k = s ? Object.keys(s.cards).filter((t) => match.has(t)).length : inQuery;
-    const of = s ? s.lib.parts.length : total;
+    const { lib } = b.dataset;
+    const own = Object.values(index.parts).filter((p) => !lib || (lib === 'flagships' ? p.flagship : p.lib === lib));
+    const k = own.filter((p) => match.has(p.tag)).length;
     b.setAttribute('aria-pressed', String(b.dataset.lib === state.lib));
-    $('span', b).textContent = filtering ? k : of;
+    $('span', b).textContent = filtering ? k : own.length;
     b.toggleAttribute('data-empty', filtering && !k);
   }
   count.textContent = filtering ? `${shown} of ${total}` : '';
   count.hidden = !filtering;
+  chips.toggleAttribute('data-counts', filtering);
   none.hidden = shown > 0;
   if (!shown) {
     none.innerHTML = `<h2>No part matches “${esc(state.q)}”.</h2><p>Try a tag (vg-plan), a word (receipt, voice, undo) or a part number (AG 07).</p><button type="button">Clear the filter</button>`;
@@ -229,6 +243,22 @@ chips.addEventListener('click', (e) => {
   apply();
   if (document.documentElement.scrollTop > $('.h-filter').offsetTop) scrollTo({ top: $('.h-filter').offsetTop - 56 });
 });
+
+// The gallery is long: a menu of its libraries, always in the bar. It moves the page and leaves nothing selected.
+const jump = $('#h-jump');
+jump.innerHTML = `<option value="" selected disabled hidden>Jump to a library</option>${index.libs.map((l) => `<option value="${l.id}">${esc(l.name)} (${plural(l.parts.length, 'part')})</option>`).join('')}<option value="top">Top of the page</option>`;
+jump.addEventListener('change', () => {
+  const to = jump.value;
+  jump.value = '';
+  if (to === 'top') { scrollTo({ top: 0 }); return; }
+  // The library asked for has to be on the page, whole.
+  if (state.lib || state.q) { state.lib = ''; state.q = ''; input.value = ''; apply(); }
+  history.replaceState(null, '', `${location.pathname}#lib-${to}`);
+  const head = $(`#lib-${to} .h-lib-head`);
+  head.scrollIntoView({ block: 'start' });
+  $('h2', head).focus({ preventScroll: true });
+});
+
 input.addEventListener('input', () => { state.q = input.value; apply(); });
 
 // Phone: the text filter is a button until asked for. Open, it has the bar; empty and left, it folds back.
@@ -274,3 +304,6 @@ chips.addEventListener('focusin', (e) => reveal(e.target, chips, 40));
 apply();
 
 document.addEventListener('l-theme', (e) => live.forEach((f) => f.set({ theme: e.detail })));
+
+// Arrive on a library: index.html#lib-chat. Its section did not exist yet when the browser looked for it.
+if (/^#lib-[a-z]+$/.test(location.hash)) $(`${location.hash} .h-lib-head`)?.scrollIntoView({ block: 'start' });

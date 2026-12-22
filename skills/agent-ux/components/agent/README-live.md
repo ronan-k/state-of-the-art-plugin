@@ -66,13 +66,14 @@ focus stays on the step that moved, and goes to the neighbouring step after a re
 | `vg-approval-resolve` | `{ id, decision: 'approve' \| 'edit' \| 'cancel' \| 'expired', args }` | yes, except `expired` |
 
 `fields` (`{ name, label, type: 'text'|'number'|'textarea'|'select', options?, required?, min?, max?, maxLength? }`) decide which arguments Edit opens.
-Validation runs on submit; the first invalid field takes focus. Submitting the form without a change resolves as `approve`.
+Submitting the form without a change resolves as `approve`.
 At `expiresAt` the card becomes `expired`, its buttons are disabled and it says "Expired, ask the agent to request it again".
 The line under the title is `toolLabel` when the host gives one. Without it there is no subtitle: the tool id is never
 turned into words ("Payments refund"); it appears only under "Technical details".
-The countdown is not a live region; one polite announcement is made 30 seconds before expiry, and every outcome is announced.
 
-Keyboard: Tab to Approve, Edit, Cancel; Enter in a field submits; "Technical details" is a native disclosure.
+Keyboard: Tab to Approve, Edit, Cancel; Enter in a field submits, and the first invalid field takes focus; "Technical details" is a
+native disclosure. The countdown is not a live region; one polite announcement is made 30 seconds before expiry, and every
+outcome is announced.
 
 ### `<vg-autonomy>`
 

@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "tracked changes review accept reject comment redline",
+ "k": "tracked changes review accept reject comment redline approve approval edit diff",
  "registry": "agent-ux-suggest-doc",
  "file": "canvas/suggest-doc.js",
  "module": "canvas/index.js",

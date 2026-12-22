@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<vg-customer-receipt id=\"ph-receipt\"\n  heading=\"Refund sent\"\n  amount=\"84\"\n  what=\"For the desk lamp in order #4821 that arrived cracked.\"\n  method=\"Visa ending 4410\"\n  arrives=\"Usually 3 to 5 working days\"\n  reference=\"RF-4821-01\"></vg-customer-receipt>\n<script type=\"module\">\n  const receipt = document.getElementById('ph-receipt');\n  receipt.at = String(Date.now() - 60_000);\n  receipt.undoUntil = String(Date.now() + 29 * 60_000);\n</script>",
    "code": "<vg-customer-receipt id=\"ph-receipt\"\n  heading=\"Refund sent\"\n  amount=\"84\"\n  what=\"For the desk lamp in order #4821 that arrived cracked.\"\n  method=\"Visa ending 4410\"\n  arrives=\"Usually 3 to 5 working days\"\n  reference=\"RF-4821-01\"></vg-customer-receipt>\n<script type=\"module\">\n  const receipt = document.getElementById('ph-receipt');\n  receipt.at = String(Date.now() - 60_000);\n  receipt.undoUntil = String(Date.now() + 29 * 60_000);\n</script>",
-   "react": "import { VgPhone } from \"@/components/agent-ux/phone\";\nimport { VgPermissionAsk } from \"@/components/agent-ux/permission-ask\";\n\n<VgPhone brand={brand} theme=\"light\" time=\"09:41\" scale={0.8} label=\"Refund request\">\n  <VgPermissionAsk heading=\"Refund your cracked lamp?\" amount={84} to=\"Your Visa ending 4410\" />\n</VgPhone>"
+   "react": ""
   },
   {
    "id": "props",
@@ -53,7 +53,7 @@
   "stage": "phone",
   "top": -14
  },
- "k": "device mockup mobile iphone frame screen",
+ "k": "device mockup mobile iphone frame screen phone app brand",
  "registry": "agent-ux-phone",
  "file": "client/phone.js",
  "module": "client/index.js",

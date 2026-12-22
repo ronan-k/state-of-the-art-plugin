@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "spend money bar graph budget tokens usage",
+ "k": "spend money bar graph budget tokens usage cost price data chart",
  "registry": "agent-ux-cost-chart",
  "file": "observe/cost-chart.js",
  "module": "observe/index.js",

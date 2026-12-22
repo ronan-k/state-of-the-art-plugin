@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<vg-app-bar heading=\"Order #4821\" back action=\"Help\"></vg-app-bar>\n<vg-assistant-sheet id=\"as\" heading=\"Your assistant\"></vg-assistant-sheet>\n<script type=\"module\">\n  const sheet = document.getElementById('as');\n  sheet.messages = [{ role: 'agent', text: 'Hi Camille. Anything wrong with order #4821?' }];\n  setTimeout(() => sheet.say('user', 'The lamp arrived with a crack right across the base.'), 700);\n  setTimeout(() => { sheet.state = 'thinking'; }, 1300);\n  setTimeout(() => {\n    sheet.state = 'idle';\n    sheet.say('agent', 'Sorry about that. The courier’s photo shows the box crushed on one corner. I can refund the lamp or send a new one.');\n    sheet.suggestions = ['Refund the 84,00 €', 'Send a new one', 'Talk to a person'];\n  }, 2500);\n</script>",
    "code": "<vg-app-bar heading=\"Order #4821\" back action=\"Help\"></vg-app-bar>\n<vg-assistant-sheet id=\"as\" heading=\"Your assistant\"></vg-assistant-sheet>\n<script type=\"module\">\n  const sheet = document.getElementById('as');\n  sheet.messages = [{ role: 'agent', text: 'Hi Camille. Anything wrong with order #4821?' }];\n  setTimeout(() => sheet.say('user', 'The lamp arrived with a crack right across the base.'), 700);\n  setTimeout(() => { sheet.state = 'thinking'; }, 1300);\n  setTimeout(() => {\n    sheet.state = 'idle';\n    sheet.say('agent', 'Sorry about that. The courier’s photo shows the box crushed on one corner. I can refund the lamp or send a new one.');\n    sheet.suggestions = ['Refund the 84,00 €', 'Send a new one', 'Talk to a person'];\n  }, 2500);\n</script>",
-   "react": "import { VgAssistantSheet } from \"@/components/agent-ux/assistant-sheet\";\n\n<VgAssistantSheet\n  heading=\"Your assistant\"\n  messages={messages}\n  suggestions={suggestions}\n  state={pending ? \"thinking\" : \"idle\"}\n  onSend={(e) => {\n    e.preventDefault();\n    send(e.detail.text);\n  }}\n/>"
+   "react": ""
   },
   {
    "id": "thinking",
@@ -66,7 +66,7 @@
   "stage": "phone",
   "top": 430
  },
- "k": "chat drawer bottom sheet chatbot message",
+ "k": "chat drawer bottom sheet chatbot message refund voice speech conversation mobile phone app customer dialog modal popup",
  "registry": "agent-ux-assistant-sheet",
  "file": "client/assistant-sheet.js",
  "module": "client/index.js",
@@ -137,7 +137,12 @@
    {
     "kind": "prose",
     "topic": "notes",
-    "html": "<p>Events: <code>vg-send { text, source }</code> (cancelable; the message is appended unless prevented), <code>vg-mic { listening }</code> (cancelable). Method: <code>say(role, text)</code>. Keyboard: Enter sends; chips and buttons are real buttons.</p>"
+    "html": "<p>Events: <code>vg-send { text, source }</code> (cancelable; the message is appended unless prevented), <code>vg-mic { listening }</code> (cancelable). Method: <code>say(role, text)</code>.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: Enter sends; chips and buttons are real buttons.</p>"
    }
   ]
  },

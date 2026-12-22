@@ -9,11 +9,6 @@
     <div class="ex-stack"><vg-presence size="40" state="error"></vg-presence><p class="ex-label">Error</p></div>
     <div class="ex-stack"><vg-presence size="40" state="offline"></vg-presence><p class="ex-label">Offline</p></div>
   </div>
-  <template data-react>
-import { VgPresence } from "@/components/agent-ux/presence";
-
-<VgPresence state={presence.state} label={presence.label} level={micLevel} size={40} />
-  </template>
 </vg-example>
 
 <vg-example id="bench" title="Switch state, move the level" note="Change state twice quickly: the second transition starts from wherever the strokes are. Listening and speaking follow the level; acting shows real progress when the step reports it." width="560">

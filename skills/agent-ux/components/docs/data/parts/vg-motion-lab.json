@@ -88,8 +88,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Method: <code>play()</code>.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Method: <code>play()</code>. Keyboard: the curves and the speeds are native radio groups (Tab to the group, arrow keys to choose); &quot;Reduced motion&quot; is a native checkbox (Space); Play is a button. The two page switches are global: speed overrides the duration tokens on <code>:root</code>, &quot;Reduced motion&quot; sets <code>data-reduce-motion</code> on <code>:root</code>. When the system already asks for reduced motion the checkbox is checked and disabled.</p>"
+    "html": "<p>Keyboard: the curves and the speeds are native radio groups (Tab to the group, arrow keys to choose); &quot;Reduced motion&quot; is a native checkbox (Space); Play is a button. The two page switches are global: speed overrides the duration tokens on <code>:root</code>, &quot;Reduced motion&quot; sets <code>data-reduce-motion</code> on <code>:root</code>. When the system already asks for reduced motion the checkbox is checked and disabled.</p>"
    }
   ]
  },

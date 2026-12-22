@@ -55,6 +55,7 @@ Methods: `run()`, `retry()`. Getters: `view`, `machine`.
 Slots: `loading`, `empty`, `error`, `partial` (a notice shown above the ready content), `ready`, default (shown with ready).
 Fallbacks exist for loading (row skeleton), empty (one line) and error (`<vg-error>` wired to `retry()`).
 Events: `vg-async-state` `{ state, from, data, error }` when the view changes; `vg-async-settled` `{ status, data, error }` each time a request finishes. A `vg-retry` bubbling from inside (a slotted `<vg-error>`) calls `retry()`.
+
 Accessibility: `aria-busy` on the host; "Loading…", "Loaded 12 orders", "No orders", "Couldn't load orders" spoken politely; if focus was inside content that went away, it moves to the error heading (error) or to the region, never to `<body>`.
 
 ## `<vg-skeleton>`
@@ -91,6 +92,7 @@ puts a lock before the heading. Slotting your own `art` shows a drawing in any v
 
 Slots: default (message), `art` (your own 56px line SVG), `actions`.
 Events: `vg-action`, `vg-secondary`, `vg-clear-filters` `{ filters }`, `vg-remove-filter` `{ filter }`.
+
 Keyboard: every filter's remove control and every action is a button.
 
 ## `<vg-error>`
@@ -115,6 +117,7 @@ Keyboard: every filter's remove control and every action is a button.
 
 Slots: default (message), `actions`. Method: `focus()` moves focus to the heading.
 Events: `vg-retry` `{ attempt, manual }` (button or countdown), `vg-alt` (cancelable).
+
 Accessibility: the countdown sits outside the alert so it is not re-announced each second; the heading is prefixed "Error:" for screen readers; icon + colour + text.
 
 ## `toast()`, `undoable()`, `<vg-toaster>`
@@ -148,7 +151,9 @@ the `<vg-toaster>` or on `:root` when a sticky bar or a button group lives in th
 `toast({ placement })` sets the placement only when that call creates the toaster.
 
 Behaviour: 3 visible, the rest queue (their timers start when they appear); timers pause on hover, on focus inside, and while the tab is hidden.
+
 Keyboard: `F6` to the newest toast and back; `Tab` between its buttons; `Escape` dismisses the focused toast and returns focus. Touch: swipe sideways.
+
 Accessibility: `role="region"` "Notifications"; each toast is announced politely through the shared live region ("Undo available: press F6"); a toast never takes focus.
 
 ## `<vg-progress>`
@@ -202,6 +207,7 @@ Colour: a destructive confirm is a costly action, so the edge, the "can't be und
 (`color-mix`), the same rule in light, dark and under `data-theme`; override it with `--vg-scrim`.
 
 Methods: `show()`, `close()`. Slot: default (extra detail). Events: `vg-confirm` `{ typed }` (cancelable: `preventDefault()` keeps it open), `vg-cancel`.
+
 Keyboard: opens with focus on the name field, or on the safe button; `Escape` cancels; `Enter` in the name field confirms; focus returns to the opener. Opened in the markup at page load it does not take focus.
 
 ## `<vg-inline-edit>`
@@ -218,6 +224,7 @@ Keyboard: opens with focus on the name field, or on the safe button; `Escape` ca
 
 Without `save`: listen to `vg-save` `{ value, previous }` and call `resolve()` or `reject(message)`. Getter: `draft`.
 Events: `vg-save`, `vg-saved` `{ value, previous }`, `vg-save-failed` `{ value, error }`, `vg-discard` `{ value }`.
+
 Keyboard: the value is a button (Enter or Space edits); `Enter` saves, `Escape` cancels. On failure the field reopens with the typed text; focus goes back to it only if it was still in the component.
 
 ## `<vg-state-switcher>` (development aid)
@@ -231,4 +238,5 @@ Keyboard: the value is a button (Enter or Space edits); `Enter` saves, `Escape` 
 
 Sets `state` on the target for loading, empty, error, partial and ready; clears it for `live`, `long`, `slow`.
 Event: `vg-force-state` `{ state, target }` on user choice: the host handles `long` (swap in worst-case data) and `slow` (delay the request).
+
 Keyboard: a radio group: one tab stop, arrows move and select, Home and End jump.

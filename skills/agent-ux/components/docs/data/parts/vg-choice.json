@@ -78,7 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "radio checkbox select options poll pick",
+ "k": "radio checkbox select options poll pick form input",
  "registry": "agent-ux-choice",
  "file": "genui/choice.js",
  "module": "genui/index.js",
@@ -165,7 +165,12 @@
    {
     "kind": "prose",
     "topic": "notes",
-    "html": "<p>Event: <code>vg-choice-change { name, value }</code>. Methods: <code>validate()</code> -&gt; boolean, <code>focusFirst()</code>; getters <code>selected</code>, <code>selectedLabels</code>. Keyboard: native radio group (arrows move and select) or checkboxes (Space).</p>"
+    "html": "<p>Event: <code>vg-choice-change { name, value }</code>. Methods: <code>validate()</code> -&gt; boolean, <code>focusFirst()</code>; getters <code>selected</code>, <code>selectedLabels</code>.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: native radio group (arrows move and select) or checkboxes (Space).</p>"
    }
   ]
  },

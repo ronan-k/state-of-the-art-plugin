@@ -1,7 +1,7 @@
 // Part page: c.html?c=vg-plan[&ex=waiting&brand=bonk&theme=dark&vp=phone&view=html]
 // One template for every part, driven by docs/data/parts/<tag>.json.
 import { mountShell, loadPart, liveFrame, fitCard, pageTheme, codeBlock, copyText, registryLine, registryNote, plural, reveal, esc, $, $$ } from './lib.js';
-import { htmlSnippet, reactCode, jsxWithProps, brief, tableRows, sentence, isRich } from './code.js';
+import { htmlSnippet, standalonePage, readTree, reactFile, reactStart, brief, tableRows, sentence, isRich } from './code.js';
 import { playground } from './playground.js';
 
 const params = new URLSearchParams(location.search);
@@ -14,7 +14,10 @@ const ICON = {
   tablet: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="3" y="1.500" width="10" height="13" rx="1.500"/><path d="M7.200 12.200h1.600"/></svg>',
   phone: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="4.500" y="1.500" width="7" height="13" rx="1.600"/><path d="M7.300 12.300h1.400"/></svg>',
   replay: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8a5.500 5.500 0 1 0 1.700-4"/><path d="M2.300 2.300v2.900h2.900"/></svg>',
+  open: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 2.500h4v4M13.500 2.500l-6 6M11.500 9.500v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg>',
 };
+/** Where this site serves the kit: the page of "Open alone" has no folder beside it, so it loads the kit from here. */
+const SERVED = new URL('..', import.meta.url).href.replace(/\/$/, '');
 const VIEWPORTS = { desktop: { w: 0, label: 'Desktop' }, tablet: { w: 768, label: 'Tablet' }, phone: { w: 390, label: 'Phone' } };
 
 
@@ -101,10 +104,10 @@ function bench() {
       <div class="c-seg" role="group" aria-label="View">
         <button type="button" data-view="preview">Preview</button><button type="button" data-view="html">HTML</button><button type="button" data-view="react">React</button>
       </div>
-      <div class="c-pv" data-preview-only>
+      <div class="c-pv">
         <i class="c-sep" aria-hidden="true"></i>
         <div class="c-brandset">
-          <div class="c-brands" role="radiogroup" aria-label="Brand worn by the preview">
+          <div class="c-brands" role="radiogroup" aria-label="Brand worn by the preview and the code">
             ${brands.map((b) => `<button type="button" role="radio" data-brand="${b.id === index.kit.defaultBrand ? '' : b.id}" data-name="${esc(b.name)}" aria-label="${esc(b.name)}" style="--a:${b.swatches[0] || '#fff'};--b:${b.swatches[1] || '#000'}"><i></i></button>`).join('')}
           </div>
           <span class="c-brand-name" aria-hidden="true"></span>
@@ -112,7 +115,8 @@ function bench() {
         <i class="c-sep" aria-hidden="true"></i>
         <div class="c-seg" role="group" aria-label="Preview theme"><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button></div>
         <i class="c-sep" aria-hidden="true"></i>
-        <button class="c-btn" type="button" data-replay>${ICON.replay}Replay</button>
+        <button class="c-btn" type="button" data-replay data-preview-only aria-label="Replay" title="Replay">${ICON.replay}<span>Replay</span></button>
+        <button class="c-btn" type="button" data-alone title="The HTML you would copy, running on a page of its own (new tab)">Open alone${ICON.open}</button>
       </div>
       <div class="c-optwrap" data-preview-only>
         <button class="c-btn c-opt" type="button" data-options aria-expanded="false" aria-controls="c-more">Options</button>
@@ -150,6 +154,10 @@ function bench() {
     title: `${part.name}, live preview`,
     onSize: (h) => { drawn = h; fitFrame(); },
     onReady: () => {
+      fitFrame();
+      frame.el.contentDocument?.addEventListener('click', () => setTimeout(makeRoom, 60));
+      setTimeout(makeRoom, 400); // an example that opens its popup by itself
+      if (ranFor !== state.ex) readExample(state.ex);
       if (!play) return;
       // First run of this example: ask what its props hold. After a reload (brand, theme, replay): put the reader's changes back.
       if (loadedFor !== state.ex) frame.send({ type: 'vg-props-read', n: state.ex });
@@ -158,11 +166,9 @@ function bench() {
     onProps: ({ values, count, n }) => {
       if (n !== state.ex || loadedFor === n) return;
       loadedFor = n;
-      held = values;
       play.load(values, count);
       paintReset();
       fitFrame();
-      if (state.view === 'react') code();
     },
     onError: (text) => { err.hidden = false; err.textContent = text; },
   });
@@ -171,7 +177,8 @@ function bench() {
   /* Props: what the reader changes goes to the running part and into the code, so what is copied is what is seen. */
   let drawn = 0; // the example's own height
   let loadedFor = ''; // the example whose props the panel shows
-  let held = null; // what they hold there: { name: { value } }
+  let ranFor = ''; // the example whose running elements are read, for the React file
+  let ran = null; // { tree, now, partOf }
   const work = $('.c-work', el);
   const panel = $('.c-play', el);
   const resetBtn = $('[data-play-reset]', el);
@@ -180,6 +187,28 @@ function bench() {
     onEdit: (name, value) => { err.hidden = true; frame.send({ type: 'vg-props-set', props: [[name, value]] }); paintReset(); if (state.view !== 'preview') code(); },
     onReset: () => { paintReset(); err.hidden = true; frame.replay(); if (state.view !== 'preview') code(); },
   });
+  /** What the example holds once it has run: its elements and their data, before the reader touches anything. */
+  async function readExample(id) {
+    ranFor = id;
+    ran = null;
+    const kit = (n) => index.parts[n.localName];
+    // The example's scripts run right after the frame says it is ready, and some parts appear a moment later.
+    for (let i = 0; i < 12; i++) {
+      await new Promise((r) => setTimeout(r, i ? 80 : 150));
+      if (frame.el.contentDocument?.querySelector(`${part.tag}:defined`)) break;
+    }
+    const doc = frame.el.contentDocument;
+    const root = doc?.querySelector('.fr-screen') || doc?.getElementById('stage');
+    if (!root || ranFor !== id) return;
+    const now = Date.now();
+    const data = { [part.tag]: part };
+    const tags = [...new Set([...root.querySelectorAll('*')].filter(kit).map((n) => n.localName))].filter((t) => t !== part.tag);
+    (await Promise.all(tags.map((t) => loadPart(t)))).forEach((p, i) => { if (p) data[tags[i]] = p; });
+    if (ranFor !== id) return;
+    const partOf = (t) => (Object.hasOwn(data, t) ? data[t] : null);
+    ran = { tree: readTree(root.childNodes, partOf), now, partOf };
+    if (state.view === 'react') code();
+  }
   const paintReset = () => resetBtn.setAttribute('aria-disabled', String(!Object.keys(play.edits).length));
   // Wide, the panel stands beside the preview and is open; narrower, or at tablet width, it is a row under it that opens.
   const wide = matchMedia('(min-width: 1180px)');
@@ -192,14 +221,37 @@ function bench() {
     fitFrame();
   }
   wide.addEventListener('change', () => { open = wide.matches && safeGet('l-props') !== 'closed'; placePanel(); });
-  /** The frame is as tall as its example; beside the panel, at least as tall as a readable part of the panel. */
+  /** The frame is as tall as its example; beside the panel, at least as tall as a readable part of the panel. An example shorter than that stands in the middle. */
   function fitFrame() {
     const side = work.hasAttribute('data-side');
     const room = side ? Math.min(440, Math.max(200, $('.c-play-list', el).offsetHeight + 90)) : 0;
     work.style.minHeight = room ? `${room}px` : '';
     if (!drawn) return;
     const floor = side && state.vp === 'desktop' ? room : 120;
-    frame.el.style.height = Math.max(floor, Math.min(drawn, 1100)) + 'px';
+    const height = Math.max(floor, Math.min(drawn, 1100));
+    frame.el.style.height = height + 'px';
+    const stand = frame.el.contentDocument?.getElementById('stage');
+    // A margin, so the frame's own measure of the example does not change. Examples that fill their page (flush, center) place themselves.
+    if (stand) stand.style.marginTop = height - drawn > 16 && !/flush|center/.test(stand.dataset.stage || '') ? `${Math.floor((height - drawn) / 2)}px` : '';
+    makeRoom();
+  }
+  /** A popup that opens under a short example (details, a menu) needs the space below it: move the example up by what would be cut. */
+  function makeRoom() {
+    const doc = frame.el.contentDocument;
+    const stand = doc?.getElementById('stage');
+    const up = parseFloat(stand?.style.marginTop) || 0;
+    const cut = up ? doc.documentElement.scrollHeight - doc.documentElement.clientHeight : 0;
+    if (cut > 0) stand.style.marginTop = `${Math.max(0, up - cut - 12)}px`;
+  }
+
+  /** The HTML of the example as the reader would paste it: the brand and theme on show, the changed props. */
+  const html = (folder = index.kit.folder) => htmlSnippet(part, example(), play && loadedFor === state.ex ? play.edits : {}, { folder, wear: wear(), now: ran?.now });
+  const wear = () => ({ brand: state.brand, theme: theme(), defaultBrand: index.kit.defaultBrand });
+  function openAlone() {
+    const page = standalonePage(html(SERVED), { title: `${part.name}: ${example().title}`, flush: example().stage === 'flush' });
+    const url = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
+    window.open(url, '_blank', 'noopener');
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   }
 
   /** The code of the example, with the changed props written in. */
@@ -212,16 +264,21 @@ function bench() {
     pane.dataset.of = `${state.view} ${state.ex}`;
     const notes = [];
     let text;
-    if (state.view === 'html') text = htmlSnippet(part, ex, edits);
-    else if (ex.react) text = jsxWithProps(part, ex.react, edits);
-    else {
-      const plain = held && loadedFor === state.ex ? Object.fromEntries(Object.entries(held).filter(([, v]) => !v.opaque).map(([k, v]) => [k, v.value])) : null;
-      text = jsxWithProps(part, reactCode(part, plain), edits);
-      notes.push('Generated from the props this example holds: objects and lists are named, pass your own.');
+    if (state.view === 'html') {
+      text = html();
+      notes.push(`Paste it in a page that has the kit beside it, in <code>${esc(index.kit.folder)}/</code>.`);
+      if (ex.stage === 'phone' && part.tag !== 'vg-phone') notes.push('The preview draws a phone around it; this is the screen.');
+      notes.push('Amounts and dates follow the page’s language (here <code>data-vg-locale="fr-FR"</code> on <code>&lt;html&gt;</code>).');
+    } else if (ran && ranFor === state.ex) {
+      text = reactFile(part, ex, ran.tree, { partOf: ran.partOf, edits, wear: wear(), now: ran.now });
+      notes.push('A complete file: the data is what this example holds, the handlers are yours to fill in.');
+    } else {
+      pane.replaceChildren(Object.assign(document.createElement('p'), { textContent: 'Reading the data of the running example…' }));
+      return;
     }
     if (changed) notes.push(`${plural(changed, 'prop')} changed in the panel, written in below.`);
     pane.replaceChildren();
-    if (notes.length) { const p = document.createElement('p'); p.textContent = notes.join(' '); pane.append(p); }
+    if (notes.length) { const p = document.createElement('p'); p.innerHTML = notes.join(' '); pane.append(p); }
     const block = codeBlock(text);
     pane.append(block);
     edgeFade(block, state.view === 'html' ? 'HTML code' : 'React code');
@@ -233,7 +290,7 @@ function bench() {
     for (const b of $$('[data-ex]', el)) { b.setAttribute('aria-selected', String(b.dataset.ex === state.ex)); b.tabIndex = b.dataset.ex === state.ex ? 0 : -1; }
     for (const b of $$('[data-view]', el)) b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
     for (const b of $$('[data-brand]', el)) { const on = b.dataset.brand === state.brand; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; if (on) $('.c-brand-name', el).textContent = b.dataset.name; }
-    // Brand, theme, width, motion and replay only act on the preview: out of the way while code is shown.
+    // Width, motion and replay only act on the preview: out of the way while code is shown. Brand and theme are in the code too.
     for (const g of $$('[data-preview-only]', el)) g.hidden = state.view !== 'preview';
     if (state.view !== 'preview') setMenu(false);
     stage.dataset.vp = state.vp;
@@ -304,6 +361,7 @@ function bench() {
     else if (b.dataset.vp) { state.vp = b.dataset.vp; paint(); }
     else if ('rm' in b.dataset) { state.rm = !state.rm; paint({ reload: true }); }
     else if ('replay' in b.dataset) { err.hidden = true; frame.replay(); }
+    else if ('alone' in b.dataset) openAlone();
     else if ('play' in b.dataset) { open = !open; if (wide.matches) { try { localStorage.setItem('l-props', open ? 'open' : 'closed'); } catch {} } placePanel(); }
     else if ('playReset' in b.dataset) { if (b.getAttribute('aria-disabled') !== 'true') play.reset(); }
   });
@@ -388,13 +446,13 @@ function install() {
   a.append(registryLine(index, i.item));
   const p = document.createElement('p');
   p.className = 'c-small';
-  p.innerHTML = `Adds <code>${esc(i.target)}</code> and the kit files it needs. ${registryNote(index)}`;
-  a.append(p, codeBlock(part.examples.find((e) => e.react)?.react || reactCode(part)));
+  p.innerHTML = `Adds <code>${esc(i.target)}</code> and the kit files it needs. The React tab of the preview has a full file with data. ${registryNote(index)}`;
+  a.append(p, codeBlock(reactStart(part)));
   b.innerHTML = `<h3>Plain files <small>${plural(part.files.length + 1, 'file')}</small></h3>`;
-  b.append(codeBlock(`<link rel="stylesheet" href="tokens/tokens.css">\n<script type="module" src="${part.file}"></script>\n\n<${part.tag}></${part.tag}>`));
+  b.append(codeBlock(`<link rel="stylesheet" href="${index.kit.folder}/tokens/tokens.css">\n<script type="module" src="${index.kit.folder}/${part.file}"></script>\n\n<${part.tag}></${part.tag}>`));
   const ul = document.createElement('ul');
   ul.className = 'c-files';
-  ul.innerHTML = [...part.files, 'tokens/tokens.css'].map((f) => `<li><a href="../${esc(f)}" target="_blank" rel="noopener">${esc(f)}</a></li>`).join('');
+  ul.innerHTML = [...part.files, 'tokens/tokens.css'].map((f) => `<li><a href="../${esc(f)}" target="_blank" rel="noopener">${esc(`${index.kit.folder}/${f}`)}</a></li>`).join('');
   b.append(ul);
 }
 

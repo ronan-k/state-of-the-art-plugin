@@ -10,27 +10,6 @@
       { id: 'a4', at: now - 26 * 60 * MIN, text: 'Moved your delivery to Tuesday', icon: 'calendar', href: '#receipt-a4', status: 'undone' },
     ];
   </script>
-  <template data-react>
-import { VgDidForYou } from "@/components/agent-ux/did-for-you";
-
-<VgDidForYou
-  items={actions.map((a) => ({
-    id: a.id,
-    at: a.createdAt,
-    text: a.sentence,
-    amount: a.amount,
-    href: `/account/receipts/${a.id}`,
-    undoUntil: a.undoUntil,
-    noUndoReason: a.noUndoReason,
-    status: a.undone ? "undone" : "done",
-  }))}
-  onUndo={async (e) => {
-    e.preventDefault();
-    await api.actions.undo(e.detail.id);
-    refresh();
-  }}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="interactive" title="Undo a line" note="The bare part. vg-undo is cancelable: the host undoes the action on its server, and the row is struck through only if the event was not prevented." width="390">

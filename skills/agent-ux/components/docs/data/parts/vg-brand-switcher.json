@@ -54,7 +54,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "theme skin colours picker dark",
+ "k": "theme skin colours picker dark brand light",
  "registry": "agent-ux-brand-switcher",
  "file": "themes/brand-switcher.js",
  "module": "themes/brand-switcher.js",

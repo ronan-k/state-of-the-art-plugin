@@ -19,17 +19,6 @@
     const wait = document.getElementById('wt');
     setInterval(() => wait.play(), 7000);
   </script>
-  <template data-react>
-import { VgWaiting } from "@/components/agent-ux/waiting";
-
-<VgWaiting
-  heading="Working out your refund"
-  lede="Your desk lamp arrived cracked. Here is what your assistant is checking."
-  steps={run.steps.map((s) => ({ label: s.customerLabel, detail: s.result }))}
-  active={run.steps.findIndex((s) => s.status !== "done")}
-  note="No money moves until you approve the amount."
-/>
-  </template>
 </vg-example>
 
 <vg-example id="done" title="All done" note="With active equal to the number of steps, every step is ticked and the mark rests. The note stays: it is still true." stage="phone">

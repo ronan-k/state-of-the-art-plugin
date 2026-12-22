@@ -18,17 +18,23 @@
     if (worn) document.querySelector('vg-app-bar').brand = worn;
   </script>
   <template data-react>
+"use client";
 import { ClientRefundScreen } from "@/components/agent-ux/client-refund-screen";
+import "@/components/agent-ux/kit/themes/scoped.css"; // the brands: registry item agent-ux-themes
 
-<ClientRefundScreen
-  brand="bonk"
-  stage="asking"
-  amount={8}
-  currency="EUR"
-  method="Your Visa ending 4410"
-  onApprove={() => api.refunds.approve(order.id)}
-  onDecline={() => api.refunds.decline(order.id)}
-  onUndo={() => api.refunds.undo(order.id)}
-/>
+export default function PermissionExample() {
+  return (
+    <ClientRefundScreen
+      brand="bonk"
+      stage="asking"
+      amount={8}
+      currency="EUR"
+      method="Your Visa ending 4410"
+      onApprove={() => { /* your code: send the refund */ }}
+      onDecline={() => { /* your code */ }}
+      onUndo={() => { /* your code: cancel the refund */ }}
+    />
+  );
+}
   </template>
 </vg-example>

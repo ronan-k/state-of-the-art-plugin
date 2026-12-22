@@ -91,8 +91,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Property <code>items</code>: the children that are really members (excludes those playing their exit). CSS: the host is a one-column grid with <code>gap: var(--vg-presence-gap, var(--vg-s-4))</code> and <code>position: relative</code>; restyle it from outside.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Property <code>items</code>: the children that are really members (excludes those playing their exit). CSS: the host is a one-column grid with <code>gap: var(--vg-presence-gap, var(--vg-s-4))</code> and <code>position: relative</code>; restyle it from outside. Accessibility: a leaving child is <code>inert</code> and <code>aria-hidden</code> at once. The component sets no role: add <code>role=&quot;list&quot;</code> and <code>role=&quot;listitem&quot;</code> yourself when it is a list. If focus was inside a removed child, move it before removing (the browser drops it otherwise, as with any removal). Notes: a leaving child is put back out of flow (absolute, at its last position) for <code>--vg-dur-1</code>, then removed; its inline style is restored. The list's own height changes at once, so what follows the list moves without a transition (layout is not animated). Re-adding a child during its exit makes it a member again.</p>"
+    "html": "<p>Accessibility: a leaving child is <code>inert</code> and <code>aria-hidden</code> at once. The component sets no role: add <code>role=&quot;list&quot;</code> and <code>role=&quot;listitem&quot;</code> yourself when it is a list. If focus was inside a removed child, move it before removing (the browser drops it otherwise, as with any removal). Notes: a leaving child is put back out of flow (absolute, at its last position) for <code>--vg-dur-1</code>, then removed; its inline style is restored. The list's own height changes at once, so what follows the list moves without a transition (layout is not animated). Re-adding a child during its exit makes it a member again.</p>"
    }
   ]
  },

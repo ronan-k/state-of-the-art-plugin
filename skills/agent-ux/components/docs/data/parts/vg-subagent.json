@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "delegate worker child task",
+ "k": "delegate worker child task progress multi-agent",
  "registry": "agent-ux-subagent",
  "file": "agent/subagent.js",
  "module": "agent/index.js",

@@ -53,7 +53,7 @@
   "stage": "pad",
   "zoom": 1.6
  },
- "k": "header navigation back title toolbar navbar",
+ "k": "header navigation back title toolbar navbar mobile phone app brand",
  "registry": "agent-ux-app-bar",
  "file": "client/app-bar.js",
  "module": "client/index.js",

@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "prompts chips quick replies starters follow-up",
+ "k": "prompts chips quick replies starters follow-up chat message button",
  "registry": "agent-ux-suggestions",
  "file": "chat/suggestions.js",
  "module": "chat/index.js",

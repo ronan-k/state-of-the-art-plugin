@@ -78,7 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "generative ui render schema json dynamic",
+ "k": "generative ui render schema json dynamic error failed",
  "registry": "agent-ux-surface",
  "file": "genui/surface.js",
  "module": "genui/index.js",

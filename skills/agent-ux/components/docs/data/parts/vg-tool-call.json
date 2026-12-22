@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "function api arguments json result mcp",
+ "k": "function api arguments json result mcp error failed failure",
  "registry": "agent-ux-tool-call",
  "file": "agent/tool-call.js",
  "module": "agent/index.js",

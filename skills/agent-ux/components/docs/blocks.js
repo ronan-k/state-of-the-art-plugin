@@ -1,7 +1,8 @@
 // Blocks: whole screens composed from parts. Each block is a file in docs/blocks/ (same format as an example),
 // built into docs/data/blocks/<id>.json and run by the preview frame: frame.html?block=<id>.
 import { mountShell, loadBlock, liveFrame, reveal, esc, $ } from './lib.js';
-import { bench, pasteable } from './bench.js';
+import { bench } from './bench.js';
+import { blockSnippet } from './code.js';
 
 const index = await mountShell('blocks');
 
@@ -30,10 +31,11 @@ async function itemOf(id, { brand = '', theme = '' } = {}) {
   const ex = data.examples[0];
   const phone = ex.stage === 'phone';
   return {
-    id, block: true, ex: ex.id, title: ex.title, note: ex.note, stage: ex.stage, height: ex.height, brand, theme, parts: data.parts, react: ex.react,
-    html: (s) => pasteable(ex, phone
-      ? { phone: { brand: s.brand || index.kit.defaultBrand, theme: s.theme || theme, label: `${brandName(s.brand || index.kit.defaultBrand)} app: ${ex.title.toLowerCase()}` } }
-      : { extra: s.brand ? [`<link rel="stylesheet" href="themes/${s.brand}.css">  <!-- and data-brand="${s.brand}" on <html> -->`] : [] }),
+    id, block: true, ex: ex.id, title: ex.title, note: ex.note, stage: ex.stage, height: ex.height, brand, theme, parts: data.parts, react: ex.react && ((s) => ex.react.replace(/ brand="[a-z]+"/, ` brand="${s.brand || index.kit.defaultBrand}"`)),
+    html: (s) => blockSnippet(ex, {
+      folder: index.kit.folder, defaultBrand: index.kit.defaultBrand, brand: s.brand, theme: s.theme,
+      label: phone ? `${brandName(s.brand || index.kit.defaultBrand)} app: ${ex.title.toLowerCase()}` : '',
+    }),
   };
 }
 

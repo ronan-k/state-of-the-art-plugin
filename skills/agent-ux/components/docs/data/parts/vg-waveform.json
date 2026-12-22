@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "audio voice sound microphone level visualizer",
+ "k": "audio voice sound microphone level visualizer speech speak mic chart graph",
  "registry": "agent-ux-waveform",
  "file": "presence/waveform.js",
  "module": "presence/index.js",

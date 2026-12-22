@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "test quality score benchmark regression",
+ "k": "test quality score benchmark regression table data chart graph",
  "registry": "agent-ux-eval-scorecard",
  "file": "observe/eval-scorecard.js",
  "module": "observe/index.js",

@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<vg-case-tracker id=\"ct\"\n  heading=\"Your replacement lamp\"\n  eta=\"Tuesday 22 December\"\n  eta-label=\"Carrier estimate\"\n  reference=\"Order #4821 · desk lamp, brass\"\n  current=\"2\"\n  note=\"Not there by Wednesday? Your assistant will ask you before it orders another one.\"></vg-case-tracker>\n<script type=\"module\">\n  const tracker = document.getElementById('ct');\n  tracker.stations = [\n    { label: 'Replacement approved', detail: 'You said yes', at: '14:02' },\n    { label: 'Packed at the warehouse', at: '17:45' },\n    { label: 'With the carrier', detail: 'Scanned in Lyon' },\n    { label: 'Out for delivery' },\n    { label: 'Delivered' },\n  ];\n  tracker.latest = { text: 'The carrier scanned your parcel in Lyon. Keep the cracked lamp: no return needed.', by: 'Your assistant', at: '08:15' };\n</script>",
    "code": "<vg-case-tracker id=\"ct\"\n  heading=\"Your replacement lamp\"\n  eta=\"Tuesday 22 December\"\n  eta-label=\"Carrier estimate\"\n  reference=\"Order #4821 · desk lamp, brass\"\n  current=\"2\"\n  note=\"Not there by Wednesday? Your assistant will ask you before it orders another one.\"></vg-case-tracker>\n<script type=\"module\">\n  const tracker = document.getElementById('ct');\n  tracker.stations = [\n    { label: 'Replacement approved', detail: 'You said yes', at: '14:02' },\n    { label: 'Packed at the warehouse', at: '17:45' },\n    { label: 'With the carrier', detail: 'Scanned in Lyon' },\n    { label: 'Out for delivery' },\n    { label: 'Delivered' },\n  ];\n  tracker.latest = { text: 'The carrier scanned your parcel in Lyon. Keep the cracked lamp: no return needed.', by: 'Your assistant', at: '08:15' };\n</script>",
-   "react": "import { VgCaseTracker } from \"@/components/agent-ux/case-tracker\";\n\n<VgCaseTracker\n  heading=\"Your replacement lamp\"\n  eta={formatDay(shipment.eta)}\n  etaLabel=\"Carrier estimate\"\n  reference={`Order ${order.number} · ${order.item}`}\n  stations={shipment.stations}\n  current={shipment.stations.findIndex((s) => !s.done)}\n  latest={{ text: shipment.lastScan.text, by: \"Your assistant\", at: shipment.lastScan.time }}\n/>"
+   "react": ""
   },
   {
    "id": "done",
@@ -53,7 +53,7 @@
   "stage": "phone",
   "top": 62
  },
- "k": "order delivery shipping parcel status progress",
+ "k": "order delivery shipping parcel status progress refund mobile phone app customer",
  "registry": "agent-ux-case-tracker",
  "file": "client/case-tracker.js",
  "module": "client/index.js",

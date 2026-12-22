@@ -30,18 +30,6 @@
     });
     document.getElementById('plan-reset').addEventListener('click', reset);
   </script>
-  <template data-react>
-import { VgPlan } from "@/components/agent-ux/plan";
-
-<VgPlan
-  plan={plan}
-  runLabel="Run the refund"
-  onDecide={(e) => {
-    if (e.detail.decision === "go") startRun(e.detail.plan);
-    if (e.detail.decision === "manual") assignToMe(e.detail.plan.id);
-  }}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="editing" title="Editing the plan" note="Each step has its own labelled fields and Move up, Move down, Remove buttons. Saving sends the corrected plan and the card waits again for a decision.">

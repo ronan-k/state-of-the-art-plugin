@@ -110,8 +110,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Methods: <code>toggle(force?)</code>; property <code>controllers</code> (the buttons that name it).</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Methods: <code>toggle(force?)</code>; property <code>controllers</code> (the buttons that name it). Keyboard: none of its own. Any <code>&lt;button aria-controls=&quot;id&quot;&gt;</code> in the same document or shadow root toggles it with Enter or Space and gets <code>aria-expanded</code>. Closed content is <code>inert</code> and <code>visibility: hidden</code>: not focusable, not read. Give the element an <code>id</code> (one is generated if missing, but a button needs to know it).</p>"
+    "html": "<p>Keyboard: none of its own. Any <code>&lt;button aria-controls=&quot;id&quot;&gt;</code> in the same document or shadow root toggles it with Enter or Space and gets <code>aria-expanded</code>. Closed content is <code>inert</code> and <code>visibility: hidden</code>: not focusable, not read. Give the element an <code>id</code> (one is generated if missing, but a button needs to know it).</p>"
    }
   ]
  },

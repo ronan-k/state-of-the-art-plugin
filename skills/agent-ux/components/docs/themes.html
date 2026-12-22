@@ -1,114 +1,70 @@
 <!doctype html>
-<html lang="en" data-vg-locale="fr-FR">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Themes · Agent UX components</title>
-<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="../motion/motion.css"><link rel="stylesheet" href="docs.css">
-<script type="module" src="docs.js"></script>
-<script type="module" src="../themes/docs-page.js"></script>
-<style>
-  /* Page furniture only. Tokens, no brand names. */
-  .docs-main { min-width: 0; } /* the token tables scroll in their own box; they must not widen the page on a phone */
-  .th-top { margin: var(--vg-s-7) 0 0; }
-  .th-toc { display: flex; flex-wrap: wrap; gap: var(--vg-s-2) var(--vg-s-3); margin-top: var(--vg-s-6); }
-  .th-toc a { font-size: var(--vg-text-xs); color: var(--vg-fg-2); text-decoration: none; padding: 2px var(--vg-s-4); border: var(--vg-border); border-radius: var(--vg-radius-pill); background: var(--vg-surface); }
-  .th-toc a:hover { color: var(--vg-ink); border-color: var(--vg-ink); }
-  .th-toc a:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }
-  .th-now { margin: var(--vg-s-5) 0 0; font-size: var(--vg-text-sm); color: var(--vg-fg-2); max-width: 70ch; }
-  .th-now b { color: var(--vg-fg); font-weight: 600; }
-  .th-rule { margin: 0 0 var(--vg-s-7); padding: var(--vg-s-5) var(--vg-s-6); border-left: 3px solid var(--vg-ink); background: var(--vg-surface); max-width: 70ch; }
-  .th-rule strong { font-weight: 600; }
-  .docs-main h2 { scroll-margin-top: var(--vg-s-7); }
-  .th-label { font-size: var(--vg-text-xs); color: var(--vg-fg-3); margin: var(--vg-s-6) 0 var(--vg-s-3); }
-  .th-label:first-child { margin-top: 0; }
-  .th-ev { font: var(--vg-text-xs) var(--vg-font-mono); color: var(--vg-fg-2); margin: var(--vg-s-4) 0 0; }
-</style>
-<script>
-  /* No flash of the default brand: the pack and the saved theme are on before the first paint. */
-  (function () { try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-    var b = new URLSearchParams(location.search).get('brand') || localStorage.getItem('vg-brand');
-    if (b && /^[a-z][a-z0-9-]*$/.test(b) && b !== 'base') { document.documentElement.dataset.brand = b;
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../themes/' + b + '.css';
-      l.setAttribute('data-vg-brand', b); l.setAttribute('blocking', 'render'); document.head.appendChild(l); } } catch (e) {} })();
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The eight brands</title>
+<meta name="description" content="Eight brands on one screen of real parts: press one and its colour, type, shape and motion change. See its tokens and contrast, copy its pack, or open it in the builder.">
+<script>try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../themes/scoped.css">
+<link rel="stylesheet" href="lib.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="themes.css">
+<script type="module" src="themes.js"></script>
 </head>
-<body class="vg-page" data-docs>
-<main class="docs-main">
-<header>
-  <p class="docs-kicker">Library</p>
-  <h1>One kit, eight brands</h1>
-  <p class="docs-lede">A brand is a stylesheet of tokens. Pick one and every component on every page of these docs changes colour, type, shape, density and the way it moves. No component knows which brand it is wearing.</p>
-  <div class="th-top">
-    <vg-brand-switcher label="Brand worn by the docs"></vg-brand-switcher>
-    <p class="th-now" id="th-now" aria-live="off"></p>
+<body>
+<main id="main">
+  <header class="bb-hero l-wrap">
+    <div>
+      <nav class="bb-two" aria-label="Brand pages"><a href="themes.html" aria-current="page">The eight</a><a href="brand.html">Make the ninth</a></nav>
+      <h1>Same parts, <span class="num">eight</span> characters.</h1>
+    </div>
+    <p class="p-lede">A brand is one stylesheet of tokens. Press one: the same screen changes colour, type, shape and the way it moves. No part knows which brand it wears.</p>
+  </header>
+
+  <div class="th-show l-wrap">
+    <fieldset class="th-pick" id="th-pick"><legend class="l-sr">Brand worn by the screen</legend></fieldset>
+    <div class="th-now">
+      <div class="th-name"><h2 id="th-name"></h2><p id="th-tag"></p></div>
+      <div class="th-move">
+        <button class="bb-btn th-play" type="button" data-act="play" aria-describedby="th-choreo"></button>
+        <p class="bb-small" id="th-choreo"></p>
+      </div>
+      <div class="bb-seg th-theme" role="group" aria-label="Theme of the screen"><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button></div>
+    </div>
+    <section class="th-stage" id="th-stage" aria-label="Live screen"></section>
+    <section class="th-strip" id="tokens" aria-label="Its tokens"></section>
   </div>
-  <nav class="th-toc" aria-label="On this page">
-    <a href="#wall">Same screen, eight brands</a><a href="#motion">Motion</a><a href="#diff">Token diff</a>
-    <a href="#contrast">Contrast</a><a href="#make">Make your own</a><a href="#switcher">Switcher</a><a href="#how">How it works</a>
-  </nav>
-</header>
 
-<h2 id="wall">Same screen, eight brands</h2>
-<p>One refund case, built from the same components in the same order: agent badge, run track, activity, approval, receipts, budget, a reply form and the tier tags. Only the brand pack differs between the frames.</p>
-<th-wall></th-wall>
+  <section class="th-code l-wrap" id="code">
+    <div class="th-code-side">
+      <h2 id="th-wear"></h2>
+      <div class="bb-seg" role="group" aria-label="Where the brand applies"><button type="button" data-scope="page">Whole page</button><button type="button" data-scope="element">One element</button></div>
+      <p class="bb-small" id="th-scope-note"></p>
+      <div class="th-acts">
+        <button class="bb-btn th-main" type="button" data-act="copy">Copy pack</button>
+        <a class="bb-btn" id="th-build">Open in the builder</a>
+        <a class="bb-btn" id="th-part">See a part wearing it</a>
+      </div>
+    </div>
+    <div id="th-plate"></div>
+  </section>
 
-<h2 id="motion">Motion is part of the brand</h2>
-<p>The same four changes in every brand: content opens, a number counts up, rows arrive and one leaves, a button is pressed and confirms. A brand sets durations, easing, spring, overshoot, stagger, travel and what a press does. Play them together, then again at quarter speed.</p>
-<th-motion></th-motion>
-
-<h2 id="diff">What a brand overrides</h2>
-<p>Each pack against the default tokens, read from the stylesheets on this server with the parser the tests use. A token a pack does not mention keeps the default value.</p>
-<th-diff></th-diff>
-
-<h2 id="contrast">Contrast, checked live</h2>
-<p>Computed in your browser by <code>themes/contrast.js</code> from the same files: text pairs need 4.5:1, control boundaries 3:1, and the three tiers (and the three outcomes) must stay far apart from each other. The test suite fails on the same rules, so a pack cannot ship with text nobody can read.</p>
-<th-contrast></th-contrast>
-
-<h2 id="make">Make your own brand</h2>
-<p>Six choices, written as custom properties on the preview frame and as a pack you can copy. The accent is corrected when it would not read; the motion presets are the ones the brands above use.</p>
-<th-maker></th-maker>
-
-<h2 id="switcher">The switcher</h2>
-<p>A radio group with one tab stop: arrow keys move and select, Home and End jump to the ends. It calls <code>setBrand()</code> and the choice is remembered.</p>
-<vg-specimen name="Brand switcher" note="&lt;vg-brand-switcher&gt;. Full form with what each brand pushes, and the compact form for a toolbar. The two below are the same control as the one at the top of the page: selecting in one moves the others.">
-  <p class="th-label">Compact, for a toolbar</p>
-  <vg-brand-switcher compact label="Brand, compact"></vg-brand-switcher>
-  <p class="th-label">A subset, and the host applies the choice itself (<code>manual</code>)</p>
-  <vg-brand-switcher id="sw-manual" compact manual only='["base","bonk","segfault"]' label="Brand, host applies"></vg-brand-switcher>
-  <p class="th-ev" id="sw-ev" data-nocode>Pick a brand here to see the event; nothing is applied.</p>
-  <script type="module">
-    const sw = document.getElementById('sw-manual');
-    sw.addEventListener('vg-brand-change', (e) => {
-      document.getElementById('sw-ev').textContent = `vg-brand-change ${JSON.stringify({ brand: e.detail.brand, previous: e.detail.previous })}`;
-    });
-  </script>
-</vg-specimen>
-
-<h2 id="how">How it works</h2>
-<p>Custom properties inherit through every shadow root, so one attribute on the root element reaches all of them.</p>
-<p class="th-rule"><strong>Components never branch on the brand.</strong> There is no <code>if (brand === …)</code> and no <code>[data-brand]</code> selector inside a component. A brand that needs something new gets a token with a default that reproduces the default look, and every other brand keeps working.</p>
-<table class="docs-table">
-  <thead><tr><th>Call</th><th>What it does</th></tr></thead>
-  <tbody>
-    <tr><td><code>initBrand()</code></td><td>Wears <code>?brand=</code> if the URL has one, else the stored choice, else the default.</td></tr>
-    <tr><td><code>setBrand(id)</code></td><td>Sets <code>data-brand</code> on the root, links <code>themes/&lt;id&gt;.css</code>, stores the choice, fires <code>vg-brand-change</code> on <code>document</code>.</td></tr>
-    <tr><td><code>getBrand()</code></td><td>The id worn now.</td></tr>
-    <tr><td><code>brands</code></td><td>Name, positioning sentence, fonts, motion personality and logo of each brand.</td></tr>
-    <tr><td><code>checkBrand(tokens)</code></td><td>The contrast report of one mode of one brand (<code>themes/contrast.js</code>).</td></tr>
-  </tbody>
-</table>
+  <section class="p-sec l-wrap" id="compare">
+    <header class="p-head">
+      <span class="p-plate" aria-hidden="true">8</span>
+      <h2>Side by side</h2>
+      <p>What each pack sets, read from its stylesheet. Press a name to put it on the screen.</p>
+    </header>
+    <div class="th-scroll" tabindex="0" role="region" aria-label="The eight brands compared">
+      <table class="th-table">
+        <thead><tr><th scope="col">Brand</th><th scope="col">Headings, text</th><th scope="col">Corner</th><th scope="col">Line</th><th scope="col">Shadow</th><th scope="col">Durations</th><th scope="col">Overshoot</th><th scope="col">When pressed</th><th scope="col">Scene</th><th scope="col">Lowest text contrast</th></tr></thead>
+        <tbody id="th-rows"></tbody>
+      </table>
+    </div>
+    <p class="th-end"><a class="bb-btn th-main" href="brand.html">Make the ninth</a> <span class="bb-small">To let people switch, use <a href="c.html?c=vg-brand-switcher">the brand switcher</a>.</span></p>
+  </section>
 </main>
-<script type="module">
-  import { brandInfo, getBrand } from '../themes/brand.js';
-  const now = document.getElementById('th-now');
-  const paint = () => {
-    const b = brandInfo(getBrand());
-    now.innerHTML = '';
-    const name = document.createElement('b');
-    name.textContent = b.name;
-    now.append(name, `: ${b.tagline}`);
-  };
-  document.addEventListener('vg-brand-change', paint);
-  paint();
-</script>
-</body></html>
+</body>
+</html>

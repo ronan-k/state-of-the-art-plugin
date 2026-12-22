@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "pending messages waiting backlog send",
+ "k": "pending messages waiting backlog send wait chat message",
  "registry": "agent-ux-queue",
  "file": "agent/queue.js",
  "module": "agent/index.js",

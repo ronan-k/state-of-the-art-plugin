@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "proof sources facts reasoning why citations",
+ "k": "proof sources facts reasoning why citations unsure uncertain",
  "registry": "agent-ux-evidence",
  "file": "agent/evidence.js",
  "module": "agent/index.js",

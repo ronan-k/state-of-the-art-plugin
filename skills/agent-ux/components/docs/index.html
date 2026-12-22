@@ -59,6 +59,8 @@
   .h-filter-in { display: flex; align-items: center; gap: 16px; min-height: 54px; }
   .h-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 9px 0; margin-right: auto; }
   .h-chips button { flex: none; height: 32px; padding: 0 12px; border: 1px solid var(--l-rule-strong); border-radius: 999px; background: transparent; font-size: 14px; font-weight: 550; color: var(--l-fg-2); cursor: pointer; white-space: nowrap; }
+  /* The numbers are on the library heads already; here they count the matches while a filter is typed. */
+  .h-chips:not([data-counts]) button:not([data-lib="flagships"]) span { display: none; }
   .h-chips button span { margin-left: 6px; font: 11.5px var(--l-mono); color: var(--l-fg-3); }
   .h-chips button:hover { border-color: var(--l-fg); color: var(--l-fg); }
   .h-chips button[aria-pressed="true"] { background: var(--l-fg); border-color: var(--l-fg); color: var(--l-page); }
@@ -67,8 +69,13 @@
   .h-chips[data-more="end"] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
   .h-chips[data-more="start"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
   .h-chips[data-more="both"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px calc(100% - 36px), transparent); }
+  /* The menu is the browser's own, laid invisible over a button that looks like the others */
+  .h-jump { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 11px; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); font-size: 14px; font-weight: 550; color: var(--l-fg-2); white-space: nowrap; }
+  .h-jump:hover { border-color: var(--l-fg); color: var(--l-fg); }
+  .h-jump:has(:focus-visible) { outline: 2px solid var(--l-signal); outline-offset: 2px; }
+  .h-jump select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; color: CanvasText; background: Canvas; }
   .h-qbox { flex: none; display: flex; }
-  .h-q { flex: none; width: 220px; height: 34px; padding: 0 12px; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); font-size: 14px; }
+  .h-q { flex: none; width: 184px; height: 34px; padding: 0 12px; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); font-size: 14px; }
   .h-q::placeholder { color: var(--l-fg-3); }
   .h-qbtn { display: none; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); color: var(--l-fg-2); cursor: pointer; }
   .h-qbtn[aria-pressed="true"], .h-qbtn[data-on] { border-color: var(--l-fg); color: var(--l-fg); }
@@ -78,11 +85,23 @@
   .h-lib-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 18px; align-items: end; margin-bottom: 22px; }
   .h-plate { grid-row: 1 / span 2; align-self: start; display: grid; place-items: center; width: 58px; height: 58px; background: var(--l-fg); color: var(--l-page); font: 600 19px var(--l-mono); letter-spacing: 0.02em; border-radius: 4px; }
   .h-lib-head h2 { margin: 0; font: 800 clamp(34px, 3.6vw, 52px) / 0.95 var(--l-head); letter-spacing: -0.035em; }
+  .h-lib-head h2:focus { outline: none; }
   .h-lib-head p { grid-column: 2; margin: 0; max-width: 46em; color: var(--l-fg-2); }
   .h-lib-head .l-label { grid-column: 3; grid-row: 1; align-self: end; padding-bottom: 6px; }
   .h-lib:first-child { padding-top: clamp(28px, 3vw, 40px); }
   .h-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 20px; }
   @media (max-width: 960px) { .h-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+
+  /* Flagships only: one shelf of equal cards, two across, without the frames of their libraries */
+  .h-first { display: none; }
+  #gallery[data-flagships] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-top: clamp(28px, 3vw, 40px); }
+  #gallery[data-flagships] :is(.h-lib, .h-grid) { display: contents; }
+  #gallery[data-flagships] :is(.h-lib-head, .h-tail) { display: none; }
+  #gallery[data-flagships] .h-flag { grid-column: auto; }
+  #gallery[data-flagships] .h-stage { height: 340px; }
+  #gallery[data-flagships]:not([data-filtering]) .h-first { display: block; grid-column: 1 / -1; }
+  .h-first h2 { margin: 0 0 8px; font: 800 clamp(34px, 3.6vw, 52px) / 0.95 var(--l-head); letter-spacing: -0.035em; }
+  .h-first p { margin: 0; max-width: 46em; color: var(--l-fg-2); }
 
   .h-card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--l-rule); border-radius: 10px; background: var(--l-card); text-decoration: none; overflow: hidden; transition: border-color 160ms var(--l-ease), transform 160ms var(--l-ease); }
   .h-cap strong a { text-decoration: none; }
@@ -102,7 +121,8 @@
   .h-stage iframe { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
   .h-stage[data-tall] iframe { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
   @media (min-width: 601px) { #lib-client .h-stage { height: 340px; } }
-  .h-stage[data-crop] iframe { -webkit-mask-image: none; mask-image: none; }
+  /* A phone screen is taller than its well: it fades out where the well ends (--l-cut, set by fitCard), as tall parts do. */
+  .h-stage[data-crop] iframe { --m: linear-gradient(#000 calc(var(--l-cut, 200%) - 64px), transparent var(--l-cut, 200%)); -webkit-mask-image: var(--m); mask-image: var(--m); }
   /* Before the frame has drawn: the part's number, the outline of a part, its tag */
   .h-ph { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: 9px; padding: 0 12%; transition: opacity 200ms var(--l-ease); }
   .h-ph .k { font: 600 12px var(--l-mono); letter-spacing: 0.06em; color: var(--l-fg-2); margin-bottom: 4px; }
@@ -155,7 +175,9 @@
   @media (max-width: 600px) {
     .h-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .h-flag { grid-column: auto; box-shadow: inset 3px 0 0 var(--l-signal); }
-    .h-cap .c b { display: none; }
+    .h-cap .c b:not(.new) { display: none; }
+    #gallery[data-flagships] { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    #gallery[data-flagships] .h-stage { height: 250px; }
     .h-card:not(.h-flag) .h-ph { padding: 0 12px; gap: 6px; }
     .h-card:not(.h-flag) :is(.h-ph .t, .h-ph i:nth-of-type(3)) { display: none; }
     .h-card:not(.h-flag) .h-ph i { height: 6px; }
@@ -178,6 +200,9 @@
     /* The text filter folds into a button so the chips get the bar; open, it takes the bar instead. */
     .h-filter-in { gap: 10px; }
     .h-qbtn { display: inline-grid; }
+    .h-jump { width: 34px; padding: 0; justify-content: center; }
+    .h-jump span { display: none; }
+    .h-filter[data-q-open] .h-jump { display: none; }
     .h-qbox .h-q { display: none; }
     .h-filter[data-q-open] .h-qbox { flex: 1; min-width: 0; gap: 8px; }
     .h-filter[data-q-open] .h-q { display: block; flex: 1; width: auto; min-width: 0; }
@@ -226,6 +251,7 @@
   <div class="h-filter">
     <div class="l-wrap h-filter-in">
       <div class="h-chips" id="h-chips" role="group" aria-label="Filter by library"></div>
+      <label class="h-jump"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 2.500v11"/><path d="M7 4h6M7 8h6M7 12h6"/><circle cx="3.500" cy="8" r="1.700" fill="currentColor"/></svg><span aria-hidden="true">Jump to</span><select id="h-jump" aria-label="Jump to a library"></select></label>
       <span class="h-count l-label" id="h-count" role="status" hidden></span>
       <div class="h-qbox">
         <button class="h-qbtn" id="h-qbtn" type="button" aria-label="Filter parts by name" aria-expanded="false" aria-controls="h-q"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg></button>

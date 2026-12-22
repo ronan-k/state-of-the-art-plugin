@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "tokens window memory usage compact gauge",
+ "k": "tokens window memory usage compact gauge cost chart graph",
  "registry": "agent-ux-context-meter",
  "file": "agent/context-meter.js",
  "module": "agent/index.js",

@@ -78,7 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "loading bar percent steps spinner",
+ "k": "loading bar percent steps spinner wait waiting progress",
  "registry": "agent-ux-progress",
  "file": "states/progress.js",
  "module": "states/index.js",

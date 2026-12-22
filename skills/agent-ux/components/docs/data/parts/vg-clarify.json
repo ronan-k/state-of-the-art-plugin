@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "question ask ambiguous choose options unsure",
+ "k": "question ask ambiguous choose options unsure uncertain",
  "registry": "agent-ux-clarify",
  "file": "agent/clarify.js",
  "module": "agent/index.js",

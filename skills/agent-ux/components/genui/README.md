@@ -414,7 +414,9 @@ Methods: `patchData(patch)`, `collect()` -> `{ data, lines }`, `reset()`; getter
 | `value` / `values` | String / Array | Selected id (single) / ids (multiple). |
 
 Event: `vg-choice-change { name, value }`. Methods: `validate()` -> boolean, `focusFirst()`; getters
-`selected`, `selectedLabels`. Keyboard: native radio group (arrows move and select) or checkboxes (Space).
+`selected`, `selectedLabels`.
+
+Keyboard: native radio group (arrows move and select) or checkboxes (Space).
 
 ### `<vg-form>`
 
@@ -447,6 +449,7 @@ text input with `inputmode="decimal"` and accept a comma.
 | `chunk` | Number | Rows per slice. Default 60. |
 
 Events: `vg-table-sort { key, dir }`, `vg-table-select { keys, rows }`. Getter `selectedKeys`.
+
 Keyboard: header buttons sort (asc, desc, none); checkboxes select; the scroll box is focusable and
 scrolls with the arrow keys; edge buttons scroll sideways.
 
@@ -483,6 +486,7 @@ declaration and postMessage method names are **written from memory and unverifie
 | `follow` | Boolean | Keep the newest event in view. Default true. |
 
 Event: `vg-inspect { state, index, live }` when the slider moves or "Live" is pressed.
+
 Keyboard: Up/Down/Home/End move through the log; the slider is a native range input.
 If the log was capped (`logDropped > 0`) replay is partial and the header says so.
 

@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "typing typewriter streaming tokens",
+ "k": "typing typewriter streaming tokens loading chat message",
  "registry": "agent-ux-stream-text",
  "file": "motion/stream-text.js",
  "module": "motion/index.js",
@@ -110,8 +110,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Methods: <code>append(chunk)</code>, <code>reset()</code>. Behaviour: chunks are batched per animation frame; each word is a span that fades in once over <code>--vg-dur-2</code>; whitespace is kept as written (<code>white-space: pre-wrap</code>); words that have finished fading are folded back into text on the next frame, so the DOM holds only the last few frames' spans. Text is inserted as text nodes: markup in a token is shown, never parsed. Text present when the element connects does not fade.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Methods: <code>append(chunk)</code>, <code>reset()</code>. Behaviour: chunks are batched per animation frame; each word is a span that fades in once over <code>--vg-dur-2</code>; whitespace is kept as written (<code>white-space: pre-wrap</code>); words that have finished fading are folded back into text on the next frame, so the DOM holds only the last few frames' spans. Text is inserted as text nodes: markup in a token is shown, never parsed. Text present when the element connects does not fade. Accessibility: the host has <code>aria-busy=&quot;true&quot;</code> while streaming. It is not a live region (streaming text must not be one); announce the settled text from <code>vg-settled</code> if it should be spoken.</p>"
+    "html": "<p>Accessibility: the host has <code>aria-busy=&quot;true&quot;</code> while streaming. It is not a live region (streaming text must not be one); announce the settled text from <code>vg-settled</code> if it should be spoken.</p>"
    }
   ]
  },

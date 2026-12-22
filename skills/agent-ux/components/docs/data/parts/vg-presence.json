@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<div class=\"ex-row-center\">\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"idle\"></vg-presence><p class=\"ex-label\">Idle</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"listening\" level=\"0.5\"></vg-presence><p class=\"ex-label\">Listening</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"thinking\"></vg-presence><p class=\"ex-label\">Thinking</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"speaking\" level=\"0.6\"></vg-presence><p class=\"ex-label\">Speaking</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"acting\"></vg-presence><p class=\"ex-label\">Acting</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"waiting\"></vg-presence><p class=\"ex-label\">Waiting</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"error\"></vg-presence><p class=\"ex-label\">Error</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"offline\"></vg-presence><p class=\"ex-label\">Offline</p></div>\n</div>",
    "code": "<div class=\"ex-row-center\">\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"idle\"></vg-presence><p class=\"ex-label\">Idle</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"listening\" level=\"0.5\"></vg-presence><p class=\"ex-label\">Listening</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"thinking\"></vg-presence><p class=\"ex-label\">Thinking</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"speaking\" level=\"0.6\"></vg-presence><p class=\"ex-label\">Speaking</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"acting\"></vg-presence><p class=\"ex-label\">Acting</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"waiting\"></vg-presence><p class=\"ex-label\">Waiting</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"error\"></vg-presence><p class=\"ex-label\">Error</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"offline\"></vg-presence><p class=\"ex-label\">Offline</p></div>\n</div>",
-   "react": "import { VgPresence } from \"@/components/agent-ux/presence\";\n\n<VgPresence state={presence.state} label={presence.label} level={micLevel} size={40} />"
+   "react": ""
   },
   {
    "id": "bench",
@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "avatar orb thinking listening speaking face logo state",
+ "k": "avatar orb thinking listening speaking face logo state voice speech",
  "registry": "agent-ux-presence",
  "file": "presence/presence.js",
  "module": "presence/index.js",

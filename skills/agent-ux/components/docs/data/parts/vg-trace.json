@@ -78,7 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "spans waterfall observability debug timeline",
+ "k": "spans waterfall observability debug timeline cost error failed",
  "registry": "agent-ux-trace",
  "file": "observe/trace.js",
  "module": "observe/index.js",

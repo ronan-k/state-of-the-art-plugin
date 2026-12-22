@@ -39,7 +39,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "errors uptime status reliability monitoring",
+ "k": "errors uptime status reliability monitoring error failed failure table data",
  "registry": "agent-ux-tool-health",
  "file": "observe/tool-health.js",
  "module": "observe/index.js",

@@ -41,23 +41,6 @@
       ev.textContent = 'Copy, rate, edit or change version to see the event.';
     });
   </script>
-  <template data-react>
-import { VgMessage } from "@/components/agent-ux/message";
-
-<VgMessage
-  role="agent"
-  author="Refund agent"
-  at={reply.at}
-  status={reply.status}
-  text={reply.text}
-  branch={reply.version}
-  branches={reply.versions.length}
-  feedback={reply.rating}
-  onFeedback={(e) => rate(reply.id, e.detail.value)}
-  onBranchChange={(e) => showVersion(reply.id, e.detail.branch)}
-  onRetry={() => regenerate(reply.id)}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="streaming" title="Streaming, then stopped" note="While text arrives there is a caret and no actions. Stop it: the words already written stay, and the turn says who stopped it.">

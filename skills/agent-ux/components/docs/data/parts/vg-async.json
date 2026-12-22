@@ -78,7 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "loading error empty fetch retry states",
+ "k": "loading error empty fetch retry states wait waiting progress failed failure",
  "registry": "agent-ux-async",
  "file": "states/async.js",
  "module": "states/index.js",
@@ -186,8 +186,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Methods: <code>run()</code>, <code>retry()</code>. Getters: <code>view</code>, <code>machine</code>. Slots: <code>loading</code>, <code>empty</code>, <code>error</code>, <code>partial</code> (a notice shown above the ready content), <code>ready</code>, default (shown with ready). Fallbacks exist for loading (row skeleton), empty (one line) and error (<code>&lt;vg-error&gt;</code> wired to <code>retry()</code>). Events: <code>vg-async-state</code> <code>{ state, from, data, error }</code> when the view changes; <code>vg-async-settled</code> <code>{ status, data, error }</code> each time a request finishes. A <code>vg-retry</code> bubbling from inside (a slotted <code>&lt;vg-error&gt;</code>) calls <code>retry()</code>.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Methods: <code>run()</code>, <code>retry()</code>. Getters: <code>view</code>, <code>machine</code>. Slots: <code>loading</code>, <code>empty</code>, <code>error</code>, <code>partial</code> (a notice shown above the ready content), <code>ready</code>, default (shown with ready). Fallbacks exist for loading (row skeleton), empty (one line) and error (<code>&lt;vg-error&gt;</code> wired to <code>retry()</code>). Events: <code>vg-async-state</code> <code>{ state, from, data, error }</code> when the view changes; <code>vg-async-settled</code> <code>{ status, data, error }</code> each time a request finishes. A <code>vg-retry</code> bubbling from inside (a slotted <code>&lt;vg-error&gt;</code>) calls <code>retry()</code>. Accessibility: <code>aria-busy</code> on the host; &quot;Loading…&quot;, &quot;Loaded 12 orders&quot;, &quot;No orders&quot;, &quot;Couldn't load orders&quot; spoken politely; if focus was inside content that went away, it moves to the error heading (error) or to the region, never to <code>&lt;body&gt;</code>.</p>"
+    "html": "<p>Accessibility: <code>aria-busy</code> on the host; &quot;Loading…&quot;, &quot;Loaded 12 orders&quot;, &quot;No orders&quot;, &quot;Couldn't load orders&quot; spoken politely; if focus was inside content that went away, it moves to the error heading (error) or to the region, never to <code>&lt;body&gt;</code>.</p>"
    }
   ]
  },

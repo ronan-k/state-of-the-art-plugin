@@ -15,6 +15,8 @@
 //   docs/site.config.json                      kit name, folder name, and the registry address: `registryBase` overrides the
 //                                              one in registry/build.mjs; `registryIsPlaceholder` makes every page say so
 //   registry/registry.json                     the one-line install, when the part has a React wrapper
+//   git log                                    the day a part's file was added (index.json, `added`), for a part docs/data has no day for yet
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -342,7 +344,7 @@ function closure(file, seen = new Set()) {
 /* ---------- registry ---------- */
 
 function registryIndex() {
-  if (!has('registry/registry.json')) return { base: '', byTag: {} };
+  if (!has('registry/registry.json')) return { base: '', byTag: {}, items: 0 };
   const reg = JSON.parse(read('registry/registry.json'));
   let base = '';
   if (has('registry/build.mjs')) base = (read('registry/build.mjs').match(/DEFAULT_BASE\s*=\s*'([^']+)'/) || [])[1] || '';
@@ -355,7 +357,7 @@ function registryIndex() {
     const ships = (item.files || []).some((f) => /\.js$/.test(f.path) && has(f.path) && read(f.path).includes(`define('${tag}'`));
     if (ships) byTag[tag] = { name: item.name, wrapper: wrapper ? wrapper.path : '', target: wrapper ? wrapper.target : '' };
   }
-  return { base, byTag };
+  return { base, byTag, items: (reg.items || []).length };
 }
 
 function wrapperInfo(path) {
@@ -437,7 +439,39 @@ function usage(parts) {
   return { usedBy, usedIn };
 }
 
+/* ---------- when a part was added ---------- */
+
+/**
+ * file -> 'YYYY-MM-DD', the day git first saw it. A file not committed yet counts as added today. Null when git cannot say
+ * (not installed, a copied folder, a shallow clone where every file looks new): the caller then keeps what docs/data holds.
+ */
+export function addedDays(root, dirs) {
+  const git = (...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 });
+  try {
+    if (git('rev-parse', '--is-shallow-repository').trim() !== 'false') return null;
+    const out = {};
+    let day = '';
+    // Newest first: the last one written, the oldest, wins.
+    for (const line of git('log', '--diff-filter=A', '--relative', '--date=short', '--format=@%ad', '--name-only', '--', ...dirs).split('\n')) {
+      if (line[0] === '@') day = line.slice(1); else if (line) out[line] = day;
+    }
+    if (!Object.keys(out).length) return null;
+    const now = new Date();
+    const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+    for (const line of git('ls-files', '--others', '--exclude-standard', '--', ...dirs).split('\n')) if (line) out[line] = today;
+    return out;
+  } catch { return null; }
+}
+
+/** What docs/data says already. It wins over git, so a squash merge, a rebase or a copied folder does not move the days. */
+function knownDays() {
+  try { return Object.fromEntries(Object.values(JSON.parse(read('docs/data/index.json')).parts).map((p) => [p.tag, p.added || ''])); } catch { return {}; }
+}
+
 /* ---------- build ---------- */
+
+/** The pages of the site, in the order the search and llms.txt list them. */
+const PAGES = ['index', 'blocks', 'choreography', 'brand', 'start', 'themes', 'changelog'];
 
 export function build() {
   const config = existsSync(join(DOCS, 'site.config.json')) ? JSON.parse(readFileSync(join(DOCS, 'site.config.json'), 'utf8')) : {};
@@ -448,11 +482,13 @@ export function build() {
   const { usedBy, usedIn } = usage(parts);
   const sections = Object.assign({}, ...LIBS.filter((l) => has(l.id)).map((l) => readmeSections(l.id)));
   const files = {};
+  const days = addedDays(ROOT, LIBS.map((l) => l.id).filter(has));
+  const known = knownDays();
 
   const index = {
-    kit: { name: config.name || 'Components', version: config.version || '', coreFile: 'core/element.js', registryBase: reg.base, registryIsPlaceholder: !!config.registryIsPlaceholder, folder: config.folder || 'kit', ...brandList() },
+    kit: { name: config.name || 'Components', version: config.version || '', coreFile: 'core/element.js', registryBase: reg.base, registryIsPlaceholder: !!config.registryIsPlaceholder, registryItems: reg.items, folder: config.folder || 'kit', ...brandList() },
     libs: LIBS.filter((l) => has(l.id)).map((l) => ({ ...l, parts: parts.filter((p) => p.lib === l.id).map((p) => p.tag) })),
-    pages: ['index', 'blocks', 'choreography', 'start'].filter((n) => existsSync(join(DOCS, `${n}.html`))),
+    pages: PAGES.filter((n) => existsSync(join(DOCS, `${n}.html`))),
     parts: {},
     blocks: [],
   };
@@ -477,6 +513,7 @@ export function build() {
       k: m.k || '',
       registry: r ? r.name : '',
     };
+    const added = known[p.tag] || days?.[p.file] || '';
     files[`parts/${p.tag}.json`] = {
       ...index.parts[p.tag],
       file: p.file,
@@ -493,6 +530,7 @@ export function build() {
       prev: parts[n - 1]?.tag || '',
       next: parts[n + 1]?.tag || '',
     };
+    index.parts[p.tag].added = added;
   });
 
   if (existsSync(join(DOCS, 'blocks'))) {

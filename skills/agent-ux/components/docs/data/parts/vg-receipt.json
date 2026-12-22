@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<div class=\"ex-stack\">\n  <vg-receipt id=\"r-write\" action=\"Labelled ticket as “Damaged item”\" target=\"Ticket #9912\" tier=\"write\" agent=\"Refund agent\"></vg-receipt>\n  <vg-receipt id=\"r-costly\" action=\"Refunded order #4821\" target=\"Camille Durand · 84,00 €\" tier=\"costly\" agent=\"Refund agent\" href=\"#refund\" no-undo-reason=\"Refunds can be reversed by Finance only\"></vg-receipt>\n  <vg-receipt action=\"Read order history\" target=\"12 orders\" tier=\"read\" status=\"failed\"></vg-receipt>\n</div>\n<script type=\"module\">\n  const write = document.getElementById('r-write');\n  write.at = Date.now();\n  write.undoUntil = Date.now() + 90_000;\n  document.getElementById('r-costly').at = Date.now() - 120_000;\n</script>",
    "code": "<div class=\"ex-stack\">\n  <vg-receipt id=\"r-write\" action=\"Labelled ticket as “Damaged item”\" target=\"Ticket #9912\" tier=\"write\" agent=\"Refund agent\"></vg-receipt>\n  <vg-receipt id=\"r-costly\" action=\"Refunded order #4821\" target=\"Camille Durand · 84,00 €\" tier=\"costly\" agent=\"Refund agent\" href=\"#refund\" no-undo-reason=\"Refunds can be reversed by Finance only\"></vg-receipt>\n  <vg-receipt action=\"Read order history\" target=\"12 orders\" tier=\"read\" status=\"failed\"></vg-receipt>\n</div>\n<script type=\"module\">\n  const write = document.getElementById('r-write');\n  write.at = Date.now();\n  write.undoUntil = Date.now() + 90_000;\n  document.getElementById('r-costly').at = Date.now() - 120_000;\n</script>",
-   "react": "import { VgReceipt } from \"@/components/agent-ux/receipt\";\n\n<VgReceipt\n  action=\"Labelled ticket as “Damaged item”\"\n  target=\"Ticket #9912\"\n  tier=\"write\"\n  agent=\"Refund agent\"\n  at={receipt.at}\n  undoUntil={receipt.at + 90_000}\n  onUndo={async (e) => {\n    const ok = await api.undo(receipt.id);\n    if (!ok) e.preventDefault();\n  }}\n/>"
+   "react": ""
   },
   {
    "id": "running",
@@ -78,7 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "undo revert proof confirmation done action log reversible",
+ "k": "undo revert proof confirmation done action log reversible money refund pay payment cost price amount reverse",
  "registry": "agent-ux-receipt",
  "file": "agent/receipt.js",
  "module": "agent/index.js",

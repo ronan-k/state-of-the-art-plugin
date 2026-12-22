@@ -78,7 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "history list sort filter runs",
+ "k": "history list sort filter runs cost error failed table data search find log",
  "registry": "agent-ux-run-table",
  "file": "observe/run-table.js",
  "module": "observe/index.js",

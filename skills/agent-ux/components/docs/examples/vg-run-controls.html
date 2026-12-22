@@ -24,19 +24,6 @@
     });
     document.getElementById('rc-reset').addEventListener('click', reset);
   </script>
-  <template data-react>
-import { VgRunControls } from "@/components/agent-ux/run-controls";
-
-<VgRunControls
-  status={run.status}
-  label="Refund for order #4821"
-  startedAt={run.startedAt}
-  partialNote="3 finished steps are kept. The refund has not been sent."
-  onPause={() => run.pause()}
-  onResume={() => run.resume()}
-  onStop={(e) => run.stop(e.detail.reason)}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="waiting" title="Held for you" note="While the run waits for a person the bar says so with the hand mark, stops its clock, and keeps both controls. waiting-on takes a kind of wait or your own words.">

@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { wayAround } from '../kinetic/choreo.js';
 import { quad, arcControl, flightFrames, landingFrames, personality, tokenize, overshoots } from '../kinetic/_path.js';
 
 test('arc starts and ends at the endpoints and bows upward', () => {
@@ -107,4 +108,21 @@ test('pausing at run time freezes the moves under way and resuming leaves finish
   el.onToggle();
   assert.equal(el.paused, false);
   assert.deepEqual(el.anims.map((a) => a.playState), ['running', 'finished']);
+});
+
+test('the line of trace leaves along the word’s underline and only turns past the end of the text', () => {
+  const points = (d) => [...d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  const box = (left, top, w, h) => ({ left, top, w, h, x: left + w / 2, y: top + h / 2 });
+  // Phone beside the text: straight to the edge, then across the gap.
+  const beside = points(wayAround({ x: 60, y: 100 }, 300, box(420, 500, 80, 20), 800));
+  assert.deepEqual(beside[0], [60, 100]);
+  assert.deepEqual(beside[1], [300, 100]);
+  for (const [x, y] of beside) if (x < 300) assert.equal(y, 100, 'no turn above or below other words');
+  assert.deepEqual(beside.at(-1), [416, 510]);
+  // Phone under the text: down the margin, in from above.
+  const under = points(wayAround({ x: 60, y: 100 }, 300, box(80, 500, 80, 20), 358));
+  for (const [x, y] of under) if (y > 100 && y < 480) assert.ok(x > 300, `${x},${y} is over the text`);
+  assert.deepEqual(under.at(-1), [120, 497]);
+  // No margin left: it still stays inside the scene.
+  assert.ok(points(wayAround({ x: 60, y: 100 }, 355, box(80, 500, 80, 20), 358)).every(([x]) => x <= 358));
 });

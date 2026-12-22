@@ -112,7 +112,12 @@
    {
     "kind": "prose",
     "topic": "notes",
-    "html": "<p>Event: <code>vg-inspect { state, index, live }</code> when the slider moves or &quot;Live&quot; is pressed. Keyboard: Up/Down/Home/End move through the log; the slider is a native range input. If the log was capped (<code>logDropped &gt; 0</code>) replay is partial and the header says so.</p>"
+    "html": "<p>Event: <code>vg-inspect { state, index, live }</code> when the slider moves or &quot;Live&quot; is pressed.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: Up/Down/Home/End move through the log; the slider is a native range input. If the log was capped (<code>logDropped &gt; 0</code>) replay is partial and the header says so.</p>"
    }
   ]
  },

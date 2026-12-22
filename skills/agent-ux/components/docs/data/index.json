@@ -5,6 +5,7 @@
   "coreFile": "core/element.js",
   "registryBase": "https://agent-ux.example/registry/r",
   "registryIsPlaceholder": true,
+  "registryItems": 101,
   "folder": "components",
   "defaultBrand": "base",
   "brands": [
@@ -265,7 +266,10 @@
   "index",
   "blocks",
   "choreography",
-  "start"
+  "brand",
+  "start",
+  "themes",
+  "changelog"
  ],
  "parts": {
   "vg-approval": {
@@ -282,8 +286,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "approve confirm permission yes decline reject gate consent human-in-the-loop hitl refund",
-   "registry": "agent-ux-approval"
+   "k": "approve confirm permission yes decline reject gate consent human-in-the-loop hitl refund money pay payment cost price amount approval wait waiting dialog modal popup",
+   "registry": "agent-ux-approval",
+   "added": "2026-12-19"
   },
   "vg-autonomy": {
    "tag": "vg-autonomy",
@@ -299,8 +304,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "permissions level control trust slider settings",
-   "registry": "agent-ux-autonomy"
+   "k": "permissions level control trust slider settings security privacy",
+   "registry": "agent-ux-autonomy",
+   "added": "2026-12-19"
   },
   "vg-budget": {
    "tag": "vg-budget",
@@ -316,8 +322,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "cost spend limit money time cap tokens usage",
-   "registry": "agent-ux-budget"
+   "k": "cost spend limit money time cap tokens usage price progress",
+   "registry": "agent-ux-budget",
+   "added": "2026-12-19"
   },
   "vg-checkpoint": {
    "tag": "vg-checkpoint",
@@ -333,8 +340,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "restore rollback undo snapshot revert history",
-   "registry": "agent-ux-checkpoint"
+   "k": "restore rollback undo snapshot revert history reverse log",
+   "registry": "agent-ux-checkpoint",
+   "added": "2026-12-19"
   },
   "vg-citation": {
    "tag": "vg-citation",
@@ -350,8 +358,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "reference footnote source link quote",
-   "registry": "agent-ux-citation"
+   "k": "reference footnote source link quote chat popover tooltip",
+   "registry": "agent-ux-citation",
+   "added": "2026-12-19"
   },
   "vg-clarify": {
    "tag": "vg-clarify",
@@ -367,8 +376,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "question ask ambiguous choose options unsure",
-   "registry": "agent-ux-clarify"
+   "k": "question ask ambiguous choose options unsure uncertain",
+   "registry": "agent-ux-clarify",
+   "added": "2026-12-19"
   },
   "vg-context-meter": {
    "tag": "vg-context-meter",
@@ -384,8 +394,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "tokens window memory usage compact gauge",
-   "registry": "agent-ux-context-meter"
+   "k": "tokens window memory usage compact gauge cost chart graph",
+   "registry": "agent-ux-context-meter",
+   "added": "2026-12-19"
   },
   "vg-evidence": {
    "tag": "vg-evidence",
@@ -401,8 +412,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "proof sources facts reasoning why citations",
-   "registry": "agent-ux-evidence"
+   "k": "proof sources facts reasoning why citations unsure uncertain",
+   "registry": "agent-ux-evidence",
+   "added": "2026-12-19"
   },
   "vg-failure": {
    "tag": "vg-failure",
@@ -418,8 +430,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "error failed crash retry stopped",
-   "registry": "agent-ux-failure"
+   "k": "error failed crash retry stopped failure",
+   "registry": "agent-ux-failure",
+   "added": "2026-12-19"
   },
   "vg-handoff": {
    "tag": "vg-handoff",
@@ -436,7 +449,8 @@
     "stage": "pad"
    },
    "k": "escalate transfer human person agent support",
-   "registry": "agent-ux-handoff"
+   "registry": "agent-ux-handoff",
+   "added": "2026-12-19"
   },
   "vg-plan": {
    "tag": "vg-plan",
@@ -452,8 +466,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "approve steps preview review edit todo intent",
-   "registry": "agent-ux-plan"
+   "k": "approve steps preview review edit todo intent cost refund approval confirm consent permission yes",
+   "registry": "agent-ux-plan",
+   "added": "2026-12-19"
   },
   "vg-queue": {
    "tag": "vg-queue",
@@ -469,8 +484,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "pending messages waiting backlog send",
-   "registry": "agent-ux-queue"
+   "k": "pending messages waiting backlog send wait chat message",
+   "registry": "agent-ux-queue",
+   "added": "2026-12-19"
   },
   "vg-rationale": {
    "tag": "vg-rationale",
@@ -486,8 +502,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "why reason explanation confidence because",
-   "registry": "agent-ux-rationale"
+   "k": "why reason explanation confidence because unsure uncertain",
+   "registry": "agent-ux-rationale",
+   "added": "2026-12-19"
   },
   "vg-receipt": {
    "tag": "vg-receipt",
@@ -503,8 +520,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "undo revert proof confirmation done action log reversible",
-   "registry": "agent-ux-receipt"
+   "k": "undo revert proof confirmation done action log reversible money refund pay payment cost price amount reverse",
+   "registry": "agent-ux-receipt",
+   "added": "2026-12-19"
   },
   "vg-run-controls": {
    "tag": "vg-run-controls",
@@ -520,8 +538,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "stop pause resume cancel abort kill interrupt",
-   "registry": "agent-ux-run-controls"
+   "k": "stop pause resume cancel abort kill interrupt button",
+   "registry": "agent-ux-run-controls",
+   "added": "2026-12-19"
   },
   "vg-run-track": {
    "tag": "vg-run-track",
@@ -537,8 +556,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "progress timeline stepper stations steps stages",
-   "registry": "agent-ux-run-track"
+   "k": "progress timeline stepper stations steps stages wait waiting loading",
+   "registry": "agent-ux-run-track",
+   "added": "2026-12-19"
   },
   "vg-scope": {
    "tag": "vg-scope",
@@ -554,8 +574,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "permissions access memory forget privacy data tools",
-   "registry": "agent-ux-scope"
+   "k": "permissions access memory forget privacy data tools security",
+   "registry": "agent-ux-scope",
+   "added": "2026-12-19"
   },
   "vg-source": {
    "tag": "vg-source",
@@ -571,8 +592,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "link document reference url read",
-   "registry": "agent-ux-source"
+   "k": "link document reference url read file search",
+   "registry": "agent-ux-source",
+   "added": "2026-12-19"
   },
   "vg-steps": {
    "tag": "vg-steps",
@@ -588,8 +610,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "progress run timeline stepper tasks running status log live",
-   "registry": "agent-ux-steps"
+   "k": "progress run timeline stepper tasks running status log live wait waiting loading error failed failure",
+   "registry": "agent-ux-steps",
+   "added": "2026-12-19"
   },
   "vg-subagent": {
    "tag": "vg-subagent",
@@ -605,8 +628,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "delegate worker child task",
-   "registry": "agent-ux-subagent"
+   "k": "delegate worker child task progress multi-agent",
+   "registry": "agent-ux-subagent",
+   "added": "2026-12-19"
   },
   "vg-subagent-group": {
    "tag": "vg-subagent-group",
@@ -622,8 +646,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "delegate parallel workers multi-agent",
-   "registry": "agent-ux-subagent-group"
+   "k": "delegate parallel workers multi-agent progress",
+   "registry": "agent-ux-subagent-group",
+   "added": "2026-12-19"
   },
   "vg-taskboard": {
    "tag": "vg-taskboard",
@@ -639,8 +664,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "kanban tasks board assign todo",
-   "registry": "agent-ux-taskboard"
+   "k": "kanban tasks board assign todo progress multi-agent",
+   "registry": "agent-ux-taskboard",
+   "added": "2026-12-19"
   },
   "vg-timeline": {
    "tag": "vg-timeline",
@@ -656,8 +682,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "undo history log feed activity receipts audit filter",
-   "registry": "agent-ux-timeline"
+   "k": "undo history log feed activity receipts audit filter refund revert reverse search",
+   "registry": "agent-ux-timeline",
+   "added": "2026-12-19"
   },
   "vg-tool-call": {
    "tag": "vg-tool-call",
@@ -673,8 +700,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "function api arguments json result mcp",
-   "registry": "agent-ux-tool-call"
+   "k": "function api arguments json result mcp error failed failure",
+   "registry": "agent-ux-tool-call",
+   "added": "2026-12-19"
   },
   "vg-trust-metrics": {
    "tag": "vg-trust-metrics",
@@ -690,8 +718,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "kpi stats score dashboard measures accuracy",
-   "registry": "agent-ux-trust-metrics"
+   "k": "kpi stats score dashboard measures accuracy data chart graph",
+   "registry": "agent-ux-trust-metrics",
+   "added": "2026-12-19"
   },
   "vg-agent-fill": {
    "tag": "vg-agent-fill",
@@ -708,8 +737,9 @@
     "stage": "phone",
     "top": 62
    },
-   "k": "form autofill input fields typing complete confirm",
-   "registry": "agent-ux-agent-fill"
+   "k": "form autofill input fields typing complete confirm approve approval mobile phone app customer edit",
+   "registry": "agent-ux-agent-fill",
+   "added": "2026-12-19"
   },
   "vg-app-bar": {
    "tag": "vg-app-bar",
@@ -726,8 +756,9 @@
     "stage": "pad",
     "zoom": 1.6
    },
-   "k": "header navigation back title toolbar navbar",
-   "registry": "agent-ux-app-bar"
+   "k": "header navigation back title toolbar navbar mobile phone app brand",
+   "registry": "agent-ux-app-bar",
+   "added": "2026-12-19"
   },
   "vg-assistant-sheet": {
    "tag": "vg-assistant-sheet",
@@ -744,8 +775,9 @@
     "stage": "phone",
     "top": 430
    },
-   "k": "chat drawer bottom sheet chatbot message",
-   "registry": "agent-ux-assistant-sheet"
+   "k": "chat drawer bottom sheet chatbot message refund voice speech conversation mobile phone app customer dialog modal popup",
+   "registry": "agent-ux-assistant-sheet",
+   "added": "2026-12-19"
   },
   "vg-case-tracker": {
    "tag": "vg-case-tracker",
@@ -762,8 +794,9 @@
     "stage": "phone",
     "top": 62
    },
-   "k": "order delivery shipping parcel status progress",
-   "registry": "agent-ux-case-tracker"
+   "k": "order delivery shipping parcel status progress refund mobile phone app customer",
+   "registry": "agent-ux-case-tracker",
+   "added": "2026-12-19"
   },
   "vg-customer-receipt": {
    "tag": "vg-customer-receipt",
@@ -780,8 +813,9 @@
     "stage": "phone",
     "top": 62
    },
-   "k": "refund undo confirmation share save payment",
-   "registry": "agent-ux-customer-receipt"
+   "k": "refund undo confirmation share save payment money pay cost price amount revert reverse mobile phone app customer",
+   "registry": "agent-ux-customer-receipt",
+   "added": "2026-12-19"
   },
   "vg-did-for-you": {
    "tag": "vg-did-for-you",
@@ -798,8 +832,9 @@
     "stage": "phone",
     "top": 62
    },
-   "k": "undo history activity feed log actions",
-   "registry": "agent-ux-did-for-you"
+   "k": "undo history activity feed log actions money refund revert reverse mobile phone app customer",
+   "registry": "agent-ux-did-for-you",
+   "added": "2026-12-19"
   },
   "vg-human-handoff": {
    "tag": "vg-human-handoff",
@@ -816,8 +851,9 @@
     "stage": "phone",
     "top": 62
    },
-   "k": "support agent person escalate callback queue transfer",
-   "registry": "agent-ux-human-handoff"
+   "k": "support agent person escalate callback queue transfer wait waiting chat human mobile phone app customer",
+   "registry": "agent-ux-human-handoff",
+   "added": "2026-12-19"
   },
   "vg-not-sure": {
    "tag": "vg-not-sure",
@@ -834,8 +870,9 @@
     "stage": "phone",
     "top": 62
    },
-   "k": "clarify ambiguous choose options question unsure",
-   "registry": "agent-ux-not-sure"
+   "k": "clarify ambiguous choose options question unsure person mobile phone app customer uncertain",
+   "registry": "agent-ux-not-sure",
+   "added": "2026-12-19"
   },
   "vg-permission-ask": {
    "tag": "vg-permission-ask",
@@ -852,8 +889,9 @@
     "stage": "phone",
     "top": 62
    },
-   "k": "approve confirm consent yes refund decline allow",
-   "registry": "agent-ux-permission-ask"
+   "k": "approve confirm consent yes refund decline allow money pay payment cost price amount approval permission mobile phone app customer dialog modal popup",
+   "registry": "agent-ux-permission-ask",
+   "added": "2026-12-19"
   },
   "vg-phone": {
    "tag": "vg-phone",
@@ -870,8 +908,9 @@
     "stage": "phone",
     "top": -14
    },
-   "k": "device mockup mobile iphone frame screen",
-   "registry": "agent-ux-phone"
+   "k": "device mockup mobile iphone frame screen phone app brand",
+   "registry": "agent-ux-phone",
+   "added": "2026-12-19"
   },
   "vg-voice-mode": {
    "tag": "vg-voice-mode",
@@ -888,8 +927,9 @@
     "stage": "phone",
     "top": 250
    },
-   "k": "speech microphone mic talk listen audio transcript mute call",
-   "registry": "agent-ux-voice-mode"
+   "k": "speech microphone mic talk listen audio transcript mute call money refund approve approval confirm consent permission yes voice speak mobile phone app customer",
+   "registry": "agent-ux-voice-mode",
+   "added": "2026-12-19"
   },
   "vg-waiting": {
    "tag": "vg-waiting",
@@ -906,8 +946,9 @@
     "stage": "phone",
     "top": 62
    },
-   "k": "loading progress spinner steps patience",
-   "registry": "agent-ux-waiting"
+   "k": "loading progress spinner steps patience wait waiting mobile phone app customer",
+   "registry": "agent-ux-waiting",
+   "added": "2026-12-19"
   },
   "vg-kinetic-scene": {
    "tag": "vg-kinetic-scene",
@@ -923,8 +964,9 @@
     "height": 0,
     "stage": "flush"
    },
-   "k": "animation motion undo refund typography hero gate words choreography",
-   "registry": "agent-ux-kinetic-scene"
+   "k": "animation motion undo refund typography hero gate words choreography money pay payment cost price amount approve approval confirm consent permission yes revert reverse voice speech mobile phone app brand",
+   "registry": "agent-ux-kinetic-scene",
+   "added": "2026-12-19"
   },
   "vg-kinetic-voice": {
    "tag": "vg-kinetic-voice",
@@ -940,8 +982,9 @@
     "height": 0,
     "stage": "flush"
    },
-   "k": "speech microphone talk animation motion booking transcript",
-   "registry": "agent-ux-kinetic-voice"
+   "k": "speech microphone talk animation motion booking transcript money refund pay payment cost price amount approve approval confirm consent permission yes undo revert reverse voice speak mic audio mobile phone app",
+   "registry": "agent-ux-kinetic-voice",
+   "added": "2026-12-19"
   },
   "vg-attachment": {
    "tag": "vg-attachment",
@@ -957,8 +1000,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "file upload document image remove",
-   "registry": "agent-ux-attachment"
+   "k": "file upload document image remove error failed chat attachment",
+   "registry": "agent-ux-attachment",
+   "added": "2026-12-19"
   },
   "vg-code-block": {
    "tag": "vg-code-block",
@@ -974,8 +1018,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "syntax snippet copy highlight pre",
-   "registry": "agent-ux-code-block"
+   "k": "syntax snippet copy highlight pre chat file",
+   "registry": "agent-ux-code-block",
+   "added": "2026-12-19"
   },
   "vg-markdown": {
    "tag": "vg-markdown",
@@ -991,8 +1036,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "rich text streaming format render",
-   "registry": "agent-ux-markdown"
+   "k": "rich text streaming format render chat message",
+   "registry": "agent-ux-markdown",
+   "added": "2026-12-19"
   },
   "vg-message": {
    "tag": "vg-message",
@@ -1008,8 +1054,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "bubble chat reply feedback retry copy edit thumbs",
-   "registry": "agent-ux-message"
+   "k": "bubble chat reply feedback retry copy edit thumbs message conversation streaming",
+   "registry": "agent-ux-message",
+   "added": "2026-12-19"
   },
   "vg-prompt-input": {
    "tag": "vg-prompt-input",
@@ -1025,8 +1072,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "composer textarea send chat box attach stop slash command",
-   "registry": "agent-ux-prompt-input"
+   "k": "composer textarea send chat box attach stop slash command message conversation file attachment upload form input cancel",
+   "registry": "agent-ux-prompt-input",
+   "added": "2026-12-19"
   },
   "vg-reasoning": {
    "tag": "vg-reasoning",
@@ -1042,8 +1090,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "thinking thoughts chain collapse",
-   "registry": "agent-ux-reasoning"
+   "k": "thinking thoughts chain collapse wait loading chat streaming",
+   "registry": "agent-ux-reasoning",
+   "added": "2026-12-19"
   },
   "vg-suggestions": {
    "tag": "vg-suggestions",
@@ -1059,8 +1108,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "prompts chips quick replies starters follow-up",
-   "registry": "agent-ux-suggestions"
+   "k": "prompts chips quick replies starters follow-up chat message button",
+   "registry": "agent-ux-suggestions",
+   "added": "2026-12-19"
   },
   "vg-thread": {
    "tag": "vg-thread",
@@ -1076,8 +1126,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "chat conversation scroll messages list",
-   "registry": "agent-ux-thread"
+   "k": "chat conversation scroll messages list message streaming",
+   "registry": "agent-ux-thread",
+   "added": "2026-12-19"
   },
   "vg-choice": {
    "tag": "vg-choice",
@@ -1093,8 +1144,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "radio checkbox select options poll pick",
-   "registry": "agent-ux-choice"
+   "k": "radio checkbox select options poll pick form input",
+   "registry": "agent-ux-choice",
+   "added": "2026-12-19"
   },
   "vg-data-table": {
    "tag": "vg-data-table",
@@ -1110,8 +1162,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "grid rows sort select columns spreadsheet",
-   "registry": "agent-ux-data-table"
+   "k": "grid rows sort select columns spreadsheet table data",
+   "registry": "agent-ux-data-table",
+   "added": "2026-12-19"
   },
   "vg-form": {
    "tag": "vg-form",
@@ -1127,8 +1180,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "input fields validation submit errors",
-   "registry": "agent-ux-form"
+   "k": "input fields validation submit errors error failed form",
+   "registry": "agent-ux-form",
+   "added": "2026-12-19"
   },
   "vg-host-card": {
    "tag": "vg-host-card",
@@ -1144,8 +1198,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "embed widget iframe mcp app plugin",
-   "registry": "agent-ux-host-card"
+   "k": "embed widget iframe mcp app plugin chat",
+   "registry": "agent-ux-host-card",
+   "added": "2026-12-19"
   },
   "vg-run-debug": {
    "tag": "vg-run-debug",
@@ -1162,7 +1217,8 @@
     "stage": "pad"
    },
    "k": "state json developer inspect",
-   "registry": "agent-ux-run-debug"
+   "registry": "agent-ux-run-debug",
+   "added": "2026-12-19"
   },
   "vg-run-inspector": {
    "tag": "vg-run-inspector",
@@ -1179,7 +1235,8 @@
     "stage": "pad"
    },
    "k": "devtools events store mock debug",
-   "registry": "agent-ux-run-inspector"
+   "registry": "agent-ux-run-inspector",
+   "added": "2026-12-19"
   },
   "vg-surface": {
    "tag": "vg-surface",
@@ -1195,8 +1252,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "generative ui render schema json dynamic",
-   "registry": "agent-ux-surface"
+   "k": "generative ui render schema json dynamic error failed",
+   "registry": "agent-ux-surface",
+   "added": "2026-12-19"
   },
   "vg-artifact": {
    "tag": "vg-artifact",
@@ -1213,7 +1271,8 @@
     "stage": "pad"
    },
    "k": "document panel preview output file",
-   "registry": "agent-ux-artifact"
+   "registry": "agent-ux-artifact",
+   "added": "2026-12-19"
   },
   "vg-canvas-layout": {
    "tag": "vg-canvas-layout",
@@ -1230,8 +1289,9 @@
     "stage": "pad",
     "min": 520
    },
-   "k": "split pane shell workspace side by side resize",
-   "registry": "agent-ux-canvas-layout"
+   "k": "split pane shell workspace side by side resize chat",
+   "registry": "agent-ux-canvas-layout",
+   "added": "2026-12-19"
   },
   "vg-checklist-artifact": {
    "tag": "vg-checklist-artifact",
@@ -1247,8 +1307,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "todo tasks tick check list",
-   "registry": "agent-ux-checklist-artifact"
+   "k": "todo tasks tick check list progress edit",
+   "registry": "agent-ux-checklist-artifact",
+   "added": "2026-12-19"
   },
   "vg-diff": {
    "tag": "vg-diff",
@@ -1264,8 +1325,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "compare changes accept reject redline",
-   "registry": "agent-ux-diff"
+   "k": "compare changes accept reject redline approve approval file",
+   "registry": "agent-ux-diff",
+   "added": "2026-12-19"
   },
   "vg-email-draft": {
    "tag": "vg-email-draft",
@@ -1281,8 +1343,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "mail send compose approve message",
-   "registry": "agent-ux-email-draft"
+   "k": "mail send compose approve message approval confirm file attachment edit email",
+   "registry": "agent-ux-email-draft",
+   "added": "2026-12-19"
   },
   "vg-inline-ask": {
    "tag": "vg-inline-ask",
@@ -1298,8 +1361,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "selection highlight edit rewrite comment",
-   "registry": "agent-ux-inline-ask"
+   "k": "selection highlight edit rewrite comment chat popover tooltip",
+   "registry": "agent-ux-inline-ask",
+   "added": "2026-12-19"
   },
   "vg-record-diff": {
    "tag": "vg-record-diff",
@@ -1315,8 +1379,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "crm changes before after revert accept fields",
-   "registry": "agent-ux-record-diff"
+   "k": "crm changes before after revert accept fields approve approval undo table data edit diff",
+   "registry": "agent-ux-record-diff",
+   "added": "2026-12-19"
   },
   "vg-suggest-doc": {
    "tag": "vg-suggest-doc",
@@ -1332,8 +1397,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "tracked changes review accept reject comment redline",
-   "registry": "agent-ux-suggest-doc"
+   "k": "tracked changes review accept reject comment redline approve approval edit diff",
+   "registry": "agent-ux-suggest-doc",
+   "added": "2026-12-19"
   },
   "vg-version-history": {
    "tag": "vg-version-history",
@@ -1349,8 +1415,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "restore revert versions rollback undo compare",
-   "registry": "agent-ux-version-history"
+   "k": "restore revert versions rollback undo compare reverse file history log diff",
+   "registry": "agent-ux-version-history",
+   "added": "2026-12-19"
   },
   "vg-audit-log": {
    "tag": "vg-audit-log",
@@ -1366,8 +1433,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "compliance history record export trail tamper",
-   "registry": "agent-ux-audit-log"
+   "k": "compliance history record export trail tamper table data filter security privacy log search",
+   "registry": "agent-ux-audit-log",
+   "added": "2026-12-19"
   },
   "vg-autonomy-ledger": {
    "tag": "vg-autonomy-ledger",
@@ -1383,8 +1451,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "permissions history trust audit",
-   "registry": "agent-ux-autonomy-ledger"
+   "k": "permissions history trust audit table data log",
+   "registry": "agent-ux-autonomy-ledger",
+   "added": "2026-12-19"
   },
   "vg-compare": {
    "tag": "vg-compare",
@@ -1400,8 +1469,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "a/b evaluate judge winner side by side vote",
-   "registry": "agent-ux-compare"
+   "k": "a/b evaluate judge winner side by side vote table diff",
+   "registry": "agent-ux-compare",
+   "added": "2026-12-19"
   },
   "vg-cost-chart": {
    "tag": "vg-cost-chart",
@@ -1417,8 +1487,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "spend money bar graph budget tokens usage",
-   "registry": "agent-ux-cost-chart"
+   "k": "spend money bar graph budget tokens usage cost price data chart",
+   "registry": "agent-ux-cost-chart",
+   "added": "2026-12-19"
   },
   "vg-eval-scorecard": {
    "tag": "vg-eval-scorecard",
@@ -1434,8 +1505,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "test quality score benchmark regression",
-   "registry": "agent-ux-eval-scorecard"
+   "k": "test quality score benchmark regression table data chart graph",
+   "registry": "agent-ux-eval-scorecard",
+   "added": "2026-12-19"
   },
   "vg-feedback-inbox": {
    "tag": "vg-feedback-inbox",
@@ -1452,7 +1524,8 @@
     "stage": "pad"
    },
    "k": "thumbs complaints triage ratings review",
-   "registry": "agent-ux-feedback-inbox"
+   "registry": "agent-ux-feedback-inbox",
+   "added": "2026-12-19"
   },
   "vg-latency-chart": {
    "tag": "vg-latency-chart",
@@ -1468,8 +1541,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "speed performance duration percentile p95 graph",
-   "registry": "agent-ux-latency-chart"
+   "k": "speed performance duration percentile p95 graph data chart",
+   "registry": "agent-ux-latency-chart",
+   "added": "2026-12-19"
   },
   "vg-run-table": {
    "tag": "vg-run-table",
@@ -1485,8 +1559,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "history list sort filter runs",
-   "registry": "agent-ux-run-table"
+   "k": "history list sort filter runs cost error failed table data search find log",
+   "registry": "agent-ux-run-table",
+   "added": "2026-12-19"
   },
   "vg-tool-health": {
    "tag": "vg-tool-health",
@@ -1502,8 +1577,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "errors uptime status reliability monitoring",
-   "registry": "agent-ux-tool-health"
+   "k": "errors uptime status reliability monitoring error failed failure table data",
+   "registry": "agent-ux-tool-health",
+   "added": "2026-12-19"
   },
   "vg-trace": {
    "tag": "vg-trace",
@@ -1519,8 +1595,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "spans waterfall observability debug timeline",
-   "registry": "agent-ux-trace"
+   "k": "spans waterfall observability debug timeline cost error failed",
+   "registry": "agent-ux-trace",
+   "added": "2026-12-19"
   },
   "vg-activity": {
    "tag": "vg-activity",
@@ -1536,8 +1613,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "thinking status loading typing indicator working stop",
-   "registry": "agent-ux-activity"
+   "k": "thinking status loading typing indicator working stop wait waiting progress chat cancel",
+   "registry": "agent-ux-activity",
+   "added": "2026-12-19"
   },
   "vg-agent-badge": {
    "tag": "vg-agent-badge",
@@ -1556,8 +1634,9 @@
      "open": 560
     }
    },
-   "k": "avatar identity profile label ai disclosure",
-   "registry": "agent-ux-agent-badge"
+   "k": "avatar identity profile label ai disclosure popover tooltip",
+   "registry": "agent-ux-agent-badge",
+   "added": "2026-12-19"
   },
   "vg-presence": {
    "tag": "vg-presence",
@@ -1573,8 +1652,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "avatar orb thinking listening speaking face logo state",
-   "registry": "agent-ux-presence"
+   "k": "avatar orb thinking listening speaking face logo state voice speech",
+   "registry": "agent-ux-presence",
+   "added": "2026-12-19"
   },
   "vg-status": {
    "tag": "vg-status",
@@ -1591,7 +1671,8 @@
     "stage": "pad"
    },
    "k": "dot online offline indicator badge connected",
-   "registry": "agent-ux-status"
+   "registry": "agent-ux-status",
+   "added": "2026-12-19"
   },
   "vg-voice-bar": {
    "tag": "vg-voice-bar",
@@ -1607,8 +1688,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "microphone mic mute call hang up audio",
-   "registry": "agent-ux-voice-bar"
+   "k": "microphone mic mute call hang up audio voice speech speak button",
+   "registry": "agent-ux-voice-bar",
+   "added": "2026-12-19"
   },
   "vg-waveform": {
    "tag": "vg-waveform",
@@ -1624,8 +1706,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "audio voice sound microphone level visualizer",
-   "registry": "agent-ux-waveform"
+   "k": "audio voice sound microphone level visualizer speech speak mic chart graph",
+   "registry": "agent-ux-waveform",
+   "added": "2026-12-19"
   },
   "vg-async": {
    "tag": "vg-async",
@@ -1641,8 +1724,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "loading error empty fetch retry states",
-   "registry": "agent-ux-async"
+   "k": "loading error empty fetch retry states wait waiting progress failed failure",
+   "registry": "agent-ux-async",
+   "added": "2026-12-19"
   },
   "vg-banner": {
    "tag": "vg-banner",
@@ -1658,8 +1742,9 @@
     "height": 0,
     "stage": "flush"
    },
-   "k": "offline alert notice warning session",
-   "registry": "agent-ux-banner"
+   "k": "offline alert notice warning session error failure notification",
+   "registry": "agent-ux-banner",
+   "added": "2026-12-19"
   },
   "vg-confirm": {
    "tag": "vg-confirm",
@@ -1675,8 +1760,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "delete dialog modal danger irreversible destructive",
-   "registry": "agent-ux-confirm"
+   "k": "delete dialog modal danger irreversible destructive confirm approve popup remove",
+   "registry": "agent-ux-confirm",
+   "added": "2026-12-19"
   },
   "vg-empty": {
    "tag": "vg-empty",
@@ -1692,8 +1778,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "blank zero no results first use onboarding",
-   "registry": "agent-ux-empty"
+   "k": "blank zero no results first use onboarding search",
+   "registry": "agent-ux-empty",
+   "added": "2026-12-19"
   },
   "vg-error": {
    "tag": "vg-error",
@@ -1709,8 +1796,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "failed retry problem validation",
-   "registry": "agent-ux-error"
+   "k": "failed retry problem validation error failure alert",
+   "registry": "agent-ux-error",
+   "added": "2026-12-19"
   },
   "vg-inline-edit": {
    "tag": "vg-inline-edit",
@@ -1726,8 +1814,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "rename save text field edit",
-   "registry": "agent-ux-inline-edit"
+   "k": "rename save text field edit error failed form input",
+   "registry": "agent-ux-inline-edit",
+   "added": "2026-12-19"
   },
   "vg-progress": {
    "tag": "vg-progress",
@@ -1743,8 +1832,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "loading bar percent steps spinner",
-   "registry": "agent-ux-progress"
+   "k": "loading bar percent steps spinner wait waiting progress",
+   "registry": "agent-ux-progress",
+   "added": "2026-12-19"
   },
   "vg-skeleton": {
    "tag": "vg-skeleton",
@@ -1760,8 +1850,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "loading placeholder shimmer",
-   "registry": "agent-ux-skeleton"
+   "k": "loading placeholder shimmer wait",
+   "registry": "agent-ux-skeleton",
+   "added": "2026-12-19"
   },
   "vg-state-switcher": {
    "tag": "vg-state-switcher",
@@ -1778,7 +1869,8 @@
     "stage": "pad"
    },
    "k": "debug preview force test",
-   "registry": "agent-ux-state-switcher"
+   "registry": "agent-ux-state-switcher",
+   "added": "2026-12-19"
   },
   "vg-toaster": {
    "tag": "vg-toaster",
@@ -1795,8 +1887,9 @@
     "stage": "pad",
     "whole": true
    },
-   "k": "toast undo notification snackbar alert message",
-   "registry": "agent-ux-toaster"
+   "k": "toast undo notification snackbar alert message revert reverse error failure",
+   "registry": "agent-ux-toaster",
+   "added": "2026-12-19"
   },
   "vg-collapse": {
    "tag": "vg-collapse",
@@ -1813,7 +1906,8 @@
     "stage": "pad"
    },
    "k": "accordion disclosure expand details toggle",
-   "registry": "agent-ux-collapse"
+   "registry": "agent-ux-collapse",
+   "added": "2026-12-19"
   },
   "vg-motion-lab": {
    "tag": "vg-motion-lab",
@@ -1830,7 +1924,8 @@
     "stage": "flush"
    },
    "k": "easing curves spring animation debug",
-   "registry": "agent-ux-motion-lab"
+   "registry": "agent-ux-motion-lab",
+   "added": "2026-12-19"
   },
   "vg-number": {
    "tag": "vg-number",
@@ -1847,7 +1942,8 @@
     "stage": "pad"
    },
    "k": "counter ticker animate count digits",
-   "registry": "agent-ux-number"
+   "registry": "agent-ux-number",
+   "added": "2026-12-19"
   },
   "vg-presence-list": {
    "tag": "vg-presence-list",
@@ -1864,7 +1960,8 @@
     "stage": "pad"
    },
    "k": "animate enter exit reorder flip list",
-   "registry": "agent-ux-presence-list"
+   "registry": "agent-ux-presence-list",
+   "added": "2026-12-19"
   },
   "vg-reveal": {
    "tag": "vg-reveal",
@@ -1881,7 +1978,8 @@
     "stage": "pad"
    },
    "k": "scroll animation fade enter",
-   "registry": "agent-ux-reveal"
+   "registry": "agent-ux-reveal",
+   "added": "2026-12-19"
   },
   "vg-stream-text": {
    "tag": "vg-stream-text",
@@ -1897,8 +1995,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "typing typewriter streaming tokens",
-   "registry": "agent-ux-stream-text"
+   "k": "typing typewriter streaming tokens loading chat message",
+   "registry": "agent-ux-stream-text",
+   "added": "2026-12-19"
   },
   "vg-swap": {
    "tag": "vg-swap",
@@ -1914,8 +2013,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "icon label transition morph copy",
-   "registry": "agent-ux-swap"
+   "k": "icon label transition morph copy button",
+   "registry": "agent-ux-swap",
+   "added": "2026-12-19"
   },
   "vg-brand-switcher": {
    "tag": "vg-brand-switcher",
@@ -1931,8 +2031,9 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "theme skin colours picker dark",
-   "registry": "agent-ux-brand-switcher"
+   "k": "theme skin colours picker dark brand light",
+   "registry": "agent-ux-brand-switcher",
+   "added": "2026-12-19"
   }
  },
  "blocks": [

@@ -24,7 +24,7 @@ Then open:
   or use the brand select in the top bar.
 - <http://localhost:4173/docs/index.html>: every part, live, each with its own page (`docs/c.html?c=<tag>`: examples, code, API);
   `docs/blocks.html`, `docs/choreography.html` and `docs/start.html` for composed screens, motion and setup;
-  <http://localhost:4173/docs/themes.html> for the brands side by side and a "make your own" editor.
+  <http://localhost:4173/docs/themes.html> for the eight brands on one live screen, <http://localhost:4173/docs/brand.html> to make your own.
 
 ```bash
 tools/test.sh

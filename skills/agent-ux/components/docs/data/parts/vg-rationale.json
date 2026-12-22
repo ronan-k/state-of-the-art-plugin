@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "why reason explanation confidence because",
+ "k": "why reason explanation confidence because unsure uncertain",
  "registry": "agent-ux-rationale",
  "file": "agent/rationale.js",
  "module": "agent/index.js",

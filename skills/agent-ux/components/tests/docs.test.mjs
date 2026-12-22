@@ -4,8 +4,10 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { build, choices, parseProps, parseEvents, parseExamples, mdBlocks } from '../docs/build.mjs';
+import { addedDays, build, choices, parseProps, parseEvents, parseExamples, mdBlocks } from '../docs/build.mjs';
 import { searchParts, brief, htmlSnippet, htmlWithProps, jsxWithProps, reactCode, literal, addCommand, MANAGERS } from '../docs/code.js';
+import { PAGES, findAll, newParts } from '../docs/find.js';
+import { keepStill, shift } from '../docs/quiet.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const files = build();
@@ -150,6 +152,62 @@ test('searchParts: a word for the job finds the part, a tag finds itself first',
   assert.deepEqual(tags('zzzz'), []);
 });
 
+test('everyday words find every part that does the job', () => {
+  const want = {
+    money: 'approval receipt budget cost-chart customer-receipt permission-ask kinetic-scene', approve: 'approval plan permission-ask email-draft confirm',
+    consent: 'approval permission-ask', undo: 'receipt timeline did-for-you checkpoint toaster kinetic-scene', voice: 'voice-mode kinetic-voice voice-bar waveform',
+    mic: 'voice-mode voice-bar', waiting: 'waiting progress async activity', loading: 'skeleton progress waiting async', error: 'error failure async form toaster',
+    failure: 'failure error tool-call', chat: 'message thread prompt-input assistant-sheet', file: 'attachment prompt-input artifact', table: 'data-table run-table audit-log',
+    search: 'run-table timeline audit-log',
+  };
+  for (const [word, tags] of Object.entries(want)) {
+    const found = searchParts(index, word).map((p) => p.tag);
+    for (const t of tags.split(' ')) assert.ok(found.includes(`vg-${t}`), `“${word}” does not find vg-${t}`);
+  }
+});
+
+test('the palette lists parts, then blocks, then pages, and every address exists', () => {
+  const names = (q) => Object.fromEntries(findAll(index, q).map((g) => [g.label, g.rows.map((r) => r.name)]));
+  assert.deepEqual(Object.keys(names('')), ['Parts', 'Blocks', 'Pages']);
+  assert.equal(names('').Parts.length, Object.keys(index.parts).length);
+  assert.equal(names('').Blocks.length, index.blocks.length);
+  assert.equal(names('voice').Blocks[0], 'Voice mode');
+  assert.ok(names('brand').Pages.includes('Brand') && names('brand').Pages.includes('Themes'));
+  assert.equal(names('changelog').Pages[0], 'What changed');
+  assert.deepEqual(findAll(index, 'zzzz'), []);
+  const start = readFileSync(join(ROOT, 'docs/start.html'), 'utf8');
+  for (const g of findAll(index, '').slice(1)) for (const r of g.rows) {
+    const [page, hash] = r.href.split('#');
+    assert.ok(existsSync(join(ROOT, 'docs', page)), r.href);
+    if (page === 'start.html' && hash) assert.ok(start.includes(`aria-controls="${hash}"`), `${r.href}: no such tab`);
+  }
+  assert.equal(findAll(index, '').at(-1).rows.filter((r) => r.href.startsWith('start.html#')).length, start.match(/role="tab"/g).length, 'every tab of Start is listed');
+});
+
+test('every page of the site is in the data, the palette and llms.txt', () => {
+  const pages = readdirSync(join(ROOT, 'docs')).filter((f) => f.endsWith('.html') && !['c.html', 'frame.html'].includes(f)).map((f) => f.replace('.html', ''));
+  assert.deepEqual([...index.pages].sort(), pages.sort());
+  assert.deepEqual(PAGES.map((p) => p.page).sort(), pages.sort());
+  const llms = readFileSync(join(ROOT, 'docs/llms.mjs'), 'utf8');
+  for (const p of pages) assert.ok(llms.includes(`](${p}.html)`), `docs/llms.mjs does not list ${p}.html`);
+});
+
+/* ---------- new parts ---------- */
+
+test('a part is new for a week, unless most of the library is', () => {
+  const day = (n) => new Date(Date.UTC(2026, 11, 22) - n * 86400000).toISOString().slice(0, 10);
+  const kit = (...ages) => ({ parts: Object.fromEntries(ages.map((n, i) => [`vg-${i}`, { tag: `vg-${i}`, added: n === null ? '' : day(n) }])) });
+  const now = Date.UTC(2026, 11, 22, 12);
+  assert.deepEqual([...newParts(kit(0, 7, 8, 40, null, 90, 90), now)], ['vg-0', 'vg-1']);
+  assert.equal(newParts(kit(1, 2, 3), now).size, 0, 'a young kit marks nothing');
+});
+
+test('addedDays says null where git cannot answer', () => {
+  assert.equal(addedDays(join(ROOT, 'no-such-folder'), ['agent']), null);
+  const days = addedDays(ROOT, ['agent']);
+  if (days) assert.match(days['agent/plan.js'], /^\d{4}-\d\d-\d\d$/);
+});
+
 /* ---------- what the pages copy ---------- */
 
 test('the brief for an agent names the tag, what it is, its props, its events and an example', () => {
@@ -245,4 +303,62 @@ test('choices reads the values a comment lists', () => {
   assert.deepEqual(choices("'' | 'resuming' | 'failed'. Set by the part"), { values: ['', 'resuming', 'failed'], open: false });
   assert.deepEqual(choices('observe | ask, or your own sentence'), { values: ['observe', 'ask'], open: true });
   assert.equal(choices('A sentence, no list'), null);
+});
+
+/* ---------- previews do not move the page ---------- */
+
+/** A window with just what docs/quiet.js touches; `calls` lists what reached the browser's own methods. */
+function standIn() {
+  const calls = [];
+  const heard = {};
+  class Element { scrollIntoView() { calls.push('scrollIntoView'); } getBoundingClientRect() { return this.rect; } getRootNode() { return {}; } }
+  class HTMLElement extends Element { focus() { calls.push('focus'); } }
+  const win = {
+    Element, HTMLElement, document: { body: {}, documentElement: {} },
+    getComputedStyle: () => ({ overflowY: 'auto', overflowX: 'visible' }),
+    addEventListener: (type, fn) => { heard[type] = fn; },
+    focus() { calls.push('window.focus'); },
+  };
+  return { win, calls, heard, make: (props) => Object.assign(new HTMLElement(), props) };
+}
+
+test('a card or a thumbnail never takes focus, whatever its example does', () => {
+  const { win, calls, heard, make } = standIn();
+  keepStill(win, { preview: true });
+  const el = make({ rect: { top: 0, bottom: 10, left: 0, right: 10 } });
+  heard.pointerdown?.({ isTrusted: true });
+  el.focus();
+  el.scrollIntoView();
+  win.focus();
+  assert.deepEqual(calls, []);
+});
+
+test('the main preview takes focus only once someone has pressed something in it', () => {
+  const { win, calls, heard, make } = standIn();
+  keepStill(win);
+  const el = make({ rect: { top: 0, bottom: 10, left: 0, right: 10 } });
+  el.focus();
+  heard.pointerdown({ isTrusted: false }); // an example that plays a press is not a person
+  el.focus();
+  assert.deepEqual(calls, []);
+  heard.pointerdown({ isTrusted: true });
+  el.focus();
+  el.scrollIntoView();
+  assert.deepEqual(calls, ['focus', 'scrollIntoView']);
+});
+
+test('held, scrollIntoView still scrolls the list the row is in', () => {
+  const { win, make } = standIn();
+  keepStill(win, { preview: true });
+  const list = make({ rect: { top: 100, bottom: 200, left: 0, right: 100 }, scrollHeight: 400, clientHeight: 100, scrollWidth: 100, clientWidth: 100, scrollTop: 0 });
+  make({ rect: { top: 250, bottom: 270, left: 0, right: 100 }, parentElement: list }).scrollIntoView({ block: 'nearest' });
+  assert.equal(list.scrollTop, 70);
+  assert.equal(shift(110, 120, 100, 200, 'nearest'), 0);
+  assert.equal(shift(110, 120, 100, 200, 'start'), 10);
+  assert.equal(shift(140, 160, 100, 200, 'center'), 0);
+});
+
+test('the frame is held before any part or example is imported', () => {
+  const src = readFileSync(join(ROOT, 'docs/frame.js'), 'utf8');
+  assert.ok(src.indexOf('keepStill(window') > 0 && src.indexOf('keepStill(window') < src.indexOf('await Promise.all(imports'));
 });

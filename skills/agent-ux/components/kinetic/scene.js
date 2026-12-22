@@ -332,8 +332,16 @@ export class VgKineticScene extends VgElement {
     .static .stamp { opacity: 1; transform: rotate(-8deg); }
     .static .courier.covered, .static .sys.covered { opacity: 0; }
 
+    /* A column of medium width, such as the preview beside a panel: still side by side, with a smaller phone, so both are seen at once. */
+    @container (min-width: 681px) and (max-width: 820px) {
+      .stage { min-height: 660px; padding: var(--vg-s-7) var(--vg-s-6) var(--vg-s-7) var(--vg-s-7); gap: var(--vg-s-6); }
+      .stage .utterance { font-size: clamp(26px, 4.6cqi, 38px); }
+      .left { gap: var(--vg-s-6); }
+      .chapters .l { font-size: var(--vg-text-xs); }
+      .phone { zoom: 0.76; }
+    }
     /* Narrow: sentence and phone stay on one screen, so every flight can be followed. */
-    @container (max-width: 820px) {
+    @container (max-width: 680px) {
       .stage { grid-template-columns: 1fr; justify-items: center; align-content: start; min-height: 0;
         padding: var(--vg-s-6) var(--vg-s-5) var(--vg-s-6); gap: var(--vg-s-5); }
       .left { justify-items: start; width: 100%; gap: var(--vg-s-4); }

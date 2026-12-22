@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "cost spend limit money time cap tokens usage",
+ "k": "cost spend limit money time cap tokens usage price progress",
  "registry": "agent-ux-budget",
  "file": "agent/budget.js",
  "module": "agent/index.js",

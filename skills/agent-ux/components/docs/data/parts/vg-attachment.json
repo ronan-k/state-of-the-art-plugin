@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "file upload document image remove",
+ "k": "file upload document image remove error failed chat attachment",
  "registry": "agent-ux-attachment",
  "file": "chat/attachment.js",
  "module": "chat/index.js",

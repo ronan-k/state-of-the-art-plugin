@@ -41,24 +41,6 @@
     customElements.whenDefined('vg-prompt-input').then(start);
     document.getElementById('pi-i-reset').addEventListener('click', () => { el.clear(); start(); ev.textContent = 'Pick a mention, then press Enter to see vg-submit.'; });
   </script>
-  <template data-react>
-import { VgPromptInput } from "@/components/agent-ux/prompt-input";
-
-<VgPromptInput
-  label="Message the refund agent"
-  maxLength={2000}
-  busy={running}
-  commands={[
-    { trigger: "/", value: "refund", label: "Refund an order in full" },
-    { trigger: "@", value: "order-4821", label: "Order #4821, desk lamp", hint: "84,00 €" },
-  ]}
-  queued={queue}
-  onSubmit={(e) => send(e.detail.text, e.detail.attachments)}
-  onQueue={(e) => setQueue((q) => [...q, e.detail.text])}
-  onQueueRemove={(e) => setQueue((q) => q.filter((_, i) => i !== e.detail.index))}
-  onStop={stop}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="running" title="Agent running, messages queued" note="The field stays live while the agent works: Enter queues the message instead of sending it, each queued line can be removed, and Send became Stop.">

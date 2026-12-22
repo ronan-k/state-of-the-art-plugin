@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "link document reference url read",
+ "k": "link document reference url read file search",
  "registry": "agent-ux-source",
  "file": "agent/source.js",
  "module": "agent/index.js",

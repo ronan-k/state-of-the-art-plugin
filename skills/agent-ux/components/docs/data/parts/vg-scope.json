@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "permissions access memory forget privacy data tools",
+ "k": "permissions access memory forget privacy data tools security",
  "registry": "agent-ux-scope",
  "file": "agent/scope.js",
  "module": "agent/index.js",

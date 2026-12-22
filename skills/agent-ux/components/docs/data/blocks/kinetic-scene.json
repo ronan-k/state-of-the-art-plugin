@@ -17,7 +17,7 @@
    ],
    "body": "<vg-kinetic-scene></vg-kinetic-scene>",
    "code": "<vg-kinetic-scene></vg-kinetic-scene>",
-   "react": "import { VgKineticScene } from \"@/components/agent-ux/kinetic-scene\";\n\n<VgKineticScene brand=\"bonk\" mood=\"relaxed\" className=\"block w-full\" />"
+   "react": "\"use client\";\nimport { VgKineticScene } from \"@/components/agent-ux/kinetic-scene\";\nimport \"@/components/agent-ux/kit/themes/scoped.css\"; // the brands: registry item agent-ux-themes\n\nexport default function SceneExample() {\n  return <VgKineticScene brand=\"bonk\" className=\"block w-full\" />;\n}"
   }
  ],
  "parts": [

@@ -56,6 +56,7 @@ fetched), setext headings, indented code, reference links. Links: `http`, `https
 `target="_blank" rel="noopener noreferrer"`.
 
 CSS custom properties: `--vg-md-measure` (default `68ch`), `--vg-md-size` (default `--vg-text-md`).
+
 Keyboard: tables are focusable scroll regions; citation markers and links are in the tab order.
 
 ## `<vg-code-block>` (`code-block.js`)
@@ -227,6 +228,7 @@ Keyboard: a list of real buttons, Tab and Enter.
 | `reasons` | String[] | `[]` | Short reasons, one line each. |
 
 Slot: default, for richer content inside the disclosure. Event: `vg-toggle` `{ open }`.
+
 Keyboard: the summary is a button with `aria-expanded`; collapsed content is `inert`.
 
 ## Pure modules (no DOM, importable from node)

@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "delete dialog modal danger irreversible destructive",
+ "k": "delete dialog modal danger irreversible destructive confirm approve popup remove",
  "registry": "agent-ux-confirm",
  "file": "states/confirm.js",
  "module": "states/index.js",
@@ -167,8 +167,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Methods: <code>show()</code>, <code>close()</code>. Slot: default (extra detail). Events: <code>vg-confirm</code> <code>{ typed }</code> (cancelable: <code>preventDefault()</code> keeps it open), <code>vg-cancel</code>.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Methods: <code>show()</code>, <code>close()</code>. Slot: default (extra detail). Events: <code>vg-confirm</code> <code>{ typed }</code> (cancelable: <code>preventDefault()</code> keeps it open), <code>vg-cancel</code>. Keyboard: opens with focus on the name field, or on the safe button; <code>Escape</code> cancels; <code>Enter</code> in the name field confirms; focus returns to the opener. Opened in the markup at page load it does not take focus.</p>"
+    "html": "<p>Keyboard: opens with focus on the name field, or on the safe button; <code>Escape</code> cancels; <code>Enter</code> in the name field confirms; focus returns to the opener. Opened in the markup at page load it does not take focus.</p>"
    }
   ]
  },

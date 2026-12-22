@@ -17,19 +17,6 @@
     ];
     tracker.latest = { text: 'The carrier scanned your parcel in Lyon. Keep the cracked lamp: no return needed.', by: 'Your assistant', at: '08:15' };
   </script>
-  <template data-react>
-import { VgCaseTracker } from "@/components/agent-ux/case-tracker";
-
-<VgCaseTracker
-  heading="Your replacement lamp"
-  eta={formatDay(shipment.eta)}
-  etaLabel="Carrier estimate"
-  reference={`Order ${order.number} · ${order.item}`}
-  stations={shipment.stations}
-  current={shipment.stations.findIndex((s) => !s.done)}
-  latest={{ text: shipment.lastScan.text, by: "Your assistant", at: shipment.lastScan.time }}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="done" title="Delivered" note="With finished every station is ticked and the date label says Done. The last update closes the case in plain words." stage="phone">

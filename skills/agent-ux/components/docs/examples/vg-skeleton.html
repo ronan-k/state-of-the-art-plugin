@@ -2,11 +2,6 @@
   <div class="ex-panel ex-medium">
     <vg-skeleton variant="row" rows="4" row-height="56"></vg-skeleton>
   </div>
-  <template data-react>
-import { VgSkeleton } from "@/components/agent-ux/skeleton";
-
-{isLoading ? <VgSkeleton variant="row" rows={4} rowHeight={56} /> : <RefundList requests={requests} />}
-  </template>
 </vg-example>
 
 <vg-example id="text" title="Text and a line" note="A single line for a title, then a text block with a ragged edge and a short last line, like a paragraph about to arrive.">
@@ -20,11 +15,6 @@ import { VgSkeleton } from "@/components/agent-ux/skeleton";
   <div class="ex-panel ex-medium">
     <vg-skeleton variant="table" rows="5" row-height="44" columns="2fr 80px 1.4fr 92px"></vg-skeleton>
   </div>
-  <template data-react>
-import { VgSkeleton } from "@/components/agent-ux/skeleton";
-
-<VgSkeleton variant="table" rows={5} rowHeight={44} columns="2fr 80px 1.4fr 92px" />
-  </template>
 </vg-example>
 
 <vg-example id="shape" title="Your own shape" note="For a layout no variant covers, nest bones in the shape slot: here a product photo beside a title and three lines of an order summary.">
