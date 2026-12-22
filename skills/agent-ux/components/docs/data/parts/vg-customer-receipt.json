@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<vg-customer-receipt id=\"cr\"\n  heading=\"Refund sent\"\n  amount=\"84\"\n  what=\"For the desk lamp in order #4821 that arrived cracked.\"\n  method=\"Visa ending 4410\"\n  arrives=\"Usually 3 to 5 working days\"\n  reference=\"RF-4821-01\"></vg-customer-receipt>\n<script type=\"module\">\n  const receipt = document.getElementById('cr');\n  receipt.at = String(Date.now() - 60_000);\n  receipt.undoUntil = String(Date.now() + 29 * 60_000);\n</script>",
    "code": "<vg-customer-receipt id=\"cr\"\n  heading=\"Refund sent\"\n  amount=\"84\"\n  what=\"For the desk lamp in order #4821 that arrived cracked.\"\n  method=\"Visa ending 4410\"\n  arrives=\"Usually 3 to 5 working days\"\n  reference=\"RF-4821-01\"></vg-customer-receipt>\n<script type=\"module\">\n  const receipt = document.getElementById('cr');\n  receipt.at = String(Date.now() - 60_000);\n  receipt.undoUntil = String(Date.now() + 29 * 60_000);\n</script>",
-   "react": "import { VgCustomerReceipt } from \"@/components/agent-ux/customer-receipt\";\n\n<VgCustomerReceipt\n  heading=\"Refund sent\"\n  amount={refund.amount}\n  what={`For the ${refund.item} in order ${order.number} that arrived cracked.`}\n  method={refund.cardLabel}\n  arrives=\"Usually 3 to 5 working days\"\n  reference={refund.reference}\n  at={refund.createdAt}\n  undoUntil={refund.undoUntil}\n  onUndo={async (e) => {\n    e.preventDefault();\n    await api.refunds.cancel(refund.id);\n  }}\n  onShare={() => share(refund.reference)}\n/>"
+   "react": ""
   },
   {
    "id": "final",
@@ -66,7 +66,7 @@
   "stage": "phone",
   "top": 62
  },
- "k": "refund undo confirmation share save payment",
+ "k": "refund undo confirmation share save payment money pay cost price amount revert reverse mobile phone app customer",
  "registry": "agent-ux-customer-receipt",
  "file": "client/customer-receipt.js",
  "module": "client/index.js",

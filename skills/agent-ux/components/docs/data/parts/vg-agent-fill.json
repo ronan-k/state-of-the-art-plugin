@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<vg-agent-fill id=\"af\"\n  heading=\"A new lamp for order #4821\"\n  lede=\"Check each line. Change anything you like.\"\n  confirm-label=\"Looks right, send it\"\n  speed=\"28\"></vg-agent-fill>\n<script type=\"module\">\n  const fill = document.getElementById('af');\n  fill.fields = [\n    { name: 'name', label: 'Name', value: 'Camille Durand', source: 'From your account' },\n    { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From order #4821' },\n    { name: 'item', label: 'Replace', value: 'Desk lamp, brass', source: 'From order #4821' },\n    { name: 'what', label: 'What happened', type: 'textarea', value: 'The base arrived with a crack right across it.', source: 'From your message at 09:12' },\n  ];\n  fill.play();\n</script>\n<script type=\"module\" data-nocode>\n  // Replay every few seconds so the preview stays alive.\n  const fill = document.getElementById('af');\n  setInterval(() => fill.play(), 9000);\n</script>",
    "code": "<vg-agent-fill id=\"af\"\n  heading=\"A new lamp for order #4821\"\n  lede=\"Check each line. Change anything you like.\"\n  confirm-label=\"Looks right, send it\"\n  speed=\"28\"></vg-agent-fill>\n<script type=\"module\">\n  const fill = document.getElementById('af');\n  fill.fields = [\n    { name: 'name', label: 'Name', value: 'Camille Durand', source: 'From your account' },\n    { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From order #4821' },\n    { name: 'item', label: 'Replace', value: 'Desk lamp, brass', source: 'From order #4821' },\n    { name: 'what', label: 'What happened', type: 'textarea', value: 'The base arrived with a crack right across it.', source: 'From your message at 09:12' },\n  ];\n  fill.play();\n</script>",
-   "react": "import { VgAgentFill } from \"@/components/agent-ux/agent-fill\";\n\nconst fields = [\n  { name: \"name\", label: \"Name\", value: customer.name, source: \"From your account\" },\n  { name: \"address\", label: \"Deliver to\", value: order.address, source: `From order ${order.number}` },\n  { name: \"item\", label: \"Replace\", value: \"Desk lamp, brass\", source: `From order ${order.number}` },\n  { name: \"what\", label: \"What happened\", type: \"textarea\", value: summary, source: \"From your message\" },\n];\n\n<VgAgentFill\n  heading={`A new lamp for order ${order.number}`}\n  fields={fields}\n  confirmLabel=\"Looks right, send it\"\n  autoplay\n  onConfirm={(e) => api.replacements.create(order.id, e.detail.values)}\n/>"
+   "react": ""
   },
   {
    "id": "done",
@@ -66,7 +66,7 @@
   "stage": "phone",
   "top": 62
  },
- "k": "form autofill input fields typing complete confirm",
+ "k": "form autofill input fields typing complete confirm approve approval mobile phone app customer edit",
  "registry": "agent-ux-agent-fill",
  "file": "client/agent-fill.js",
  "module": "client/index.js",

@@ -78,7 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "syntax snippet copy highlight pre",
+ "k": "syntax snippet copy highlight pre chat file",
  "registry": "agent-ux-code-block",
  "file": "chat/code-block.js",
  "module": "chat/index.js",

@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "microphone mic mute call hang up audio",
+ "k": "microphone mic mute call hang up audio voice speech speak button",
  "registry": "agent-ux-voice-bar",
  "file": "presence/voice-bar.js",
  "module": "presence/index.js",

@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "rich text streaming format render",
+ "k": "rich text streaming format render chat message",
  "registry": "agent-ux-markdown",
  "file": "chat/markdown.js",
  "module": "chat/index.js",
@@ -145,8 +145,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>CSS custom properties: <code>--vg-md-measure</code> (default <code>68ch</code>), <code>--vg-md-size</code> (default <code>--vg-text-md</code>).</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>CSS custom properties: <code>--vg-md-measure</code> (default <code>68ch</code>), <code>--vg-md-size</code> (default <code>--vg-text-md</code>). Keyboard: tables are focusable scroll regions; citation markers and links are in the tab order.</p>"
+    "html": "<p>Keyboard: tables are focusable scroll regions; citation markers and links are in the tab order.</p>"
    }
   ]
  },

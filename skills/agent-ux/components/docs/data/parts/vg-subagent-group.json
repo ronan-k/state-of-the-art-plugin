@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "delegate parallel workers multi-agent",
+ "k": "delegate parallel workers multi-agent progress",
  "registry": "agent-ux-subagent-group",
  "file": "agent/subagent.js",
  "module": "agent/index.js",

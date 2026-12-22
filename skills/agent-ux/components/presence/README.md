@@ -133,6 +133,7 @@ is announced politely. No events, not focusable.
 | `vg-stop` | `{ label, elapsedMs }` | Cancelable. The host stops the run, then sets `done` |
 
 Elapsed seconds show after 2 s. The label is a polite `role="status"`; the seconds are not announced.
+
 Keyboard: the Stop button is a normal button.
 
 ## `<vg-agent-badge>`

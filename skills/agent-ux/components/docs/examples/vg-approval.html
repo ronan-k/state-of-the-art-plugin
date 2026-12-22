@@ -25,16 +25,6 @@
     });
     document.getElementById('ap-reset').addEventListener('click', reset);
   </script>
-  <template data-react>
-import { VgApproval } from "@/components/agent-ux/approval";
-
-<VgApproval
-  approval={approval}
-  enforcedBy="Finance API"
-  approveLabel="Approve refund"
-  onResolve={(e) => api.resolveApproval(e.detail.id, e.detail.decision, e.detail.args)}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="expiring" title="Expires while you watch" note="This request lapses in 20 seconds. Under 30 seconds the countdown changes tone and is announced once; at zero the buttons are disabled and nothing runs.">

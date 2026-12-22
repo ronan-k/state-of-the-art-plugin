@@ -39,7 +39,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "kpi stats score dashboard measures accuracy",
+ "k": "kpi stats score dashboard measures accuracy data chart graph",
  "registry": "agent-ux-trust-metrics",
  "file": "agent/trust-metrics.js",
  "module": "agent/index.js",

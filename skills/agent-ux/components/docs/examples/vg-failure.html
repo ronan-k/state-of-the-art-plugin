@@ -33,16 +33,6 @@
     }
     document.getElementById('fail-reset').addEventListener('click', reset);
   </script>
-  <template data-react>
-import { VgFailure } from "@/components/agent-ux/failure";
-
-<VgFailure
-  failure={run.failure}
-  onResume={(e) => run.resumeFrom(e.detail.fromStep)}
-  onRetry={(e) => run.retryFrom(e.detail.fromStep)}
-  onHandoff={(e) => desk.handOff(run.id, e.detail)}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="uncertain" title="Outcome not confirmed" note="When the host cannot tell what happened it says so first, as “Not confirmed”, never as a fact. With no Resume on offer, retry runs the failed step again and the finished steps are kept.">

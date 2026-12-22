@@ -107,8 +107,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Sets <code>state</code> on the target for loading, empty, error, partial and ready; clears it for <code>live</code>, <code>long</code>, <code>slow</code>. Event: <code>vg-force-state</code> <code>{ state, target }</code> on user choice: the host handles <code>long</code> (swap in worst-case data) and <code>slow</code> (delay the request).</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Sets <code>state</code> on the target for loading, empty, error, partial and ready; clears it for <code>live</code>, <code>long</code>, <code>slow</code>. Event: <code>vg-force-state</code> <code>{ state, target }</code> on user choice: the host handles <code>long</code> (swap in worst-case data) and <code>slow</code> (delay the request). Keyboard: a radio group: one tab stop, arrows move and select, Home and End jump.</p>"
+    "html": "<p>Keyboard: a radio group: one tab stop, arrows move and select, Home and End jump.</p>"
    }
   ]
  },

@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<div class=\"ex-panel ex-medium\">\n  <vg-skeleton variant=\"row\" rows=\"4\" row-height=\"56\"></vg-skeleton>\n</div>",
    "code": "<div class=\"ex-panel ex-medium\">\n  <vg-skeleton variant=\"row\" rows=\"4\" row-height=\"56\"></vg-skeleton>\n</div>",
-   "react": "import { VgSkeleton } from \"@/components/agent-ux/skeleton\";\n\n{isLoading ? <VgSkeleton variant=\"row\" rows={4} rowHeight={56} /> : <RefundList requests={requests} />}"
+   "react": ""
   },
   {
    "id": "text",
@@ -43,7 +43,7 @@
    "imports": [],
    "body": "<div class=\"ex-panel ex-medium\">\n  <vg-skeleton variant=\"table\" rows=\"5\" row-height=\"44\" columns=\"2fr 80px 1.4fr 92px\"></vg-skeleton>\n</div>",
    "code": "<div class=\"ex-panel ex-medium\">\n  <vg-skeleton variant=\"table\" rows=\"5\" row-height=\"44\" columns=\"2fr 80px 1.4fr 92px\"></vg-skeleton>\n</div>",
-   "react": "import { VgSkeleton } from \"@/components/agent-ux/skeleton\";\n\n<VgSkeleton variant=\"table\" rows={5} rowHeight={44} columns=\"2fr 80px 1.4fr 92px\" />"
+   "react": ""
   },
   {
    "id": "shape",
@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "loading placeholder shimmer",
+ "k": "loading placeholder shimmer wait",
  "registry": "agent-ux-skeleton",
  "file": "states/skeleton.js",
  "module": "states/index.js",

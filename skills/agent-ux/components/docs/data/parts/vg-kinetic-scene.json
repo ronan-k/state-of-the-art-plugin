@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<vg-kinetic-scene></vg-kinetic-scene>",
    "code": "<vg-kinetic-scene></vg-kinetic-scene>",
-   "react": "import { VgKineticScene } from \"@/components/agent-ux/kinetic-scene\";\n\n<VgKineticScene mood=\"relaxed\" className=\"block w-full\" />"
+   "react": ""
   },
   {
    "id": "hurried",
@@ -91,7 +91,7 @@
   "height": 0,
   "stage": "flush"
  },
- "k": "animation motion undo refund typography hero gate words choreography",
+ "k": "animation motion undo refund typography hero gate words choreography money pay payment cost price amount approve approval confirm consent permission yes revert reverse voice speech mobile phone app brand",
  "registry": "agent-ux-kinetic-scene",
  "file": "kinetic/scene.js",
  "module": "kinetic/index.js",

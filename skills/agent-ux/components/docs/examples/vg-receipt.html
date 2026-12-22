@@ -10,22 +10,6 @@
     write.undoUntil = Date.now() + 90_000;
     document.getElementById('r-costly').at = Date.now() - 120_000;
   </script>
-  <template data-react>
-import { VgReceipt } from "@/components/agent-ux/receipt";
-
-<VgReceipt
-  action="Labelled ticket as “Damaged item”"
-  target="Ticket #9912"
-  tier="write"
-  agent="Refund agent"
-  at={receipt.at}
-  undoUntil={receipt.at + 90_000}
-  onUndo={async (e) => {
-    const ok = await api.undo(receipt.id);
-    if (!ok) e.preventDefault();
-  }}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="running" title="Still running" note="A receipt can exist before the action ends. While it runs it offers no Undo yet; the host switches it to done or failed.">

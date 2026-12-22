@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "kanban tasks board assign todo",
+ "k": "kanban tasks board assign todo progress multi-agent",
  "registry": "agent-ux-taskboard",
  "file": "agent/taskboard.js",
  "module": "agent/index.js",
@@ -110,8 +110,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Groups are ordered Needs you, Failed, Running, Queued, Done; most recently updated first inside a group.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Groups are ordered Needs you, Failed, Running, Queued, Done; most recently updated first inside a group. Keyboard: one row is in the tab order (roving tabindex). Up and Down move between rows across groups, Home and End jump to the first and last, Enter or Space selects. The selected row carries <code>aria-current</code>.</p>"
+    "html": "<p>Keyboard: one row is in the tab order (roving tabindex). Up and Down move between rows across groups, Home and End jump to the first and last, Enter or Space selects. The selected row carries <code>aria-current</code>.</p>"
    }
   ]
  },

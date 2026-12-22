@@ -110,20 +110,51 @@
     });
   </script>
   <template data-react>
-import { AgentRunPanel } from "@/components/agent-ux/agent-run-panel";
-
+"use client";
 // The run in the middle of the desk, as one block: plan, approval gate, controls, timeline with undo.
-<AgentRunPanel
-  plan={run.plan}
-  approval={run.pendingApproval}
-  status={run.status}
-  receipts={run.receipts}
-  onStart={(plan) => api.runs.start(plan)}
-  onResolve={(id, decision, args) => api.approvals.resolve(id, decision, args)}
-  onPause={() => api.runs.pause(run.id)}
-  onResume={() => api.runs.resume(run.id)}
-  onStop={() => api.runs.stop(run.id)}
-  onUndo={(receipt) => api.receipts.undo(receipt)}
-/>
+import { AgentRunPanel, type AgentRunPanelProps } from "@/components/agent-ux/agent-run-panel";
+
+// The run's data. Replace it with yours.
+const plan: AgentRunPanelProps["plan"] = {
+  id: "plan-4821",
+  goal: "Refund Camille Durand for the desk lamp that arrived damaged",
+  steps: [
+    { id: "s1", label: "Read the ticket and its photos", tier: "read", status: "done", targets: ["Ticket #9912"] },
+    { id: "s2", label: "Refund 84,00 € to the card", tier: "costly", status: "pending", targets: ["order #4821"] },
+    { id: "s3", label: "Email the confirmation", tier: "costly", status: "pending", targets: ["Camille Durand"] },
+  ],
+};
+const approval: AgentRunPanelProps["approval"] = {
+  id: "apr_7f3k",
+  title: "Refund 84,00 € to Camille Durand",
+  tier: "costly",
+  tool: "refunds.create",
+  toolLabel: "Money goes back to the card used for order #4821",
+  args: { order: "#4821", amount: 84, reason: "damaged" },
+  expiresAt: Date.now() + 5 * 60_000,
+};
+const receipts: AgentRunPanelProps["receipts"] = [
+  { id: "r1", action: "Read the ticket and its photos", target: "Ticket #9912", tier: "read", status: "done", at: Date.now() - 60_000 },
+];
+
+export default function RefundDeskExample() {
+  return (
+    <AgentRunPanel
+      plan={plan}
+      approval={approval}
+      status="running"
+      receipts={receipts}
+      onStart={(next) => console.log("start", next)}
+      onResolve={(id, decision, args) => {
+        // Your code. Check the approval on your server too: this is a request, not a permission.
+        console.log("resolve", id, decision, args);
+      }}
+      onPause={() => { /* your code */ }}
+      onResume={() => { /* your code */ }}
+      onStop={() => { /* your code */ }}
+      onUndo={(receipt) => console.log("undo", receipt)}
+    />
+  );
+}
   </template>
 </vg-example>

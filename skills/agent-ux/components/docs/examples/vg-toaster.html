@@ -1,5 +1,6 @@
 <vg-example id="overview" title="Feedback that does not block" note="toast() for an acknowledgement, undoable() for act-then-Undo. Three show at most and the rest wait; timers pause on hover, on focus and while the tab is hidden. F6 moves focus to the newest toast and back." card>
-  <div class="ex-stack">
+  <!-- Room under the buttons for the toasts, which sit at the bottom of the page. -->
+  <div class="ex-stack" style="align-content: start; min-height: 400px">
     <div class="ex-row">
       <button type="button" class="ex-btn" id="to-save">Save a note</button>
       <button type="button" class="ex-btn" id="to-decline">Decline 3 requests</button>
@@ -25,14 +26,8 @@
     $('to-many').addEventListener('click', () => {
       ['Hugo Marchand', 'Nadia Benali', 'Bastien Leroy', 'Inès Roche', 'Julien Roche'].forEach((n) => toast({ message: `Approved the refund for ${n}`, tone: 'success' }));
     });
-  </script>
-  <script type="module" data-nocode>
-    // So the preview shows toasts without a click, once the buttons above are wired.
-    await import('../states/toaster.js');
-    setTimeout(() => {
-      document.getElementById('to-decline').click();
-      document.getElementById('to-save').click();
-    }, 200);
+    // Two to start with, so there is something to see before a click.
+    setTimeout(() => { $('to-decline').click(); $('to-save').click(); }, 200);
   </script>
 </vg-example>
 

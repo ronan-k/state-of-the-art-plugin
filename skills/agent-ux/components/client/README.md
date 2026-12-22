@@ -57,7 +57,9 @@ Slot: the screen (fills 390 x 790 under the status bar). No events. Not focusabl
 | `state` | String | `idle` | `idle`, `listening`, `thinking` (shows a typing bubble) |
 
 Events: `vg-send { text, source }` (cancelable; the message is appended unless prevented), `vg-mic { listening }`
-(cancelable). Method: `say(role, text)`. Keyboard: Enter sends; chips and buttons are real buttons.
+(cancelable). Method: `say(role, text)`.
+
+Keyboard: Enter sends; chips and buttons are real buttons.
 
 ## `<vg-permission-ask>`
 

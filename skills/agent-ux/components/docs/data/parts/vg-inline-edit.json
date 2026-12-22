@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "rename save text field edit",
+ "k": "rename save text field edit error failed form input",
  "registry": "agent-ux-inline-edit",
  "file": "states/inline-edit.js",
  "module": "states/index.js",
@@ -152,8 +152,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Without <code>save</code>: listen to <code>vg-save</code> <code>{ value, previous }</code> and call <code>resolve()</code> or <code>reject(message)</code>. Getter: <code>draft</code>. Events: <code>vg-save</code>, <code>vg-saved</code> <code>{ value, previous }</code>, <code>vg-save-failed</code> <code>{ value, error }</code>, <code>vg-discard</code> <code>{ value }</code>.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Without <code>save</code>: listen to <code>vg-save</code> <code>{ value, previous }</code> and call <code>resolve()</code> or <code>reject(message)</code>. Getter: <code>draft</code>. Events: <code>vg-save</code>, <code>vg-saved</code> <code>{ value, previous }</code>, <code>vg-save-failed</code> <code>{ value, error }</code>, <code>vg-discard</code> <code>{ value }</code>. Keyboard: the value is a button (Enter or Space edits); <code>Enter</code> saves, <code>Escape</code> cancels. On failure the field reopens with the typed text; focus goes back to it only if it was still in the component.</p>"
+    "html": "<p>Keyboard: the value is a button (Enter or Space edits); <code>Enter</code> saves, <code>Escape</code> cancels. On failure the field reopens with the typed text; focus goes back to it only if it was still in the component.</p>"
    }
   ]
  },

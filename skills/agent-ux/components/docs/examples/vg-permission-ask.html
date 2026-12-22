@@ -6,21 +6,6 @@
     to="Your Visa ending 4410"
     undo="Yes, for 30 minutes after you approve"
     approve-label="Yes, refund me"></vg-permission-ask>
-  <template data-react>
-import { VgPermissionAsk } from "@/components/agent-ux/permission-ask";
-
-<VgPermissionAsk
-  heading="Refund your cracked lamp?"
-  amount={84}
-  what="We send the money back for the lamp in order #4821, delivery included"
-  to="Your Visa ending 4410"
-  undo="Yes, for 30 minutes after you approve"
-  approveLabel="Yes, refund me"
-  onApprove={(e) => api.refunds.approve(order.id, e.detail)}
-  onDecline={() => api.refunds.decline(order.id)}
-  onChangeRequest={() => openChat("Change the refund")}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="final" title="Cannot be taken back" note="With final, the undo line becomes a caution with a lock instead of disappearing. No amount is set, so no big number is shown, and the reason line says why the assistant is asking." stage="phone">

@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "progress timeline stepper stations steps stages",
+ "k": "progress timeline stepper stations steps stages wait waiting loading",
  "registry": "agent-ux-run-track",
  "file": "agent/run-track.js",
  "module": "agent/index.js",

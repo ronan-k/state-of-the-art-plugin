@@ -260,7 +260,12 @@
    {
     "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Slots: default (body, marked <code>aria-busy</code> while drafting), <code>footer</code>. Methods: <code>queueEdit(edit)</code>, <code>heldEdits</code>. Keyboard: Escape leaves the full view; focus stays inside it and returns to the button.</p>"
+    "html": "<p>Slots: default (body, marked <code>aria-busy</code> while drafting), <code>footer</code>. Methods: <code>queueEdit(edit)</code>, <code>heldEdits</code>.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: Escape leaves the full view; focus stays inside it and returns to the button.</p>"
    }
   ]
  },

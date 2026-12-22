@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "restore revert versions rollback undo compare",
+ "k": "restore revert versions rollback undo compare reverse file history log diff",
  "registry": "agent-ux-version-history",
  "file": "canvas/version-history.js",
  "module": "canvas/index.js",

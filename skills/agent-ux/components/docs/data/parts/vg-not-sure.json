@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<vg-not-sure id=\"ns\"\n  heading=\"Which would help most?\"\n  heard=\"The lamp came broken, can you sort the whole order out?\"\n  understood=\"Your desk lamp arrived cracked. “The whole order” could mean one of these:\"></vg-not-sure>\n<script type=\"module\">\n  document.getElementById('ns').options = [\n    { id: 'lamp', title: 'Send a new lamp', detail: 'Free, posted tomorrow', icon: 'refresh' },\n    { id: 'refund', title: 'Refund the lamp, 79,00 €', detail: 'Back on your card, the delivery fee stays', icon: 'coin' },\n    { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'Lamp and delivery, no need to send it back', icon: 'box' },\n  ];\n</script>",
    "code": "<vg-not-sure id=\"ns\"\n  heading=\"Which would help most?\"\n  heard=\"The lamp came broken, can you sort the whole order out?\"\n  understood=\"Your desk lamp arrived cracked. “The whole order” could mean one of these:\"></vg-not-sure>\n<script type=\"module\">\n  document.getElementById('ns').options = [\n    { id: 'lamp', title: 'Send a new lamp', detail: 'Free, posted tomorrow', icon: 'refresh' },\n    { id: 'refund', title: 'Refund the lamp, 79,00 €', detail: 'Back on your card, the delivery fee stays', icon: 'coin' },\n    { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'Lamp and delivery, no need to send it back', icon: 'box' },\n  ];\n</script>",
-   "react": "import { VgNotSure } from \"@/components/agent-ux/not-sure\";\n\n<VgNotSure\n  heading=\"Which would help most?\"\n  heard={lastMessage.text}\n  understood=\"Your desk lamp arrived cracked. “The whole order” could mean one of these:\"\n  options={readings}\n  onChoose={(e) => agent.continueWith(e.detail.id)}\n  onPerson={() => openHandoff()}\n/>"
+   "react": ""
   },
   {
    "id": "chosen",
@@ -53,7 +53,7 @@
   "stage": "phone",
   "top": 62
  },
- "k": "clarify ambiguous choose options question unsure",
+ "k": "clarify ambiguous choose options question unsure person mobile phone app customer uncertain",
  "registry": "agent-ux-not-sure",
  "file": "client/not-sure.js",
  "module": "client/index.js",

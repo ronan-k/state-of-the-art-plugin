@@ -39,7 +39,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "reference footnote source link quote",
+ "k": "reference footnote source link quote chat popover tooltip",
  "registry": "agent-ux-citation",
  "file": "agent/citation.js",
  "module": "agent/index.js",

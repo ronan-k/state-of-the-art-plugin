@@ -149,6 +149,7 @@ around from where it is. Siblings are pushed by the natural flow only.
 | default | The content |
 
 Methods: `toggle(force?)`; property `controllers` (the buttons that name it).
+
 Keyboard: none of its own. Any `<button aria-controls="id">` in the same document or shadow root toggles it with
 Enter or Space and gets `aria-expanded`. Closed content is `inert` and `visibility: hidden`: not focusable, not
 read. Give the element an `id` (one is generated if missing, but a button needs to know it).
@@ -168,7 +169,9 @@ largest state and never changes size.
 | default | The states, each with `data-value` |
 
 CSS: `--vg-swap-justify` (`start` by default; `center` inside a button).
-Events: none. Keyboard: none. It announces nothing: hidden states are `visibility: hidden`, and a host that needs
+Events: none.
+
+Keyboard: none. It announces nothing: hidden states are `visibility: hidden`, and a host that needs
 the change spoken calls `announce()` itself (the visible label of a button changing is not announced by itself).
 
 ## `<vg-number>`
@@ -187,6 +190,7 @@ A number that changes in front of the user.
 | `mode` | String | `roll` | `roll`: changed digits roll, up when the number grows. `count`: runs through the values in between |
 
 Property `text`: the formatted value. Events, slots, keyboard: none.
+
 Accessibility: the formatted value is a text node, updated in the same task as the prop; the animated digits are
 `aria-hidden`. It is not a live region: wrap it in one, or call `announce()`, if a change must be spoken.
 Timing: each digit takes `--vg-spring-snappy-dur`, units first, the whole roll inside `--vg-dur-3`.
@@ -210,6 +214,7 @@ Enter, exit and FLIP reorder for any children. Drive it with plain DOM calls (`a
 Property `items`: the children that are really members (excludes those playing their exit).
 CSS: the host is a one-column grid with `gap: var(--vg-presence-gap, var(--vg-s-4))` and `position: relative`;
 restyle it from outside.
+
 Accessibility: a leaving child is `inert` and `aria-hidden` at once. The component sets no role: add
 `role="list"` and `role="listitem"` yourself when it is a list. If focus was inside a removed child, move it
 before removing (the browser drops it otherwise, as with any removal).
@@ -240,6 +245,7 @@ Behaviour: chunks are batched per animation frame; each word is a span that fade
 whitespace is kept as written (`white-space: pre-wrap`); words that have finished fading are folded back into
 text on the next frame, so the DOM holds only the last few frames' spans. Text is inserted as text nodes: markup
 in a token is shown, never parsed. Text present when the element connects does not fade.
+
 Accessibility: the host has `aria-busy="true"` while streaming. It is not a live region (streaming text must not be
 one); announce the settled text from `vg-settled` if it should be spoken.
 
@@ -301,6 +307,7 @@ Docs and development tool.
 | `vg-motion-settings` | `{ speed, reduced }` | On `:root`, from `setMotionSpeed` / `setReducedMotion` |
 
 Method: `play()`.
+
 Keyboard: the curves and the speeds are native radio groups (Tab to the group, arrow keys to choose); "Reduced
 motion" is a native checkbox (Space); Play is a button.
 The two page switches are global: speed overrides the duration tokens on `:root`, "Reduced motion" sets

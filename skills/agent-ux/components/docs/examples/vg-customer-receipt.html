@@ -11,25 +11,6 @@
     receipt.at = String(Date.now() - 60_000);
     receipt.undoUntil = String(Date.now() + 29 * 60_000);
   </script>
-  <template data-react>
-import { VgCustomerReceipt } from "@/components/agent-ux/customer-receipt";
-
-<VgCustomerReceipt
-  heading="Refund sent"
-  amount={refund.amount}
-  what={`For the ${refund.item} in order ${order.number} that arrived cracked.`}
-  method={refund.cardLabel}
-  arrives="Usually 3 to 5 working days"
-  reference={refund.reference}
-  at={refund.createdAt}
-  undoUntil={refund.undoUntil}
-  onUndo={async (e) => {
-    e.preventDefault();
-    await api.refunds.cancel(refund.id);
-  }}
-  onShare={() => share(refund.reference)}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="final" title="No undo" note="When the action cannot be taken back, the receipt says why instead of leaving the customer to look for a button." stage="phone">

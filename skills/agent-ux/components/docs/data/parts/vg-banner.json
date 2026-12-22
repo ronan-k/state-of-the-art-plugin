@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "flush"
  },
- "k": "offline alert notice warning session",
+ "k": "offline alert notice warning session error failure notification",
  "registry": "agent-ux-banner",
  "file": "states/banner.js",
  "module": "states/index.js",

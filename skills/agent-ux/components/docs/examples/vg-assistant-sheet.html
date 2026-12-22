@@ -12,20 +12,6 @@
       sheet.suggestions = ['Refund the 84,00 €', 'Send a new one', 'Talk to a person'];
     }, 2500);
   </script>
-  <template data-react>
-import { VgAssistantSheet } from "@/components/agent-ux/assistant-sheet";
-
-<VgAssistantSheet
-  heading="Your assistant"
-  messages={messages}
-  suggestions={suggestions}
-  state={pending ? "thinking" : "idle"}
-  onSend={(e) => {
-    e.preventDefault();
-    send(e.detail.text);
-  }}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="thinking" title="Thinking" note="state=&quot;thinking&quot; adds a typing bubble under the last message and says Thinking in the header." stage="phone">

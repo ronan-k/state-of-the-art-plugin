@@ -14,11 +14,6 @@ turns them into `docs/data/parts/<tag>.json`, and `docs/frame.html?c=<tag>&ex=<i
     const el = document.getElementById('ap');
     el.approval = { /* … */ };
   </script>
-  <template data-react>
-import { VgApproval } from "@/components/agent-ux/approval";
-
-<VgApproval approval={approval} enforcedBy="Finance API" onResolve={(e) => send(e.detail)} />
-  </template>
 </vg-example>
 ```
 
@@ -41,5 +36,6 @@ Rules:
 - Mark what the reader should not copy with `data-nocode` (control bars, event readouts). It runs, but the Code tab leaves it out. `data-nocard` hides an element on the gallery card.
 - Layout helpers come from `docs/frame.css` only: `ex-stack`, `ex-stack-lg`, `ex-row`, `ex-row-center`, `ex-grid-2`, `ex-narrow`, `ex-medium`, `ex-label`, `ex-bar` (+ `button`, `ex-ev`), `ex-panel`, `ex-prose`, `ex-chat` (a 420 px tall box for a thread), `ex-pad`, `ex-btn` (a plain button or link in slotted content). No inline hex colours, no px font sizes: kit tokens.
 - Content is realistic and from one world: a support team's refund desk (orders, customers, tickets, emails), or the brand's own world for client parts. No lorem ipsum, no exclamation marks.
-- `<template data-react>` is optional and only for parts that have a wrapper in `registry/react/`: raw TSX, as a reader would paste it.
+- The React tab writes itself: `reactFile` in `docs/code.js` turns the running example into a complete file (imports, its data as typed constants, handlers to fill in). A `<template data-react>` with a complete, running file is only read for blocks.
+- What is copied must look like what is shown. The snippet carries the rules of the `ex-*` classes it uses, the width, the brand and the theme by itself; scripts come last, after the markup; a new `ex-*` class goes in `HELPERS` in `docs/code.js` too. `node tools/paste-check.mjs --only <tag>` compares the pasted page with the preview.
 - An example must work in every brand and in light and dark: never set colours, let tokens do it.

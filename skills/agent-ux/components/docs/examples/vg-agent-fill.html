@@ -19,24 +19,6 @@
     const fill = document.getElementById('af');
     setInterval(() => fill.play(), 9000);
   </script>
-  <template data-react>
-import { VgAgentFill } from "@/components/agent-ux/agent-fill";
-
-const fields = [
-  { name: "name", label: "Name", value: customer.name, source: "From your account" },
-  { name: "address", label: "Deliver to", value: order.address, source: `From order ${order.number}` },
-  { name: "item", label: "Replace", value: "Desk lamp, brass", source: `From order ${order.number}` },
-  { name: "what", label: "What happened", type: "textarea", value: summary, source: "From your message" },
-];
-
-<VgAgentFill
-  heading={`A new lamp for order ${order.number}`}
-  fields={fields}
-  confirmLabel="Looks right, send it"
-  autoplay
-  onConfirm={(e) => api.replacements.create(order.id, e.detail.values)}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="done" title="Filled and still" note="Without play(), or with reduced motion, the form is shown filled and still. Every field is a real input the customer can correct before sending." stage="phone">

@@ -53,6 +53,7 @@ The frame for one artifact. The title prop is `heading` (`title` is a native too
 
 Slots: default (body, marked `aria-busy` while drafting), `footer`.
 Methods: `queueEdit(edit)`, `heldEdits`.
+
 Keyboard: Escape leaves the full view; focus stays inside it and returns to the button.
 
 ## `<vg-diff>`
@@ -117,6 +118,7 @@ overlapping suggestions; overlaps are flagged in the text and in the rail.
 | `vg-email-send` | `{ to, cc, subject, body, attachments, from, edited, recipients, summary, tier: 'costly', retry }` | Cancelable. Nothing is sent; the row then reads "Send requested… waits for approval" |
 
 Methods: `value`, `edited`, `reset()`, `edit(field, value)`, `setBody(text)`.
+
 Keyboard: Enter, comma or semicolon in To/Cc adds the address (so does leaving the field); Backspace in an empty field removes the
 last address (announced); each chip has its own remove button. Send is disabled while an address is invalid.
 
@@ -158,6 +160,7 @@ Multi-line and long values fall back to a word diff. Unchanged fields are folded
 
 Slot: default (any content, including text fields inside other components).
 Methods: `readSelection()`, `ask({ action, question })`, `propose(reply)`, `dismiss()`.
+
 Keyboard: an "Ask about selection" button appears after the content whenever a selection exists;
 Escape dismisses. Native selection, copy and the context menu are untouched.
 
@@ -195,6 +198,7 @@ Escape dismisses. Native selection, copy and the context menu are untouched.
 
 Slots: `conversation`, `artifact`.
 Methods: `setSplit(n)`, `show(pane)`, `focusArtifact()`, `closeArtifact()`.
+
 Keyboard on the separator: Left/Right arrows move it (Shift for bigger steps), Home/End go to
 the limits, Enter or double-click resets. When both minimums no longer fit, one pane shows at a time with a single
 "Show conversation / Show artifact" switch. Opening an artifact moves focus to its region.

@@ -7,7 +7,7 @@ import { icon } from '../core/icons.js';
 import '../agent/index.js';
 import '../presence/index.js';
 import '../states/index.js';
-import { setMotionSpeed, motionSpeed, tokenMs } from '../motion/index.js';
+import { motionSpeed, tokenMs } from '../motion/index.js';
 import { brands, brandInfo, initBrand, getBrand } from './brand.js';
 
 initBrand();
@@ -283,33 +283,3 @@ class BdMotion extends VgElement {
   }
 }
 define('bd-motion', BdMotion);
-
-/* ---------- embedding: docs/themes.html drives boards through postMessage ---------- */
-
-const strip = $('#bd-motion');
-addEventListener('message', (e) => {
-  if (e.source !== parent || parent === window) return;
-  const m = e.data;
-  if (!m || typeof m !== 'object' || m.vg == null) return;
-  const root = document.documentElement;
-  if (m.vg === 'play') strip.play();
-  else if (m.vg === 'speed') setMotionSpeed(Number(m.value) || 1);
-  else if (m.vg === 'theme' && (m.value === 'light' || m.value === 'dark')) root.dataset.theme = m.value;
-  else if (m.vg === 'vars' && m.vars && typeof m.vars === 'object') {
-    // "Make your own brand": custom properties written on this frame's root, nothing else.
-    for (const name of [...root.style]) if (name.startsWith('--vg-')) root.style.removeProperty(name);
-    for (const [name, value] of Object.entries(m.vars)) if (/^--vg-[\w-]+$/.test(name)) root.style.setProperty(name, String(value));
-  }
-});
-
-if (parent !== window) {
-  let last = 0;
-  const report = () => {
-    const value = Math.ceil(document.body.getBoundingClientRect().height);
-    if (value === last) return;
-    last = value;
-    parent.postMessage({ vg: 'height', value, brand: info.id, part: params.get('part') || '' }, '*');
-  };
-  new ResizeObserver(report).observe(document.body);
-  addEventListener('load', report);
-}

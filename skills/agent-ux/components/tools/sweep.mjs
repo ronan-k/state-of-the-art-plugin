@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Check the whole library site in one command: every part page and the five other pages, then every example in every brand, light and dark.
+// Check the whole library site in one command: every part page and the other pages, then every example in every brand, light and dark.
 //
 //   node tools/sweep.mjs [--out <dir>] [--shots <dir>]    everything: part pages at 1440 and 390, then examples x brands x light/dark
-//   node tools/sweep.mjs --quick [--out <dir>]            part pages at 1440 only, errors and blank previews only (run it after any change)
+//   node tools/sweep.mjs --quick [--out <dir>]            part pages and the home page at 1440 only: errors, blank previews, pages that move by themselves (run it after any change)
 //
 //   --out <dir>       where report.json and summary.txt go (default: an "agent-ux-sweep" folder in the system's temp folder)
 //   --shots <dir>     also save each part page as a half-scale picture, <tag>-<width>.png
@@ -19,6 +19,8 @@
 //   console    an error or a warning, from the page or a preview in it        request    a request that failed or answered 4xx/5xx
 //   sideways   the page scrolls sideways                                      notready   the preview or a thumbnail never reported ready
 //   blank      nothing painted: no text, picture or shape, or a part with no size (control bars of the example do not count)
+//   moved      the page is not where the reader left it: scrolled after opening, or not landing where it was scrolled to
+//   focus      a preview took the focus without anyone touching it, or the main preview does not take it when pressed
 //   clipped    the preview's content is larger than the frame made to fit it  overflow   text runs out of its cell in the reference tables
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -277,6 +279,33 @@ const EXPECTED = [{ tag: 'vg-surface', ex: 'failed', text: /refused surface "con
 const uniq = (list, tag, ex) => [...new Map(list.filter((x) => !EXPECTED.some((e) => e.tag === tag && (!ex || e.ex === ex) && e.text.test(x.text))).map((x) => [x.kind + x.text, x])).values()];
 const report = { when: new Date().toISOString(), mode: quick ? 'quick' : 'full', pages: [], frames: [] };
 
+/* ---------- a page stays where the reader is ---------- */
+
+/** Every frame that has been asked for has reported, and a moment has passed for what its example does next. */
+async function settled(tab) {
+  await tab.until('![...document.querySelectorAll("iframe.l-frame[src]")].some((f) => !f.hasAttribute("data-ready"))', 12000);
+  await sleep(300);
+}
+/** Nobody has touched the page: is it at `y`, with the focus outside every preview? */
+async function still(tab, row, y, when) {
+  const [at, holder] = await tab.eval('[Math.round(scrollY), document.activeElement?.localName === "iframe" ? document.activeElement.title || "a frame" : ""]') || [y, ''];
+  if (Math.abs(at - y) > 2) row.problems.push({ kind: 'moved', text: `${when}: at ${at}, not ${y}` });
+  if (holder) row.problems.push({ kind: 'focus', text: `${when}: “${holder}” took the focus` });
+}
+/** The other half of the bargain: pressed by a person, the main preview does take the focus. */
+async function takesFocus(tab, row) {
+  const at = await tab.eval(`(() => {
+    const f = document.querySelector('.c-sheet iframe');
+    f.scrollIntoView({ block: 'center' });
+    const field = f.contentDocument.querySelector('vg-prompt-input').shadowRoot.querySelector('textarea').getBoundingClientRect();
+    const r = f.getBoundingClientRect();
+    return [r.left + field.left + field.width / 2, r.top + field.top + field.height / 2];
+  })()`);
+  if (at) for (const type of ['mousePressed', 'mouseReleased']) await tab.send('Input.dispatchMouseEvent', { type, x: at[0], y: at[1], button: 'left', clickCount: 1 });
+  if (!await tab.until('document.activeElement === document.querySelector(".c-sheet iframe")', 1500)) row.problems.push({ kind: 'focus', text: 'the main preview does not take the focus when its field is pressed' });
+  await tab.eval('document.activeElement?.blur(), scrollTo(0, 0)');
+}
+
 /* ---------- part pages ---------- */
 
 const WANT = JSON.stringify({ contrast: on('contrast') });
@@ -311,6 +340,10 @@ async function partPage(tab, { part, w, h }) {
     }
   }
 
+  await settled(tab);
+  await still(tab, row, 0, 'after opening');
+  if (part.tag === 'vg-prompt-input') await takesFocus(tab, row);
+
   if (!quick) {
     // Thumbnails load as they come near: walk down to each one.
     row.thumbs = await tab.eval('document.querySelectorAll(".c-thumb iframe").length') || 0;
@@ -323,6 +356,8 @@ async function partPage(tab, { part, w, h }) {
       if (!f.ok) add('blank', `${name}: ${f.why}`);
       else if (f.sw > f.cw + 1) add('clipped', `${name} is ${f.sw} px wide in a ${f.cw} px frame`);
     }
+    const holder = await tab.eval('document.activeElement?.localName === "iframe" && (document.activeElement.title || "a frame")');
+    if (holder) add('focus', `“${holder}” took the focus while the thumbnails loaded`);
     const page = await tab.eval(`window.__sweep.page(${WANT})`);
     if (!page) add('notready', 'the page did not answer');
     else {
@@ -339,7 +374,9 @@ async function partPage(tab, { part, w, h }) {
   report.pages.push(row);
 }
 
-/* ---------- the other pages: home, blocks, motion, start, themes ---------- */
+/* ---------- the other pages: home, blocks, motion, brand, start, themes ---------- */
+
+const JUMPS = [7500, 8000, 10000, 11000, 9000, 4000];
 
 async function sitePage(tab, { file, w, h }) {
   const row = { tag: file, code: '~' + file, w, problems: [], advice: [] };
@@ -347,6 +384,16 @@ async function sitePage(tab, { file, w, h }) {
   await tab.go(file);
   await tab.until('document.readyState === "complete"', 10000);
   await sleep(1200);
+  await settled(tab);
+  await still(tab, row, 0, 'after opening');
+  // The home page is long and its cards load as they come near: a jump must land where it was asked, whatever loads there.
+  if (file === 'index.html') for (const y of JUMPS) {
+    await tab.eval(`scrollTo(0, ${y})`);
+    await sleep(400);
+    await settled(tab);
+    await still(tab, row, y, `scrolled to ${y}`);
+  }
+  if (quick) { row.problems.push(...uniq(tab.found)); report.pages.push(row); return; }
   // Walk down so that what loads as it comes near does load.
   for (let y = 0; y < (await tab.eval('document.documentElement.scrollHeight') || 0); y += h * 0.8) {
     await tab.eval(`scrollTo(0, ${y})`);
@@ -405,7 +452,7 @@ if (!on('frames')) {
   const sizes = quick ? [[1440, 900]] : [[1440, 900], [390, 844]];
   await pool(sizes.flatMap(([w, h]) => parts.map((part) => ({ id: `${part.tag} @${w}`, part, w, h }))), partPage, 'part pages');
   const others = readdirSync(join(ROOT, 'docs')).filter((f) => f.endsWith('.html') && !['c.html', 'frame.html'].includes(f));
-  if (!quick && !only.length) await pool(sizes.flatMap(([w, h]) => others.map((file) => ({ id: `${file} @${w}`, file, w, h }))), sitePage, 'other pages');
+  if (!only.length) await pool(sizes.flatMap(([w, h]) => others.filter((f) => !quick || f === 'index.html').map((file) => ({ id: `${file} @${w}`, file, w, h }))), sitePage, 'other pages');
 }
 if (!quick && !on('pages')) {
   const wear = index.kit.brands.flatMap((b) => ['light', 'dark'].map((theme) => ({ brand: b.id, theme })));
@@ -413,12 +460,12 @@ if (!quick && !on('pages')) {
 }
 
 report.pages.sort((a, b) => a.code.localeCompare(b.code) || b.w - a.w);
-const KINDS = { page: quick ? ['console', 'request', 'notready', 'blank'] : ['console', 'request', 'sideways', 'notready', 'blank', 'clipped', 'overflow'], frame: ['console', 'request', 'blank'] };
+const KINDS = { page: quick ? ['console', 'request', 'moved', 'focus', 'notready', 'blank'] : ['console', 'request', 'moved', 'focus', 'sideways', 'notready', 'blank', 'clipped', 'overflow'], frame: ['console', 'request', 'blank'] };
 const tally = (rows, kinds) => Object.fromEntries(kinds.map((k) => [k, rows.filter((r) => r.problems.some((p) => p.kind === k)).length]));
 report.totals = { pages: tally(report.pages, KINDS.page), frames: tally(report.frames, KINDS.frame) };
 const line = (rows, what, totals) => `${rows.length} ${what}: ${rows.filter((r) => r.problems.length).length} with a problem (${Object.entries(totals).map(([k, n]) => `${k} ${n}`).join(', ')})`;
 const text = [`Sweep, ${report.mode}, ${report.when}, ${Math.round((Date.now() - started) / 1000)} s`];
-if (report.pages.length) text.push(line(report.pages, quick || only.length ? 'part pages' : 'pages', report.totals.pages));
+if (report.pages.length) text.push(line(report.pages, only.length ? 'part pages' : 'pages', report.totals.pages));
 if (report.frames.length) text.push(line(report.frames, 'examples x brand x theme', report.totals.frames));
 const first = (s) => s.split('\n')[0];
 const broken = report.pages.filter((r) => r.problems.length);

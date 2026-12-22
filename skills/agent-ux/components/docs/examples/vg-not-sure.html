@@ -10,18 +10,6 @@
       { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'Lamp and delivery, no need to send it back', icon: 'box' },
     ];
   </script>
-  <template data-react>
-import { VgNotSure } from "@/components/agent-ux/not-sure";
-
-<VgNotSure
-  heading="Which would help most?"
-  heard={lastMessage.text}
-  understood="Your desk lamp arrived cracked. “The whole order” could mean one of these:"
-  options={readings}
-  onChoose={(e) => agent.continueWith(e.detail.id)}
-  onPerson={() => openHandoff()}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="chosen" title="Chosen" note="The chosen reading is pressed and ticked, so the customer sees what the assistant will act on." stage="phone">

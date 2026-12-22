@@ -1,7 +1,8 @@
 // Shared by every page of the library site: the top bar, the command palette (⌘K), the page theme,
 // live preview frames, code blocks with copy. No dependency, no kit import: previews live in frames.
 
-import { searchParts, addCommand, MANAGERS } from './code.js';
+import { addCommand, MANAGERS } from './code.js';
+import { PAGES, findAll } from './find.js';
 
 export { searchParts, htmlSnippet } from './code.js';
 
@@ -54,14 +55,7 @@ const ICON = {
   search: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.500"/><path d="m10.500 10.500 3.500 3.500"/></svg>',
 };
 
-const PAGES = [
-  { id: 'parts', href: 'index.html', label: 'Parts' },
-  { id: 'blocks', href: 'blocks.html', label: 'Blocks' },
-  { id: 'motion', href: 'choreography.html', label: 'Motion' },
-  { id: 'start', href: 'start.html', label: 'Start' },
-];
-
-/** Build the top bar and the palette. `active` is a page id from PAGES. */
+/** Build the top bar and the palette. `active` is a page id from PAGES (find.js). */
 export async function mountShell(active) {
   const index = await loadIndex();
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
@@ -72,12 +66,13 @@ export async function mountShell(active) {
     <div class="l-wrap l-top-in">
       <a class="l-mark" href="index.html" aria-label="${esc(index.kit.name)}, all parts">${MARK}<span>${esc(index.kit.name.toLowerCase())}</span><small>parts</small></a>
       <nav class="l-nav" aria-label="Sections">
-        ${PAGES.filter((p) => index.pages.includes(p.href.replace('.html', ''))).map((p) => `<a href="${p.href}"${p.id === active ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
+        ${PAGES.filter((p) => p.nav && index.pages.includes(p.page)).map((p) => `<a href="${p.page}.html"${p.id === active ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
       </nav>
-      <button class="l-find" type="button" aria-label="Search parts" aria-keyshortcuts="${isMac ? 'Meta+K' : 'Control+K'}">${ICON.search}<span>Search ${Object.keys(index.parts).length} parts</span><kbd>${isMac ? '⌘K' : 'Ctrl K'}</kbd></button>
+      <button class="l-find" type="button" aria-label="Search parts, blocks and pages" aria-keyshortcuts="${isMac ? 'Meta+K' : 'Control+K'}">${ICON.search}<span>Search ${Object.keys(index.parts).length} parts</span><kbd>${isMac ? '⌘K' : 'Ctrl K'}</kbd></button>
       <button class="l-icon-btn" type="button" data-theme-toggle></button>
     </div>`;
   document.body.prepend(top);
+  reveal($('[aria-current]', top), $('.l-nav', top), 0);
 
   const toggle = $('[data-theme-toggle]', top);
   const paint = () => {
@@ -98,7 +93,13 @@ export async function mountShell(active) {
   if (!$('.l-foot')) {
     const foot = document.createElement('footer');
     foot.className = 'l-foot';
-    foot.innerHTML = `<div class="l-wrap l-foot-in"><p class="l-label">${esc(index.kit.name)}${index.kit.version ? ' ' + esc(index.kit.version) : ''} · ${Object.keys(index.parts).length} parts · Web Components, no dependencies</p><p class="l-label">${index.pages.includes('start') ? '<a href="start.html#agents">For coding agents</a> · <a href="llms.txt">llms.txt</a>' : ''}</p></div>`;
+    const count = (n, one, many, href) => (n ? `<li>${href ? `<a href="${href}">` : ''}<b>${n}</b> ${n === 1 ? one : many}${href ? '</a>' : ''}</li>` : '');
+    const has = (page) => index.pages.includes(page);
+    foot.innerHTML = `<div class="l-wrap l-foot-in">
+      <p class="l-foot-name"><strong>${esc(index.kit.name)}</strong>${index.kit.version ? ` <span>${esc(index.kit.version)}</span>` : ''}<small>Web Components, no dependencies</small></p>
+      <ul class="l-foot-n">${count(Object.keys(index.parts).length, 'part', 'parts', 'index.html')}${count(index.blocks.length, 'block', 'blocks', has('blocks') && 'blocks.html')}${count(index.kit.brands.length, 'brand', 'brands', has('themes') && 'themes.html')}${count(index.kit.registryItems, 'registry item', 'registry items', has('start') && 'start.html#react')}</ul>
+      <p class="l-foot-links">${has('changelog') ? '<a href="changelog.html">What changed</a>' : ''}${has('start') ? '<a href="start.html#agents">For coding agents</a><a href="llms.txt">llms.txt</a>' : ''}</p>
+    </div>`;
     document.body.append(foot);
   }
   return index;
@@ -109,42 +110,50 @@ export async function mountShell(active) {
 function buildPalette(index) {
   const dlg = document.createElement('dialog');
   dlg.className = 'l-pal';
-  dlg.setAttribute('aria-label', 'Search parts');
+  dlg.setAttribute('aria-label', 'Search parts, blocks and pages');
   dlg.innerHTML = `
-    <input type="text" role="combobox" aria-expanded="true" aria-controls="l-pal-list" aria-autocomplete="list" placeholder="Search parts: plan, receipt, voice…" autocomplete="off" spellcheck="false">
-    <ul id="l-pal-list" role="listbox" tabindex="-1" aria-label="Parts"></ul>
+    <input type="text" role="combobox" aria-expanded="true" aria-controls="l-pal-list" aria-autocomplete="list" aria-label="Search parts, blocks and pages" placeholder="Search: approve, voice, install…" autocomplete="off" spellcheck="false">
+    <div id="l-pal-list" class="l-pal-list" role="listbox" tabindex="-1" aria-label="Results"></div>
     <footer><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></footer>`;
   document.body.append(dlg);
   const input = $('input', dlg);
-  const list = $('ul', dlg);
+  const list = $('.l-pal-list', dlg);
   let rows = [];
   let at = 0;
-  const pages = [
-    { tag: '', code: 'PAGE', name: 'Blocks', d: 'Whole screens built from parts', href: 'blocks.html' },
-    { tag: '', code: 'PAGE', name: 'Motion', d: 'Choreographies and moods', href: 'choreography.html' },
-    { tag: '', code: 'PAGE', name: 'Start', d: 'Install, tokens, theming, React', href: 'start.html' },
-  ].filter((p) => index.pages.includes(p.href.replace('.html', '')));
-  const paint = () => {
-    const q = input.value.trim().toLowerCase();
-    rows = [...searchParts(index, input.value).map((p) => ({ ...p, href: `c.html?c=${p.tag}` })), ...pages.filter((p) => !q || (p.name + ' ' + p.d).toLowerCase().includes(q))].slice(0, 60);
-    at = Math.min(at, Math.max(0, rows.length - 1));
-    list.innerHTML = rows.length
-      ? rows.map((r, i) => `<li role="option" id="l-pal-${i}" data-i="${i}" aria-selected="${i === at}"><span class="c">${esc(r.code)}</span><span class="n">${esc(r.name)}<small>${esc(r.d)}</small></span><span class="t">${r.tag ? '&lt;' + esc(r.tag) + '&gt;' : ''}</span></li>`).join('')
-      : `<li class="none" role="presentation">Nothing matches “${esc(input.value)}”.</li>`;
+  const mark = (i, follow = true) => {
+    at = Math.max(0, Math.min(rows.length - 1, i));
+    for (const li of $$('[role="option"]', list)) li.setAttribute('aria-selected', String(Number(li.dataset.i) === at));
     input.setAttribute('aria-activedescendant', rows.length ? `l-pal-${at}` : '');
-    list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+    if (follow) { if (at === 0) list.scrollTop = 0; else $(`#l-pal-${at}`, list)?.scrollIntoView({ block: 'nearest' }); }
   };
-  const go = (i) => { if (rows[i]) location.href = rows[i].href; };
-  input.addEventListener('input', () => { at = 0; paint(); });
+  const paint = () => {
+    const groups = findAll(index, input.value);
+    rows = groups.flatMap((g) => g.rows);
+    let i = -1;
+    const row = (r) => { i++; return `<li role="option" id="l-pal-${i}" data-i="${i}" aria-selected="false"><span class="c">${esc(r.code)}</span><span class="n">${esc(r.name)}<small>${esc(r.d)}</small></span><span class="t">${r.tag ? '&lt;' + esc(r.tag) + '&gt;' : ''}</span></li>`; };
+    list.innerHTML = groups.map((g) => `<ul role="group" aria-label="${g.label}"><li class="h" role="presentation">${g.label}<span>${g.rows.length}</span></li>${g.rows.map(row).join('')}</ul>`).join('')
+      || `<p class="none">Nothing matches “${esc(input.value)}”.</p>`;
+    mark(0);
+  };
+  const go = (i) => {
+    if (!rows[i]) return;
+    const to = new URL(rows[i].href, location.href);
+    const here = to.pathname === location.pathname && to.search === location.search;
+    dlg.close();
+    location.href = to.href;
+    // Another block of the page one is on: Blocks reads its address only as it opens. (Start listens for the change itself.)
+    if (here && to.hash && /blocks\.html$/.test(to.pathname)) location.reload();
+  };
+  input.addEventListener('input', paint);
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); at = Math.min(rows.length - 1, at + 1); paint(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); at = Math.max(0, at - 1); paint(); }
+    const to = { ArrowDown: at + 1, ArrowUp: at - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); mark(to); }
     else if (e.key === 'Enter') { e.preventDefault(); go(at); }
   });
   list.addEventListener('click', (e) => { const li = e.target.closest('li[data-i]'); if (li) go(Number(li.dataset.i)); });
-  list.addEventListener('mousemove', (e) => { const li = e.target.closest('li[data-i]'); if (li && Number(li.dataset.i) !== at) { at = Number(li.dataset.i); paint(); } });
+  list.addEventListener('mousemove', (e) => { const li = e.target.closest('li[data-i]'); if (li && Number(li.dataset.i) !== at) mark(Number(li.dataset.i), false); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  return { open() { if (dlg.open) return; input.value = ''; at = 0; paint(); dlg.showModal(); input.focus(); } };
+  return { open() { if (dlg.open) return; input.value = ''; dlg.showModal(); paint(); input.focus(); } };
 }
 
 /* ---------- live preview frames ---------- */
@@ -263,6 +272,8 @@ export function fitCard(stage, frame, card) {
     el.style.height = fh + 'px';
     const y = Math.max(-top * s, H - (fh - 12) * s - 10);
     put(thumb ? -(12 + PHONE.bezel + 4) * s : (W - fw * s) / 2, y, s);
+    // Where the well ends, in the frame's own pixels: a page can fade the screen out there (--l-cut). No cut when the device's foot is in view.
+    if (y + (fh - 12) * s > H) el.style.setProperty('--l-cut', `${Math.round((H - y) / s)}px`); else el.style.removeProperty('--l-cut');
     stage.setAttribute('data-crop', '');
     return;
   }

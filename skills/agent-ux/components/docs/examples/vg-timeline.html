@@ -22,17 +22,6 @@
     el.addEventListener('vg-undo', (e) => { ev.textContent = `vg-undo { id: "${e.detail.id}", action: "${e.detail.action}" }`; });
     document.getElementById('tl-reset').addEventListener('click', reset);
   </script>
-  <template data-react>
-import { VgTimeline } from "@/components/agent-ux/timeline";
-
-<VgTimeline
-  label="Order #4821"
-  receipts={receipts}
-  pending={[{ kind: "approval", label: "Email the refund confirmation to Camille Durand" }]}
-  since={lastSeenAt}
-  onUndo={(e) => api.undo(e.detail.id)}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="overview" title="While you were away" note="Eleven receipts from two agents. The stretch since you left is ruled off, filters carry counts, and undoing a receipt updates them.">

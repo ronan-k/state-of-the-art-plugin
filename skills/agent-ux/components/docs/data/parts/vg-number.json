@@ -144,8 +144,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Property <code>text</code>: the formatted value. Events, slots, keyboard: none.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Property <code>text</code>: the formatted value. Events, slots, keyboard: none. Accessibility: the formatted value is a text node, updated in the same task as the prop; the animated digits are <code>aria-hidden</code>. It is not a live region: wrap it in one, or call <code>announce()</code>, if a change must be spoken. Timing: each digit takes <code>--vg-spring-snappy-dur</code>, units first, the whole roll inside <code>--vg-dur-3</code>.</p>"
+    "html": "<p>Accessibility: the formatted value is a text node, updated in the same task as the prop; the animated digits are <code>aria-hidden</code>. It is not a live region: wrap it in one, or call <code>announce()</code>, if a change must be spoken. Timing: each digit takes <code>--vg-spring-snappy-dur</code>, units first, the whole roll inside <code>--vg-dur-3</code>.</p>"
    }
   ]
  },

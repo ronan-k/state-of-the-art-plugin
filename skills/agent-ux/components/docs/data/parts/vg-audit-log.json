@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "compliance history record export trail tamper",
+ "k": "compliance history record export trail tamper table data filter security privacy log search",
  "registry": "agent-ux-audit-log",
  "file": "observe/audit-log.js",
  "module": "observe/index.js",

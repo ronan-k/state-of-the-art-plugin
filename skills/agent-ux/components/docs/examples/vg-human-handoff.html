@@ -9,17 +9,6 @@
       'You would like the replacement left with your neighbour',
     ];
   </script>
-  <template data-react>
-import { VgHumanHandoff } from "@/components/agent-ux/human-handoff";
-
-<VgHumanHandoff
-  person={{ name: agent.firstName, role: agent.team }}
-  wait={`About ${queue.minutes} minutes`}
-  summary={handoff.summary}
-  kept={conversation.messages.length}
-  onCallback={() => api.callbacks.request(customer.id)}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="joined" title="The person is here" note="status=&quot;joined&quot;: the wait becomes Now and the main button replies to the person by name." stage="phone">

@@ -26,7 +26,10 @@ Paths are relative to the kit's root folder. Page URLs are relative to `docs/`; 
 - [All parts](index.html): live gallery with search
 - [Blocks](blocks.html): 14 whole screens built from parts, with code
 - [Motion](choreography.html): eight brand choreographies and four moods of the kinetic scene
-- [Start](start.html): install, tokens, brands, React
+- [Brand](brand.html): make a brand of your own on real parts, check its contrast, copy the pack as CSS
+- [Start](start.html): install, tokens, theming, brands, React, coding agents
+- [Themes](themes.html): the 8 brands that ship, on one live screen, each with its tokens, contrast and pack
+- [What changed](changelog.html): dated, newest first
 
 ## Agent (`agent/`, 25 parts)
 

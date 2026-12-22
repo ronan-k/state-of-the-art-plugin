@@ -216,12 +216,38 @@ async function arc(s, { fly, a, b, tfs, run, p, tier }, { anticipate = true, lif
   return frames.at(-1).transform;
 }
 
+/**
+ * The way from a word to its target that crosses no other word: along the word's own underline to the edge of the text, then over.
+ * Beside the text (target to the right) it curves across the gap; below it (one column) it goes down the margin and in from above.
+ *   word { x, y } where the line leaves; edge: right end of the text; b: the target's box; width: the scene's
+ */
+export function wayAround(word, edge, b, width) {
+  const { x, y } = word;
+  if (b.left > edge + 16) {
+    const mx = (edge + b.left) / 2;
+    return `M ${r2(x)} ${r2(y)} L ${r2(edge)} ${r2(y)} C ${r2(mx)} ${r2(y)}, ${r2(mx)} ${r2(b.y)}, ${r2(b.left - 4)} ${r2(b.y)}`;
+  }
+  const out = Math.min(width - 5, edge + 9);
+  const over = b.top - 9;
+  const r = Math.max(0, Math.min(10, (over - y) / 2, out - x, Math.abs(out - b.x) / 2));
+  const side = b.x < out ? -1 : 1;
+  return `M ${r2(x)} ${r2(y)} L ${r2(out - r)} ${r2(y)} Q ${r2(out)} ${r2(y)}, ${r2(out)} ${r2(y + r)} L ${r2(out)} ${r2(over - r)} Q ${r2(out)} ${r2(over)}, ${r2(out + side * r)} ${r2(over)} L ${r2(b.x - side * 6)} ${r2(over)} Q ${r2(b.x)} ${r2(over)}, ${r2(b.x)} ${r2(b.top - 3)}`;
+}
+
+/** That way for a word of the scene: measured from its underline and the words around it. */
+function clearWay(s, { src, a, b }) {
+  const mark = src.querySelector?.('.mark');
+  const words = [...(src.parentElement?.querySelectorAll('.tok') || [])].map((t) => s._center(t));
+  const y = mark ? s._center(mark).y : a.y + a.h * 0.42;
+  const edge = Math.max(a.left + a.w, ...words.map((w) => w.left + w.w));
+  return wayAround({ x: a.x, y }, edge, b, s.$('.layer').clientWidth || Infinity);
+}
+
 const travel = {
   base: async (s, ctx) => {
-    const { fly, a, b, tier, run, p } = ctx;
+    const { fly, b, tier, run, p } = ctx;
     s._a(fly, [{ opacity: 0 }, { opacity: 0 }], { duration: 1 });
-    const mx = (a.x + b.x) / 2;
-    const { svg, path, len } = svgPath(s, `M ${r2(a.x)} ${r2(a.y + a.h * 0.42)} C ${r2(mx)} ${r2(a.y + a.h * 0.42)}, ${r2(mx)} ${r2(b.y)}, ${r2(b.left - 4)} ${r2(b.y)}`, tier);
+    const { svg, path, len } = svgPath(s, clearWay(s, ctx), tier);
     const dur = Math.round(p.flight * 0.85);
     s._a(path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: dur, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' });
     const dot = add(s, 'i', 'dot', { tier, style: { left: '0px', top: '0px', offsetPath: `path('${path.getAttribute('d')}')` } });
@@ -253,9 +279,7 @@ const travel = {
     fly.classList.add('ink');
     s._a(fly, [{ opacity: 0, transform: at(a, b, tfs) }, { opacity: 0, transform: at(a, b, tfs) }], { duration: 1 });
     // A thread is drawn from the word to its place, slowly, like a pen lifting off the page.
-    const c1 = { x: a.x + (b.x - a.x) * 0.25, y: Math.min(a.y, b.y) - 90 };
-    const c2 = { x: a.x + (b.x - a.x) * 0.75, y: Math.max(a.y, b.y) + 40 };
-    const { path, len } = svgPath(s, `M ${r2(a.x)} ${r2(a.top - 6)} C ${r2(c1.x)} ${r2(c1.y)}, ${r2(c2.x)} ${r2(c2.y)}, ${r2(b.x)} ${r2(b.y + b.h * 0.5)}`, tier, 'trace thread');
+    const { path, len } = svgPath(s, clearWay(s, ctx), tier, 'trace thread');
     const dur = Math.round(p.flight * 1.25);
     const th = s._a(path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: dur, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' });
     await th.finished;

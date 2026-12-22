@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "todo tasks tick check list",
+ "k": "todo tasks tick check list progress edit",
  "registry": "agent-ux-checklist-artifact",
  "file": "canvas/checklist-artifact.js",
  "module": "canvas/index.js",

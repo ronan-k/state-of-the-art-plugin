@@ -78,7 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "a/b evaluate judge winner side by side vote",
+ "k": "a/b evaluate judge winner side by side vote table diff",
  "registry": "agent-ux-compare",
  "file": "observe/compare.js",
  "module": "observe/index.js",

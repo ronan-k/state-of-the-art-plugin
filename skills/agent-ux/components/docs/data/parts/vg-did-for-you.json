@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<vg-did-for-you id=\"dfy\"></vg-did-for-you>\n<script type=\"module\">\n  const MIN = 60_000;\n  const now = Date.now();\n  document.getElementById('dfy').items = [\n    { id: 'a1', at: now - 4 * MIN, text: 'Refunded the cracked lamp,', amount: 84, icon: 'coin', tone: 'write', href: '#receipt-a1', undoUntil: now + 26 * MIN },\n    { id: 'a2', at: now - 5 * MIN, text: 'Asked the courier to leave your parcels next door', icon: 'home', href: '#receipt-a2', undoUntil: now + 6 * 1440 * MIN },\n    { id: 'a3', at: now - 7 * MIN, text: 'Sent the photos of the damage to the carrier', icon: 'send', href: '#receipt-a3', noUndoReason: 'Already with the carrier' },\n    { id: 'a4', at: now - 26 * 60 * MIN, text: 'Moved your delivery to Tuesday', icon: 'calendar', href: '#receipt-a4', status: 'undone' },\n  ];\n</script>",
    "code": "<vg-did-for-you id=\"dfy\"></vg-did-for-you>\n<script type=\"module\">\n  const MIN = 60_000;\n  const now = Date.now();\n  document.getElementById('dfy').items = [\n    { id: 'a1', at: now - 4 * MIN, text: 'Refunded the cracked lamp,', amount: 84, icon: 'coin', tone: 'write', href: '#receipt-a1', undoUntil: now + 26 * MIN },\n    { id: 'a2', at: now - 5 * MIN, text: 'Asked the courier to leave your parcels next door', icon: 'home', href: '#receipt-a2', undoUntil: now + 6 * 1440 * MIN },\n    { id: 'a3', at: now - 7 * MIN, text: 'Sent the photos of the damage to the carrier', icon: 'send', href: '#receipt-a3', noUndoReason: 'Already with the carrier' },\n    { id: 'a4', at: now - 26 * 60 * MIN, text: 'Moved your delivery to Tuesday', icon: 'calendar', href: '#receipt-a4', status: 'undone' },\n  ];\n</script>",
-   "react": "import { VgDidForYou } from \"@/components/agent-ux/did-for-you\";\n\n<VgDidForYou\n  items={actions.map((a) => ({\n    id: a.id,\n    at: a.createdAt,\n    text: a.sentence,\n    amount: a.amount,\n    href: `/account/receipts/${a.id}`,\n    undoUntil: a.undoUntil,\n    noUndoReason: a.noUndoReason,\n    status: a.undone ? \"undone\" : \"done\",\n  }))}\n  onUndo={async (e) => {\n    e.preventDefault();\n    await api.actions.undo(e.detail.id);\n    refresh();\n  }}\n/>"
+   "react": ""
   },
   {
    "id": "interactive",
@@ -66,7 +66,7 @@
   "stage": "phone",
   "top": 62
  },
- "k": "undo history activity feed log actions",
+ "k": "undo history activity feed log actions money refund revert reverse mobile phone app customer",
  "registry": "agent-ux-did-for-you",
  "file": "client/did-for-you.js",
  "module": "client/index.js",

@@ -32,7 +32,10 @@ out.push('## Pages', '');
 out.push('- [All parts](index.html): live gallery with search');
 if (index.pages.includes('blocks')) out.push(`- [Blocks](blocks.html): ${index.blocks.length} whole screens built from parts, with code`);
 if (index.pages.includes('choreography')) out.push('- [Motion](choreography.html): eight brand choreographies and four moods of the kinetic scene');
-if (index.pages.includes('start')) out.push('- [Start](start.html): install, tokens, brands, React');
+if (index.pages.includes('brand')) out.push('- [Brand](brand.html): make a brand of your own on real parts, check its contrast, copy the pack as CSS');
+if (index.pages.includes('start')) out.push('- [Start](start.html): install, tokens, theming, brands, React, coding agents');
+if (index.pages.includes('themes')) out.push(`- [Themes](themes.html): the ${index.kit.brands.length} brands that ship, on one live screen, each with its tokens, contrast and pack`);
+if (index.pages.includes('changelog')) out.push('- [What changed](changelog.html): dated, newest first');
 out.push('');
 for (const lib of index.libs) {
   out.push(`## ${lib.name} (\`${lib.id}/\`, ${lib.parts.length} parts)`, '', lib.blurb, '');

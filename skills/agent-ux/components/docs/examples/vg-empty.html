@@ -9,17 +9,6 @@
     el.addEventListener('vg-action', (e) => { ev.textContent = `vg-action ${JSON.stringify(e.detail)}`; });
     el.addEventListener('vg-secondary', (e) => { ev.textContent = `vg-secondary ${JSON.stringify(e.detail)}`; });
   </script>
-  <template data-react>
-import { VgEmpty } from "@/components/agent-ux/empty";
-
-<VgEmpty
-  heading="No refund requests yet"
-  message="When a customer asks for their money back, the request lands here for you to approve or decline."
-  actionLabel="Import from help desk"
-  secondaryLabel="See how requests arrive"
-  onAction={() => router.push("/settings/help-desk")}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="no-results" title="No match for these filters" note="No drawing: the filters in force are the content, and each can be removed. Clear filters is the default action.">
@@ -47,17 +36,6 @@ import { VgEmpty } from "@/components/agent-ux/empty";
     el.addEventListener('vg-clear-filters', (e) => { ev.textContent = `vg-clear-filters { filters: ${e.detail.filters.length} }`; });
     document.getElementById('em-reset').addEventListener('click', () => { el.filters = first; ev.textContent = 'Remove a filter or clear them all.'; });
   </script>
-  <template data-react>
-import { VgEmpty } from "@/components/agent-ux/empty";
-
-<VgEmpty
-  variant="no-results"
-  heading={`None of the ${total} refund requests match`}
-  filters={activeFilters}
-  onRemoveFilter={(e) => removeFilter(e.detail.filter)}
-  onClearFilters={() => clearFilters()}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="cleared" title="All handled" note="The good kind of empty: one line with a check and its action at the end. An emptied queue is not an event, so no drawing.">

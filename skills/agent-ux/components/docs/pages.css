@@ -261,6 +261,19 @@
 .s-next a:hover { border-color: var(--l-fg); }
 .s-next span { display: block; font: 500 11.5px var(--l-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--l-fg-3); }
 .s-next strong { display: block; margin-top: 4px; font: 750 22px / 1.1 var(--l-head); letter-spacing: -0.025em; }
+/* ---------- what changed: a day is a station, its entries hang from it ---------- */
+.cl-days { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; }
+.cl-days > li { position: relative; display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 0 clamp(20px, 3vw, 48px); padding: 0 0 clamp(36px, 4vw, 56px) 34px; }
+.cl-days > li::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: -8px; width: 2.5px; background: var(--l-fg); }
+.cl-days > li:last-child::before { display: none; }
+.cl-days > li::after { content: ""; position: absolute; left: 0; top: 7px; width: 12.5px; height: 12.5px; border: 2.5px solid var(--l-fg); border-radius: 50%; background: var(--l-page); }
+.cl-days > li:first-child::after { background: var(--l-signal); border-color: var(--l-signal); }
+.cl-days h2 { margin: 0; font: 750 24px / 1.1 var(--l-head); letter-spacing: -0.025em; }
+.cl-days ul { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+.cl-days ul li { position: relative; padding: 0 0 12px 74px; line-height: 1.5; color: var(--l-fg-2); text-wrap: pretty; }
+.cl-days ul b { position: absolute; left: 0; top: 0; font: 500 11.5px / 24px var(--l-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--l-fg-3); }
+.cl-days a { color: var(--l-signal-text); text-underline-offset: 3px; }
+
 @media (min-width: 761px) { .s-tabs { position: sticky; top: var(--l-bar); z-index: 5; } }
 
 /* ---------- narrower ---------- */
@@ -304,7 +317,14 @@
   .s-path h2 { font-size: 21px; }
   .s-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
   .s-tabs [role="tab"] { font-size: 15px; padding: 10px 0 10px; }
-  .s-lead { gap: 0; }
+  .s-lead { gap: 24px; }
+  .cl-days > li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  /* Two columns do not fit a phone: each row becomes a name with its description under it */
+  .s-panel .c-table thead { display: none; }
+  .s-panel .c-table, .s-panel .c-table :is(tbody, tr, td) { display: block; width: auto; }
+  .s-panel .c-table tr { padding: 11px 0 12px; border-bottom: 1px solid var(--l-rule); }
+  .s-panel .c-table td { padding: 0; border: 0; white-space: normal; overflow-wrap: anywhere; }
+  .s-panel .c-table td:first-child { margin-bottom: 3px; white-space: normal; font-weight: 600; }
   .s-intro { font-size: 16px; }
   .s-step { padding-left: 34px; }
   .s-next { gap: 10px; }

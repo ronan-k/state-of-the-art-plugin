@@ -160,6 +160,7 @@ The host moves it to `picked-up` by assigning a new `handoff` object. Checklist 
 | `vg-task-select` | `{ id, task }` | Cancelable |
 
 Groups are ordered Needs you, Failed, Running, Queued, Done; most recently updated first inside a group.
+
 Keyboard: one row is in the tab order (roving tabindex). Up and Down move between rows across groups, Home and End
 jump to the first and last, Enter or Space selects. The selected row carries `aria-current`.
 

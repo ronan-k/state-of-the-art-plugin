@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "input fields validation submit errors",
+ "k": "input fields validation submit errors error failed form",
  "registry": "agent-ux-form",
  "file": "genui/form.js",
  "module": "genui/index.js",

@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "speed performance duration percentile p95 graph",
+ "k": "speed performance duration percentile p95 graph data chart",
  "registry": "agent-ux-latency-chart",
  "file": "observe/latency-chart.js",
  "module": "observe/index.js",

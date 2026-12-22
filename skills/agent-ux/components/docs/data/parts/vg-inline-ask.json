@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "selection highlight edit rewrite comment",
+ "k": "selection highlight edit rewrite comment chat popover tooltip",
  "registry": "agent-ux-inline-ask",
  "file": "canvas/inline-ask.js",
  "module": "canvas/index.js",
@@ -156,8 +156,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Slot: default (any content, including text fields inside other components). Methods: <code>readSelection()</code>, <code>ask({ action, question })</code>, <code>propose(reply)</code>, <code>dismiss()</code>.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Slot: default (any content, including text fields inside other components). Methods: <code>readSelection()</code>, <code>ask({ action, question })</code>, <code>propose(reply)</code>, <code>dismiss()</code>. Keyboard: an &quot;Ask about selection&quot; button appears after the content whenever a selection exists; Escape dismisses. Native selection, copy and the context menu are untouched.</p>"
+    "html": "<p>Keyboard: an &quot;Ask about selection&quot; button appears after the content whenever a selection exists; Escape dismisses. Native selection, copy and the context menu are untouched.</p>"
    }
   ]
  },

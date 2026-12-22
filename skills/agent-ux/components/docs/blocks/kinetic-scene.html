@@ -2,8 +2,12 @@
 
   <vg-kinetic-scene></vg-kinetic-scene>
   <template data-react>
+"use client";
 import { VgKineticScene } from "@/components/agent-ux/kinetic-scene";
+import "@/components/agent-ux/kit/themes/scoped.css"; // the brands: registry item agent-ux-themes
 
-<VgKineticScene brand="bonk" mood="relaxed" className="block w-full" />
+export default function SceneExample() {
+  return <VgKineticScene brand="bonk" className="block w-full" />;
+}
   </template>
 </vg-example>

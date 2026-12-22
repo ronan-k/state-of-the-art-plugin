@@ -39,7 +39,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "permissions history trust audit",
+ "k": "permissions history trust audit table data log",
  "registry": "agent-ux-autonomy-ledger",
  "file": "observe/autonomy-ledger.js",
  "module": "observe/index.js",

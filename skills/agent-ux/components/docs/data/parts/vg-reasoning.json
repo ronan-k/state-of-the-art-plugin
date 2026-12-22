@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "thinking thoughts chain collapse",
+ "k": "thinking thoughts chain collapse wait loading chat streaming",
  "registry": "agent-ux-reasoning",
  "file": "chat/reasoning.js",
  "module": "chat/index.js",
@@ -127,8 +127,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Slot: default, for richer content inside the disclosure. Event: <code>vg-toggle</code> <code>{ open }</code>.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Slot: default, for richer content inside the disclosure. Event: <code>vg-toggle</code> <code>{ open }</code>. Keyboard: the summary is a button with <code>aria-expanded</code>; collapsed content is <code>inert</code>.</p>"
+    "html": "<p>Keyboard: the summary is a button with <code>aria-expanded</code>; collapsed content is <code>inert</code>.</p>"
    }
   ]
  },

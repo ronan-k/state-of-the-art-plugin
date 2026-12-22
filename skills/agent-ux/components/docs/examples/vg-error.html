@@ -38,23 +38,6 @@
       el.hidden = false; el.attempt = 1;
     });
   </script>
-  <template data-react>
-import { VgError } from "@/components/agent-ux/error";
-
-<VgError
-  heading="2 of 5 refunds weren’t sent"
-  message="The payments provider stopped answering partway through. No customer was charged twice."
-  saved={`${sent.length} refunds went out: ${sent.join(", ")}`}
-  notSaved={`${left.length} are still in your queue: ${left.join(", ")}`}
-  autoRetry
-  attempt={attempt}
-  maxAttempts={5}
-  retrying={retrying}
-  retryLabel={`Send the ${left.length} again`}
-  reference={requestId}
-  onRetry={() => sendRemaining()}
-/>
-  </template>
 </vg-example>
 
 <vg-example id="inline" title="Under a field" note="The smallest size, for one field or one row: what failed and why, in one line, with its retry.">
@@ -62,11 +45,6 @@ import { VgError } from "@/components/agent-ux/error";
     <div><p class="ex-label">Refund amount, order #4830</p><p>46,00 €</p></div>
     <vg-error variant="inline" heading="Not saved." message="Hugo changed this order 2 minutes ago." retry-label="Save again"></vg-error>
   </div>
-  <template data-react>
-import { VgError } from "@/components/agent-ux/error";
-
-<VgError variant="inline" heading="Not saved." message={conflictMessage} retryLabel="Save again" onRetry={save} />
-  </template>
 </vg-example>
 
 <vg-example id="page" title="Nothing the user can fix" note="The page size, when a whole screen cannot work: what still works, when it should be back, another way forward and a reference.">

@@ -50,7 +50,9 @@
 .c-states-more span { color: var(--l-signal); font-size: 15px; line-height: 1; }
 .c-states-wrap[data-more] .c-states-more { display: inline-flex; }
 .c-states-wrap[data-before]::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; bottom: 1px; width: 28px; background: linear-gradient(270deg, transparent, var(--l-card)); pointer-events: none; }
-/* Toolbar, read left to right: view | brand | theme | replay ...... options */
+/* Toolbar, read left to right: view | brand | theme | replay, open alone ...... options */
+@media (min-width: 601px) and (max-width: 1560px) { .c-pv [data-replay] { width: 32px; padding: 0; justify-content: center; } .c-pv [data-replay] span { display: none; } }
+.c-pv [data-replay][hidden] { display: none; }
 .c-bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 10px 14px; border-bottom: 1px solid var(--l-rule); }
 .c-pv { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 .c-pv[hidden], .c-optwrap[hidden] { display: none; }
@@ -98,6 +100,7 @@
 .c-vp { position: absolute; right: 12px; bottom: 8px; font: 500 11px var(--l-mono); color: var(--l-fg-3); }
 .c-err { margin: 0; padding: 10px 16px; border-top: 1px solid var(--l-rule); font: 12.5px var(--l-mono); color: var(--l-signal-text); }
 .c-codepane { padding: 14px; background: var(--l-well); }
+.c-codepane code:not(pre code) { font-size: 13px; }
 .c-codepane .l-code pre { max-height: 640px; }
 /* More code to the right: fade that edge until the block is scrolled to its end */
 .c-codepane .l-code::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 56px; border-radius: 0 8px 8px 0; background: linear-gradient(90deg, transparent, var(--l-code-bg) 85%); pointer-events: none; opacity: 0; transition: opacity 160ms var(--l-ease); }
@@ -150,6 +153,12 @@
 .c-work[data-side] .c-play-body { position: absolute; inset: 48px 0 0; max-height: none; }
 .c-work[data-side] .c-play-list { columns: auto; }
 .c-work[data-side] .c-stage { min-height: 100%; }
+/* Beside the panel the code fills the height the panel gives the row */
+.c-work[data-side] .c-view { display: flex; flex-direction: column; }
+.c-work[data-side] .c-view > :not([hidden]) { flex: 1 0 auto; }
+.c-work[data-side] .c-codepane:not([hidden]) { display: flex; flex-direction: column; }
+.c-work[data-side] .c-codepane .l-code { flex: 1 0 auto; display: flex; flex-direction: column; }
+.c-work[data-side] .c-codepane .l-code pre { flex: 1 0 auto; box-sizing: border-box; }
 @media (prefers-reduced-motion: reduce) { .c-field input[type="checkbox"]::before { transition: none; } }
 
 /* ---------- sections ---------- */
@@ -242,7 +251,8 @@
   .c-states button { height: 42px; }
   .c-bar { padding: 8px 10px; gap: 8px; }
   /* Options opens a row under the bar with brand, theme, replay and reduced motion (no widths: the phone is the width) */
-  .c-optwrap { display: contents; }
+  .c-optwrap, .c-optwrap[hidden] { display: contents; }
+  .c-bar .c-optwrap[hidden] .c-more { display: none; } /* over code: brand and theme, which are in it, but no width or motion */
   .c-opt { margin-left: auto; }
   .c-pv { display: none; order: 3; flex: 1 0 100%; gap: 8px 10px; padding-top: 2px; }
   .c-pv .c-sep { display: none; }

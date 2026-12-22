@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<vg-empty id=\"em\" class=\"ex-panel\" heading=\"No refund requests yet\"\n  message=\"When a customer asks for their money back, the request lands here for you to approve or decline.\"\n  action-label=\"Import from help desk\" secondary-label=\"See how requests arrive\"></vg-empty>\n<p class=\"ex-ev\" id=\"em-ev\" data-nocode data-nocard>Press an action to see the event.</p>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('em-ev');\n  const el = document.getElementById('em');\n  el.addEventListener('vg-action', (e) => { ev.textContent = `vg-action ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-secondary', (e) => { ev.textContent = `vg-secondary ${JSON.stringify(e.detail)}`; });\n</script>",
    "code": "<vg-empty id=\"em\" class=\"ex-panel\" heading=\"No refund requests yet\"\n  message=\"When a customer asks for their money back, the request lands here for you to approve or decline.\"\n  action-label=\"Import from help desk\" secondary-label=\"See how requests arrive\"></vg-empty>",
-   "react": "import { VgEmpty } from \"@/components/agent-ux/empty\";\n\n<VgEmpty\n  heading=\"No refund requests yet\"\n  message=\"When a customer asks for their money back, the request lands here for you to approve or decline.\"\n  actionLabel=\"Import from help desk\"\n  secondaryLabel=\"See how requests arrive\"\n  onAction={() => router.push(\"/settings/help-desk\")}\n/>"
+   "react": ""
   },
   {
    "id": "no-results",
@@ -30,7 +30,7 @@
    "imports": [],
    "body": "<vg-empty id=\"em\" class=\"ex-panel\" variant=\"no-results\" heading=\"None of the 14 refund requests match\"></vg-empty>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"em-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"em-ev\">Remove a filter or clear them all.</p>\n</div>\n<script type=\"module\">\n  const all = [\n    { id: 'q', label: 'Search', value: 'durnad' },\n    { id: 'reason', label: 'Reason', value: 'Charged twice' },\n    { id: 'min', label: 'Over', value: '200,00 €' },\n  ];\n  const el = document.getElementById('em');\n  el.filters = all;\n  el.addEventListener('vg-remove-filter', (e) => { el.filters = el.filters.filter((f) => f.id !== e.detail.filter.id); });\n  el.addEventListener('vg-clear-filters', () => { el.filters = []; });\n</script>\n<script type=\"module\" data-nocode>\n  const el = document.getElementById('em');\n  const first = el.filters;\n  const ev = document.getElementById('em-ev');\n  el.addEventListener('vg-remove-filter', (e) => { ev.textContent = `vg-remove-filter { filter: ${JSON.stringify(e.detail.filter)} }`; });\n  el.addEventListener('vg-clear-filters', (e) => { ev.textContent = `vg-clear-filters { filters: ${e.detail.filters.length} }`; });\n  document.getElementById('em-reset').addEventListener('click', () => { el.filters = first; ev.textContent = 'Remove a filter or clear them all.'; });\n</script>",
    "code": "<vg-empty id=\"em\" class=\"ex-panel\" variant=\"no-results\" heading=\"None of the 14 refund requests match\"></vg-empty>\n\n<script type=\"module\">\n  const all = [\n    { id: 'q', label: 'Search', value: 'durnad' },\n    { id: 'reason', label: 'Reason', value: 'Charged twice' },\n    { id: 'min', label: 'Over', value: '200,00 €' },\n  ];\n  const el = document.getElementById('em');\n  el.filters = all;\n  el.addEventListener('vg-remove-filter', (e) => { el.filters = el.filters.filter((f) => f.id !== e.detail.filter.id); });\n  el.addEventListener('vg-clear-filters', () => { el.filters = []; });\n</script>",
-   "react": "import { VgEmpty } from \"@/components/agent-ux/empty\";\n\n<VgEmpty\n  variant=\"no-results\"\n  heading={`None of the ${total} refund requests match`}\n  filters={activeFilters}\n  onRemoveFilter={(e) => removeFilter(e.detail.filter)}\n  onClearFilters={() => clearFilters()}\n/>"
+   "react": ""
   },
   {
    "id": "cleared",
@@ -78,7 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "blank zero no results first use onboarding",
+ "k": "blank zero no results first use onboarding search",
  "registry": "agent-ux-empty",
  "file": "states/empty.js",
  "module": "states/index.js",
@@ -193,7 +193,12 @@
    {
     "kind": "prose",
     "topic": "notes",
-    "html": "<p>Slots: default (message), <code>art</code> (your own 56px line SVG), <code>actions</code>. Events: <code>vg-action</code>, <code>vg-secondary</code>, <code>vg-clear-filters</code> <code>{ filters }</code>, <code>vg-remove-filter</code> <code>{ filter }</code>. Keyboard: every filter's remove control and every action is a button.</p>"
+    "html": "<p>Slots: default (message), <code>art</code> (your own 56px line SVG), <code>actions</code>. Events: <code>vg-action</code>, <code>vg-secondary</code>, <code>vg-clear-filters</code> <code>{ filters }</code>, <code>vg-remove-filter</code> <code>{ filter }</code>.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: every filter's remove control and every action is a button.</p>"
    }
   ]
  },

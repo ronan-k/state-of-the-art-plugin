@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<div class=\"ex-medium\">\n  <vg-error id=\"er\" heading=\"2 of 5 refunds weren’t sent\"\n    message=\"The payments provider stopped answering partway through. No customer was charged twice.\"\n    saved=\"3 refunds went out: #4821, #4830, #4839\"\n    not-saved=\"2 are still in your queue: #4848, #4857\"\n    auto-retry attempt=\"1\" max-attempts=\"5\" retry-label=\"Send the 2 again\" alt-label=\"Leave them for later\"\n    detail=\"POST /api/refunds/batch → 504 Gateway Timeout&#10;batch: b_20261218_0931, sent 3/5&#10;idempotency-key: 6f1e9c2a (safe to retry)\"\n    reference=\"REQ-7F3A-19C2\"></vg-error>\n  <p id=\"er-done\" class=\"ex-prose\" hidden>Both remaining refunds were sent on the fourth try.</p>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"er-reset\">Fail again</button>\n  <p class=\"ex-ev\" id=\"er-ev\">Wait for the countdown, or press Send the 2 again.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('er');\n  el.addEventListener('vg-retry', async () => {\n    el.retrying = true;\n    const ok = await sendRemaining();\n    el.retrying = false;\n    if (ok) { el.hidden = true; document.getElementById('er-done').hidden = false; }\n    else el.attempt++;\n  });\n  // Stand-in for your request: fails until the fourth try.\n  async function sendRemaining() {\n    await new Promise((r) => setTimeout(r, 900));\n    return el.attempt >= 3;\n  }\n</script>\n<script type=\"module\" data-nocode>\n  const el = document.getElementById('er');\n  const ev = document.getElementById('er-ev');\n  el.addEventListener('vg-retry', (e) => { ev.textContent = `vg-retry ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-alt', () => { ev.textContent = 'vg-alt'; });\n  document.getElementById('er-reset').addEventListener('click', () => {\n    document.getElementById('er-done').hidden = true;\n    el.hidden = false; el.attempt = 1;\n  });\n</script>",
    "code": "<div class=\"ex-medium\">\n  <vg-error id=\"er\" heading=\"2 of 5 refunds weren’t sent\"\n    message=\"The payments provider stopped answering partway through. No customer was charged twice.\"\n    saved=\"3 refunds went out: #4821, #4830, #4839\"\n    not-saved=\"2 are still in your queue: #4848, #4857\"\n    auto-retry attempt=\"1\" max-attempts=\"5\" retry-label=\"Send the 2 again\" alt-label=\"Leave them for later\"\n    detail=\"POST /api/refunds/batch → 504 Gateway Timeout&#10;batch: b_20261218_0931, sent 3/5&#10;idempotency-key: 6f1e9c2a (safe to retry)\"\n    reference=\"REQ-7F3A-19C2\"></vg-error>\n  <p id=\"er-done\" class=\"ex-prose\" hidden>Both remaining refunds were sent on the fourth try.</p>\n</div>\n\n<script type=\"module\">\n  const el = document.getElementById('er');\n  el.addEventListener('vg-retry', async () => {\n    el.retrying = true;\n    const ok = await sendRemaining();\n    el.retrying = false;\n    if (ok) { el.hidden = true; document.getElementById('er-done').hidden = false; }\n    else el.attempt++;\n  });\n  // Stand-in for your request: fails until the fourth try.\n  async function sendRemaining() {\n    await new Promise((r) => setTimeout(r, 900));\n    return el.attempt >= 3;\n  }\n</script>",
-   "react": "import { VgError } from \"@/components/agent-ux/error\";\n\n<VgError\n  heading=\"2 of 5 refunds weren’t sent\"\n  message=\"The payments provider stopped answering partway through. No customer was charged twice.\"\n  saved={`${sent.length} refunds went out: ${sent.join(\", \")}`}\n  notSaved={`${left.length} are still in your queue: ${left.join(\", \")}`}\n  autoRetry\n  attempt={attempt}\n  maxAttempts={5}\n  retrying={retrying}\n  retryLabel={`Send the ${left.length} again`}\n  reference={requestId}\n  onRetry={() => sendRemaining()}\n/>"
+   "react": ""
   },
   {
    "id": "inline",
@@ -30,7 +30,7 @@
    "imports": [],
    "body": "<div class=\"ex-narrow ex-stack\">\n  <div><p class=\"ex-label\">Refund amount, order #4830</p><p>46,00 €</p></div>\n  <vg-error variant=\"inline\" heading=\"Not saved.\" message=\"Hugo changed this order 2 minutes ago.\" retry-label=\"Save again\"></vg-error>\n</div>",
    "code": "<div class=\"ex-narrow ex-stack\">\n  <div><p class=\"ex-label\">Refund amount, order #4830</p><p>46,00 €</p></div>\n  <vg-error variant=\"inline\" heading=\"Not saved.\" message=\"Hugo changed this order 2 minutes ago.\" retry-label=\"Save again\"></vg-error>\n</div>",
-   "react": "import { VgError } from \"@/components/agent-ux/error\";\n\n<VgError variant=\"inline\" heading=\"Not saved.\" message={conflictMessage} retryLabel=\"Save again\" onRetry={save} />"
+   "react": ""
   },
   {
    "id": "page",
@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "failed retry problem validation",
+ "k": "failed retry problem validation error failure alert",
  "registry": "agent-ux-error",
  "file": "states/error.js",
  "module": "states/index.js",
@@ -228,8 +228,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Slots: default (message), <code>actions</code>. Method: <code>focus()</code> moves focus to the heading. Events: <code>vg-retry</code> <code>{ attempt, manual }</code> (button or countdown), <code>vg-alt</code> (cancelable).</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Slots: default (message), <code>actions</code>. Method: <code>focus()</code> moves focus to the heading. Events: <code>vg-retry</code> <code>{ attempt, manual }</code> (button or countdown), <code>vg-alt</code> (cancelable). Accessibility: the countdown sits outside the alert so it is not re-announced each second; the heading is prefixed &quot;Error:&quot; for screen readers; icon + colour + text.</p>"
+    "html": "<p>Accessibility: the countdown sits outside the alert so it is not re-announced each second; the heading is prefixed &quot;Error:&quot; for screen readers; icon + colour + text.</p>"
    }
   ]
  },

@@ -2,8 +2,12 @@
 //   frame.html?c=vg-plan&ex=waiting&brand=bonk&theme=dark&rm=1&fit=card
 // The page that embeds the frame learns its height and its errors through postMessage.
 import { attrText, isRich } from './code.js';
+import { keepStill } from './quiet.js';
 
 const q = new URLSearchParams(location.search);
+const embedded = parent !== window;
+// Before any part or example is imported: what runs here must not move the page around it (`fit`: a card or a thumbnail).
+if (embedded) keepStill(window, { preview: q.has('fit') });
 const stage = document.getElementById('stage');
 const fid = q.get('fid') || '';
 const tell = (msg) => { if (parent !== window) parent.postMessage({ source: 'vg-frame', fid, ...msg }, location.origin); };
@@ -144,6 +148,7 @@ async function run() {
 
   const tpl = document.createElement('template');
   tpl.innerHTML = ex.body;
+  if (embedded) for (const n of tpl.content.querySelectorAll('[autofocus]')) n.removeAttribute('autofocus');
   const scripts = [...tpl.content.querySelectorAll('script')];
   scripts.forEach((s) => s.remove());
 

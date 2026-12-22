@@ -11,14 +11,6 @@
     receipt.at = String(Date.now() - 60_000);
     receipt.undoUntil = String(Date.now() + 29 * 60_000);
   </script>
-  <template data-react>
-import { VgPhone } from "@/components/agent-ux/phone";
-import { VgPermissionAsk } from "@/components/agent-ux/permission-ask";
-
-<VgPhone brand={brand} theme="light" time="09:41" scale={0.8} label="Refund request">
-  <VgPermissionAsk heading="Refund your cracked lamp?" amount={84} to="Your Visa ending 4410" />
-</VgPhone>
-  </template>
 </vg-example>
 
 <vg-example id="props" title="Fixed clock, smaller" note="time fixes the status bar clock for a demo, scale shrinks the whole device (CSS zoom) for a desktop stage, and label names the screen for assistive tech. Without scoped brand styles the phone simply inherits the page's brand." stage="center">

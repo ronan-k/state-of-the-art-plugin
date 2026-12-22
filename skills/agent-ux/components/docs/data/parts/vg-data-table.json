@@ -65,7 +65,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "grid rows sort select columns spreadsheet",
+ "k": "grid rows sort select columns spreadsheet table data",
  "registry": "agent-ux-data-table",
  "file": "genui/data-table.js",
  "module": "genui/index.js",
@@ -177,8 +177,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Events: <code>vg-table-sort { key, dir }</code>, <code>vg-table-select { keys, rows }</code>. Getter <code>selectedKeys</code>.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Events: <code>vg-table-sort { key, dir }</code>, <code>vg-table-select { keys, rows }</code>. Getter <code>selectedKeys</code>. Keyboard: header buttons sort (asc, desc, none); checkboxes select; the scroll box is focusable and scrolls with the arrow keys; edge buttons scroll sideways.</p>"
+    "html": "<p>Keyboard: header buttons sort (asc, desc, none); checkboxes select; the scroll box is focusable and scrolls with the arrow keys; edge buttons scroll sideways.</p>"
    }
   ]
  },

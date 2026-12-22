@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "permissions level control trust slider settings",
+ "k": "permissions level control trust slider settings security privacy",
  "registry": "agent-ux-autonomy",
  "file": "agent/autonomy.js",
  "module": "agent/index.js",

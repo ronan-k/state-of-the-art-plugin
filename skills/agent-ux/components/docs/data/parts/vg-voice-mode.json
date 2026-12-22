@@ -79,7 +79,7 @@
   "stage": "phone",
   "top": 250
  },
- "k": "speech microphone mic talk listen audio transcript mute call",
+ "k": "speech microphone mic talk listen audio transcript mute call money refund approve approval confirm consent permission yes voice speak mobile phone app customer",
  "registry": "agent-ux-voice-mode",
  "file": "client/voice-mode.js",
  "module": "client/index.js",

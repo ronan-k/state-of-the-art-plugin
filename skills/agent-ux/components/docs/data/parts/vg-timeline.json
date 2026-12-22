@@ -17,7 +17,7 @@
    "imports": [],
    "body": "<vg-timeline id=\"tl\" label=\"Order #4821\"></vg-timeline>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"tl-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"tl-ev\">Undo the label to see the event.</p>\n</div>\n<script type=\"module\">\n  const min = 60_000;\n  const el = document.getElementById('tl');\n  const ev = document.getElementById('tl-ev');\n  const reset = () => {\n    const now = Date.now();\n    el.pending = [{ kind: 'approval', label: 'Email the refund confirmation to Camille Durand' }];\n    el.receipts = [\n      { id: 'r2', action: 'Labelled ticket as “Damaged item”', target: 'Ticket #9912', tier: 'write', status: 'done', at: now - 8 * min, agent: 'Refund agent', undoUntil: now + 22 * min },\n      { id: 'r3', action: 'Refunded order #4821', target: 'Camille Durand · 84,00 €', tier: 'costly', status: 'done', at: now - 6 * min, agent: 'Refund agent', noUndoReason: 'Refunds can be reversed by Finance only' },\n      { id: 'r4', action: 'Drafting the confirmation email', target: 'camille.durand@example.com', tier: 'write', status: 'running', at: now - 1 * min, agent: 'Refund agent' },\n    ];\n    ev.textContent = 'Undo the label to see the event.';\n  };\n  reset();\n  el.addEventListener('vg-undo', (e) => { ev.textContent = `vg-undo { id: \"${e.detail.id}\", action: \"${e.detail.action}\" }`; });\n  document.getElementById('tl-reset').addEventListener('click', reset);\n</script>",
    "code": "<vg-timeline id=\"tl\" label=\"Order #4821\"></vg-timeline>\n<button type=\"button\" id=\"tl-reset\">Reset</button>\n<p id=\"tl-ev\">Undo the label to see the event.</p>\n<script type=\"module\">\n  const min = 60_000;\n  const el = document.getElementById('tl');\n  const ev = document.getElementById('tl-ev');\n  const reset = () => {\n    const now = Date.now();\n    el.pending = [{ kind: 'approval', label: 'Email the refund confirmation to Camille Durand' }];\n    el.receipts = [\n      { id: 'r2', action: 'Labelled ticket as “Damaged item”', target: 'Ticket #9912', tier: 'write', status: 'done', at: now - 8 * min, agent: 'Refund agent', undoUntil: now + 22 * min },\n      { id: 'r3', action: 'Refunded order #4821', target: 'Camille Durand · 84,00 €', tier: 'costly', status: 'done', at: now - 6 * min, agent: 'Refund agent', noUndoReason: 'Refunds can be reversed by Finance only' },\n      { id: 'r4', action: 'Drafting the confirmation email', target: 'camille.durand@example.com', tier: 'write', status: 'running', at: now - 1 * min, agent: 'Refund agent' },\n    ];\n    ev.textContent = 'Undo the label to see the event.';\n  };\n  reset();\n  el.addEventListener('vg-undo', (e) => { ev.textContent = `vg-undo { id: \"${e.detail.id}\", action: \"${e.detail.action}\" }`; });\n  document.getElementById('tl-reset').addEventListener('click', reset);\n</script>",
-   "react": "import { VgTimeline } from \"@/components/agent-ux/timeline\";\n\n<VgTimeline\n  label=\"Order #4821\"\n  receipts={receipts}\n  pending={[{ kind: \"approval\", label: \"Email the refund confirmation to Camille Durand\" }]}\n  since={lastSeenAt}\n  onUndo={(e) => api.undo(e.detail.id)}\n/>"
+   "react": ""
   },
   {
    "id": "overview",
@@ -78,7 +78,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "undo history log feed activity receipts audit filter",
+ "k": "undo history log feed activity receipts audit filter refund revert reverse search",
  "registry": "agent-ux-timeline",
  "file": "agent/timeline.js",
  "module": "agent/index.js",

@@ -59,7 +59,7 @@
   "stage": "pad",
   "min": 520
  },
- "k": "split pane shell workspace side by side resize",
+ "k": "split pane shell workspace side by side resize chat",
  "registry": "agent-ux-canvas-layout",
  "file": "canvas/canvas-layout.js",
  "module": "canvas/index.js",
@@ -166,7 +166,12 @@
    {
     "kind": "prose",
     "topic": "notes",
-    "html": "<p>Slots: <code>conversation</code>, <code>artifact</code>. Methods: <code>setSplit(n)</code>, <code>show(pane)</code>, <code>focusArtifact()</code>, <code>closeArtifact()</code>. Keyboard on the separator: Left/Right arrows move it (Shift for bigger steps), Home/End go to the limits, Enter or double-click resets. When both minimums no longer fit, one pane shows at a time with a single &quot;Show conversation / Show artifact&quot; switch. Opening an artifact moves focus to its region.</p>"
+    "html": "<p>Slots: <code>conversation</code>, <code>artifact</code>. Methods: <code>setSplit(n)</code>, <code>show(pane)</code>, <code>focusArtifact()</code>, <code>closeArtifact()</code>.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard on the separator: Left/Right arrows move it (Shift for bigger steps), Home/End go to the limits, Enter or double-click resets. When both minimums no longer fit, one pane shows at a time with a single &quot;Show conversation / Show artifact&quot; switch. Opening an artifact moves focus to its region.</p>"
    }
   ]
  },

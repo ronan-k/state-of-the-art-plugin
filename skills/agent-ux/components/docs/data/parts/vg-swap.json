@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "icon label transition morph copy",
+ "k": "icon label transition morph copy button",
  "registry": "agent-ux-swap",
  "file": "motion/swap.js",
  "module": "motion/index.js",
@@ -100,8 +100,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>CSS: <code>--vg-swap-justify</code> (<code>start</code> by default; <code>center</code> inside a button). Events: none.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>CSS: <code>--vg-swap-justify</code> (<code>start</code> by default; <code>center</code> inside a button). Events: none. Keyboard: none. It announces nothing: hidden states are <code>visibility: hidden</code>, and a host that needs the change spoken calls <code>announce()</code> itself (the visible label of a button changing is not announced by itself).</p>"
+    "html": "<p>Keyboard: none. It announces nothing: hidden states are <code>visibility: hidden</code>, and a host that needs the change spoken calls <code>announce()</code> itself (the visible label of a button changing is not announced by itself).</p>"
    }
   ]
  },

@@ -55,7 +55,7 @@
    "open": 560
   }
  },
- "k": "avatar identity profile label ai disclosure",
+ "k": "avatar identity profile label ai disclosure popover tooltip",
  "registry": "agent-ux-agent-badge",
  "file": "presence/agent-badge.js",
  "module": "presence/index.js",
