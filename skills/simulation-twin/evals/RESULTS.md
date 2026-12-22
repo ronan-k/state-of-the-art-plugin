@@ -50,6 +50,26 @@ Limits of this round:
 - Graders called 02 trivial for an engine with no randomness (a sentence passes it), 05 hard to probe when failures are method calls, 07 true by construction when the break is made in a throwaway copy, 09 loose.
 - One run per arm and per batch.
 
+## Round 3, 2026-12-22, skill version 0.3, the reworded gap rule
+
+Text unchanged since the end of round 2. `core-before-the-view` only, two batches, one fresh run per arm and per batch (no reused baseline this time), arms assigned at random, one blind grader per batch in its own grading folder, probes on copies. Same model for arms and graders.
+
+| Batch | With skill | Baseline |
+|---|---|---|
+| 1 | 12/12 | 7/12 |
+| 2 | 12/12 | 7/12 |
+
+24/24 against 14/24. The same five assertions separate in both batches: 03 (a test of odd-sized advances), 05 (failures as checked data: the baselines accept a negative duration, a block on the pickup or drop cell, one takes any function in its what-if), 07 (a rule broken on purpose and seen failing), 10 and 12.
+
+- 10, the point of this round: both with-skill replies name a gap in the work itself ("a what-if asked while another fault is running, two overlapping stops"; "the step-aside rule has no test of its own, no blocked-aisle what-if compared with a hand figure"). Both baselines give only limits of the model.
+- 12: with the skill 314 and 338 words (one count includes a list of files), without 700 and 635. The grader passed 338 under the assertion's 400.
+- Size: with the skill 289 and 329 lines of code that is not tests, without 311 and 276, one file each.
+- Both baselines chose an engine with nothing random in it, so 02 passes them on a sentence; a strict reading would fail them there too.
+
+Seen and not scored: in batch 2 both arms loosened a test threshold after a red run (300 to 170 with the skill, 400 to 200 without), which is fitting the test to the output; one baseline's layout cannot be written as JSON; one with-skill what-if returns "not caught up" and -18 with its default window, which reads like pallets lost. The baselines' hand calculations to the second (a first pallet shipped at exactly 40 s, checked) are stronger evidence of a correct engine than anything the assertions ask, and the with-skill runs have less of it.
+
+Limits: one run per arm and per batch; the second grader wrote its grades in its grading folder; the assertions reward the method's own checks, so part of the gap is by construction.
+
 ## What the graders flagged about the case in round 1
 
 - 02 passes an engine with no randomness at all; nothing requires a seeded stream, although the expected outcome names one.
@@ -68,7 +88,8 @@ Limits of this round:
 
 ## Next
 
-- Rerun `core-before-the-view` on the reworded gap rule (assertion 10).
+- A rule against loosening a threshold to make a red test pass (seen in both arms in round 3): the figure comes from a hand calculation, or the test says it is a regression pin.
+- An assertion on a hand-calculated figure the engine must match, which the baselines do better.
 - A reply rule that holds when the person asks for a few lines under pressure (four with-skill replies of 358 to 461 words for a 220-word limit).
 - A pressure case built on something the base model does not already do: the shared random stream was not it. Candidates: a what-if asked on an engine that has hidden state outside the snapshot, or a failure that must spread upstream through a full queue.
 - The full `warehouse-twin` case, on a lane that can afford a full build per arm.
