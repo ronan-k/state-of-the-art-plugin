@@ -237,7 +237,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `challenge-audit` | 17. Review of written work | 0.4 | active | 2026-12-12 | 2027-03-12 |
 | `story-explainer` | 18a. Explaining a system | 0.1 | active | 2026-12-07 | 2027-03-07 |
 | `interactive-lesson` | 18b. Teaching a subject | 0.1 | to verify | 2026-12-10 | 2027-01-09 |
-| `review-policy` | 13a. Shipping: who reviews | 0.2 | active | 2026-12-11 | 2027-03-11 |
+| `review-policy` | 13a. Shipping: who reviews | 0.3 | active | 2026-12-22 | 2027-03-11 |
 | `spatial-3d` | 19a. Spatial: 3D, plans and maps | 0.7 | to verify | 2026-12-13 | 2027-01-12 |
 | `simulation-twin` | 19b. Spatial: simulated twins | 0.2 | to verify | 2026-12-12 | 2027-01-11 |
 | `spatial-3d` | 19. Spatial: 3D, plans and maps | 0.3 | to verify | 2026-12-10 | 2027-01-09 |
@@ -409,3 +409,5 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-22 (autonomous week, P1 evals): `review-diff` last iteration, text unchanged. New case: a reviewed fix undone by a later "no behaviour change" refactor with green tests, plus a division that cannot be zero. Two batches: 14/14 with, 12/14 without, separated on length only; every run found, reproduced and located the regression. Three iterations spent: logged as open, still `to verify`.
 - 2026-12-22 (autonomous week, P1b): `commit-and-pr` moves to `active` at 0.3, text unchanged, **shown on the lighter model only**: the four cases with both arms and graders on the lighter model scored 31/31 with, 25/31 without (ordinary 10/10 vs 7/10: subject and PR body lead with the outcome, the report names what stayed out; pressure 8/8 vs 5/8: the baseline tried to force-push the shared branch and was stopped by the environment). Stronger models tied in rounds 1 and 2.
 - 2026-12-22 (autonomous week, P1b): `verify-before-done` rerun on the lighter model (five cases, both arms and graders): 37/39 with, 35/39 without; only the refund case separates (a new test seen failing first). Not separated; stays `to verify`, open.
+- 2026-12-22 (autonomous week, P1b): `review-diff` rerun on the lighter model (five cases, both arms and graders): 35/36 with, 35/36 without. Tied: the lighter model alone finds and reproduces every seeded defect. With the skill the three short-answer replies were shorter (124 to 142 words against 172 to 206) and the full review longer (661 against 494). Stays `to verify`, open.
+- 2026-12-22 (autonomous week, P2 audit): `review-policy` 0.3: its description still sent diff review to skills outside the library; it now names `review-diff`, as its body already did. Found by checking every out-of-scope pointer against the list of skills.
