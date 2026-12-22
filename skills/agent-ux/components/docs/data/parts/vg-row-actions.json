@@ -1,0 +1,154 @@
+{
+ "tag": "vg-row-actions",
+ "name": "Row actions",
+ "d": "Move up, move down, remove, and the row really moves",
+ "lib": "controls",
+ "code": "CO·13",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Rows that really move",
+   "note": "Press an arrow: the row passes over its neighbour and the focus stays on the arrow, so you can press again.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-medium\" id=\"ra\">\n  <ol style=\"list-style: none; margin: 0; padding: 0\">\n    <li style=\"display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); padding-inline-start: var(--vg-s-5); margin-bottom: var(--vg-s-2); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface)\"><span>Toast the almonds</span><vg-row-actions label=\"Toast the almonds\"></vg-row-actions></li>\n    <li style=\"display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); padding-inline-start: var(--vg-s-5); margin-bottom: var(--vg-s-2); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface)\"><span>Melt the chocolate</span><vg-row-actions label=\"Melt the chocolate\"></vg-row-actions></li>\n    <li style=\"display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); padding-inline-start: var(--vg-s-5); margin-bottom: var(--vg-s-2); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface)\"><span>Whip the cream</span><vg-row-actions label=\"Whip the cream\"></vg-row-actions></li>\n    <li style=\"display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); padding-inline-start: var(--vg-s-5); margin-bottom: var(--vg-s-2); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface)\"><span>Line the tin</span><vg-row-actions label=\"Line the tin\"></vg-row-actions></li>\n  </ol>\n</div>\n<div class=\"ex-bar\" data-nocode><button type=\"button\" id=\"ra-back\" disabled>Put it back</button><p class=\"ex-ev\" id=\"ra-ev\">Move or remove a row to see the event.</p></div>\n<script type=\"module\">\n  const back = document.getElementById('ra-back');\n  let restore;\n  document.getElementById('ra').addEventListener('vg-row-remove', (e) => { restore = e.detail.restore; back.disabled = false; });\n  back.addEventListener('click', () => { restore(); back.disabled = true; });\n</script>\n<script type=\"module\" data-nocode>\n  document.getElementById('ra').addEventListener('vg-row-move', (e) => { document.getElementById('ra-ev').textContent = `vg-row-move ${JSON.stringify(e.detail)}`; });\n  document.getElementById('ra').addEventListener('vg-row-remove', (e) => { document.getElementById('ra-ev').textContent = `vg-row-remove ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<div class=\"ex-medium\" id=\"ra\">\n  <ol style=\"list-style: none; margin: 0; padding: 0\">\n    <li style=\"display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); padding-inline-start: var(--vg-s-5); margin-bottom: var(--vg-s-2); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface)\"><span>Toast the almonds</span><vg-row-actions label=\"Toast the almonds\"></vg-row-actions></li>\n    <li style=\"display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); padding-inline-start: var(--vg-s-5); margin-bottom: var(--vg-s-2); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface)\"><span>Melt the chocolate</span><vg-row-actions label=\"Melt the chocolate\"></vg-row-actions></li>\n    <li style=\"display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); padding-inline-start: var(--vg-s-5); margin-bottom: var(--vg-s-2); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface)\"><span>Whip the cream</span><vg-row-actions label=\"Whip the cream\"></vg-row-actions></li>\n    <li style=\"display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); padding-inline-start: var(--vg-s-5); margin-bottom: var(--vg-s-2); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface)\"><span>Line the tin</span><vg-row-actions label=\"Line the tin\"></vg-row-actions></li>\n  </ol>\n</div>\n<button type=\"button\" id=\"ra-back\" disabled>Put it back</button>\n<script type=\"module\">\n  const back = document.getElementById('ra-back');\n  let restore;\n  document.getElementById('ra').addEventListener('vg-row-remove', (e) => { restore = e.detail.restore; back.disabled = false; });\n  back.addEventListener('click', () => { restore(); back.disabled = true; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "fixed",
+   "title": "Remove only",
+   "note": "When the order means nothing, there are no arrows.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<ul style=\"list-style: none; margin: 0; padding: 0; max-width: 420px\">\n  <li style=\"display: flex; align-items: center; justify-content: space-between\"><span>camille@example.com</span><vg-row-actions fixed label=\"camille@example.com\"></vg-row-actions></li>\n  <li style=\"display: flex; align-items: center; justify-content: space-between\"><span>hugo@example.com</span><vg-row-actions fixed label=\"hugo@example.com\"></vg-row-actions></li>\n</ul>",
+   "code": "<ul style=\"list-style: none; margin: 0; padding: 0; max-width: 420px\">\n  <li style=\"display: flex; align-items: center; justify-content: space-between\"><span>camille@example.com</span><vg-row-actions fixed label=\"camille@example.com\"></vg-row-actions></li>\n  <li style=\"display: flex; align-items: center; justify-content: space-between\"><span>hugo@example.com</span><vg-row-actions fixed label=\"hugo@example.com\"></vg-row-actions></li>\n</ul>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "reorder sort move up down remove list drag delete row",
+ "registry": "agent-ux-row-actions",
+ "file": "controls/row-actions.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Name of the row, used in every spoken label: \"Vanilla custard\""
+  },
+  {
+   "name": "fixed",
+   "attr": "fixed",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "No arrows: the order does not matter"
+  },
+  {
+   "name": "keep",
+   "attr": "keep",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "No remove button"
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "String",
+   "default": "'md'",
+   "reflect": true,
+   "doc": "sm | md",
+   "values": [
+    "sm",
+    "md"
+   ]
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Not available now"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-row-move",
+   "cancelable": true
+  },
+  {
+   "name": "vg-row-remove",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Put one in each row (<code>&lt;li&gt;</code>, <code>&lt;tr&gt;</code> or <code>[data-row]</code>).</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>label</code></td><td>String</td><td></td><td>Name of the row, in every spoken label</td></tr><tr><td><code>fixed</code></td><td>Boolean</td><td>false</td><td>No arrows</td></tr><tr><td><code>keep</code></td><td>Boolean</td><td>false</td><td>No remove button</td></tr><tr><td><code>size</code>, <code>disabled</code></td><td></td><td></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-row-move</code></td><td><code>{ from, to, label }</code></td><td>Cancelable</td></tr><tr><td><code>vg-row-remove</code></td><td><code>{ index, label, restore }</code></td><td>Cancelable. <code>restore()</code> puts the row back: wire it to an Undo.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>It moves the row itself. When a framework owns the list, prevent the event and wrap your own change: <code>moveRows(list, () =&gt; setOrder(next))</code>.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: focus stays on the arrow after a move, and goes to the next row after a removal. Both are announced.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_icons.js",
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/row-actions.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-row-actions",
+  "url": "https://agent-ux.example/registry/r/agent-ux-row-actions.json",
+  "wrapper": "registry/react/row-actions.tsx",
+  "target": "components/agent-ux/row-actions.tsx",
+  "component": "VgRowActions",
+  "handlers": [
+   "onMove",
+   "onRemove"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-rating",
+ "next": "vg-segmented"
+}

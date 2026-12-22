@@ -1,0 +1,13 @@
+<vg-example id="overview" title="Icons alone" note="Every one has a name: it is spoken, and shown as a tooltip." card>
+  <div class="ex-row-center"><vg-icon-button icon="arrow-left" label="Back to the shelf"></vg-icon-button><vg-icon-button icon="search" label="Search"></vg-icon-button><vg-icon-button icon="bell" label="Alerts" count="3" count-label="unread"></vg-icon-button><vg-icon-button icon="x" label="Close"></vg-icon-button><vg-icon-button look="disc" icon="plus" label="Add a book"></vg-icon-button></div>
+</vg-example>
+
+<vg-example id="alerts" title="The bell answers" note="A new alert rolls the digit and swings the bell. In a brand where nothing moves, only the digit changes.">
+  <vg-icon-button id="bell" icon="bell" label="Alerts" count="8" count-label="unread"></vg-icon-button>
+  <div class="ex-bar" data-nocode><button type="button" id="more">New alert</button><button type="button" id="read">Read them all</button></div>
+  <script type="module">
+    const bell = document.getElementById('bell');
+    document.getElementById('more').addEventListener('click', () => { bell.count += 1; });
+    document.getElementById('read').addEventListener('click', () => { bell.count = 0; });
+  </script>
+</vg-example>

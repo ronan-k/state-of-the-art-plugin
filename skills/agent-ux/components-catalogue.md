@@ -1,6 +1,6 @@
-# Catalogue: the 97 parts by library
+# Catalogue: the 159 parts by library
 
-Listed from the kit in `components/` on 2026-12-19, updated 2026-12-22 (97 parts, 11 libraries). Folder under `components/` = library id; each part has a live page under `docs/` (client parts: `client/gallery.html`; the scene: `kinetic/stage.html`). Regenerate rather than edit by hand if the kit changes.
+Listed from the kit in `components/` on 2026-12-19, updated 2026-12-22 (159 parts, 16 libraries). Folder under `components/` = library id; each part has a live page under `docs/` (client parts: `client/gallery.html`; the scene: `kinetic/stage.html`). Regenerate rather than edit by hand if the kit changes.
 
 ## Agent (`agent/`, 25)
 
@@ -154,3 +154,89 @@ Listed from the kit in `components/` on 2026-12-19, updated 2026-12-22 (97 parts
 |---|---|
 | `vg-brand-switcher` | Choose the brand the page wears |
 
+## Act (`act/`, 6)
+
+| Part | What it is |
+|---|---|
+| `vg-act-layer` | Your words fly to what they change, on any page, and can be taken back |
+| `vg-assistant-panel` | The assistant beside the page, docked or as a column, with its voice and history |
+| `vg-proposals` | Numbered ideas from the assistant: pick one, the others leave |
+| `vg-recognised-chips` | What was understood in a sentence, sorted into lists |
+| `vg-spoken-line` | A sentence, typed or spoken, whose words light up and become actions |
+| `vg-touched` | Shows which field the assistant filled, what was there before, and puts it back |
+
+## Controls (`controls/`, 17)
+
+| Part | What it is |
+|---|---|
+| `vg-button` | Every weight of labelled button, with busy and soon as real states |
+| `vg-count` | A number on a badge that rolls, grows and leaves |
+| `vg-danger-button` | The whole flow in one place: button, confirmation, done |
+| `vg-dot` | The smallest marks: a day, an ear, a thought |
+| `vg-filter-pills` | Small pills that narrow a list, several at once or one at a time |
+| `vg-icon-button` | An icon alone in 44 px, with a badge that rolls and a bell that answers |
+| `vg-initials` | An account as two letters |
+| `vg-list` | Numbered steps or points in the shape of the brand |
+| `vg-mic-button` | The wide button that listens, with a halo and five bars |
+| `vg-more-menu` | The … button and the secondary actions behind it |
+| `vg-radio-group` | One of several, with a point that travels to the new choice |
+| `vg-rating` | Five numbered steps, the chosen one solid |
+| `vg-row-actions` | Move up, move down, remove, and the row really moves |
+| `vg-segmented` | Joined choices with one marker that glides between them |
+| `vg-stepper` | How many: minus, a number that rolls, plus |
+| `vg-tab-bar` | The places of an app, with icons drawn as you enter |
+| `vg-toggle-button` | A button that stays down: follow, remind, favourite |
+
+## Inputs (`inputs/`, 9)
+
+| Part | What it is |
+|---|---|
+| `vg-autocomplete` | A few letters, then the arrows; new words can be suggested |
+| `vg-checkbox` | Swept in, ticked, settled the way the brand settles |
+| `vg-code-field` | Six cells, one paste, and a new code when it runs out |
+| `vg-date-field` | Type a day the way you say it, or pick it in the month |
+| `vg-file-field` | Drop files, watch each one arrive, see why one is refused |
+| `vg-search-field` | A magnifier, and a key that brings you here from anywhere |
+| `vg-select` | One out of many, in a list the brand draws |
+| `vg-tag-input` | Words become chips; heard ones fly in, removed ones shrink |
+| `vg-text-field` | A text, an email, a number or a note, checked on leaving |
+
+## Data (`data/`, 14)
+
+| Part | What it is |
+|---|---|
+| `vg-check-list` | A list by sections where every tick is drawn, struck and counted |
+| `vg-chevron-steps` | Where a thing stands: done, now, to come |
+| `vg-content-card` | A picture, a name, two facts and a heart |
+| `vg-cover` | A pile that fans out a little under the pointer |
+| `vg-disclosure` | A line with a triangle that opens on more |
+| `vg-figure` | A small label over a large value, alone or in a row |
+| `vg-mark-text` | A marker, a strike or a halo drawn along the words |
+| `vg-nav-list` | Rows that lead somewhere, with a chevron that steps forward |
+| `vg-page-title` | A very large title whose key words rise into place |
+| `vg-rule` | A line that means something: a total, a pause, a remark |
+| `vg-table` | Figures lined up on the right, blocks on a phone |
+| `vg-tag` | Six kinds of label, told apart by shape as well as colour |
+| `vg-terms` | Names and values: an order, a parcel, a data sheet |
+| `vg-week` | Seven days as dots that fill, or day by day with what is planned |
+
+## Layers (`layers/`, 16)
+
+| Part | What it is |
+|---|---|
+| `vg-busy-region` | What was there stays readable while it is being updated |
+| `vg-command-palette` | Press slash, type two letters, press Enter |
+| `vg-dialog` | A window over the page, for work that needs it to wait |
+| `vg-drawer` | A panel from any edge, that can be thrown back with a finger |
+| `vg-edit-panel` | Change one thing right under its row |
+| `vg-footer` | The end of a page: name, links, legal line |
+| `vg-level-meter` | Five bars that say I hear you |
+| `vg-menu` | A button and the short list of things it can do |
+| `vg-notice` | A sentence beside the thing it is about: saved, refused, careful |
+| `vg-page` | How a page comes in and leaves: band, title, then its blocks one after the other |
+| `vg-popover` | A small panel hung from a button, for a detail on demand |
+| `vg-side-rail` | The sections of a product, folding away to their icons |
+| `vg-timer` | Minutes going by, and a bell only if you asked for one |
+| `vg-top-bar` | Product, section, search, new, alerts and account, at the top of every page |
+| `vg-undo-bar` | Ten seconds to take it back, with a line that waits for you |
+| `vg-verdict` | One big figure and what to think of it |

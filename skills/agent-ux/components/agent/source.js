@@ -27,7 +27,7 @@ export class VgSource extends VgElement {
   static styles = [afterStyles(), css`
     .src {
       display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--vg-s-2) var(--vg-s-4); align-items: start;
-      padding: var(--vg-s-4) var(--vg-s-5); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius);
+      padding: var(--vg-s-4) var(--vg-s-5); background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none);
     }
     :host([bare]) .src { border: 0; padding: 0; background: none; }
     .mark { min-width: 2ch; color: var(--vg-fg-3); font-size: var(--vg-text-sm); line-height: var(--vg-leading-tight); text-align: right; }

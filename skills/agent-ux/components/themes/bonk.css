@@ -108,6 +108,34 @@
   --vg-warn-soft: #ffe7b0;
   --vg-fail: #b4132c;
   --vg-fail-soft: #ffdce2;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-arc: 0.5;
+  --vg-act-dot-size: 24px;
+  --vg-act-dot-shape: polygon(50% 0%, 61% 33%, 97% 33%, 68% 55%, 79% 90%, 50% 69%, 21% 90%, 32% 55%, 3% 33%, 39% 33%);
+  --vg-act-turn: 360deg;
+  --vg-act-ring-w: 4px;
+
+  /* Anatomy: a comic panel. Halftone page, a solid colour band across the top, fat buttons side by side */
+  --vg-page-image: radial-gradient(circle, color-mix(in srgb, var(--vg-line-strong) 16%, transparent) 0 1.7px, transparent 2.1px) 0 0 / 13px 13px;
+  --vg-frame-border: 3px solid var(--vg-line-strong);
+  --vg-frame-radius: 16px;
+  --vg-frame-shadow: 7px 7px 0 var(--vg-line-strong);
+  --vg-head-tint: 100%;
+  --vg-head-bg: var(--vg-surface);
+  --vg-head-fg-1: var(--vg-surface);
+  --vg-head-fg-2: var(--vg-surface);
+  --vg-head-fg-3: var(--vg-surface);
+  --vg-head-surface: transparent;
+  --vg-head-surface-2: color-mix(in srgb, var(--vg-surface) 18%, transparent);
+  --vg-head-ink: var(--vg-surface);
+  --vg-head-pad: 13px;
+  --vg-head-rule: 3px solid var(--vg-line-strong);
+  --vg-mark-w: 0px;
+  --vg-mark-gap: 0px;
+  --vg-title-size: 25px;
+  --vg-kv-weight: 700;
+  --vg-action-flex: 1 1 auto;
 }
 
 /* Dark: the two colours swap roles */

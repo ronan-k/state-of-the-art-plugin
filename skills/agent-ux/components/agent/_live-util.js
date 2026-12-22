@@ -553,12 +553,23 @@ export function toClipboardText(value) {
 // a CSSStyleSheet with liveSheet(css); it stays a string here so this file loads without a DOM.
 export const LIVE_CSS = `
   :host { display: block; container-type: inline-size; }
-  .card { background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }
+  .card { background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); }
   .body { padding: var(--vg-s-6); }
-  .foot { padding: var(--vg-s-5) var(--vg-s-6); border-top: var(--vg-border); }
+  .card { --tone: var(--vg-ink); }
+  /* The strip at the top of a card's body: bleeds to the edges and takes the brand's header */
+  .band {
+    --vg-fg: var(--vg-head-fg-1); --vg-fg-2: var(--vg-head-fg-2); --vg-fg-3: var(--vg-head-fg-3); --vg-surface: var(--vg-head-surface); --vg-surface-2: var(--vg-head-surface-2); --vg-ink: var(--vg-head-ink);
+    color: var(--vg-head-fg-1);
+    background: var(--vg-head-image, none), color-mix(in srgb, var(--tone) var(--vg-head-tint, 0%), var(--vg-head-bg, transparent));
+    margin: calc(var(--vg-s-6) * -1) calc(var(--vg-s-6) * -1) var(--vg-s-3); padding: var(--vg-s-6) var(--vg-s-6) var(--vg-head-pad, 0px);
+    border-bottom: var(--vg-head-rule, 0 solid transparent); border-radius: calc(var(--vg-frame-radius, var(--vg-radius)) - 1px) calc(var(--vg-frame-radius, var(--vg-radius)) - 1px) 0 0;
+  }
+  .foot { padding: var(--vg-s-5) var(--vg-s-6); border-top: var(--vg-foot-rule, var(--vg-border)); background: var(--vg-foot-bg, transparent); }
+  .title::before { content: var(--vg-title-before, none); color: var(--vg-ink); }
+  .actions > .btn { flex: var(--vg-action-flex, 0 1 auto); }
   .eyebrow { display: flex; align-items: center; gap: var(--vg-s-3); min-height: 18px; }
-  .title { font: var(--vg-heading-weight, 650) var(--vg-text-lg) / var(--vg-leading-tight) var(--vg-font-display); text-wrap: balance; overflow-wrap: anywhere; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-4); }
+  .title { font: var(--vg-heading-weight, 650) var(--vg-title-size, var(--vg-text-lg)) / var(--vg-leading-tight) var(--vg-font-display); text-align: var(--vg-title-align, start); text-wrap: balance; overflow-wrap: anywhere; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: var(--vg-actions-justify, flex-start); gap: var(--vg-s-4); }
   .note { font-size: var(--vg-text-xs); color: var(--vg-fg-2); line-height: var(--vg-leading); }
   .note svg { display: inline-block; vertical-align: -2px; margin-right: var(--vg-s-2); }
   .err { display: flex; align-items: center; gap: var(--vg-s-2); font-size: var(--vg-text-xs); color: var(--vg-fail); }

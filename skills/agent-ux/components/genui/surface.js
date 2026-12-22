@@ -38,7 +38,7 @@ export class VgSurface extends VgElement {
 
   static styles = css`
     :host { display: block; container-type: inline-size; min-width: 0; }
-    .card { display: grid; gap: var(--vg-s-6); padding: var(--vg-s-6); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); min-width: 0; }
+    .card { display: grid; gap: var(--vg-s-6); padding: var(--vg-s-6); background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); min-width: 0; }
     .card .card { background: var(--vg-bg); padding: var(--vg-s-5); gap: var(--vg-s-5); }
     .card > h3 { font: var(--vg-heading-weight, 650) var(--vg-text-lg) / var(--vg-leading-tight) var(--vg-font-display); overflow-wrap: anywhere; }
     .card .card > h3 { font-size: var(--vg-text-md); }
@@ -78,7 +78,7 @@ export class VgSurface extends VgElement {
     @container (max-width: 380px) { .actions { flex-direction: column; } }
     .blocked { color: var(--vg-fail); font-size: var(--vg-text-sm); font-weight: 550; display: flex; gap: var(--vg-s-3); align-items: center; }
 
-    .sent, .fallback { padding: var(--vg-s-6); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); display: grid; gap: var(--vg-s-5); }
+    .sent, .fallback { padding: var(--vg-s-6); background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); display: grid; gap: var(--vg-s-5); }
     .sent:focus-visible, .fallback:focus-visible { border-radius: var(--vg-radius); }
     .sent-h { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-3) var(--vg-s-4); font-weight: 600; }
     .sent-h svg { color: var(--vg-ok); }

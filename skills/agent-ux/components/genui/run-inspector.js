@@ -52,7 +52,7 @@ export class VgRunInspector extends VgElement {
 
   static styles = css`
     :host { display: block; container-type: inline-size; min-width: 0; }
-    .box { border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); overflow: hidden; }
+    .box { background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); overflow: hidden; }
     .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-3) var(--vg-s-6); padding: var(--vg-s-4) var(--vg-s-5); border-bottom: var(--vg-border); }
     .st { display: inline-flex; align-items: center; gap: var(--vg-s-3); font-weight: 600; font-size: var(--vg-text-sm); }
     .st[data-s="running"], .st[data-s="planning"] { color: var(--vg-ink); }

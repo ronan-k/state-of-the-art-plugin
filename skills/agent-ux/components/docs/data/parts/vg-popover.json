@@ -1,0 +1,128 @@
+{
+ "tag": "vg-popover",
+ "name": "Popover",
+ "d": "A small panel hung from a button, for a detail on demand",
+ "lib": "layers",
+ "code": "LA·11",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Where a price comes from",
+   "note": "A detail on demand. The page stays alive; Escape or a click elsewhere puts it away.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-popover id=\"po\" label=\"24,90 €\" heading=\"24,90 €, in detail\">\n  <p>Monthly box, 19,90 €</p>\n  <p>Delivery in 48 hours, 5,00 €</p>\n  <a href=\"#rates\">All delivery rates</a>\n</vg-popover>\n<script type=\"module\" data-nocode>\n  if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('po').show();\n</script>",
+   "code": "<vg-popover id=\"po\" label=\"24,90 €\" heading=\"24,90 €, in detail\">\n  <p>Monthly box, 19,90 €</p>\n  <p>Delivery in 48 hours, 5,00 €</p>\n  <a href=\"#rates\">All delivery rates</a>\n</vg-popover>",
+   "react": ""
+  },
+  {
+   "id": "settings",
+   "title": "Two settings",
+   "note": "Small controls live well in it: the change shows on the page behind.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<p id=\"ps-text\">Take the 08:42 to Lisbon, gate B14.</p>\n<vg-popover label=\"Reading\" heading=\"Reading\" width=\"260\">\n  <p><label>Text size<br><input type=\"range\" id=\"ps-size\" min=\"14\" max=\"30\" value=\"16\" autofocus></label></p>\n  <p><label><input type=\"checkbox\" id=\"ps-wide\"> More space between letters</label></p>\n</vg-popover>\n<script type=\"module\">\n  const text = document.getElementById('ps-text');\n  document.getElementById('ps-size').addEventListener('input', (e) => { text.style.fontSize = `${e.target.value / 16}rem`; });\n  document.getElementById('ps-wide').addEventListener('change', (e) => { text.style.letterSpacing = e.target.checked ? '0.08em' : ''; });\n</script>",
+   "code": "<p id=\"ps-text\">Take the 08:42 to Lisbon, gate B14.</p>\n<vg-popover label=\"Reading\" heading=\"Reading\" width=\"260\">\n  <p><label>Text size<br><input type=\"range\" id=\"ps-size\" min=\"14\" max=\"30\" value=\"16\" autofocus></label></p>\n  <p><label><input type=\"checkbox\" id=\"ps-wide\"> More space between letters</label></p>\n</vg-popover>\n<script type=\"module\">\n  const text = document.getElementById('ps-text');\n  document.getElementById('ps-size').addEventListener('input', (e) => { text.style.fontSize = `${e.target.value / 16}rem`; });\n  document.getElementById('ps-wide').addEventListener('change', (e) => { text.style.letterSpacing = e.target.checked ? '0.08em' : ''; });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "popover floating panel tooltip detail info",
+ "registry": "agent-ux-popover",
+ "file": "layers/popover.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "Title of the panel. Without one, set `label`."
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Details'",
+   "reflect": false,
+   "doc": "Accessible name when there is no title, and the words on the built-in button"
+  },
+  {
+   "name": "align",
+   "attr": "align",
+   "type": "String",
+   "default": "'start'",
+   "reflect": false,
+   "doc": "Line up with the start, the end or the middle of the button: start | end | center",
+   "values": [
+    "start",
+    "end",
+    "center"
+   ]
+  },
+  {
+   "name": "width",
+   "attr": "width",
+   "type": "Number",
+   "default": "300",
+   "reflect": false,
+   "doc": "Width of the panel in px"
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "trigger"
+  },
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p><code>heading</code>, <code>label</code>, <code>align</code>, <code>width</code> (px). Slots: <code>trigger</code>, default. Same methods, <code>vg-open</code> and <code>vg-close</code>. Not modal. <code>Escape</code> or a click elsewhere closes.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "layers/_float.js",
+  "layers/_layer.js",
+  "layers/_logic.js",
+  "layers/_styles.js",
+  "layers/popover.js"
+ ],
+ "install": {
+  "item": "agent-ux-popover",
+  "url": "https://agent-ux.example/registry/r/agent-ux-popover.json",
+  "wrapper": "registry/react/popover.tsx",
+  "target": "components/agent-ux/popover.tsx",
+  "component": "VgPopover",
+  "handlers": [
+   "onOpen",
+   "onClose"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-page",
+ "next": "vg-side-rail"
+}

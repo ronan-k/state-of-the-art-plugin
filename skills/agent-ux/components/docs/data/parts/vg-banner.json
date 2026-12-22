@@ -231,7 +231,9 @@
    "onDismiss"
   ]
  },
- "usedBy": [],
+ "usedBy": [
+  "vg-notice"
+ ],
  "usedIn": [],
  "prev": "vg-async",
  "next": "vg-confirm"

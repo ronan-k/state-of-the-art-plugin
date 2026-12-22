@@ -1,0 +1,21 @@
+<vg-example id="overview" title="A figure and what to think of it" note="It plays in reading order: the figure, the line up to it, then the verdict. The black tick is the limit." width="460" card>
+  <vg-verdict id="vd" label="This week’s groceries" figure="62 €" tone="good" verdict="Within your budget" note="8 € less than last week"></vg-verdict>
+  <script type="module">
+    document.getElementById('vd').scale = { value: 62, min: 0, max: 100, limit: 75, low: 58, high: 68, minLabel: '0 €', maxLabel: '100 €', limitLabel: 'Limit 75 €', rangeLabel: 'Likely 58 to 68 €' };
+  </script>
+</vg-example>
+
+<vg-example id="tones" title="Close, and over" note="Watch and bad say it in words too." >
+  <div class="ex-grid-2">
+    <vg-verdict id="v2" label="Disk of par-3-metal-07" figure="88 %" tone="watch" verdict="Full in about 6 days" note="It grew 2 % a day this week"></vg-verdict>
+    <vg-verdict id="v3" label="Delivery of order #4821" figure="48 min" tone="bad" verdict="18 minutes too long" note="The rider had a flat tyre"></vg-verdict>
+  </div>
+  <script type="module">
+    document.getElementById('v2').scale = { value: 88, max: 100, limit: 90, limitLabel: 'Alert at 90 %' };
+    document.getElementById('v3').scale = { value: 48, max: 60, limit: 30, limitLabel: 'Promised: 30 min', maxLabel: '60 min' };
+  </script>
+</vg-example>
+
+<vg-example id="plain" title="Without a scale" note="A figure, a verdict, and whatever you slot below." width="420">
+  <vg-verdict label="Half marathon, Inès Martin" figure="1:42:07" tone="good" verdict="Her best time"><p>Four minutes faster than in March, on a hillier course.</p></vg-verdict>
+</vg-example>

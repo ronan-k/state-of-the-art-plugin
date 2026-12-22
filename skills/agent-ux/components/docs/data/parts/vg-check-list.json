@@ -1,0 +1,201 @@
+{
+ "tag": "vg-check-list",
+ "name": "Check list",
+ "d": "A list by sections where every tick is drawn, struck and counted",
+ "lib": "data",
+ "code": "DA·01",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "The market list",
+   "note": "Tick a line: the box is swept in, the words fade while a line is drawn through them, the count moves on. Finish a section and it says so.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-check-list id=\"ck\" kicker=\"Saturday market\" label=\"Four dinners\" clearable></vg-check-list>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"ck-add\">The assistant adds two</button>\n  <button type=\"button\" id=\"ck-point\">Point at the cream</button>\n  <button type=\"button\" id=\"ck-reset\">Start again</button>\n</div>\n<script type=\"module\">\n  const list = document.getElementById('ck');\n  const start = () => {\n    list.groups = [\n      { id: 'veg', label: 'Fruit and vegetables', items: [\n        { id: 'leeks', label: 'Leeks', amount: '1,5 kg', note: 'Leek tart, soup', done: true },\n        { id: 'lemons', label: 'Lemons, unwaxed', amount: '3' },\n        { id: 'potatoes', label: 'Potatoes that hold when boiled', amount: '2 kg', note: 'Raclette', done: true },\n      ] },\n      { id: 'dairy', label: 'Dairy', items: [\n        { id: 'cream', label: 'Thick cream', amount: '40 cl', note: 'Leek tart' },\n        { id: 'cheese', label: 'Raclette', amount: '800 g', note: 'Raclette' },\n      ] },\n      { id: 'dry', label: 'Dry goods', closed: true, items: [\n        { id: 'flour', label: 'Flour', amount: '1 kg' },\n        { id: 'pickles', label: 'Pickles', amount: '1 jar' },\n      ] },\n    ];\n  };\n  start();\n  document.getElementById('ck-add').addEventListener('click', () => {\n    if (list.groups.some((g) => g.items.some((i) => i.id === 'pears'))) return;\n    list.groups = list.groups.map((g) => (g.id === 'veg' ? { ...g, items: [...g.items, { id: 'pears', label: 'Pears, ripe for Sunday', amount: '4', note: 'You asked for a dessert', fresh: true }, { id: 'thyme', label: 'Thyme', amount: '1 bunch', note: 'Soup', fresh: true }] } : g));\n  });\n  document.getElementById('ck-point').addEventListener('click', () => list.point('cream'));\n  document.getElementById('ck-reset').addEventListener('click', start);\n</script>",
+   "code": "<vg-check-list id=\"ck\" kicker=\"Saturday market\" label=\"Four dinners\" clearable></vg-check-list>\n<button type=\"button\" id=\"ck-add\">The assistant adds two</button>\n<button type=\"button\" id=\"ck-point\">Point at the cream</button>\n<button type=\"button\" id=\"ck-reset\">Start again</button>\n<script type=\"module\">\n  const list = document.getElementById('ck');\n  const start = () => {\n    list.groups = [\n      { id: 'veg', label: 'Fruit and vegetables', items: [\n        { id: 'leeks', label: 'Leeks', amount: '1,5 kg', note: 'Leek tart, soup', done: true },\n        { id: 'lemons', label: 'Lemons, unwaxed', amount: '3' },\n        { id: 'potatoes', label: 'Potatoes that hold when boiled', amount: '2 kg', note: 'Raclette', done: true },\n      ] },\n      { id: 'dairy', label: 'Dairy', items: [\n        { id: 'cream', label: 'Thick cream', amount: '40 cl', note: 'Leek tart' },\n        { id: 'cheese', label: 'Raclette', amount: '800 g', note: 'Raclette' },\n      ] },\n      { id: 'dry', label: 'Dry goods', closed: true, items: [\n        { id: 'flour', label: 'Flour', amount: '1 kg' },\n        { id: 'pickles', label: 'Pickles', amount: '1 jar' },\n      ] },\n    ];\n  };\n  start();\n  document.getElementById('ck-add').addEventListener('click', () => {\n    if (list.groups.some((g) => g.items.some((i) => i.id === 'pears'))) return;\n    list.groups = list.groups.map((g) => (g.id === 'veg' ? { ...g, items: [...g.items, { id: 'pears', label: 'Pears, ripe for Sunday', amount: '4', note: 'You asked for a dessert', fresh: true }, { id: 'thyme', label: 'Thyme', amount: '1 bunch', note: 'Soup', fresh: true }] } : g));\n  });\n  document.getElementById('ck-point').addEventListener('click', () => list.point('cream'));\n  document.getElementById('ck-reset').addEventListener('click', start);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "flat",
+   "title": "Without sections",
+   "note": "One list, no folding. A host can refuse a tick by preventing the event.",
+   "stage": "pad",
+   "width": 440,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-check-list id=\"ck-flat\" kicker=\"Before you leave the boat\"></vg-check-list>\n<script type=\"module\">\n  document.getElementById('ck-flat').items = [\n    { id: 'a', label: 'Gas closed at the bottle', done: true },\n    { id: 'b', label: 'Batteries on shore power', note: 'Red switch, under the chart table' },\n    { id: 'c', label: 'Spring lines doubled if more than 25 knots is forecast before you are back' },\n    { id: 'd', label: 'Keys with the harbour office' },\n  ];\n</script>",
+   "code": "<vg-check-list id=\"ck-flat\" kicker=\"Before you leave the boat\"></vg-check-list>\n<script type=\"module\">\n  document.getElementById('ck-flat').items = [\n    { id: 'a', label: 'Gas closed at the bottle', done: true },\n    { id: 'b', label: 'Batteries on shore power', note: 'Red switch, under the chart table' },\n    { id: 'c', label: 'Spring lines doubled if more than 25 knots is forecast before you are back' },\n    { id: 'd', label: 'Keys with the harbour office' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "All ticked, and empty",
+   "note": "The last tick gets its own answer. Nothing left says so in words.",
+   "stage": "pad",
+   "width": 440,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack-lg\">\n  <vg-check-list id=\"ck-done\" label=\"Packing slip 7B-4830\" clearable></vg-check-list>\n  <vg-check-list label=\"Second box\" empty=\"Nothing in this box yet.\"></vg-check-list>\n</div>\n<script type=\"module\">\n  document.getElementById('ck-done').items = [{ id: 'a', label: 'Teapot, blue', amount: '1', done: true }, { id: 'b', label: 'Cups', amount: '4', done: true }];\n</script>",
+   "code": "<div class=\"ex-stack-lg\">\n  <vg-check-list id=\"ck-done\" label=\"Packing slip 7B-4830\" clearable></vg-check-list>\n  <vg-check-list label=\"Second box\" empty=\"Nothing in this box yet.\"></vg-check-list>\n</div>\n<script type=\"module\">\n  document.getElementById('ck-done').items = [{ id: 'a', label: 'Teapot, blue', amount: '1', done: true }, { id: 'b', label: 'Cups', amount: '4', done: true }];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 480,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "checklist todo tasks shopping list groceries tick check done strike group section collapse count progress",
+ "registry": "agent-ux-check-list",
+ "file": "data/check-list.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Title of the list"
+  },
+  {
+   "name": "kicker",
+   "attr": "kicker",
+   "type": "String",
+   "reflect": false,
+   "doc": "Small capitals on the top strip: \"Saturday market\""
+  },
+  {
+   "name": "groups",
+   "attr": "groups",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label, closed?, items: [{ id, label, amount?, note?, done?, fresh? }] }]: `amount` is set in bold, `note` says where a line comes from, `fresh` tints a line the assistant just wrote"
+  },
+  {
+   "name": "items",
+   "attr": "items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label, amount?, note?, done?, fresh? }]: a list without sections"
+  },
+  {
+   "name": "clearable",
+   "attr": "clearable",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Offer to take the ticked lines away"
+  },
+  {
+   "name": "clearLabel",
+   "attr": "clear-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Words of that button. Empty: \"Remove what is ticked\", in the language of the page."
+  },
+  {
+   "name": "readonly",
+   "attr": "readonly",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Lines can be read, not ticked"
+  },
+  {
+   "name": "empty",
+   "attr": "empty",
+   "type": "String",
+   "reflect": false,
+   "doc": "What to say when there is nothing in it. Empty: \"Nothing on the list yet.\", in the language of the page."
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ list?: string, clear?: string, empty?: string, ofTotal?: string, all?: string, allTicked?: string, removed?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-group-toggle",
+   "cancelable": false
+  },
+  {
+   "name": "vg-check",
+   "cancelable": true
+  },
+  {
+   "name": "vg-check-clear",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Things to tick, by sections that fold. The component updates its own <code>groups</code> (or <code>items</code>) after each tick; prevent <code>vg-check</code> to refuse one.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>Title of the list</td></tr><tr><td><code>kicker</code></td><td>string</td><td></td><td>Small capitals on the top strip: &quot;Saturday market&quot;</td></tr><tr><td><code>groups</code></td><td>array</td><td></td><td>[{ id, label, closed?, items: [{ id, label, amount?, note?, done?, fresh? }] }]: <code>amount</code> is set in bold, <code>note</code> says where a line comes from, <code>fresh</code> tints a line the assistant just wrote</td></tr><tr><td><code>items</code></td><td>array</td><td></td><td>[{ id, label, amount?, note?, done?, fresh? }]: a list without sections</td></tr><tr><td><code>clearable</code></td><td>boolean</td><td></td><td>Offer to take the ticked lines away</td></tr><tr><td><code>clearLabel</code> (<code>clear-label</code>)</td><td>string</td><td></td><td>Words of that button. Empty: &quot;Remove what is ticked&quot;, in the language of the page.</td></tr><tr><td><code>readonly</code></td><td>boolean</td><td></td><td>Lines can be read, not ticked</td></tr><tr><td><code>empty</code></td><td>string</td><td></td><td>What to say when there is nothing in it. Empty: &quot;Nothing on the list yet.&quot;, in the language of the page.</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ list?: string, clear?: string, empty?: string, ofTotal?: string, all?: string, allTicked?: string, removed?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-check</code></td><td><code>{ id, done, item, group }</code></td><td>A line is ticked or unticked. Cancelable.</td></tr><tr><td><code>vg-group-toggle</code></td><td><code>{ group, open }</code></td><td>A section is folded or opened</td></tr><tr><td><code>vg-check-clear</code></td><td><code>{ ids }</code></td><td>The ticked lines are about to go. Cancelable.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Space</td><td>Ticks the line</td></tr><tr><td>Enter / Space</td><td>On a section: folds or opens it</td></tr><tr><td>Tab</td><td>Next line or section</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>check(id, done)</code></td><td>Ticks a line the way a person would, event included</td></tr><tr><td><code>point(id)</code></td><td>Opens its section, brings the line into view, tints it for a second</td></tr><tr><td><code>clear()</code></td><td>Takes the ticked lines away</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "data/_frame.js",
+  "data/_logic.js",
+  "data/_words.js",
+  "data/check-list.js",
+  "data/disclosure.js",
+  "inputs/_check.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "motion/_util.js",
+  "motion/collapse.js"
+ ],
+ "install": {
+  "item": "agent-ux-check-list",
+  "url": "https://agent-ux.example/registry/r/agent-ux-check-list.json",
+  "wrapper": "registry/react/check-list.tsx",
+  "target": "components/agent-ux/check-list.tsx",
+  "component": "VgCheckList",
+  "handlers": [
+   "onGroupToggle",
+   "onCheck",
+   "onClear"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-text-field",
+ "next": "vg-chevron-steps"
+}

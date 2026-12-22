@@ -1,0 +1,57 @@
+<vg-example id="overview" title="The market list" note="Tick a line: the box is swept in, the words fade while a line is drawn through them, the count moves on. Finish a section and it says so." width="480" card>
+  <vg-check-list id="ck" kicker="Saturday market" label="Four dinners" clearable></vg-check-list>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ck-add">The assistant adds two</button>
+    <button type="button" id="ck-point">Point at the cream</button>
+    <button type="button" id="ck-reset">Start again</button>
+  </div>
+  <script type="module">
+    const list = document.getElementById('ck');
+    const start = () => {
+      list.groups = [
+        { id: 'veg', label: 'Fruit and vegetables', items: [
+          { id: 'leeks', label: 'Leeks', amount: '1,5 kg', note: 'Leek tart, soup', done: true },
+          { id: 'lemons', label: 'Lemons, unwaxed', amount: '3' },
+          { id: 'potatoes', label: 'Potatoes that hold when boiled', amount: '2 kg', note: 'Raclette', done: true },
+        ] },
+        { id: 'dairy', label: 'Dairy', items: [
+          { id: 'cream', label: 'Thick cream', amount: '40 cl', note: 'Leek tart' },
+          { id: 'cheese', label: 'Raclette', amount: '800 g', note: 'Raclette' },
+        ] },
+        { id: 'dry', label: 'Dry goods', closed: true, items: [
+          { id: 'flour', label: 'Flour', amount: '1 kg' },
+          { id: 'pickles', label: 'Pickles', amount: '1 jar' },
+        ] },
+      ];
+    };
+    start();
+    document.getElementById('ck-add').addEventListener('click', () => {
+      if (list.groups.some((g) => g.items.some((i) => i.id === 'pears'))) return;
+      list.groups = list.groups.map((g) => (g.id === 'veg' ? { ...g, items: [...g.items, { id: 'pears', label: 'Pears, ripe for Sunday', amount: '4', note: 'You asked for a dessert', fresh: true }, { id: 'thyme', label: 'Thyme', amount: '1 bunch', note: 'Soup', fresh: true }] } : g));
+    });
+    document.getElementById('ck-point').addEventListener('click', () => list.point('cream'));
+    document.getElementById('ck-reset').addEventListener('click', start);
+  </script>
+</vg-example>
+
+<vg-example id="flat" title="Without sections" note="One list, no folding. A host can refuse a tick by preventing the event." width="440">
+  <vg-check-list id="ck-flat" kicker="Before you leave the boat"></vg-check-list>
+  <script type="module">
+    document.getElementById('ck-flat').items = [
+      { id: 'a', label: 'Gas closed at the bottle', done: true },
+      { id: 'b', label: 'Batteries on shore power', note: 'Red switch, under the chart table' },
+      { id: 'c', label: 'Spring lines doubled if more than 25 knots is forecast before you are back' },
+      { id: 'd', label: 'Keys with the harbour office' },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="done" title="All ticked, and empty" note="The last tick gets its own answer. Nothing left says so in words." width="440">
+  <div class="ex-stack-lg">
+    <vg-check-list id="ck-done" label="Packing slip 7B-4830" clearable></vg-check-list>
+    <vg-check-list label="Second box" empty="Nothing in this box yet."></vg-check-list>
+  </div>
+  <script type="module">
+    document.getElementById('ck-done').items = [{ id: 'a', label: 'Teapot, blue', amount: '1', done: true }, { id: 'b', label: 'Cups', amount: '4', done: true }];
+  </script>
+</vg-example>

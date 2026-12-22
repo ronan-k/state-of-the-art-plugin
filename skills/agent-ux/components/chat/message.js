@@ -68,7 +68,7 @@ export class VgMessage extends VgElement {
     /* Failed: the same strip as a failed receipt (agent/receipt.js): neutral frame, the outcome on the left edge. */
     .note[data-kind="failed"] {
       position: relative; padding: var(--vg-s-4) var(--vg-s-5) var(--vg-s-4) var(--vg-s-6);
-      border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); color: var(--vg-fg);
+      background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); color: var(--vg-fg);
     }
     .note[data-kind="failed"]::before {
       content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 4px;

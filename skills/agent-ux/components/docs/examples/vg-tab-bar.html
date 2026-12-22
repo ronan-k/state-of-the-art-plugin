@@ -1,0 +1,24 @@
+<vg-example id="overview" title="The places of an app" note="The icon of the place you enter is drawn again and the brand’s mark moves over it." card>
+  <vg-tab-bar id="tb" value="home"></vg-tab-bar>
+  <script type="module">
+    document.getElementById('tb').items = [{ id: 'home', label: 'Today', icon: 'home' }, { id: 'week', label: 'Calendar', icon: 'calendar' }, { id: 'bag', label: 'Orders', icon: 'bag', count: 2, countLabel: 'to collect' }, { id: 'gifts', label: 'Gifts', icon: 'gift' }, { id: 'me', label: 'Account', icon: 'user' }];
+  </script>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="tb-ev">Choose a place to see the event.</p></div>
+  <script type="module" data-nocode>
+    document.getElementById('tb').addEventListener('vg-tab-change', (e) => { document.getElementById('tb-ev').textContent = `vg-tab-change ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="narrow" title="On a phone" note="Only the active place keeps its word; the others give it their room and slide aside.">
+  <div class="ex-narrow"><vg-tab-bar id="tn" value="gifts"></vg-tab-bar></div>
+  <script type="module">
+    document.getElementById('tn').items = [{ id: 'home', label: 'Today', icon: 'home' }, { id: 'week', label: 'Calendar', icon: 'calendar' }, { id: 'bag', label: 'Orders', icon: 'bag', count: 2, countLabel: 'to collect' }, { id: 'gifts', label: 'Gifts', icon: 'gift' }, { id: 'me', label: 'Account', icon: 'user' }];
+  </script>
+</vg-example>
+
+<vg-example id="words" title="On a phone, every word" note="With words, the labels go under the icons.">
+  <div class="ex-narrow"><vg-tab-bar id="tw" words value="week"></vg-tab-bar></div>
+  <script type="module">
+    document.getElementById('tw').items = [{ id: 'home', label: 'Today', icon: 'home' }, { id: 'week', label: 'Calendar', icon: 'calendar' }, { id: 'bag', label: 'Orders', icon: 'bag', count: 2, countLabel: 'to collect' }, { id: 'gifts', label: 'Gifts', icon: 'gift' }, { id: 'me', label: 'Account', icon: 'user' }];
+  </script>
+</vg-example>

@@ -185,6 +185,32 @@ export const CASES = {
       hints: ['More legroom', 'Front row', 'Lounge access'],
     },
   },
+  lapcount: {
+    enter: {
+      label: 'Enter a race', kind: 'order', flow: 'out',
+      sentence: '[Enter] me in the [Night 5 km], [wave C], [18 euros], and [tell my club]',
+      roles: ['action', 'item', 'defect', 'amount', 'notify'],
+      title: 'Next races', sub: 'Within 20 km of home · 3 open', order: 'Entries', clock: '19:12',
+      items: [{ name: 'Night 5 km', qty: 'Sat 16 Jan · 21:00', price: 18 }, { name: 'River 10 km', qty: 'Sun 31 Jan · 09:30', price: 28 }, { name: 'Track mile', qty: 'Thu 4 Feb · 18:45', price: 9 }],
+      sticker: 'Wave C', amount: 18, actionLabel: 'Enter', verb: 'enter', notifyLabel: 'Tell my club',
+      receiptKicker: 'Entered', stamp: 'On the list', eta: 'Wave C starts at 21:10. Your bib is 304; the club has the start list.',
+      courier: 'Wave C', courierNote: 'Starts 21:10 · 12 places left',
+      greet: 'The Night 5 km has places in wave C, close to your usual pace.', doneMsg: 'You are in: wave C, bib 304. The club knows.',
+      hints: ['Races near me', 'My best 5 km', 'Change wave'],
+    },
+    distance: {
+      label: 'Change distance', kind: 'order', flow: 'out',
+      sentence: '[Move] my [10 km entry] to the [half marathon], [24 euros] more, [keep my bib]',
+      roles: ['action', 'item', 'defect', 'amount', 'notify'],
+      title: 'Your entry', sub: 'Lake races · Sunday 14 March', order: 'Bib 218', clock: '08:05',
+      items: [{ name: '10 km entry', qty: 'Wave B · 09:30', price: 28 }, { name: 'Live tracking', qty: 'For 3 followers', price: 5 }, { name: 'Finish photo', qty: '3 pictures', price: 12 }],
+      sticker: 'Half', amount: 24, actionLabel: 'Move', verb: 'move', notifyLabel: 'Keep my bib',
+      receiptKicker: 'Distance changed', stamp: '21.1 km', eta: 'Half marathon, 08:45 start. Same chip, same bib 218.',
+      courier: 'Half marathon', courierNote: 'Starts 08:45 · 40 places left',
+      greet: 'Your last three runs were over 18 km. Thinking of the half?', doneMsg: 'You now run the half, at 08:45. Same bib, same chip.',
+      hints: ['Change distance', 'My last runs', 'Start times'],
+    },
+  },
   base: {
     train: {
       label: 'Change a trip', kind: 'travel', flow: 'out',

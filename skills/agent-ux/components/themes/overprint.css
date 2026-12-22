@@ -100,6 +100,29 @@
   --vg-warn-soft: #f8e8c0;
   --vg-fail: #b4161f;
   --vg-fail-soft: #fadcda;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-arc: 0.22;
+  --vg-act-dot-size: 16px;
+  --vg-act-halo: 0px;
+  --vg-act-trail: ghost;
+  --vg-act-ring-w: 3px;
+
+  /* Anatomy: a printed sheet. The pink plate slipped under the blue one, halftone in the header, a perforated stub at the bottom */
+  --vg-page-image: linear-gradient(90deg, color-mix(in srgb, var(--vg-ink-2, var(--vg-ink)) 22%, transparent) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(color-mix(in srgb, var(--vg-ink-2, var(--vg-ink)) 22%, transparent) 1px, transparent 1px) 0 0 / 22px 22px;
+  --vg-frame-border: 2px solid var(--vg-fg);
+  --vg-frame-radius: 0px;
+  --vg-frame-shadow: -7px 7px 0 color-mix(in srgb, var(--vg-ink) 62%, var(--vg-bg));
+  --vg-head-image: linear-gradient(90deg, var(--vg-ink-soft) 62%, transparent), radial-gradient(circle, color-mix(in srgb, var(--vg-ink) 62%, transparent) 0 2.3px, transparent 2.7px) 0 0 / 8px 8px;
+  --vg-head-bg: var(--vg-ink-soft);
+  --vg-head-pad: 12px;
+  --vg-head-rule: 2px solid var(--vg-fg);
+  --vg-mark-w: 0px;
+  --vg-mark-gap: 0px;
+  --vg-title-size: 24px;
+  --vg-kv-pad: 2px;
+  --vg-kv-rule: 1px dashed var(--vg-line-strong);
+  --vg-foot-rule: 3px dotted var(--vg-fg);
 }
 
 /* Dark: the night edition, printed on navy stock */

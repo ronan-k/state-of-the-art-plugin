@@ -1,0 +1,21 @@
+<vg-example id="overview" title="Several at once" note="On is inverted, not just coloured. The dashed one is announced and does nothing yet." card>
+  <vg-filter-pills id="fp" label="Filter the orders"></vg-filter-pills>
+  <script type="module">
+    const fp = document.getElementById('fp');
+    fp.options = [{ id: 'late', label: 'Late', count: 4 }, { id: 'gift', label: 'Gifts', count: 12 }, { id: 'abroad', label: 'Abroad' }, { id: 'repair', label: 'Repairs', soon: true }];
+    fp.value = ['gift'];
+  </script>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="fp-ev">Press a filter to see the event.</p></div>
+  <script type="module" data-nocode>
+    document.getElementById('fp').addEventListener('vg-filter-change', (e) => { document.getElementById('fp-ev').textContent = `vg-filter-change ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="single" title="One at a time" note="Pressing the active one turns it off.">
+  <vg-filter-pills id="fs" single label="Distance"></vg-filter-pills>
+  <script type="module">
+    const fs = document.getElementById('fs');
+    fs.options = [{ id: '5', label: '5 km' }, { id: '10', label: '10 km' }, { id: '21', label: 'Half marathon' }, { id: '42', label: 'Marathon' }];
+    fs.value = ['10'];
+  </script>
+</vg-example>

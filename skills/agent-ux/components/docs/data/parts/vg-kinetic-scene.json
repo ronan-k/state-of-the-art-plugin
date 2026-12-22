@@ -115,7 +115,7 @@
    "attr": "brand",
    "type": "String",
    "reflect": false,
-   "doc": "Force a brand world instead of reading it from the page (base, bonk, fern, orvelle, overprint, segfault, wobble, atlas).",
+   "doc": "Force a brand world instead of reading it from the page (base, bonk, fern, orvelle, overprint, segfault, wobble, atlas, lapcount).",
    "values": [
     "base",
     "bonk",
@@ -124,7 +124,8 @@
     "fern",
     "overprint",
     "wobble",
-    "atlas"
+    "atlas",
+    "lapcount"
    ]
   },
   {
@@ -139,7 +140,7 @@
    "attr": "usecase",
    "type": "String",
    "reflect": false,
-   "doc": "A use case other than the refund (see cases.js): reorder, party, pause, swap, fitting, engrave, clone, nightly, gift, tickets, train, table, birthday, rebook, upgrade."
+   "doc": "A use case other than the refund (see cases.js): reorder, party, pause, swap, fitting, engrave, clone, nightly, gift, tickets, train, table, birthday, rebook, upgrade, enter, distance."
   }
  ],
  "events": [],
@@ -152,7 +153,10 @@
   "core/element.js",
   "core/format.js",
   "core/icons.js",
+  "kinetic/_layer.js",
   "kinetic/_path.js",
+  "kinetic/_playhead.js",
+  "kinetic/_tracks.js",
   "kinetic/cases.js",
   "kinetic/choreo.js",
   "kinetic/moods.js",

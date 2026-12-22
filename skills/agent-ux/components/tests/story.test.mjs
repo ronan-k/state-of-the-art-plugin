@@ -21,6 +21,7 @@ const ORDERS = {
   wobble: { number: '4410', what: 'Gummy Bears, jumbo jar, 9 EUR', amount: 9, product: /gummy bears/i, label: 'Box #4410' },
   // Atlas Air has a booking reference instead of a number.
   atlas: { number: 'K7Q2XA', what: 'flight AT 482 to Lisbon, 129 EUR', amount: 129, product: /AT 482|lisbon flight/i, label: 'PNR K7Q2XA' },
+  lapcount: { number: '7718', what: 'late-correction fee for lap 7, bib 218, 32 EUR', amount: 32, product: /\blap 7\b|late-correction fee/i, label: 'Entry #7718' },
 };
 
 /** Other orders that several files mention: whose they are, or what was ordered. Any number not listed here may appear in one file only. */

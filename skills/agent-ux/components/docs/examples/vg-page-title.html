@@ -1,0 +1,20 @@
+<vg-example id="overview" title="One word carries it" note="The day, a very large title, one line. The words that matter rise in a beat after the rest, on a stroke of the brand's marker." card>
+  <div class="ex-panel"><vg-page-title id="pt" kicker="Tuesday 22 December" heading="Tonight, a leek tart" accent="leek tart" lede="Forty minutes, most of them in the oven. Everything is in the fridge except the cream." intro></vg-page-title></div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="pt-again">Play the arrival</button>
+  </div>
+  <script type="module">
+    document.getElementById('pt-again').addEventListener('click', () => document.getElementById('pt').play());
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing planned" note="With nothing to announce, the title asks.">
+  <vg-page-title kicker="Wednesday 23 December" heading="What shall we eat tonight?" lede="Three ideas use what is left in the fridge."></vg-page-title>
+</vg-example>
+
+<vg-example id="section" title="A section" note="The same three lines, one size down.">
+  <div class="ex-stack-lg">
+    <vg-page-title size="section" kicker="Workshop" heading="Your bag, week by week" accent="week by week" lede="Cut, stitched and waxed by the same two hands."></vg-page-title>
+    <vg-page-title size="section" heading="Before you confirm the transfer of every archived recipe to the shared household collection"></vg-page-title>
+  </div>
+</vg-example>

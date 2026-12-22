@@ -545,5 +545,556 @@
   "name": "Voice scene",
   "d": "A spoken request on a phone: the transcript is the screen, key words become actions",
   "k": "speech microphone talk animation motion booking transcript money refund pay payment cost price amount approve approval confirm consent permission yes undo revert reverse voice speak mic audio mobile phone app"
+ },
+ "vg-act-layer": {
+  "name": "Act on the page",
+  "d": "Your words fly to what they change, on any page, and can be taken back",
+  "flagship": true,
+  "k": "action animation motion dot arc fly flying highlight halo ring agent voice screen page undo take back rewind target cursor pointer",
+  "values": {
+   "mark": [
+    "auto",
+    "halo",
+    "underline",
+    "none"
+   ]
+  }
+ },
+ "vg-spoken-line": {
+  "name": "Spoken line",
+  "d": "A sentence, typed or spoken, whose words light up and become actions",
+  "flagship": true,
+  "k": "voice speech dictation transcript command prompt input sentence words highlight planner week calendar action microphone undo"
+ },
+ "vg-recognised-chips": {
+  "name": "Recognised chips",
+  "d": "What was understood in a sentence, sorted into lists",
+  "k": "tags entities extraction shopping list todo voice speech sort cancel remove recognized"
+ },
+ "vg-proposals": {
+  "name": "Proposals",
+  "d": "Numbered ideas from the assistant: pick one, the others leave",
+  "k": "options choose choice cards suggestions compare price voice number read aloud select pick"
+ },
+ "vg-touched": {
+  "name": "Written by the assistant",
+  "d": "Shows which field the assistant filled, what was there before, and puts it back",
+  "k": "trace highlight filled field changed autofill form row undo restore previous value attribution",
+  "values": {
+   "kind": [
+    "written",
+    "pointed",
+    "target",
+    "row",
+    "reply"
+   ]
+  }
+ },
+ "vg-assistant-panel": {
+  "name": "Assistant panel",
+  "d": "The assistant beside the page, docked or as a column, with its voice and history",
+  "k": "sidebar dock drawer chat column copilot voice speech microphone level history conversation presence avatar",
+  "values": {
+   "layout": [
+    "docked",
+    "column"
+   ],
+   "state": [
+    "idle",
+    "listening",
+    "thinking",
+    "speaking",
+    "acting",
+    "waiting",
+    "error",
+    "offline"
+   ]
+  }
+ },
+ "vg-button": {
+  "name": "Button",
+  "d": "Every weight of labelled button, with busy and soon as real states",
+  "k": "button primary secondary danger link cta submit loading busy disabled soon add",
+  "flagship": true,
+  "values": {
+   "variant": [
+    "primary",
+    "secondary",
+    "danger",
+    "confirm",
+    "link"
+   ],
+   "size": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  }
+ },
+ "vg-icon-button": {
+  "name": "Icon button",
+  "d": "An icon alone in 44 px, with a badge that rolls and a bell that answers",
+  "k": "icon button search bell alerts notification close back badge toolbar round",
+  "values": {
+   "look": [
+    "plain",
+    "disc"
+   ],
+   "size": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  }
+ },
+ "vg-toggle-button": {
+  "name": "Toggle button",
+  "d": "A button that stays down: follow, remind, favourite",
+  "k": "toggle favourite like heart star bookmark follow pressed switch check",
+  "values": {
+   "look": [
+    "solid",
+    "tint"
+   ],
+   "size": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  }
+ },
+ "vg-danger-button": {
+  "name": "Destructive button",
+  "d": "The whole flow in one place: button, confirmation, done",
+  "k": "delete remove destructive danger confirm cancel irreversible",
+  "values": {
+   "step": [
+    "idle",
+    "asking",
+    "done"
+   ]
+  }
+ },
+ "vg-segmented": {
+  "name": "Segmented control",
+  "d": "Joined choices with one marker that glides between them",
+  "k": "segmented tabs switch period sort view radio choice",
+  "flagship": true,
+  "values": {
+   "look": [
+    "solid",
+    "line"
+   ],
+   "size": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  }
+ },
+ "vg-filter-pills": {
+  "name": "Filter pills",
+  "d": "Small pills that narrow a list, several at once or one at a time",
+  "k": "filter pills chips tags facets search multi select soon"
+ },
+ "vg-stepper": {
+  "name": "Stepper",
+  "d": "How many: minus, a number that rolls, plus",
+  "k": "quantity counter number plus minus increment guests spinbutton",
+  "values": {
+   "size": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  }
+ },
+ "vg-rating": {
+  "name": "Rating",
+  "d": "Five numbered steps, the chosen one solid",
+  "k": "rating score stars review feedback survey scale"
+ },
+ "vg-mic-button": {
+  "name": "Microphone button",
+  "d": "The wide button that listens, with a halo and five bars",
+  "k": "microphone voice speak listen dictate audio record level",
+  "values": {
+   "size": [
+    "md",
+    "lg"
+   ]
+  }
+ },
+ "vg-tab-bar": {
+  "name": "Tab bar",
+  "d": "The places of an app, with icons drawn as you enter",
+  "k": "tabs navigation bottom bar mobile menu nav icons"
+ },
+ "vg-row-actions": {
+  "name": "Row actions",
+  "d": "Move up, move down, remove, and the row really moves",
+  "k": "reorder sort move up down remove list drag delete row",
+  "values": {
+   "size": [
+    "sm",
+    "md"
+   ]
+  }
+ },
+ "vg-more-menu": {
+  "name": "More menu",
+  "d": "The … button and the secondary actions behind it",
+  "k": "menu dropdown kebab overflow more actions context popover",
+  "values": {
+   "look": [
+    "plain",
+    "disc"
+   ],
+   "size": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  }
+ },
+ "vg-radio-group": {
+  "name": "Radio group",
+  "d": "One of several, with a point that travels to the new choice",
+  "k": "radio choice option select form settings"
+ },
+ "vg-count": {
+  "name": "Count badge",
+  "d": "A number on a badge that rolls, grows and leaves",
+  "k": "badge count notification unread number pill",
+  "values": {
+   "tone": [
+    "neutral",
+    "alert"
+   ]
+  }
+ },
+ "vg-initials": {
+  "name": "Initials",
+  "d": "An account as two letters",
+  "k": "avatar account user profile monogram initials",
+  "values": {
+   "size": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  }
+ },
+ "vg-dot": {
+  "name": "Dot",
+  "d": "The smallest marks: a day, an ear, a thought",
+  "k": "dot indicator status day week listening thinking blink",
+  "values": {
+   "kind": [
+    "day",
+    "listening",
+    "thinking"
+   ]
+  }
+ },
+ "vg-list": {
+  "name": "Written list",
+  "d": "Numbered steps or points in the shape of the brand",
+  "k": "list bullets ordered steps numbers instructions",
+  "values": {
+   "kind": [
+    "points",
+    "steps"
+   ]
+  }
+ },
+ "vg-page": {
+  "name": "Page arrival",
+  "d": "How a page comes in and leaves: band, title, then its blocks one after the other",
+  "flagship": true,
+  "k": "page transition arrival enter leave cascade stagger title hero header navigation"
+ },
+ "vg-top-bar": {
+  "name": "Top bar",
+  "d": "Product, section, search, new, alerts and account, at the top of every page",
+  "k": "header navbar app bar sticky search account menu alerts navigation"
+ },
+ "vg-side-rail": {
+  "name": "Side rail",
+  "d": "The sections of a product, folding away to their icons",
+  "k": "sidebar navigation nav menu collapse rail sections"
+ },
+ "vg-footer": {
+  "name": "Footer",
+  "d": "The end of a page: name, links, legal line",
+  "k": "footer links legal bottom page"
+ },
+ "vg-drawer": {
+  "name": "Drawer",
+  "d": "A panel from any edge, that can be thrown back with a finger",
+  "flagship": true,
+  "k": "drawer sheet side panel slide over modal bottom sheet drag",
+  "values": {
+   "side": [
+    "start",
+    "end",
+    "top",
+    "bottom"
+   ]
+  }
+ },
+ "vg-dialog": {
+  "name": "Dialog",
+  "d": "A window over the page, for work that needs it to wait",
+  "k": "modal window popup dialog overlay share form",
+  "values": {
+   "size": [
+    "small",
+    "medium",
+    "large"
+   ]
+  }
+ },
+ "vg-command-palette": {
+  "name": "Command palette",
+  "d": "Press slash, type two letters, press Enter",
+  "flagship": true,
+  "k": "search command palette spotlight quick jump keyboard shortcut slash"
+ },
+ "vg-menu": {
+  "name": "Menu",
+  "d": "A button and the short list of things it can do",
+  "k": "dropdown menu actions context more options list",
+  "values": {
+   "align": [
+    "start",
+    "end",
+    "center"
+   ]
+  }
+ },
+ "vg-popover": {
+  "name": "Popover",
+  "d": "A small panel hung from a button, for a detail on demand",
+  "k": "popover floating panel tooltip detail info",
+  "values": {
+   "align": [
+    "start",
+    "end",
+    "center"
+   ]
+  }
+ },
+ "vg-edit-panel": {
+  "name": "Edit panel",
+  "d": "Change one thing right under its row",
+  "k": "edit inline change panel form save cancel"
+ },
+ "vg-notice": {
+  "name": "Notice",
+  "d": "A sentence beside the thing it is about: saved, refused, careful",
+  "k": "alert message callout success error warning info note",
+  "values": {
+   "tone": [
+    "neutral",
+    "success",
+    "warning",
+    "error"
+   ]
+  }
+ },
+ "vg-verdict": {
+  "name": "Verdict",
+  "d": "One big figure and what to think of it",
+  "k": "summary figure kpi stat number budget limit gauge result",
+  "values": {
+   "tone": [
+    "good",
+    "watch",
+    "bad",
+    "neutral"
+   ]
+  }
+ },
+ "vg-undo-bar": {
+  "name": "Undo bar",
+  "d": "Ten seconds to take it back, with a line that waits for you",
+  "flagship": true,
+  "k": "undo snackbar countdown timer revert cancel",
+  "values": {
+   "placement": [
+    "inline",
+    "bottom"
+   ]
+  }
+ },
+ "vg-busy-region": {
+  "name": "Busy region",
+  "d": "What was there stays readable while it is being updated",
+  "k": "loading busy refresh updating progress line"
+ },
+ "vg-timer": {
+  "name": "Timer",
+  "d": "Minutes going by, and a bell only if you asked for one",
+  "k": "timer countdown clock alarm minutes cooking",
+  "values": {
+   "state": [
+    "idle",
+    "running",
+    "paused",
+    "done"
+   ]
+  }
+ },
+ "vg-level-meter": {
+  "name": "Level meter",
+  "d": "Five bars that say I hear you",
+  "k": "audio level voice microphone sound bars listening",
+  "values": {
+   "state": [
+    "level",
+    "working",
+    "speaking",
+    "off"
+   ]
+  }
+ },
+ "vg-page-title": {
+  "name": "Page title",
+  "d": "A very large title whose key words rise into place",
+  "k": "title heading hero headline kicker eyebrow lede h1 section page accent"
+ },
+ "vg-rule": {
+  "name": "Rule",
+  "d": "A line that means something: a total, a pause, a remark",
+  "k": "divider separator line hr rule dotted thick total callout note warning bar aside filet"
+ },
+ "vg-tag": {
+  "name": "Tag",
+  "d": "Six kinds of label, told apart by shape as well as colour",
+  "k": "tag label badge chip pill status category warning uncertain source removable etiquette",
+  "values": {
+   "kind": [
+    "category",
+    "info",
+    "warning",
+    "uncertain",
+    "status",
+    "source"
+   ],
+   "tone": [
+    "neutral",
+    "ok",
+    "warn",
+    "fail",
+    "busy"
+   ]
+  }
+ },
+ "vg-mark-text": {
+  "name": "Marked text",
+  "d": "A marker, a strike or a halo drawn along the words",
+  "k": "highlight marker highlighter strike strikethrough halo mark text quote source surlignage"
+ },
+ "vg-check-list": {
+  "name": "Check list",
+  "d": "A list by sections where every tick is drawn, struck and counted",
+  "flagship": true,
+  "k": "checklist todo tasks shopping list groceries tick check done strike group section collapse count progress"
+ },
+ "vg-nav-list": {
+  "name": "Navigation list",
+  "d": "Rows that lead somewhere, with a chevron that steps forward",
+  "k": "list rows navigation chevron menu settings links thumbnail icon action accept"
+ },
+ "vg-figure": {
+  "name": "Figure",
+  "d": "A small label over a large value, alone or in a row",
+  "k": "stat statistic kpi metric number value figure big label time price"
+ },
+ "vg-terms": {
+  "name": "Terms",
+  "d": "Names and values: an order, a parcel, a data sheet",
+  "k": "description list definition key value details order summary total dl properties"
+ },
+ "vg-table": {
+  "name": "Table",
+  "d": "Figures lined up on the right, blocks on a phone",
+  "k": "table rows columns numbers total responsive stack mobile money report"
+ },
+ "vg-content-card": {
+  "name": "Content card",
+  "d": "A picture, a name, two facts and a heart",
+  "k": "card image photo recipe product favourite like heart hover link grid"
+ },
+ "vg-cover": {
+  "name": "Collection cover",
+  "d": "A pile that fans out a little under the pointer",
+  "k": "collection album folder cover stack pile images count playlist board"
+ },
+ "vg-week": {
+  "name": "Week",
+  "d": "Seven days as dots that fill, or day by day with what is planned",
+  "flagship": true,
+  "k": "week calendar planner schedule days meals plan strip dots agenda today"
+ },
+ "vg-chevron-steps": {
+  "name": "Chevron steps",
+  "d": "Where a thing stands: done, now, to come",
+  "k": "steps stepper progress path stage pipeline chevron status order tracking"
+ },
+ "vg-disclosure": {
+  "name": "Disclosure",
+  "d": "A line with a triangle that opens on more",
+  "k": "accordion collapse expand details summary toggle faq fold triangle"
+ },
+ "vg-text-field": {
+  "name": "Text field",
+  "d": "A text, an email, a number or a note, checked on leaving",
+  "k": "input text textarea email number form field label hint error required validation counter unit filled assistant champ texte"
+ },
+ "vg-code-field": {
+  "name": "One-time code",
+  "d": "Six cells, one paste, and a new code when it runs out",
+  "flagship": true,
+  "k": "otp code verification sms email 2fa pin digits paste resend countdown sign in login input"
+ },
+ "vg-search-field": {
+  "name": "Search field",
+  "d": "A magnifier, and a key that brings you here from anywhere",
+  "k": "search find query slash shortcut loupe filter lookup input recherche"
+ },
+ "vg-autocomplete": {
+  "name": "Autocomplete",
+  "d": "A few letters, then the arrows; new words can be suggested",
+  "flagship": true,
+  "k": "combobox typeahead suggest suggestion options list search pick input no result create new"
+ },
+ "vg-select": {
+  "name": "Select",
+  "d": "One out of many, in a list the brand draws",
+  "k": "select dropdown listbox menu options choose pick form liste deroulante"
+ },
+ "vg-date-field": {
+  "name": "Date field",
+  "d": "Type a day the way you say it, or pick it in the month",
+  "flagship": true,
+  "k": "date day calendar month picker datepicker schedule delivery booking input"
+ },
+ "vg-file-field": {
+  "name": "File field",
+  "d": "Drop files, watch each one arrive, see why one is refused",
+  "k": "file upload drop dropzone drag photo image pdf progress preview attach retry"
+ },
+ "vg-checkbox": {
+  "name": "Checkbox",
+  "d": "Swept in, ticked, settled the way the brand settles",
+  "k": "checkbox check tick consent agree option form mixed indeterminate case a cocher"
+ },
+ "vg-tag-input": {
+  "name": "Tag input",
+  "d": "Words become chips; heard ones fly in, removed ones shrink",
+  "flagship": true,
+  "k": "tags chips tokens pills keywords allergies list input remove add paste voice"
  }
 }

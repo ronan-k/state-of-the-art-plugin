@@ -1,0 +1,25 @@
+<vg-example id="overview" title="I hear you" note="Five bars follow the voice, 90 ms at a time. Here the level is simulated; give it the one of your microphone." card>
+  <div class="ex-stack-lg">
+    <vg-level-meter id="lm" size="56" show-label></vg-level-meter>
+    <div class="ex-row-center">
+      <vg-level-meter state="working" show-label></vg-level-meter>
+      <vg-level-meter state="speaking" show-label></vg-level-meter>
+      <vg-level-meter state="off" show-label></vg-level-meter>
+    </div>
+  </div>
+  <script type="module">
+    const meter = document.getElementById('lm');
+    let t = 0;
+    setInterval(() => { t += 0.4; meter.level = Math.abs(Math.sin(t) * Math.sin(t * 0.37)); }, 90); // your analyser here
+  </script>
+</vg-example>
+
+<vg-example id="hand" title="By hand" note="Move the slider: silence rests on a floor, so the bars never vanish.">
+  <div class="ex-row-center">
+    <vg-level-meter id="lh" level="0.5" size="40"></vg-level-meter>
+    <label>Level <input type="range" id="lh-r" min="0" max="1" step="0.01" value="0.5"></label>
+  </div>
+  <script type="module">
+    document.getElementById('lh-r').addEventListener('input', (e) => { document.getElementById('lh').level = Number(e.target.value); });
+  </script>
+</vg-example>

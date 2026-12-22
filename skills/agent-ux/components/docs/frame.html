@@ -13,6 +13,7 @@
     var q = new URLSearchParams(location.search), root = document.documentElement;
     var t = q.get('theme'); if (t === 'light' || t === 'dark') root.dataset.theme = t;
     var b = q.get('brand');
+    if (!root.dataset.theme && (b === 'segfault' || b === 'lapcount')) root.dataset.theme = 'dark'; /* mode in themes/brand.js */
     if (b && /^[a-z][a-z0-9-]*$/.test(b) && q.get('scope') !== 'phone') {
       root.dataset.brand = b;
       var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../themes/' + b + '.css';

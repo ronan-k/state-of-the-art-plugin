@@ -1,0 +1,155 @@
+{
+ "tag": "vg-dialog",
+ "name": "Dialog",
+ "d": "A window over the page, for work that needs it to wait",
+ "lib": "layers",
+ "code": "LA·03",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Share with someone",
+   "note": "A window for work that needs the page to wait. The title is read first, Tab stays inside, Escape leaves.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<button type=\"button\" class=\"ex-btn\" id=\"dg-open\">Share the results</button>\n<vg-dialog id=\"dg\" heading=\"Share the results\" lead=\"Annecy half marathon, 1 204 runners.\" open>\n  <p><label><input type=\"radio\" name=\"dg-who\" checked> Only me</label></p>\n  <p><label><input type=\"radio\" name=\"dg-who\"> The race committee</label></p>\n  <p><label><input type=\"radio\" name=\"dg-who\"> Anyone with the link</label></p>\n  <button slot=\"footer\" type=\"button\" class=\"ex-btn\" id=\"dg-ok\">Copy the link</button>\n  <button slot=\"footer\" type=\"button\" class=\"ex-btn\" id=\"dg-no\">Not now</button>\n</vg-dialog>\n<script type=\"module\">\n  const dialog = document.getElementById('dg');\n  document.getElementById('dg-open').addEventListener('click', () => dialog.show());\n  for (const id of ['dg-ok', 'dg-no']) document.getElementById(id).addEventListener('click', () => dialog.close());\n</script>",
+   "code": "<button type=\"button\" class=\"ex-btn\" id=\"dg-open\">Share the results</button>\n<vg-dialog id=\"dg\" heading=\"Share the results\" lead=\"Annecy half marathon, 1 204 runners.\" open>\n  <p><label><input type=\"radio\" name=\"dg-who\" checked> Only me</label></p>\n  <p><label><input type=\"radio\" name=\"dg-who\"> The race committee</label></p>\n  <p><label><input type=\"radio\" name=\"dg-who\"> Anyone with the link</label></p>\n  <button slot=\"footer\" type=\"button\" class=\"ex-btn\" id=\"dg-ok\">Copy the link</button>\n  <button slot=\"footer\" type=\"button\" class=\"ex-btn\" id=\"dg-no\">Not now</button>\n</vg-dialog>\n<script type=\"module\">\n  const dialog = document.getElementById('dg');\n  document.getElementById('dg-open').addEventListener('click', () => dialog.show());\n  for (const id of ['dg-ok', 'dg-no']) document.getElementById(id).addEventListener('click', () => dialog.close());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long content",
+   "note": "The title and the buttons stay; only the middle scrolls.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<button type=\"button\" class=\"ex-btn\" id=\"lg-open\">Read the care guide</button>\n<vg-dialog id=\"lg\" size=\"large\" heading=\"Caring for vegetable-tanned leather, season after season\">\n  <div id=\"lg-text\" class=\"ex-stack\"></div>\n  <button slot=\"footer\" type=\"button\" class=\"ex-btn\" id=\"lg-ok\">I have read it</button>\n</vg-dialog>\n<script type=\"module\">\n  const dialog = document.getElementById('lg');\n  document.getElementById('lg-text').innerHTML = [\n    'Leather darkens with light and hands. This is not wear, it is the leather settling.',\n    'Wipe it with a dry cloth after rain, then let it dry away from any heater. Heat takes the oils out faster than water does.',\n    'Twice a year, a thin coat of neutral cream. Less than you think: what shines has too much.',\n    'Stuff a bag with paper when it rests. It keeps the shape it was given on the bench.',\n    'A scratch can be closed with the back of a spoon, warm, in small circles.',\n    'When a stitch lets go, stop using the bag and write to us. One stitch is an hour; ten are a week.',\n  ].flatMap((t) => [t, t.replace(/^\\w+/, (w) => `Again: ${w.toLowerCase()}`)]).map((t) => `<p>${t}</p>`).join('');\n  document.getElementById('lg-open').addEventListener('click', () => dialog.show());\n  document.getElementById('lg-ok').addEventListener('click', () => dialog.close());\n</script>",
+   "code": "<button type=\"button\" class=\"ex-btn\" id=\"lg-open\">Read the care guide</button>\n<vg-dialog id=\"lg\" size=\"large\" heading=\"Caring for vegetable-tanned leather, season after season\">\n  <div id=\"lg-text\" class=\"ex-stack\"></div>\n  <button slot=\"footer\" type=\"button\" class=\"ex-btn\" id=\"lg-ok\">I have read it</button>\n</vg-dialog>\n<script type=\"module\">\n  const dialog = document.getElementById('lg');\n  document.getElementById('lg-text').innerHTML = [\n    'Leather darkens with light and hands. This is not wear, it is the leather settling.',\n    'Wipe it with a dry cloth after rain, then let it dry away from any heater. Heat takes the oils out faster than water does.',\n    'Twice a year, a thin coat of neutral cream. Less than you think: what shines has too much.',\n    'Stuff a bag with paper when it rests. It keeps the shape it was given on the bench.',\n    'A scratch can be closed with the back of a spoon, warm, in small circles.',\n    'When a stitch lets go, stop using the bag and write to us. One stitch is an hour; ten are a week.',\n  ].flatMap((t) => [t, t.replace(/^\\w+/, (w) => `Again: ${w.toLowerCase()}`)]).map((t) => `<p>${t}</p>`).join('');\n  document.getElementById('lg-open').addEventListener('click', () => dialog.show());\n  document.getElementById('lg-ok').addEventListener('click', () => dialog.close());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "form",
+   "title": "One field, right away",
+   "note": "Mark a field with autofocus and typing starts there. sticky keeps a stray click from losing it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<button type=\"button\" class=\"ex-btn\" id=\"fm-open\">Rename the server</button>\n<vg-dialog id=\"fm\" size=\"small\" heading=\"Rename the server\" sticky>\n  <p><label>Name<br><input class=\"ex-btn\" id=\"fm-name\" value=\"par-3-metal-07\" autofocus></label></p>\n  <button slot=\"footer\" type=\"button\" class=\"ex-btn\" id=\"fm-ok\">Rename</button>\n</vg-dialog>\n<p class=\"ex-ev\" id=\"fm-ev\" data-nocode>Nothing renamed yet.</p>\n<script type=\"module\">\n  const dialog = document.getElementById('fm');\n  document.getElementById('fm-open').addEventListener('click', () => dialog.show());\n  document.getElementById('fm-ok').addEventListener('click', () => {\n    document.getElementById('fm-ev').textContent = `Renamed to ${document.getElementById('fm-name').value}`;\n    dialog.close();\n  });\n</script>",
+   "code": "<button type=\"button\" class=\"ex-btn\" id=\"fm-open\">Rename the server</button>\n<vg-dialog id=\"fm\" size=\"small\" heading=\"Rename the server\" sticky>\n  <p><label>Name<br><input class=\"ex-btn\" id=\"fm-name\" value=\"par-3-metal-07\" autofocus></label></p>\n  <button slot=\"footer\" type=\"button\" class=\"ex-btn\" id=\"fm-ok\">Rename</button>\n</vg-dialog>\n<p id=\"fm-ev\">Nothing renamed yet.</p>\n<script type=\"module\">\n  const dialog = document.getElementById('fm');\n  document.getElementById('fm-open').addEventListener('click', () => dialog.show());\n  document.getElementById('fm-ok').addEventListener('click', () => {\n    document.getElementById('fm-ev').textContent = `Renamed to ${document.getElementById('fm-name').value}`;\n    dialog.close();\n  });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "modal window popup dialog overlay share form",
+ "registry": "agent-ux-dialog",
+ "file": "layers/dialog.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Shown or not"
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "Title of the window, and its accessible name"
+  },
+  {
+   "name": "lead",
+   "attr": "lead",
+   "type": "String",
+   "reflect": false,
+   "doc": "One line under the title: what this window is about"
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "String",
+   "default": "'medium'",
+   "reflect": true,
+   "doc": "small | medium | large",
+   "values": [
+    "small",
+    "medium",
+    "large"
+   ]
+  },
+  {
+   "name": "sticky",
+   "attr": "sticky",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "A click on the veil does not close it (unsaved work)"
+  },
+  {
+   "name": "closeLabel",
+   "attr": "close-label",
+   "type": "String",
+   "default": "'Close'",
+   "reflect": false,
+   "doc": "Label of the close button"
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": ""
+  },
+  {
+   "name": "footer"
+  }
+ ],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>heading</code>, <code>lead</code> (one line), <code>size</code> (<code>small</code>, <code>medium</code>, <code>large</code>), <code>sticky</code>, <code>close-label</code>. Slots: default, <code>footer</code>.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "layers/_layer.js",
+  "layers/_logic.js",
+  "layers/_styles.js",
+  "layers/dialog.js"
+ ],
+ "install": {
+  "item": "agent-ux-dialog",
+  "url": "https://agent-ux.example/registry/r/agent-ux-dialog.json",
+  "wrapper": "registry/react/dialog.tsx",
+  "target": "components/agent-ux/dialog.tsx",
+  "component": "VgDialog",
+  "handlers": [
+   "onClose",
+   "onOpen"
+  ]
+ },
+ "usedBy": [
+  "vg-popover"
+ ],
+ "usedIn": [],
+ "prev": "vg-command-palette",
+ "next": "vg-drawer"
+}

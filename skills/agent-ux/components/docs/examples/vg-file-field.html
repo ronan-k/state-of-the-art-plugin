@@ -1,0 +1,67 @@
+<vg-example id="overview" title="Drop, watch, done" note="Each file keeps its line: a preview, how far it has got, a way to stop it. The host uploads, the part shows." width="520" card>
+  <div class="ex-panel">
+    <vg-file-field id="ff" label="Photos of the parcel" name="photos" accept="image/*,.pdf" max-size="8000000" multiple></vg-file-field>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ff-add">Add a photo</button>
+    <button type="button" id="ff-reset">Start again</button>
+    <p class="ex-ev" id="ff-ev">Drop a file on the tray, or add one here.</p>
+  </div>
+  <script type="module">
+    const field = document.getElementById('ff');
+    const ev = document.getElementById('ff-ev');
+    // A drawn stand-in for a photo: a box with a dent.
+    const photo = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" fill="#c9a273"/><path d="M0 24h36v12H0z" fill="#8a6a45"/><path d="M8 12l10-4 10 4v12l-10 4-10-4z" fill="#e3c08f"/><path d="M8 12l10 4 10-4M18 16v12" stroke="#8a6a45" fill="none"/></svg>')}`;
+    const start = () => {
+      field.files = [
+        { id: 'a', name: 'dented-corner.jpg', size: 2_400_000, type: 'image/jpeg', url: photo, status: 'done' },
+        { id: 'b', name: 'delivery-slip.pdf', size: 640_000, type: 'application/pdf', status: 'uploading', progress: 0.62 },
+      ];
+    };
+    start();
+    const timers = new Map();
+    const upload = (id) => {
+      let p = 0;
+      timers.set(id, setInterval(() => {
+        p += 0.09 + Math.random() * 0.12;
+        if (p >= 1) { clearInterval(timers.get(id)); field.setFile(id, { status: 'done', progress: 1 }); } else field.setFile(id, { status: 'uploading', progress: p });
+      }, 260));
+    };
+    field.addEventListener('vg-files-add', (e) => {
+      ev.textContent = `vg-files-add: ${e.detail.files.map((f) => f.file.name).join(', ')}`;
+      e.detail.files.forEach((f) => upload(f.id));
+    });
+    field.addEventListener('vg-file-remove', (e) => { clearInterval(timers.get(e.detail.id)); ev.textContent = 'vg-file-remove'; });
+    document.getElementById('ff-add').addEventListener('click', () => {
+      const data = new DataTransfer();
+      data.items.add(new File([new Uint8Array(1_900_000)], 'broken-spout.heic', { type: 'image/heic' }));
+      const r = field.getBoundingClientRect();
+      field.dispatchEvent(new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + 60 }));
+    });
+    document.getElementById('ff-reset').addEventListener('click', start);
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="Refused and interrupted" note="A file that cannot be taken says why. One that stopped on the way can be tried again." width="520">
+  <div class="ex-panel">
+    <vg-file-field id="ff-bad" label="Proof of purchase" name="proof" accept="image/*,.pdf" max-size="8000000" multiple></vg-file-field>
+  </div>
+  <script type="module">
+    const field = document.getElementById('ff-bad');
+    field.files = [
+      { id: '1', name: 'holiday-film-uncut-final-version-2.mov', size: 412_000_000, status: 'failed', refused: true, error: 'Not accepted here. Choose an image or a PDF' },
+      { id: '2', name: 'receipt.pdf', size: 310_000, type: 'application/pdf', status: 'failed', error: 'The connection dropped' },
+    ];
+    field.addEventListener('vg-file-retry', (e) => {
+      field.setFile(e.detail.id, { status: 'uploading', progress: 0.1 });
+      setTimeout(() => field.setFile(e.detail.id, { progress: 0.7 }), 500);
+      setTimeout(() => field.setFile(e.detail.id, { status: 'done', progress: 1 }), 1100);
+    });
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="One file, nothing yet" note="Without `multiple`, a second file takes the place of the first." width="520">
+  <div class="ex-panel">
+    <vg-file-field label="Import recipes" hint="An export from another app" button="Choose the export" accept=".json,.csv" optional></vg-file-field>
+  </div>
+</vg-example>

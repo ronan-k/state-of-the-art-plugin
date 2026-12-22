@@ -22,6 +22,7 @@ import { worldFor } from './worlds.js';
 import { MOODS, moodWorld, moodMotion } from './moods.js';
 import { choreo, choreoCss } from './choreo.js';
 import { applyCase } from './cases.js';
+import { clock, tracks, windowCss, windowNarrowCss } from './_tracks.js';
 
 const CHAPTERS = ['You say it', 'Each word goes to work', 'Money waits for your OK', 'Watch it happen', 'Take it back'];
 const ROLE_TIER = { item: 'read', defect: 'write', action: 'costly', amount: 'write', notify: 'write' };
@@ -32,11 +33,11 @@ export class VgKineticScene extends VgElement {
     paused: { type: Boolean, reflect: true },
     /** Play once instead of looping. */
     once: Boolean,
-    /** Force a brand world instead of reading it from the page (base, bonk, fern, orvelle, overprint, segfault, wobble, atlas). */
+    /** Force a brand world instead of reading it from the page (base, bonk, fern, orvelle, overprint, segfault, wobble, atlas, lapcount). */
     brand: String,
     /** How the user feels: relaxed (smooth), hurried (snap), letdown (soft), annoyed (curt). Changes the sentence, the reply and the motion. */
     mood: String,
-    /** A use case other than the refund (see cases.js): reorder, party, pause, swap, fitting, engrave, clone, nightly, gift, tickets, train, table, birthday, rebook, upgrade. */
+    /** A use case other than the refund (see cases.js): reorder, party, pause, swap, fitting, engrave, clone, nightly, gift, tickets, train, table, birthday, rebook, upgrade, enter, distance. */
     usecase: String,
   };
 
@@ -128,12 +129,38 @@ export class VgKineticScene extends VgElement {
     [data-world="bonk"] .item:nth-child(odd) { transform: rotate(-0.7deg); }
     [data-world="bonk"] .item:nth-child(even) { transform: rotate(0.6deg); }
     [data-world="bonk"] .item .ic { border-radius: 50%; background: var(--vg-ink); color: var(--vg-on-ink, #fff); border: 2px solid var(--vg-fg); }
+    /* Orvelle: an engraved card. Everything is centred inside a double rule; on the phone the piece is shown alone, on a
+       plate, and the rest is a menu with dotted leaders. Key words are sewn, not underlined. */
+    .stage[data-world="orvelle"]::before { content: ''; position: absolute; z-index: -1; inset: 18px; border: 1px solid var(--vg-fg); outline: 1px solid color-mix(in srgb, var(--vg-fg) 35%, transparent); outline-offset: -6px; pointer-events: none; }
+    [data-world="orvelle"] .left { justify-items: center; }
+    [data-world="orvelle"] .utterance { text-align: center; font-style: italic; }
+    [data-world="orvelle"] .tok { margin: 0 0.13em; }
+    [data-world="orvelle"] .tok .mark { height: 0; border-radius: 0; background: none; border-bottom: 2px dashed var(--vg-fg); }
+    [data-world="orvelle"] .chapters { text-align: center; }
+    [data-world="orvelle"] .chapters .bar { height: 1px; }
+    [data-world="orvelle"] .brandbar { display: grid; justify-items: center; gap: 5px; padding: 4px 0 8px; border-bottom: 1px solid var(--vg-line-strong); }
+    [data-world="orvelle"] .brandbar b { font-size: var(--vg-text-lg); letter-spacing: 0.04em; }
+    [data-world="orvelle"] .brandbar .ord { margin: 0; font-family: var(--vg-font-display); font-style: italic; }
+    [data-world="orvelle"] :is(.app h3, .app .sub) { text-align: center; }
     [data-world="orvelle"] .items { gap: 0; }
-    [data-world="orvelle"] .item { background: transparent; border: 0; border-bottom: 1px solid var(--vg-line-strong); border-radius: 0; padding: var(--vg-s-4) 2px; }
-    [data-world="orvelle"] .item:first-child { border-top: 1px solid var(--vg-line-strong); }
-    [data-world="orvelle"] .item .ic { background: transparent; border: 1px solid var(--vg-fg); border-radius: 50%; font-style: italic; font-weight: 400; }
+    [data-world="orvelle"] .item { grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; padding: 11px 2px; background: transparent; border: 0; border-radius: 0; }
+    [data-world="orvelle"] .item:not(:first-child) .ic { display: none; }
+    [data-world="orvelle"] .item:not(:first-child) .nm { grid-column: 1; display: flex; align-items: baseline; gap: 8px; }
+    [data-world="orvelle"] .item:not(:first-child)::before { content: ''; grid-column: 2; grid-row: 1; border-bottom: 1.5px dotted var(--vg-line-strong); }
+    [data-world="orvelle"] .item:not(:first-child) .pr { grid-column: 3; }
+    [data-world="orvelle"] .item:first-child { display: grid; grid-template-columns: 1fr; justify-items: center; gap: 4px; margin: 2px 26px 4px; padding: 13px 12px 12px; text-align: center; background: var(--vg-surface); border: 1px solid var(--vg-line-strong); outline: 1px solid var(--vg-line); outline-offset: -6px; }
+    [data-world="orvelle"] .item .ic { width: 46px; height: 46px; background: transparent; border: 1px solid var(--vg-fg); border-radius: 50%; font: 400 23px / 1 var(--vg-font-display); font-style: italic; color: var(--vg-fg); }
     [data-world="orvelle"] .item .nm b { font: 400 var(--vg-text-md) / 1.1 var(--vg-font-display); font-style: italic; }
-    [data-world="orvelle"] .item .found { border-radius: 2px; }
+    [data-world="orvelle"] .item:first-child .nm b { justify-self: center; font-size: 22px; }
+    [data-world="orvelle"] .item .pr { font: 400 var(--vg-text-md) / 1.1 var(--vg-font-display); }
+    [data-world="orvelle"] .item .found { inset: 5px; border-radius: 0; border-width: 1.5px; }
+    [data-world="orvelle"] .sticker { top: -6px; right: -20px; }
+    [data-world="orvelle"] .sys { display: none; }
+    [data-world="orvelle"] .greet { margin-top: auto; }
+    [data-world="orvelle"] :is(.courier, .greet p, .hints .chip, .ask, .ask .mic, .sheet, .receipt, .card, .undo) { border-radius: 0; }
+    [data-world="orvelle"] .courier { border: 0; border-top: 1px solid var(--vg-line-strong); border-bottom: 1px solid var(--vg-line-strong); background: transparent; padding: 8px 2px; }
+    [data-world="orvelle"] .courier .av { background: transparent; color: var(--vg-fg); border: 1px solid var(--vg-fg); }
+    [data-world="orvelle"] :is(.sheet, .receipt) { border-radius: 0 0 30px 30px; }
     [data-world="segfault"] .items { gap: 2px; }
     [data-world="segfault"] .item { background: transparent; border: 0; border-left: 2px solid var(--vg-ink); border-radius: 0; padding: var(--vg-s-3) var(--vg-s-3); grid-template-columns: 26px 1fr auto; }
     [data-world="segfault"] .item .ic { width: 26px; height: 26px; background: transparent; border: 1px solid var(--vg-ink); border-radius: 0; font: 600 12px / 1 var(--vg-font-mono); }
@@ -145,9 +172,29 @@ export class VgKineticScene extends VgElement {
     [data-world="overprint"] .item .ic { width: 34px; height: 46px; border-radius: 1px; background: var(--vg-ink); color: var(--vg-on-ink, #fff); box-shadow: 3px 3px 0 var(--vg-costly-soft, #f6b); transform: rotate(-3deg); }
     [data-world="overprint"] .item:nth-child(even) .ic { transform: rotate(2deg); background: var(--vg-fg); }
     [data-world="overprint"] .item .found { border-radius: 0; }
-    [data-world="fern"] .item { border: 0; border-radius: 22px; box-shadow: 0 6px 18px -10px rgb(40 60 40 / 0.35); }
-    [data-world="fern"] .item .ic { border-radius: 50% 50% 50% 8px; }
-    [data-world="fern"] .item .found { border-radius: 26px; }
+    /* Fern: a garden shelf. A green room with leaves, the phone on the left, jars standing in arched niches side by side. */
+    .stage[data-world="fern"] { background: color-mix(in srgb, var(--vg-ink) 15%, var(--vg-bg)); }
+    .stage[data-world="fern"]::before, .stage[data-world="fern"]::after { content: ''; position: absolute; z-index: -1; pointer-events: none; border-radius: 0 100% 0 100%; background: linear-gradient(to top right, transparent calc(50% - 1px), color-mix(in srgb, var(--vg-ink) 22%, transparent) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)), color-mix(in srgb, var(--vg-ink) 15%, transparent); }
+    .stage[data-world="fern"]::before { width: 330px; height: 330px; right: -40px; bottom: -70px; }
+    .stage[data-world="fern"]::after { width: 210px; height: 210px; right: 215px; bottom: -96px; transform: scaleX(-1); }
+    [data-world="fern"] :is(.listen, .chapters li) { color: var(--vg-fg); }
+    [data-world="fern"] .chapters .bar { background: color-mix(in srgb, var(--vg-ink) 22%, transparent); }
+    [data-world="fern"] .tok .w { isolation: isolate; }
+    [data-world="fern"] .tok .mark { z-index: -1; left: -0.14em; right: -0.14em; bottom: 0.02em; height: 0.5em; background: color-mix(in srgb, var(--vg-ink) 26%, transparent); }
+    [data-world="fern"] .items { grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 9px; padding-top: 6px; }
+    [data-world="fern"] .item { grid-template-columns: 1fr; justify-items: center; align-content: start; gap: 7px; padding: 16px 6px 13px; text-align: center; border: 0; border-radius: 90px 90px 20px 20px; box-shadow: 0 8px 20px -12px rgb(40 60 40 / 0.4); }
+    [data-world="fern"] .item .ic { width: 52px; height: 58px; margin-top: 7px; border-radius: 15px 15px 19px 19px; position: relative; font-weight: 500; font-size: 20px; }
+    [data-world="fern"] .item .ic::before { content: ''; position: absolute; top: -8px; left: 8px; right: 8px; height: 9px; border-radius: 4px 4px 1px 1px; background: var(--vg-ink); }
+    [data-world="fern"] .item:nth-child(2) .ic { width: 34px; height: 70px; margin-top: -5px; border-radius: 12px; }
+    [data-world="fern"] .item:nth-child(3) .ic { width: 42px; height: 64px; margin-top: 1px; border-radius: 21px 21px 12px 12px; }
+    [data-world="fern"] .item .nm b { justify-self: center; line-height: 1.2; }
+    [data-world="fern"] .item .found { border-radius: 94px 94px 24px 24px; }
+    [data-world="fern"] .sticker { top: 2px; right: -6px; border-radius: 999px; text-transform: none; letter-spacing: 0; box-shadow: none; }
+    [data-world="fern"] .courier { border: 0; border-radius: 999px; background: color-mix(in srgb, var(--vg-ink) 14%, transparent); }
+    @container (min-width: 681px) {
+      .stage[data-world="fern"] { grid-template-columns: auto minmax(0, 1fr); padding-left: var(--vg-s-8); }
+      [data-world="fern"] .phone { order: -1; }
+    }
     /* Wobble: a candy shop. Sprinkles on the table, gummy cards with a candy shadow, blob icons, a round sticker. */
     .stage[data-world="wobble"] { --wb-grape: #3d0f5e;
       background:
@@ -230,6 +277,8 @@ export class VgKineticScene extends VgElement {
     [data-world="atlas"] .stamp::before { content: 'Atlas Air · Visa'; font-size: 9px; letter-spacing: 0.18em; opacity: 0.85; }
     [data-world="atlas"] .stamp::after { content: attr(data-date); font: 700 12px / 1 var(--vg-font-mono); letter-spacing: 0.12em; border-top: 1.5px solid currentColor; padding-top: 3px; }
     [data-world="atlas"].static .stamp { opacity: 0.92; transform: rotate(-6deg); }
+    /* Lapcount: a recorder. The whole stage is one window with a timeline in it (_tracks.js). */
+    ${windowCss}
     .total { display: flex; justify-content: space-between; align-items: baseline; padding: var(--vg-s-2) var(--vg-s-3) 0; font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
     .total b { font: 700 var(--vg-text-lg) / 1 var(--vg-font-mono); color: var(--vg-fg); font-variant-numeric: tabular-nums; }
     .courier { display: grid; grid-template-columns: 34px 1fr auto; gap: var(--vg-s-4); align-items: center; padding: var(--vg-s-4);
@@ -271,7 +320,7 @@ export class VgKineticScene extends VgElement {
     .sheet .head { display: flex; align-items: center; gap: var(--vg-s-3); min-height: 30px; }
     .slot { position: relative; display: inline-grid; place-items: center start; min-width: 96px; min-height: 34px; }
     .slot .v { opacity: 0; }
-    .slot.empty::before { content: attr(data-hint); position: absolute; inset: 0; display: grid; place-items: center start; padding: 0 10px; border-radius: 10px;
+    .slot.empty::before { content: attr(data-hint); position: absolute; inset: 0; display: grid; place-items: center start; padding: 0 10px; border-radius: 10px; white-space: nowrap;
       background: var(--vg-surface-2, var(--vg-bg)); color: var(--vg-fg-3); font: 600 var(--vg-text-xs) / 1 var(--vg-font-body, inherit); letter-spacing: 0.04em; text-transform: uppercase; }
     .act { font: var(--vg-heading-weight, 650) var(--vg-text-xl) / 1 var(--vg-font-display); text-transform: var(--vg-heading-transform, none); }
     .tag { margin-left: auto; opacity: 0; }
@@ -355,6 +404,11 @@ export class VgKineticScene extends VgElement {
       .static .chapters { display: none; }
       .controls { position: absolute; right: var(--vg-s-5); top: var(--vg-s-6); }
       .controls .btn-ghost { display: none; }
+      .stage[data-world="orvelle"]::before { inset: 8px; }
+      [data-world="orvelle"] .left { justify-items: start; }
+      [data-world="orvelle"] .utterance { justify-self: center; }
+      [data-world="orvelle"] :is(.listen, .chapters) { margin-left: 4px; }
+      [data-world="orvelle"] .chapters { text-align: left; width: calc(100% - 8px); }
       .phone { zoom: 0.8; }
     }
     @container (max-width: 480px) {
@@ -364,6 +418,7 @@ export class VgKineticScene extends VgElement {
       .listen { display: grid; grid-template-columns: auto minmax(0, 1fr); }
       .listen .mood { grid-column: 1 / -1; justify-self: start; margin-left: 0; }
     }
+    ${windowNarrowCss}
   `;
 
   connected() {
@@ -451,6 +506,7 @@ export class VgKineticScene extends VgElement {
     let k = 0;
     return html`
       <div class="stage" part="stage" data-world="${id}">
+        ${id === 'lapcount' ? raw(`<div class="lc-bar" aria-hidden="true"><span class="lc-clock" data-clock>00:00.00</span></div><div class="lc-side"></div>${tracks(toks, w.roles, ROLE_TIER)}`) : ''}
         <div class="left">
           <div class="listen"><span class="orb">${icon('mic', 18)}<i class="ring"></i><i class="ring"></i></span>
             <span class="caps" data-listen>Listening</span>${MOODS[this.mood]?.cue ? html`<span class="mood" data-feel="${MOODS[this.mood].feel}">${MOODS[this.mood].cue}</span>` : ''}</div>
@@ -566,6 +622,8 @@ export class VgKineticScene extends VgElement {
       this.$('[data-listen]').textContent = 'Done. Texted you';
       requestAnimationFrame(() => { const g = this.$('.greet'); const l = this._greetLift(); if (g) g.style.transform = `translateY(${-l}px)`; this.$('.courier')?.classList.toggle('covered', l > 0); this.$('.sys')?.classList.toggle('covered', l > 0); });
       this._chapter(-1);
+      const count = this.$('[data-clock]');
+      if (count) count.textContent = clock(100, this.$('.lc-tracks').dataset.ms);
       this.$('.controls').hidden = true;
       return;
     }
@@ -642,6 +700,7 @@ export class VgKineticScene extends VgElement {
     const { dur2, dur3 } = this._t;
     const p = this._p;
     this._trail = [];
+    this._lcParked = null;
     this.$('.layer').replaceChildren();
     this._p.run = run;
 
@@ -672,8 +731,8 @@ export class VgKineticScene extends VgElement {
     // reversible: the defect becomes a sticker that slaps onto the item
     await this._fly(key('defect'), this.$('.sticker'), 'write', run, async () => {
       this._a(this.$('.sticker'), [
-        { opacity: 0, transform: 'rotate(-20deg) scale(1.7)' },
-        { opacity: 1, transform: 'rotate(-8deg) scale(1)' },
+        { opacity: 0, transform: 'var(--stick-from, rotate(-20deg) scale(1.7))' },
+        { opacity: 1, transform: 'var(--stick, rotate(-8deg) scale(1))' },
       ], { duration: dur3, easing: this._t.spring });
       this._a(this.$('.item[data-item="0"]'), landingFrames(p.squash * 0.35), { duration: dur3 + 80 });
     });
@@ -688,7 +747,7 @@ export class VgKineticScene extends VgElement {
       this._reveal('[data-slot="action"]');
       this._a(this.$('.tag'), [{ opacity: 0, transform: 'translateX(12px)' }, { opacity: 1, transform: 'translateX(0)' }], { duration: dur3, easing: this._t.easeOut });
       this._a(this.$('.gate'), [{ opacity: 0, transform: 'translateY(-100%)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: dur3, easing: this._t.spring, delay: 60 });
-      this._a(this.$('[data-hold]'), [{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-2px)' }, { transform: 'translateX(0)' }], { duration: 360, delay: 120 });
+      this._a(this.$('[data-hold]'), [0, -7, 5, -2, 0].map((x) => ({ transform: `translateX(calc(${x}px * var(--shake, 1)))` })), { duration: 360, delay: 120 });
       return fly;
     }, { keep: false });
     await this._fly(key('amount'), this.$('[data-slot="amount"]'), 'write', run, async () => {
@@ -851,6 +910,8 @@ export class VgKineticScene extends VgElement {
       g.filter((a) => a._restore).forEach((a) => a._restore());
       anims.forEach((a) => { a.updatePlaybackRate(-3.2); a.play(); });
       await Promise.all(anims.map((a) => a.finished.catch(() => {})));
+      // A line that moves many times (Lapcount's playhead): each move steps aside for the one before it.
+      anims.filter((a) => a.seek).forEach((a) => a.cancel());
     }
     this._alive(run);
     this.$$('.chapters li').forEach((li) => li.classList.remove('done'));

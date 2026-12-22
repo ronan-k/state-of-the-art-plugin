@@ -1,0 +1,163 @@
+{
+ "tag": "vg-table",
+ "name": "Table",
+ "d": "Figures lined up on the right, blocks on a phone",
+ "lib": "data",
+ "code": "DA·11",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A table to read",
+   "note": "Quiet headers, figures on their right edge, a thick rule above the total. Under 460 px each row becomes a block.",
+   "stage": "pad",
+   "width": 620,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-table id=\"tb\" kicker=\"November\" label=\"What the workshop shipped\"></vg-table>\n<script type=\"module\">\n  const table = document.getElementById('tb');\n  table.columns = [\n    { key: 'item', label: 'Item' },\n    { key: 'made', label: 'Made', type: 'number' },\n    { key: 'back', label: 'Came back', type: 'number' },\n    { key: 'price', label: 'Sales', type: 'money' },\n  ];\n  table.rows = [\n    { id: 'a', item: 'Satchel, natural', made: 14, back: 1, price: 8260, href: '#satchel' },\n    { id: 'b', item: 'Card holder', made: 122, back: 0, price: 7930, href: '#card-holder' },\n    { id: 'c', item: 'Belt, two buckles', made: 31, price: 4185.5, href: '#belt' },\n  ];\n  table.total = { item: 'Total', made: 167, back: 1, price: 20375.5 };\n</script>",
+   "code": "<vg-table id=\"tb\" kicker=\"November\" label=\"What the workshop shipped\"></vg-table>\n<script type=\"module\">\n  const table = document.getElementById('tb');\n  table.columns = [\n    { key: 'item', label: 'Item' },\n    { key: 'made', label: 'Made', type: 'number' },\n    { key: 'back', label: 'Came back', type: 'number' },\n    { key: 'price', label: 'Sales', type: 'money' },\n  ];\n  table.rows = [\n    { id: 'a', item: 'Satchel, natural', made: 14, back: 1, price: 8260, href: '#satchel' },\n    { id: 'b', item: 'Card holder', made: 122, back: 0, price: 7930, href: '#card-holder' },\n    { id: 'c', item: 'Belt, two buckles', made: 31, price: 4185.5, href: '#belt' },\n  ];\n  table.total = { item: 'Total', made: 167, back: 1, price: 20375.5 };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "phone",
+   "title": "On a phone",
+   "note": "The same table at 320 px: the name of the row on top, each figure beside its label.",
+   "stage": "pad",
+   "width": 320,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-table id=\"tb-p\" label=\"Lap times\"></vg-table>\n<script type=\"module\">\n  const table = document.getElementById('tb-p');\n  table.columns = [{ key: 'lap', label: 'Lap' }, { key: 'time', label: 'Time', type: 'number', unit: 's', decimals: 3 }, { key: 'gap', label: 'To best', type: 'number', unit: 's', decimals: 3 }, { key: 'tyre', label: 'Tyre' }];\n  table.rows = [{ lap: 'Lap 12', time: 92.418, gap: 0, tyre: 'Medium' }, { lap: 'Lap 13', time: 92.907, gap: 0.489, tyre: 'Medium' }];\n</script>",
+   "code": "<vg-table id=\"tb-p\" label=\"Lap times\"></vg-table>\n<script type=\"module\">\n  const table = document.getElementById('tb-p');\n  table.columns = [{ key: 'lap', label: 'Lap' }, { key: 'time', label: 'Time', type: 'number', unit: 's', decimals: 3 }, { key: 'gap', label: 'To best', type: 'number', unit: 's', decimals: 3 }, { key: 'tyre', label: 'Tyre' }];\n  table.rows = [{ lap: 'Lap 12', time: 92.418, gap: 0, tyre: 'Medium' }, { lap: 'Lap 13', time: 92.907, gap: 0.489, tyre: 'Medium' }];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No rows",
+   "note": "Says so, in the frame it would have filled.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-table label=\"Returns this week\" empty=\"Nothing came back this week.\" columns='[{\"key\":\"a\",\"label\":\"Item\"}]'></vg-table>",
+   "code": "<vg-table label=\"Returns this week\" empty=\"Nothing came back this week.\" columns='[{\"key\":\"a\",\"label\":\"Item\"}]'></vg-table>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 620,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "table rows columns numbers total responsive stack mobile money report",
+ "registry": "agent-ux-table",
+ "file": "data/table.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Title of the table"
+  },
+  {
+   "name": "kicker",
+   "attr": "kicker",
+   "type": "String",
+   "reflect": false,
+   "doc": "Small capitals on the top strip"
+  },
+  {
+   "name": "columns",
+   "attr": "columns",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ key, label, type?: text|number|money, unit?, currency?, decimals? }]: the first one names the row"
+  },
+  {
+   "name": "rows",
+   "attr": "rows",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Row objects, read by column key. `id` keeps a row's identity, `href` makes its name a link."
+  },
+  {
+   "name": "total",
+   "attr": "total",
+   "type": "Object",
+   "reflect": false,
+   "doc": "The last row, by column key: { item: 'Total', price: 84 }"
+  },
+  {
+   "name": "locale",
+   "attr": "locale",
+   "type": "String",
+   "reflect": false,
+   "doc": "Language of the figures: \"fr-FR\". Empty: the page's."
+  },
+  {
+   "name": "empty",
+   "attr": "empty",
+   "type": "String",
+   "reflect": false,
+   "doc": "What to say when there are no rows. Empty: \"Nothing to show.\", in the language of the page."
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ nothing?: string, none?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A table to read. Under 460 px each row becomes a block with its labels, and stays a table for a screen reader.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>Title of the table</td></tr><tr><td><code>kicker</code></td><td>string</td><td></td><td>Small capitals on the top strip</td></tr><tr><td><code>columns</code></td><td>array</td><td></td><td>[{ key, label, type?: text|number|money, unit?, currency?, decimals? }]: the first one names the row</td></tr><tr><td><code>rows</code></td><td>array</td><td></td><td>Row objects, read by column key. <code>id</code> keeps a row's identity, <code>href</code> makes its name a link.</td></tr><tr><td><code>total</code></td><td>object</td><td></td><td>The last row, by column key: { item: 'Total', price: 84 }</td></tr><tr><td><code>locale</code></td><td>string</td><td></td><td>Language of the figures: &quot;fr-FR&quot;. Empty: the page's.</td></tr><tr><td><code>empty</code></td><td>string</td><td></td><td>What to say when there are no rows. Empty: &quot;Nothing to show.&quot;, in the language of the page.</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ nothing?: string, none?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Tab</td><td>Goes through the links in the first column</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "data/_frame.js",
+  "data/_logic.js",
+  "data/_words.js",
+  "data/table.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-table",
+  "url": "https://agent-ux.example/registry/r/agent-ux-table.json",
+  "wrapper": "registry/react/table.tsx",
+  "target": "components/agent-ux/table.tsx",
+  "component": "VgTable",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-rule",
+ "next": "vg-tag"
+}

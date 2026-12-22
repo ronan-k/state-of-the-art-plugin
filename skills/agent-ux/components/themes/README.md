@@ -31,7 +31,7 @@ default reproduces the default look, so every other brand keeps working.
 | `make.js` | `makeBrand(options)`: tokens and CSS text of a new brand from six choices, always AA |
 | `board.html`, `board.css`, `board.js` | The brand board: `board.html?brand=<id>&theme=light\|dark` (`&part=motion\|screen`, `&embed=1` leaves out the footer, `&autoplay=0`) |
 
-To see them: `docs/themes.html` (the eight on one live screen, with tokens, contrast and code) and `docs/brand.html`
+To see them: `docs/themes.html` (the nine on one live screen, with tokens, contrast and code) and `docs/brand.html`
 (the builder: start from one, change it, take the pack).
 
 ## The brands

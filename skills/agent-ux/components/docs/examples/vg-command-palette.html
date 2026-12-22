@@ -1,0 +1,58 @@
+<vg-example id="overview" title="Search, or jump" note="Press / anywhere. Arrows move one cursor through every group, Enter opens, Escape leaves." card>
+  <button type="button" class="ex-btn" id="cp-open">Search or press /</button>
+  <vg-command-palette id="cp" label="Search races, runners, actions" more-label="See everything for" empty-hint="Try a bib number or a town." open></vg-command-palette>
+  <p class="ex-ev" id="cp-ev" data-nocode>Choose something to see the event.</p>
+  <script type="module">
+    const palette = document.getElementById('cp');
+    palette.items = [
+      { id: 'r1', label: 'Annecy half marathon', hint: '1 204 runners', group: 'Races', icon: 'flag' },
+      { id: 'r2', label: 'Vercors trail, 24 km', hint: 'Sunday', group: 'Races', icon: 'flag' },
+      { id: 'p1', label: 'Inès Martin', hint: 'Bib 418', group: 'Runners', icon: 'user' },
+      { id: 'p2', label: 'Théo Lambert', hint: 'Bib 77', group: 'Runners', icon: 'user' },
+      { id: 'a1', label: 'Find a missing lap', hint: 'Agent', group: 'Actions', icon: 'search', keywords: 'chip lost time' },
+      { id: 'a2', label: 'Publish the results', group: 'Actions', icon: 'send' },
+      { id: 'a3', label: 'Print the bibs', group: 'Actions', icon: 'file' },
+    ];
+    document.getElementById('cp-open').addEventListener('click', () => palette.show());
+  </script>
+  <script type="module" data-nocode>
+    const ev = document.getElementById('cp-ev');
+    for (const t of ['vg-select', 'vg-more']) document.getElementById('cp').addEventListener(t, (e) => { ev.textContent = `${t} ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing matches" note="It says what was looked for and what could be tried instead.">
+  <button type="button" class="ex-btn" id="ce-open">Search the pantry</button>
+  <vg-command-palette id="ce" hotkey="" label="Search the pantry" empty-label="Nothing in the pantry for" empty-hint="Try a shorter word, or the name of a shelf."></vg-command-palette>
+  <script type="module">
+    const palette = document.getElementById('ce');
+    palette.items = [{ id: 'rice', label: 'Carnaroli rice', group: 'Dry goods', icon: 'bag' }, { id: 'oil', label: 'Olive oil', group: 'Dry goods', icon: 'bag' }];
+    document.getElementById('ce-open').addEventListener('click', () => {
+      palette.show();
+      const field = palette.shadowRoot.querySelector('input');
+      field.value = 'saffron';
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  </script>
+</vg-example>
+
+<vg-example id="recent" title="Recent first, then the server" note="Before a word is typed it shows recent things. With remote, your server answers each vg-query, and a line runs while it looks.">
+  <button type="button" class="ex-btn" id="cr-open">Search orders</button>
+  <vg-command-palette id="cr" hotkey="" label="Search orders" remote></vg-command-palette>
+  <script type="module">
+    const palette = document.getElementById('cr');
+    const recent = [{ id: '4821', label: 'Order #4821', hint: 'Camille Durand', group: 'Recent', icon: 'clock' }, { id: '4790', label: 'Order #4790', hint: 'Noé Petit', group: 'Recent', icon: 'clock' }];
+    const orders = ['Camille Durand', 'Noé Petit', 'Ana Ruiz', 'Bo Lindqvist', 'Cyril Haddad'].map((who, i) => ({ id: String(4821 + i * 7), label: `Order #${4821 + i * 7}`, hint: who, group: 'Orders', icon: 'bag' }));
+    let wait;
+    palette.addEventListener('vg-query', ({ detail: { query } }) => {
+      clearTimeout(wait);
+      if (!query) { palette.busy = false; palette.items = recent; return; }
+      palette.busy = true;
+      wait = setTimeout(() => { // your request here
+        palette.items = orders.filter((o) => `${o.label} ${o.hint}`.toLowerCase().includes(query.toLowerCase()));
+        palette.busy = false;
+      }, 700);
+    });
+    document.getElementById('cr-open').addEventListener('click', () => palette.show());
+  </script>
+</vg-example>

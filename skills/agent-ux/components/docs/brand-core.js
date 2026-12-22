@@ -215,12 +215,20 @@ export const GROUPS = [
   ['Type', ['font-sans', 'font-display', 'font-mono', 'text-2xs', 'text-xs', 'text-sm', 'text-md', 'text-lg', 'text-xl', 'text-2xl', 'leading-tight', 'leading', 'tracking-caps']],
   ['Space', ['s-2', 's-3', 's-4', 's-5', 's-6', 's-7', 's-8', 's-9']],
   ['Shape', ['radius-sm', 'radius', 'radius-pill', 'border-w', 'border-style', 'shadow-pop', 'shadow-raised', 'raise-filter', 'control-h', 'control-h-sm']],
-  ['Buttons, fields, tags, labels, headings', ['btn-radius', 'btn-weight', 'btn-transform', 'btn-tracking', 'btn-font', 'btn-shadow', 'btn-shadow-active', 'field-radius', 'field-shadow',
+  ['Buttons, fields, tags, labels, headings', ['btn-radius', 'btn-weight', 'btn-transform', 'btn-tracking', 'btn-font', 'btn-shadow', 'btn-shadow-active', 'field-radius', 'field-shadow', 'field-border-w', 'field-bg',
     'tier-radius', 'tier-border-w', 'tier-weight', 'tier-transform', 'tier-tracking', 'tier-font', 'caps-font', 'caps-weight', 'caps-transform', 'heading-weight', 'heading-transform', 'heading-tracking']],
+  ['Anatomy: page, frame, mark, head, title, rows, foot', ['page-image', 'frame-bg', 'frame-image', 'frame-border', 'frame-radius', 'frame-shadow', 'mark-top', 'mark-right', 'mark-bottom', 'mark-left',
+    'mark-w', 'mark-h', 'mark-radius', 'mark-gap', 'head-image', 'head-bg', 'head-fg-1', 'head-fg-2', 'head-fg-3', 'head-surface',
+    'head-surface-2', 'head-ink', 'head-tint', 'head-pad', 'head-justify', 'head-rule', 'title-size', 'title-align', 'rows-cols', 'kv-span',
+    'kv-cols', 'kv-pad', 'kv-rule', 'kv-justify', 'kv-weight', 'foot-bg', 'foot-rule', 'actions-justify', 'action-flex', 'btn-before',
+    'btn-after', 'title-before']],
+  ['What flies from a word to its target', ['act-arc', 'act-dot-size', 'act-dot-shape', 'act-turn', 'act-ring-w', 'act-halo', 'act-trail', 'act-dot-radius', 'act-sway', 'act-dot-bg']],
   ['Motion', MOTION_TOKENS.map((t) => t.slice(5))],
 ];
 // Not set by tokens.css (headings inherit): written with the value that changes nothing.
-const UNSET = { 'heading-transform': 'none', 'heading-tracking': '-0.01em' };
+const UNSET = { 'heading-transform': 'none', 'heading-tracking': '-0.01em', 'field-border-w': 'initial', 'field-bg': 'initial',
+  // `initial` leaves them unset: act/ then follows the brand's curve.
+  'act-arc': 'initial', 'act-dot-size': 'initial', 'act-dot-shape': 'initial', 'act-turn': 'initial', 'act-ring-w': 'initial', 'act-halo': 'initial', 'act-trail': 'initial', 'act-dot-radius': 'initial', 'act-sway': 'initial', 'act-dot-bg': 'initial' };
 
 const SHADOWS = {
   none: { 'shadow-pop': '0 0 0 1px var(--vg-line-strong)', 'shadow-raised': 'none', 'raise-filter': 'none', 'btn-shadow': 'none', 'btn-shadow-active': 'none', 'field-shadow': 'none' },
@@ -269,10 +277,10 @@ export function build(rawState, bases) {
   if (state.radius !== undefined) {
     const r = state.radius;
     const small = px(Math.round(r / 3));
-    Object.assign(t, { radius: px(r), 'radius-sm': small, 'radius-pill': r ? '999px' : '0px', 'btn-radius': r >= 20 ? '999px' : px(r), 'field-radius': px(Math.min(r, 18)), 'tier-radius': r >= 12 ? '999px' : small });
+    Object.assign(t, { radius: px(r), 'radius-sm': small, 'radius-pill': r ? '999px' : '0px', 'btn-radius': r >= 20 ? '999px' : px(r), 'field-radius': px(Math.min(r, 18)), 'tier-radius': r >= 12 ? '999px' : small, 'frame-radius': px(r) });
   }
-  if (state.border !== undefined) { t['border-w'] = px(state.border); t['tier-border-w'] = px(state.border >= 1.5 ? state.border - 0.5 : 0); }
-  if (state.shadow) Object.assign(t, SHADOWS[state.shadow]);
+  if (state.border !== undefined) { t['border-w'] = px(state.border); t['frame-border'] = 'var(--vg-border)'; t['tier-border-w'] = px(state.border >= 1.5 ? state.border - 0.5 : 0); }
+  if (state.shadow) Object.assign(t, SHADOWS[state.shadow], { 'frame-shadow': 'var(--vg-shadow-raised)' });
 
   // Motion comes whole from one brand (its easings, springs, distances and press belong together), then is slowed or sped up.
   const speed = state.speed ?? 1;

@@ -1,0 +1,120 @@
+{
+ "tag": "vg-mark-text",
+ "name": "Marked text",
+ "d": "A marker, a strike or a halo drawn along the words",
+ "lib": "data",
+ "code": "DA·07",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Marker, strike, halo",
+   "note": "The marker runs along the words and on to the next line. Struck words stay readable. The halo points at one.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-mark-text id=\"mt-a\" intro text=\"We land on Friday and need the crib set up before seven, on the garden side if you can.\" ></vg-mark-text>\n    <vg-mark-text id=\"mt-b\" intro delay=\"500\" text=\"Two kilos of leeks, one of carrots, no onions this time.\"></vg-mark-text>\n    <vg-mark-text id=\"mt-c\" intro delay=\"900\" text=\"Book the 7:42, not the later one.\"></vg-mark-text>\n  </div>\n</div>\n<div class=\"ex-bar\" data-nocode><button type=\"button\" id=\"mt-go\">Draw them again</button></div>\n<script type=\"module\">\n  const [a, b, c] = ['mt-a', 'mt-b', 'mt-c'].map((id) => document.getElementById(id));\n  a.marks = ['on Friday', 'crib set up before seven, on the garden side'];\n  b.marks = [{ text: 'one of carrots', kind: 'struck' }];\n  c.marks = [{ text: '7:42', kind: 'halo' }];\n  document.getElementById('mt-go').addEventListener('click', () => { for (const m of [a, b, c]) m.play(); });\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-mark-text id=\"mt-a\" intro text=\"We land on Friday and need the crib set up before seven, on the garden side if you can.\" ></vg-mark-text>\n    <vg-mark-text id=\"mt-b\" intro delay=\"500\" text=\"Two kilos of leeks, one of carrots, no onions this time.\"></vg-mark-text>\n    <vg-mark-text id=\"mt-c\" intro delay=\"900\" text=\"Book the 7:42, not the later one.\"></vg-mark-text>\n  </div>\n</div>\n<button type=\"button\" id=\"mt-go\">Draw them again</button>\n<script type=\"module\">\n  const [a, b, c] = ['mt-a', 'mt-b', 'mt-c'].map((id) => document.getElementById(id));\n  a.marks = ['on Friday', 'crib set up before seven, on the garden side'];\n  b.marks = [{ text: 'one of carrots', kind: 'struck' }];\n  c.marks = [{ text: '7:42', kind: 'halo' }];\n  document.getElementById('mt-go').addEventListener('click', () => { for (const m of [a, b, c]) m.play(); });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "reading",
+   "title": "What was taken from a message",
+   "note": "The words an assistant acted on, in the sentence they came from.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-prose\">\n  <vg-mark-text id=\"mt-r\" intro text=\"Hello, the green bag you repaired in October has lost its buckle again. Could you send someone, or a prepaid label? I am away until the 4th, so please write rather than call.\"></vg-mark-text>\n</div>\n<script type=\"module\">\n  document.getElementById('mt-r').marks = ['green bag', 'lost its buckle', 'prepaid label', { text: 'please write rather than call', kind: 'halo' }];\n</script>",
+   "code": "<div class=\"ex-panel ex-prose\">\n  <vg-mark-text id=\"mt-r\" intro text=\"Hello, the green bag you repaired in October has lost its buckle again. Could you send someone, or a prepaid label? I am away until the 4th, so please write rather than call.\"></vg-mark-text>\n</div>\n<script type=\"module\">\n  document.getElementById('mt-r').marks = ['green bag', 'lost its buckle', 'prepaid label', { text: 'please write rather than call', kind: 'halo' }];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 520,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "highlight marker highlighter strike strikethrough halo mark text quote source surlignage",
+ "registry": "agent-ux-mark-text",
+ "file": "data/mark-text.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "text",
+   "attr": "text",
+   "type": "String",
+   "reflect": false,
+   "doc": "The whole sentence"
+  },
+  {
+   "name": "marks",
+   "attr": "marks",
+   "type": "Array",
+   "reflect": false,
+   "doc": "The words to mark: \"by Friday\", or [{ text, kind?: 'highlight'|'struck'|'halo' }]"
+  },
+  {
+   "name": "intro",
+   "attr": "intro",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Draw the marks when they come on screen; otherwise they are simply there"
+  },
+  {
+   "name": "delay",
+   "attr": "delay",
+   "type": "Number",
+   "reflect": false,
+   "doc": "Milliseconds to wait before the first mark is drawn"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A sentence with some words marked. The first occurrence of each phrase is taken; marks never overlap.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>text</code></td><td>string</td><td></td><td>The whole sentence</td></tr><tr><td><code>marks</code></td><td>array</td><td></td><td>The words to mark: &quot;by Friday&quot;, or [{ text, kind?: 'highlight'|'struck'|'halo' }]</td></tr><tr><td><code>intro</code></td><td>boolean</td><td></td><td>Draw the marks when they come on screen; otherwise they are simply there</td></tr><tr><td><code>delay</code></td><td>number</td><td></td><td>Milliseconds to wait before the first mark is drawn</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>play()</code></td><td>Draws the marks again, one after the other</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "data/_logic.js",
+  "data/mark-text.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-mark-text",
+  "url": "https://agent-ux.example/registry/r/agent-ux-mark-text.json",
+  "wrapper": "registry/react/mark-text.tsx",
+  "target": "components/agent-ux/mark-text.tsx",
+  "component": "VgMarkText",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-figure",
+ "next": "vg-nav-list"
+}

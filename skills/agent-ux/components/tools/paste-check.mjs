@@ -22,6 +22,9 @@ import { MOODS } from '../kinetic/moods.js';
 
 /** Cases that may differ, and why. Key: "<tag or block>#<example>", or "<tag>" for all of its examples. */
 export const EXCEPTIONS = {
+  'vg-recognised-chips#overview': 'the site presses the button for the visitor; pasted, the page waits for a press',
+  'vg-touched#overview': 'the site presses the button for the visitor; pasted, the page waits for a press',
+  'vg-act-layer#overview': 'the site presses the button for the visitor; pasted, the page waits for a press and has no layer yet',
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');

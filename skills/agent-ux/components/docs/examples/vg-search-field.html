@@ -1,0 +1,37 @@
+<vg-example id="overview" title="Search from anywhere" note="Press / anywhere on the page: the caret lands in the box. Escape empties it, then leaves." width="560" card>
+  <vg-search-field id="sf" placeholder="A customer, an order, a parcel"></vg-search-field>
+  <div class="ex-bar" data-nocode>
+    <p class="ex-ev" id="sf-ev">Try “dur” or “48”.</p>
+  </div>
+  <script type="module">
+    const field = document.getElementById('sf');
+    const ev = document.getElementById('sf-ev');
+    const things = ['Camille Durand', 'Durand & fils', 'Order 4821', 'Order 4812', 'Parcel 7B-4830', 'Inès Martin'];
+    let t;
+    field.addEventListener('vg-field-input', (e) => {
+      const q = e.detail.value.trim().toLowerCase();
+      clearTimeout(t);
+      field.busy = !!q;
+      field.result = '';
+      if (!q) { ev.textContent = 'Try “dur” or “48”.'; return; }
+      t = setTimeout(() => {
+        const found = things.filter((x) => x.toLowerCase().includes(q));
+        field.busy = false;
+        field.result = found.length === 1 ? '1 found' : `${found.length} found`;
+        ev.textContent = found.join(', ') || 'Nothing by that name.';
+      }, 700);
+    });
+  </script>
+</vg-example>
+
+<vg-example id="running" title="Searching, then found" note="A line travels under the box while the search runs. The count sits where the eye ends." width="560">
+  <div class="ex-stack-lg">
+    <vg-search-field value="walnut" busy shortcut=""></vg-search-field>
+    <vg-search-field value="walnut" result="12 recipes" shortcut=""></vg-search-field>
+    <vg-search-field placeholder="Search is off during the stocktake" disabled shortcut=""></vg-search-field>
+  </div>
+</vg-example>
+
+<vg-example id="page" title="The search page" note="The large form, with its label shown.">
+  <vg-search-field large show-label label="What are you looking for" placeholder="Leek, lemon, twenty minutes" shortcut=""></vg-search-field>
+</vg-example>

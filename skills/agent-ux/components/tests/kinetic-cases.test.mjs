@@ -6,7 +6,7 @@ import { worldFor, worlds } from '../kinetic/worlds.js';
 import { brands } from '../themes/brand.js';
 
 test('every brand offers the refund plus at least two other use cases', () => {
-  assert.equal(brands.length, 8, 'six original brands plus wobble and atlas');
+  assert.equal(brands.length, 9, 'six original brands plus wobble, atlas and lapcount');
   for (const { id } of brands) {
     assert.ok(worlds[id], `${id} has a refund world`);
     const list = casesFor(id);
@@ -42,12 +42,13 @@ test('every brand has its own choreography, all four hooks, and its own phone la
   const { CHOREO_NAMES, choreo } = await import('../kinetic/choreo.js');
   const { readFileSync } = await import('node:fs');
   const scene = readFileSync(new URL('../kinetic/scene.js', import.meta.url), 'utf8');
+  const tracks = readFileSync(new URL('../kinetic/_tracks.js', import.meta.url), 'utf8');
   assert.equal(new Set(Object.values(CHOREO_NAMES)).size, brands.length, 'one distinct choreography per brand');
   for (const { id } of brands) {
     assert.ok(CHOREO_NAMES[id], `${id} is in CHOREO_NAMES`);
     const c = choreo(id);
     assert.equal(c.name, CHOREO_NAMES[id]);
     for (const hook of ['speak', 'travel', 'pay', 'stamp']) assert.equal(typeof c[hook], 'function', `${id}.${hook}`);
-    if (id !== 'base') assert.ok(scene.includes(`[data-world="${id}"]`), `${id} lays its phone out in scene.js`);
+    if (id !== 'base') assert.ok((scene + tracks).includes(`[data-world="${id}"]`), `${id} lays its phone out in scene.js or _tracks.js`);
   }
 });

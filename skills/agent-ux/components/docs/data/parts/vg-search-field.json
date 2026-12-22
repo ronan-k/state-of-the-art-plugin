@@ -1,0 +1,206 @@
+{
+ "tag": "vg-search-field",
+ "name": "Search field",
+ "d": "A magnifier, and a key that brings you here from anywhere",
+ "lib": "inputs",
+ "code": "IN·06",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Search from anywhere",
+   "note": "Press / anywhere on the page: the caret lands in the box. Escape empties it, then leaves.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-search-field id=\"sf\" placeholder=\"A customer, an order, a parcel\"></vg-search-field>\n<div class=\"ex-bar\" data-nocode>\n  <p class=\"ex-ev\" id=\"sf-ev\">Try “dur” or “48”.</p>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('sf');\n  const ev = document.getElementById('sf-ev');\n  const things = ['Camille Durand', 'Durand & fils', 'Order 4821', 'Order 4812', 'Parcel 7B-4830', 'Inès Martin'];\n  let t;\n  field.addEventListener('vg-field-input', (e) => {\n    const q = e.detail.value.trim().toLowerCase();\n    clearTimeout(t);\n    field.busy = !!q;\n    field.result = '';\n    if (!q) { ev.textContent = 'Try “dur” or “48”.'; return; }\n    t = setTimeout(() => {\n      const found = things.filter((x) => x.toLowerCase().includes(q));\n      field.busy = false;\n      field.result = found.length === 1 ? '1 found' : `${found.length} found`;\n      ev.textContent = found.join(', ') || 'Nothing by that name.';\n    }, 700);\n  });\n</script>",
+   "code": "<vg-search-field id=\"sf\" placeholder=\"A customer, an order, a parcel\"></vg-search-field>\n<p id=\"sf-ev\">Try “dur” or “48”.</p>\n<script type=\"module\">\n  const field = document.getElementById('sf');\n  const ev = document.getElementById('sf-ev');\n  const things = ['Camille Durand', 'Durand & fils', 'Order 4821', 'Order 4812', 'Parcel 7B-4830', 'Inès Martin'];\n  let t;\n  field.addEventListener('vg-field-input', (e) => {\n    const q = e.detail.value.trim().toLowerCase();\n    clearTimeout(t);\n    field.busy = !!q;\n    field.result = '';\n    if (!q) { ev.textContent = 'Try “dur” or “48”.'; return; }\n    t = setTimeout(() => {\n      const found = things.filter((x) => x.toLowerCase().includes(q));\n      field.busy = false;\n      field.result = found.length === 1 ? '1 found' : `${found.length} found`;\n      ev.textContent = found.join(', ') || 'Nothing by that name.';\n    }, 700);\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "running",
+   "title": "Searching, then found",
+   "note": "A line travels under the box while the search runs. The count sits where the eye ends.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack-lg\">\n  <vg-search-field value=\"walnut\" busy shortcut=\"\"></vg-search-field>\n  <vg-search-field value=\"walnut\" result=\"12 recipes\" shortcut=\"\"></vg-search-field>\n  <vg-search-field placeholder=\"Search is off during the stocktake\" disabled shortcut=\"\"></vg-search-field>\n</div>",
+   "code": "<div class=\"ex-stack-lg\">\n  <vg-search-field value=\"walnut\" busy shortcut=\"\"></vg-search-field>\n  <vg-search-field value=\"walnut\" result=\"12 recipes\" shortcut=\"\"></vg-search-field>\n  <vg-search-field placeholder=\"Search is off during the stocktake\" disabled shortcut=\"\"></vg-search-field>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "page",
+   "title": "The search page",
+   "note": "The large form, with its label shown.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-search-field large show-label label=\"What are you looking for\" placeholder=\"Leek, lemon, twenty minutes\" shortcut=\"\"></vg-search-field>",
+   "code": "<vg-search-field large show-label label=\"What are you looking for\" placeholder=\"Leek, lemon, twenty minutes\" shortcut=\"\"></vg-search-field>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 560,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "search find query slash shortcut loupe filter lookup input recherche",
+ "registry": "agent-ux-search-field",
+ "file": "inputs/search-field.js",
+ "module": "inputs/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Accessible name; shown above the box only with `showLabel`. Empty: \"Search\", in the language of the page."
+  },
+  {
+   "name": "showLabel",
+   "attr": "show-label",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Show the label above the box"
+  },
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "default": "'q'",
+   "reflect": true,
+   "doc": "Key in events and in a surrounding form"
+  },
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "reflect": false,
+   "doc": "What was typed"
+  },
+  {
+   "name": "placeholder",
+   "attr": "placeholder",
+   "type": "String",
+   "reflect": false,
+   "doc": "What can be searched: \"A customer, an order, a parcel\". Empty: \"Search\", in the language of the page."
+  },
+  {
+   "name": "shortcut",
+   "attr": "shortcut",
+   "type": "String",
+   "default": "'/'",
+   "reflect": false,
+   "doc": "The key that brings the caret here from anywhere on the page. Empty: none."
+  },
+  {
+   "name": "busy",
+   "attr": "busy",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "A search is running: a thin line travels under the box"
+  },
+  {
+   "name": "result",
+   "attr": "result",
+   "type": "String",
+   "reflect": false,
+   "doc": "How many were found, said at the end of the box: \"12 orders\""
+  },
+  {
+   "name": "large",
+   "attr": "large",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The large form, for a search page"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Seen, not changed"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ search?: string, clearSearch?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-field-input",
+   "cancelable": false
+  },
+  {
+   "name": "vg-search",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "inputs/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A search box with its magnifier, and a key that brings the caret to it from anywhere on the page. The key is ignored while someone types in another field.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>Accessible name; shown above the box only with <code>showLabel</code>. Empty: &quot;Search&quot;, in the language of the page.</td></tr><tr><td><code>showLabel</code> (<code>show-label</code>)</td><td>boolean</td><td></td><td>Show the label above the box</td></tr><tr><td><code>name</code></td><td>string</td><td><code>q</code></td><td>Key in events and in a surrounding form</td></tr><tr><td><code>value</code></td><td>string</td><td></td><td>What was typed</td></tr><tr><td><code>placeholder</code></td><td>string</td><td></td><td>What can be searched: &quot;A customer, an order, a parcel&quot;. Empty: &quot;Search&quot;, in the language of the page.</td></tr><tr><td><code>shortcut</code></td><td>string</td><td><code>/</code></td><td>The key that brings the caret here from anywhere on the page. Empty: none.</td></tr><tr><td><code>busy</code></td><td>boolean</td><td></td><td>A search is running: a thin line travels under the box</td></tr><tr><td><code>result</code></td><td>string</td><td></td><td>How many were found, said at the end of the box: &quot;12 orders&quot;</td></tr><tr><td><code>large</code></td><td>boolean</td><td></td><td>The large form, for a search page</td></tr><tr><td><code>disabled</code></td><td>boolean</td><td></td><td>Seen, not changed</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ search?: string, clearSearch?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-field-input</code></td><td><code>{ name, value }</code></td><td>At each keystroke</td></tr><tr><td><code>vg-search</code></td><td><code>{ name, value }</code></td><td>On Enter</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>/</td><td>From anywhere on the page: goes to the box</td></tr><tr><td>Enter</td><td>Searches</td></tr><tr><td>Escape</td><td>Empties the box, then leaves it</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>clear()</code></td><td>Empties the box and keeps the caret in it</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "inputs/_field.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "inputs/search-field.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-search-field",
+  "url": "https://agent-ux.example/registry/r/agent-ux-search-field.json",
+  "wrapper": "registry/react/search-field.tsx",
+  "target": "components/agent-ux/search-field.tsx",
+  "component": "VgSearchField",
+  "handlers": [
+   "onInput",
+   "onSearch"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-file-field",
+ "next": "vg-select"
+}

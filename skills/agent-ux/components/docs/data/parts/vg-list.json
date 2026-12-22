@@ -1,0 +1,109 @@
+{
+ "tag": "vg-list",
+ "name": "Written list",
+ "d": "Numbered steps or points in the shape of the brand",
+ "lib": "controls",
+ "code": "CO·08",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Steps",
+   "note": "Numbers in the accent colour, set in the brand’s display face.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-list id=\"ls\" kind=\"steps\"></vg-list>\n<script type=\"module\">\n  document.getElementById('ls').items = ['Lay the bag flat on a table', { text: 'Photograph the seam', detail: 'In daylight, without flash.' }, 'Put it back in its cotton cover'];\n</script>",
+   "code": "<vg-list id=\"ls\" kind=\"steps\"></vg-list>\n<script type=\"module\">\n  document.getElementById('ls').items = ['Lay the bag flat on a table', { text: 'Photograph the seam', detail: 'In daylight, without flash.' }, 'Put it back in its cotton cover'];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "points",
+   "title": "Points",
+   "note": "The point takes the brand’s shape.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-list id=\"lp\"></vg-list>\n<script type=\"module\">\n  document.getElementById('lp').items = ['Vegetable-tanned leather', 'Brass buckle, made in Thiers', 'Repairs included for ten years'];\n</script>",
+   "code": "<vg-list id=\"lp\"></vg-list>\n<script type=\"module\">\n  document.getElementById('lp').items = ['Vegetable-tanned leather', 'Brass buckle, made in Thiers', 'Repairs included for ten years'];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "list bullets ordered steps numbers instructions",
+ "registry": "agent-ux-list",
+ "file": "controls/list.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "items",
+   "attr": "items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[\"Line\", …] or [{ text, detail? }]"
+  },
+  {
+   "name": "kind",
+   "attr": "kind",
+   "type": "String",
+   "default": "'points'",
+   "reflect": true,
+   "doc": "points | steps",
+   "values": [
+    "points",
+    "steps"
+   ]
+  },
+  {
+   "name": "start",
+   "attr": "start",
+   "type": "Number",
+   "default": "1",
+   "reflect": false,
+   "doc": "First number, when a list goes on after a picture"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>items</code></td><td>Array</td><td></td><td>Strings or <code>{ text, detail? }</code></td></tr><tr><td><code>kind</code></td><td>String</td><td><code>points</code></td><td><code>steps</code> for numbers</td></tr><tr><td><code>start</code></td><td>Number</td><td>1</td><td>First number</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>The live steps of a run, with their status, are <code>&lt;vg-steps&gt;</code>.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/list.js",
+  "core/element.js",
+  "core/format.js"
+ ],
+ "install": {
+  "item": "agent-ux-list",
+  "url": "https://agent-ux.example/registry/r/agent-ux-list.json",
+  "wrapper": "registry/react/list.tsx",
+  "target": "components/agent-ux/list.tsx",
+  "component": "VgList",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-initials",
+ "next": "vg-mic-button"
+}

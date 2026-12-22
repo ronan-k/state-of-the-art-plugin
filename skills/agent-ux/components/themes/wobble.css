@@ -117,6 +117,35 @@
   --vg-warn-soft: #ffeab3;
   --vg-fail: #c4122f;
   --vg-fail-soft: #ffe0e6;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-arc: 0.55;
+  --vg-act-dot-size: 22px;
+  --vg-act-halo: 5px;
+  --vg-act-dot-bg: radial-gradient(circle at 34% 28%, var(--vg-surface) 0 15%, transparent 17%), var(--vg-ink);
+  --vg-act-ring-w: 5px;
+
+  /* Anatomy: a sweet wrapper. Striped candy lid, everything centred, one fat button per row */
+  --vg-page-image: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--vg-candy-3) 55%, transparent) 0 4px, transparent 4.6px) 0 0 / 168px 168px, radial-gradient(circle at 70% 60%, color-mix(in srgb, var(--vg-candy-2) 38%, transparent) 0 4px, transparent 4.6px) 22px 48px / 168px 168px, radial-gradient(circle at 50% 80%, color-mix(in srgb, var(--vg-candy-4) 38%, transparent) 0 4px, transparent 4.6px) 74px 8px / 168px 168px;
+  --vg-frame-border: 4px solid var(--vg-line-strong);
+  --vg-frame-radius: 38px;
+  --vg-frame-shadow: 0 10px 0 var(--vg-line-strong);
+  --vg-head-image: repeating-linear-gradient(115deg, color-mix(in srgb, var(--vg-candy-1) 26%, transparent) 0 16px, transparent 16px 32px);
+  --vg-head-bg: var(--vg-surface-2);
+  --vg-head-fg-2: var(--vg-fg);
+  --vg-head-fg-3: var(--vg-fg-2);
+  --vg-head-pad: 15px;
+  --vg-head-rule: 4px solid var(--vg-line-strong);
+  --vg-mark-w: 0px;
+  --vg-mark-gap: 0px;
+  --vg-title-size: 27px;
+  --vg-title-align: center;
+  --vg-head-justify: center;
+  --vg-kv-weight: 700;
+  --vg-kv-pad: 2px;
+  --vg-foot-rule: 0 solid transparent;
+  --vg-actions-justify: center;
+  --vg-action-flex: 1 1 40%;
 }
 
 /* Dark: the grape is the page and the candy glows */

@@ -92,6 +92,13 @@
    "doc": "What will happen and that it can't be undone: \"14 orders and 3 open refund requests go with it.\""
   },
   {
+   "name": "reversible",
+   "attr": "reversible",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "The action can be taken back: leaves out \"This can't be undone\""
+  },
+  {
    "name": "confirmLabel",
    "attr": "confirm-label",
    "type": "String",
@@ -196,7 +203,9 @@
   ]
  },
  "usedBy": [
-  "vg-agent-fill"
+  "vg-agent-fill",
+  "vg-danger-button",
+  "vg-dialog"
  ],
  "usedIn": [
   {

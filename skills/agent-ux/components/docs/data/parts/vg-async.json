@@ -226,6 +226,6 @@
   "vg-state-switcher"
  ],
  "usedIn": [],
- "prev": "vg-waveform",
+ "prev": "vg-verdict",
  "next": "vg-banner"
 }

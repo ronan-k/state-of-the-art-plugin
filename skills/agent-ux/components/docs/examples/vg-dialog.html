@@ -1,0 +1,53 @@
+<vg-example id="overview" title="Share with someone" note="A window for work that needs the page to wait. The title is read first, Tab stays inside, Escape leaves." card>
+  <button type="button" class="ex-btn" id="dg-open">Share the results</button>
+  <vg-dialog id="dg" heading="Share the results" lead="Annecy half marathon, 1 204 runners." open>
+    <p><label><input type="radio" name="dg-who" checked> Only me</label></p>
+    <p><label><input type="radio" name="dg-who"> The race committee</label></p>
+    <p><label><input type="radio" name="dg-who"> Anyone with the link</label></p>
+    <button slot="footer" type="button" class="ex-btn" id="dg-ok">Copy the link</button>
+    <button slot="footer" type="button" class="ex-btn" id="dg-no">Not now</button>
+  </vg-dialog>
+  <script type="module">
+    const dialog = document.getElementById('dg');
+    document.getElementById('dg-open').addEventListener('click', () => dialog.show());
+    for (const id of ['dg-ok', 'dg-no']) document.getElementById(id).addEventListener('click', () => dialog.close());
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long content" note="The title and the buttons stay; only the middle scrolls.">
+  <button type="button" class="ex-btn" id="lg-open">Read the care guide</button>
+  <vg-dialog id="lg" size="large" heading="Caring for vegetable-tanned leather, season after season">
+    <div id="lg-text" class="ex-stack"></div>
+    <button slot="footer" type="button" class="ex-btn" id="lg-ok">I have read it</button>
+  </vg-dialog>
+  <script type="module">
+    const dialog = document.getElementById('lg');
+    document.getElementById('lg-text').innerHTML = [
+      'Leather darkens with light and hands. This is not wear, it is the leather settling.',
+      'Wipe it with a dry cloth after rain, then let it dry away from any heater. Heat takes the oils out faster than water does.',
+      'Twice a year, a thin coat of neutral cream. Less than you think: what shines has too much.',
+      'Stuff a bag with paper when it rests. It keeps the shape it was given on the bench.',
+      'A scratch can be closed with the back of a spoon, warm, in small circles.',
+      'When a stitch lets go, stop using the bag and write to us. One stitch is an hour; ten are a week.',
+    ].flatMap((t) => [t, t.replace(/^\w+/, (w) => `Again: ${w.toLowerCase()}`)]).map((t) => `<p>${t}</p>`).join('');
+    document.getElementById('lg-open').addEventListener('click', () => dialog.show());
+    document.getElementById('lg-ok').addEventListener('click', () => dialog.close());
+  </script>
+</vg-example>
+
+<vg-example id="form" title="One field, right away" note="Mark a field with autofocus and typing starts there. sticky keeps a stray click from losing it.">
+  <button type="button" class="ex-btn" id="fm-open">Rename the server</button>
+  <vg-dialog id="fm" size="small" heading="Rename the server" sticky>
+    <p><label>Name<br><input class="ex-btn" id="fm-name" value="par-3-metal-07" autofocus></label></p>
+    <button slot="footer" type="button" class="ex-btn" id="fm-ok">Rename</button>
+  </vg-dialog>
+  <p class="ex-ev" id="fm-ev" data-nocode>Nothing renamed yet.</p>
+  <script type="module">
+    const dialog = document.getElementById('fm');
+    document.getElementById('fm-open').addEventListener('click', () => dialog.show());
+    document.getElementById('fm-ok').addEventListener('click', () => {
+      document.getElementById('fm-ev').textContent = `Renamed to ${document.getElementById('fm-name').value}`;
+      dialog.close();
+    });
+  </script>
+</vg-example>

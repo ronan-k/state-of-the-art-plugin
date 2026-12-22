@@ -1,0 +1,218 @@
+{
+ "tag": "vg-file-field",
+ "name": "File field",
+ "d": "Drop files, watch each one arrive, see why one is refused",
+ "lib": "inputs",
+ "code": "IN·05",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Drop, watch, done",
+   "note": "Each file keeps its line: a preview, how far it has got, a way to stop it. The host uploads, the part shows.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <vg-file-field id=\"ff\" label=\"Photos of the parcel\" name=\"photos\" accept=\"image/*,.pdf\" max-size=\"8000000\" multiple></vg-file-field>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"ff-add\">Add a photo</button>\n  <button type=\"button\" id=\"ff-reset\">Start again</button>\n  <p class=\"ex-ev\" id=\"ff-ev\">Drop a file on the tray, or add one here.</p>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('ff');\n  const ev = document.getElementById('ff-ev');\n  // A drawn stand-in for a photo: a box with a dent.\n  const photo = `data:image/svg+xml,${encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><rect width=\"36\" height=\"36\" fill=\"#c9a273\"/><path d=\"M0 24h36v12H0z\" fill=\"#8a6a45\"/><path d=\"M8 12l10-4 10 4v12l-10 4-10-4z\" fill=\"#e3c08f\"/><path d=\"M8 12l10 4 10-4M18 16v12\" stroke=\"#8a6a45\" fill=\"none\"/></svg>')}`;\n  const start = () => {\n    field.files = [\n      { id: 'a', name: 'dented-corner.jpg', size: 2_400_000, type: 'image/jpeg', url: photo, status: 'done' },\n      { id: 'b', name: 'delivery-slip.pdf', size: 640_000, type: 'application/pdf', status: 'uploading', progress: 0.62 },\n    ];\n  };\n  start();\n  const timers = new Map();\n  const upload = (id) => {\n    let p = 0;\n    timers.set(id, setInterval(() => {\n      p += 0.09 + Math.random() * 0.12;\n      if (p >= 1) { clearInterval(timers.get(id)); field.setFile(id, { status: 'done', progress: 1 }); } else field.setFile(id, { status: 'uploading', progress: p });\n    }, 260));\n  };\n  field.addEventListener('vg-files-add', (e) => {\n    ev.textContent = `vg-files-add: ${e.detail.files.map((f) => f.file.name).join(', ')}`;\n    e.detail.files.forEach((f) => upload(f.id));\n  });\n  field.addEventListener('vg-file-remove', (e) => { clearInterval(timers.get(e.detail.id)); ev.textContent = 'vg-file-remove'; });\n  document.getElementById('ff-add').addEventListener('click', () => {\n    const data = new DataTransfer();\n    data.items.add(new File([new Uint8Array(1_900_000)], 'broken-spout.heic', { type: 'image/heic' }));\n    const r = field.getBoundingClientRect();\n    field.dispatchEvent(new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + 60 }));\n  });\n  document.getElementById('ff-reset').addEventListener('click', start);\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <vg-file-field id=\"ff\" label=\"Photos of the parcel\" name=\"photos\" accept=\"image/*,.pdf\" max-size=\"8000000\" multiple></vg-file-field>\n</div>\n<button type=\"button\" id=\"ff-add\">Add a photo</button>\n<button type=\"button\" id=\"ff-reset\">Start again</button>\n<p id=\"ff-ev\">Drop a file on the tray, or add one here.</p>\n<script type=\"module\">\n  const field = document.getElementById('ff');\n  const ev = document.getElementById('ff-ev');\n  // A drawn stand-in for a photo: a box with a dent.\n  const photo = `data:image/svg+xml,${encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><rect width=\"36\" height=\"36\" fill=\"#c9a273\"/><path d=\"M0 24h36v12H0z\" fill=\"#8a6a45\"/><path d=\"M8 12l10-4 10 4v12l-10 4-10-4z\" fill=\"#e3c08f\"/><path d=\"M8 12l10 4 10-4M18 16v12\" stroke=\"#8a6a45\" fill=\"none\"/></svg>')}`;\n  const start = () => {\n    field.files = [\n      { id: 'a', name: 'dented-corner.jpg', size: 2_400_000, type: 'image/jpeg', url: photo, status: 'done' },\n      { id: 'b', name: 'delivery-slip.pdf', size: 640_000, type: 'application/pdf', status: 'uploading', progress: 0.62 },\n    ];\n  };\n  start();\n  const timers = new Map();\n  const upload = (id) => {\n    let p = 0;\n    timers.set(id, setInterval(() => {\n      p += 0.09 + Math.random() * 0.12;\n      if (p >= 1) { clearInterval(timers.get(id)); field.setFile(id, { status: 'done', progress: 1 }); } else field.setFile(id, { status: 'uploading', progress: p });\n    }, 260));\n  };\n  field.addEventListener('vg-files-add', (e) => {\n    ev.textContent = `vg-files-add: ${e.detail.files.map((f) => f.file.name).join(', ')}`;\n    e.detail.files.forEach((f) => upload(f.id));\n  });\n  field.addEventListener('vg-file-remove', (e) => { clearInterval(timers.get(e.detail.id)); ev.textContent = 'vg-file-remove'; });\n  document.getElementById('ff-add').addEventListener('click', () => {\n    const data = new DataTransfer();\n    data.items.add(new File([new Uint8Array(1_900_000)], 'broken-spout.heic', { type: 'image/heic' }));\n    const r = field.getBoundingClientRect();\n    field.dispatchEvent(new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + 60 }));\n  });\n  document.getElementById('ff-reset').addEventListener('click', start);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Refused and interrupted",
+   "note": "A file that cannot be taken says why. One that stopped on the way can be tried again.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <vg-file-field id=\"ff-bad\" label=\"Proof of purchase\" name=\"proof\" accept=\"image/*,.pdf\" max-size=\"8000000\" multiple></vg-file-field>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('ff-bad');\n  field.files = [\n    { id: '1', name: 'holiday-film-uncut-final-version-2.mov', size: 412_000_000, status: 'failed', refused: true, error: 'Not accepted here. Choose an image or a PDF' },\n    { id: '2', name: 'receipt.pdf', size: 310_000, type: 'application/pdf', status: 'failed', error: 'The connection dropped' },\n  ];\n  field.addEventListener('vg-file-retry', (e) => {\n    field.setFile(e.detail.id, { status: 'uploading', progress: 0.1 });\n    setTimeout(() => field.setFile(e.detail.id, { progress: 0.7 }), 500);\n    setTimeout(() => field.setFile(e.detail.id, { status: 'done', progress: 1 }), 1100);\n  });\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <vg-file-field id=\"ff-bad\" label=\"Proof of purchase\" name=\"proof\" accept=\"image/*,.pdf\" max-size=\"8000000\" multiple></vg-file-field>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('ff-bad');\n  field.files = [\n    { id: '1', name: 'holiday-film-uncut-final-version-2.mov', size: 412_000_000, status: 'failed', refused: true, error: 'Not accepted here. Choose an image or a PDF' },\n    { id: '2', name: 'receipt.pdf', size: 310_000, type: 'application/pdf', status: 'failed', error: 'The connection dropped' },\n  ];\n  field.addEventListener('vg-file-retry', (e) => {\n    field.setFile(e.detail.id, { status: 'uploading', progress: 0.1 });\n    setTimeout(() => field.setFile(e.detail.id, { progress: 0.7 }), 500);\n    setTimeout(() => field.setFile(e.detail.id, { status: 'done', progress: 1 }), 1100);\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "One file, nothing yet",
+   "note": "Without `multiple`, a second file takes the place of the first.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <vg-file-field label=\"Import recipes\" hint=\"An export from another app\" button=\"Choose the export\" accept=\".json,.csv\" optional></vg-file-field>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <vg-file-field label=\"Import recipes\" hint=\"An export from another app\" button=\"Choose the export\" accept=\".json,.csv\" optional></vg-file-field>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 520,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "file upload drop dropzone drag photo image pdf progress preview attach retry",
+ "registry": "agent-ux-file-field",
+ "file": "inputs/file-field.js",
+ "module": "inputs/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the files are: \"Photo of the parcel\""
+  },
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": true,
+   "doc": "Key in events and in a surrounding form"
+  },
+  {
+   "name": "files",
+   "attr": "files",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, name, size, type?, url?, status: 'ready'|'uploading'|'done'|'failed', progress?, error? }]"
+  },
+  {
+   "name": "accept",
+   "attr": "accept",
+   "type": "String",
+   "reflect": false,
+   "doc": "Kinds accepted, as the browser reads them: \"image/*,.pdf\""
+  },
+  {
+   "name": "maxSize",
+   "attr": "max-size",
+   "type": "Number",
+   "reflect": false,
+   "doc": "Largest file in bytes (0: no limit)"
+  },
+  {
+   "name": "multiple",
+   "attr": "multiple",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Several files may be added"
+  },
+  {
+   "name": "button",
+   "attr": "button",
+   "type": "String",
+   "reflect": false,
+   "doc": "Text of the button. Empty: \"Choose a file\", in the language of the page."
+  },
+  {
+   "name": "hint",
+   "attr": "hint",
+   "type": "String",
+   "reflect": false,
+   "doc": "One line of help above the tray"
+  },
+  {
+   "name": "error",
+   "attr": "error",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is wrong, in words"
+  },
+  {
+   "name": "optional",
+   "attr": "optional",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Say \"(optional)\" after the label"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Seen, not changed"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ optional?: string, chooseFile?: string, atMost?: string, anyFile?: string, letGo?: string, dropOne?: string, dropMany?: string, files?: string, partOf?: string, added?: string, failed?: string, tryAgain?: string, stop?: string, remove?: string, fileAdded?: string, addedAll?: string, removedAll?: string, notAccepted?: string, tooLarge?: string, image?: string, video?: string, audio?: string, pdf?: string, kindOf?: string, or?: string, units?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-files-add",
+   "cancelable": true
+  },
+  {
+   "name": "vg-file-retry",
+   "cancelable": false
+  },
+  {
+   "name": "vg-file-remove",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "inputs/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Drop, or choose. The field shows; the host sends. On <code>vg-files-add</code> take the files, then report with <code>setFile</code>. A refused file says why.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>What the files are: &quot;Photo of the parcel&quot;</td></tr><tr><td><code>name</code></td><td>string</td><td></td><td>Key in events and in a surrounding form</td></tr><tr><td><code>files</code></td><td>array</td><td></td><td>[{ id, name, size, type?, url?, status: 'ready'|'uploading'|'done'|'failed', progress?, error? }]</td></tr><tr><td><code>accept</code></td><td>string</td><td></td><td>Kinds accepted, as the browser reads them: &quot;image/*,.pdf&quot;</td></tr><tr><td><code>maxSize</code> (<code>max-size</code>)</td><td>number</td><td></td><td>Largest file in bytes (0: no limit)</td></tr><tr><td><code>multiple</code></td><td>boolean</td><td></td><td>Several files may be added</td></tr><tr><td><code>button</code></td><td>string</td><td></td><td>Text of the button. Empty: &quot;Choose a file&quot;, in the language of the page.</td></tr><tr><td><code>hint</code></td><td>string</td><td></td><td>One line of help above the tray</td></tr><tr><td><code>error</code></td><td>string</td><td></td><td>What is wrong, in words</td></tr><tr><td><code>optional</code></td><td>boolean</td><td></td><td>Say &quot;(optional)&quot; after the label</td></tr><tr><td><code>disabled</code></td><td>boolean</td><td></td><td>Seen, not changed</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ optional?: string, chooseFile?: string, atMost?: string, anyFile?: string, letGo?: string, dropOne?: string, dropMany?: string, files?: string, partOf?: string, added?: string, failed?: string, tryAgain?: string, stop?: string, remove?: string, fileAdded?: string, addedAll?: string, removedAll?: string, notAccepted?: string, tooLarge?: string, image?: string, video?: string, audio?: string, pdf?: string, kindOf?: string, or?: string, units?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-files-add</code></td><td><code>{ name, files }</code></td><td>Accepted files, each as <code>{ id, file }</code>. Cancelable.</td></tr><tr><td><code>vg-file-retry</code></td><td><code>{ name, id }</code></td><td>Try again, on a file that failed</td></tr><tr><td><code>vg-file-remove</code></td><td><code>{ name, id }</code></td><td>A file is taken away, or stopped. Cancelable.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Enter / Space</td><td>On the button: opens the file chooser</td></tr><tr><td>Tab</td><td>Goes through the button and the × of each file</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>setFile(id, patch)</code></td><td>Moves one file on, for example with <code>{ status: &quot;uploading&quot;, progress: 0.4 }</code></td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "inputs/_field.js",
+  "inputs/_icons.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "inputs/file-field.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-file-field",
+  "url": "https://agent-ux.example/registry/r/agent-ux-file-field.json",
+  "wrapper": "registry/react/file-field.tsx",
+  "target": "components/agent-ux/file-field.tsx",
+  "component": "VgFileField",
+  "handlers": [
+   "onAdd",
+   "onRetry",
+   "onRemove"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-date-field",
+ "next": "vg-search-field"
+}

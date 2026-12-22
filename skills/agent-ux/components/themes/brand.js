@@ -27,6 +27,7 @@ export const STORAGE_KEY = 'vg-brand';
  *   motion       { personality, durations: [ms, ms, ms], easing, springs?, overshoot, press, stagger, enter, why }
  *   logoSvg      a one-colour mark (currentColor), drawn on a 24 grid, legible at 16 px
  *   swatches     [page, accent] in the mode the brand is known by, for the two-swatch chip of the switcher
+ *   mode         'dark' when the brand is known by its dark mode: previews that have no theme of their own open in it
  *   desk         sample case used by themes/board.html so each brand shows its own kind of refund
  */
 export const brands = [
@@ -138,6 +139,7 @@ export const brands = [
       'fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="square" stroke-linejoin="miter"',
     ),
     swatches: ['#0a0f0a', '#39ff14'],
+    mode: 'dark',
     desk: {
       desk: 'billing-ops', caseId: 'case/9912', title: 'credit request: 37 h downtime on fra-2', customer: 'camille@durand.dev',
       item: 'node bm-xl-17, fra-2', amount: 84, currency: 'EUR', order: 'invoice INV-7740',
@@ -254,6 +256,35 @@ export const brands = [
       desk: 'Disruption desk', caseId: 'PNR K7Q2XA', title: 'Flight AT 482 to Lisbon was cancelled', customer: 'Camille Durand',
       item: 'AT 482, Paris CDG to Lisbon', amount: 129, currency: 'EUR', order: 'booking K7Q2XA',
       lede: 'The crew timed out after a two-hour ground stop and the flight was scrubbed. The agent has checked the fare rules and wants to refund the ticket in full.',
+    },
+  },
+  {
+    id: 'lapcount',
+    name: 'Lapcount',
+    tagline: 'Lapcount times amateur races to the hundredth; when a chip misses the line, the agent finds the lost lap on the recording and puts the runner back in the results.',
+    personality: 'Timing lab',
+    axis: 'Structure. A graphite window with a timeline in it: a ruler of ticks, a time grid behind the content, a coloured lane for each kind of action, figures ruled like a table. A playhead sweeps everything in at one speed.',
+    fonts: { display: 'Helvetica Neue', body: 'Lucida Grande', mono: 'Monaco' },
+    motion: {
+      personality: 'Playhead',
+      durations: [80, 210, 360],
+      easing: 'cubic-bezier(0.25, 0.25, 0.6, 1)',
+      overshoot: 'None',
+      press: 'No movement: the key darkens and sinks into the toolbar',
+      stagger: '36 ms, capped at 288 ms',
+      enter: '12 px',
+      why: 'On a recording, time runs at one speed. A playhead that eased or bounced would be lying about when things happened, so everything is swept in evenly and stops dead on a tick.',
+    },
+    logoSvg: svg(
+      '<path d="M3 17.500h18M3 21v-3.500M7.500 19.500v-2M12 21v-3.500M16.500 19.500v-2M21 21v-3.500"/><path d="M3 13h2.600l1.900-6.500 3 9 2.600-12 2.200 9.500H21"/>',
+      'fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"',
+    ),
+    swatches: ['#222327', '#57a8ff'],
+    mode: 'dark',
+    desk: {
+      desk: 'Results desk', caseId: 'Claim 9912', title: 'Lap 7 is missing from bib 218', customer: 'Camille Durand',
+      item: '10 km entry, wave B', amount: 32, currency: 'EUR', order: 'entry #7718',
+      lede: 'The mat at 7 km recorded a pass with no chip number. The agent matched it to the split times and wants to restore the lap and refund the late-correction fee.',
     },
   },
 ];

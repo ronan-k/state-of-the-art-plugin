@@ -114,6 +114,38 @@
   --vg-warn-soft: #fff0b8;
   --vg-fail: #b3141f;
   --vg-fail-soft: #ffe0e1;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-arc: 0.36;
+  --vg-act-dot-size: 26px;
+  --vg-act-halo: 0px;
+  --vg-act-dot-shape: polygon(100% 50%, 88% 43%, 62% 41%, 38% 4%, 27% 4%, 38% 41%, 18% 41%, 8% 27%, 0% 27%, 5% 50%, 0% 73%, 8% 73%, 18% 59%, 38% 59%, 27% 96%, 38% 96%, 62% 59%, 88% 57%);
+  --vg-act-turn: path;
+  --vg-act-trail: dash;
+
+  /* Anatomy: a boarding pass. Solid navy strip, fields in columns with the label above, a tear line with two notches */
+  --vg-page-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--vg-line) 45%, transparent) 0 1px, transparent 1px 14px);
+  --vg-frame-border: 0 solid transparent;
+  --vg-frame-radius: 12px;
+  --vg-frame-shadow: 0 14px 34px -14px rgb(6 22 51 / 0.5), 0 0 0 1px var(--vg-line);
+  --vg-head-bg: #0b2452;
+  --vg-head-fg-1: #ffffff;
+  --vg-head-fg-2: #ffffff;
+  --vg-head-fg-3: #ffffff;
+  --vg-head-surface: transparent;
+  --vg-head-surface-2: color-mix(in srgb, #ffffff 18%, transparent);
+  --vg-head-ink: #ffffff;
+  --vg-head-pad: 13px;
+  --vg-head-rule: 4px solid #ffd400;
+  --vg-mark-w: 0px;
+  --vg-mark-gap: 0px;
+  --vg-title-size: 32px;
+  --vg-rows-cols: repeat(auto-fit, minmax(118px, 1fr));
+  --vg-kv-span: auto;
+  --vg-kv-cols: 1fr;
+  --vg-kv-weight: 700;
+  --vg-foot-bg: radial-gradient(circle at 0 0, var(--vg-bg) 0 9px, transparent 9.6px), radial-gradient(circle at 100% 0, var(--vg-bg) 0 9px, transparent 9.6px);
+  --vg-foot-rule: 2px dashed var(--vg-line-strong);
 }
 
 /* Dark: night flight, yellow runway paint */

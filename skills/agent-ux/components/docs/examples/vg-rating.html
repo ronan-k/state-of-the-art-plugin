@@ -1,0 +1,15 @@
+<vg-example id="overview" title="Out of five" note="The chosen step is solid and the way up to it is tinted, one step after the other." card>
+  <vg-rating id="rt" value="4" label="How was the fitting?" low="Poor" high="Excellent"></vg-rating>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="rt-ev">Choose a step to see the event.</p></div>
+  <script type="module" data-nocode>
+    document.getElementById('rt').addEventListener('vg-rating-change', (e) => { document.getElementById('rt-ev').textContent = `vg-rating-change ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing chosen" note="No step is preselected: silence is not a three.">
+  <vg-rating label="How hard was the climb?" low="Easy" high="Very hard"></vg-rating>
+</vg-example>
+
+<vg-example id="readonly" title="An answer, shown" note="Read only: no hover, no press.">
+  <vg-rating readonly value="5" label="Hugo’s rating"></vg-rating>
+</vg-example>

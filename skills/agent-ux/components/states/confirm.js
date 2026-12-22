@@ -17,6 +17,8 @@ export class VgConfirm extends VgElement {
     heading: String,
     /** What will happen and that it can't be undone: "14 orders and 3 open refund requests go with it." */
     consequence: String,
+    /** The action can be taken back: leaves out "This can't be undone" */
+    reversible: Boolean,
     /** The verb and object on the button: "Delete record". Never "OK" or "Yes". */
     confirmLabel: { type: String, default: 'Delete' },
     /** The safe way out */
@@ -99,7 +101,7 @@ export class VgConfirm extends VgElement {
       <p class="h" id="h">${this.heading}</p>
       <p class="c" id="c">${this.consequence}</p>
       <slot></slot>
-      <p class="never">${icon('alert', 14)} This can’t be undone.</p>
+      ${this.reversible ? '' : html`<p class="never">${icon('alert', 14)} This can’t be undone.</p>`}
       ${this.typed
         ? html`<div class="type">
             <label for="t">Type <b>${this.typed}</b> to confirm</label>

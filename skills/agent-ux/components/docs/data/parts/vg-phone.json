@@ -64,7 +64,7 @@
    "type": "String",
    "default": "'base'",
    "reflect": false,
-   "doc": "Brand id from themes/brand.js: base | bonk | fern | orvelle | overprint | segfault | wobble | atlas",
+   "doc": "Brand id from themes/brand.js: base | bonk | fern | orvelle | overprint | segfault | wobble | atlas | lapcount",
    "values": [
     "base",
     "bonk",
@@ -73,7 +73,8 @@
     "fern",
     "overprint",
     "wobble",
-    "atlas"
+    "atlas",
+    "lapcount"
    ]
   },
   {

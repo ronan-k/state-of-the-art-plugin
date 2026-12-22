@@ -1,0 +1,22 @@
+<vg-example id="overview" title="Where it stands" note="Move on: the colour leaves one chevron by its point and enters the next. On a phone only the step it is at keeps its words." width="640" card>
+  <vg-chevron-steps id="cs" label="Your bag" current="stitch" pickable></vg-chevron-steps>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="cs-back">Back</button>
+    <button type="button" id="cs-next">Move on</button>
+  </div>
+  <script type="module">
+    const el = document.getElementById('cs');
+    el.steps = [{ id: 'cut', label: 'Cut' }, { id: 'stitch', label: 'Stitched' }, { id: 'wax', label: 'Waxed' }, { id: 'sent', label: 'Sent' }];
+    const ids = [...el.steps.map((s) => s.id), 'done'];
+    const move = (d) => { el.current = ids[Math.min(ids.length - 1, Math.max(0, ids.indexOf(el.current) + d))]; };
+    document.getElementById('cs-back').addEventListener('click', () => move(-1));
+    document.getElementById('cs-next').addEventListener('click', () => move(1));
+  </script>
+</vg-example>
+
+<vg-example id="phone" title="At 320 px, and all done" note="The steps behind keep their check, those to come their number." width="320">
+  <div class="ex-stack-lg">
+    <vg-chevron-steps label="Recipe card" current="1" steps='["Draft","Read by someone else","Published"]'></vg-chevron-steps>
+    <vg-chevron-steps label="Parcel" current="done" steps='["Packed","On its way","Delivered"]'></vg-chevron-steps>
+  </div>
+</vg-example>

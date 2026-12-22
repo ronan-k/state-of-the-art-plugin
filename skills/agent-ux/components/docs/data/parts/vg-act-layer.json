@@ -1,0 +1,169 @@
+{
+ "tag": "vg-act-layer",
+ "name": "Act on the page",
+ "d": "Your words fly to what they change, on any page, and can be taken back",
+ "lib": "act",
+ "code": "AC·01",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A letter fills the booking",
+   "note": "Ordinary page, ordinary text: four phrases of the message are found, and each one flies to the line it changes. The page only calls act() with a piece of text and a target.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<style>\n  .lt { margin: 0; padding: var(--vg-s-5) var(--vg-s-6); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); font-size: var(--vg-text-lg); line-height: 1.6; }\n  .lt cite { display: block; margin-bottom: var(--vg-s-2); font: 600 var(--vg-text-sm) / 1.4 var(--vg-font-sans); color: var(--vg-fg-2); }\n  .bk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vg-s-4); margin: var(--vg-s-5) 0 0; padding: var(--vg-s-5); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .bk div { padding: var(--vg-s-3) var(--vg-s-5); border-radius: var(--vg-radius-sm); background: var(--vg-surface-2); }\n  .bk dt { font-size: var(--vg-text-xs); color: var(--vg-fg-2); }\n  .bk dd { margin: 0; font-size: var(--vg-text-lg); font-weight: 600; }\n</style>\n<blockquote class=\"lt\" id=\"lt\"><cite>Nora, 09:12</cite>Hi, can we move the tasting to Thursday 15 at 16:30? We will be nine in the end, and Paul is allergic to walnuts.</blockquote>\n<dl class=\"bk\">\n  <div><dt>Day</dt><dd id=\"bk-day\">Tuesday 13</dd></div><div><dt>Time</dt><dd id=\"bk-time\">11:00</dd></div>\n  <div><dt>Guests</dt><dd id=\"bk-n\">6</dd></div><div><dt>Allergies</dt><dd id=\"bk-al\">None</dd></div>\n</dl>\n<div class=\"ex-bar\">\n  <button type=\"button\" id=\"lt-go\">Update the booking</button>\n  <button type=\"button\" id=\"lt-back\" disabled>Take it back</button>\n</div>\n<script type=\"module\">\n  import { act } from '../act/index.js';\n\n  // A phrase inside plain text, as a Range.\n  const phrase = (words) => {\n    const text = document.getElementById('lt').lastChild;\n    const at = text.data.indexOf(words);\n    const r = document.createRange();\n    r.setStart(text, at);\n    r.setEnd(text, at + words.length);\n    return r;\n  };\n  const change = (id, words, to, label) => {\n    const dd = document.getElementById(id);\n    const was = dd.textContent;\n    return { source: phrase(words), target: dd.parentElement, label, apply: () => { dd.textContent = to; }, undo: () => { dd.textContent = was; } };\n  };\n  const go = document.getElementById('lt-go');\n  const back = document.getElementById('lt-back');\n  let run;\n  go.onclick = async () => {\n    go.disabled = true;\n    run = act(null, [\n      change('bk-day', 'Thursday 15', 'Thursday 15', 'Thursday 15'),\n      change('bk-time', '16:30', '16:30', 'at 16:30'),\n      change('bk-n', 'nine', '9', 'nine guests'),\n      change('bk-al', 'allergic to walnuts', 'Walnuts', 'walnut allergy'),\n    ], { unsay: 'The booking is as it was.' });\n    back.disabled = false;\n    await run.finished;\n  };\n  back.onclick = async () => {\n    back.disabled = true;\n    await run.takeBack();\n    go.disabled = false;\n  };\n</script>\n<script type=\"module\" data-nocode>\n  const wait = (ms) => new Promise((r) => setTimeout(r, ms));\n  const [go, back] = ['lt-go', 'lt-back'].map((id) => document.getElementById(id));\n  await wait(700);\n  go.click();\n  while (document.documentElement.classList.contains('fr-fit-card')) { await wait(4200); back.click(); await wait(2600); go.click(); }\n</script>",
+   "code": "<style>\n  .lt { margin: 0; padding: var(--vg-s-5) var(--vg-s-6); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); font-size: var(--vg-text-lg); line-height: 1.6; }\n  .lt cite { display: block; margin-bottom: var(--vg-s-2); font: 600 var(--vg-text-sm) / 1.4 var(--vg-font-sans); color: var(--vg-fg-2); }\n  .bk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vg-s-4); margin: var(--vg-s-5) 0 0; padding: var(--vg-s-5); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .bk div { padding: var(--vg-s-3) var(--vg-s-5); border-radius: var(--vg-radius-sm); background: var(--vg-surface-2); }\n  .bk dt { font-size: var(--vg-text-xs); color: var(--vg-fg-2); }\n  .bk dd { margin: 0; font-size: var(--vg-text-lg); font-weight: 600; }\n</style>\n<blockquote class=\"lt\" id=\"lt\"><cite>Nora, 09:12</cite>Hi, can we move the tasting to Thursday 15 at 16:30? We will be nine in the end, and Paul is allergic to walnuts.</blockquote>\n<dl class=\"bk\">\n  <div><dt>Day</dt><dd id=\"bk-day\">Tuesday 13</dd></div><div><dt>Time</dt><dd id=\"bk-time\">11:00</dd></div>\n  <div><dt>Guests</dt><dd id=\"bk-n\">6</dd></div><div><dt>Allergies</dt><dd id=\"bk-al\">None</dd></div>\n</dl>\n<div class=\"ex-bar\">\n  <button type=\"button\" id=\"lt-go\">Update the booking</button>\n  <button type=\"button\" id=\"lt-back\" disabled>Take it back</button>\n</div>\n<script type=\"module\">\n  import { act } from '../act/index.js';\n\n  // A phrase inside plain text, as a Range.\n  const phrase = (words) => {\n    const text = document.getElementById('lt').lastChild;\n    const at = text.data.indexOf(words);\n    const r = document.createRange();\n    r.setStart(text, at);\n    r.setEnd(text, at + words.length);\n    return r;\n  };\n  const change = (id, words, to, label) => {\n    const dd = document.getElementById(id);\n    const was = dd.textContent;\n    return { source: phrase(words), target: dd.parentElement, label, apply: () => { dd.textContent = to; }, undo: () => { dd.textContent = was; } };\n  };\n  const go = document.getElementById('lt-go');\n  const back = document.getElementById('lt-back');\n  let run;\n  go.onclick = async () => {\n    go.disabled = true;\n    run = act(null, [\n      change('bk-day', 'Thursday 15', 'Thursday 15', 'Thursday 15'),\n      change('bk-time', '16:30', '16:30', 'at 16:30'),\n      change('bk-n', 'nine', '9', 'nine guests'),\n      change('bk-al', 'allergic to walnuts', 'Walnuts', 'walnut allergy'),\n    ], { unsay: 'The booking is as it was.' });\n    back.disabled = false;\n    await run.finished;\n  };\n  back.onclick = async () => {\n    back.disabled = true;\n    await run.takeBack();\n    go.disabled = false;\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "below",
+   "title": "A target out of sight",
+   "note": "The words light up, the list travels to the line, then the dot arrives. Scroll with the wheel while it moves: your hand wins, and the dot still finds its line.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<style>\n  .sh { height: 230px; margin: var(--vg-s-5) 0 0; padding: 0; overflow: auto; list-style: none; background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .sh li { display: flex; justify-content: space-between; gap: var(--vg-s-5); padding: var(--vg-s-4) var(--vg-s-6); border-bottom: var(--vg-border); }\n  .sh b { font-weight: 600; }\n</style>\n<p>“Take <b id=\"be-w\">two jars of honey</b> instead of one.”</p>\n<ul class=\"sh\" id=\"be\" tabindex=\"0\" aria-label=\"Shopping list\"></ul>\n<div class=\"ex-bar\"><button type=\"button\" id=\"be-go\">Do it</button><button type=\"button\" id=\"be-back\">Take it back</button></div>\n<script type=\"module\">\n  import { act } from '../act/index.js';\n  const list = document.getElementById('be');\n  list.innerHTML = ['Milk', 'Eggs', 'Flour', 'Butter', 'Lemons', 'Basil', 'Rice', 'Olives', 'Tomatoes', 'Coffee', 'Honey', 'Oats', 'Yoghurt', 'Apples'].map((n) => `<li>${n} <b>1</b></li>`).join('');\n  const honey = list.children[10];\n  const set = (n) => { honey.querySelector('b').textContent = n; };\n  let run;\n  document.getElementById('be-go').onclick = () => { list.scrollTop = 0; set(1); run = act(document.getElementById('be-w'), { target: honey, label: 'Two jars of honey', apply: () => set(2), undo: () => set(1) }); };\n  document.getElementById('be-back').onclick = () => run?.takeBack();\n  setTimeout(() => document.getElementById('be-go').click(), 600);\n</script>",
+   "code": "<style>\n  .sh { height: 230px; margin: var(--vg-s-5) 0 0; padding: 0; overflow: auto; list-style: none; background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .sh li { display: flex; justify-content: space-between; gap: var(--vg-s-5); padding: var(--vg-s-4) var(--vg-s-6); border-bottom: var(--vg-border); }\n  .sh b { font-weight: 600; }\n</style>\n<p>“Take <b id=\"be-w\">two jars of honey</b> instead of one.”</p>\n<ul class=\"sh\" id=\"be\" tabindex=\"0\" aria-label=\"Shopping list\"></ul>\n<div class=\"ex-bar\"><button type=\"button\" id=\"be-go\">Do it</button><button type=\"button\" id=\"be-back\">Take it back</button></div>\n<script type=\"module\">\n  import { act } from '../act/index.js';\n  const list = document.getElementById('be');\n  list.innerHTML = ['Milk', 'Eggs', 'Flour', 'Butter', 'Lemons', 'Basil', 'Rice', 'Olives', 'Tomatoes', 'Coffee', 'Honey', 'Oats', 'Yoghurt', 'Apples'].map((n) => `<li>${n} <b>1</b></li>`).join('');\n  const honey = list.children[10];\n  const set = (n) => { honey.querySelector('b').textContent = n; };\n  let run;\n  document.getElementById('be-go').onclick = () => { list.scrollTop = 0; set(1); run = act(document.getElementById('be-w'), { target: honey, label: 'Two jars of honey', apply: () => set(2), undo: () => set(1) }); };\n  document.getElementById('be-back').onclick = () => run?.takeBack();\n  setTimeout(() => document.getElementById('be-go').click(), 600);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "many",
+   "title": "Many at once",
+   "note": "Three dots at most, whatever the number of targets. The others settle one after the other, so ten changes read as one wave and not as a swarm.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<style>\n  .gs { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--vg-s-4); margin: var(--vg-s-5) 0 0; padding: 0; list-style: none; }\n  .gs li { padding: var(--vg-s-4) var(--vg-s-5); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .gs small { display: block; color: var(--vg-fg-2); font-size: var(--vg-text-xs); }\n</style>\n<p>“Tell <b id=\"gs-w\">everyone</b> it starts at eight.”</p>\n<ul class=\"gs\" id=\"gs\"></ul>\n<div class=\"ex-bar\"><button type=\"button\" id=\"gs-go\">Do it</button><button type=\"button\" id=\"gs-stop\">Stop</button><button type=\"button\" id=\"gs-back\">Take it back</button></div>\n<script type=\"module\">\n  import { act } from '../act/index.js';\n  const list = document.getElementById('gs');\n  list.innerHTML = ['Ana', 'Bilal', 'Chloé', 'Dov', 'Elif', 'Farid', 'Gaëlle', 'Hugo', 'Inès', 'Jonas'].map((n) => `<li>${n}<small>19:00</small></li>`).join('');\n  let run;\n  const at = (t) => (li) => { li.querySelector('small').textContent = t; };\n  document.getElementById('gs-go').onclick = () => { run?.finish(); list.querySelectorAll('small').forEach((s) => { s.textContent = '19:00'; }); run = act(document.getElementById('gs-w'), list.children, { apply: at('20:00'), undo: at('19:00'), say: 'Ten people now have eight o’clock.' }); };\n  document.getElementById('gs-stop').onclick = () => run?.stop();\n  document.getElementById('gs-back').onclick = () => run?.takeBack();\n  setTimeout(() => document.getElementById('gs-go').click(), 600);\n</script>",
+   "code": "<style>\n  .gs { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--vg-s-4); margin: var(--vg-s-5) 0 0; padding: 0; list-style: none; }\n  .gs li { padding: var(--vg-s-4) var(--vg-s-5); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .gs small { display: block; color: var(--vg-fg-2); font-size: var(--vg-text-xs); }\n</style>\n<p>“Tell <b id=\"gs-w\">everyone</b> it starts at eight.”</p>\n<ul class=\"gs\" id=\"gs\"></ul>\n<div class=\"ex-bar\"><button type=\"button\" id=\"gs-go\">Do it</button><button type=\"button\" id=\"gs-stop\">Stop</button><button type=\"button\" id=\"gs-back\">Take it back</button></div>\n<script type=\"module\">\n  import { act } from '../act/index.js';\n  const list = document.getElementById('gs');\n  list.innerHTML = ['Ana', 'Bilal', 'Chloé', 'Dov', 'Elif', 'Farid', 'Gaëlle', 'Hugo', 'Inès', 'Jonas'].map((n) => `<li>${n}<small>19:00</small></li>`).join('');\n  let run;\n  const at = (t) => (li) => { li.querySelector('small').textContent = t; };\n  document.getElementById('gs-go').onclick = () => { run?.finish(); list.querySelectorAll('small').forEach((s) => { s.textContent = '19:00'; }); run = act(document.getElementById('gs-w'), list.children, { apply: at('20:00'), undo: at('19:00'), say: 'Ten people now have eight o’clock.' }); };\n  document.getElementById('gs-stop').onclick = () => run?.stop();\n  document.getElementById('gs-back').onclick = () => run?.takeBack();\n  setTimeout(() => document.getElementById('gs-go').click(), 600);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "One change did not go through",
+   "note": "apply() may return a promise. When it fails, that target gets a ring in the failure colour, keeps its old value, and the spoken summary says so.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<style>\n  .fa { display: grid; gap: var(--vg-s-4); margin: var(--vg-s-5) 0 0; padding: 0; list-style: none; }\n  .fa li { display: flex; justify-content: space-between; gap: var(--vg-s-5); padding: var(--vg-s-5) var(--vg-s-6); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .fa b { font-weight: 600; }\n</style>\n<p>“<b id=\"fa-w\">Close the shutters</b> upstairs.”</p>\n<ul class=\"fa\"><li id=\"fa-1\">Bedroom <b>Open</b></li><li id=\"fa-2\">Study <b>Open</b></li></ul>\n<div class=\"ex-bar\"><button type=\"button\" id=\"fa-go\">Do it</button></div>\n<script type=\"module\">\n  import { act } from '../act/index.js';\n  const say = (li, text) => { li.querySelector('b').textContent = text; };\n  document.getElementById('fa-go').onclick = () => {\n    const [bed, study] = ['fa-1', 'fa-2'].map((id) => document.getElementById(id));\n    say(bed, 'Open'); say(study, 'Open');\n    act(document.getElementById('fa-w'), [\n      { target: bed, label: 'Bedroom shutters closed', apply: () => say(bed, 'Closed'), undo: () => say(bed, 'Open') },\n      { target: study, label: 'Study shutters closed', apply: async (li) => { say(li, 'Closing'); await new Promise((r) => setTimeout(r, 500)); say(li, 'Open, motor not answering'); throw new Error('no answer'); } },\n    ]);\n  };\n  setTimeout(() => document.getElementById('fa-go').click(), 600);\n</script>",
+   "code": "<style>\n  .fa { display: grid; gap: var(--vg-s-4); margin: var(--vg-s-5) 0 0; padding: 0; list-style: none; }\n  .fa li { display: flex; justify-content: space-between; gap: var(--vg-s-5); padding: var(--vg-s-5) var(--vg-s-6); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .fa b { font-weight: 600; }\n</style>\n<p>“<b id=\"fa-w\">Close the shutters</b> upstairs.”</p>\n<ul class=\"fa\"><li id=\"fa-1\">Bedroom <b>Open</b></li><li id=\"fa-2\">Study <b>Open</b></li></ul>\n<div class=\"ex-bar\"><button type=\"button\" id=\"fa-go\">Do it</button></div>\n<script type=\"module\">\n  import { act } from '../act/index.js';\n  const say = (li, text) => { li.querySelector('b').textContent = text; };\n  document.getElementById('fa-go').onclick = () => {\n    const [bed, study] = ['fa-1', 'fa-2'].map((id) => document.getElementById(id));\n    say(bed, 'Open'); say(study, 'Open');\n    act(document.getElementById('fa-w'), [\n      { target: bed, label: 'Bedroom shutters closed', apply: () => say(bed, 'Closed'), undo: () => say(bed, 'Open') },\n      { target: study, label: 'Study shutters closed', apply: async (li) => { say(li, 'Closing'); await new Promise((r) => setTimeout(r, 500)); say(li, 'Open, motor not answering'); throw new Error('no answer'); } },\n    ]);\n  };\n  setTimeout(() => document.getElementById('fa-go').click(), 600);\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 560,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "action animation motion dot arc fly flying highlight halo ring agent voice screen page undo take back rewind target cursor pointer",
+ "registry": "agent-ux-act-layer",
+ "file": "act/act-layer.js",
+ "module": "act/index.js",
+ "props": [
+  {
+   "name": "mark",
+   "attr": "mark",
+   "type": "String",
+   "default": "'auto'",
+   "reflect": false,
+   "doc": "How the source is marked: auto (a halo around a word, a line under a sentence), halo, underline or none",
+   "values": [
+    "auto",
+    "halo",
+    "underline",
+    "none"
+   ]
+  },
+  {
+   "name": "hold",
+   "attr": "hold",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": false,
+   "doc": "Keep the rings around what changed until the layer is cleared, instead of letting them fade: for a tour or a film"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-act-start",
+   "cancelable": false
+  },
+  {
+   "name": "vg-act-land",
+   "cancelable": false
+  },
+  {
+   "name": "vg-act-wait",
+   "cancelable": false
+  },
+  {
+   "name": "vg-act-end",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "act/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>The sheet the gestures are drawn on. The first <code>act()</code> makes one; add your own to set its props or listen in one place.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>mark</code></td><td>String</td><td><code>auto</code></td><td>How the source is marked: <code>auto</code>, <code>halo</code>, <code>underline</code> or <code>none</code></td></tr><tr><td><code>hold</code></td><td>Boolean</td><td><code>false</code></td><td>Keep the rings until <code>clear()</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th></tr></thead><tbody><tr><td><code>vg-act-start</code></td><td><code>{ run, items }</code></td></tr><tr><td><code>vg-act-land</code></td><td><code>{ run, item }</code></td></tr><tr><td><code>vg-act-wait</code></td><td><code>{ run, item }</code> a costly target needs a yes</td></tr><tr><td><code>vg-act-end</code></td><td><code>{ run, status, items }</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Methods: <code>act(source, targets, options)</code>, <code>clear()</code>. Keyboard: none, it is never focusable, never takes a click and is hidden from assistive tech. It is drawn above open dialogs.</p>"
+   }
+  ]
+ },
+ "files": [
+  "act/_dom.js",
+  "act/_math.js",
+  "act/act-layer.js",
+  "act/engine.js",
+  "core/element.js",
+  "core/format.js",
+  "motion/_util.js",
+  "motion/spring.js"
+ ],
+ "install": {
+  "item": "agent-ux-act-layer",
+  "url": "https://agent-ux.example/registry/r/agent-ux-act-layer.json",
+  "wrapper": "registry/react/act-layer.tsx",
+  "target": "components/agent-ux/act-layer.tsx",
+  "component": "VgActLayer",
+  "handlers": [
+   "onStart",
+   "onLand",
+   "onWait",
+   "onEnd"
+  ]
+ },
+ "usedBy": [
+  "vg-spoken-line"
+ ],
+ "usedIn": [],
+ "prev": "vg-kinetic-voice",
+ "next": "vg-assistant-panel"
+}

@@ -1,6 +1,6 @@
 # Agent UX
 
-> 97 dependency-free Web Components (prefix `vg-`) for interfaces where an AI agent acts: a plan to approve, steps to watch, a stop that works, receipts with undo, and the customer's side on a phone. No build step, no package manager. React wrappers for 97 parts ship as a shadcn-format registry.
+> 159 dependency-free Web Components (prefix `vg-`) for interfaces where an AI agent acts: a plan to approve, steps to watch, a stop that works, receipts with undo, and the customer's side on a phone. No build step, no package manager. React wrappers for 159 parts ship as a shadcn-format registry.
 
 Paths are relative to the kit's root folder. Page URLs are relative to `docs/`; serve the root with `python3 tools/serve.py 4173 .` and open `http://127.0.0.1:4173/docs/<url>`.
 
@@ -25,10 +25,10 @@ Paths are relative to the kit's root folder. Page URLs are relative to `docs/`; 
 
 - [All parts](index.html): live gallery with search
 - [Blocks](blocks.html): 17 whole screens built from parts, with code
-- [Motion](choreography.html): eight brand choreographies and four moods of the kinetic scene
+- [Motion](choreography.html): nine brand choreographies and four moods of the kinetic scene
 - [Brand builder](brand.html): make a brand of your own on real parts, check its contrast, copy the pack as CSS
 - [Start](start.html): install, tokens, theming, brands, React, coding agents
-- [The eight brands](themes.html): the 8 brands that ship, on one live screen, each with its tokens, contrast and pack
+- [The nine brands](themes.html): the 9 brands that ship, on one live screen, each with its tokens, contrast and pack
 - [What changed](changelog.html): dated, newest first
 
 ## Agent (`agent/`, 25 parts)
@@ -84,6 +84,17 @@ Words become actions you can watch: key words fly to what they act on, costly on
 
 - [vg-kinetic-scene](c.html?c=vg-kinetic-scene): Your words become actions you can watch, stop and take back. `kinetic/scene.js`; React `VgKineticScene` (item `agent-ux-kinetic-scene`)
 - [vg-kinetic-voice](c.html?c=vg-kinetic-voice): A spoken request on a phone: the transcript is the screen, key words become actions. `kinetic/voice.js`; React `VgKineticVoice` (item `agent-ux-kinetic-voice`)
+
+## Act (`act/`, 6 parts)
+
+The assistant acts on the screen in front of you: what you said lights up, a dot flies to what it changes, the change lands.
+
+- [vg-act-layer](c.html?c=vg-act-layer): Your words fly to what they change, on any page, and can be taken back. `act/act-layer.js`; events `vg-act-start` `vg-act-land` `vg-act-wait` `vg-act-end`; React `VgActLayer` (item `agent-ux-act-layer`)
+- [vg-assistant-panel](c.html?c=vg-assistant-panel): The assistant beside the page, docked or as a column, with its voice and history. `act/assistant-panel.js`; events `vg-panel-close` `vg-panel-history` `vg-panel-mic` `vg-panel-send`; React `VgAssistantPanel` (item `agent-ux-assistant-panel`)
+- [vg-proposals](c.html?c=vg-proposals): Numbered ideas from the assistant: pick one, the others leave. `act/proposals.js`; events `vg-proposal-choose` `vg-proposal-reopen`; React `VgProposals` (item `agent-ux-proposals`)
+- [vg-recognised-chips](c.html?c=vg-recognised-chips): What was understood in a sentence, sorted into lists. `act/recognised-chips.js`; events `vg-chips-cancel` `vg-chip-remove`; React `VgRecognisedChips` (item `agent-ux-recognised-chips`)
+- [vg-spoken-line](c.html?c=vg-spoken-line): A sentence, typed or spoken, whose words light up and become actions. `act/spoken-line.js`; events `vg-line-change` `vg-line-mic` `vg-line-run` `vg-line-done` `vg-line-back`; React `VgSpokenLine` (item `agent-ux-spoken-line`)
+- [vg-touched](c.html?c=vg-touched): Shows which field the assistant filled, what was there before, and puts it back. `act/touched.js`; events `vg-touched-back`; React `VgTouched` (item `agent-ux-touched`)
 
 ## Chat (`chat/`, 8 parts)
 
@@ -150,6 +161,82 @@ How an agent with a face or a voice shows its state, driven by real events.
 - [vg-voice-bar](c.html?c=vg-voice-bar): The control strip of a voice session. `presence/voice-bar.js`; events `vg-voice-mute` `vg-voice-end` `vg-voice-type` `vg-voice-retry`; React `VgVoiceBar` (item `agent-ux-voice-bar`)
 - [vg-waveform](c.html?c=vg-waveform): The recent history of a voice level, as bars or as a trace. `presence/waveform.js`; events `vg-level`; React `VgWaveform` (item `agent-ux-waveform`)
 
+## Controls (`controls/`, 17 parts)
+
+Buttons, dots and switches: every press, toggle and count, each with the feel of its brand.
+
+- [vg-button](c.html?c=vg-button): Every weight of labelled button, with busy and soon as real states. `controls/button.js`; React `VgButton` (item `agent-ux-button`)
+- [vg-count](c.html?c=vg-count): A number on a badge that rolls, grows and leaves. `controls/count.js`; React `VgCount` (item `agent-ux-count`)
+- [vg-danger-button](c.html?c=vg-danger-button): The whole flow in one place: button, confirmation, done. `controls/danger-button.js`; React `VgDangerButton` (item `agent-ux-danger-button`)
+- [vg-dot](c.html?c=vg-dot): The smallest marks: a day, an ear, a thought. `controls/dot.js`; React `VgDot` (item `agent-ux-dot`)
+- [vg-filter-pills](c.html?c=vg-filter-pills): Small pills that narrow a list, several at once or one at a time. `controls/filter-pills.js`; events `vg-filter-change`; React `VgFilterPills` (item `agent-ux-filter-pills`)
+- [vg-icon-button](c.html?c=vg-icon-button): An icon alone in 44 px, with a badge that rolls and a bell that answers. `controls/icon-button.js`; React `VgIconButton` (item `agent-ux-icon-button`)
+- [vg-initials](c.html?c=vg-initials): An account as two letters. `controls/initials.js`; React `VgInitials` (item `agent-ux-initials`)
+- [vg-list](c.html?c=vg-list): Numbered steps or points in the shape of the brand. `controls/list.js`; React `VgList` (item `agent-ux-list`)
+- [vg-mic-button](c.html?c=vg-mic-button): The wide button that listens, with a halo and five bars. `controls/mic-button.js`; events `vg-mic-change`; React `VgMicButton` (item `agent-ux-mic-button`)
+- [vg-more-menu](c.html?c=vg-more-menu): The … button and the secondary actions behind it. `controls/more-menu.js`; events `vg-menu-select`; React `VgMoreMenu` (item `agent-ux-more-menu`)
+- [vg-radio-group](c.html?c=vg-radio-group): One of several, with a point that travels to the new choice. `controls/radio-group.js`; events `vg-radio-change`; React `VgRadioGroup` (item `agent-ux-radio-group`)
+- [vg-rating](c.html?c=vg-rating): Five numbered steps, the chosen one solid. `controls/rating.js`; events `vg-rating-change`; React `VgRating` (item `agent-ux-rating`)
+- [vg-row-actions](c.html?c=vg-row-actions): Move up, move down, remove, and the row really moves. `controls/row-actions.js`; events `vg-row-move` `vg-row-remove`; React `VgRowActions` (item `agent-ux-row-actions`)
+- [vg-segmented](c.html?c=vg-segmented): Joined choices with one marker that glides between them. `controls/segmented.js`; events `vg-segmented-change`; React `VgSegmented` (item `agent-ux-segmented`)
+- [vg-stepper](c.html?c=vg-stepper): How many: minus, a number that rolls, plus. `controls/stepper.js`; events `vg-stepper-change`; React `VgStepper` (item `agent-ux-stepper`)
+- [vg-tab-bar](c.html?c=vg-tab-bar): The places of an app, with icons drawn as you enter. `controls/tab-bar.js`; events `vg-tab-change`; React `VgTabBar` (item `agent-ux-tab-bar`)
+- [vg-toggle-button](c.html?c=vg-toggle-button): A button that stays down: follow, remind, favourite. `controls/toggle-button.js`; events `vg-toggle-change`; React `VgToggleButton` (item `agent-ux-toggle-button`)
+
+## Inputs (`inputs/`, 9 parts)
+
+Everything a person types, picks or uploads, and how a field shows that the assistant filled it.
+
+- [vg-autocomplete](c.html?c=vg-autocomplete): A few letters, then the arrows; new words can be suggested. `inputs/autocomplete.js`; events `vg-field-input` `vg-suggest-new` `vg-pick` `vg-field-change`; React `VgAutocomplete` (item `agent-ux-autocomplete`)
+- [vg-checkbox](c.html?c=vg-checkbox): Swept in, ticked, settled the way the brand settles. `inputs/checkbox.js`; events `vg-field-change`; React `VgCheckbox` (item `agent-ux-checkbox`)
+- [vg-code-field](c.html?c=vg-code-field): Six cells, one paste, and a new code when it runs out. `inputs/code-field.js`; events `vg-field-input` `vg-code-complete` `vg-code-resend`; React `VgCodeField` (item `agent-ux-code-field`)
+- [vg-date-field](c.html?c=vg-date-field): Type a day the way you say it, or pick it in the month. `inputs/date-field.js`; events `vg-field-change`; React `VgDateField` (item `agent-ux-date-field`)
+- [vg-file-field](c.html?c=vg-file-field): Drop files, watch each one arrive, see why one is refused. `inputs/file-field.js`; events `vg-files-add` `vg-file-retry` `vg-file-remove`; React `VgFileField` (item `agent-ux-file-field`)
+- [vg-search-field](c.html?c=vg-search-field): A magnifier, and a key that brings you here from anywhere. `inputs/search-field.js`; events `vg-field-input` `vg-search`; React `VgSearchField` (item `agent-ux-search-field`)
+- [vg-select](c.html?c=vg-select): One out of many, in a list the brand draws. `inputs/select.js`; events `vg-field-change`; React `VgSelect` (item `agent-ux-select`)
+- [vg-tag-input](c.html?c=vg-tag-input): Words become chips; heard ones fly in, removed ones shrink. `inputs/tag-input.js`; events `vg-tags-change`; React `VgTagInput` (item `agent-ux-tag-input`)
+- [vg-text-field](c.html?c=vg-text-field): A text, an email, a number or a note, checked on leaving. `inputs/text-field.js`; events `vg-field-input` `vg-field-change`; React `VgTextField` (item `agent-ux-text-field`)
+
+## Data (`data/`, 14 parts)
+
+Text marks, tags, rows, figures, weeks and cards: content laid out so it can be read at a glance.
+
+- [vg-check-list](c.html?c=vg-check-list): A list by sections where every tick is drawn, struck and counted. `data/check-list.js`; events `vg-group-toggle` `vg-check` `vg-check-clear`; React `VgCheckList` (item `agent-ux-check-list`)
+- [vg-chevron-steps](c.html?c=vg-chevron-steps): Where a thing stands: done, now, to come. `data/chevron-steps.js`; events `vg-step-pick`; React `VgChevronSteps` (item `agent-ux-chevron-steps`)
+- [vg-content-card](c.html?c=vg-content-card): A picture, a name, two facts and a heart. `data/content-card.js`; events `vg-card-open` `vg-like`; React `VgContentCard` (item `agent-ux-content-card`)
+- [vg-cover](c.html?c=vg-cover): A pile that fans out a little under the pointer. `data/cover.js`; events `vg-cover-open`; React `VgCover` (item `agent-ux-cover`)
+- [vg-disclosure](c.html?c=vg-disclosure): A line with a triangle that opens on more. `data/disclosure.js`; events `vg-toggle`; React `VgDisclosure` (item `agent-ux-disclosure`)
+- [vg-figure](c.html?c=vg-figure): A small label over a large value, alone or in a row. `data/figure.js`; React `VgFigure` (item `agent-ux-figure`)
+- [vg-mark-text](c.html?c=vg-mark-text): A marker, a strike or a halo drawn along the words. `data/mark-text.js`; React `VgMarkText` (item `agent-ux-mark-text`)
+- [vg-nav-list](c.html?c=vg-nav-list): Rows that lead somewhere, with a chevron that steps forward. `data/nav-list.js`; events `vg-nav-pick` `vg-nav-action`; React `VgNavList` (item `agent-ux-nav-list`)
+- [vg-page-title](c.html?c=vg-page-title): A very large title whose key words rise into place. `data/page-title.js`; React `VgPageTitle` (item `agent-ux-page-title`)
+- [vg-rule](c.html?c=vg-rule): A line that means something: a total, a pause, a remark. `data/rule.js`; React `VgRule` (item `agent-ux-rule`)
+- [vg-table](c.html?c=vg-table): Figures lined up on the right, blocks on a phone. `data/table.js`; React `VgTable` (item `agent-ux-table`)
+- [vg-tag](c.html?c=vg-tag): Six kinds of label, told apart by shape as well as colour. `data/tag.js`; events `vg-tag-remove`; React `VgTag` (item `agent-ux-tag`)
+- [vg-terms](c.html?c=vg-terms): Names and values: an order, a parcel, a data sheet. `data/terms.js`; React `VgTerms` (item `agent-ux-terms`)
+- [vg-week](c.html?c=vg-week): Seven days as dots that fill, or day by day with what is planned. `data/week.js`; events `vg-day-pick` `vg-day-edit`; React `VgWeek` (item `agent-ux-week`)
+
+## Layers (`layers/`, 16 parts)
+
+What sits around and above a page: header, tabs, drawer, dialog, palette, messages, and how pages arrive and leave.
+
+- [vg-busy-region](c.html?c=vg-busy-region): What was there stays readable while it is being updated. `layers/busy-region.js`; React `VgBusyRegion` (item `agent-ux-busy-region`)
+- [vg-command-palette](c.html?c=vg-command-palette): Press slash, type two letters, press Enter. `layers/command-palette.js`; events `vg-query` `vg-more` `vg-select`; React `VgCommandPalette` (item `agent-ux-command-palette`)
+- [vg-dialog](c.html?c=vg-dialog): A window over the page, for work that needs it to wait. `layers/dialog.js`; React `VgDialog` (item `agent-ux-dialog`)
+- [vg-drawer](c.html?c=vg-drawer): A panel from any edge, that can be thrown back with a finger. `layers/drawer.js`; React `VgDrawer` (item `agent-ux-drawer`)
+- [vg-edit-panel](c.html?c=vg-edit-panel): Change one thing right under its row. `layers/edit-panel.js`; events `vg-save` `vg-cancel`; React `VgEditPanel` (item `agent-ux-edit-panel`)
+- [vg-footer](c.html?c=vg-footer): The end of a page: name, links, legal line. `layers/footer.js`; React `VgFooter` (item `agent-ux-footer`)
+- [vg-level-meter](c.html?c=vg-level-meter): Five bars that say I hear you. `layers/level-meter.js`; React `VgLevelMeter` (item `agent-ux-level-meter`)
+- [vg-menu](c.html?c=vg-menu): A button and the short list of things it can do. `layers/menu.js`; events `vg-select`; React `VgMenu` (item `agent-ux-menu`)
+- [vg-notice](c.html?c=vg-notice): A sentence beside the thing it is about: saved, refused, careful. `layers/notice.js`; events `vg-action` `vg-dismiss`; React `VgNotice` (item `agent-ux-notice`)
+- [vg-page](c.html?c=vg-page): How a page comes in and leaves: band, title, then its blocks one after the other. `layers/page.js`; events `vg-arrived` `vg-departed`; React `VgPage` (item `agent-ux-page`)
+- [vg-popover](c.html?c=vg-popover): A small panel hung from a button, for a detail on demand. `layers/popover.js`; React `VgPopover` (item `agent-ux-popover`)
+- [vg-side-rail](c.html?c=vg-side-rail): The sections of a product, folding away to their icons. `layers/side-rail.js`; events `vg-navigate` `vg-fold`; React `VgSideRail` (item `agent-ux-side-rail`)
+- [vg-timer](c.html?c=vg-timer): Minutes going by, and a bell only if you asked for one. `layers/timer.js`; events `vg-done` `vg-start` `vg-pause` `vg-stop`; React `VgTimer` (item `agent-ux-timer`)
+- [vg-top-bar](c.html?c=vg-top-bar): Product, section, search, new, alerts and account, at the top of every page. `layers/top-bar.js`; events `vg-create` `vg-account` `vg-search` `vg-alerts` `vg-home`; React `VgTopBar` (item `agent-ux-top-bar`)
+- [vg-undo-bar](c.html?c=vg-undo-bar): Ten seconds to take it back, with a line that waits for you. `layers/undo-bar.js`; events `vg-expire` `vg-undo`; React `VgUndoBar` (item `agent-ux-undo-bar`)
+- [vg-verdict](c.html?c=vg-verdict): One big figure and what to think of it. `layers/verdict.js`; React `VgVerdict` (item `agent-ux-verdict`)
+
 ## States (`states/`, 10 parts)
 
 Everything a screen is besides the happy path: loading, empty, error, undo instead of “Are you sure?”.
@@ -205,4 +292,4 @@ One kit, several characters: a brand pack changes colour, type, shape and how th
 
 ## Brands
 
-`base` (Base), `bonk` (Bonk), `orvelle` (Maison Orvelle), `segfault` (Segfault Cloud), `fern` (Hush & Fern), `overprint` (Overprint Club), `wobble` (Wobble), `atlas` (Atlas Air). Default: `base`.
+`base` (Base), `bonk` (Bonk), `orvelle` (Maison Orvelle), `segfault` (Segfault Cloud), `fern` (Hush & Fern), `overprint` (Overprint Club), `wobble` (Wobble), `atlas` (Atlas Air), `lapcount` (Lapcount). Default: `base`.

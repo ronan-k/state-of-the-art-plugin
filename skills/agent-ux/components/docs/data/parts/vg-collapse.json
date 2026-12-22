@@ -135,7 +135,10 @@
    "onToggle"
   ]
  },
- "usedBy": [],
+ "usedBy": [
+  "vg-check-list",
+  "vg-disclosure"
+ ],
  "usedIn": [],
  "prev": "vg-toaster",
  "next": "vg-motion-lab"

@@ -1,4 +1,4 @@
-// Motion: the eight brand choreographies and the four moods, played by the real scene in the preview frame.
+// Motion: the nine brand choreographies and the four moods, played by the real scene in the preview frame.
 // Names, mood profiles, sentences and replies are read from the kit's own modules, not typed again here.
 import { mountShell, loadPart, codeBlock, esc, $, $$ } from './lib.js';
 import { bench } from './bench.js';
@@ -31,10 +31,10 @@ const CHOREO = {
     'Nine coins spin out in arcs, one after another. Each landing nudges the phone, then the pile bursts.',
     'The stamp slams down from far too big, squashes on impact, shakes the phone and throws a burst.',
   ] },
-  orvelle: { line: 'A thread, then the word written by hand where it acts.', hooks: [
+  orvelle: { line: 'A needle sews a row of stitches, then the word is written by hand.', hooks: [
     'Each word is written from left to right out of a slight blur. Longer words take longer, like a pen.',
-    'A thread is drawn slowly from the word to its place, then the word is written by hand where it acts.',
-    'A gold thread curves from the money to its destination. The card glows once, softly, and the thread fades.',
+    'A needle sews slowly from the word to its place, leaving a row of stitches. Then the word is written by hand where it acts.',
+    'The needle comes back with a coloured thread and sews from the money to its destination. The card glows once, softly, and the stitches fade.',
     'A wax seal comes into focus over more than a second. Nothing hits anything.',
   ] },
   segfault: { line: 'Glitch out, teleport, typed at the target with a cursor.', hooks: [
@@ -66,6 +66,12 @@ const CHOREO = {
     'The word taxis along a runway line, takes off behind a tiny plane that lays a dotted path, banks into the climb and the descent, and lands on a lit runway.',
     'A boarding pass slides up. Two tugs, then its stub tears along the perforation and flies to where the money goes.',
     'A passport stamp comes down from above, hits and lifts away. The visa is left in ink, dated today.',
+  ] },
+  lapcount: { line: 'Recorded, cut into clips, slid along a timeline. One speed, hard stops.', hooks: [
+    'The sentence is recorded. A playhead crosses the timeline at one speed, the voice is drawn behind it, and each word lights when it is reached.',
+    'The word is cut out of the recording as a clip: violet to look up, green to change, amber to wait. It drops onto its own lane, slides along it and stops dead on a tick at its target. The clip that costs money stops at a marker, and the playhead stops with it until you hold to approve.',
+    'The playhead leaves the marker and runs to the end. On the phone, a graph fills in steps as the money goes across.',
+    'The playhead crosses the result once and leaves it printed. No tilt, no bounce. Undo runs it all backward, counter included.',
   ] },
 };
 const ORDER = Object.keys(CHOREO_NAMES).filter((id) => CHOREO[id] && index.kit.brands.some((b) => b.id === id));

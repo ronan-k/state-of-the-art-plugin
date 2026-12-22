@@ -1,8 +1,8 @@
-# The eight choreographies, in plain words
+# The nine choreographies, in plain words
 
 Source: `components/kinetic/choreo.js` (2026-12-19), described here so the idea can be rebuilt in any stack (CSS, Web Animations, Motion, GSAP, native). Durations are the kit's reported values; treat them as a starting point.
 
-Shared by all eight:
+Shared by all nine:
 - **The four hooks.** `speak` (the sentence appears, key words first lit), `travel` (a key word reaches the thing it acts on), `pay` (money or value moves), `stamp` (the "done" mark lands on the receipt).
 - **Tier decides the colour and the weight.** `read` is faint and dashed, `write` is solid and snaps, `costly` halts at a gate (see `components.md` section 4). The word stays readable ink; the underline or ring carries the tier colour.
 - **Undo is the same animation reversed.** Record every animation so one reverse pass undoes any brand.
@@ -64,6 +64,13 @@ Shared by all eight:
 - pay: a boarding pass slides up and its stub tears off along the perforation and flies to the card.
 - stamp: a stamping tool comes down and leaves a dated, double-bordered visa stamp.
 - Feels like: firm and precise, no wobble.
+
+## playhead (lapcount)
+- speak: the sentence is recorded on a timeline; a playhead crosses it at one speed, the voice is drawn behind it and each word lights when reached.
+- travel: the key word is cut out of the recording as a coloured clip, drops onto the lane of its kind, slides along it and stops dead on a tick at its target. A costly clip stops at a marker, and so does the playhead, until the person approves.
+- pay: once released, the playhead runs to the end while the money is drawn going from one side to the other.
+- stamp: the playhead crosses the result once and leaves it printed.
+- Feels like: a measuring instrument. One speed, no easing, no bounce. In voice mode, without a timeline, the clip carries the playhead across the stage.
 
 ## Rebuilding in another stack
 1. Measure where the word is and where its target is; one layer on top holds every flying element, so nothing moves the layout.

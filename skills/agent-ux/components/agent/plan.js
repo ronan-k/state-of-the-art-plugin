@@ -19,7 +19,7 @@ export class VgPlan extends VgElement {
 
   static styles = [liveSheet(css), css`
     .goal { margin-top: var(--vg-s-2); }
-    .facts { display: flex; flex-wrap: wrap; gap: var(--vg-s-2) var(--vg-s-6); margin-top: var(--vg-s-4); font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
+    .facts { justify-content: var(--vg-actions-justify, flex-start); display: flex; flex-wrap: wrap; gap: var(--vg-s-2) var(--vg-s-6); margin-top: var(--vg-s-4); font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
     .facts span { display: inline-flex; align-items: center; gap: var(--vg-s-3); }
     .facts .ask { color: var(--vg-costly); font-weight: 600; }
     .list { border-top: var(--vg-border); }
@@ -73,7 +73,7 @@ export class VgPlan extends VgElement {
     return html`
       <section class="card" aria-labelledby="${this._uid}-goal">
         <div class="body">
-          <p class="eyebrow caps">${decided === 'go' ? 'Plan approved' : decided === 'manual' ? 'Plan not used' : this.editing ? 'Editing the plan' : 'Plan to review'}${this._edited && !this.editing ? html`<span class="faint">· edited by you</span>` : ''}</p>
+          <p class="eyebrow caps band">${decided === 'go' ? 'Plan approved' : decided === 'manual' ? 'Plan not used' : this.editing ? 'Editing the plan' : 'Plan to review'}${this._edited && !this.editing ? html`<span class="faint">· edited by you</span>` : ''}</p>
           <h3 class="title goal" id="${this._uid}-goal">${plan.goal}</h3>
           <p class="facts">
             <span>${sum.countText}</span>

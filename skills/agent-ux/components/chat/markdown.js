@@ -113,7 +113,7 @@ export class VgMarkdown extends VgElement {
     [data-align="right"] { text-align: right; }
     [data-align="center"] { text-align: center; }
 
-    pre { margin: 0; padding: var(--vg-s-5) var(--vg-s-6); overflow-x: auto; border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); font: var(--vg-text-sm) / 1.6 var(--vg-font-mono); }
+    pre { margin: 0; padding: var(--vg-s-5) var(--vg-s-6); overflow-x: auto; background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); font: var(--vg-text-sm) / 1.6 var(--vg-font-mono); }
 
     /* The caret sits at the end of the last line of text. It is a state mark, not decoration. */
     .md[data-caret] > :is(p, h1, h2, h3, h4, h5, h6):last-child::after,

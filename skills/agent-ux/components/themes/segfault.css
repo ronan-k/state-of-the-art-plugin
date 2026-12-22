@@ -71,7 +71,7 @@
   --vg-exit-distance: 0px;
   --vg-swap-distance: 13px;
   --vg-press-scale: 1;
-  --vg-press-filter: invert(1);
+  --vg-press-filter: invert(1) hue-rotate(180deg);
   --vg-press-ease: steps(1, end);
 
   /* Colour, light: green-bar listing paper */
@@ -99,6 +99,35 @@
   --vg-warn-soft: #f5ecc4;
   --vg-fail: #b0201a;
   --vg-fail-soft: #fadfdc;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-dot-radius: 0;
+  --vg-act-dot-size: 13px;
+  --vg-act-halo: 0px;
+  --vg-act-trail: ghost;
+  --vg-act-ring-w: 1px;
+
+  /* Anatomy: a pane of text. Scan lines, no card, a # before the title, buttons in brackets */
+  --vg-page-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--vg-line) 34%, transparent) 0 1px, transparent 1px 3px);
+  --vg-frame-bg: var(--vg-bg);
+  --vg-frame-border: 1px solid var(--vg-line-strong);
+  --vg-frame-radius: 0px;
+  --vg-head-bg: var(--vg-ink);
+  --vg-head-fg-1: var(--vg-on-ink);
+  --vg-head-fg-2: var(--vg-on-ink);
+  --vg-head-fg-3: var(--vg-on-ink);
+  --vg-head-surface: transparent;
+  --vg-head-surface-2: color-mix(in srgb, var(--vg-on-ink) 18%, transparent);
+  --vg-head-ink: var(--vg-on-ink);
+  --vg-head-pad: 5px;
+  --vg-mark-w: 0px;
+  --vg-mark-gap: 0px;
+  --vg-title-size: 15px;
+  --vg-title-before: "# " / "";
+  --vg-kv-rule: 0 solid transparent;
+  --vg-foot-rule: 1px dashed var(--vg-line-strong);
+  --vg-btn-before: "[" / "";
+  --vg-btn-after: "]" / "";
 }
 
 /* Dark: phosphor on glass */

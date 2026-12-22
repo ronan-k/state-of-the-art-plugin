@@ -1,0 +1,160 @@
+{
+ "tag": "vg-icon-button",
+ "name": "Icon button",
+ "d": "An icon alone in 44 px, with a badge that rolls and a bell that answers",
+ "lib": "controls",
+ "code": "CO·06",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Icons alone",
+   "note": "Every one has a name: it is spoken, and shown as a tooltip.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\"><vg-icon-button icon=\"arrow-left\" label=\"Back to the shelf\"></vg-icon-button><vg-icon-button icon=\"search\" label=\"Search\"></vg-icon-button><vg-icon-button icon=\"bell\" label=\"Alerts\" count=\"3\" count-label=\"unread\"></vg-icon-button><vg-icon-button icon=\"x\" label=\"Close\"></vg-icon-button><vg-icon-button look=\"disc\" icon=\"plus\" label=\"Add a book\"></vg-icon-button></div>",
+   "code": "<div class=\"ex-row-center\"><vg-icon-button icon=\"arrow-left\" label=\"Back to the shelf\"></vg-icon-button><vg-icon-button icon=\"search\" label=\"Search\"></vg-icon-button><vg-icon-button icon=\"bell\" label=\"Alerts\" count=\"3\" count-label=\"unread\"></vg-icon-button><vg-icon-button icon=\"x\" label=\"Close\"></vg-icon-button><vg-icon-button look=\"disc\" icon=\"plus\" label=\"Add a book\"></vg-icon-button></div>",
+   "react": ""
+  },
+  {
+   "id": "alerts",
+   "title": "The bell answers",
+   "note": "A new alert rolls the digit and swings the bell. In a brand where nothing moves, only the digit changes.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-icon-button id=\"bell\" icon=\"bell\" label=\"Alerts\" count=\"8\" count-label=\"unread\"></vg-icon-button>\n<div class=\"ex-bar\" data-nocode><button type=\"button\" id=\"more\">New alert</button><button type=\"button\" id=\"read\">Read them all</button></div>\n<script type=\"module\">\n  const bell = document.getElementById('bell');\n  document.getElementById('more').addEventListener('click', () => { bell.count += 1; });\n  document.getElementById('read').addEventListener('click', () => { bell.count = 0; });\n</script>",
+   "code": "<vg-icon-button id=\"bell\" icon=\"bell\" label=\"Alerts\" count=\"8\" count-label=\"unread\"></vg-icon-button>\n<button type=\"button\" id=\"more\">New alert</button>\n<button type=\"button\" id=\"read\">Read them all</button>\n<script type=\"module\">\n  const bell = document.getElementById('bell');\n  document.getElementById('more').addEventListener('click', () => { bell.count += 1; });\n  document.getElementById('read').addEventListener('click', () => { bell.count = 0; });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "icon button search bell alerts notification close back badge toolbar round",
+ "registry": "agent-ux-icon-button",
+ "file": "controls/icon-button.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "icon",
+   "attr": "icon",
+   "type": "String",
+   "default": "'dots'",
+   "reflect": false,
+   "doc": "Icon name: search, bell, x, arrow-left, user, edit, plus, minus, any core icon"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What it does, spoken and shown as a tooltip: \"Close the order\""
+  },
+  {
+   "name": "look",
+   "attr": "look",
+   "type": "String",
+   "default": "'plain'",
+   "reflect": true,
+   "doc": "plain (no frame) | disc (round, outlined)",
+   "values": [
+    "plain",
+    "disc"
+   ]
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "String",
+   "default": "'md'",
+   "reflect": true,
+   "doc": "sm | md | lg",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  {
+   "name": "count",
+   "attr": "count",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "A badge at the corner; the icon answers when it grows. 0 shows nothing."
+  },
+  {
+   "name": "countLabel",
+   "attr": "count-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the badge counts: \"unread alerts\""
+  },
+  {
+   "name": "href",
+   "attr": "href",
+   "type": "String",
+   "reflect": false,
+   "doc": "Makes it a link"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Not available now"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>icon</code></td><td>String</td><td><code>dots</code></td><td>Any core icon, or <code>bell</code>, <code>heart</code>, <code>star</code>, <code>bookmark</code>, <code>home</code>, <code>bag</code>, <code>gift</code>, <code>ticket</code>, <code>server</code>, <code>arrow-left</code></td></tr><tr><td><code>label</code></td><td>String</td><td></td><td>Required: spoken name and tooltip</td></tr><tr><td><code>look</code></td><td>String</td><td><code>plain</code></td><td><code>disc</code> is round and outlined</td></tr><tr><td><code>size</code></td><td>String</td><td><code>md</code></td><td></td></tr><tr><td><code>count</code>, <code>count-label</code></td><td>Number, String</td><td>0</td><td>Badge at the corner; the icon swings when it grows</td></tr><tr><td><code>href</code>, <code>disabled</code></td><td></td><td></td><td>As on <code>&lt;vg-button&gt;</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Event: the native <code>click</code>. Keyboard: a native button or link; the count is part of its spoken name.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_icons.js",
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/count.js",
+  "controls/icon-button.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "motion/_number.js",
+  "motion/_util.js",
+  "motion/number.js",
+  "motion/spring.js"
+ ],
+ "install": {
+  "item": "agent-ux-icon-button",
+  "url": "https://agent-ux.example/registry/r/agent-ux-icon-button.json",
+  "wrapper": "registry/react/icon-button.tsx",
+  "target": "components/agent-ux/icon-button.tsx",
+  "component": "VgIconButton",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-filter-pills",
+ "next": "vg-initials"
+}

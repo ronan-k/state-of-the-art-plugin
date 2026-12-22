@@ -52,7 +52,7 @@ export class VgError extends VgElement {
     .err {
       display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--vg-s-5);
       padding: var(--vg-s-6); position: relative;
-      background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius);
+      background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none);
     }
     .err::before {
       content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px;

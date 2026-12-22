@@ -56,7 +56,7 @@ export class VgDiff extends VgElement {
 
   static styles = [changeStyles, css`
     :host { display: block; container-type: inline-size; }
-    .diff { border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); overflow: hidden; }
+    .diff { background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); overflow: hidden; }
     .bar {
       display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-3) var(--vg-s-5);
       padding: var(--vg-s-4) var(--vg-s-5); border-bottom: var(--vg-border);

@@ -34,7 +34,8 @@ export const clientStyles = css`
   }
 
   .card {
-    background: var(--vg-surface); border: var(--vg-border); border-radius: var(--c-radius);
+    background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface));
+    border: var(--vg-frame-border, var(--vg-border)); border-radius: min(calc(var(--vg-frame-radius, var(--vg-radius)) * 2), 24px);
     box-shadow: var(--vg-shadow-raised);
   }
 

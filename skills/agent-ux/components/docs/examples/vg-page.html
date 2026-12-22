@@ -1,0 +1,55 @@
+<vg-example id="overview" title="A page arrives" note="The band is drawn, the title takes its place, the blocks follow; from the fifth on they come together. Leaving takes 120 ms." card>
+  <vg-page id="pg" eyebrow="Thursday 3 December" heading="Tonight, mushroom risotto" accent="mushroom risotto" lead="Thirty-five minutes, two pans, and you have everything but the parmesan.">
+    <button slot="actions" type="button" class="ex-btn">Start cooking</button>
+    <a slot="actions" class="ex-btn" href="#other">Something else</a>
+    <vg-notice heading="One thing to buy" message="Parmesan, about 60 g."></vg-notice>
+    <vg-verdict label="This week’s groceries" figure="62 €" tone="good" verdict="Within your budget" note="8 € less than last week"></vg-verdict>
+  </vg-page>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="pg-again">Arrive again</button>
+    <button type="button" id="pg-go">Leave, then come back</button>
+  </div>
+  <script type="module" data-nocode>
+    const page = document.getElementById('pg');
+    document.getElementById('pg-again').addEventListener('click', () => page.arrive());
+    document.getElementById('pg-go').addEventListener('click', async () => { await page.depart(); page.arrive(); });
+  </script>
+</vg-example>
+
+<vg-example id="between" title="From one page to the next" note="Wait for depart(), change the content, then arrive(). Press quickly: an arrival cut short leaves from where it was.">
+  <div class="ex-row"><button type="button" class="ex-btn" data-go="0">Today</button><button type="button" class="ex-btn" data-go="1">Results</button><button type="button" class="ex-btn" data-go="2">Runners</button></div>
+  <vg-page id="bt" heading="Today"><p>Two races on the road, one in the hills.</p><p>The first gun goes at 09:00.</p><p>All mats answer.</p></vg-page>
+  <script type="module">
+    const page = document.getElementById('bt');
+    const pages = [
+      ['Today', ['Two races on the road, one in the hills.', 'The first gun goes at 09:00.', 'All mats answer.']],
+      ['Results', ['Annecy: 1 204 finishers.', 'Three laps were found on the recording.', 'Published at 12:31.']],
+      ['Runners', ['Inès Martin, bib 418.', 'Théo Lambert, bib 77.', 'Ana Ruiz, bib 1022.']],
+    ];
+    let turn = 0;
+    document.addEventListener('click', async (e) => {
+      const i = e.target.dataset?.go;
+      if (i === undefined) return;
+      const mine = ++turn;
+      await page.depart();
+      if (mine !== turn) return; // another button was pressed meanwhile
+      page.heading = pages[i][0];
+      page.replaceChildren(...pages[i][1].map((t) => Object.assign(document.createElement('p'), { textContent: t })));
+      page.arrive();
+    });
+  </script>
+</vg-example>
+
+<vg-example id="many" title="Seven days in a row" note="A long page: the first five blocks follow each other, the others come with the fifth.">
+  <vg-page id="mny" eyebrow="Week 49" heading="Your week"></vg-page>
+  <script type="module">
+    const days = [['Monday', 'Leek and potato soup'], ['Tuesday', 'Nothing planned'], ['Wednesday', 'Lentil salad, poached egg'], ['Thursday', 'Mushroom risotto'], ['Friday', 'Dinner at Noé’s'], ['Saturday', 'Roast chicken'], ['Sunday', 'Leftovers, on purpose']];
+    document.getElementById('mny').append(...days.map(([day, meal]) => {
+      const el = document.createElement('vg-notice');
+      el.heading = day;
+      el.message = meal;
+      return el;
+    }));
+    document.getElementById('mny').arrive();
+  </script>
+</vg-example>

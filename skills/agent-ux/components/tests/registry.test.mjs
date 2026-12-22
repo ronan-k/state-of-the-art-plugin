@@ -26,7 +26,7 @@ const FILE_TYPES = new Set(['registry:ui', 'registry:lib', 'registry:file', 'reg
 /** Every tag the kit registers: the define('vg-…') calls in the library folders. */
 function kitTags() {
   const tags = new Set();
-  const dirs = ['agent', 'chat', 'client', 'presence', 'states', 'motion', 'kinetic', 'genui', 'observe', 'canvas', 'themes'];
+  const dirs = ['agent', 'chat', 'client', 'presence', 'states', 'motion', 'kinetic', 'genui', 'observe', 'canvas', 'themes', 'act', 'controls', 'inputs', 'data', 'layers'];
   for (const dir of dirs) {
     for (const f of readdirSync(join(ROOT, dir))) {
       if (!f.endsWith('.js')) continue;

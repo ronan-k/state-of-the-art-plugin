@@ -42,6 +42,7 @@ const BRAND_VOICE = {
   fern: { energy: 0.8, tempo: 1.1, quant: 0, smooth: 0.8 },
   wobble: { energy: 1.05, tempo: 1, quant: 0, smooth: 0.4 },
   atlas: { energy: 0.95, tempo: 0.95, quant: 0, smooth: 0.5 },
+  lapcount: { energy: 1, tempo: 0.98, quant: 0, smooth: 0.15 },
 };
 
 /** The voice for a mood in a brand. Unknown ids fall back to relaxed and base. */
@@ -161,6 +162,7 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
     overprint: { ms: 320, ease: 'cubic-bezier(0.7, 0, 0.2, 1)', from: { opacity: 0, transform: 'translate(0.06em, -0.08em)', filter: 'blur(0)', textShadow: '0.1em 0.06em 0 var(--vg-ink)' } },
     wobble: { ms: 460, ease: 'cubic-bezier(0.34, 1.56, 0.64, 1)', from: { opacity: 0, transform: 'scale(1.6, 0.4)', filter: 'blur(0)' } },
     atlas: { ms: 300, ease: 'cubic-bezier(0.16, 0.84, 0.3, 1)', from: { opacity: 0, transform: 'translateY(0.3em)', filter: 'blur(3px)' } },
+    lapcount: { ms: 60, ease: 'steps(1, start)', from: { opacity: 0, transform: 'none', filter: 'blur(0)' } },
     fern: { ms: 760, ease: 'cubic-bezier(0.3, 0, 0.2, 1)', from: { opacity: 0, transform: 'translateY(0.25em)', filter: 'blur(10px)' } },
   };
   const ICON = { find: 'search', change: 'edit', pay: 'coin', notify: 'send' };
@@ -263,7 +265,7 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
       .card .hint { justify-self: start; padding: 4px 8px; border-radius: 6px; border: 1.5px dashed var(--vg-line-strong); color: var(--vg-fg-3);
         font: 600 var(--vg-text-2xs) / 1 var(--vg-font-sans); letter-spacing: 0.04em; text-transform: uppercase; }
       .card[data-id="change"] .v { padding: 3px 8px; border-radius: var(--vg-radius-sm, 2px); background: var(--vg-write); color: var(--vg-surface);
-        font: 800 var(--vg-text-sm) / 1.2 var(--vg-font-display); letter-spacing: 0.05em; text-transform: uppercase; transform: rotate(-2deg); }
+        font: 800 var(--vg-text-sm) / 1.2 var(--vg-font-display); letter-spacing: 0.05em; text-transform: uppercase; transform: rotate(var(--tilt, -2deg)); }
       .card[data-id="pay"] .v { font: 700 26px / 1 var(--vg-font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
       .card .ok { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--vg-ok); color: var(--vg-surface); opacity: 0; }
       .card .found { position: absolute; inset: -4px; border-radius: calc(var(--vg-radius) * 1.5 + 4px); border: 2px dashed var(--vg-read); opacity: 0; pointer-events: none; }
@@ -384,6 +386,39 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
       [data-world="fern"] .bubble { border: 0; border-radius: 26px 26px 26px 8px; }
       [data-world="fern"] .receipt { border: 0; border-radius: 28px; }
 
+      /* Lapcount: a recorder. One long track that fills from the left, a red record light, one ruled lane per action. */
+      [data-world="lapcount"] { --bar-w: 2px; --pitch: 4px; --bar-r: 0; --bars: 220; --orb: 62px; --field-h: 150px; --tilt: 0deg; }
+      [data-world="lapcount"] .ear { grid-template-columns: 84px minmax(0, 1fr); gap: 0; border: 1px solid var(--vg-line-strong); border-radius: 8px; overflow: hidden; padding-top: 26px; box-sizing: border-box; height: calc(var(--field-h) + 26px);
+        background: repeating-linear-gradient(90deg, var(--vg-line-strong) 0 1px, transparent 1px 60px) 84px 17px / 100% 9px no-repeat, repeating-linear-gradient(90deg, var(--vg-line-strong) 0 1px, transparent 1px 6px) 84px 21px / 100% 5px no-repeat,
+          linear-gradient(var(--vg-line-strong), var(--vg-line-strong)) 0 26px / 100% 1px no-repeat, linear-gradient(var(--vg-surface-2), var(--vg-surface-2)) 0 0 / 100% 26px no-repeat, linear-gradient(var(--vg-surface-2), var(--vg-surface-2)) 0 0 / 84px 100% no-repeat,
+          repeating-linear-gradient(90deg, var(--vg-line) 0 1px, transparent 1px 60px) 84px 0 / 100% 100% no-repeat, var(--vg-surface); }
+      [data-world="lapcount"] .ear::before { left: 84px; top: calc(50% + 13px); z-index: 0; }
+      [data-world="lapcount"] .wave.l { display: none; }
+      [data-world="lapcount"] .orb { justify-self: center; }
+      [data-world="lapcount"] .orb .core, [data-world="lapcount"][data-mode] .orb .core { background: var(--vg-surface); color: transparent; border: 2px solid var(--vg-fg-2); box-shadow: inset 0 0 0 4px var(--vg-surface), inset 0 0 0 40px var(--vg-fg-3); transition: none; }
+      [data-world="lapcount"][data-mode="user"] .orb .core, [data-world="lapcount"][data-mode="yes"] .orb .core { box-shadow: inset 0 0 0 4px var(--vg-surface), inset 0 0 0 40px var(--vg-fail); }
+      [data-world="lapcount"] .orb .ring { border-color: var(--vg-costly); }
+      [data-world="lapcount"] .tok .w { isolation: isolate; }
+      [data-world="lapcount"] .tok.key { margin-right: 0.32em; }
+      [data-world="lapcount"] .tok .mark { z-index: -1; left: -0.12em; right: -0.1em; top: 0.06em; bottom: 0; height: auto; border-radius: 3px; background: var(--tc-soft); border-left: 0.09em solid var(--tc); }
+      [data-world="lapcount"] .tok[data-tier="read"] { --tc: var(--vg-read); --tc-soft: var(--vg-read-soft); }
+      [data-world="lapcount"] .tok[data-tier="write"] { --tc: var(--vg-write); --tc-soft: var(--vg-write-soft); }
+      [data-world="lapcount"] .tok[data-tier="costly"] { --tc: var(--vg-costly); --tc-soft: var(--vg-costly-soft); }
+      [data-world="lapcount"] .cards { gap: 0; border: 1px solid var(--vg-line-strong); border-radius: 8px; overflow: hidden; }
+      [data-world="lapcount"] .card { border: 0; border-left: 5px solid var(--tc); border-radius: 0; box-shadow: 0 1px 0 var(--vg-line); }
+      [data-world="lapcount"] .card .ic { background: transparent; }
+      [data-world="lapcount"] .card .k { text-transform: none; }
+      [data-world="lapcount"] .card .found { inset: 0; border: 1.5px solid var(--vg-read); border-radius: 0; }
+      [data-world="lapcount"] .card[data-id="change"] .v { font: 600 var(--vg-text-md) / 1.2 var(--vg-font-sans); letter-spacing: 0; text-transform: none; color: var(--vg-bg); }
+      [data-world="lapcount"] .card[data-id="pay"] .v, [data-world="lapcount"] .receipt .big { font-family: var(--vg-font-mono); font-weight: 500; letter-spacing: -0.04em; }
+      [data-world="lapcount"] .card .hint { border-radius: 3px; text-transform: none; letter-spacing: 0; }
+      [data-world="lapcount"] :is(.status, .mood, .bubble, .receipt, .reply, .undo, .switch, .chip, .lock) { border-radius: 5px; }
+      [data-world="lapcount"] .switch .knob { border-radius: 3px; }
+      [data-world="lapcount"] :is(.lock, .hold .lbl.done, .hold .fill) { color: var(--vg-bg); }
+      [data-world="lapcount"] .stamp { width: auto; height: auto; padding: 9px 11px 13px; border: 1px solid var(--vg-ok); border-left-width: 5px; border-radius: 3px; font: 600 13px / 1 var(--vg-font-mono); letter-spacing: -0.02em; text-transform: none;
+        background: repeating-linear-gradient(90deg, var(--vg-ok) 0 1px, transparent 1px 8px) 0 100% / 100% 6px no-repeat, var(--vg-ok-soft); }
+      [data-world="lapcount"].static .stamp { transform: none; }
+
       /* Finished frame: reduced motion, or ?still */
       .static .c .g, .static .card .v, .static .card .ok, .static .card .found, .static .bubble, .static .receipt, .static .stamp, .static .switch .on { opacity: 1; }
       .static .tok .mark { transform: scaleX(1); }
@@ -425,6 +460,7 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
         .receipt p { font-size: var(--vg-text-xs); padding-right: 84px; }
         .stamp { width: 80px; height: 80px; right: 10px; top: 10px; font-size: 10px; letter-spacing: 0.02em; }
         .replay { right: 12px; bottom: 2px; }
+        [data-world="lapcount"] { --field-h: 84px; --orb: 44px; }
         [data-world="bonk"] { --bar-w: 9px; --pitch: 13px; }
         [data-world="fern"] { --bar-w: 8px; --pitch: 12px; }
         [data-world="orvelle"] .card { padding: 9px 2px; }
@@ -549,7 +585,8 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
     _buildBars() {
       const pitch = parseFloat(getComputedStyle(this.$('.stage')).getPropertyValue('--pitch')) || 9;
       const halves = this.$$('.wave');
-      const n = Math.max(6, Math.min(48, Math.floor((halves[0]?.clientWidth || 200) / pitch)));
+      const cap = parseInt(getComputedStyle(this.$('.stage')).getPropertyValue('--bars'), 10) || 48;
+      const n = Math.max(6, Math.min(cap, Math.floor((halves[0]?.clientWidth || halves[1]?.clientWidth || 200) / pitch)));
       if (n === this._n && halves[0].children.length === n) return;
       this._n = n;
       halves.forEach((h) => h.replaceChildren(...Array.from({ length: n }, () => Object.assign(document.createElement('i'), { className: 'bar' }))));
@@ -742,7 +779,7 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
       const fill = (id) => {
         const c = card(id);
         this._a(c.querySelector('.hint'), [{ opacity: 1 }, { opacity: 0 }], { duration: dur2 });
-        this._a(c.querySelector('.v'), [{ opacity: 0, transform: 'scale(0.7)' }, { opacity: 1, transform: id === 'change' ? 'rotate(-2deg)' : 'none' }], { duration: dur3, easing: this._t.spring });
+        this._a(c.querySelector('.v'), [{ opacity: 0, transform: 'scale(0.7)' }, { opacity: 1, transform: id === 'change' ? 'rotate(var(--tilt, -2deg))' : 'none' }], { duration: dur3, easing: this._t.spring });
         this._a(c, landingFrames(p.squash * 0.35), { duration: dur3 + 80, composite: 'add' });
       };
       const tick = (id) => { const ok = card(id).querySelector('.ok'); if (ok) this._a(ok, [{ opacity: 0, transform: 'scale(0.4)' }, { opacity: 1, transform: 'scale(1)' }], { duration: dur3, easing: this._t.spring }); };
@@ -945,6 +982,7 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
         const anims = g.filter((a) => a instanceof Animation && a.playState !== 'idle');
         anims.forEach((a) => { if (a.effect?.getTiming().iterations === Infinity) { a.cancel(); return; } a.updatePlaybackRate(-3.4); a.play(); });
         await Promise.all(anims.map((a) => a.finished.catch(() => {})));
+        anims.filter((a) => a.seek).forEach((a) => a.cancel());
       }
       this._alive(run);
       this.$('.layer').replaceChildren();

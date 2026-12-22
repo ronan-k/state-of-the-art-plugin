@@ -15,9 +15,10 @@ export async function loadBases() {
 
 export const CHOREO_LINES = {
   base: 'A hairline is drawn from the word to its target, a dot runs along it.', bonk: 'Words are thrown, squash and hit with stars. The phone jolts.',
-  orvelle: 'A thread, then the word written by hand where it acts.', segfault: 'The word glitches out and is typed at its target.',
+  orvelle: 'A needle sews a row of stitches, then the word is written by hand.', segfault: 'The word glitches out and is typed at its target.',
   overprint: 'A paper cut-out slid flat, then stamped off register.', fern: 'The word comes apart into petals that drift and re-form.',
   wobble: 'A trampoline, a high arc, a jelly squish.', atlas: 'Taxi, take-off behind a tiny plane, a lit runway.',
+  lapcount: 'Your words are recorded, cut into clips, and slid along a timeline.',
 };
 
 /* ---------- frames ---------- */

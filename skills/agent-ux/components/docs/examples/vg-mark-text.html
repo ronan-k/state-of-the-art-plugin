@@ -1,0 +1,26 @@
+<vg-example id="overview" title="Marker, strike, halo" note="The marker runs along the words and on to the next line. Struck words stay readable. The halo points at one." width="520" card>
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-mark-text id="mt-a" intro text="We land on Friday and need the crib set up before seven, on the garden side if you can." ></vg-mark-text>
+      <vg-mark-text id="mt-b" intro delay="500" text="Two kilos of leeks, one of carrots, no onions this time."></vg-mark-text>
+      <vg-mark-text id="mt-c" intro delay="900" text="Book the 7:42, not the later one."></vg-mark-text>
+    </div>
+  </div>
+  <div class="ex-bar" data-nocode><button type="button" id="mt-go">Draw them again</button></div>
+  <script type="module">
+    const [a, b, c] = ['mt-a', 'mt-b', 'mt-c'].map((id) => document.getElementById(id));
+    a.marks = ['on Friday', 'crib set up before seven, on the garden side'];
+    b.marks = [{ text: 'one of carrots', kind: 'struck' }];
+    c.marks = [{ text: '7:42', kind: 'halo' }];
+    document.getElementById('mt-go').addEventListener('click', () => { for (const m of [a, b, c]) m.play(); });
+  </script>
+</vg-example>
+
+<vg-example id="reading" title="What was taken from a message" note="The words an assistant acted on, in the sentence they came from." width="520">
+  <div class="ex-panel ex-prose">
+    <vg-mark-text id="mt-r" intro text="Hello, the green bag you repaired in October has lost its buckle again. Could you send someone, or a prepaid label? I am away until the 4th, so please write rather than call."></vg-mark-text>
+  </div>
+  <script type="module">
+    document.getElementById('mt-r').marks = ['green bag', 'lost its buckle', 'prepaid label', { text: 'please write rather than call', kind: 'halo' }];
+  </script>
+</vg-example>

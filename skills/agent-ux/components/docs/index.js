@@ -114,7 +114,7 @@ const WORN = {
   'vg-agent-fill': 'bonk', 'vg-did-for-you': 'fern', 'vg-permission-ask': 'wobble', 'vg-voice-mode': 'segfault', 'vg-kinetic-scene': 'overprint',
 };
 // The brands known by their dark side (their swatch in themes/brand.js) show it on a light page too; on a dark page every card is dark.
-const NIGHT = new Set(['segfault', 'wobble', 'atlas']);
+const NIGHT = new Set(['segfault', 'lapcount']);
 const themeOf = (brand) => (NIGHT.has(brand) ? 'dark' : pageTheme());
 
 function card(p) {

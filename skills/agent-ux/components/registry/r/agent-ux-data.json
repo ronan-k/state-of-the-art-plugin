@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-ux-data",
+  "type": "registry:lib",
+  "title": "Agent UX data",
+  "description": "The data library whole: content laid out to be read at a glance, with its index.js and the wrappers of its parts.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://agent-ux.example/registry/r/agent-ux-core.json",
+    "https://agent-ux.example/registry/r/agent-ux-check-list.json",
+    "https://agent-ux.example/registry/r/agent-ux-chevron-steps.json",
+    "https://agent-ux.example/registry/r/agent-ux-content-card.json",
+    "https://agent-ux.example/registry/r/agent-ux-cover.json",
+    "https://agent-ux.example/registry/r/agent-ux-disclosure.json",
+    "https://agent-ux.example/registry/r/agent-ux-figure.json",
+    "https://agent-ux.example/registry/r/agent-ux-mark-text.json",
+    "https://agent-ux.example/registry/r/agent-ux-nav-list.json",
+    "https://agent-ux.example/registry/r/agent-ux-page-title.json",
+    "https://agent-ux.example/registry/r/agent-ux-rule.json",
+    "https://agent-ux.example/registry/r/agent-ux-table.json",
+    "https://agent-ux.example/registry/r/agent-ux-tag.json",
+    "https://agent-ux.example/registry/r/agent-ux-terms.json",
+    "https://agent-ux.example/registry/r/agent-ux-week.json"
+  ],
+  "files": [
+    {
+      "path": "data/index.js",
+      "content": "// Data: content laid out so it can be read at a glance.\nexport { VgPageTitle } from './page-title.js';\nexport { VgRule } from './rule.js';\nexport { VgTag } from './tag.js';\nexport { VgMarkText } from './mark-text.js';\nexport { VgCheckList } from './check-list.js';\nexport { VgNavList } from './nav-list.js';\nexport { VgFigure } from './figure.js';\nexport { VgTerms } from './terms.js';\nexport { VgTable } from './table.js';\nexport { VgContentCard } from './content-card.js';\nexport { VgCover } from './cover.js';\nexport { VgWeek } from './week.js';\nexport { VgChevronSteps } from './chevron-steps.js';\nexport { VgDisclosure } from './disclosure.js';\n",
+      "type": "registry:file",
+      "target": "components/agent-ux/kit/data/index.js"
+    }
+  ]
+}

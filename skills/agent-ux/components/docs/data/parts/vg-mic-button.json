@@ -1,0 +1,169 @@
+{
+ "tag": "vg-mic-button",
+ "name": "Microphone button",
+ "d": "The wide button that listens, with a halo and five bars",
+ "lib": "controls",
+ "code": "CO·09",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Press and speak",
+   "note": "Solid, thick-edged, with a halo that breathes. The bars draw the level they are given; this example makes one up.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-mic-button id=\"mic\" label=\"Say what is missing\" label-on=\"Listening, press to stop\"></vg-mic-button>\n<script type=\"module\">\n  const mic = document.getElementById('mic');\n  let timer;\n  mic.addEventListener('vg-mic-change', (e) => {\n    clearInterval(timer);\n    // A made-up voice. In your app, set level from an AnalyserNode.\n    if (e.detail.on) timer = setInterval(() => { mic.level = 0.2 + 0.8 * Math.abs(Math.sin(performance.now() / 260) * Math.sin(performance.now() / 710)); }, 90);\n  });\n</script>",
+   "code": "<vg-mic-button id=\"mic\" label=\"Say what is missing\" label-on=\"Listening, press to stop\"></vg-mic-button>\n<script type=\"module\">\n  const mic = document.getElementById('mic');\n  let timer;\n  mic.addEventListener('vg-mic-change', (e) => {\n    clearInterval(timer);\n    // A made-up voice. In your app, set level from an AnalyserNode.\n    if (e.detail.on) timer = setInterval(() => { mic.level = 0.2 + 0.8 * Math.abs(Math.sin(performance.now() / 260) * Math.sin(performance.now() / 710)); }, 90);\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "listening",
+   "title": "Listening",
+   "note": "The open state on arrival.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-mic-button on level=\"0.7\" label=\"Dictate the note\" label-on=\"Listening\"></vg-mic-button>",
+   "code": "<vg-mic-button on level=\"0.7\" label=\"Dictate the note\" label-on=\"Listening\"></vg-mic-button>",
+   "react": ""
+  },
+  {
+   "id": "unavailable",
+   "title": "No microphone",
+   "note": "Say why beside it, and offer to type.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\"><vg-mic-button disabled label=\"Speak\"></vg-mic-button><span>No microphone was found.</span><vg-button variant=\"link\">Type instead</vg-button></div>",
+   "code": "<div class=\"ex-row-center\"><vg-mic-button disabled label=\"Speak\"></vg-mic-button><span>No microphone was found.</span><vg-button variant=\"link\">Type instead</vg-button></div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "microphone voice speak listen dictate audio record level",
+ "registry": "agent-ux-mic-button",
+ "file": "controls/mic-button.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "on",
+   "attr": "on",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The microphone is open"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Speak'",
+   "reflect": false,
+   "doc": "Words while closed: \"Speak your order\""
+  },
+  {
+   "name": "labelOn",
+   "attr": "label-on",
+   "type": "String",
+   "default": "'Listening'",
+   "reflect": false,
+   "doc": "Words while open: \"Listening, press to stop\""
+  },
+  {
+   "name": "level",
+   "attr": "level",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "Loudness now, 0 to 1"
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "String",
+   "default": "'md'",
+   "reflect": true,
+   "doc": "md | lg",
+   "values": [
+    "md",
+    "lg"
+   ]
+  },
+  {
+   "name": "wide",
+   "attr": "wide",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Take the whole width"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Not available now (no permission, no device)"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-mic-change",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>on</code></td><td>Boolean</td><td>false</td><td></td></tr><tr><td><code>label</code>, <code>label-on</code></td><td>String</td><td><code>Speak</code>, <code>Listening</code></td><td></td></tr><tr><td><code>level</code></td><td>Number</td><td>0</td><td>Loudness, 0 to 1. Set it from your analyser, about every 90 ms.</td></tr><tr><td><code>size</code>, <code>wide</code>, <code>disabled</code></td><td></td><td></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-mic-change</code></td><td><code>{ on }</code></td><td>Cancelable: prevent it when the permission is refused</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>It never opens the microphone. Keyboard: Space or Enter.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_icons.js",
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/mic-button.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-mic-button",
+  "url": "https://agent-ux.example/registry/r/agent-ux-mic-button.json",
+  "wrapper": "registry/react/mic-button.tsx",
+  "target": "components/agent-ux/mic-button.tsx",
+  "component": "VgMicButton",
+  "handlers": [
+   "onChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-list",
+ "next": "vg-more-menu"
+}

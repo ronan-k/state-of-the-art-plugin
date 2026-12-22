@@ -20,11 +20,11 @@ Then open:
 - <http://localhost:4173/demo/index.html?tour>: the refund desk, playing a 2-minute guided run by itself
   (plan, question, receipt with Undo, a forged approval refused by the server, an edited approval, a failed run).
   Without `?tour` you drive it yourself; **Demo tools** in the left column holds the guided run and the forge button.
-- Add `&brand=bonk` (or `orvelle`, `segfault`, `fern`, `overprint`, `wobble`, `atlas`) to see the same console as seven invented companies,
+- Add `&brand=bonk` (or `orvelle`, `segfault`, `fern`, `overprint`, `wobble`, `atlas`, `lapcount`) to see the same console as eight invented companies,
   or use the brand select in the top bar.
 - <http://localhost:4173/docs/index.html>: every part, live, each with its own page (`docs/c.html?c=<tag>`: examples, code, API);
   `docs/blocks.html`, `docs/choreography.html` and `docs/start.html` for composed screens, motion and setup;
-  <http://localhost:4173/docs/themes.html> for the eight brands on one live screen, <http://localhost:4173/docs/brand.html> to make your own.
+  <http://localhost:4173/docs/themes.html> for the nine brands on one live screen, <http://localhost:4173/docs/brand.html> to make your own.
 
 ```bash
 tools/test.sh
@@ -39,6 +39,11 @@ With the server running, `node tools/sweep.mjs` checks every page and example in
 |---|---|---|
 | `agent/` | The control surface. Before: plan, approval, autonomy, scope. During: run track, steps, tool call, run controls, budget, clarify, rationale. After: receipt, timeline, evidence, citation, failure, taskboard, checkpoint, sub-agents, queue, context meter, trust metrics, hand-off. | `docs/index.html?lib=agent` |
 | `chat/` | Conversation as the input, not the product: Markdown that streams without snapping, a scroller that never fights the reader, message, composer. | `docs/index.html?lib=chat` |
+| `act/` | Words become actions on any page: `act()` flies from what was said to what changes, with a take-back, and six parts around it (`trace()` too). | `docs/index.html?lib=act` |
+| `controls/` | What a finger presses: buttons, segmented, stepper, filter pills, tab bar, menus on a row, and the small marks beside them. | `docs/index.html?lib=controls` |
+| `inputs/` | Fields a person or an assistant fills: text, select, autocomplete, date, code, files, tags. English, and French with `lang="fr"`. | `docs/index.html?lib=inputs` |
+| `data/` | Content read at a glance: titles, tables, lists, weeks, figures, covers. | `docs/index.html?lib=data` |
+| `layers/` | The frame of a product and what opens over it: page, bars, drawer, dialog, command palette, popover, menu, undo bar. | `docs/index.html?lib=layers` |
 | `genui/` | The protocol layer: a run store over an event stream, a mock agent whose approvals are enforced server-side, transports, and a validated renderer for UI the agent describes. | `docs/index.html?lib=genui` |
 | `kinetic/` | Words become actions: a sentence breaks apart and its key words fly to what they act on; read words pass, reversible ones snap in, costly ones wait at a gate; undo plays it backward. Each brand moves differently. | `kinetic/stage.html` |
 | `client/` | The customer's side, mobile first: a phone frame, assistant sheet, permission ask, a form the assistant fills live, voice mode, "what your assistant did", case tracker, not sure, hand-off to a person, receipt, waiting. | `client/gallery.html` |
@@ -95,12 +100,14 @@ Nothing was copied from those libraries; the parts are written from scratch on t
 
 - Built on 2026-12-18 and 19 by Claude Fable 5.2 (the agent, chat, states, GenUI, observe, canvas and docs libraries,
   the refund-desk demo) and Claude Opus 5.5 (client screens, kinetic scene and voice mode, eight brands with their
-  own choreography, moods, use cases, the React registry). Looks were checked by fresh agents playing non-technical
+  own choreography, moods, use cases, the React registry). The act, controls, inputs, data and layers libraries, the
+  Lapcount brand and the anatomy tokens came on 2026-12-22. Looks were checked by fresh agents playing non-technical
   judges scoring screenshots, not by real people.
-- The React registry (`registry/`, shadcn format) covers all 97 parts: 101 items with the core, the themes and two blocks.
+- The React registry (`registry/`, shadcn format) covers all 159 parts: 168 items with the core, the themes, two blocks and five whole
+  libraries.
   On 2026-12-22 the kit's items were installed, type-checked, built and rendered in one stack only, Next.js 16 with
   React 19. That run came before the items took their `agent-ux-` prefix and was not repeated since; the host URL is a
-  placeholder. Details: `registry/README.md`.
+  placeholder. The 62 newest wrappers were type-checked only, never run in an app. Details: `registry/README.md`.
 - Headless and pane captures come out black or frozen when the app window is hidden; check a capture before trusting it.
 
 - Two fresh design reviews were run. The items left open by the second one were each reproduced again on 2026-12-22:

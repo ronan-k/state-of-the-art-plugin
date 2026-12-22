@@ -44,7 +44,7 @@ export class VgHostCard extends VgElement {
 
   static styles = css`
     :host { display: block; container-type: inline-size; width: 100%; max-width: 480px; min-width: 0; }
-    .card { position: relative; background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); overflow: clip; }
+    .card { position: relative; background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); overflow: clip; }
     /* The tier edge and mark of vg-approval, so a refund looks the same wherever it is asked for. */
     .card[data-tier]::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--vg-read); z-index: 1; }
     .card[data-tier="write"]::before { background: var(--vg-write); }

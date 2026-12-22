@@ -1,0 +1,31 @@
+<vg-example id="overview" title="A table to read" note="Quiet headers, figures on their right edge, a thick rule above the total. Under 460 px each row becomes a block." width="620" card>
+  <vg-table id="tb" kicker="November" label="What the workshop shipped"></vg-table>
+  <script type="module">
+    const table = document.getElementById('tb');
+    table.columns = [
+      { key: 'item', label: 'Item' },
+      { key: 'made', label: 'Made', type: 'number' },
+      { key: 'back', label: 'Came back', type: 'number' },
+      { key: 'price', label: 'Sales', type: 'money' },
+    ];
+    table.rows = [
+      { id: 'a', item: 'Satchel, natural', made: 14, back: 1, price: 8260, href: '#satchel' },
+      { id: 'b', item: 'Card holder', made: 122, back: 0, price: 7930, href: '#card-holder' },
+      { id: 'c', item: 'Belt, two buckles', made: 31, price: 4185.5, href: '#belt' },
+    ];
+    table.total = { item: 'Total', made: 167, back: 1, price: 20375.5 };
+  </script>
+</vg-example>
+
+<vg-example id="phone" title="On a phone" note="The same table at 320 px: the name of the row on top, each figure beside its label." width="320">
+  <vg-table id="tb-p" label="Lap times"></vg-table>
+  <script type="module">
+    const table = document.getElementById('tb-p');
+    table.columns = [{ key: 'lap', label: 'Lap' }, { key: 'time', label: 'Time', type: 'number', unit: 's', decimals: 3 }, { key: 'gap', label: 'To best', type: 'number', unit: 's', decimals: 3 }, { key: 'tyre', label: 'Tyre' }];
+    table.rows = [{ lap: 'Lap 12', time: 92.418, gap: 0, tyre: 'Medium' }, { lap: 'Lap 13', time: 92.907, gap: 0.489, tyre: 'Medium' }];
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No rows" note="Says so, in the frame it would have filled." width="480">
+  <vg-table label="Returns this week" empty="Nothing came back this week." columns='[{"key":"a","label":"Item"}]'></vg-table>
+</vg-example>

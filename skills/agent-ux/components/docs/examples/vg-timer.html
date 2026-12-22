@@ -1,0 +1,24 @@
+<vg-example id="overview" title="Eighteen minutes of rice" note="The gauge fills as time goes. It rings only if you pressed Start, thirty seconds at most." width="460" card>
+  <vg-timer id="tm" label="Rice, first stir" seconds="1080"></vg-timer>
+  <script type="module" data-nocode>
+    // The gallery card shows it under way.
+    if (document.documentElement.classList.contains('fr-fit-card')) { const t = document.getElementById('tm'); t.seconds = 1080; t.state = 'running'; }
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Time is up" note="Three seconds, to see the end: the colour turns, it is announced, and Stop silences it." width="460">
+  <vg-timer id="td" label="Tea" seconds="3"></vg-timer>
+  <p class="ex-ev" id="td-ev" data-nocode>Press Start.</p>
+  <script type="module" data-nocode>
+    const t = document.getElementById('td');
+    for (const n of ['vg-start', 'vg-pause', 'vg-done', 'vg-stop']) t.addEventListener(n, (e) => { document.getElementById('td-ev').textContent = `${n} ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="compact" title="Several at once" note="compact holds on one line: for a header, or a corner of the screen while you read something else." width="340">
+  <div class="ex-stack">
+    <vg-timer compact label="Rice" seconds="1080" state="running"></vg-timer>
+    <vg-timer compact label="Stock" seconds="2400" state="running"></vg-timer>
+    <vg-timer compact label="Parmesan crisps in the lower oven" seconds="420"></vg-timer>
+  </div>
+</vg-example>

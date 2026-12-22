@@ -1,0 +1,80 @@
+<vg-example id="overview" title="A basket, from the side" note="It slides in over a veil, keeps Tab inside, and gives focus back. Drag its header towards the edge to throw it away." card>
+  <button type="button" class="ex-btn" id="dr-open">Open the basket</button>
+  <vg-drawer id="dr" heading="Tonight’s basket" open>
+    <vg-notice tone="success" heading="Arrives before 01:40" message="Two streets away from you."></vg-notice>
+    <p><strong>Salted caramel popcorn</strong><br>2 bags, 7,80 €</p>
+    <p><strong>Cherry cola</strong><br>4 cans, 6,40 €</p>
+    <p><label>Note for the rider<br><input class="ex-btn" type="text" value="Ring twice, the bell is shy"></label></p>
+    <button slot="footer" type="button" class="ex-btn" id="dr-pay">Order, 14,20 €</button>
+    <button slot="footer" type="button" class="ex-btn" id="dr-later">Keep it for later</button>
+  </vg-drawer>
+  <p class="ex-ev" id="dr-ev" data-nocode>Close it with Escape, the veil, the cross or a drag.</p>
+  <script type="module">
+    const drawer = document.getElementById('dr');
+    document.getElementById('dr-open').addEventListener('click', () => drawer.show());
+    for (const id of ['dr-pay', 'dr-later']) document.getElementById(id).addEventListener('click', () => drawer.close());
+  </script>
+  <script type="module" data-nocode>
+    document.getElementById('dr').addEventListener('vg-close', (e) => { document.getElementById('dr-ev').textContent = `vg-close ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="edges" title="From any edge" note="The same panel from the start, the end, the top or the bottom. On a phone the bottom one is within reach of the thumb.">
+  <div class="ex-row" id="ed">
+    <button type="button" class="ex-btn" data-side="start">Start</button>
+    <button type="button" class="ex-btn" data-side="end">End</button>
+    <button type="button" class="ex-btn" data-side="top">Top</button>
+    <button type="button" class="ex-btn" data-side="bottom">Bottom</button>
+  </div>
+  <vg-drawer id="ed-dr" heading="What you need">
+    <p>300 g carnaroli rice</p>
+    <p>1 litre of stock, kept hot</p>
+    <p>A handful of parmesan, grated at the last minute</p>
+  </vg-drawer>
+  <script type="module">
+    const drawer = document.getElementById('ed-dr');
+    document.getElementById('ed').addEventListener('click', (e) => {
+      if (!e.target.dataset.side) return;
+      drawer.side = e.target.dataset.side;
+      drawer.show();
+    });
+  </script>
+</vg-example>
+
+<vg-example id="menu" title="The sections of a phone" note="A side rail put in a drawer: the menu of a site on a phone. Choosing a section closes it.">
+  <button type="button" class="ex-btn" id="mn-open">Menu</button>
+  <vg-drawer id="mn" side="start" size="300px" heading="Lapcount">
+    <vg-side-rail id="mn-rail" fixed current="results"></vg-side-rail>
+  </vg-drawer>
+  <script type="module">
+    const drawer = document.getElementById('mn');
+    const rail = document.getElementById('mn-rail');
+    rail.items = [
+      { id: 'today', label: 'Today', icon: 'home' },
+      { id: 'results', label: 'Results', icon: 'clock', count: 3 },
+      { id: 'runners', label: 'Runners', icon: 'user' },
+      { id: 'prefs', label: 'Preferences', icon: 'sliders', group: 'me' },
+    ];
+    document.getElementById('mn-open').addEventListener('click', () => drawer.show());
+    rail.addEventListener('vg-navigate', () => drawer.close());
+  </script>
+</vg-example>
+
+<vg-example id="unsaved" title="Unsaved work" note="With sticky, a click on the veil does nothing; the host can also refuse to close, here while the note is not saved.">
+  <button type="button" class="ex-btn" id="un-open">Write a note</button>
+  <vg-drawer id="un" heading="Note for the workshop" sticky>
+    <p><label>What should the saddler know<br><textarea class="ex-btn" id="un-t" rows="4" cols="30" autofocus>The strap rubs at the third hole.</textarea></label></p>
+    <vg-notice id="un-n" tone="warning" heading="This note is not saved" message="Save it, or empty the field to leave." hidden></vg-notice>
+    <button slot="footer" type="button" class="ex-btn" id="un-save">Save the note</button>
+  </vg-drawer>
+  <script type="module">
+    const drawer = document.getElementById('un');
+    const text = document.getElementById('un-t');
+    const warn = document.getElementById('un-n');
+    document.getElementById('un-open').addEventListener('click', () => { warn.hidden = true; drawer.show(); });
+    drawer.addEventListener('vg-close', (e) => {
+      if (text.value.trim()) { e.preventDefault(); warn.hidden = false; }
+    });
+    document.getElementById('un-save').addEventListener('click', () => drawer.close());
+  </script>
+</vg-example>

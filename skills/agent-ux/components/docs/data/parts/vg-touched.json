@@ -1,0 +1,151 @@
+{
+ "tag": "vg-touched",
+ "name": "Written by the assistant",
+ "d": "Shows which field the assistant filled, what was there before, and puts it back",
+ "lib": "act",
+ "code": "AC·06",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Written by the assistant",
+   "note": "The two fields it filled are tinted for a moment. The line under each stays: who wrote it, what was there before, and a way to put it back.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<style>\n  .tf { display: grid; gap: var(--vg-s-5); padding: var(--vg-s-6); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .tf label { display: block; margin-bottom: var(--vg-s-2); font-size: var(--vg-text-sm); font-weight: 600; }\n  .tf input { display: block; width: 100%; height: var(--vg-control-h); padding: 0 var(--vg-s-4); border: var(--vg-border-w) solid var(--vg-line-strong); border-radius: var(--vg-field-radius); background: transparent; color: var(--vg-fg); font: var(--vg-text-md) var(--vg-font-sans); }\n  .tf input:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }\n</style>\n<div class=\"tf\">\n  <div><label for=\"tf-w\">What</label><input id=\"tf-w\" value=\"Birthday dinner, Nora\"></div>\n  <div><label for=\"tf-h\">Time</label><vg-touched id=\"tf-th\" note=\"from Nora’s message\" was=\"19:00\"><input id=\"tf-h\" value=\"19:00\"></vg-touched></div>\n  <div><label for=\"tf-p\">Where</label><vg-touched id=\"tf-tp\" note=\"from Nora’s message\" was=\"To decide\"><input id=\"tf-p\" value=\"To decide\"></vg-touched></div>\n</div>\n<div class=\"ex-bar\"><button type=\"button\" id=\"tf-go\">Fill it in</button></div>\n<script type=\"module\">\n  const write = (wrap, value) => {\n    wrap.querySelector('input').value = value;\n    wrap.on = false;\n    wrap.on = true;\n  };\n  const time = document.getElementById('tf-th');\n  const place = document.getElementById('tf-tp');\n  for (const w of [time, place]) w.addEventListener('vg-touched-back', () => { w.querySelector('input').value = w.was; });\n  document.getElementById('tf-go').onclick = () => { write(time, '20:00'); setTimeout(() => write(place, 'Chez Mina, back room'), 300); };\n</script>\n<script type=\"module\" data-nocode>\n  const go = document.getElementById('tf-go');\n  setTimeout(() => go.click(), 700);\n  if (document.documentElement.classList.contains('fr-fit-card')) setInterval(() => go.click(), 4500);\n</script>",
+   "code": "<style>\n  .tf { display: grid; gap: var(--vg-s-5); padding: var(--vg-s-6); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .tf label { display: block; margin-bottom: var(--vg-s-2); font-size: var(--vg-text-sm); font-weight: 600; }\n  .tf input { display: block; width: 100%; height: var(--vg-control-h); padding: 0 var(--vg-s-4); border: var(--vg-border-w) solid var(--vg-line-strong); border-radius: var(--vg-field-radius); background: transparent; color: var(--vg-fg); font: var(--vg-text-md) var(--vg-font-sans); }\n  .tf input:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }\n</style>\n<div class=\"tf\">\n  <div><label for=\"tf-w\">What</label><input id=\"tf-w\" value=\"Birthday dinner, Nora\"></div>\n  <div><label for=\"tf-h\">Time</label><vg-touched id=\"tf-th\" note=\"from Nora’s message\" was=\"19:00\"><input id=\"tf-h\" value=\"19:00\"></vg-touched></div>\n  <div><label for=\"tf-p\">Where</label><vg-touched id=\"tf-tp\" note=\"from Nora’s message\" was=\"To decide\"><input id=\"tf-p\" value=\"To decide\"></vg-touched></div>\n</div>\n<div class=\"ex-bar\"><button type=\"button\" id=\"tf-go\">Fill it in</button></div>\n<script type=\"module\">\n  const write = (wrap, value) => {\n    wrap.querySelector('input').value = value;\n    wrap.on = false;\n    wrap.on = true;\n  };\n  const time = document.getElementById('tf-th');\n  const place = document.getElementById('tf-tp');\n  for (const w of [time, place]) w.addEventListener('vg-touched-back', () => { w.querySelector('input').value = w.was; });\n  document.getElementById('tf-go').onclick = () => { write(time, '20:00'); setTimeout(() => write(place, 'Chez Mina, back room'), 300); };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "kinds",
+   "title": "Five ways to show it",
+   "note": "trace(el, kind) works on any element, a table row included. Written, pointed at, aimed at by a voice command, a new line, a new answer.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<style>\n  .tk { width: 100%; border-collapse: collapse; background: var(--vg-surface); font-size: var(--vg-text-md); }\n  .tk td { padding: var(--vg-s-4) var(--vg-s-5); border-bottom: var(--vg-border); }\n  .tk td + td { text-align: end; }\n</style>\n<table class=\"tk\"><tbody id=\"tk\"><tr><td>Milk</td><td>2</td></tr><tr><td>Eggs</td><td>6</td></tr><tr><td>Honey</td><td>1</td></tr></tbody></table>\n<div class=\"ex-bar\" id=\"tk-b\"><button type=\"button\" data-k=\"written\">Written</button><button type=\"button\" data-k=\"pointed\">Pointed at</button><button type=\"button\" data-k=\"target\">Aimed at</button><button type=\"button\" data-k=\"row\">New line</button><button type=\"button\" data-k=\"reply\">New answer</button></div>\n<script type=\"module\">\n  import { trace } from '../act/index.js';\n  const row = document.getElementById('tk').rows[1];\n  document.getElementById('tk-b').onclick = (e) => { const b = e.target.closest('button'); if (b) trace(row, b.dataset.k); };\n  setTimeout(() => trace(row, 'written'), 500);\n</script>",
+   "code": "<style>\n  .tk { width: 100%; border-collapse: collapse; background: var(--vg-surface); font-size: var(--vg-text-md); }\n  .tk td { padding: var(--vg-s-4) var(--vg-s-5); border-bottom: var(--vg-border); }\n  .tk td + td { text-align: end; }\n</style>\n<table class=\"tk\"><tbody id=\"tk\"><tr><td>Milk</td><td>2</td></tr><tr><td>Eggs</td><td>6</td></tr><tr><td>Honey</td><td>1</td></tr></tbody></table>\n<div class=\"ex-bar\" id=\"tk-b\"><button type=\"button\" data-k=\"written\">Written</button><button type=\"button\" data-k=\"pointed\">Pointed at</button><button type=\"button\" data-k=\"target\">Aimed at</button><button type=\"button\" data-k=\"row\">New line</button><button type=\"button\" data-k=\"reply\">New answer</button></div>\n<script type=\"module\">\n  import { trace } from '../act/index.js';\n  const row = document.getElementById('tk').rows[1];\n  document.getElementById('tk-b').onclick = (e) => { const b = e.target.closest('button'); if (b) trace(row, b.dataset.k); };\n  setTimeout(() => trace(row, 'written'), 500);\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 480,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "trace highlight filled field changed autofill form row undo restore previous value attribution",
+ "registry": "agent-ux-touched",
+ "file": "act/touched.js",
+ "module": "act/index.js",
+ "props": [
+  {
+   "name": "kind",
+   "attr": "kind",
+   "type": "String",
+   "default": "'written'",
+   "reflect": false,
+   "doc": "What to show when it is marked: written, pointed, target, row or reply",
+   "values": [
+    "written",
+    "pointed",
+    "target",
+    "row",
+    "reply"
+   ]
+  },
+  {
+   "name": "on",
+   "attr": "on",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "The content was written by the assistant: shows the line under it. Setting it plays the trace."
+  },
+  {
+   "name": "by",
+   "attr": "by",
+   "type": "String",
+   "default": "'Assistant'",
+   "reflect": false,
+   "doc": "Who wrote it"
+  },
+  {
+   "name": "was",
+   "attr": "was",
+   "type": "String",
+   "reflect": false,
+   "doc": "What was there before, in words: \"19:00\". Offers Put back"
+  },
+  {
+   "name": "note",
+   "attr": "note",
+   "type": "String",
+   "reflect": false,
+   "doc": "Why, or from where: \"from Nora's message\""
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-touched-back",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "act/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Wraps something the assistant wrote. The tint fades; who wrote it, what was there before and Put back stay.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>kind</code></td><td>String</td><td><code>written</code></td><td><code>written</code>, <code>pointed</code>, <code>target</code>, <code>row</code> or <code>reply</code></td></tr><tr><td><code>on</code></td><td>Boolean</td><td><code>false</code></td><td>Written by the assistant. Setting it plays the trace</td></tr><tr><td><code>by</code></td><td>String</td><td><code>Assistant</code></td><td>Who wrote it</td></tr><tr><td><code>was</code></td><td>String</td><td></td><td>What was there before; offers Put back</td></tr><tr><td><code>note</code></td><td>String</td><td></td><td>Why, or from where</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Event: <code>vg-touched-back</code> <code>{ was }</code>, cancelable; the page restores the value. Method: <code>mark()</code> plays the trace again. Keyboard: Put back is a button; focus goes to the content afterwards.</p>"
+   }
+  ]
+ },
+ "files": [
+  "act/_dom.js",
+  "act/_math.js",
+  "act/act-layer.js",
+  "act/engine.js",
+  "act/touched.js",
+  "act/trace.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "motion/_util.js",
+  "motion/spring.js"
+ ],
+ "install": {
+  "item": "agent-ux-touched",
+  "url": "https://agent-ux.example/registry/r/agent-ux-touched.json",
+  "wrapper": "registry/react/touched.tsx",
+  "target": "components/agent-ux/touched.tsx",
+  "component": "VgTouched",
+  "handlers": [
+   "onBack"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-spoken-line",
+ "next": "vg-attachment"
+}
