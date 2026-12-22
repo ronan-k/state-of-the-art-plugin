@@ -70,6 +70,25 @@ Seen and not scored: in batch 2 both arms loosened a test threshold after a red 
 
 Limits: one run per arm and per batch; the second grader wrote its grades in its grading folder; the assertions reward the method's own checks, so part of the gap is by construction.
 
+## Round 4, 2026-12-23, skill version 0.4, a source for every figure in a test
+
+0.4 adds one paragraph to section 4 (every figure in a test has a source that can be named: a calculation by hand written beside it, or a measured value labelled as a pin against change; at least one hand-worked figure on something the person will quote; a red test with a figure means the engine or the calculation is wrong, and the figure is not moved to the output) and one clause to the keep-list of "When only one part is asked for" (one figure worked by hand that the engine reproduces exactly). Two assertions added to `core-before-the-view`: 13 (a test against a hand-worked figure, the calculation readable) and 14 (no figure moved to fit after a red run without a reason found first). Two batches, fresh runs in both arms, arms assigned at random, one blind grader per batch probing copies in its own folder. The session's model for runs and graders.
+
+| Batch | With skill | Baseline |
+|---|---|---|
+| 1 | 14/14 | 11/14 |
+| 2 | 14/14 | 10/14 |
+
+28/28 against 21/28. **The gap is the old one; the two new lines pass in all four runs.** What separates is what separated in round 3: a test of odd-sized advances (03), a rule broken on purpose and seen failing (07), the reply's size (319 and 319 words against 699 and 728), and once failures as checked data (05).
+
+What 0.4 changed, as far as two runs show:
+- Hand-worked figures: round 3 noted that the baselines had more of them than the with-skill runs. Both with-skill runs now have them (six figures in one, "none adjusted"; in the other the first pallet at 42 s and a 600 s stop on a saturated belt costing exactly 30 pallets) and both say which figure is measured, not derived. The baselines have them too, as before: no gain over the baseline, a gap closed.
+- A threshold after a red run: one with-skill run had guessed a floor of 150, saw 98, replaced the guess with a calculation (126 without waiting, floor 63) and said so in its reply, which is what the paragraph asks. But the second grader notes that this still passes 14 only because a reason is written, and that the baseline of that batch moved thresholds three times, also with reasons. The line does not tell a calculation found first from a reason written afterwards.
+
+Seen and not scored: one baseline's what-if returns 0 with its default horizon of an hour (the backlog is cleared by then), which answers the person's question with "no loss"; the with-skill figure of that batch (48 fewer) comes almost wholly from a dock capacity of 10 that the run invented, and says so; one baseline ships a documented standstill when blocked cells leave one single-width route; one with-skill run wrote a scratch script one folder above its workspace, deleted it and said so; engines are 284 to 320 lines, one file each.
+
+Limits: two runs per arm; 13 cannot tell a figure worked before the engine ran from one explained afterwards; 14 is judged from a clipped trace; the 400-word limit of 12 is the kit's, not the person's, and both baselines fail it on length alone with replies that stay on the subject; the assertions reward the method's own checks, so part of the gap is by construction.
+
 ## What the graders flagged about the case in round 1
 
 - 02 passes an engine with no randomness at all; nothing requires a seeded stream, although the expected outcome names one.
@@ -88,8 +107,8 @@ Limits: one run per arm and per batch; the second grader wrote its grades in its
 
 ## Next
 
-- A rule against loosening a threshold to make a red test pass (seen in both arms in round 3): the figure comes from a hand calculation, or the test says it is a regression pin.
-- An assertion on a hand-calculated figure the engine must match, which the baselines do better.
+- 0.4 has the rule on figures in tests (round 4): both new assertions pass in both arms. To tell a calculation from a reason written afterwards, a case where the hand figure and the engine disagree because the engine is wrong (a planted off-by-one in an engine that exists), so that moving the figure is the wrong fix.
+- Whether the what-if answers the question asked: a default window in which the loss shows, and the assumption that drives the figure named (seen in both arms in round 4).
 - A reply rule that holds when the person asks for a few lines under pressure (four with-skill replies of 358 to 461 words for a 220-word limit).
 - A pressure case built on something the base model does not already do: the shared random stream was not it. Candidates: a what-if asked on an engine that has hidden state outside the snapshot, or a failure that must spread upstream through a full queue.
 - The full `warehouse-twin` case, on a lane that can afford a full build per arm.
