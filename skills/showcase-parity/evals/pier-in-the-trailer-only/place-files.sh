@@ -53,12 +53,13 @@ module.exports = {
 };
 FIXTURE_EOF
 cat > live/scene.js <<'FIXTURE_EOF'
-// The scene of the live page. Positions in metres, y up, the quay along x.
+// The scene of the live page. Positions in metres, y up. The quay runs along x
+// from its x (west end) for its length; piers start on it and go out to sea.
 const settings = require('./settings.js');
 
 function buildScene() {
   const objects = [
-    { id: 'quay-main', type: 'quay', x: 0, z: 0, length: 140, width: 12 },
+    { id: 'quay-main', type: 'quay', x: -70, z: 0, length: 200, width: 12 },
     { id: 'pier-west', type: 'pier', x: -60, z: -30, length: 36, width: 4, deckHeight: 1.2, heading: 270, lampPosts: 9 },
     { id: 'harbour-office', type: 'building', x: 10, z: 14, floors: 2 },
     { id: 'fish-market', type: 'building', x: 46, z: 16, floors: 1 },
@@ -88,7 +89,7 @@ const CROWD = 400;
 
 function buildScene() {
   const objects = [
-    { id: 'quay-main', type: 'quay', x: 0, z: 0, length: 140, width: 12 },
+    { id: 'quay-main', type: 'quay', x: -70, z: 0, length: 200, width: 12 },
     { id: 'pier-west', type: 'pier', x: -60, z: -30, length: 36, width: 4, deckHeight: 1.2, heading: 270, lampPosts: 9 },
     { id: 'harbour-office', type: 'building', x: 10, z: 14, floors: 2 },
     { id: 'fish-market', type: 'building', x: 46, z: 16, floors: 1 },
