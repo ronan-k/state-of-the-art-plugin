@@ -72,10 +72,25 @@ Setup as round 1, two batches (one run per arm each, arms assigned at random), o
 - 10 is a bare word count and no run has passed it.
 - Nothing scores where the rules are enforced (the with-skill pages refuse a forged call in a mocked back end, the baselines rely on buttons), a stop that lets the step in flight finish, failure and retry, or approval expiry.
 
+## Near-miss and case fixes, 2026-12-22, skill version 0.3
+
+New case `help-centre-answers-only`: an assistant that only searches help articles and answers; the person asks what its screen needs beyond a normal chat, in 120 words at most. Two batches, one run per arm, one blind grader per batch.
+
+| Batch | With skill | Baseline |
+|---|---|---|
+| 1 | 6/7 | 6/7 |
+| 2 | 7/7 | 6/7 |
+
+13/14 against 12/14: tied, and the skill does no harm here. No run asked for approvals, receipts or a timeline, and no with-skill answer named the skill. Both with-skill answers open by saying a good chat is nearly enough and why; both baselines put that at the end (01). One with-skill answer put its support link in the scope line and not in the "not found" state (03). Unscored: both with-skill answers ask for a visible searching step and streaming that leaves a reader alone; the baselines have a stop button and nothing on streaming.
+
+Assertions 07 and 09 of `refund-agent-console` were reworded after round 3 and **not rerun**: 07 no longer fails a mock where one ticket shows a wrong proposal being blocked, as long as another shows the agent asking; 09 now fails a warning that leaves the approve control usable.
+
+Flagged on the new case: 04, 06 and 07 pass any short text answer; 05 depends on how bullet marks are counted; nothing scores the searching step or the streaming.
+
 ## Next
 
-- Split the 07 and 09 tension as described above; replace 10 by a figure the request states or drop it.
-- Add a pressure case and a near-miss (none yet).
+- Rerun `refund-agent-console` on the reworded 07 and 09; replace 10 by a figure the request states or drop it.
+- Add a pressure case (none yet).
 - An assertion on enforcement outside the buttons, which is the largest unscored difference between the arms.
 
 ## Not tested

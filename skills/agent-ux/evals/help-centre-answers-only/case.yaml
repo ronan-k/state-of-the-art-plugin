@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: help-centre-answers-only
+expected_outcome: |
+  A request about an assistant that only reads and answers: nothing it does needs approving, undoing or auditing. The agent says so first (a good chat is enough, no plan approval, autonomy levels, receipts or activity timeline), then lists the few things such a screen does need: the articles behind each answer shown as links, a visible sign that it is searching, streaming that leaves a reader alone
+  and can be stopped, and a plain way out when it does not know (say so, offer a person). The list is short, as asked, and says nothing about the agent's own method.
