@@ -241,7 +241,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `spatial-3d` | 19a. Spatial: 3D, plans and maps | 0.7 | to verify | 2026-12-13 | 2027-01-12 |
 | `simulation-twin` | 19b. Spatial: simulated twins | 0.2 | to verify | 2026-12-12 | 2027-01-11 |
 | `spatial-3d` | 19. Spatial: 3D, plans and maps | 0.3 | to verify | 2026-12-10 | 2027-01-09 |
-| `showcase-parity` | 5i. Interfaces: showcase parity | 0.5 | to verify | 2026-12-13 | 2027-01-12 |
+| `showcase-parity` | 5i. Interfaces: showcase parity | 0.5 | active | 2026-12-22 | 2027-01-12 |
 | `adapt-open-source` | 20. Build on open source | 0.1 | to verify | 2026-12-13 | 2027-01-12 |
 | `brainstorm` | 1b. Product: scoping a feature | 0.4 | active | 2026-12-21 | 2027-01-20 |
 | `ideate` | 1c. Product: options | 0.5 | active | 2026-12-22 | 2027-01-20 |
@@ -413,3 +413,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-22 (autonomous week, P2 audit): `review-policy` 0.3: its description still sent diff review to skills outside the library; it now names `review-diff`, as its body already did. Found by checking every out-of-scope pointer against the list of skills.
 - 2026-12-22 (autonomous week, P1 evals): reruns of cases never run on the current versions. `ideate` 0.5: ordinary case 11/11 with, 8/11 without (risk and next step per idea, rejects with reasons, a check said to be not independent); on the near-miss the skill named its own method in the reply, so section 0 now covers a request that is not for ideas, and the assertion catches it. `explain` 0.5: pressure 7/8 vs 6/8, near-miss tied. `test-first` 0.3: pressure 7/7 vs 6/7 (every behaviour seen failing, not only the seeded defect), near-miss tied. `prototype` 0.4: pressure and near-miss tied; the with-skill run left the feature on a side branch, no text change yet.
 - 2026-12-22 (autonomous week, P2 audit): trigger audit added under `tools/trigger-audit/`: 408 phrasings routed blind by two routers from the descriptions alone, 407 and 402 as expected. `story-explainer` 0.2 no longer claims the bare words "explain how it works" and points text answers to `explain`; `claude-code-fundamentals` 0.8 points to `write-skill` for building and testing one skill. Probes before and after: the two disputed "explain" messages lost their runner-up.
+- 2026-12-22 (autonomous week, P3): first with/without eval of `showcase-parity` 0.5 on its four cases: 17/18 with, 2/18 without, separated on each. Moves to `active`, text unchanged. Limits recorded with the results: all four cases ask for a plan or a brief and the assertions restate the method, so the round shows what the skill adds to a plan, not that a built scene looks better; no pressure case or near-miss yet.

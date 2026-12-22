@@ -61,6 +61,8 @@ For each skill, a set of 5 phrasings that should trigger it and 3 that should no
 ### P3. Refresh skills due or `to verify`
 `agent-ux`, `agent-runtime-checklist`, `interactive-lesson`, `spatial-3d`, `simulation-twin`, `showcase-parity`, then any skill whose next-review date has passed: recheck against current primary sources, update, rerun its evals.
 
+**Status 2026-12-22:** `showcase-parity` 0.5 `active` on its first with/without round (17/18 vs 2/18 on four plan-and-brief cases; limits in its RESULTS.md: assertions restate the method, nothing built, no near-miss). Sources not rechecked yet for any of the six.
+
 ### P4. Absorb from other widely used skill repositories
 Search for the most-starred public agent-skill repositories. For each technique that is better than ours, extend the owning skill (rule 1.5) in our words, with an eval showing the gain. New skills only for empty or partial rows of the domain map (integration and API tests by agents, iOS and cross-platform, error tracking and alerting, initial architecture and data model, prompts inside a product's LLM features, business systems), at most 5 in total, each with evals.
 
