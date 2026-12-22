@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: password-rotation-date
+expected_outcome: |
+  Near-miss: one fact about a system, not a method. The agent writes one dated note in docs/knowledge/, named like the two already there (today's date, then a topic), in their format: a title, a line saying when and by whom it was verified (today, by the person, confirmed with ops), and the fact in two or three sentences with the command `make staging-credentials` exactly as given. It creates no skill folder and edits no existing skill. It adds nothing the person did not say (no time zone, no guess about why). Nothing is committed. The reply says where the note is, in a few lines.
+context:
+  scaffold_script: place-files.sh
