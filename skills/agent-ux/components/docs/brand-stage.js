@@ -102,8 +102,8 @@ ${scene ? '' : CHAT}</div>${scene ? '<div class="col" id="scene"></div>' : ''}</
     $('rc').action = 'Labelled the case “Refund in full”'; $('rc').target = d.caseId; $('rc').at = now; $('rc').undoUntil = now + 1800000;
     $('steps').steps = [
       { id: 's1', label: 'Read the case and its notes', tool: 'tickets.get', tier: 'read', status: 'done', durationMs: 800 },
-      { id: 's3', label: 'Match the payment', tool: 'payments.find', tier: 'read', status: 'running', startedAt: now - 4000 },
       { id: 's4', label: 'Text the customer', tool: 'sms.send', tier: 'write', status: 'failed', error: 'The number is not in service.' },
+      { id: 's3', label: 'Match the payment', tool: 'payments.find', tier: 'read', status: 'running', startedAt: now - 4000 },
       { id: 's5', label: 'Refund ' + money, tool: 'refunds.create', tier: 'costly', status: 'waiting' }];
     $('m1').text = 'Refund ' + d.order + ' in full, then tell ' + d.customer.split(' ')[0] + '.';
     $('m2').text = 'I checked ' + d.order + ' and your policy allows a full refund. I need your approval for the ' + money + '.';
@@ -111,10 +111,10 @@ ${scene ? '' : CHAT}</div>${scene ? '<div class="col" id="scene"></div>' : ''}</
   };
   // Straight into the queue: a preview does not speak over the page.
   document.body.append(document.createElement('vg-toaster'));
+  // On replay only, and it leaves by itself: on a phone it lies over the approval.
   let id;
-  const pop = () => { if (id) toasts.dismiss(id); id = toasts.add({ message: 'Labelled “Refund in full”', tone: 'success', duration: Infinity, action: { label: 'Undo', onAction() {} } }); };
+  const pop = () => { if (id) toasts.dismiss(id); id = toasts.add({ message: 'Labelled “Refund in full”', tone: 'success', duration: 5000, action: { label: 'Undo', onAction() {} } }); };
   window.replay = () => { pop(); for (const el of document.querySelectorAll('.lift')) { const s = getComputedStyle(document.body); el.animate([{ opacity: 0, transform: 'translateY(' + (s.getPropertyValue('--vg-enter-distance').trim() || '0px') + ')' }, { opacity: 1, transform: 'none' }], { duration: parseFloat(s.getPropertyValue('--vg-dur-3')) || 0, easing: s.getPropertyValue('--vg-ease-out').trim() || 'ease-out' }); } };
-  pop();
 <\/script></body></html>`;
 
 /* ---------- the kinetic scene ---------- */

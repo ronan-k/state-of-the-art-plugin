@@ -155,7 +155,7 @@
    {
     "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Each meter has <code>role=&quot;meter&quot;</code>. Crossing 80% is announced politely once, reaching the limit assertively once.</p>"
+    "html": "<p>Accessibility: each meter has <code>role=&quot;meter&quot;</code>. Crossing 80% is announced politely once, reaching the limit assertively once.</p>"
    }
   ]
  },
@@ -187,6 +187,10 @@
   {
    "label": "Refund desk",
    "block": "refund-desk"
+  },
+  {
+   "label": "Run review",
+   "block": "run-review"
   }
  ],
  "prev": "vg-autonomy",

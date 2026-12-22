@@ -16,7 +16,7 @@ Paths are relative to the kit's root folder. Page URLs are relative to `docs/`; 
 ## Where the facts are
 
 - `docs/data/index.json`: every part, library and block, machine readable.
-- `docs/data/parts/<tag>.json`: props (name, attribute, type, default, doc), events, slots, the reference text, runnable examples with their HTML and React code, the files to copy, the registry item.
+- `docs/data/parts/<tag>.json`: props (name, attribute, type, default, doc), events, slots, the reference text, runnable examples with their HTML, the files to copy, the registry item. No React code: the React tab of `docs/c.html` writes it from the running example.
 - `docs/frame.html?c=<tag>&ex=<example id>&brand=<id>&theme=light|dark`: one example alone on a page, to look at or screenshot.
 - `CONVENTIONS.md`: rules every part follows, shared data shapes (plan, step, receipt, approval), the run event stream. `DESIGN.md`: the look and its reasons.
 - `registry/README.md`: React wrappers; install with `npx shadcn@latest add https://agent-ux.example/registry/r/<item>.json` (the host is a placeholder until the registry is published).
@@ -24,11 +24,11 @@ Paths are relative to the kit's root folder. Page URLs are relative to `docs/`; 
 ## Pages
 
 - [All parts](index.html): live gallery with search
-- [Blocks](blocks.html): 14 whole screens built from parts, with code
+- [Blocks](blocks.html): 17 whole screens built from parts, with code
 - [Motion](choreography.html): eight brand choreographies and four moods of the kinetic scene
-- [Brand](brand.html): make a brand of your own on real parts, check its contrast, copy the pack as CSS
+- [Brand builder](brand.html): make a brand of your own on real parts, check its contrast, copy the pack as CSS
 - [Start](start.html): install, tokens, theming, brands, React, coding agents
-- [Themes](themes.html): the 8 brands that ship, on one live screen, each with its tokens, contrast and pack
+- [The eight brands](themes.html): the 8 brands that ship, on one live screen, each with its tokens, contrast and pack
 - [What changed](changelog.html): dated, newest first
 
 ## Agent (`agent/`, 25 parts)
@@ -190,14 +190,17 @@ One kit, several characters: a brand pack changes colour, type, shape and how th
 - [Assistant](blocks.html#assistant): At 2 am the customer types what went wrong in their own words. The assistant answers with what it actually saw, then offers replies to tap. Source `docs/blocks/assistant.html`; uses vg-app-bar, vg-assistant-sheet
 - [Waiting](blocks.html#credit-wait): A wait with steps the customer understands. The last step is theirs: no credit is issued without their yes. Source `docs/blocks/credit-wait.html`; uses vg-app-bar, vg-waiting
 - [Delivery tracker](blocks.html#delivery-tracker): A replacement followed from the yes to the door, with the last real scan rather than a guess, and what happens if it is late. Source `docs/blocks/delivery-tracker.html`; uses vg-app-bar, vg-case-tracker
+- [Document workspace](blocks.html#document-workspace): The conversation beside the letter it is about. The agent’s edits sit in the text as tracked changes, and the one that changes a fact is called out. Send opens once every edit is decided, and even then it asks for your yes, naming who will get the letter. Source `docs/blocks/document-workspace.html`; uses vg-approval, vg-message, vg-prompt-input, vg-thread, vg-artifact, vg-canvas-layout, vg-suggest-doc
 - [Human handoff](blocks.html#handoff): Handing over to a person: who, how long, and everything they will already know, so nobody repeats themselves. Source `docs/blocks/handoff.html`; uses vg-app-bar, vg-human-handoff
 - [Kinetic scene](blocks.html#kinetic-scene): The whole story plays by itself: key words lift out of the sentence and fly to what they act on, the costly one waits at a gate for a held yes, a receipt lands, then Undo plays it backward. The scene takes its world and its choreography from the brand. Source `docs/blocks/kinetic-scene.html`; uses vg-kinetic-scene
 - [Voice mode, kinetic](blocks.html#kinetic-voice): The voice twin of the scene, full screen. Each word condenses out of the waveform as it is heard, key words fly into a stack of actions, and the costly one waits for a spoken or held yes before the receipt is read back. Source `docs/blocks/kinetic-voice.html`; uses vg-kinetic-voice
 - [Not sure](blocks.html#not-sure): When a request could mean more than one thing, the assistant says what it understood and lets the customer choose, or ask for a person. Source `docs/blocks/not-sure.html`; uses vg-app-bar, vg-not-sure
+- [Overnight queue](blocks.html#overnight-queue): The first screen of the morning. The decision that waits is in front; the board under it says who is doing what, and the receipts beside it say what was done in the night, with Undo while it lasts. Answer one and the next comes up. Source `docs/blocks/overnight-queue.html`; uses vg-approval, vg-clarify, vg-taskboard, vg-timeline, vg-empty
 - [Permission](blocks.html#permission): Money moves only after a yes. The question says what happens, to whom, how much, and whether it can be taken back. Source `docs/blocks/permission.html`; uses vg-app-bar, vg-permission-ask
 - [Receipt](blocks.html#receipt): What the customer keeps: the amount, a reference, an honest arrival estimate and how long Undo stays open. Source `docs/blocks/receipt.html`; uses vg-app-bar, vg-customer-receipt
 - [Refund desk](blocks.html#refund-desk): The operator side of a run on one screen: requests on the left, the run in the middle (track, steps, budget, what needs a yes), the conversation and the activity log on the right. Source `docs/blocks/refund-desk.html`; uses vg-budget, vg-run-controls, vg-run-track, vg-steps, vg-timeline, vg-prompt-input, vg-thread, vg-agent-badge, vg-toaster
 - [Repair tracker](blocks.html#repair-tracker): A repair tracked like a fitting: each station named, the current one alive, the last update and who it came from. Source `docs/blocks/repair-tracker.html`; uses vg-app-bar, vg-case-tracker
+- [Run review](blocks.html#run-review): A failed run read after the fact. What stopped it and the way forward come first; the trace, the evidence and the audit log sit around it for whoever wants to check. Press Resume: the new payment route waits for your yes, and the answer is written to the log. Source `docs/blocks/run-review.html`; uses vg-approval, vg-budget, vg-evidence, vg-failure, vg-audit-log, vg-trace, vg-agent-badge
 - [Voice mode](blocks.html#voice): Spoken, not typed. Key words light up as they are understood, and each one turns into an action the customer can see; the refund waits for a yes. Source `docs/blocks/voice.html`; uses vg-voice-mode
 
 ## Brands

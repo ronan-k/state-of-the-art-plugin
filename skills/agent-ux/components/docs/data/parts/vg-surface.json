@@ -144,8 +144,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<ul><li><code>data</code> is keyed by each component's <code>name</code> (or id): choice -&gt; option id or ids; form -&gt; <code>{ field: value }</code>; selectable table -&gt; row keys.</li><li>The primary action (or a lone action) validates and carries the data. A secondary action sends <code>data: {}</code>.</li><li><code>vg-choice-change</code>, <code>vg-form-*</code> and <code>vg-table-*</code> from inside a surface do not leave it.</li></ul>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<ul><li><code>data</code> is keyed by each component's <code>name</code> (or id): choice -&gt; option id or ids; form -&gt; <code>{ field: value }</code>; selectable table -&gt; row keys.</li><li>The primary action (or a lone action) validates and carries the data. A secondary action sends <code>data: {}</code>.</li><li><code>vg-choice-change</code>, <code>vg-form-*</code> and <code>vg-table-*</code> from inside a surface do not leave it.</li><li>Keyboard: native controls; after a failed submit focus goes to the form's error summary or the choice group; after a submit, to the read-only summary.</li></ul>"
+    "html": "<p>Keyboard: native controls; after a failed submit focus goes to the form's error summary or the choice group; after a submit, to the read-only summary.</p>"
    }
   ]
  },

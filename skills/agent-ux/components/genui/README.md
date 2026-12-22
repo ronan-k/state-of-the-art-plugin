@@ -402,7 +402,8 @@ Methods: `patchData(patch)`, `collect()` -> `{ data, lines }`, `reset()`; getter
 - `data` is keyed by each component's `name` (or id): choice -> option id or ids; form -> `{ field: value }`; selectable table -> row keys.
 - The primary action (or a lone action) validates and carries the data. A secondary action sends `data: {}`.
 - `vg-choice-change`, `vg-form-*` and `vg-table-*` from inside a surface do not leave it.
-- Keyboard: native controls; after a failed submit focus goes to the form's error summary or the choice group; after a submit, to the read-only summary.
+
+Keyboard: native controls; after a failed submit focus goes to the form's error summary or the choice group; after a submit, to the read-only summary.
 
 ### `<vg-choice>`
 
@@ -469,7 +470,7 @@ scrolls with the arrow keys; edge buttons scroll sideways.
 
 Slot: default, the card body. Events: `vg-card-action { id }`, `vg-card-violation { violations }`.
 Property `violations` (strings). A third action, a second text input, tabs or a scrolling region
-in the slot are recorded in `violations` and announced by the event; the card **never writes to the
+in the slot are recorded in `violations` and reported by the event; the card **never writes to the
 console** (it used to `console.warn`); set `dev` to see them in the card. Only the third action is actually removed. Actions are inert while
 `working` and hidden when `done`. The consequence and enforcement lines show only while an action
 is still on offer.

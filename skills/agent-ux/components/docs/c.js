@@ -1,7 +1,7 @@
 // Part page: c.html?c=vg-plan[&ex=waiting&brand=bonk&theme=dark&vp=phone&view=html]
 // One template for every part, driven by docs/data/parts/<tag>.json.
-import { mountShell, loadPart, liveFrame, fitCard, pageTheme, codeBlock, copyText, registryLine, registryNote, plural, reveal, esc, $, $$ } from './lib.js';
-import { htmlSnippet, standalonePage, readTree, reactFile, reactStart, brief, tableRows, sentence, isRich } from './code.js';
+import { mountShell, loadPart, liveFrame, openAlone, fitCard, pageTheme, codeBlock, copyText, registryLine, registryNote, plural, reveal, esc, $, $$ } from './lib.js';
+import { htmlSnippet, readTree, reactFile, reactStart, brief, tableRows, sentence, isRich } from './code.js';
 import { playground } from './playground.js';
 
 const params = new URLSearchParams(location.search);
@@ -16,8 +16,6 @@ const ICON = {
   replay: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8a5.500 5.500 0 1 0 1.700-4"/><path d="M2.300 2.300v2.900h2.900"/></svg>',
   open: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 2.500h4v4M13.500 2.500l-6 6M11.500 9.500v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3"/></svg>',
 };
-/** Where this site serves the kit: the page of "Open alone" has no folder beside it, so it loads the kit from here. */
-const SERVED = new URL('..', import.meta.url).href.replace(/\/$/, '');
 const VIEWPORTS = { desktop: { w: 0, label: 'Desktop' }, tablet: { w: 768, label: 'Tablet' }, phone: { w: 390, label: 'Phone' } };
 
 
@@ -247,12 +245,6 @@ function bench() {
   /** The HTML of the example as the reader would paste it: the brand and theme on show, the changed props. */
   const html = (folder = index.kit.folder) => htmlSnippet(part, example(), play && loadedFor === state.ex ? play.edits : {}, { folder, wear: wear(), now: ran?.now });
   const wear = () => ({ brand: state.brand, theme: theme(), defaultBrand: index.kit.defaultBrand });
-  function openAlone() {
-    const page = standalonePage(html(SERVED), { title: `${part.name}: ${example().title}`, flush: example().stage === 'flush' });
-    const url = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
-    window.open(url, '_blank', 'noopener');
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  }
 
   /** The code of the example, with the changed props written in. */
   function code() {
@@ -268,6 +260,7 @@ function bench() {
       text = html();
       notes.push(`Paste it in a page that has the kit beside it, in <code>${esc(index.kit.folder)}/</code>.`);
       if (ex.stage === 'phone' && part.tag !== 'vg-phone') notes.push('The preview draws a phone around it; this is the screen.');
+      if (state.brand && part.tag !== 'vg-phone') notes.push(`To dress the whole page instead, put <code>data-brand="${esc(state.brand)}"</code> on <code>&lt;html&gt;</code> and load its pack: <a href="start.html#brands">Start, Brands</a>.`);
       notes.push('Amounts and dates follow the page’s language (here <code>data-vg-locale="fr-FR"</code> on <code>&lt;html&gt;</code>).');
     } else if (ran && ranFor === state.ex) {
       text = reactFile(part, ex, ran.tree, { partOf: ran.partOf, edits, wear: wear(), now: ran.now });
@@ -361,7 +354,7 @@ function bench() {
     else if (b.dataset.vp) { state.vp = b.dataset.vp; paint(); }
     else if ('rm' in b.dataset) { state.rm = !state.rm; paint({ reload: true }); }
     else if ('replay' in b.dataset) { err.hidden = true; frame.replay(); }
-    else if ('alone' in b.dataset) openAlone();
+    else if ('alone' in b.dataset) openAlone(html, { title: `${part.name}: ${example().title}`, flush: example().stage === 'flush', wear: wear() });
     else if ('play' in b.dataset) { open = !open; if (wide.matches) { try { localStorage.setItem('l-props', open ? 'open' : 'closed'); } catch {} } placePanel(); }
     else if ('playReset' in b.dataset) { if (b.getAttribute('aria-disabled') !== 'true') play.reset(); }
   });

@@ -1,5 +1,5 @@
 // WCAG 2 contrast for brand packs. DOM-free: runs in node (tests/themes.test.mjs) and in
-// the browser (the live report in docs/themes.html).
+// the browser (docs/brand-core.js: the contrast of docs/themes.html and docs/brand.html).
 // A brand may be as loud as it likes; it may not buy that with text nobody can read.
 
 /** "#abc" | "#aabbcc" | "#aabbccdd" -> [r, g, b] in 0..255, or null when it is not a hex colour. */

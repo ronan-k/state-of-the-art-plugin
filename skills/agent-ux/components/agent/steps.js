@@ -80,8 +80,22 @@ export class VgSteps extends VgElement {
     .said.muted { color: var(--vg-fg-2); }
     .raw { margin-top: var(--vg-s-2); font-size: var(--vg-text-xs); display: inline-flex; align-items: center; gap: var(--vg-s-2); color: var(--vg-fg-2); text-decoration: none; }
     .raw:hover { color: var(--vg-fg); }
+    /* A brand's wide type leaves the label a word or less beside the time and the tier: they go on a line of their own under it. */
+    @container (max-width: 540px) {
+      .tgl { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; row-gap: var(--vg-s-1); }
+      .idx { display: none; }
+      .lab { grid-column: 1 / 4; }
+      .tgl .tier { grid-area: 2 / 1; }
+      .dur { grid-area: 2 / 2; }
+      .tgl:not(:has(.dur)) .tier { grid-column: 1 / 4; justify-self: start; }
+      .chev { grid-area: 1 / 4 / span 2; }
+    }
     @container (max-width: 400px) {
-      .tgl .tier, .idx { display: none; }
+      .tgl { grid-template-columns: minmax(0, 1fr) auto auto; }
+      .lab { grid-column: 1; }
+      .dur { grid-area: 1 / 2; }
+      .chev { grid-area: 1 / 3; }
+      .tgl .tier { display: none; }
       .detail { padding: var(--vg-s-3) var(--vg-s-4); }
     }
   `];

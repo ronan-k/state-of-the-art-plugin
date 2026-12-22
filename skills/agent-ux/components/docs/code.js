@@ -342,13 +342,28 @@ export function blockSnippet(ex, { folder = 'kit', brand = '', theme = '', defau
   return [...head, '', body, ...(scripts ? [fromPage(scripts, folder)] : [])].join('\n');
 }
 
+/** What readMood adds to the kinetic scene: the script the Motion page prints under a mood. */
+export const moodScript = (folder = 'kit') => `<!-- Or read the mood from what the customer typed. readMood also says why: { id, cues } -->
+<script type="module">
+  import { readMood } from '${/^https?:/.test(folder) ? '' : './'}${folder}/kinetic/moods.js';
+  const setMood = (message) => {
+    const { id } = readMood(message);
+    document.querySelector('vg-kinetic-scene').mood = id === 'relaxed' ? '' : id;
+  };
+  // setMood('The Chili Puffs came squashed AGAIN. Refund me now.');
+</script>`;
+
 /**
  * A page that holds a snippet and nothing else: what "Open alone" opens and tools/paste-check.mjs loads.
- * It has no style of its own but a margin: whatever the snippet needs, the snippet brings.
+ * It has no style of its own but a margin and the page colour: whatever the snippet needs, the snippet brings.
+ * The colour is on an empty element behind the snippet. That element alone wears `wear`, so a snippet that forgot its brand still shows.
  */
-export function standalonePage(snippet, { title = 'Snippet', flush = false } = {}) {
+export function standalonePage(snippet, { title = 'Snippet', flush = false, wear } = {}) {
   const pad = flush || /\sdata-vg-brand="[^"]*"[^>]*\sstyle="[^"]*padding|class="[^"]*\bscreen\b/.test(snippet) ? '0' : '24px';
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const w = wearing(wear);
+  // A device stands on the kit's own page: the brand is inside it.
+  const worn = w ? ` data-vg-brand="${/<vg-phone\b/.test(snippet) ? wear.defaultBrand || 'base' : w.brand}"${w.dark ? ' data-vg-theme="dark"' : ''}` : '';
   return `<!doctype html>
 <html lang="en" data-vg-locale="fr-FR">
 <head>
@@ -357,6 +372,7 @@ export function standalonePage(snippet, { title = 'Snippet', flush = false } = {
 <title>${esc(title)}</title>
 </head>
 <body style="margin: 0; padding: ${pad}">
+<div aria-hidden="true"${worn} style="position: fixed; inset: 0; z-index: -1; background: var(--vg-bg)"></div>
 ${snippet}
 </body>
 </html>
@@ -365,57 +381,10 @@ ${snippet}
 
 /* ---------- React ---------- */
 
-/** The attributes of the JSX tag that opens at `at`, and where the list ends. */
-function jsxAttrs(code, at) {
-  const attrs = [];
-  let i = at + code.slice(at).match(/^<[\w.]+/)[0].length;
-  for (;;) {
-    const from = i;
-    while (/\s/.test(code[i] || '')) i++;
-    if (!code[i] || code[i] === '>' || code[i] === '/') return { attrs, end: from };
-    if (code[i] === '{') { i = closing(code, i) + 1; continue; } // {...spread}
-    const name = code.slice(i).match(/^[^\s=>/]+/)[0];
-    i += name.length;
-    if (code[i] === '=') i = code[i + 1] === '{' ? closing(code, i + 1) + 1 : skip(code, i + 1);
-    attrs.push({ name, from, to: i });
-  }
-}
-
 function jsxProp(p, value, pad) {
   if (p.type === 'Boolean') return value ? p.name : defaultOf(p) ? `${p.name}={false}` : '';
   if (typeof value === 'string') return /["\\{}<>&\n]/.test(value) ? `${p.name}={${JSON.stringify(value)}}` : `${p.name}="${value}"`;
   return `${p.name}={${literal(value, pad)}}`;
-}
-
-/** The same edits, on the first <Component …> of a piece of JSX. */
-export function jsxWithProps(part, code, edits = {}) {
-  let out = code;
-  for (const [name, value] of Object.entries(edits)) {
-    const p = part.props.find((x) => x.name === name);
-    const at = out.search(new RegExp(`<${part.install.component}(?![\\w.])`));
-    if (!p || at < 0) continue;
-    const { attrs, end } = jsxAttrs(out, at);
-    const space = attrs[0] ? out.slice(attrs[0].from, attrs[0].to).match(/^\s+/)[0] : ' ';
-    const text = jsxProp(p, value, space.includes('\n') ? space.slice(space.lastIndexOf('\n') + 1) : '');
-    const old = attrs.find((a) => a.name === name);
-    out = out.slice(0, old ? old.from : end) + (text ? space + text : '') + out.slice(old ? old.to : end);
-  }
-  return out;
-}
-
-/**
- * React code for an example that has none written by hand. `values` are the props as the running example holds them: plain
- * ones are printed, rich ones are named, as an app would pass them. Without values, the first props stand as samples.
- */
-export function reactCode(part, values) {
-  const { component, target, handlers } = part.install;
-  const own = part.props.filter((p) => p.attr || isRich(p));
-  const sample = (p) => (isRich(p) ? `${p.name}={${p.name}}` : p.type === 'Boolean' ? p.name : p.type === 'Number' ? `${p.name}={0}` : `${p.name}="${defaultOf(p) || '…'}"`);
-  const isSet = (p) => (isRich(p) ? values[p.name] && Object.keys(values[p.name]).length > 0 : values[p.name] !== undefined && values[p.name] !== defaultOf(p));
-  const props = values ? own.filter(isSet).map((p) => (isRich(p) ? sample(p) : jsxProp(p, values[p.name], '  '))) : own.slice(0, 4).map(sample);
-  const attrs = [...props, ...handlers.slice(0, 2).map((h) => `${h}={(e) => console.log(e.detail)}`)];
-  const line = attrs.length ? ` ${attrs.join(' ')} ` : ' ';
-  return `import { ${component} } from "@/${target.replace(/\.tsx$/, '')}";\n\n<${component}${line.length > 70 ? `\n  ${attrs.join('\n  ')}\n` : line}/>`;
 }
 
 /* ---------- a whole React file ---------- */

@@ -70,7 +70,7 @@
 .bd-foot a[aria-current] { color: var(--vg-ink); font-weight: 600; text-decoration: none; }
 .bd-foot a:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }
 
-/* Embedded in docs/themes.html: no footer; the motion strip can stand alone. */
+/* Embedded in another page (?embed=1): no footer; the motion strip can stand alone. */
 :root[data-embed] .bd-foot { display: none; }
 :root[data-embed] .bd { min-height: 0; }
 :root[data-part="motion"] .bd-top, :root[data-part="motion"] .bd-case, :root[data-part="motion"] .bd-side, :root[data-part="motion"] .bd-foot { display: none; }

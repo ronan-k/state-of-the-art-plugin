@@ -108,7 +108,7 @@
    },
    {
     "kind": "prose",
-    "topic": "keyboard",
+    "topic": "notes",
     "html": "<p>The link opens in a new tab with <code>rel=&quot;noopener noreferrer&quot;</code>. Only <code>http(s)</code>, <code>mailto</code> and same-page addresses are followed; anything else is shown as text with &quot;Link not opened&quot;.</p>"
    }
   ]

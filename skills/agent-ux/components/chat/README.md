@@ -99,10 +99,11 @@ Give it a height (it fills its container: `height: 100%`). Children go in the de
 Behaviour: follows the bottom only while the reader is there; stops on wheel up, touch drag, PageUp,
 ArrowUp, Home, Shift+Space, scrollbar press, text selection, Ctrl/Cmd+F; resumes when they scroll back to
 the bottom or press "Jump to latest" (which shows the count of messages that arrived out of view).
-It watches the `status` attribute of its children and announces "Agent is responding",
+CSS custom properties: `--vg-thread-measure` (760px), `--vg-thread-pad`, `--vg-thread-margin` (`0 auto`).
+
+Accessibility: it watches the `status` attribute of its children and announces "Agent is responding",
 "Response complete", "Response stopped", "Response failed"; tokens are never announced
 (`role="log"` with `aria-live="off"` and `aria-busy` while a child is streaming).
-CSS custom properties: `--vg-thread-measure` (760px), `--vg-thread-pad`, `--vg-thread-margin` (`0 auto`).
 
 ## `<vg-message>` (`message.js`)
 

@@ -1,0 +1,119 @@
+<vg-example id="screen" title="Run review" note="A failed run read after the fact. What stopped it and the way forward come first; the trace, the evidence and the audit log sit around it for whoever wants to check. Press Resume: the new payment route waits for your yes, and the answer is written to the log." stage="flush" height="900" imports="../agent/index.js ../observe/index.js ../presence/index.js">
+  <style>
+    .rv { container-type: inline-size; min-height: 100vh; background: var(--vg-bg); color: var(--vg-fg); font-family: var(--vg-font-sans); }
+    .rv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-3) var(--vg-s-6); padding: var(--vg-s-5) var(--vg-s-7); background: var(--vg-surface); border-bottom: var(--vg-border); }
+    .rv-bar h1 { margin: 0; font: var(--vg-heading-weight, 650) var(--vg-text-lg) / var(--vg-leading-tight) var(--vg-font-display); }
+    .rv-bar p { flex: 1 1 24ch; margin: 0; font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
+    .rv-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: var(--vg-s-7); align-items: start; max-width: 1480px; margin: 0 auto; padding: var(--vg-s-7); }
+    .rv-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--vg-s-7); min-width: 0; }
+    .rv-col > [hidden] { display: none; }
+    @container (max-width: 1080px) { .rv-body { grid-template-columns: minmax(0, 1fr); } }
+    @container (max-width: 560px) { .rv-bar { padding: var(--vg-s-5); } .rv-body { padding: var(--vg-s-5); } .rv-body, .rv-col { gap: var(--vg-s-6); } }
+  </style>
+  <div class="rv">
+    <header class="rv-bar">
+      <h1>Run review</h1>
+      <p>Refund Bastien Leroy for order #4907</p>
+      <vg-agent-badge variant="compact" name="Refund agent" role="Refund desk assistant" operator="Support operations" contact="support-ops@example.com"></vg-agent-badge>
+    </header>
+    <div class="rv-body">
+      <main class="rv-col">
+        <vg-failure id="rv-failure"></vg-failure>
+        <vg-approval id="rv-approval" enforced-by="Finance API" approve-label="Approve transfer" hidden></vg-approval>
+        <vg-trace id="rv-trace"></vg-trace>
+        <vg-audit-log id="rv-audit" heading="Audit log of this run" file-name="run-4907-audit"></vg-audit-log>
+      </main>
+      <aside class="rv-col" aria-label="What the run rests on and what it cost">
+        <vg-evidence id="rv-evidence" limit="3"></vg-evidence>
+        <vg-budget id="rv-budget" finished></vg-budget>
+      </aside>
+    </div>
+  </div>
+  <script type="module">
+    import { append, chain } from '../observe/hash-chain.js';
+    const $ = (id) => document.getElementById(id);
+    const min = 60_000, started = Date.now() - 38 * min;
+    const failure = $('rv-failure'), approval = $('rv-approval'), audit = $('rv-audit');
+
+    // What happened, and what the operator can do about it.
+    failure.failure = {
+      title: 'Bastien Leroy has not been refunded',
+      error: {
+        message: 'The bank refused 212,50 € because the card he paid with has expired. No money moved. The agent found a bank account he has used with us before and stopped there: a new payment route needs your yes.',
+        code: 'charge_expired_card',
+        detail: 'POST /v1/refunds → 402\n{"error":{"type":"card_error","code":"charge_expired_card"}}\nrequest_id: req_8Hk2LmQ0vT',
+      },
+      done: ['Read order #4907 and its payment', 'Checked the parcel came back to the warehouse', 'Found another way to pay him'],
+      notDone: ['Refund 212,50 €', 'Email the confirmation to Bastien Leroy'],
+      canResume: true, canRetry: false,
+    };
+
+    // The run, span by span (times in ms from its start).
+    const S = (id, parentId, kind, name, label, startMs, endMs, more = {}) => ({ id, parentId, kind, name, label, startMs, endMs, status: 'ok', ...more });
+    const args = { order: '#4907', amount: 212.5, currency: 'EUR', reason: 'Parcel returned to sender' };
+    $('rv-trace').trace = {
+      id: 'run-4907', startedAt: started, goal: 'Refund Bastien Leroy for order #4907',
+      spans: [
+        S('run', null, 'run', 'run', 'Refund order #4907', 0, 39_600, { status: 'failed' }),
+        S('order', 'run', 'step', 'orders.read', 'Read the order and its payment', 0, 2100, { tier: 'read' }),
+        S('order-m', 'order', 'model', 'model', 'Decide what to look up', 0, 1300, { tokens: { in: 1790, out: 58 }, cost: 0.005 }),
+        S('order-t', 'order', 'tool', 'orders.read', 'Read order #4907', 1300, 2100, { tier: 'read', cost: 0.0008, attrs: { result: { total: 212.5, currency: 'EUR', card: 'ending 0931' } } }),
+        S('parcel', 'run', 'step', 'parcels.track', 'Check the parcel came back', 2200, 4900, { tier: 'read' }),
+        S('parcel-t', 'parcel', 'tool', 'parcels.track', 'Check carrier tracking', 3300, 4900, { tier: 'read', cost: 0.0004, attrs: { result: { status: 'Returned to sender' } } }),
+        S('refund', 'run', 'step', 'payments.refund', 'Refund 212,50 € to the card', 5000, 32_400, { tier: 'costly', status: 'failed' }),
+        S('refund-m', 'refund', 'model', 'model', 'Work out the refund', 5000, 6900, { tokens: { in: 3310, out: 112 }, cost: 0.0093 }),
+        S('refund-w', 'refund', 'wait', 'approval', 'Waiting for you: refund 212,50 € to Bastien Leroy', 6900, 30_200, { attrs: { reason: 'approval', decision: 'approved', by: 'Inès Morel', args } }),
+        S('refund-t', 'refund', 'tool', 'payments.refund', 'Refund to card ending 0931', 30_200, 32_400, { tier: 'costly', status: 'failed', cost: 0.012, error: 'Refused by the bank: the card has expired', attrs: { args } }),
+        S('route', 'run', 'step', 'payments.methods', 'Look for another way to pay him', 32_500, 37_900, { tier: 'read' }),
+        S('route-m', 'route', 'model', 'model', 'Read why the bank refused', 32_500, 35_800, { tokens: { in: 3920, out: 164 }, cost: 0.0114 }),
+        S('route-t', 'route', 'tool', 'payments.methods', 'Read saved payment methods', 35_800, 37_900, { tier: 'read', cost: 0.0004, attrs: { result: { account: 'IBAN ending 2208', lastUsed: 'September' } } }),
+        S('stop', 'run', 'model', 'model', 'Stop and report', 38_000, 39_600, { tokens: { in: 4180, out: 121 }, cost: 0.0115 }),
+      ],
+    };
+    $('rv-trace').selected = 'refund-t';
+
+    $('rv-evidence').evidence = {
+      claim: 'He is owed 212,50 €, and a bank transfer can carry it.',
+      facts: [
+        { text: 'The order was paid in full by card: 212,50 €.', sourceIds: ['order'] },
+        { text: 'The parcel is back in the warehouse, unopened.', sourceIds: ['parcel'] },
+        { text: 'He paid from a bank account ending 2208 in September.', sourceIds: ['methods'] },
+      ],
+      assumptions: [{ text: 'The account ending 2208 is still open. Nobody has asked him.' }],
+      sources: [
+        { id: 'order', kind: 'record', title: 'Order #4907', snippet: '212,50 € · paid by card ending 0931', retrievedAt: started + 2100 },
+        { id: 'parcel', kind: 'tool', title: 'Carrier tracking', snippet: 'Returned to sender, seal intact.', retrievedAt: started + 4900 },
+        { id: 'methods', kind: 'tool', title: 'Saved payment methods', snippet: 'IBAN ending 2208 · last used in September', retrievedAt: started + 37_900 },
+      ],
+    };
+    const budget = $('rv-budget');
+    budget.limit = { ms: 120_000, cost: 0.5 };
+    budget.spent = { ms: 16_300, cost: 0.0508 };
+
+    const who = { by: 'Inès Morel', agent: 'Refund agent', runId: 'run-4907' };
+    audit.entries = chain([
+      { id: 'au-1', at: started + 30_200, decision: 'approved', ...who, tool: 'payments.refund', action: 'Refund order #4907 to the card', target: 'Bastien Leroy · 212,50 €', argsBefore: args, outcome: 'failed' },
+    ]);
+
+    // Resume: the plan is kept, and the costly step asks again because its route changed.
+    failure.addEventListener('vg-run-resume', () => setTimeout(() => {
+      failure.hidden = true;
+      approval.hidden = false;
+      approval.approval = {
+        id: 'apr_4907', title: 'Send 212,50 € to Bastien Leroy by bank transfer', tier: 'costly', tool: 'payments.transfer',
+        toolLabel: 'Money goes to the account ending 2208, not to the expired card',
+        consequence: 'A transfer cannot be called back once the bank has it.',
+        args: { order: '#4907', amount: '212,50 €', account: 'IBAN ending 2208' },
+        expiresAt: Date.now() + 15 * min, status: 'pending',
+      };
+    }, 900));
+    approval.addEventListener('vg-approval-resolve', (e) => {
+      // Your server checks the approval and makes the transfer. Here only the log moves.
+      const yes = e.detail.decision === 'approve';
+      audit.entries = append(audit.entries, {
+        id: 'au-2', at: Date.now(), decision: yes ? 'approved' : 'refused', ...who, tool: 'payments.transfer', action: 'Refund order #4907 by bank transfer',
+        target: 'Bastien Leroy · 212,50 €', argsBefore: e.detail.args, outcome: yes ? 'done' : 'not run',
+      });
+    });
+  </script>
+</vg-example>

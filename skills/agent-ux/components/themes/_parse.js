@@ -1,5 +1,5 @@
 // Reads a stylesheet (tokens.css or a brand pack) into plain token maps. DOM-free: used by
-// themes/_extract.mjs in node and by docs/themes.html in the browser (token diff, contrast report).
+// themes/_extract.mjs in node and by docs/brand-core.js in the browser (docs/themes.html and docs/brand.html: tokens, contrast report).
 // It is not a CSS parser: it understands the one shape these files have, which is a :root rule,
 // a dark rule under the prefers-color-scheme media query, and a [data-theme="dark"] rule.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blocks: whole screens built from the parts</title>
-<meta name="description" content="Fourteen screens composed from the parts, live and with their code: eleven customer phone screens, the operator refund desk, the kinetic scene and voice mode.">
+<meta name="description" content="Seventeen screens composed from the parts, live and with their code: eleven customer phone screens, four operator desks, the kinetic scene and voice mode.">
 <script>try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="lib.css">
 <link rel="stylesheet" href="c.css">
@@ -17,7 +17,7 @@
   <section class="p-hero b-hero l-wrap">
     <div class="p-text">
       <p class="l-label" id="b-kicker">Blocks</p>
-      <h1><span class="num" id="b-num">14</span> screens, built from the parts.</h1>
+      <h1><span class="num" id="b-num">17</span> screens, built from the parts.</h1>
     </div>
     <div class="b-side">
       <nav class="p-lines" aria-label="Kinds of blocks: two sides of one run">
@@ -42,10 +42,17 @@
     <header class="p-head">
       <span class="p-plate" aria-hidden="true">AG</span>
       <h2>The operator’s desk</h2>
-      <p>The same refund from the other chair. A mock agent proposes a plan, runs the reads at once, leaves a receipt for every reversible change and stops at the costly step until the operator says yes. Press “Start the run”, or “Play guided demo” to watch two minutes of it.</p>
-      <p class="l-label">1 screen · 20 parts</p>
+      <p>The same work from the other chair, at four moments: while a run is going, after one has failed, the morning after a night without you, and over a letter that is about to leave. On each, one thing comes first: what a person has to decide.</p>
+      <p class="l-label">4 screens</p>
     </header>
+    <div class="b-title"><h3>Refund desk</h3><span>during the run · press “Start the run”</span></div>
     <div id="refund-desk"></div>
+    <div class="b-title p-gap"><h3>Run review</h3><span>after a failure · press “Resume”</span></div>
+    <div id="run-review"></div>
+    <div class="b-title p-gap"><h3>Overnight queue</h3><span>the morning after · answer the first decision</span></div>
+    <div id="overnight-queue"></div>
+    <div class="b-title p-gap"><h3>Document workspace</h3><span>before it leaves · decide the edits, then send</span></div>
+    <div id="document-workspace"></div>
   </section>
 
   <section class="p-sec l-wrap" id="kinetic">

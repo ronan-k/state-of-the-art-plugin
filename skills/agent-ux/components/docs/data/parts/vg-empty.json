@@ -223,7 +223,12 @@
   ]
  },
  "usedBy": [],
- "usedIn": [],
+ "usedIn": [
+  {
+   "label": "Overnight queue",
+   "block": "overnight-queue"
+  }
+ ],
  "prev": "vg-confirm",
  "next": "vg-error"
 }

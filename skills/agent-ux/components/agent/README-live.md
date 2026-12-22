@@ -149,10 +149,11 @@ A failed station differs by treatment, not by colour alone: it is hollow with a 
 The travelled part of the line is drawn in one piece, without a transition, so it can never be caught half drawn.
 A finished run says it once: "Finished" and "All 5 steps done" (or "3 of 5 steps done, 2 skipped"), with the total time.
 The tier is also written under each station, so colour and shape are never the only signal.
-Text equivalent: an ordered list whose items are named "Step 3 of 7, running: Draft the reply. Reversible."; a change of the current step is announced politely.
 When the line is wider than its box it scrolls sideways and keeps the current station in view.
 
 Keyboard: one tab stop; Left/Right (or Up/Down), Home, End move between stations; Enter or Space selects.
+
+Accessibility: the text equivalent is an ordered list whose items are named "Step 3 of 7, running: Draft the reply. Reversible."; a change of the current step is announced politely.
 
 ### `<vg-steps>`
 
@@ -235,7 +236,7 @@ Keyboard: Stop opens the confirmation in place with focus on "Keep running"; Esc
 Only a value with a limit gets a meter. A value without one is a single line ("Time 7 s so far · No limit set"); with no
 limit at all the component is one line ending in "No limits set for this run".
 
-Each meter has `role="meter"`. Crossing 80% is announced politely once, reaching the limit assertively once.
+Accessibility: each meter has `role="meter"`. Crossing 80% is announced politely once, reaching the limit assertively once.
 
 ### `<vg-rationale>`
 

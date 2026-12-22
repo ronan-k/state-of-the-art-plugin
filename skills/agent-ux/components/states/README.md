@@ -70,8 +70,10 @@ Accessibility: `aria-busy` on the host; "Loading…", "Loaded 12 orders", "No or
 | `width` / `height` | String | | `line`, `box`, `circle`. |
 | `no-avatar` | Boolean | false | `row`. |
 
-Slot `shape`: your own layout made of nested `<vg-skeleton>` bones; the outer one only hides it from assistive tech.
-CSS: `--vg-skeleton-pad` sets the horizontal padding of rows. Always `aria-hidden`. The sweep stops under reduced motion.
+Slot `shape`: your own layout made of nested `<vg-skeleton>` bones.
+CSS: `--vg-skeleton-pad` sets the horizontal padding of rows. The sweep stops under reduced motion.
+
+Accessibility: always `aria-hidden`; around your own `shape`, that is all the outer one does.
 
 ## `<vg-empty>`
 
@@ -187,7 +189,9 @@ Accessibility: `role="progressbar"` labelled by the label, `aria-valuetext` such
 | `warn-at` | Number | 300000 | `session`: show this many ms before the end. |
 
 Events: `vg-offline`, `vg-online` `{ pending }`, `vg-stay` (set a new `expires-at`), `vg-expired`, `vg-signin`, `vg-action`, `vg-dismiss` (cancelable).
-Getter: `visible`. Going back online shows "Back online" for 4 s. The ticking countdown is hidden from assistive tech; the 5-minute and 1-minute marks and the end are announced.
+Getter: `visible`. Going back online shows "Back online" for 4 s.
+
+Accessibility: the ticking countdown is hidden from assistive tech; the 5-minute and 1-minute marks and the end are announced.
 
 ## `<vg-confirm>`
 

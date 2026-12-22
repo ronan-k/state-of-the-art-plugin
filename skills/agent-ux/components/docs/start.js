@@ -1,6 +1,6 @@
 // Start: a three-step path, then the longer topics as tabs (install, tokens, theming, brands, React, agents).
 // Each tab is a deep link: #install … #agents opens it on load, on hashchange and from any in-page link.
-import { mountShell, loadPart, liveFrame, codeBlock, commandLine, registryLine, registryNote, pageTheme, esc, $, $$ } from './lib.js';
+import { mountShell, loadPart, liveFrame, codeBlock, commandLine, registryLine, registryNote, pageTheme, htmlSnippet, esc, $, $$ } from './lib.js';
 import { bench } from './bench.js';
 
 const index = await mountShell('start');
@@ -178,9 +178,11 @@ function buildBrands() {
     b.show({
       id: 'vg-plan', block: false, ex: ex.id, stage: ex.stage, title: 'One attribute, the whole kit',
       note: 'Colour, type, corner, border and the way the buttons press all come from the pack. The part did not change.',
+      // The code is two ways to dress a page, not one page: alone, the plan above runs in the brand picked.
+      alone: (s, folder) => htmlSnippet(plan, ex, {}, { folder, wear: { brand: s.brand, theme: s.theme, defaultBrand: index.kit.defaultBrand } }),
       html: (s) => (s.brand
-        ? `<html data-brand="${s.brand}"${s.theme === 'dark' ? ' data-theme="dark"' : ''}>\n\n<link rel="stylesheet" href="tokens/tokens.css">\n<link rel="stylesheet" href="themes/${s.brand}.css">\n<script type="module" src="agent/plan.js"></script>\n\n<vg-plan id="plan"></vg-plan>\n\n<!-- or, from a script -->\n<script type="module">\n  import { setBrand } from './themes/brand.js';\n  setBrand('${s.brand}');\n</script>`
-        : `<html${s.theme === 'dark' ? ' data-theme="dark"' : ''}>\n\n<!-- ${esc(index.kit.name)} is the base: the tokens alone. -->\n<link rel="stylesheet" href="tokens/tokens.css">\n<script type="module" src="agent/plan.js"></script>\n\n<vg-plan id="plan"></vg-plan>`),
+        ? `<html data-brand="${s.brand}"${s.theme === 'dark' ? ' data-theme="dark"' : ''}>\n\n<link rel="stylesheet" href="${KIT}tokens/tokens.css">\n<link rel="stylesheet" href="${KIT}themes/${s.brand}.css">\n<script type="module" src="${KIT}agent/plan.js"></script>\n\n<vg-plan id="plan"></vg-plan>\n\n<!-- or, from a script -->\n<script type="module">\n  import { setBrand } from './${KIT}themes/brand.js';\n  setBrand('${s.brand}');\n</script>`
+        : `<html${s.theme === 'dark' ? ' data-theme="dark"' : ''}>\n\n<!-- ${esc(index.kit.name)} is the base: the tokens alone. -->\n<link rel="stylesheet" href="${KIT}tokens/tokens.css">\n<script type="module" src="${KIT}agent/plan.js"></script>\n\n<vg-plan id="plan"></vg-plan>`),
     });
   }
   const pair = $('#s-pair');

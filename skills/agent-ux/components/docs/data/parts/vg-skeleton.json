@@ -156,8 +156,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Slot <code>shape</code>: your own layout made of nested <code>&lt;vg-skeleton&gt;</code> bones. CSS: <code>--vg-skeleton-pad</code> sets the horizontal padding of rows. The sweep stops under reduced motion.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Slot <code>shape</code>: your own layout made of nested <code>&lt;vg-skeleton&gt;</code> bones; the outer one only hides it from assistive tech. CSS: <code>--vg-skeleton-pad</code> sets the horizontal padding of rows. Always <code>aria-hidden</code>. The sweep stops under reduced motion.</p>"
+    "html": "<p>Accessibility: always <code>aria-hidden</code>; around your own <code>shape</code>, that is all the outer one does.</p>"
    }
   ]
  },

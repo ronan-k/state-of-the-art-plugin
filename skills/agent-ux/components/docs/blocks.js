@@ -20,7 +20,7 @@ $('#b-kicker').textContent = `Blocks · ${index.blocks.length} screens · ${inde
 $('#b-phones-n').textContent = `${PHONES.length} screens`;
 $('#b-lines').innerHTML = [
   ['customer', 'CL', 'Customer’s phone', PHONES.length],
-  ['operator', 'AG', 'Operator’s desk', 1],
+  ['operator', 'AG', 'Operator’s desk', 4],
   ['kinetic', 'KI', 'Words become action', 2],
 ].map(([id, c, n, k]) => `<li><a href="#${id}"><span class="dot"></span><span class="c">${c}</span><span class="n">${n}</span><span class="k">${k}</span></a></li>`).join('');
 document.title = `Blocks: ${index.blocks.length} screens built from the parts · ${index.kit.name}`;
@@ -32,8 +32,8 @@ async function itemOf(id, { brand = '', theme = '' } = {}) {
   const phone = ex.stage === 'phone';
   return {
     id, block: true, ex: ex.id, title: ex.title, note: ex.note, stage: ex.stage, height: ex.height, brand, theme, parts: data.parts, react: ex.react && ((s) => ex.react.replace(/ brand="[a-z]+"/, ` brand="${s.brand || index.kit.defaultBrand}"`)),
-    html: (s) => blockSnippet(ex, {
-      folder: index.kit.folder, defaultBrand: index.kit.defaultBrand, brand: s.brand, theme: s.theme,
+    html: (s, folder = index.kit.folder) => blockSnippet(ex, {
+      folder, defaultBrand: index.kit.defaultBrand, brand: s.brand, theme: s.theme,
       label: phone ? `${brandName(s.brand || index.kit.defaultBrand)} app: ${ex.title.toLowerCase()}` : '',
     }),
   };
@@ -87,13 +87,16 @@ strip.addEventListener('click', (e) => {
 
 const rest = [
   ['refund-desk', {}, { widths: true, rm: false, label: 'Refund desk, live' }],
+  ['run-review', {}, { widths: true, label: 'Run review, live' }],
+  ['overnight-queue', {}, { widths: true, label: 'Overnight queue, live' }],
+  ['document-workspace', {}, { widths: true, label: 'Document workspace, live' }],
   ['kinetic-scene', { brand: 'bonk' }, { widths: true, label: 'Kinetic scene, live' }],
   ['kinetic-voice', { brand: 'atlas' }, { widths: true, label: 'Voice mode, live' }],
 ];
 for (const [id, own, opt] of rest) {
   const el = document.getElementById(id);
   if (!index.blocks.some((b) => b.id === id)) { el.remove(); continue; }
-  // The frame starts when the bench is near the viewport: these three are the heaviest things on the page.
+  // The frame starts when the bench is near the viewport: these are the heaviest things on the page.
   const start = async () => bench(el, { index, ...opt }).show(await itemOf(id, own));
   if ('IntersectionObserver' in window) {
     el.style.minHeight = '480px';

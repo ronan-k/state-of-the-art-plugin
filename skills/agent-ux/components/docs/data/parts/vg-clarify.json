@@ -156,7 +156,12 @@
   ]
  },
  "usedBy": [],
- "usedIn": [],
+ "usedIn": [
+  {
+   "label": "Overnight queue",
+   "block": "overnight-queue"
+  }
+ ],
  "prev": "vg-citation",
  "next": "vg-context-meter"
 }

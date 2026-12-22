@@ -211,8 +211,10 @@ Shift + Enter adds a line, Escape cancels. Saving an empty message removes it. A
 |---|---|---|
 | `vg-context-compact` | `{ used, total, conversation }` | Cancelable |
 
-The bar is `role="meter"` with `aria-valuetext` such as "171k of 200k tokens used, 86%". Levels: below the
-threshold, at or above it (warning), 95% and above (full). The breakdown table is in a native disclosure.
+Levels: below the threshold, at or above it (warning), 95% and above (full).
+
+Accessibility: the bar is `role="meter"` with `aria-valuetext` such as "171k of 200k tokens used, 86%". The breakdown
+table is in a native disclosure.
 
 ## `<vg-trust-metrics>` Trust measures
 
@@ -225,8 +227,9 @@ threshold, at or above it (warning), 95% and above (full). The breakdown table i
 |---|---|
 | `vg-autonomy-review` | `{ type, actions, undone }` from the Review button of a flagged type |
 
-Each measure shows a figure, a sparkline, the good direction and a plain reading; the figure is `aria-hidden`
-because the reading says the same thing in words. Missing sections are skipped.
+Each measure shows a figure, a sparkline, the good direction and a plain reading. Missing sections are skipped.
+
+Accessibility: the figure is `aria-hidden`, because the reading says the same thing in words.
 
 ## Helpers in `_after-util.js`
 

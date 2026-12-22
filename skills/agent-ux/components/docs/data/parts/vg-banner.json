@@ -196,8 +196,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Events: <code>vg-offline</code>, <code>vg-online</code> <code>{ pending }</code>, <code>vg-stay</code> (set a new <code>expires-at</code>), <code>vg-expired</code>, <code>vg-signin</code>, <code>vg-action</code>, <code>vg-dismiss</code> (cancelable). Getter: <code>visible</code>. Going back online shows &quot;Back online&quot; for 4 s.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Events: <code>vg-offline</code>, <code>vg-online</code> <code>{ pending }</code>, <code>vg-stay</code> (set a new <code>expires-at</code>), <code>vg-expired</code>, <code>vg-signin</code>, <code>vg-action</code>, <code>vg-dismiss</code> (cancelable). Getter: <code>visible</code>. Going back online shows &quot;Back online&quot; for 4 s. The ticking countdown is hidden from assistive tech; the 5-minute and 1-minute marks and the end are announced.</p>"
+    "html": "<p>Accessibility: the ticking countdown is hidden from assistive tech; the 5-minute and 1-minute marks and the end are announced.</p>"
    }
   ]
  },

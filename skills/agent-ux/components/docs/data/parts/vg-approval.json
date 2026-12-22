@@ -180,7 +180,20 @@
  "usedBy": [
   "vg-host-card"
  ],
- "usedIn": [],
+ "usedIn": [
+  {
+   "label": "Document workspace",
+   "block": "document-workspace"
+  },
+  {
+   "label": "Overnight queue",
+   "block": "overnight-queue"
+  },
+  {
+   "label": "Run review",
+   "block": "run-review"
+  }
+ ],
  "prev": "",
  "next": "vg-autonomy"
 }

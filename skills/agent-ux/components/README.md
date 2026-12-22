@@ -20,7 +20,7 @@ Then open:
 - <http://localhost:4173/demo/index.html?tour>: the refund desk, playing a 2-minute guided run by itself
   (plan, question, receipt with Undo, a forged approval refused by the server, an edited approval, a failed run).
   Without `?tour` you drive it yourself; **Demo tools** in the left column holds the guided run and the forge button.
-- Add `&brand=bonk` (or `orvelle`, `segfault`, `fern`, `overprint`) to see the same console as five invented companies,
+- Add `&brand=bonk` (or `orvelle`, `segfault`, `fern`, `overprint`, `wobble`, `atlas`) to see the same console as seven invented companies,
   or use the brand select in the top bar.
 - <http://localhost:4173/docs/index.html>: every part, live, each with its own page (`docs/c.html?c=<tag>`: examples, code, API);
   `docs/blocks.html`, `docs/choreography.html` and `docs/start.html` for composed screens, motion and setup;
@@ -29,6 +29,9 @@ Then open:
 ```bash
 tools/test.sh
 ```
+
+With the server running, `node tools/sweep.mjs` checks every page and example in Chrome (`--quick` for the part pages only,
+`--w 768` for another width) and `node tools/paste-check.mjs` checks that copied code renders like its preview.
 
 ## The libraries
 
@@ -44,7 +47,7 @@ tools/test.sh
 | `presence/` | How an agent with a face or voice shows its state: a precise mark driven by real events. | `docs/index.html?lib=presence` |
 | `states/` | Everything besides the happy path: loading without flicker, empty, error, offline, undo instead of "Are you sure?". | `docs/index.html?lib=states` |
 | `motion/` | Small primitives where motion only marks a state change: springs, collapse, swap, number, list enter/exit, view transitions. | `docs/index.html?lib=motion` |
-| `themes/` | Brand packs: one kit, different characters in colour, type, shape and motion. | `docs/themes.html` |
+| `themes/` | Brand packs: one kit, different characters in colour, type, shape and motion. | `docs/themes.html`, `docs/brand.html` |
 | `core/`, `tokens/` | The ~400-line base class (templates, DOM morph, props, delegated events), icons, and the token file every value comes from. | |
 
 Each library has its own `README.md` with props, events, slots and keyboard per component.

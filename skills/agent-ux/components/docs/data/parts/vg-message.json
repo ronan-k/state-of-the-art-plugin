@@ -259,7 +259,12 @@
   ]
  },
  "usedBy": [],
- "usedIn": [],
+ "usedIn": [
+  {
+   "label": "Document workspace",
+   "block": "document-workspace"
+  }
+ ],
  "prev": "vg-markdown",
  "next": "vg-prompt-input"
 }

@@ -1,0 +1,105 @@
+<vg-example id="screen" title="Document workspace" note="The conversation beside the letter it is about. The agent’s edits sit in the text as tracked changes, and the one that changes a fact is called out. Send opens once every edit is decided, and even then it asks for your yes, naming who will get the letter." stage="flush" height="860" imports="../agent/index.js ../canvas/index.js ../chat/index.js">
+  <style>
+    .dw { height: 100vh; min-height: 560px; background: var(--vg-bg); color: var(--vg-fg); font-family: var(--vg-font-sans); }
+    .dw-talk { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; background: var(--vg-surface); }
+    .dw-talk header { padding: var(--vg-s-5) var(--vg-s-6); border-bottom: var(--vg-border); }
+    .dw-talk h1 { margin: 0; font: var(--vg-heading-weight, 650) var(--vg-text-lg) / var(--vg-leading-tight) var(--vg-font-display); }
+    .dw-talk header p { margin: var(--vg-s-1) 0 0; font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
+    .dw-talk vg-thread { min-height: 0; }
+    .dw-ask { padding: var(--vg-s-5) var(--vg-s-6); }
+    .dw-paper { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--vg-s-6); max-width: 960px; margin: 0 auto; padding: var(--vg-s-7); }
+    .dw-paper > [hidden] { display: none; }
+    @media (max-width: 720px) { .dw-paper { padding: var(--vg-s-4); } .dw-talk header, .dw-ask { padding-inline: var(--vg-s-5); } }
+  </style>
+  <div class="dw">
+    <vg-canvas-layout id="dw-layout" split="0.32" min-conversation="320" min-artifact="520" active="artifact" conversation-label="Conversation" artifact-label="Letter">
+      <div slot="conversation" class="dw-talk">
+        <header><h1>Camille Durand</h1><p>Ticket #9912 · order #4821</p></header>
+        <vg-thread id="dw-thread" label="Conversation with the refund agent">
+          <vg-message role="user" author="You" text="The refund is done. Check my reply to Camille before it goes." actions=""></vg-message>
+          <vg-message role="agent" author="Refund agent" text="I propose three edits. Read the one about the delay first: you wrote 5 days, but the refund policy promises 5 working days. The other two are wording." actions="copy"></vg-message>
+        </vg-thread>
+        <div class="dw-ask"><vg-prompt-input id="dw-input" label="Message the refund agent" placeholder="Ask for a change" no-attach></vg-prompt-input></div>
+      </div>
+      <div slot="artifact" class="dw-paper">
+        <vg-approval id="dw-approval" enforced-by="Mail gateway" approve-label="Send email" hidden></vg-approval>
+        <vg-artifact id="dw-artifact" heading="Reply to Camille Durand" kind="email" status="ready" agent="Refund agent" changed-by="Refund agent" no-expand>
+          <vg-suggest-doc id="dw-letter" agent="Refund agent"></vg-suggest-doc>
+        </vg-artifact>
+      </div>
+    </vg-canvas-layout>
+  </div>
+  <script type="module">
+    await Promise.all(['vg-suggest-doc', 'vg-artifact', 'vg-thread', 'vg-approval'].map((t) => customElements.whenDefined(t)));
+    const $ = (id) => document.getElementById(id);
+    const min = 60_000;
+    const letter = $('dw-letter'), approval = $('dw-approval'), artifact = $('dw-artifact'), thread = $('dw-thread');
+    thread.querySelectorAll('vg-message').forEach((m, i) => { m.at = String(Date.now() - (3 - i) * min); });
+    artifact.changedAt = String(Date.now() - 2 * min);
+
+    const body = `Hello Camille,
+
+Thank you for the photos, and we are very sorry that your desk lamp arrived with a cracked base. That is not the condition anything should leave our workshop in.
+
+We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.
+
+You do not need to send the lamp back.
+
+Best regards,
+The refund desk`;
+    const edit = (id, find, replacement, reason, tier) => { const start = body.indexOf(find); return { id, range: { start, end: start + find.length }, replacement, reason, tier }; };
+    letter.text = body;
+    letter.suggestions = [
+      edit('workshop', 'That is not the condition anything should leave our workshop in.', 'That is not how anything should leave our workshop.', 'Plainer sentence, same meaning.', 'write'),
+      edit('days', 'in 5 days', 'within 5 working days', 'The refund policy promises working days, not calendar days.', 'costly'),
+      edit('sign', 'The refund desk', 'Inès Morel, refund desk', 'You sign customer emails with your own name.', 'write'),
+    ];
+
+    const say = (text, role = 'agent') => {
+      const m = document.createElement('vg-message');
+      Object.assign(m, { role, author: role === 'user' ? 'You' : 'Refund agent', text, at: String(Date.now()) });
+      m.setAttribute('actions', '');
+      thread.append(m);
+    };
+
+    // Send opens once every edit has an answer.
+    const ready = (pending) => {
+      artifact.actions = [{ id: 'send', label: 'Send', tier: 'costly', primary: true, disabled: pending > 0 }];
+      artifact.consequence = pending ? `${pending} ${pending === 1 ? 'edit is' : 'edits are'} still to decide before this can go.` : 'Goes to camille.durand@example.com. You will be asked once more before it leaves.';
+    };
+    ready(letter.suggestions.length);
+    let text = body;
+    letter.addEventListener('vg-doc-change', (e) => {
+      if (artifact.status === 'sent') return;
+      text = e.detail.text;
+      approval.hidden = true; // the letter changed: an open request no longer describes it
+      ready(e.detail.pending);
+    });
+
+    // Send asks. The gate names who gets it; only a yes sends.
+    artifact.addEventListener('vg-artifact-action', () => {
+      approval.hidden = false;
+      approval.approval = {
+        id: 'apr_mail', title: 'Send this reply to Camille Durand', tier: 'costly', tool: 'mail.send',
+        toolLabel: 'One email from refunds@maison-lune.example', consequence: 'A sent email cannot be recalled.',
+        args: { to: 'camille.durand@example.com', subject: 'Your refund for order #4821', attachment: 'refund-receipt-4821.pdf' },
+        expiresAt: Date.now() + 15 * min, status: 'pending',
+      };
+      approval.scrollIntoView({ block: 'nearest' });
+    });
+    approval.addEventListener('vg-approval-resolve', (e) => {
+      if (e.detail.decision !== 'approve') {
+        say('Not sent. The draft is kept as you left it.');
+      } else {
+        // Your server checks the approval and sends. The host then says so.
+        artifact.status = 'sent'; artifact.actions = []; artifact.consequence = '';
+        letter.suggestions = []; letter.text = text; // what was sent, with nothing left to undo
+        say('Sent to Camille.');
+      }
+    });
+    $('dw-input').addEventListener('vg-submit', (e) => {
+      say(e.detail.text, 'user');
+      say('No agent runs behind this page. In your app, the change would arrive in the letter as another suggestion.');
+    });
+  </script>
+</vg-example>

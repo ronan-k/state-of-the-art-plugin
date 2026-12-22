@@ -132,8 +132,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Behaviour: follows the bottom only while the reader is there; stops on wheel up, touch drag, PageUp, ArrowUp, Home, Shift+Space, scrollbar press, text selection, Ctrl/Cmd+F; resumes when they scroll back to the bottom or press &quot;Jump to latest&quot; (which shows the count of messages that arrived out of view). CSS custom properties: <code>--vg-thread-measure</code> (760px), <code>--vg-thread-pad</code>, <code>--vg-thread-margin</code> (<code>0 auto</code>).</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Behaviour: follows the bottom only while the reader is there; stops on wheel up, touch drag, PageUp, ArrowUp, Home, Shift+Space, scrollbar press, text selection, Ctrl/Cmd+F; resumes when they scroll back to the bottom or press &quot;Jump to latest&quot; (which shows the count of messages that arrived out of view). It watches the <code>status</code> attribute of its children and announces &quot;Agent is responding&quot;, &quot;Response complete&quot;, &quot;Response stopped&quot;, &quot;Response failed&quot;; tokens are never announced (<code>role=&quot;log&quot;</code> with <code>aria-live=&quot;off&quot;</code> and <code>aria-busy</code> while a child is streaming). CSS custom properties: <code>--vg-thread-measure</code> (760px), <code>--vg-thread-pad</code>, <code>--vg-thread-margin</code> (<code>0 auto</code>).</p>"
+    "html": "<p>Accessibility: it watches the <code>status</code> attribute of its children and announces &quot;Agent is responding&quot;, &quot;Response complete&quot;, &quot;Response stopped&quot;, &quot;Response failed&quot;; tokens are never announced (<code>role=&quot;log&quot;</code> with <code>aria-live=&quot;off&quot;</code> and <code>aria-busy</code> while a child is streaming).</p>"
    }
   ]
  },
@@ -161,6 +166,10 @@
   {
    "label": "Operator desk demo",
    "file": "demo/index.html"
+  },
+  {
+   "label": "Document workspace",
+   "block": "document-workspace"
   },
   {
    "label": "Refund desk",

@@ -149,13 +149,18 @@
    },
    {
     "kind": "prose",
-    "topic": "keyboard",
-    "html": "<p>Elapsed seconds show after 2 s. The label is a polite <code>role=&quot;status&quot;</code>; the seconds are not announced.</p>"
+    "topic": "notes",
+    "html": "<p>Elapsed seconds show after 2 s.</p>"
    },
    {
     "kind": "prose",
     "topic": "keyboard",
     "html": "<p>Keyboard: the Stop button is a normal button.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Accessibility: the label is a polite <code>role=&quot;status&quot;</code>; the seconds are not announced.</p>"
    }
   ]
  },

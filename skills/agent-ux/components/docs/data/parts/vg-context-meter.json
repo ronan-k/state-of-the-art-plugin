@@ -115,8 +115,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Levels: below the threshold, at or above it (warning), 95% and above (full).</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>The bar is <code>role=&quot;meter&quot;</code> with <code>aria-valuetext</code> such as &quot;171k of 200k tokens used, 86%&quot;. Levels: below the threshold, at or above it (warning), 95% and above (full). The breakdown table is in a native disclosure.</p>"
+    "html": "<p>Accessibility: the bar is <code>role=&quot;meter&quot;</code> with <code>aria-valuetext</code> such as &quot;171k of 200k tokens used, 86%&quot;. The breakdown table is in a native disclosure.</p>"
    }
   ]
  },

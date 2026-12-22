@@ -1,7 +1,7 @@
 // Shared by every page of the library site: the top bar, the command palette (⌘K), the page theme,
 // live preview frames, code blocks with copy. No dependency, no kit import: previews live in frames.
 
-import { addCommand, MANAGERS } from './code.js';
+import { addCommand, standalonePage, MANAGERS } from './code.js';
 import { PAGES, findAll } from './find.js';
 
 export { searchParts, htmlSnippet } from './code.js';
@@ -179,6 +179,15 @@ export function frameUrl(id, o = {}) {
   return new URL(`frame.html?${q}`, import.meta.url).href;
 }
 
+/** Where this site serves the kit: the page of "Open alone" has no folder beside it, so it loads the kit from here. */
+const SERVED = new URL('..', import.meta.url).href.replace(/\/$/, '');
+/** Open the HTML one would copy, running on a page of its own, in a new tab. `html(folder)` writes it; options as standalonePage. */
+export function openAlone(html, options) {
+  const url = URL.createObjectURL(new Blob([standalonePage(html(SERVED), options)], { type: 'text/html' }));
+  window.open(url, '_blank', 'noopener');
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
 /* Lazy frames start through one queue: a few at a time (the local server drops connections under a burst),
    the one nearest the viewport first, and a frame that leaves the zone before its turn is dropped, so a fast
    scroll does not leave a backlog of cards nobody is looking at. */
@@ -253,7 +262,7 @@ const READ_SCALE = 0.8;
 const MAX_SCALE = 1.1;
 const PHONE = { w: 410, h: 864, bezel: 10 };
 const THUMB = 200; // a well narrower than this is a phone row's thumbnail
-/** Place a frame (fit: "card") in its well. `card`: { stage, top, width, zoom, min, whole }, as in docs/data/index.json. */
+/** Place a frame (fit: "card") in its well. `card`: { stage, top, width, zoom, min, whole }, as in docs/data/index.json; `fill`: draw the part as wide as the well. */
 export function fitCard(stage, frame, card) {
   const W = stage.clientWidth;
   const H = stage.clientHeight;
@@ -265,7 +274,8 @@ export function fitCard(stage, frame, card) {
     const fh = PHONE.h + 24;
     const top = 12 + (card.top || 0);
     // A thumbnail looks at the left of the screen, inside the bezel; a wide well shows the device's width with its edges.
-    const s = thumb ? 0.62 : Math.min(1.15, (W - 24) / PHONE.w);
+    // A well tall enough for the whole device, still legible, shows all of it.
+    const s = thumb ? 0.62 : card.fill && H > 560 ? Math.min((H - 20) / PHONE.h, (W - 24) / PHONE.w) : Math.min(1.15, (W - 24) / PHONE.w);
     // Tall enough for the device at full size (frame.js keeps 12 px around it), wide enough that its shadow is not cut.
     const fw = Math.max(PHONE.w + 24, thumb ? 0 : Math.ceil(W / s));
     el.style.width = fw + 'px';
@@ -279,10 +289,12 @@ export function fitCard(stage, frame, card) {
   }
   // A thumbnail is a crop too: the part laid out as on a phone, its top left corner at a readable size.
   // A part that changes shape below some width (two panes) asks for that much room (crop.min), at a smaller scale.
-  const base = thumb ? 0.7 : Math.min(READ_SCALE, card.min ? W / card.min : 1);
+  // A part that fills a wide well is drawn at its own size.
+  const fill = card.fill && !thumb;
+  const base = thumb ? 0.7 : Math.min(fill && W > 600 ? 1 : READ_SCALE, card.min ? W / card.min : 1);
   // A wide well does not stretch the part: past 640 px it keeps its width and is centred. crop.width narrows it, to enlarge a small part.
   const narrow = card.width && card.zoom;
-  const lw = narrow ? card.width : thumb ? 340 : Math.min(Math.ceil(W / base), 640);
+  const lw = narrow ? card.width : thumb ? 340 : Math.min(Math.ceil(W / base), fill ? Infinity : 640);
   const lh = Math.ceil(H / base);
   el.style.width = lw + 'px';
   el.style.height = lh + 'px';
@@ -305,7 +317,7 @@ export function fitCard(stage, frame, card) {
   if (!box) { el.style.transform = `scale(${base})`; stage.removeAttribute('data-tall'); return; }
   const bw = box.r - box.l;
   const bh = box.b - box.t;
-  const tall = bh * base > H - 8;
+  const tall = bh * base > H + (card.min && fill ? 2 : -8); // a scene that has the well to itself touches its edges
   stage.toggleAttribute('data-tall', tall);
   stage.toggleAttribute('data-wide', thumb && bw * base > W - 10);
   if (thumb) {

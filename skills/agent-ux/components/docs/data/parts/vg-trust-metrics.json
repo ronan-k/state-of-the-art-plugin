@@ -82,8 +82,13 @@
    },
    {
     "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Each measure shows a figure, a sparkline, the good direction and a plain reading. Missing sections are skipped.</p>"
+   },
+   {
+    "kind": "prose",
     "topic": "keyboard",
-    "html": "<p>Each measure shows a figure, a sparkline, the good direction and a plain reading; the figure is <code>aria-hidden</code> because the reading says the same thing in words. Missing sections are skipped.</p>"
+    "html": "<p>Accessibility: the figure is <code>aria-hidden</code>, because the reading says the same thing in words.</p>"
    }
   ]
  },

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Is what the library site copies what it shows? For every part, take the text its Copy HTML button gives, put it in a page of an
 // imaginary project (the kit's folder beside an index.html, nothing else), load that page and the site's own preview of the same
-// example in headless Chrome, and compare: no console error, every part defined, same boxes, same words, same brand tokens.
+// example in headless Chrome, and compare: no console error, every part defined, same boxes, same words, same brand tokens, same page
+// colour. The page is the one "Open alone" opens on the part pages, Blocks, Motion and Start.
 //
 //   node tools/paste-check.mjs                 every part × its default example, light, the kit's own brand;
-//                                              every block; then the flagships × every example × two brands and dark
+//                                              every block and every mood of the Motion page; then the flagships × every example × two brands and dark
 //   node tools/paste-check.mjs --quick         the default examples only
 //   node tools/paste-check.mjs --only vg-plan,vg-toaster [--verbose] [--keep]
 //   node tools/paste-check.mjs --react out/    also write each example's React file, as the React tab prints it, into a folder
@@ -16,7 +17,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { blockSnippet, htmlSnippet, standalonePage } from '../docs/code.js';
+import { blockSnippet, htmlSnippet, moodScript, standalonePage } from '../docs/code.js';
+import { MOODS } from '../kinetic/moods.js';
 
 /** Cases that may differ, and why. Key: "<tag or block>#<example>", or "<tag>" for all of its examples. */
 export const EXCEPTIONS = {
@@ -44,13 +46,13 @@ const { folder, defaultBrand } = index.kit;
 const PHONE = { scope: 'phone', fit: 'card' };
 const cases = [];
 const cardOf = (part) => part.examples.find((e) => e.card) || part.examples[0];
-function add(part, ex, brand = '', theme = 'light') {
+function add(part, ex, brand = '', theme = 'light', extra = '') {
   const wear = { brand, theme, defaultBrand };
   const phone = ex.stage === 'phone';
   cases.push({
-    name: `${part.tag}#${ex.id}${brand ? ` ${brand}` : ''}${theme === 'dark' ? ' dark' : ''}`, key: part.tag, ex: ex.id, tag: part.tag, theme, brand, phone,
+    name: `${extra ? 'motion ' : ''}${part.tag}#${ex.id}${brand ? ` ${brand}` : ''}${theme === 'dark' ? ' dark' : ''}`, key: part.tag, ex: ex.id, tag: part.tag, theme, brand, phone,
     preview: `docs/frame.html?${new URLSearchParams({ c: part.tag, ex: ex.id, theme, ...(brand ? { brand } : {}), ...(phone ? PHONE : {}) })}`,
-    html: standalonePage(htmlSnippet(part, ex, {}, { folder, wear }), { title: `${part.name}: ${ex.title}`, flush: ex.stage === 'flush' }),
+    html: standalonePage(htmlSnippet(part, ex, {}, { folder, wear }) + extra, { title: `${part.name}: ${ex.title}`, flush: ex.stage === 'flush', wear }),
     // On a phone the viewport is the screen: vg-phone's, less its status bar.
     size: phone && part.tag !== 'vg-phone' ? [390, 794] : [1000, 800],
   });
@@ -64,11 +66,13 @@ if (!on('quick')) {
       cases.push({
         name: `block ${id}${brand ? ` ${brand}` : ''}${theme === 'dark' ? ' dark' : ''}`, key: id, ex: ex.id, tag: block.parts.find((t) => t !== 'vg-app-bar') || block.parts[0], theme, brand, phone: ex.stage === 'phone',
         preview: `docs/frame.html?${new URLSearchParams({ block: id, ex: ex.id, theme, ...(brand ? { brand } : {}), ...(ex.stage === 'phone' ? PHONE : {}) })}`,
-        html: standalonePage(blockSnippet(ex, { folder, brand, theme, defaultBrand }), { title: ex.title, flush: true }),
+        html: standalonePage(blockSnippet(ex, { folder, brand, theme, defaultBrand }), { title: ex.title, flush: true, wear: ex.stage === 'phone' ? { brand, theme, defaultBrand } : null }),
         size: [1000, 800],
       });
     }
   }
+  const scene = json('parts/vg-kinetic-scene.json');
+  for (const ex of scene.examples.filter((e) => MOODS[e.id] || e.id === 'refund')) add(scene, ex, 'bonk', 'light', `\n\n${moodScript(folder)}`);
   for (const p of Object.values(index.parts).filter((x) => x.flagship)) {
     const part = json(`parts/${p.tag}.json`);
     for (const ex of part.examples) {
@@ -170,14 +174,17 @@ const LOOK = `(${function look(tag) {
     parts: all.map(facts),
     layout: [...document.querySelectorAll('[class*="ex-"]')].filter((n) => shown(n) && !n.closest('vg-toaster')).map((n) => ({ name: n.className, holds: Boolean(n.querySelector('[data-nocode]')), ...facts(n) })),
     missing: [...new Set([...document.querySelectorAll(':not(:defined)')].filter(shown).map((n) => n.localName))],
+    page: getComputedStyle(document.querySelector('body > [aria-hidden="true"][style*="--vg-bg"]') || document.body).backgroundColor,
     failed: document.querySelector('.fr-error, .fr-failed')?.textContent || '',
   };
 }})`;
 
-function differences(shown, pasted) {
+function differences(shown, pasted, inDevice) {
   const out = [];
   if (!shown || !pasted) return ['a page did not answer'];
   if (shown.failed) out.push(`the preview itself failed: ${shown.failed}`);
+  // Around a phone the preview draws its own table: only a part or a screen that fills the page shows the brand's page colour.
+  if (!inDevice && shown.page !== pasted.page) out.push(`page colour: ${shown.page} shown, ${pasted.page} pasted`);
   if (pasted.missing.length) out.push(`not defined: ${pasted.missing.join(', ')}`);
   for (const [what, a, b] of [['part', shown.parts, pasted.parts], ['layout', shown.layout, pasted.layout]]) {
     if (a.length !== b.length) { out.push(`${what}: ${a.length} shown, ${b.length} pasted`); continue; }
@@ -222,7 +229,7 @@ async function lane() {
       await sleep(700);
       for (;;) {
         const [shown, pasted] = await Promise.all([a, b].map((p) => p.eval(`${LOOK}(${JSON.stringify(c.tag)})`)));
-        diff = differences(shown, pasted);
+        diff = differences(shown, pasted, c.phone || c.tag === 'vg-phone');
         // An empty preview equals an empty page: that proves nothing.
         if (!diff.length && !shown.parts.length) diff = [`no <${c.tag}> on either page`];
         if (!diff.length || Date.now() > until) break;

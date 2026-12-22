@@ -98,7 +98,6 @@
   #gallery[data-flagships] :is(.h-lib, .h-grid) { display: contents; }
   #gallery[data-flagships] :is(.h-lib-head, .h-tail) { display: none; }
   #gallery[data-flagships] .h-flag { grid-column: auto; }
-  #gallery[data-flagships] .h-stage { height: 340px; }
   #gallery[data-flagships]:not([data-filtering]) .h-first { display: block; grid-column: 1 / -1; }
   .h-first h2 { margin: 0 0 8px; font: 800 clamp(34px, 3.6vw, 52px) / 0.95 var(--l-head); letter-spacing: -0.035em; }
   .h-first p { margin: 0; max-width: 46em; color: var(--l-fg-2); }
@@ -114,13 +113,14 @@
   .h-card:hover { border-color: var(--l-fg); transform: translateY(-2px); }
   @media (prefers-reduced-motion: reduce) { .h-card { transition: none; } .h-card:hover { transform: none; } }
   .h-flag { grid-column: span 2; }
-  .h-stage { position: relative; height: 292px; overflow: hidden; background: #f4f5f2; border-bottom: 1px solid var(--l-rule); }
+  .h-flag .h-stage { height: 420px; }
+  .h-stage { position: relative; flex: 1 0 auto; height: 292px; overflow: hidden; background: #f4f5f2; border-bottom: 1px solid var(--l-rule); }
   :root[data-theme="dark"] .h-stage { background: #0e1012; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .h-stage { background: #0e1012; } }
   /* index.js scales the part to its own size and centres it in the well; a part taller than the well keeps its top and fades out. */
   .h-stage iframe { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
   .h-stage[data-tall] iframe { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
-  @media (min-width: 601px) { #lib-client .h-stage { height: 340px; } }
+  @media (min-width: 601px) { #lib-client .h-card:not(.h-flag) .h-stage { height: 340px; } }
   /* A phone screen is taller than its well: it fades out where the well ends (--l-cut, set by fitCard), as tall parts do. */
   .h-stage[data-crop] iframe { --m: linear-gradient(#000 calc(var(--l-cut, 200%) - 64px), transparent var(--l-cut, 200%)); -webkit-mask-image: var(--m); mask-image: var(--m); }
   /* Before the frame has drawn: the part's number, the outline of a part, its tag */
@@ -160,6 +160,7 @@
   .h-cap p { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.4; color: var(--l-fg-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .h-foot { grid-column: 1 / -1; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
   .h-cap code { min-width: 0; line-height: 26px; font-size: 12px; color: var(--l-fg-3); }
+  .h-worn { margin-left: auto; font-size: 12.5px; color: var(--l-fg-3); white-space: nowrap; }
   .h-card:hover .h-cap code { color: var(--l-signal-text); }
   .h-none { padding: 72px 0; }
   .h-none h2 { margin: 0 0 8px; font: 800 34px / 1 var(--l-head); letter-spacing: -0.03em; }
@@ -171,27 +172,27 @@
     .h-live { margin-top: 28px; max-width: 640px; }
     .h-live-well { min-height: 300px; }
   }
-  /* Phone: an index of rows, a small live window on the left */
+  /* Phone: every card a whole-width window, its name and Copy on one line under it */
   @media (max-width: 600px) {
     .h-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .h-flag { grid-column: auto; box-shadow: inset 3px 0 0 var(--l-signal); }
     .h-cap .c b:not(.new) { display: none; }
     #gallery[data-flagships] { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    #gallery[data-flagships] .h-stage { height: 250px; }
-    .h-card:not(.h-flag) .h-ph { padding: 0 12px; gap: 6px; }
+    .h-card:not(.h-flag) .h-ph { gap: 6px; }
     .h-card:not(.h-flag) :is(.h-ph .t, .h-ph i:nth-of-type(3)) { display: none; }
     .h-card:not(.h-flag) .h-ph i { height: 6px; }
     .h-count { display: none; }
-    /* Flagships keep a whole-width window; the others are rows with a readable crop of the part */
-    .h-flag .h-stage { height: 250px; }
+    /* The others: the top of the part at a readable size. What it does is said by the part itself here, and by its page. */
+    .h-flag .h-stage, #lib-client .h-flag .h-stage { height: 250px; }
     .h-flag .h-cap strong { font-size: 18px; }
-    .h-card:not(.h-flag) { flex-direction: row; align-items: stretch; }
-    .h-card:not(.h-flag) .h-stage { flex: none; width: 140px; height: auto; min-height: 128px; border-bottom: 0; border-right: 1px solid var(--l-rule); }
-    .h-stage[data-wide]::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 22px; background: linear-gradient(90deg, transparent, #f4f5f2); }
-    :root[data-theme="dark"] .h-stage[data-wide]::after { background: linear-gradient(90deg, transparent, #0e1012); }
-    .h-cap { flex: 1; min-width: 0; padding: 10px 12px; align-content: start; }
-    .h-card:not(.h-flag) .h-cap { grid-template-rows: auto 1fr auto; }
+    .h-card:not(.h-flag) .h-stage { height: 112px; }
+    .h-cap { min-width: 0; padding: 10px 12px; align-content: start; }
+    .h-card:not(.h-flag) .h-cap { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 12px; }
     .h-card:not(.h-flag) .h-cap strong { font-size: 15.5px; }
+    .h-card:not(.h-flag) .h-cap .c { margin-right: auto; }
+    .h-card:not(.h-flag) .h-foot { margin: 0; }
+    .h-card:not(.h-flag) .h-foot code { display: none; }
+    .h-card:not(.h-flag) .h-cap p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .h-cap p { align-self: start; font-size: 13px; }
     .h-cap code { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .h-stage .soon { font-size: 10px; text-align: center; }

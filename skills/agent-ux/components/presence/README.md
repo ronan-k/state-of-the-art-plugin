@@ -47,10 +47,12 @@ step of the plan seen in `plan.proposed`.
 | `still` | Boolean | `false` | Static pose only, no loop and no level following |
 | `decorative` | Boolean | `false` | The label is written next to the mark: hide it from assistive tech, do not announce |
 
-No events, no slots, not focusable. `role="img"`; a change to `waiting` or `error` is announced politely.
+No events, no slots.
 Transitions take `--vg-dur-2` (16 and 24 px) or `--vg-dur-3` (40 and 96 px) with `--vg-ease-out`, and restart
 from the current geometry when interrupted. Frames are requested only while something moves, and not while
 the element is off-screen or the tab is hidden. With reduced motion (or `still`) each state is a fixed pose.
+
+Accessibility: `role="img"`, not focusable; a change to `waiting` or `error` is announced politely.
 
 ## `<vg-waveform>`
 
@@ -110,8 +112,9 @@ The transcript is not a live region. The bar never calls `getUserMedia`.
 | `detail` | String | | Quieter second part; truncates with a title |
 | `pulse` | Boolean | `false` | Pulse the mark while working; off under reduced motion |
 
-Marks (14px, the kit icon style): solid disc, ring with core, the hand in `--vg-costly`, pause bars, circled X in `--vg-fail`, empty ring. They are the same marks `agent/` uses for running, waiting and failed. A change to `needs-you` or `failed`
-is announced politely. No events, not focusable.
+Marks (14px, the kit icon style): solid disc, ring with core, the hand in `--vg-costly`, pause bars, circled X in `--vg-fail`, empty ring. They are the same marks `agent/` uses for running, waiting and failed. No events.
+
+Accessibility: not focusable; a change to `needs-you` or `failed` is announced politely.
 
 ## `<vg-activity>`
 
@@ -132,9 +135,11 @@ is announced politely. No events, not focusable.
 |---|---|---|
 | `vg-stop` | `{ label, elapsedMs }` | Cancelable. The host stops the run, then sets `done` |
 
-Elapsed seconds show after 2 s. The label is a polite `role="status"`; the seconds are not announced.
+Elapsed seconds show after 2 s.
 
 Keyboard: the Stop button is a normal button.
+
+Accessibility: the label is a polite `role="status"`; the seconds are not announced.
 
 ## `<vg-agent-badge>`
 

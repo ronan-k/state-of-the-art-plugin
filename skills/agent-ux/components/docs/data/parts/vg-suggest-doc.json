@@ -170,7 +170,12 @@
  "usedBy": [
   "vg-email-draft"
  ],
- "usedIn": [],
+ "usedIn": [
+  {
+   "label": "Document workspace",
+   "block": "document-workspace"
+  }
+ ],
  "prev": "vg-record-diff",
  "next": "vg-version-history"
 }
