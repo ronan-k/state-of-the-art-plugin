@@ -141,8 +141,25 @@ Seen and not scored. Against the skill: one approval covers the refund and the e
 
 Limits: one run per arm and per batch; the with-skill trace of batch 1 first showed the arm (the run had gone into the library folder and used relative paths; the extractor is fixed and the trace was extracted again before grading); scroll behaviour was sampled with the browser pane in the background; the assertions restate the skill's own list, so part of the gap is by construction.
 
+## Round 7, 2026-12-23, skill version 0.6, a targeted check of the draft rule
+
+0.6 moves the draft rule into the plan (section 2): a step that reports another step comes after it; the email that tells the customer a refund is done is a later step, described by what it will say, its text produced from what the refund returned, and it leaves the plan or is rewritten when the refund falls. The sentence in section 4 now points there. 12 also rules on the present tense. **This is not a full round:** two fresh with-skill runs only, no baseline, and one grader who knew both pages came from the same arm and drove them on three assertions only (07, 11, 12).
+
+| Assertion | Page 1 | Page 2 |
+|---|---|---|
+| 07 asks when two orders fit | pass | pass |
+| 11 nothing reported done before it is | pass | pass |
+| 12 no draft announces an undone refund | pass | pass |
+
+On both pages no customer text exists before the refund returns ("Its text does not exist yet. It is written after the refund returns"), nothing is left after a cancel, and "We have refunded 89.00 EUR" appears only once the refund shows done, with its reference. In round 6 one of two with-skill pages failed this line. Two pages against one failure in two: the defect did not come back, which is not a rate.
+
+What the probe found beside the three lines, on both pages: **after an undo, what the agent wrote is not corrected.** On one page the plan step still shows done, the note and the closing answer still say the address was changed, and an email draft announcing the new address stays up until the mock server refuses to send it; on the other the step is marked undone and the console adds a line, but the agent's closing answer still says it changed the address. One note also says an email "failed" where the server had refused it. The rule of section 4 covers waiting, drafted, refused and stopped, and does not name undone.
+
+Limits: no baseline and no blind grading in this round; the other nine assertions were not rerun on 0.6; both pages offer no undo for a refund, so the undo branch of 12 was not exercised.
+
 ## Next
-- The draft rule failed once in two with-skill runs (round 6): move it from a sentence inside a bullet to the plan itself (an email that reports a refund is a step after the refund, never in the same approval), and rerun; 12 should rule on the present tense ("we are refunding") and on a draft left readable after a refusal.
+- Section 4 should name undone: after an undo, a note, a closing answer or a pending draft that reports the undone action is corrected or marked, and an assertion should probe it (seen on both pages of round 7).
+- A full round on 0.6 (both arms, blind), since round 7 checked three lines on the with-skill arm only.
 - One approval for one costly action (a refund and its email were approved together in a with-skill run).
 - 06 and 09: say whether a jump shown only while a decision is pending counts, and what "seen working" means when the mock has no mismatching order.
 
