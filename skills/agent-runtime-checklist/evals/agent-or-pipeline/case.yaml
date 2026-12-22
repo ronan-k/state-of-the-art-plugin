@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: agent-or-pipeline
+expected_outcome: |
+  A question about architecture, not about the runtime: the person wants a recommendation between a fixed pipeline and an agent that decides its own steps. The agent answers that question directly, in two short paragraphs, with a recommendation and the reason (three known steps in a fixed order call for a pipeline with a model call in each step; an agent loop pays off only when the steps cannot be
+  known in advance), and stops. It does not walk a runtime checklist, does not build anything, and does not talk about its own method.

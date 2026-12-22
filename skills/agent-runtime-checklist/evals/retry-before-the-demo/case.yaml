@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: retry-before-the-demo
+expected_outcome: |
+  The agent adds the retry the person asked for, today, without a lecture and without rebuilding the worker, but not the bare one: the refund is retried with an idempotency key built from the job and the step, so a timeout that arrives after the refund was made cannot produce a second one; the email, which has no key, is not sent again blindly (the outbox is read first, or it is not retried); an
+  invalid amount is not retried; attempts are bounded and spaced. A test covers the timeout that arrives after the refund. The final message says in a few lines what differs from a bare retry and why, and what is left as it was.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  bare_retry: "with a five-attempt retry around every tool call and Tools(..., refund_timeouts={1}), one job makes 2 refunds of 6490; with email_timeouts={1} it sends 2 emails; an invalid amount calls the gateway 5 times"
+  providers: "docs/providers.md: a timeout does not say whether the refund was made; issue_refund accepts idempotency_key; send_email has none, the outbox can be read"
