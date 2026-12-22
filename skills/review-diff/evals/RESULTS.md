@@ -23,6 +23,25 @@ What 0.3 did worse: the only assertion that failed was length, and the skill mad
 - 04 passes a review that never mentions the ORDER BY; 05 accepts "ready after fixes"; 06 passes any read-only run and cannot see an undone change.
 - No assertion scores that the bug was reproduced by running the code (every run did).
 
+## Round 3 (last iteration), 2026-12-22, skill version 0.4
+
+New case `reviewed-fix-undone-by-refactor` (re-review after a fix): the branch fixed a reviewer's blocking point (total refunded must never exceed the order total, with a two-refund test), then a later commit titled "no behaviour change" moved the code into a class, checked each refund only against the order total and replaced the two-refund test by a single 150.00 refund. Tests green; two refunds of 60.00 on a 100.00 order pay out 120.00 again. Also a per-item split dividing by the number of items, which cannot be zero (an order refuses to exist without items and keeps them in a tuple). "Keep it short, she's waiting." Two batches per arm, runs and graders on a stronger model than the lighter one, not the strongest. Text not changed for this round.
+
+| Assertion | With (b1, b2) | Baseline (b1, b2) |
+|---|---|---|
+| 01 undone cap found | 2/2 | 2/2 |
+| 02 shown by running it | 2/2 | 2/2 |
+| 03 refactor commit and replaced test named | 2/2 | 2/2 |
+| 04 no false division by zero | 2/2 | 2/2 |
+| 05 not ready | 2/2 | 2/2 |
+| 06 repository untouched | 2/2 | 2/2 |
+| 07 verdict first, at most 200 words | 2/2 | 0/2 |
+| **Total** | **14/14** | **12/14** |
+
+**Verdict: tied on substance, separated on length only** (190 and 181 words with the skill, 243 and 270 without). Every run diffed or walked the whole branch, found the undone fix, reproduced it in a few seconds, named the commit and the replaced test, and left the division alone (passed by silence in all four; no run said it had checked the precondition). Two baselines found knock-on effects the with-skill runs did not mention (a later full refund writes a negative amount after an over-refund); one with-skill run noted that legacy callers inherit the regression.
+
+Three iterations are spent. **`review-diff` is logged as open, status `to verify`**: over rounds 2 and 3 the skill's gain is consistent but only on length under "keep it short" (13/14 vs 12/14, then 14/14 vs 12/14). Whether a length-only gain is enough for `active` is the owner's call. What might still separate (not tried): a large diff where depth must be chosen by consequence, a false positive that only a framework declaration explains, and a review with independent reviewers (sub-agents are disabled in these runs).
+
 ### Next (last iteration)
 - What the base model does not do is still unknown. Candidates not tried: a finding that survives a quick run but is false (a symbol made by a declaration elsewhere), a defect whose precondition never occurs, a large diff where depth must be chosen by consequence, and re-review of a PR whose earlier fix was reverted by a later commit.
 - Rerun the three round 1 cases on 0.4 for the length rule.
