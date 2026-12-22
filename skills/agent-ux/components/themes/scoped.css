@@ -6,13 +6,13 @@
   --vg-font-sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
   --vg-font-display: "Avenir Next", "Segoe UI Variable Display", system-ui, sans-serif;
   --vg-font-mono: "SF Mono", ui-monospace, "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-  --vg-text-2xs: 11px;
-  --vg-text-xs: 12px;
-  --vg-text-sm: 13px;
-  --vg-text-md: 14px;
-  --vg-text-lg: 16px;
-  --vg-text-xl: 20px;
-  --vg-text-2xl: 28px;
+  --vg-text-2xs: 12px;
+  --vg-text-xs: 13px;
+  --vg-text-sm: 14px;
+  --vg-text-md: 15px;
+  --vg-text-lg: 17px;
+  --vg-text-xl: 21px;
+  --vg-text-2xl: 29px;
   --vg-leading-tight: 1.25;
   --vg-leading: 1.5;
   --vg-tracking-caps: 0.06em;
@@ -112,8 +112,8 @@
   --vg-line: #d9dcd4;
   --vg-line-strong: #8e9488;
   --vg-fg: #14171a;
-  --vg-fg-2: #454c53;
-  --vg-fg-3: #61686f;
+  --vg-fg-2: #3e454b;
+  --vg-fg-3: #535960;
   --vg-ink: #2438e0;
   --vg-ink-hover: #1a2bbd;
   --vg-on-ink: #ffffff;
@@ -140,8 +140,8 @@
     --vg-line: #2a2f35;
     --vg-line-strong: #636c76;
     --vg-fg: #eceef0;
-    --vg-fg-2: #b0b7bf;
-    --vg-fg-3: #8b949d;
+    --vg-fg-2: #b6bdc4;
+    --vg-fg-3: #99a1a9;
     --vg-ink: #93a2ff;
     --vg-ink-hover: #b0bbff;
     --vg-on-ink: #0a0d2b;
@@ -168,8 +168,8 @@
   --vg-line: #2a2f35;
   --vg-line-strong: #636c76;
   --vg-fg: #eceef0;
-  --vg-fg-2: #b0b7bf;
-  --vg-fg-3: #8b949d;
+  --vg-fg-2: #b6bdc4;
+  --vg-fg-3: #99a1a9;
   --vg-ink: #93a2ff;
   --vg-ink-hover: #b0bbff;
   --vg-on-ink: #0a0d2b;
@@ -227,13 +227,13 @@
 
 [data-vg-brand="bonk"] {
   --vg-font-sans: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
-  --vg-font-display: Futura, "Futura PT", "Century Gothic", "Avenir Next", "Trebuchet MS", sans-serif;
+  --vg-font-display: Futura, "Futura PT", "Century Gothic", "Arial Black", "sans-serif-black", "Avenir Next", "Trebuchet MS", sans-serif;
   --vg-font-mono: Menlo, "Cascadia Mono", Consolas, monospace;
-  --vg-text-2xs: 11px;
-  --vg-text-xs: 12.5px;
-  --vg-text-sm: 14px;
-  --vg-text-md: 15px;
-  --vg-text-lg: 18px;
+  --vg-text-2xs: 12px;
+  --vg-text-xs: 13.5px;
+  --vg-text-sm: 14.5px;
+  --vg-text-md: 16px;
+  --vg-text-lg: 19px;
   --vg-text-xl: 24px;
   --vg-text-2xl: 40px;
   --vg-leading-tight: 1.1;
@@ -346,7 +346,7 @@
   --vg-line-strong: #d7c9ff;
   --vg-fg: #ffffff;
   --vg-fg-2: #dcd2f5;
-  --vg-fg-3: #b3a6db;
+  --vg-fg-3: #b5a8dc;
   --vg-ink: #ffe14a;
   --vg-ink-hover: #ffec85;
   --vg-on-ink: #160b2b;
@@ -383,7 +383,7 @@
     --vg-line-strong: #d7c9ff;
     --vg-fg: #ffffff;
     --vg-fg-2: #dcd2f5;
-    --vg-fg-3: #b3a6db;
+    --vg-fg-3: #b5a8dc;
     --vg-ink: #ffe14a;
     --vg-ink-hover: #ffec85;
     --vg-on-ink: #160b2b;
@@ -424,15 +424,19 @@
 
 /* Maison Orvelle */
 
+@font-face { font-family: "Orvelle Text"; src: local("Palatino Linotype"), local("PalatinoLinotype-Roman"), local("Georgia"), local("Noto Serif"), local("NotoSerif"), local("NotoSerif-Regular"); font-weight: 100 500; size-adjust: 92%; }
+
+@font-face { font-family: "Orvelle Text"; src: local("Palatino Linotype Bold"), local("PalatinoLinotype-Bold"), local("Georgia Bold"), local("Georgia-Bold"), local("Noto Serif Bold"), local("NotoSerif-Bold"); font-weight: 600 900; size-adjust: 92%; }
+
 [data-vg-brand="orvelle"] {
-  --vg-font-sans: Baskerville, "Baskerville Old Face", "Hoefler Text", "Iowan Old Style", Garamond, "Times New Roman", serif;
-  --vg-font-display: Didot, "Bodoni 72", "Bodoni MT", Baskerville, "Times New Roman", serif;
+  --vg-font-sans: Baskerville, "Baskerville Old Face", "Hoefler Text", "Iowan Old Style", "Orvelle Text", Georgia, "Times New Roman", serif;
+  --vg-font-display: Didot, "Bodoni 72", "Bodoni MT", "Sitka Banner", Georgia, "Noto Serif", "Times New Roman", serif;
   --vg-font-mono: "Andale Mono", Menlo, Consolas, monospace;
-  --vg-text-2xs: 11.5px;
-  --vg-text-xs: 13px;
-  --vg-text-sm: 14.5px;
-  --vg-text-md: 16px;
-  --vg-text-lg: 19px;
+  --vg-text-2xs: 13px;
+  --vg-text-xs: 14.5px;
+  --vg-text-sm: 15.5px;
+  --vg-text-md: 17px;
+  --vg-text-lg: 20px;
   --vg-text-xl: 26px;
   --vg-text-2xl: 46px;
   --vg-leading-tight: 1.15;
@@ -482,8 +486,8 @@
   --vg-line: #d9cfbc;
   --vg-line-strong: #8e836f;
   --vg-fg: #1a1613;
-  --vg-fg-2: #4a4238;
-  --vg-fg-3: #6b6152;
+  --vg-fg-2: #463e35;
+  --vg-fg-3: #5b5245;
   --vg-ink: #1a1613;
   --vg-ink-hover: #3a322b;
   --vg-on-ink: #fffdf8;
@@ -540,8 +544,8 @@
   --vg-line: #36302a;
   --vg-line-strong: #7a6f60;
   --vg-fg: #f2eadb;
-  --vg-fg-2: #c4b9a6;
-  --vg-fg-3: #9c917f;
+  --vg-fg-2: #cac0ad;
+  --vg-fg-3: #afa593;
   --vg-ink: #f2eadb;
   --vg-ink-hover: #ffffff;
   --vg-on-ink: #12100e;
@@ -578,8 +582,8 @@
     --vg-line: #36302a;
     --vg-line-strong: #7a6f60;
     --vg-fg: #f2eadb;
-    --vg-fg-2: #c4b9a6;
-    --vg-fg-3: #9c917f;
+    --vg-fg-2: #cac0ad;
+    --vg-fg-3: #afa593;
     --vg-ink: #f2eadb;
     --vg-ink-hover: #ffffff;
     --vg-on-ink: #12100e;
@@ -625,13 +629,13 @@
   --vg-font-sans: "SF Mono", ui-monospace, Menlo, "Cascadia Mono", "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
   --vg-font-display: "SF Mono", ui-monospace, Menlo, "Cascadia Mono", "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
   --vg-font-mono: "SF Mono", ui-monospace, Menlo, "Cascadia Mono", "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
-  --vg-text-2xs: 11px;
-  --vg-text-xs: 11px;
-  --vg-text-sm: 12px;
-  --vg-text-md: 13px;
-  --vg-text-lg: 14px;
-  --vg-text-xl: 16px;
-  --vg-text-2xl: 22px;
+  --vg-text-2xs: 12px;
+  --vg-text-xs: 13px;
+  --vg-text-sm: 13.5px;
+  --vg-text-md: 14.5px;
+  --vg-text-lg: 16px;
+  --vg-text-xl: 18px;
+  --vg-text-2xl: 25px;
   --vg-leading: 1.45;
   --vg-tracking-caps: 0em;
   --vg-s-2: 3px;
@@ -681,8 +685,8 @@
   --vg-line: #c3d1bc;
   --vg-line-strong: #6e8a68;
   --vg-fg: #0b1a0b;
-  --vg-fg-2: #2f4a30;
-  --vg-fg-3: #4c6a4c;
+  --vg-fg-2: #2e492f;
+  --vg-fg-3: #425d42;
   --vg-ink: #0a6b1d;
   --vg-ink-hover: #075216;
   --vg-on-ink: #f2fff0;
@@ -733,7 +737,7 @@
   --vg-line-strong: #3e7c47;
   --vg-fg: #c8f7c5;
   --vg-fg-2: #8fcb8c;
-  --vg-fg-3: #6fa36d;
+  --vg-fg-3: #78ab76;
   --vg-ink: #39ff14;
   --vg-ink-hover: #7cff63;
   --vg-on-ink: #031403;
@@ -761,7 +765,7 @@
     --vg-line-strong: #3e7c47;
     --vg-fg: #c8f7c5;
     --vg-fg-2: #8fcb8c;
-    --vg-fg-3: #6fa36d;
+    --vg-fg-3: #78ab76;
     --vg-ink: #39ff14;
     --vg-ink-hover: #7cff63;
     --vg-on-ink: #031403;
@@ -804,14 +808,14 @@
 /* Hush & Fern */
 
 [data-vg-brand="fern"] {
-  --vg-font-sans: Seravek, "Gill Sans Nova", "Gill Sans", Candara, "Segoe UI", "Trebuchet MS", sans-serif;
-  --vg-font-display: Optima, Candara, "Gill Sans", "Segoe UI", sans-serif;
+  --vg-font-sans: Seravek, "Gill Sans Nova", "Segoe UI Variable Text", "Segoe UI", Roboto, "Trebuchet MS", sans-serif;
+  --vg-font-display: Optima, Candara, "Segoe UI", "sans-serif-light", "Trebuchet MS", sans-serif;
   --vg-font-mono: Menlo, "Cascadia Mono", Consolas, monospace;
-  --vg-text-2xs: 12px;
-  --vg-text-xs: 13px;
-  --vg-text-sm: 14px;
-  --vg-text-md: 15.5px;
-  --vg-text-lg: 18px;
+  --vg-text-2xs: 12.5px;
+  --vg-text-xs: 14px;
+  --vg-text-sm: 15px;
+  --vg-text-md: 16.5px;
+  --vg-text-lg: 19px;
   --vg-text-xl: 23px;
   --vg-text-2xl: 36px;
   --vg-leading: 1.6;
@@ -860,8 +864,8 @@
   --vg-line: #ddd4c6;
   --vg-line-strong: #8f8573;
   --vg-fg: #2e2a26;
-  --vg-fg-2: #575047;
-  --vg-fg-3: #6a6257;
+  --vg-fg-2: #464039;
+  --vg-fg-3: #5a534a;
   --vg-ink: #3f6b57;
   --vg-ink-hover: #33594a;
   --vg-on-ink: #fbf8f3;
@@ -909,8 +913,8 @@
   --vg-line: #3a4038;
   --vg-line-strong: #6f786b;
   --vg-fg: #ece7dd;
-  --vg-fg-2: #bdb7aa;
-  --vg-fg-3: #a29d90;
+  --vg-fg-2: #d8d3c8;
+  --vg-fg-3: #bab5a9;
   --vg-ink: #a7cdb6;
   --vg-ink-hover: #bfdccb;
   --vg-on-ink: #14251b;
@@ -949,8 +953,8 @@
     --vg-line: #3a4038;
     --vg-line-strong: #6f786b;
     --vg-fg: #ece7dd;
-    --vg-fg-2: #bdb7aa;
-    --vg-fg-3: #a29d90;
+    --vg-fg-2: #d8d3c8;
+    --vg-fg-3: #bab5a9;
     --vg-ink: #a7cdb6;
     --vg-ink-hover: #bfdccb;
     --vg-on-ink: #14251b;
@@ -994,15 +998,17 @@
 
 /* Overprint Club */
 
+@font-face { font-family: "Overprint Machine"; src: local("Courier New Bold"), local("CourierNewPS-BoldMT"), local("Cutive Mono"), local("CutiveMono-Regular"); font-weight: 100 900; size-adjust: 88%; }
+
 [data-vg-brand="overprint"] {
   --vg-font-sans: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", Calibri, "Trebuchet MS", sans-serif;
-  --vg-font-display: "American Typewriter", Rockwell, "Courier New", serif;
+  --vg-font-display: "American Typewriter", Rockwell, "Rockwell Nova", "Overprint Machine", "serif-monospace", "Courier New", serif;
   --vg-font-mono: Courier, "Courier New", monospace;
-  --vg-text-2xs: 11px;
-  --vg-text-xs: 12.5px;
-  --vg-text-sm: 14px;
-  --vg-text-md: 15px;
-  --vg-text-lg: 17px;
+  --vg-text-2xs: 12.5px;
+  --vg-text-xs: 14px;
+  --vg-text-sm: 15px;
+  --vg-text-md: 16px;
+  --vg-text-lg: 18px;
   --vg-text-xl: 22px;
   --vg-text-2xl: 36px;
   --vg-leading-tight: 1.15;
@@ -1056,8 +1062,8 @@
   --vg-line: #aeb6e0;
   --vg-line-strong: #3a4595;
   --vg-fg: #1b2466;
-  --vg-fg-2: #37418a;
-  --vg-fg-3: #4f5899;
+  --vg-fg-2: #303a81;
+  --vg-fg-3: #475091;
   --vg-ink: #b80f74;
   --vg-ink-hover: #990c60;
   --vg-on-ink: #fff8ee;
@@ -1103,7 +1109,7 @@
   --vg-line-strong: #6b76c4;
   --vg-fg: #f3ecdd;
   --vg-fg-2: #c4c6e6;
-  --vg-fg-3: #9ea3d6;
+  --vg-fg-3: #a0a4d6;
   --vg-ink: #ff6fc0;
   --vg-ink-hover: #ff94d1;
   --vg-on-ink: #2a0a1e;
@@ -1141,7 +1147,7 @@
     --vg-line-strong: #6b76c4;
     --vg-fg: #f3ecdd;
     --vg-fg-2: #c4c6e6;
-    --vg-fg-3: #9ea3d6;
+    --vg-fg-3: #a0a4d6;
     --vg-ink: #ff6fc0;
     --vg-ink-hover: #ff94d1;
     --vg-on-ink: #2a0a1e;
@@ -1184,12 +1190,12 @@
 
 [data-vg-brand="wobble"] {
   --vg-font-sans: "Trebuchet MS", "Nunito", "Varela Round", system-ui, sans-serif;
-  --vg-font-display: "Arial Rounded MT Bold", ui-rounded, "SF Pro Rounded", "Varela Round", "Nunito", "Trebuchet MS", sans-serif;
-  --vg-font-mono: "Arial Rounded MT Bold", ui-rounded, Menlo, "Cascadia Mono", monospace;
-  --vg-text-2xs: 11.5px;
-  --vg-text-xs: 13px;
-  --vg-text-sm: 14.5px;
-  --vg-text-md: 16px;
+  --vg-font-display: "Arial Rounded MT Bold", ui-rounded, "SF Pro Rounded", "Varela Round", "Nunito", "Trebuchet MS", "sans-serif-black", sans-serif;
+  --vg-font-mono: "Arial Rounded MT Bold", ui-rounded, "Trebuchet MS", Menlo, "Cascadia Mono", monospace;
+  --vg-text-2xs: 12.5px;
+  --vg-text-xs: 14px;
+  --vg-text-sm: 15px;
+  --vg-text-md: 16.5px;
   --vg-text-lg: 19px;
   --vg-text-xl: 25px;
   --vg-text-2xl: 42px;
@@ -1271,7 +1277,7 @@
   --vg-write-soft: #c6f6e3;
   --vg-costly: #1652c4;
   --vg-costly-soft: #dce8ff;
-  --vg-ok: #1b7a33;
+  --vg-ok: #1e7136;
   --vg-ok-soft: #d4f5d9;
   --vg-warn: #8a5000;
   --vg-warn-soft: #ffeab3;
@@ -1282,7 +1288,7 @@
   --vg-act-halo: 5px;
   --vg-act-dot-bg: radial-gradient(circle at 34% 28%, var(--vg-surface) 0 15%, transparent 17%), var(--vg-ink);
   --vg-act-ring-w: 5px;
-  --vg-page-image: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--vg-candy-3) 55%, transparent) 0 4px, transparent 4.6px) 0 0 / 168px 168px, radial-gradient(circle at 70% 60%, color-mix(in srgb, var(--vg-candy-2) 38%, transparent) 0 4px, transparent 4.6px) 22px 48px / 168px 168px, radial-gradient(circle at 50% 80%, color-mix(in srgb, var(--vg-candy-4) 38%, transparent) 0 4px, transparent 4.6px) 74px 8px / 168px 168px;
+  --vg-page-image: linear-gradient(90deg, transparent calc(50% - 610px), var(--vg-bg) calc(50% - 610px) calc(50% + 610px), transparent calc(50% + 610px)), radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--vg-candy-3) 55%, transparent) 0 4px, transparent 4.6px) 0 0 / 168px 168px, radial-gradient(circle at 70% 60%, color-mix(in srgb, var(--vg-candy-2) 38%, transparent) 0 4px, transparent 4.6px) 22px 48px / 168px 168px, radial-gradient(circle at 50% 80%, color-mix(in srgb, var(--vg-candy-4) 38%, transparent) 0 4px, transparent 4.6px) 74px 8px / 168px 168px;
   --vg-frame-border: 4px solid var(--vg-line-strong);
   --vg-frame-radius: 38px;
   --vg-frame-shadow: 0 10px 0 var(--vg-line-strong);
@@ -1389,15 +1395,17 @@
 
 /* Atlas Air */
 
+@font-face { font-family: "Atlas Narrow"; src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"); font-weight: 100 900; size-adjust: 86%; }
+
 [data-vg-brand="atlas"] {
-  --vg-font-sans: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
-  --vg-font-display: "DIN Condensed", "Bahnschrift Condensed", "Oswald", "Arial Narrow", "Avenir Next Condensed", sans-serif;
+  --vg-font-sans: "Avenir Next Condensed", "Bahnschrift SemiCondensed", "sans-serif-condensed", "Roboto Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --vg-font-display: "DIN Condensed", "Bahnschrift Condensed", "Atlas Narrow", "sans-serif-condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
   --vg-font-mono: "DIN Alternate", "Bahnschrift", "SF Mono", Menlo, Consolas, monospace;
-  --vg-text-2xs: 11px;
-  --vg-text-xs: 12.5px;
-  --vg-text-sm: 14.5px;
-  --vg-text-md: 16px;
-  --vg-text-lg: 19px;
+  --vg-text-2xs: 12.5px;
+  --vg-text-xs: 14px;
+  --vg-text-sm: 15.5px;
+  --vg-text-md: 17px;
+  --vg-text-lg: 20px;
   --vg-text-xl: 27px;
   --vg-text-2xl: 46px;
   --vg-leading-tight: 1.02;
@@ -1463,7 +1471,7 @@
   --vg-line-strong: #0b1f42;
   --vg-fg: #0b1f42;
   --vg-fg-2: #2b3e60;
-  --vg-fg-3: #46587a;
+  --vg-fg-3: #445678;
   --vg-ink: #0d2a5e;
   --vg-ink-hover: #163a7c;
   --vg-on-ink: #ffd400;
@@ -1486,7 +1494,7 @@
   --vg-act-dot-shape: polygon(100% 50%, 88% 43%, 62% 41%, 38% 4%, 27% 4%, 38% 41%, 18% 41%, 8% 27%, 0% 27%, 5% 50%, 0% 73%, 8% 73%, 18% 59%, 38% 59%, 27% 96%, 38% 96%, 62% 59%, 88% 57%);
   --vg-act-turn: path;
   --vg-act-trail: dash;
-  --vg-page-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--vg-line) 45%, transparent) 0 1px, transparent 1px 14px);
+  --vg-page-image: linear-gradient(90deg, transparent calc(50% - 610px), var(--vg-bg) calc(50% - 610px) calc(50% + 610px), transparent calc(50% + 610px)), repeating-linear-gradient(135deg, color-mix(in srgb, var(--vg-line) 45%, transparent) 0 1px, transparent 1px 14px);
   --vg-frame-border: 0 solid transparent;
   --vg-frame-radius: 12px;
   --vg-frame-shadow: 0 14px 34px -14px rgb(6 22 51 / 0.5), 0 0 0 1px var(--vg-line);
@@ -1595,16 +1603,20 @@
 
 /* Lapcount */
 
+@font-face { font-family: "Lapcount Verdana"; src: local("Verdana"); font-weight: 100 500; size-adjust: 95%; }
+
+@font-face { font-family: "Lapcount Verdana"; src: local("Verdana Bold"), local("Verdana-Bold"); font-weight: 600 900; size-adjust: 92%; }
+
 [data-vg-brand="lapcount"] {
-  --vg-font-sans: "Lucida Grande", "Lucida Sans Unicode", "Segoe UI", Tahoma, sans-serif;
+  --vg-font-sans: "Lucida Grande", "Lapcount Verdana", "Segoe UI", Tahoma, Roboto, sans-serif;
   --vg-font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --vg-font-mono: Monaco, "Lucida Console", "DejaVu Sans Mono", monospace;
-  --vg-text-2xs: 10.5px;
-  --vg-text-xs: 11.5px;
-  --vg-text-sm: 12.5px;
-  --vg-text-md: 13px;
-  --vg-text-lg: 16px;
-  --vg-text-xl: 20px;
+  --vg-text-2xs: 12px;
+  --vg-text-xs: 13px;
+  --vg-text-sm: 13.5px;
+  --vg-text-md: 14px;
+  --vg-text-lg: 17px;
+  --vg-text-xl: 21px;
   --vg-text-2xl: 30px;
   --vg-leading-tight: 1.22;
   --vg-tracking-caps: 0.04em;
@@ -1639,7 +1651,7 @@
   --vg-act-dot-shape: polygon(15% 0, 85% 0, 85% 45%, 56% 70%, 56% 100%, 44% 100%, 44% 70%, 15% 45%);
   --vg-act-trail: line;
   --vg-act-ring-w: 1px;
-  --vg-page-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--vg-line) 60%, transparent) 0 1px, transparent 1px 60px);
+  --vg-page-image: linear-gradient(90deg, transparent calc(50% - 610px), var(--vg-bg) calc(50% - 610px) calc(50% + 610px), transparent calc(50% + 610px)), repeating-linear-gradient(90deg, color-mix(in srgb, var(--vg-line) 60%, transparent) 0 1px, transparent 1px 60px);
   --vg-frame-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--vg-line) 45%, transparent) 0 1px, transparent 1px 60px);
   --vg-frame-border: 1px solid var(--vg-line-strong);
   --vg-frame-shadow: 0 10px 28px rgb(0 0 0 / 0.2);
@@ -1680,8 +1692,8 @@
   --vg-line: #cfd2d9;
   --vg-line-strong: #7f8490;
   --vg-fg: #16181d;
-  --vg-fg-2: #3f434c;
-  --vg-fg-3: #51555f;
+  --vg-fg-2: #3b3f47;
+  --vg-fg-3: #4f535c;
   --vg-ink: #0a57c9;
   --vg-ink-hover: #0846a3;
   --vg-on-ink: #ffffff;

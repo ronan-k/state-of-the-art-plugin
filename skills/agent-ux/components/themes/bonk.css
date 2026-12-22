@@ -13,13 +13,13 @@
 :root[data-brand="bonk"] {
   /* Type */
   --vg-font-sans: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
-  --vg-font-display: Futura, "Futura PT", "Century Gothic", "Avenir Next", "Trebuchet MS", sans-serif;
+  --vg-font-display: Futura, "Futura PT", "Century Gothic", "Arial Black", "sans-serif-black", "Avenir Next", "Trebuchet MS", sans-serif;
   --vg-font-mono: Menlo, "Cascadia Mono", Consolas, monospace;
-  --vg-text-2xs: 11px;
-  --vg-text-xs: 12.5px;
-  --vg-text-sm: 14px;
-  --vg-text-md: 15px;
-  --vg-text-lg: 18px;
+  --vg-text-2xs: 12px;
+  --vg-text-xs: 13.5px;
+  --vg-text-sm: 14.5px;
+  --vg-text-md: 16px;
+  --vg-text-lg: 19px;
   --vg-text-xl: 24px;
   --vg-text-2xl: 40px;
   --vg-leading-tight: 1.1;
@@ -147,7 +147,7 @@
   --vg-line-strong: #d7c9ff;
   --vg-fg: #ffffff;
   --vg-fg-2: #dcd2f5;
-  --vg-fg-3: #b3a6db;
+  --vg-fg-3: #b5a8dc;
   --vg-ink: #ffe14a;
   --vg-ink-hover: #ffec85;
   --vg-on-ink: #160b2b;
@@ -186,7 +186,7 @@
     --vg-line-strong: #d7c9ff;
     --vg-fg: #ffffff;
     --vg-fg-2: #dcd2f5;
-    --vg-fg-3: #b3a6db;
+    --vg-fg-3: #b5a8dc;
     --vg-ink: #ffe14a;
     --vg-ink-hover: #ffec85;
     --vg-on-ink: #160b2b;

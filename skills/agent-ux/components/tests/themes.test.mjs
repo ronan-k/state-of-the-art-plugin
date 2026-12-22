@@ -85,12 +85,23 @@ test('default tokens: text passes except one pair at 4.49, and line-strong is be
   }
 });
 
+test('secondary text is comfortable, not just legal, on every ground it sits on', () => {
+  for (const id of packIds) for (const mode of ['light', 'dark']) {
+    const t = extractBrand(id)[mode];
+    for (const [fg, min] of [['fg-2', 7], ['fg-3', 5.5]]) for (const bg of ['bg', 'surface', 'surface-2', 'ink-soft']) {
+      const r = contrast(t[`--vg-${fg}`], t[`--vg-${bg}`]);
+      assert.ok(r >= min, `${id} ${mode}: ${fg} on ${bg} is ${r.toFixed(2)}`);
+    }
+  }
+});
+
 /* ---------- structure of a pack ---------- */
 
 for (const id of packIds) {
   test(`pack ${id}: scoped, complete in both modes, in sync`, () => {
     const b = extractBrand(id);
     for (const r of rules(b.css)) {
+      if (r.selector === '@font-face') continue; // a system font under another name, checked below
       assert.ok(r.selector.startsWith(`:root[data-brand="${id}"]`), `unscoped rule: ${r.selector}`);
     }
     for (const name of REQUIRED) {
@@ -101,7 +112,9 @@ for (const id of packIds) {
     for (const [name, value] of REDUCED) assert.equal(b.blocks.reduced[name], value, `reduced motion must reset ${name}`);
     const css = readFileSync(packPath(id), 'utf8');
     assert.equal(synced(css, brandInfo(id)), css, `run: node themes/_sync.mjs`);
-    assert.ok(!/@import|url\(|@font-face/.test(css), 'no web fonts, no network');
+    assert.ok(!/@import|url\(/.test(css), 'no web fonts, no network');
+    for (const f of css.match(/@font-face \{[^}]*\}/g) || []) assert.ok(/src: local\("[^"]+"\)(, local\("[^"]+"\))*;/.test(f), 'a font face only renames a font the system has');
+    for (const [k, min] of [['2xs', 12], ['xs', 13], ['sm', 13], ['md', 14]]) assert.ok(Number(css.match(new RegExp(`--vg-text-${k}: ([\\d.]+)px`))[1]) >= min, `text-${k} is at least ${min}px`);
   });
 
   test(`pack ${id}: fonts, shape and motion are its own`, () => {

@@ -31,6 +31,7 @@ const spec = {
   tag: "vg-row-actions",
   load: () => import("./kit/controls/row-actions.js"),
   events: { onMove: "vg-row-move", onRemove: "vg-row-remove" },
+  owned: ["vg-row-move", "vg-row-remove"],
 } as const;
 
 export function VgRowActions(props: VgRowActionsProps) {

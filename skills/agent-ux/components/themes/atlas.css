@@ -11,16 +11,20 @@
    Motion   Take-off. Firm, almost critically damped springs, short taxi then a long glide;
             lists board row by row, a pressed button settles 1 px like a seat-belt click. */
 
+/* Off a Mac, the brand's own faces are missing. This name stands for fonts that Windows or Android already ship, resized to take
+   the room the Mac face takes. Nothing is downloaded: local() only. */
+@font-face { font-family: "Atlas Narrow"; src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"); font-weight: 100 900; size-adjust: 86%; }
+
 :root[data-brand="atlas"] {
   /* Type */
-  --vg-font-sans: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
-  --vg-font-display: "DIN Condensed", "Bahnschrift Condensed", "Oswald", "Arial Narrow", "Avenir Next Condensed", sans-serif;
+  --vg-font-sans: "Avenir Next Condensed", "Bahnschrift SemiCondensed", "sans-serif-condensed", "Roboto Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --vg-font-display: "DIN Condensed", "Bahnschrift Condensed", "Atlas Narrow", "sans-serif-condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
   --vg-font-mono: "DIN Alternate", "Bahnschrift", "SF Mono", Menlo, Consolas, monospace;
-  --vg-text-2xs: 11px;
-  --vg-text-xs: 12.5px;
-  --vg-text-sm: 14.5px;
-  --vg-text-md: 16px;
-  --vg-text-lg: 19px;
+  --vg-text-2xs: 12.5px;
+  --vg-text-xs: 14px;
+  --vg-text-sm: 15.5px;
+  --vg-text-md: 17px;
+  --vg-text-lg: 20px;
   --vg-text-xl: 27px;
   --vg-text-2xl: 46px;
   --vg-leading-tight: 1.02;
@@ -97,7 +101,7 @@
   --vg-line-strong: #0b1f42;
   --vg-fg: #0b1f42;
   --vg-fg-2: #2b3e60;
-  --vg-fg-3: #46587a;
+  --vg-fg-3: #445678;
   --vg-ink: #0d2a5e;
   --vg-ink-hover: #163a7c;
   --vg-on-ink: #ffd400;
@@ -124,7 +128,8 @@
   --vg-act-trail: dash;
 
   /* Anatomy: a boarding pass. Solid navy strip, fields in columns with the label above, a tear line with two notches */
-  --vg-page-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--vg-line) 45%, transparent) 0 1px, transparent 1px 14px);
+  /* The pattern keeps to the margins: nothing runs behind what is read */
+  --vg-page-image: linear-gradient(90deg, transparent calc(50% - 610px), var(--vg-bg) calc(50% - 610px) calc(50% + 610px), transparent calc(50% + 610px)), repeating-linear-gradient(135deg, color-mix(in srgb, var(--vg-line) 45%, transparent) 0 1px, transparent 1px 14px);
   --vg-frame-border: 0 solid transparent;
   --vg-frame-radius: 12px;
   --vg-frame-shadow: 0 14px 34px -14px rgb(6 22 51 / 0.5), 0 0 0 1px var(--vg-line);

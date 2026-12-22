@@ -11,14 +11,14 @@
 
 :root[data-brand="fern"] {
   /* Type */
-  --vg-font-sans: Seravek, "Gill Sans Nova", "Gill Sans", Candara, "Segoe UI", "Trebuchet MS", sans-serif;
-  --vg-font-display: Optima, Candara, "Gill Sans", "Segoe UI", sans-serif;
+  --vg-font-sans: Seravek, "Gill Sans Nova", "Segoe UI Variable Text", "Segoe UI", Roboto, "Trebuchet MS", sans-serif;
+  --vg-font-display: Optima, Candara, "Segoe UI", "sans-serif-light", "Trebuchet MS", sans-serif;
   --vg-font-mono: Menlo, "Cascadia Mono", Consolas, monospace;
-  --vg-text-2xs: 12px;
-  --vg-text-xs: 13px;
-  --vg-text-sm: 14px;
-  --vg-text-md: 15.5px;
-  --vg-text-lg: 18px;
+  --vg-text-2xs: 12.5px;
+  --vg-text-xs: 14px;
+  --vg-text-sm: 15px;
+  --vg-text-md: 16.5px;
+  --vg-text-lg: 19px;
   --vg-text-xl: 23px;
   --vg-text-2xl: 36px;
   --vg-leading: 1.6;
@@ -76,8 +76,8 @@
   --vg-line: #ddd4c6;
   --vg-line-strong: #8f8573;
   --vg-fg: #2e2a26;
-  --vg-fg-2: #575047;
-  --vg-fg-3: #6a6257;
+  --vg-fg-2: #464039;
+  --vg-fg-3: #5a534a;
   --vg-ink: #3f6b57;
   --vg-ink-hover: #33594a;
   --vg-on-ink: #fbf8f3;
@@ -131,8 +131,8 @@
   --vg-line: #3a4038;
   --vg-line-strong: #6f786b;
   --vg-fg: #ece7dd;
-  --vg-fg-2: #bdb7aa;
-  --vg-fg-3: #a29d90;
+  --vg-fg-2: #d8d3c8;
+  --vg-fg-3: #bab5a9;
   --vg-ink: #a7cdb6;
   --vg-ink-hover: #bfdccb;
   --vg-on-ink: #14251b;
@@ -173,8 +173,8 @@
     --vg-line: #3a4038;
     --vg-line-strong: #6f786b;
     --vg-fg: #ece7dd;
-    --vg-fg-2: #bdb7aa;
-    --vg-fg-3: #a29d90;
+    --vg-fg-2: #d8d3c8;
+    --vg-fg-3: #bab5a9;
     --vg-ink: #a7cdb6;
     --vg-ink-hover: #bfdccb;
     --vg-on-ink: #14251b;

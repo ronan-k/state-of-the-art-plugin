@@ -219,3 +219,14 @@ test('each part lists the words it can be given, and every word belongs to a par
     assert.deepEqual(Object.keys(dict).filter((k) => !offered.has(k)), [], lib);
   }
 });
+
+test('a list opens under its box, or above when only there is room, and never takes more than there is', async () => {
+  globalThis.HTMLElement ??= class {};
+  globalThis.CSSStyleSheet ??= class { replaceSync() {} };
+  globalThis.customElements ??= { define() {}, get() {} };
+  const { placeList } = await import('../inputs/_listbox.js');
+  assert.deepEqual(placeList({ box: { top: 100, bottom: 140 }, height: 300, bottom: 900 }), { up: false, room: 746 });
+  assert.deepEqual(placeList({ box: { top: 700, bottom: 740 }, height: 300, bottom: 900 }), { up: true, room: 686 });
+  assert.equal(placeList({ box: { top: 20, bottom: 60 }, height: 300, bottom: 200 }).up, false);
+  assert.equal(placeList({ box: { top: 20, bottom: 60 }, height: 300, bottom: 100 }).room, 96);
+});

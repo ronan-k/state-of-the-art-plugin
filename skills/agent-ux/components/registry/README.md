@@ -4,10 +4,15 @@ The kit is dependency-free Web Components (`vg-` prefix). This folder distribute
 to React projects, and to coding agents that install through `npx shadcn add`,
 as a registry in the shadcn format.
 
-> **Added after the app test below.** The 62 wrappers of the act, controls, inputs, data and layers libraries, the five
-> library items, and the method types of the menu, popover and modal layers have **not been run in an app**. They were
-> type-checked with `tsc --noEmit` (strict, React 19 types, `allowJs` on and off) on 2026-12-22, nothing more: no
-> `shadcn add`, no build, no rendering. Their headers carry the same "Tested with" line as the others; read it with this note.
+> **React 19 or later is required.** On React 18 the wrappers lose their `ref`, `className` and `disabled={false}`.
+>
+> **The 62 newest wrappers** (act, controls, inputs, data, layers) were run on 2026-12-22: all 168 items in one
+> `npx shadcn@4.24.1 add` into a Next.js 16.5.3 app (React 19.3.1), `tsc --noEmit`, `next build`, and one page per
+> library in headless Chrome. All 62 upgraded with no console or hydration message, and real clicks and keys reached the
+> handlers of most of them. The same files also build and run with Vite 8 and React 19.
+>
+> **In React, your state owns the list.** `VgRowActions` never moves or removes a row itself: change your state in
+> `onMove` and `onRemove`. A `VgTag` or `VgNotice` that is dismissed hides, and leaves when your state drops it.
 >
 > **Tested in one stack.** On 2026-12-22 all 101 items were installed in one `npx shadcn@4.24.1 add` from a local
 > server into a fresh Next.js 16.5.3 app (React 19.3.1, TypeScript 5 strict, Tailwind 4.3, App Router, Turbopack,
@@ -22,10 +27,11 @@ as a registry in the shadcn format.
 > - **Behaviour**, on the second page only: 16 event props of 15 parts received their event with its detail (all flagships
 >   but the kinetic scene, which has none), and props changed after upgrade, booleans that default to true included.
 >
-> This run was made on the kit's items before the registry prefix was renamed to `agent-ux-` (item names, install paths
-> and imports changed; the parts did not). It was not run again on the `agent-ux-` items.
+> Both runs (the 101 items below and the 168 above) were made on the kit's items before the registry prefix was renamed to
+> `agent-ux-` (item names, install paths and imports changed; the parts did not). Neither was run again on the
+> `agent-ux-` items.
 >
-> **Not tested**: React 18, Remix, Vite, a `src/` layout, a published host, other browsers, the remaining event props
+> **Not tested**: Remix, a `src/` layout, a published host, other browsers, the remaining event props
 > (their names are checked against the source, their `detail` types come from the kit's documentation), and slots beyond
 > plain children in `vg-async`, `vg-canvas-layout`, `vg-swap`, `vg-presence-list` and `vg-phone`. The two blocks
 > were installed, type-checked and compiled on 2026-12-22; they were last rendered on 2026-12-21.
@@ -310,9 +316,7 @@ const confirm = useRef<VgConfirmElement>(null);
 A method is listed when the kit documents it (a doc comment in the source, or the library README); the others are internal.
 The element's module loads after the first render: call methods from an event, or after `customElements.whenDefined(tag)`.
 
-> The method types were generated on 2026-12-22, after the app test described at the top, and **were not compiled in an
-> app**. The wrappers and one small sample that calls methods through `ref` were type-checked on their own
-> (`tsc --noEmit`, React 19 types), nothing more.
+> Checked in the app on 2026-12-22 for the dialog (`show`, `close`, `requestClose`); the others were type-checked only.
 
 `toast()` and `createRunStore()` are
 functions of the kit modules; import them on the client, for example

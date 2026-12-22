@@ -51,7 +51,7 @@ const parts = [
 ];
 for (const b of brands) {
   if (b.id === 'base') continue;
-  parts.push(`/* ${b.name} */`, block(read(`./${b.id}.css`), b.id));
+  parts.push(`/* ${b.name} */`, ...(read(`./${b.id}.css`).match(/^@font-face \{[^}]*\}$/gm) || []), block(read(`./${b.id}.css`), b.id));
 }
 parts.push(`[data-vg-brand] {
   color: var(--vg-fg);

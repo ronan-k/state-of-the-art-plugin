@@ -6,11 +6,12 @@ import { splitMatch } from './_logic.js';
 
 export const listStyles = css`
   .pop {
-    position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + var(--vg-s-3)); max-height: min(340px, 60vh); overflow: auto; overscroll-behavior: contain;
-    padding: var(--vg-s-3) 0; background: var(--vg-surface); border-radius: min(var(--vg-radius), 18px); box-shadow: var(--vg-shadow-pop);
+    position: fixed; inset: auto; margin: 0; border: 0; box-sizing: border-box; max-height: min(340px, 60vh, var(--room, 100vh)); overflow: auto; overscroll-behavior: contain;
+    padding: var(--vg-s-3) 0; background: var(--vg-surface); color: var(--vg-fg); border-radius: min(var(--vg-radius), 18px); box-shadow: var(--vg-shadow-pop);
     transform-origin: top; animation: pop var(--vg-dur-2) var(--vg-ease-out);
   }
-  .pop[data-up] { top: auto; bottom: calc(100% + var(--vg-s-3)); transform-origin: bottom; }
+  .pop:not(:popover-open) { display: none; }
+  .pop[data-up] { transform-origin: bottom; }
   @keyframes pop { from { opacity: 0; transform: translateY(calc(var(--vg-enter-distance, 8px) * -0.5)); } }
   .list { position: relative; }
   /* The active option: a tint with a bar on its start edge. It glides, so the eye can follow the arrow keys. */
@@ -71,9 +72,38 @@ export function placeBar(root, index) {
   else if (top + opt.offsetHeight + under > pop.scrollTop + pop.clientHeight) pop.scrollTop = top + opt.offsetHeight + under - pop.clientHeight;
 }
 
-/** Open upwards when there is no room below and more above. */
-export function flipUp(anchor, pop) {
-  const r = anchor.getBoundingClientRect();
-  const need = pop.offsetHeight + 16;
-  pop.toggleAttribute('data-up', innerHeight - r.bottom < need && r.top > innerHeight - r.bottom && r.top > need * 0.6);
+/** Where a list goes: under its box, or above when it does not fit below and there is more room there. `room` is the most it may take. */
+export function placeList({ box, height, top = 0, bottom, gap = 6, edge = 8 }) {
+  const below = bottom - box.bottom - gap - edge;
+  const above = box.top - top - gap - edge;
+  const up = height > below && above > below;
+  return { up, room: Math.max(96, Math.round(up ? above : below)) };
+}
+
+/** Hang `pop` (popover="manual") on `box`, in the browser's top layer: no window, footer or scrolled frame can cut it.
+ *  Call it after each render; it follows the box while the page or a window scrolls. `fit`: as wide as the box. */
+export function hang(box, pop, { fit = true } = {}) {
+  const fresh = !pop.matches(':popover-open');
+  if (fresh) pop.showPopover();
+  const put = () => {
+    const r = box.getBoundingClientRect();
+    if (fit) pop.style.width = `${r.width}px`;
+    const end = getComputedStyle(box).direction === 'rtl';
+    pop.style.left = `${Math.max(8, Math.min(end ? r.right - pop.offsetWidth : r.left, document.documentElement.clientWidth - pop.offsetWidth - 8))}px`;
+    const up = pop.hasAttribute('data-up');
+    pop.style.top = up ? 'auto' : `${r.bottom + 6}px`;
+    pop.style.bottom = up ? `${innerHeight - r.top + 6}px` : 'auto';
+  };
+  if (fresh) {
+    if (fit) pop.style.width = `${box.offsetWidth}px`;
+    const v = window.visualViewport; // smaller than the page when a phone shows its keyboard
+    const { up, room } = placeList({ box: box.getBoundingClientRect(), height: pop.offsetHeight, top: v?.offsetTop || 0, bottom: v ? v.offsetTop + v.height : innerHeight });
+    pop.toggleAttribute('data-up', up);
+    pop.style.setProperty('--room', `${room}px`);
+    const off = new AbortController();
+    const again = () => { if (pop.isConnected) put(); else off.abort(); };
+    addEventListener('scroll', again, { capture: true, passive: true, signal: off.signal });
+    addEventListener('resize', again, { signal: off.signal });
+  }
+  put();
 }

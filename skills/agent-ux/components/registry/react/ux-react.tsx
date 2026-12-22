@@ -143,6 +143,11 @@ export interface VgSpec {
   events?: Readonly<Record<string, string>>;
   /** React props that must be set as DOM properties: objects, arrays, booleans that default to true. */
   properties?: readonly string[];
+  /**
+   * Events whose default moves or removes nodes React rendered (a row of your list). The wrapper always refuses that
+   * default: your handler changes the state, React changes the page.
+   */
+  owned?: readonly string[];
 }
 
 const PASS_THROUGH = new Set([
@@ -177,13 +182,23 @@ export function VgHost({
     if (!node) return;
     const off: Array<() => void> = [];
     for (const [prop, type] of Object.entries(events)) {
-      const listener = (e: Event) => (handlers.current[prop] as VgEventHandler | undefined)?.(e as CustomEvent);
+      const listener = (e: Event) => {
+        if (spec.owned?.includes(type)) e.preventDefault();
+        (handlers.current[prop] as VgEventHandler | undefined)?.(e as CustomEvent);
+      };
       node.addEventListener(type, listener);
       off.push(() => node.removeEventListener(type, listener));
     }
     return () => off.forEach((f) => f());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [spec]);
+
+  // A tag or a notice takes itself out of the page once its exit has played. React rendered that node and will look
+  // for it when it unmounts, so here it is hidden instead, until your state drops it.
+  React.useLayoutEffect(() => {
+    const node = el.current;
+    if (node) node.remove = () => node.style.setProperty("display", "none", "important");
+  }, []);
 
   // Properties: assigned after every render, only when the value changed (the kit renders on assignment).
   React.useLayoutEffect(() => {

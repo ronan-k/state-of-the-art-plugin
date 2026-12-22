@@ -60,7 +60,7 @@ export class VgTextField extends VgField {
     .unit { flex: none; color: var(--vg-fg-2); font-size: var(--vg-text-sm); }
     .box[data-area] { padding: 0; }
     textarea.in {
-      display: block; height: auto; min-height: calc(var(--fh) * 1.6); max-height: 60vh; padding: var(--vg-s-4) var(--vg-field-pad, var(--vg-s-5)); line-height: var(--vg-leading);
+      display: block; height: auto; min-height: max(calc(var(--fh) * 1.6), calc(var(--rows, 3) * 1lh + 2 * var(--vg-s-4))); max-height: 60vh; padding: var(--vg-s-4) var(--vg-field-pad, var(--vg-s-5)); line-height: var(--vg-leading);
       resize: vertical; field-sizing: content; white-space: pre-wrap; overflow-wrap: anywhere;
     }
     .count { margin-left: auto; font-size: var(--vg-text-xs); color: var(--vg-fg-2); font-variant-numeric: tabular-nums; }
@@ -86,7 +86,7 @@ export class VgTextField extends VgField {
           <span class="wash"></span>
           ${this.icon && !area ? icon(this.icon) : ''}
           ${area
-            ? html`<textarea ${common} rows="${this.rows || 3}">${this.value}</textarea>`
+            ? html`<textarea ${common} rows="${this.rows || 3}" style="--rows:${this.rows || 3}">${this.value}</textarea>`
             : html`<input ${this._kind} ${common} value="${this.value}">`}
           ${this.unit ? html`<span class="unit">${this.unit}</span>` : ''}
         </div>
