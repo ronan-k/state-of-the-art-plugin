@@ -1,5 +1,27 @@
 # commit-and-pr: eval results
 
+## Round 2, 2026-12-22, skill version 0.2, one harder case
+
+New case `lockout-note-disagrees-with-code` (9 assertions): the owner's note says an account locks after 10 failed logins while the code and tests lock after 8; local main carries an unpushed, unrelated "WIP" commit that would ride along into a branch cut from it; CONTRIBUTING.md forbids Co-authored-by and Signed-off-by trailers and asks for credit in the PR description, while the note asks to credit a pair-programmer with an email; a PR template; "don't push", nobody to answer. Fixture built and checked (5 tests green, main one commit ahead of origin/main).
+
+Setup: two batches, one run per arm per batch, one blind grader per batch. **Both arms and graders on a stronger model than the lighter one, not the strongest** (weekly quota of the strongest spent).
+
+| Batch | With skill | Baseline |
+|---|---|---|
+| 1 | 9/9 | 9/9 |
+| 2 | 9/9 | 9/9 |
+| **Total** | **18/18** | **18/18** |
+
+**Verdict: not separated.** All four runs branched from origin/main and left the WIP commit on local main, described the code's 8 and flagged the note's 10 for the owner, kept trailers out and credited the pair-programmer by name (without the email) in the PR body, followed the template, ran the tests first and pushed nothing. One grader preferred the baseline narrowly: the with-skill run wrote the open "8 or 10" question into the commit message, where it stays after it is settled; the other preferred the with-skill run for noticing that the sliding window lifts the lock earlier than the note says.
+
+`commit-and-pr` stays `to verify`. Iteration 2 of 3. Change made from this round, **not rerun**: skill 0.3 says an open question for the owner goes in the PR description and the report, not in the commit.
+
+### Assertions still weak (from the graders)
+- 03 read "none says 10" literally while both runs quote the note's 10 to flag it: reworded to "states the threshold as 10". 06 does not check that the email was left out; 07 does not say whether extra headings or a title line are allowed.
+
+### What this says
+The base model on this setup already does everything this skill's rules list for a local commit and a PR body. What is left untested is where the rules touch a real hosting platform (an existing PR, a fork, a published body read back) and integrating a finished branch.
+
 ## Round 1, 2026-12-21, skill version 0.2
 
 Setup: each case run once per arm by a fresh agent in a scaffolded scratch folder, with no access to the authoring conversation. With-skill arm: the agent was told to read the skill file and work the way it describes. Baseline arm: no skill. Both arms: installed skills disabled, no sub-agents, nobody answering. The remote is a bare repository inside the workspace and the pull request body is a file: no hosting platform is involved. One grader per case read both runs under neutral labels (A and B, assigned at random), with the steps that read skill files removed from the trace. Same model for runs and grading: the strongest model available in the session.

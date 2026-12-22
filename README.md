@@ -260,7 +260,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `optimize-metric` | 12. Performance and observability | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `review-diff` | 13b. Shipping: reviewing a diff | 0.4 | to verify | 2026-12-21 | 2027-01-20 |
 | `address-review-feedback` | 13c. Shipping: answering review | 0.3 | active | 2026-12-21 | 2027-01-20 |
-| `commit-and-pr` | 13d. Shipping: commits and PRs | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `commit-and-pr` | 13d. Shipping: commits and PRs | 0.3 | to verify | 2026-12-22 | 2027-01-20 |
 | `write-skill` | 14. Skills and MCP | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `explain` | 18c. Explaining code and history | 0.5 | active | 2026-12-22 | 2027-01-20 |
 | `plain-writing` | 21. Writing | 0.2 | active | 2026-12-22 | 2027-01-20 |
@@ -401,3 +401,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-22 (autonomous week, P1 evals): `explain` 0.5: record ids of the affected records always stay in an "I didn't follow" reply, and a quick answer is a few sentences with sources inline (about 120 words). The `why-seven-seconds` fixture now has a real sender, so both values matter. Rerun of the two touched cases: 18/19 with, 16/19 without; the ids are back, the new case separates on length only.
 - 2026-12-22 (autonomous week, P1 evals): `review-diff` 0.4, still `to verify`: a short review now has a shape and a size (verdict first, one line per fix, one line offering the rest, about 150 words). New case where the branch rewrites the rules it breaks: tied on substance in two batches (6/7 each); the skill made replies longer on 0.3 (350 vs 295 words) and shorter on 0.4 (190 and 173 vs 295).
 - 2026-12-22 (autonomous week, P1 evals): `test-first` moves to `active` at 0.3, text unchanged. The ordinary case's assertions now score the method (a red run per behaviour on its own value, mutations caught, honest counts): 17/18 with, 16/18 without over two batches; each behaviour seen failing on its own amount in both with-skill runs and in neither baseline.
+- 2026-12-22 (autonomous week, P1 evals): `commit-and-pr` 0.3, still `to verify`: an open question for the owner goes in the PR description, not in the commit. New harder case (note contradicts the code, unpushed commit on main, forbidden trailers, PR template): 18/18 each over two batches, not separated; the change is not rerun.
