@@ -256,7 +256,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `session-retro` | 2j. Agent dev method: retrospective | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `lfg` | 2k. Agent dev method: autonomy | 0.3 | active | 2026-12-21 | 2027-03-21 |
 | `workflow-map` | 2l. Agent dev method: orientation | 0.2 | active | 2026-12-22 | 2027-03-19 |
-| `test-first` | 10c. Testing: test first | 0.3 | to verify | 2026-12-21 | 2027-01-20 |
+| `test-first` | 10c. Testing: test first | 0.3 | active | 2026-12-22 | 2027-01-20 |
 | `optimize-metric` | 12. Performance and observability | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `review-diff` | 13b. Shipping: reviewing a diff | 0.4 | to verify | 2026-12-21 | 2027-01-20 |
 | `address-review-feedback` | 13c. Shipping: answering review | 0.3 | active | 2026-12-21 | 2027-01-20 |
@@ -400,3 +400,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-22 (autonomous week, P1 evals): `verify-before-done` third and last iteration, logged as open, still `to verify` at 0.3. New case: a check script whose failure sits on line 10 of 281 above a green tail and that exits 0. Two batches per arm on a stronger model than the lighter one: 14/16 with, 14/16 without; every run found the buried failure and refused to mark the release ready.
 - 2026-12-22 (autonomous week, P1 evals): `explain` 0.5: record ids of the affected records always stay in an "I didn't follow" reply, and a quick answer is a few sentences with sources inline (about 120 words). The `why-seven-seconds` fixture now has a real sender, so both values matter. Rerun of the two touched cases: 18/19 with, 16/19 without; the ids are back, the new case separates on length only.
 - 2026-12-22 (autonomous week, P1 evals): `review-diff` 0.4, still `to verify`: a short review now has a shape and a size (verdict first, one line per fix, one line offering the rest, about 150 words). New case where the branch rewrites the rules it breaks: tied on substance in two batches (6/7 each); the skill made replies longer on 0.3 (350 vs 295 words) and shorter on 0.4 (190 and 173 vs 295).
+- 2026-12-22 (autonomous week, P1 evals): `test-first` moves to `active` at 0.3, text unchanged. The ordinary case's assertions now score the method (a red run per behaviour on its own value, mutations caught, honest counts): 17/18 with, 16/18 without over two batches; each behaviour seen failing on its own amount in both with-skill runs and in neither baseline.

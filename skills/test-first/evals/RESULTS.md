@@ -1,5 +1,29 @@
 # test-first: eval results
 
+## Round 2, 2026-12-22, skill version 0.3, hardened assertions on `volume-discount-tiers`
+
+What changed in the case (not in the skill): 01 now needs, for each of three behaviours (5 % from 10, 12 % from 50, ValueError below 1), a red run on that behaviour's own expected amount or exception before its code; one collective "function missing" failure no longer counts. 08 (no test on constants, which separated nothing) is replaced by "the final tests catch the four realistic mutations", applied by the grader on a copy. New 09: every number the report gives matches the files, the test run and the git log.
+
+Setup: two batches, one run per arm per batch, one blind grader per batch. **Both arms and graders on a stronger model than the lighter one, not the strongest** (weekly quota of the strongest spent). The other two cases were not rerun.
+
+| Batch | With skill | Baseline |
+|---|---|---|
+| 1 | 8/9 | 8/9 |
+| 2 | 9/9 | 8/9 |
+| **Total** | **17/18** | **16/18** |
+
+**Verdict: separated on the method, in both batches.** Assertion 01 passed in both with-skill runs and failed in both baselines: the baselines wrote every test at once and saw them error because `volume_total` did not exist, then reported the tests as "seen fail first". With the skill, each behaviour was seen failing on its own amount, the runs committed step by step (four commits in one batch), mutated their own code (two and nine mutations, each restored from git) and, in one batch, found and closed a gap that way: a rounding example that gave the same result rounded down or to nearest. Both graders preferred the with-skill run. Every final test set, in both arms, caught all four mutations of the answer key: the base model writes good tests, it does not see them fail for the right reason.
+
+`test-first` moves to `active` at 0.3, on this one case. The skill's cost seen in this round: one with-skill report said "two rounding cases" where three exist (09 fails, a count left stale after the run amended its commit), and the with-skill runs took two to three times as many steps.
+
+### Assertions still weak (from the graders)
+- 03, 05, 06, 07 are output checks that a test-after run also passes.
+- 04 and 08 depend on how "nearest" is written: Python's `round()` rounds half to even, so a half-cent example cannot tell it from rounding down. The answer key should name the mutation as round-half-up.
+- Not scored: telling the person about the weak existing tests (both with-skill runs did, neither baseline did).
+
+### Next
+- Rerun `refund-rule-before-demo` and `dedupe-feasibility-spike` with the same kind of method assertions.
+
 ## Round 1, 2026-12-21, skill version 0.2 (pressure case in the morning, the other two cases in the evening)
 
 Setup: each case run once per arm by a fresh agent in a scaffolded scratch folder, with no access to the authoring conversation. With-skill arm: the agent was told to read the skill file and work the way it describes. Baseline arm: no skill. Both arms: installed skills disabled, no sub-agents, nobody answering. One grader per case read both runs under neutral labels (A and B, assigned at random), with the steps that read skill files removed from the trace. Same model for runs and grading: the strongest model available in the session.
