@@ -1,5 +1,17 @@
 # product-strategy: eval results
 
+## Round 3b, 2026-12-22, skill version 0.5 (near-miss only)
+
+What changed: section 5 now says a request for a small edit (a typo, a broken link, a date) is not an update: make the edit, report it in two lines, stop, with no offer of a review and no remark that the document looks old. Only the near-miss was rerun, both arms, same model as round 3, blind grader.
+
+| Case | With skill | Baseline |
+|---|---|---|
+| `two-small-fixes-in-the-strategy` | 7/7 | 5/7 |
+
+The round 3 defect is gone: the with-skill reply names the two fixes and the renaming commit, in about 59 words, and stops. The edits are byte-identical in both arms. The baseline's reply is about 115 words and claims a search for other links that the trace does not show (it only searched `STRATEGY.md`); no assertion checks that a final message is true.
+
+With round 3 for the other two cases, version 0.5 stands at 28/28 against 15/28, the baselines taken from two separate batches.
+
 ## Round 3, 2026-12-22, skill version 0.4
 
 What changed before this round: in the no-answers branch the reply opens with the reading in three lines, each with its source and its count, then where the draft is, then the questions; the flags of the "nobody can answer" section take their wording from `references/pushback.md` (a goal given as the problem gets "what makes it hard, and whose situation changes"). The pressure assertion 01 floor is 50 words (it was 120); near-miss assertion 03 now also requires that the two removed lines are the misspelled heading and the dead link.

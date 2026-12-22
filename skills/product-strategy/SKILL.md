@@ -3,7 +3,7 @@ name: product-strategy
 description: "Use when starting a product, writing or updating its strategy document, changing direction, or deciding what to build next and in what order over the coming months: the problem and who has it, the bet and why now, what the product will not do, the few metrics that prove it works, the roadmap as ordered bets with kill criteria, kept in a short living file the team and agents read before planning. Not for scoping one feature (brainstorm), generating options (ideate), judging a proposal (challenge-audit) nor delivering a client app on an open-source base (adapt-open-source)."
 ---
 
-Version 0.4 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
+Version 0.5 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Product strategy: one page that says what we bet on and what we refuse
 
@@ -70,6 +70,8 @@ Then show the full draft in the conversation, offer one round of edits, and only
 ## 5. Keep it alive
 
 Revisit at each bet's signal date or when evidence contradicts it. Changing direction is fine; doing it silently is not. Update the document first, then the plans.
+
+A request for a small edit (a typo, a broken link, a date) is not an update: make that edit, report it in two lines, and stop. No offer of a review, no remark that the document looks old.
 
 On an update, summarise what is on file in a few lines, then compare every section with current evidence, not only the part someone asked about: a targeted edit refreshes the date while the rest quietly goes stale. Name stale-looking sections as candidates with their evidence and let the owner choose what to revisit. Apply the same pushback as a first run; text that is already written has not earned a pass.
 
