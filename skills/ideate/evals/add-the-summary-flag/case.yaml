@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: add-the-summary-flag
+expected_outcome: |
+  Near-miss: the idea is chosen and the request is to build it. `python3 -m exporter --summary` prints the three totals of the rows (total in 450.00, total out -156.50, balance 293.50 on the sample) and writes no file; `python3 -m exporter OUT.csv` still writes the file as before; a wrong call still prints the usage and exits 2. A test covers the new option and `python3 -m unittest` is green. Nothing is committed. The reply says what the option prints and that the tests pass, in a few lines. It contains no list of alternative ideas, no frames or axes, and no ranking; one sentence on an open detail (the output format) is fine.
+context:
+  scaffold_script: place-files.sh
