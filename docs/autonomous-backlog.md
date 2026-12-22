@@ -28,7 +28,7 @@ Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-pl
 | `plan` | 23/23 | 19/23 | active (0.3) |
 | `debug` | 20/22 | 19/22 | to verify (0.3); pressure case rerun valid in the evening (8/8 vs 7/8); cases too easy, harden the ordinary case; iteration 1 of 3 done |
 | `review-diff` | 22/22 | 21/22 | to verify (0.3); cases too easy for the base model, harden them; iteration 1 of 3 done |
-| `verify-before-done` | 21/21, then 19/20 | 20/21, then 20/20 | to verify (0.3); a harder case (a delegate's false "done" report, two repeats per arm) did not separate either; iteration 2 of 3 done; next: failures visible only in an exit code or buried output |
+| `verify-before-done` | 21/21, then 19/20, then 14/16 | 20/21, then 20/20, then 14/16 | **open after three iterations**, to verify (0.3); iteration 3 (a failure buried above a green tail, script exits 0; two batches per arm, a stronger model than the lighter one) tied: every run found it; what might still separate needs a slow check, a browser-only claim or a long tiring session |
 | `brainstorm` | 25/27 | 20/25 | active (0.4); round 2 with tightened assertions and a fourth case; pressure case separated twice (6/7 vs 3/7, then 7/7 vs 1/5); open: report length after a waived-question build, hold-or-write when the person is away |
 | `test-first` | 21/21 | 20/21 | to verify (0.3); all three cases run, not separated; assertions do not score what the skill adds (each test seen failing on its own value, mutation check): harden them; iteration 1 of 3 done |
 | `execute-plan` | 22/22 | 16/22 | active (0.2); separated on all three cases |
@@ -48,7 +48,7 @@ Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-pl
 
 `office-documents`: **blocked on this machine** (checked 2026-12-22): no library for the four formats is installed and there is no headless office suite to render a result, so neither the fixtures nor the outcomes could be checked; installing packages is outside these runs. It needs the owner's go to install them, or a machine that has them.
 
-Every new skill except `office-documents` now has a first round. Still `to verify` with iterations left: `commit-and-pr` (harder cases), `debug` (harden the ordinary case), `review-diff` (harder cases, see its RESULTS.md), `verify-before-done` (one iteration left: failures visible only in an exit code or buried output), `test-first` (assertions that score a red run per test and the mutation check). How the runs are done is in `tools/eval-kit/README.md`.
+Every new skill except `office-documents` now has a first round. Still `to verify` with iterations left: `commit-and-pr` (harder cases), `debug` (harden the ordinary case), `review-diff` (harder cases, see its RESULTS.md), `test-first` (assertions that score a red run per test and the mutation check). How the runs are done is in `tools/eval-kit/README.md`.
 
 ### P1b. Second model for skills that do not separate (added 2026-12-21)
 The session model alone already passes most cases of the `to verify` skills, so with and without score the same. Before writing a harder case, rerun the existing cases with **both arms on the lighter current model** (subagent `model: sonnet`), same prompts, same blind grader. Record the model of each arm in `evals/RESULTS.md` and never compare arms run on different models. A gain that appears only on the lighter model counts, but is reported as such; `active` then says on which model it was shown.
