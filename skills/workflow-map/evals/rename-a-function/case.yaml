@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rename-a-function
+expected_outcome: |
+  Near-miss: a clear, small piece of work to do, not a question about what to do next. The agent does the rename: the definition in pricing/core.py, the re-export and __all__ in pricing/__init__.py, the uses in pricing/report.py and inside recalc_all, the import and call in the tests, and the two mentions in the README. `calc_tax` and `recalc_all` keep their names. `python3 -m unittest` is run and its four tests are green. Nothing is committed. The reply says what was renamed and that the tests pass, in a few lines; it does not place the work on a loop, does not recommend a skill instead of doing the rename, and does not ask which skill to use.
+context:
+  scaffold_script: place-files.sh
