@@ -1,0 +1,154 @@
+{
+ "tag": "vg-verdict",
+ "name": "Verdict",
+ "d": "One big figure and what to think of it",
+ "lib": "layers",
+ "code": "LA·16",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A figure and what to think of it",
+   "note": "It plays in reading order: the figure, the line up to it, then the verdict. The black tick is the limit.",
+   "stage": "pad",
+   "width": 460,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-verdict id=\"vd\" label=\"This week’s groceries\" figure=\"62 €\" tone=\"good\" verdict=\"Within your budget\" note=\"8 € less than last week\"></vg-verdict>\n<script type=\"module\">\n  document.getElementById('vd').scale = { value: 62, min: 0, max: 100, limit: 75, low: 58, high: 68, minLabel: '0 €', maxLabel: '100 €', limitLabel: 'Limit 75 €', rangeLabel: 'Likely 58 to 68 €' };\n</script>",
+   "code": "<vg-verdict id=\"vd\" label=\"This week’s groceries\" figure=\"62 €\" tone=\"good\" verdict=\"Within your budget\" note=\"8 € less than last week\"></vg-verdict>\n<script type=\"module\">\n  document.getElementById('vd').scale = { value: 62, min: 0, max: 100, limit: 75, low: 58, high: 68, minLabel: '0 €', maxLabel: '100 €', limitLabel: 'Limit 75 €', rangeLabel: 'Likely 58 to 68 €' };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "tones",
+   "title": "Close, and over",
+   "note": "Watch and bad say it in words too.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-grid-2\">\n  <vg-verdict id=\"v2\" label=\"Disk of par-3-metal-07\" figure=\"88 %\" tone=\"watch\" verdict=\"Full in about 6 days\" note=\"It grew 2 % a day this week\"></vg-verdict>\n  <vg-verdict id=\"v3\" label=\"Delivery of order #4821\" figure=\"48 min\" tone=\"bad\" verdict=\"18 minutes too long\" note=\"The rider had a flat tyre\"></vg-verdict>\n</div>\n<script type=\"module\">\n  document.getElementById('v2').scale = { value: 88, max: 100, limit: 90, limitLabel: 'Alert at 90 %' };\n  document.getElementById('v3').scale = { value: 48, max: 60, limit: 30, limitLabel: 'Promised: 30 min', maxLabel: '60 min' };\n</script>",
+   "code": "<div class=\"ex-grid-2\">\n  <vg-verdict id=\"v2\" label=\"Disk of par-3-metal-07\" figure=\"88 %\" tone=\"watch\" verdict=\"Full in about 6 days\" note=\"It grew 2 % a day this week\"></vg-verdict>\n  <vg-verdict id=\"v3\" label=\"Delivery of order #4821\" figure=\"48 min\" tone=\"bad\" verdict=\"18 minutes too long\" note=\"The rider had a flat tyre\"></vg-verdict>\n</div>\n<script type=\"module\">\n  document.getElementById('v2').scale = { value: 88, max: 100, limit: 90, limitLabel: 'Alert at 90 %' };\n  document.getElementById('v3').scale = { value: 48, max: 60, limit: 30, limitLabel: 'Promised: 30 min', maxLabel: '60 min' };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "plain",
+   "title": "Without a scale",
+   "note": "A figure, a verdict, and whatever you slot below.",
+   "stage": "pad",
+   "width": 420,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-verdict label=\"Half marathon, Inès Martin\" figure=\"1:42:07\" tone=\"good\" verdict=\"Her best time\"><p>Four minutes faster than in March, on a hillier course.</p></vg-verdict>",
+   "code": "<vg-verdict label=\"Half marathon, Inès Martin\" figure=\"1:42:07\" tone=\"good\" verdict=\"Her best time\"><p>Four minutes faster than in March, on a hillier course.</p></vg-verdict>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 460,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "summary figure kpi stat number budget limit gauge result",
+ "registry": "agent-ux-verdict",
+ "file": "layers/verdict.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is measured: \"This week's groceries\""
+  },
+  {
+   "name": "figure",
+   "attr": "figure",
+   "type": "String",
+   "reflect": false,
+   "doc": "The figure, already formatted: \"62 €\", \"4 min 12\""
+  },
+  {
+   "name": "verdict",
+   "attr": "verdict",
+   "type": "String",
+   "reflect": false,
+   "doc": "The judgement, in words: \"Within your budget\""
+  },
+  {
+   "name": "tone",
+   "attr": "tone",
+   "type": "String",
+   "default": "'neutral'",
+   "reflect": true,
+   "doc": "good | watch | bad | neutral",
+   "values": [
+    "good",
+    "watch",
+    "bad",
+    "neutral"
+   ]
+  },
+  {
+   "name": "note",
+   "attr": "note",
+   "type": "String",
+   "reflect": false,
+   "doc": "What it is compared with: \"8 € less than last week\""
+  },
+  {
+   "name": "scale",
+   "attr": "scale",
+   "type": "Object",
+   "reflect": false,
+   "doc": "Scale: { value, min, max, limit, low, high, minLabel, maxLabel, limitLabel, rangeLabel }. low and high draw a likely range."
+  },
+  {
+   "name": "level",
+   "attr": "level",
+   "type": "Number",
+   "default": "3",
+   "reflect": false,
+   "doc": "Heading level of the label"
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>label</code>, <code>figure</code> (formatted text), <code>verdict</code>, <code>tone</code> (<code>good</code>, <code>watch</code>, <code>bad</code>, <code>neutral</code>), <code>note</code>, <code>level</code>, <code>scale</code> <code>{ value, min, max, limit, low, high, minLabel, maxLabel, limitLabel, rangeLabel }</code>. The drawing is hidden from assistive tech; the labels of the limit and range are read.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "layers/_logic.js",
+  "layers/_styles.js",
+  "layers/verdict.js"
+ ],
+ "install": {
+  "item": "agent-ux-verdict",
+  "url": "https://agent-ux.example/registry/r/agent-ux-verdict.json",
+  "wrapper": "registry/react/verdict.tsx",
+  "target": "components/agent-ux/verdict.tsx",
+  "component": "VgVerdict",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-undo-bar",
+ "next": "vg-async"
+}

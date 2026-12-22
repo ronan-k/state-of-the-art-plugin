@@ -10,6 +10,23 @@ const EMAIL = `{ to: string[]; cc: string[]; subject: string; body: string; atta
 const HUNKS = '{ hunks: string[]; all: boolean; changes: Array<{ id: string; index: number; oldStart: number; newStart: number; before: string; after: string }> }';
 const RECORD_FIELDS = '{ paths: string[]; all: boolean; mode: "applied" | "proposed"; fields: Array<{ path: string; label: string; kind: string; before: unknown; after: unknown }> }';
 const RANGE = '{ start: number; end: number }';
+const COMMAND = '{ id: string; label: string; hint?: string; group?: string; icon?: string; keywords?: string; href?: string }';
+const MENU_ITEM = '{ id: string; label: string; icon?: string; hint?: string; href?: string; danger?: boolean; disabled?: boolean; group?: string }';
+const RAIL_ITEM = '{ id: string; label: string; icon?: string; href?: string; count?: number; group?: string }';
+const CHIP = '{ id: string; text: string; note?: string; list: string }';
+const PROPOSAL = '{ id: string; title: string; lines?: string[]; mark?: string; price?: string }';
+const NONE = 'Record<string, never>';
+const CLOSE_REASON = '"escape" | "scrim" | "button" | "drag"';
+const LAYER_EVENTS = { 'vg-open': NONE, 'vg-close': `{ reason: ${CLOSE_REASON} }` };
+const FLOAT_EVENTS = { 'vg-open': NONE, 'vg-close': NONE };
+const LAYER_METHODS = { show: '(): void', close: '(): void', requestClose: `(reason: ${CLOSE_REASON}, forced?: boolean): boolean` };
+const FLOAT_METHODS = { show: '(how?: "code" | "pointer" | "key" | "last"): void', hide: '(): void', place: null };
+const OPTION = '{ id: string; label: string; detail?: string; meta?: string; icon?: string; disabled?: boolean }';
+const NAMED = '{ name: string }';
+const TEXT = '{ name: string; value: string }';
+const CHECK_LINE = '{ id: string; label: string; amount?: string; note?: string; done?: boolean; fresh?: boolean }';
+const NAV_ROW = '{ id: string; label: string; detail?: string; meta?: string; href?: string; icon?: string; image?: string; action?: string; disabled?: boolean }';
+const DAY = '{ date: string; items?: Array<{ id: string; label: string; detail?: string; slot?: string; href?: string }>; note?: string }';
 const SUGGESTION = '{ label: string; detail?: string; prompt?: string; id?: string }';
 
 /**
@@ -17,6 +34,180 @@ const SUGGESTION = '{ label: string; detail?: string; prompt?: string; id?: stri
  * events: detail type per event. extra: setters that are not in `static props`.
  */
 export const OVERRIDES = {
+  /* ---------- act ---------- */
+  'vg-act-layer': {
+    props: { mark: '"auto" | "halo" | "underline" | "none"' },
+    events: {
+      'vg-act-start': '{ run: VgActRun; items: VgActItem[] }',
+      'vg-act-land': '{ run: VgActRun; item: VgActItem }',
+      'vg-act-wait': '{ run: VgActRun; item: VgActItem }',
+      'vg-act-end': '{ run: VgActRun; status: VgActRun["status"]; items: VgActItem[] }',
+    },
+  },
+  'vg-assistant-panel': {
+    props: { layout: '"docked" | "column"', state: PRESENCE, messages: 'Array<{ id: string; role: "user" | "agent"; text: string }>' },
+    events: { 'vg-panel-close': NONE, 'vg-panel-history': '{ open: boolean }', 'vg-panel-mic': '{ on: boolean }', 'vg-panel-send': '{ text: string }' },
+  },
+  'vg-proposals': {
+    props: { items: `Array<${PROPOSAL}>` },
+    events: { 'vg-proposal-choose': `{ item: ${PROPOSAL}; number: number }`, 'vg-proposal-reopen': '{ id: string }' },
+  },
+  'vg-recognised-chips': {
+    props: { lists: 'Array<{ id: string; label: string; empty?: string }>', chips: `Array<${CHIP}>` },
+    events: { 'vg-chips-cancel': `{ chips: Array<${CHIP}> }`, 'vg-chip-remove': `{ chip: ${CHIP} }` },
+  },
+  'vg-spoken-line': {
+    types: [
+      `/** What one recognised word does: an entry of what \`plan\` returns. */
+export type VgSpokenPhrase = Omit<VgActTarget, "source" | "data"> & {
+  word: string;
+  /** Label of the yes button of a costly word. */
+  yes?: string;
+};`,
+    ],
+    props: { plan: '((text: string) => VgSpokenPhrase[])', state: '"idle" | "hearing" | "acting" | "waiting" | "done" | "back"' },
+    events: {
+      'vg-line-change': '{ text: string; found: number }',
+      'vg-line-mic': '{ on: boolean }',
+      'vg-line-run': '{ text: string; items: Array<VgSpokenPhrase & { source: () => Element | null; data: VgSpokenPhrase }> }',
+      'vg-line-done': '{ text: string; run: VgActRun }',
+      'vg-line-back': '{ text: string; run: VgActRun }',
+    },
+  },
+  'vg-touched': { props: { kind: '"written" | "pointed" | "target" | "row" | "reply"' }, events: { 'vg-touched-back': '{ was: string }' } },
+
+  /* ---------- layers ---------- */
+  'vg-command-palette': {
+    props: { items: `Array<${COMMAND}>`, recent: `Array<${COMMAND}>` },
+    events: { ...LAYER_EVENTS, 'vg-query': '{ query: string }', 'vg-select': `{ id: string; item: ${COMMAND}; query: string }`, 'vg-more': '{ query: string }' },
+  },
+  'vg-dialog': { props: { size: '"small" | "medium" | "large"' }, events: LAYER_EVENTS },
+  'vg-drawer': { events: LAYER_EVENTS },
+  'vg-edit-panel': { events: { 'vg-save': NONE, 'vg-cancel': NONE } },
+  'vg-footer': { props: { links: 'Array<{ label: string; href?: string; group?: string }>' } },
+  'vg-level-meter': { props: { state: '"level" | "working" | "speaking" | "off"' } },
+  'vg-menu': { props: { items: `Array<${MENU_ITEM}>` }, events: { ...FLOAT_EVENTS, 'vg-select': `{ id: string; item: ${MENU_ITEM} }` } },
+  'vg-notice': { events: { 'vg-action': NONE, 'vg-dismiss': NONE } },
+  'vg-page': { events: { 'vg-arrived': NONE, 'vg-departed': NONE } },
+  'vg-popover': { events: FLOAT_EVENTS },
+  'vg-side-rail': {
+    props: { items: `Array<${RAIL_ITEM}>` },
+    events: { 'vg-navigate': `{ id: string; item: ${RAIL_ITEM} }`, 'vg-fold': '{ collapsed: boolean }' },
+  },
+  'vg-timer': {
+    props: { state: '"idle" | "running" | "paused" | "done"' },
+    events: { 'vg-start': '{ left: number }', 'vg-pause': '{ left: number }', 'vg-done': '{ label: string }', 'vg-stop': NONE },
+  },
+  'vg-top-bar': {
+    props: { create: 'Array<{ id: string; label: string; icon?: string; hint?: string }>', accountItems: `Array<${MENU_ITEM}>` },
+    events: {
+      'vg-search': NONE, 'vg-alerts': '{ count: number }', 'vg-home': NONE,
+      'vg-create': `{ id: string; item: ${MENU_ITEM} }`, 'vg-account': `{ id: string; item: ${MENU_ITEM} }`,
+    },
+  },
+  'vg-undo-bar': { props: { placement: '"inline" | "bottom"' }, events: { 'vg-undo': '{ message: string; left: number }', 'vg-expire': NONE } },
+  'vg-verdict': {
+    props: { scale: '{ value: number; min?: number; max: number; limit?: number; low?: number; high?: number; minLabel?: string; maxLabel?: string; limitLabel?: string; rangeLabel?: string }' },
+  },
+
+  /* ---------- controls ---------- */
+  'vg-button': { props: { type: '"button" | "submit" | "reset"' } },
+  'vg-danger-button': { events: { 'vg-confirm': '{ typed: string }', 'vg-cancel': NONE } },
+  'vg-filter-pills': {
+    props: { options: 'Array<{ id: string; label: string; count?: number; icon?: string; soon?: boolean | string; disabled?: boolean }>', value: 'string[]' },
+    events: { 'vg-filter-change': '{ value: string[]; id: string; on: boolean }' },
+  },
+  'vg-list': { props: { items: 'Array<string | { text: string; detail?: string }>' } },
+  'vg-mic-button': { events: { 'vg-mic-change': '{ on: boolean }' } },
+  'vg-more-menu': {
+    props: { items: 'Array<{ id: string; label: string; icon?: string; danger?: boolean; disabled?: boolean; soon?: boolean | string } | { separator: true }>' },
+    events: { 'vg-menu-select': '{ id: string }' },
+  },
+  'vg-radio-group': {
+    props: { options: 'Array<{ id: string; label: string; detail?: string; disabled?: boolean }>' },
+    events: { 'vg-radio-change': '{ value: string; previous: string }' },
+  },
+  'vg-rating': { events: { 'vg-rating-change': '{ value: number; previous: number }' } },
+  'vg-row-actions': { events: { 'vg-row-move': '{ from: number; to: number; label: string }', 'vg-row-remove': '{ index: number; label: string; restore: () => void }' } },
+  'vg-segmented': {
+    props: { options: 'Array<{ id: string; label?: string; icon?: string; disabled?: boolean }>' },
+    events: { 'vg-segmented-change': '{ value: string; previous: string | null }' },
+  },
+  'vg-stepper': { events: { 'vg-stepper-change': '{ value: number; previous: number }' } },
+  'vg-tab-bar': {
+    props: { items: 'Array<{ id: string; label: string; icon?: string; href?: string; count?: number; countLabel?: string; disabled?: boolean }>' },
+    events: { 'vg-tab-change': '{ value: string; href: string }' },
+  },
+  'vg-toggle-button': { events: { 'vg-toggle-change': '{ on: boolean }' } },
+
+  /* ---------- inputs ---------- */
+  'vg-autocomplete': {
+    props: { options: `Array<string | ${OPTION}>` },
+    events: { 'vg-field-input': TEXT, 'vg-field-change': TEXT, 'vg-suggest-new': TEXT, 'vg-pick': `{ name: string; id: string; label: string; option: ${OPTION} }` },
+  },
+  'vg-checkbox': { events: { 'vg-field-change': '{ name: string; value: boolean; checked: boolean }' } },
+  'vg-code-field': {
+    props: { status: '"idle" | "checking" | "ok"' },
+    events: { 'vg-field-input': TEXT, 'vg-code-complete': TEXT, 'vg-code-resend': NAMED },
+  },
+  'vg-date-field': { events: { 'vg-field-change': TEXT } },
+  'vg-file-field': {
+    props: { files: 'Array<{ id: string; name: string; size: number; type?: string; url?: string; status: "ready" | "uploading" | "done" | "failed"; progress?: number; error?: string }>' },
+    events: { 'vg-files-add': '{ name: string; files: Array<{ id: string; file: File }> }', 'vg-file-retry': '{ name: string; id: string }', 'vg-file-remove': '{ name: string; id: string }' },
+  },
+  'vg-search-field': { events: { 'vg-field-input': TEXT, 'vg-search': TEXT } },
+  'vg-select': {
+    props: { options: `Array<string | ${OPTION}>` },
+    events: { 'vg-field-change': `{ name: string; value: string; option: ${OPTION} }` },
+  },
+  'vg-tag-input': {
+    props: { values: 'string[]' },
+    events: { 'vg-tags-change': '{ name: string; values: string[]; added: string[]; removed: string[] }' },
+  },
+  'vg-text-field': {
+    props: { type: '"text" | "textarea" | "email" | "number" | "tel" | "url"' },
+    events: { 'vg-field-input': TEXT, 'vg-field-change': '{ name: string; value: string; valid: boolean }' },
+  },
+
+  /* ---------- data ---------- */
+  'vg-check-list': {
+    props: { groups: `Array<{ id: string; label: string; closed?: boolean; items: Array<${CHECK_LINE}> }>`, items: `Array<${CHECK_LINE}>` },
+    events: {
+      'vg-check': `{ id: string; done: boolean; item: ${CHECK_LINE}; group: string }`,
+      'vg-group-toggle': '{ group: string; open: boolean }',
+      'vg-check-clear': '{ ids: string[] }',
+    },
+  },
+  'vg-chevron-steps': { props: { steps: 'Array<string | { id: string; label: string }>' }, events: { 'vg-step-pick': '{ id: string }' } },
+  'vg-content-card': { props: { details: 'string[]' }, events: { 'vg-card-open': '{ href: string }', 'vg-like': '{ liked: boolean }' } },
+  'vg-cover': { props: { images: 'string[]' }, events: { 'vg-cover-open': '{ key: string; heading: string }' } },
+  'vg-disclosure': { events: { 'vg-toggle': '{ open: boolean }' } },
+  'vg-figure': { props: { items: 'Array<{ label: string; value: string; unit?: string; note?: string }>' } },
+  'vg-mark-text': { props: { marks: 'Array<string | { text: string; kind?: "highlight" | "struck" | "halo" }>' } },
+  'vg-nav-list': {
+    props: { items: `Array<${NAV_ROW}>` },
+    events: { 'vg-nav-pick': `{ id: string; item: ${NAV_ROW} }`, 'vg-nav-action': `{ id: string; item: ${NAV_ROW} }` },
+  },
+  'vg-page-title': { props: { size: '"page" | "section"' } },
+  'vg-rule': { props: { kind: '"solid" | "thick" | "dotted" | "bar"', tone: '"alert" | "ok" | "info" | "warn"' } },
+  'vg-table': {
+    props: {
+      columns: 'Array<{ key: string; label: string; type?: "text" | "number" | "money"; unit?: string; currency?: string; decimals?: number }>',
+      rows: 'Array<Record<string, unknown>>',
+      total: 'Record<string, unknown>',
+    },
+  },
+  'vg-tag': {
+    props: { kind: '"category" | "info" | "warning" | "uncertain" | "status" | "source"', tone: '"neutral" | "ok" | "warn" | "fail" | "busy"' },
+    events: { 'vg-tag-remove': '{ label: string }' },
+  },
+  'vg-terms': { props: { items: 'Array<{ term: string; value: string; href?: string; note?: string }>', total: '{ term: string; value: string }' } },
+  'vg-week': {
+    props: { layout: '"strip" | "rows"', days: `Array<${DAY}>`, slots: 'string[]' },
+    events: { 'vg-day-pick': `{ date: string; day: ${DAY} }`, 'vg-day-edit': '{ date: string; slot?: string; id?: string }' },
+  },
+
+  /* ---------- the other libraries ---------- */
   'vg-activity': { props: { labels: 'string[]' } },
   'vg-agent-badge': { props: { state: PRESENCE, reach: 'Array<string | { label: string; tier?: VgTier; detail?: string }>', cannot: 'string[]' } },
   'vg-artifact': {
@@ -240,6 +431,45 @@ export const LOCAL = {
  * null: the method has a doc comment but is not for hosts. A public method the generator cannot type stops the build.
  */
 export const METHODS = {
+  'vg-checkbox': { validate: '(): boolean' },
+  'vg-date-field': { validate: '(): boolean' },
+  'vg-file-field': { setFile: '(id: string, patch: { status?: "ready" | "uploading" | "done" | "failed"; progress?: number; error?: string; url?: string; name?: string; size?: number; type?: string }): void' },
+  'vg-select': { validate: '(): boolean' },
+  'vg-tag-input': {
+    add: '(words: string | string[], from?: Element | { left: number; top: number; height: number } | null): { list: string[]; added: string[]; repeated: string[]; refused: string[] }',
+    drop: '(words: string | string[]): Promise<void>',
+  },
+  'vg-text-field': { validate: '(): boolean', fill: '(value: string | number, note?: string): void' },
+  'vg-check-list': { check: '(id: string, done?: boolean): void', point: '(id: string): void' },
+  'vg-nav-list': { point: '(id: string): void' },
+  'vg-week': { point: '(date: string): void' },
+  'vg-act-layer': {
+    act: '(source: VgActSpot | null, targets: VgActTargets, options?: VgActOptions): VgActRun',
+    // What a run uses to draw and to report: not for hosts.
+    started: null, raise: null, rest: null, skin: null, live: null, ring: null, source: null, dot: null,
+  },
+  'vg-recognised-chips': {
+    take: '(chips: Array<{ id: string; text: string; note?: string; list: string; from?: Element | Range | (() => Element | Range | null) }>): string[]',
+    cancel: '(ids?: string[]): Promise<boolean>',
+  },
+  'vg-proposals': { choose: '(which: string | number): boolean' },
+  'vg-spoken-line': {
+    hear: '(text: string, options?: { final?: boolean }): VgActRun | null',
+    say: '(text: string): Promise<VgActRun | null>',
+    go: '(): VgActRun | null',
+  },
+  'vg-touched': { mark: '(kind?: "written" | "pointed" | "target" | "row" | "reply"): Animation | null' },
+  'vg-command-palette': LAYER_METHODS,
+  'vg-dialog': LAYER_METHODS,
+  'vg-drawer': LAYER_METHODS,
+  'vg-menu': FLOAT_METHODS,
+  'vg-popover': FLOAT_METHODS,
+  'vg-undo-bar': { show: '(message?: string): void' },
+  'vg-more-menu': { show: '(first?: number): void', close: '(refocus?: boolean): void' },
+  'vg-rating': { select: '(value: number): void' },
+  'vg-segmented': { select: '(id: string): void' },
+  'vg-stepper': { by: '(n: number, options?: { quiet?: boolean }): boolean' },
+  'vg-row-actions': { move: '(dir: -1 | 1): void', remove_: null },
   'vg-activity': { push: '(label: string): void' },
   'vg-agent-fill': { play: '(): Promise<void>' },
   'vg-artifact': { queueEdit: '(edit: { key?: string; [field: string]: unknown }): void' },

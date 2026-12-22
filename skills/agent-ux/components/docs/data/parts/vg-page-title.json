@@ -1,0 +1,163 @@
+{
+ "tag": "vg-page-title",
+ "name": "Page title",
+ "d": "A very large title whose key words rise into place",
+ "lib": "data",
+ "code": "DA·09",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "One word carries it",
+   "note": "The day, a very large title, one line. The words that matter rise in a beat after the rest, on a stroke of the brand's marker.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel\"><vg-page-title id=\"pt\" kicker=\"Tuesday 22 December\" heading=\"Tonight, a leek tart\" accent=\"leek tart\" lede=\"Forty minutes, most of them in the oven. Everything is in the fridge except the cream.\" intro></vg-page-title></div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"pt-again\">Play the arrival</button>\n</div>\n<script type=\"module\">\n  document.getElementById('pt-again').addEventListener('click', () => document.getElementById('pt').play());\n</script>",
+   "code": "<div class=\"ex-panel\"><vg-page-title id=\"pt\" kicker=\"Tuesday 22 December\" heading=\"Tonight, a leek tart\" accent=\"leek tart\" lede=\"Forty minutes, most of them in the oven. Everything is in the fridge except the cream.\" intro></vg-page-title></div>\n<button type=\"button\" id=\"pt-again\">Play the arrival</button>\n<script type=\"module\">\n  document.getElementById('pt-again').addEventListener('click', () => document.getElementById('pt').play());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing planned",
+   "note": "With nothing to announce, the title asks.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-page-title kicker=\"Wednesday 23 December\" heading=\"What shall we eat tonight?\" lede=\"Three ideas use what is left in the fridge.\"></vg-page-title>",
+   "code": "<vg-page-title kicker=\"Wednesday 23 December\" heading=\"What shall we eat tonight?\" lede=\"Three ideas use what is left in the fridge.\"></vg-page-title>",
+   "react": ""
+  },
+  {
+   "id": "section",
+   "title": "A section",
+   "note": "The same three lines, one size down.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack-lg\">\n  <vg-page-title size=\"section\" kicker=\"Workshop\" heading=\"Your bag, week by week\" accent=\"week by week\" lede=\"Cut, stitched and waxed by the same two hands.\"></vg-page-title>\n  <vg-page-title size=\"section\" heading=\"Before you confirm the transfer of every archived recipe to the shared household collection\"></vg-page-title>\n</div>",
+   "code": "<div class=\"ex-stack-lg\">\n  <vg-page-title size=\"section\" kicker=\"Workshop\" heading=\"Your bag, week by week\" accent=\"week by week\" lede=\"Cut, stitched and waxed by the same two hands.\"></vg-page-title>\n  <vg-page-title size=\"section\" heading=\"Before you confirm the transfer of every archived recipe to the shared household collection\"></vg-page-title>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "title heading hero headline kicker eyebrow lede h1 section page accent",
+ "registry": "agent-ux-page-title",
+ "file": "data/page-title.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "The title: \"Tonight, a leek tart\""
+  },
+  {
+   "name": "accent",
+   "attr": "accent",
+   "type": "String",
+   "reflect": false,
+   "doc": "The words of the title that carry it: \"leek tart\""
+  },
+  {
+   "name": "kicker",
+   "attr": "kicker",
+   "type": "String",
+   "reflect": false,
+   "doc": "The line above, in small capitals: \"Tuesday 22 December\""
+  },
+  {
+   "name": "lede",
+   "attr": "lede",
+   "type": "String",
+   "reflect": false,
+   "doc": "One line under the title"
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "String",
+   "default": "'page'",
+   "reflect": true,
+   "doc": "page | section",
+   "values": [
+    "page",
+    "section"
+   ]
+  },
+  {
+   "name": "level",
+   "attr": "level",
+   "type": "Number",
+   "reflect": false,
+   "doc": "Heading level, 1 to 4 (0: 1 for a page, 2 for a section)"
+  },
+  {
+   "name": "intro",
+   "attr": "intro",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Play the arrival when it comes on screen"
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>The top of a page. The accented words rise a beat after the rest, on a stroke of the marker. The slot takes an action or two.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>heading</code></td><td>string</td><td></td><td>The title: &quot;Tonight, a leek tart&quot;</td></tr><tr><td><code>accent</code></td><td>string</td><td></td><td>The words of the title that carry it: &quot;leek tart&quot;</td></tr><tr><td><code>kicker</code></td><td>string</td><td></td><td>The line above, in small capitals: &quot;Tuesday 22 December&quot;</td></tr><tr><td><code>lede</code></td><td>string</td><td></td><td>One line under the title</td></tr><tr><td><code>size</code></td><td>string</td><td><code>page</code></td><td>page | section</td></tr><tr><td><code>level</code></td><td>number</td><td></td><td>Heading level, 1 to 4 (0: 1 for a page, 2 for a section)</td></tr><tr><td><code>intro</code></td><td>boolean</td><td></td><td>Play the arrival when it comes on screen</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>play()</code></td><td>Plays the arrival again</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "data/_logic.js",
+  "data/page-title.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-page-title",
+  "url": "https://agent-ux.example/registry/r/agent-ux-page-title.json",
+  "wrapper": "registry/react/page-title.tsx",
+  "target": "components/agent-ux/page-title.tsx",
+  "component": "VgPageTitle",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-nav-list",
+ "next": "vg-rule"
+}

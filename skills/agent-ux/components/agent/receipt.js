@@ -42,12 +42,13 @@ export class VgReceipt extends VgElement {
     .strip {
       display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--vg-s-5);
       padding: var(--vg-s-4) var(--vg-s-5) var(--vg-s-4) var(--vg-s-6);
-      background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius);
+      background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none);
       position: relative; min-height: 48px;
     }
     .strip::before {
-      content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 4px;
-      border-radius: var(--vg-radius) 0 0 var(--vg-radius); background: var(--vg-read);
+      content: ""; position: absolute; left: calc(var(--vg-mark-left, 0px) - 1px); top: calc(var(--vg-mark-top, 0px) - 1px); right: var(--vg-mark-right, auto); bottom: calc(var(--vg-mark-bottom, 0px) - 1px);
+      width: var(--vg-mark-w, 4px); height: var(--vg-mark-h, auto);
+      border-radius: var(--vg-frame-radius, var(--vg-radius)) 0 0 var(--vg-frame-radius, var(--vg-radius)); background: var(--vg-read);
     }
     :host([tier="write"]) .strip::before { background: var(--vg-write); }
     :host([tier="costly"]) .strip::before { background: var(--vg-costly); }

@@ -25,24 +25,33 @@ export class VgApproval extends VgElement {
 
   static styles = [liveSheet(css), css`
     .card { position: relative; overflow: hidden; }
-    .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--vg-read); }
-    .card[data-tier="write"]::before { background: var(--vg-write); }
-    .card[data-tier="costly"]::before { background: var(--vg-costly); }
-    .card[data-closed]::before { background: var(--vg-line-strong); }
-    .body, .foot { padding-left: calc(var(--vg-s-6) + 4px); }
-    .top { display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); flex-wrap: wrap; margin-bottom: var(--vg-s-4); }
+    .card { --tone: var(--vg-read); }
+    .card[data-tier="write"] { --tone: var(--vg-write); }
+    .card[data-tier="costly"] { --tone: var(--vg-costly); }
+    .card[data-closed] { --tone: var(--vg-line-strong); }
+    .card::before {
+      content: ""; position: absolute; z-index: 1; left: var(--vg-mark-left, 0); top: var(--vg-mark-top, 0); right: var(--vg-mark-right, auto); bottom: var(--vg-mark-bottom, 0);
+      width: var(--vg-mark-w, 4px); height: var(--vg-mark-h, auto); border-radius: var(--vg-mark-radius, 0); background: var(--tone);
+    }
+    .body, .foot { padding-left: calc(var(--vg-s-6) + var(--vg-mark-gap, 4px)); }
+    .top { display: flex; align-items: center; justify-content: var(--vg-head-justify, space-between); gap: var(--vg-s-4); flex-wrap: wrap;
+      margin: calc(var(--vg-s-6) * -1) calc(var(--vg-s-6) * -1) var(--vg-s-4) calc((var(--vg-s-6) + var(--vg-mark-gap, 4px)) * -1);
+      padding: var(--vg-s-6) var(--vg-s-6) var(--vg-head-pad, 0px) calc(var(--vg-s-6) + var(--vg-mark-gap, 4px));
+      --vg-fg: var(--vg-head-fg-1); --vg-fg-2: var(--vg-head-fg-2); color: var(--vg-fg-2); border-bottom: var(--vg-head-rule, 0 solid transparent);
+      background: var(--vg-head-image, none), color-mix(in srgb, var(--tone) var(--vg-head-tint, 0%), var(--vg-head-bg, transparent)); }
     .left { display: inline-flex; align-items: flex-start; gap: var(--vg-s-3); font-size: var(--vg-text-xs); color: var(--vg-fg-2); min-width: 0; }
     .left svg { flex: none; margin-top: 2px; }
-    .left b { font-weight: 600; color: var(--vg-fg); min-width: 4ch; }
+    .left b { font-weight: 600; color: inherit; min-width: 4ch; }
     .left[data-c="urgent"], .left[data-c="urgent"] b { color: var(--vg-warn); }
-    .does { margin-top: var(--vg-s-2); font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
-    .weight { display: flex; gap: var(--vg-s-3); margin-top: var(--vg-s-4); font-size: var(--vg-text-sm); color: var(--vg-costly); }
+    .does { text-align: var(--vg-title-align, start); margin-top: var(--vg-s-2); font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
+    .weight { display: flex; justify-content: var(--vg-actions-justify, flex-start); gap: var(--vg-s-3); margin-top: var(--vg-s-4); font-size: var(--vg-text-sm); color: var(--vg-costly); }
     .weight svg { margin-top: 2px; }
     .weight span { color: var(--vg-fg); }
 
-    dl.args { display: grid; grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); gap: var(--vg-s-3) var(--vg-s-6); margin-top: var(--vg-s-5); padding-top: var(--vg-s-5); border-top: var(--vg-border); font-size: var(--vg-text-sm); }
+    dl.args { display: grid; grid-template-columns: var(--vg-rows-cols, minmax(96px, max-content) minmax(0, 1fr)); gap: var(--vg-s-3) var(--vg-s-6); margin-top: var(--vg-s-5); padding-top: var(--vg-s-5); border-top: var(--vg-border); font-size: var(--vg-text-sm); }
+    .kv { display: grid; grid-column: var(--vg-kv-span, 1 / -1); grid-template-columns: var(--vg-kv-cols, subgrid); align-items: baseline; padding-block: var(--vg-kv-pad, 0px); border-bottom: var(--vg-kv-rule, 0 solid transparent); }
     dl.args dt { color: var(--vg-fg-2); }
-    dl.args dd { overflow-wrap: anywhere; white-space: pre-wrap; max-width: 68ch; }
+    dl.args dd { overflow-wrap: anywhere; white-space: pre-wrap; max-width: 68ch; justify-self: var(--vg-kv-justify, start); font-weight: var(--vg-kv-weight, inherit); }
     dl.args dd[data-changed]::after { content: " (changed)"; font-weight: 400; color: var(--vg-fg-3); }
 
     form { display: grid; gap: var(--vg-s-5); margin-top: var(--vg-s-5); padding-top: var(--vg-s-5); border-top: var(--vg-border); max-width: 520px; }
@@ -58,7 +67,8 @@ export class VgApproval extends VgElement {
     details dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--vg-s-2) var(--vg-s-5); padding: var(--vg-s-3) 0 0 18px; }
     details dd { overflow-wrap: anywhere; color: var(--vg-fg); }
 
-    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vg-s-4) var(--vg-s-6); }
+    .foot .actions { flex: 1 1 auto; }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: var(--vg-head-justify, space-between); gap: var(--vg-s-4) var(--vg-s-6); }
     .gate { display: inline-flex; align-items: center; gap: var(--vg-s-3); font-size: var(--vg-text-xs); color: var(--vg-fg-2); }
     .out { display: inline-flex; align-items: center; gap: var(--vg-s-3); font-size: var(--vg-text-sm); font-weight: 600; }
     .out[data-tone="ok"] { color: var(--vg-ok); }
@@ -67,6 +77,8 @@ export class VgApproval extends VgElement {
     .out time { font-weight: 400; color: var(--vg-fg-3); }
     @container (max-width: 420px) {
       dl.args { grid-template-columns: 1fr; gap: 0; }
+      .kv { grid-column: 1 / -1; grid-template-columns: 1fr; }
+      dl.args dd { justify-self: start; }
       dl.args dd { margin-bottom: var(--vg-s-4); }
     }
   `];
@@ -149,7 +161,7 @@ export class VgApproval extends VgElement {
 
           ${shownKeys.length ? html`
             <dl class="args">
-              ${shownKeys.map((k) => html`<dt>${labels[k] || humanizeKey(k)}</dt><dd ${st === 'edited' && this._before && String(this._before[k]) !== String(args[k]) ? html`data-changed` : ''}>${show(k)}</dd>`)}
+              ${shownKeys.map((k) => html`<div class="kv"><dt>${labels[k] || humanizeKey(k)}</dt><dd ${st === 'edited' && this._before && String(this._before[k]) !== String(args[k]) ? html`data-changed` : ''}>${show(k)}</dd></div>`)}
             </dl>` : editing ? '' : html`<p class="empty args">This action takes no details.</p>`}
 
           ${editing ? this.form(fields) : ''}

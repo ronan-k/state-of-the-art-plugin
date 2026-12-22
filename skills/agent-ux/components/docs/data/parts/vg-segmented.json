@@ -1,0 +1,172 @@
+{
+ "tag": "vg-segmented",
+ "name": "Segmented control",
+ "d": "Joined choices with one marker that glides between them",
+ "lib": "controls",
+ "code": "CO·14",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "One of three",
+   "note": "The marker glides and each letter changes colour exactly where its edge passes. Click another choice on the way: it turns round.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-segmented id=\"sg\" label=\"Period\" value=\"week\"></vg-segmented>\n<script type=\"module\">\n  document.getElementById('sg').options = [{ id: 'day', label: 'Day' }, { id: 'week', label: 'Week' }, { id: 'month', label: 'Month' }];\n</script>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"sg-ev\">Choose a period to see the event.</p></div>\n<script type=\"module\" data-nocode>\n  document.getElementById('sg').addEventListener('vg-segmented-change', (e) => { document.getElementById('sg-ev').textContent = `vg-segmented-change ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-segmented id=\"sg\" label=\"Period\" value=\"week\"></vg-segmented>\n<script type=\"module\">\n  document.getElementById('sg').options = [{ id: 'day', label: 'Day' }, { id: 'week', label: 'Week' }, { id: 'month', label: 'Month' }];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "line",
+   "title": "Underlined",
+   "note": "The quiet version, for a sort above a list.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-segmented id=\"so\" look=\"line\" label=\"Sort by\"></vg-segmented>\n<script type=\"module\">\n  document.getElementById('so').options = [{ id: 'new', label: 'Newest' }, { id: 'price', label: 'Price' }, { id: 'near', label: 'Nearest' }];\n</script>",
+   "code": "<vg-segmented id=\"so\" look=\"line\" label=\"Sort by\"></vg-segmented>\n<script type=\"module\">\n  document.getElementById('so').options = [{ id: 'new', label: 'Newest' }, { id: 'price', label: 'Price' }, { id: 'near', label: 'Nearest' }];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "icons",
+   "title": "With icons, one closed",
+   "note": "An unavailable choice stays readable; the arrow keys step over it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-segmented id=\"vw\" label=\"View\" value=\"list\"></vg-segmented>\n<script type=\"module\">\n  document.getElementById('vw').options = [{ id: 'list', label: 'List', icon: 'layers' }, { id: 'cal', label: 'Calendar', icon: 'calendar' }, { id: 'map', label: 'Map', icon: 'globe', disabled: true }];\n</script>",
+   "code": "<vg-segmented id=\"vw\" label=\"View\" value=\"list\"></vg-segmented>\n<script type=\"module\">\n  document.getElementById('vw').options = [{ id: 'list', label: 'List', icon: 'layers' }, { id: 'cal', label: 'Calendar', icon: 'calendar' }, { id: 'map', label: 'Map', icon: 'globe', disabled: true }];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "segmented tabs switch period sort view radio choice",
+ "registry": "agent-ux-segmented",
+ "file": "controls/segmented.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "options",
+   "attr": "options",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label, icon?, disabled? }]"
+  },
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "reflect": true,
+   "doc": "Id of the chosen option; the first one when empty"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is being chosen, for screen readers: \"Period\""
+  },
+  {
+   "name": "look",
+   "attr": "look",
+   "type": "String",
+   "default": "'solid'",
+   "reflect": true,
+   "doc": "solid (filled marker) | line (a rule under the choice, no box)",
+   "values": [
+    "solid",
+    "line"
+   ]
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "String",
+   "default": "'md'",
+   "reflect": true,
+   "doc": "sm | md | lg",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  {
+   "name": "wide",
+   "attr": "wide",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Take the whole width"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Not available now"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-segmented-change",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>options</code></td><td>Array</td><td></td><td><code>[{ id, label, icon?, disabled? }]</code>, two to five</td></tr><tr><td><code>value</code></td><td>String</td><td>first option</td><td></td></tr><tr><td><code>label</code></td><td>String</td><td></td><td>Spoken name of the group</td></tr><tr><td><code>look</code></td><td>String</td><td><code>solid</code></td><td><code>line</code>: a rule under the choice, no box</td></tr><tr><td><code>size</code>, <code>wide</code>, <code>disabled</code></td><td></td><td></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-segmented-change</code></td><td><code>{ value, previous }</code></td><td>Cancelable</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: one tab stop; arrows move and choose, wrapping; Home and End. When the labels do not fit, the icons go first, then the words wrap.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_icons.js",
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/segmented.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-segmented",
+  "url": "https://agent-ux.example/registry/r/agent-ux-segmented.json",
+  "wrapper": "registry/react/segmented.tsx",
+  "target": "components/agent-ux/segmented.tsx",
+  "component": "VgSegmented",
+  "handlers": [
+   "onChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-row-actions",
+ "next": "vg-stepper"
+}

@@ -191,7 +191,8 @@
   ]
  },
  "usedBy": [
-  "vg-surface"
+  "vg-surface",
+  "vg-radio-group"
  ],
  "usedIn": [],
  "prev": "vg-thread",

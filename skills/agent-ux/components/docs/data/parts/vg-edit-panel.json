@@ -1,0 +1,126 @@
+{
+ "tag": "vg-edit-panel",
+ "name": "Edit panel",
+ "d": "Change one thing right under its row",
+ "lib": "layers",
+ "code": "LA·05",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Change one thing, in place",
+   "note": "It fades in under its row, takes focus, and gives it back. Nothing covers the page.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <div class=\"ex-row-center\"><p><strong>Thursday</strong><br><span id=\"ep-meal\">Mushroom risotto</span></p><button type=\"button\" class=\"ex-btn\" id=\"ep-open\">Change</button></div>\n  <vg-edit-panel id=\"ep\" heading=\"Thursday dinner\" save-label=\"Keep this\" open>\n    <p><label><input type=\"radio\" name=\"ep-m\" value=\"Mushroom risotto\" checked> Mushroom risotto, 35 min</label></p>\n    <p><label><input type=\"radio\" name=\"ep-m\" value=\"Lentil salad\"> Lentil salad, 20 min</label></p>\n    <p><label><input type=\"radio\" name=\"ep-m\" value=\"Leek soup\"> Leek soup, 30 min</label></p>\n  </vg-edit-panel>\n</div>\n<script type=\"module\">\n  const panel = document.getElementById('ep');\n  document.getElementById('ep-open').addEventListener('click', () => { panel.open = true; });\n  panel.addEventListener('vg-save', () => {\n    document.getElementById('ep-meal').textContent = panel.querySelector(':checked').value;\n  });\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <div class=\"ex-row-center\"><p><strong>Thursday</strong><br><span id=\"ep-meal\">Mushroom risotto</span></p><button type=\"button\" class=\"ex-btn\" id=\"ep-open\">Change</button></div>\n  <vg-edit-panel id=\"ep\" heading=\"Thursday dinner\" save-label=\"Keep this\" open>\n    <p><label><input type=\"radio\" name=\"ep-m\" value=\"Mushroom risotto\" checked> Mushroom risotto, 35 min</label></p>\n    <p><label><input type=\"radio\" name=\"ep-m\" value=\"Lentil salad\"> Lentil salad, 20 min</label></p>\n    <p><label><input type=\"radio\" name=\"ep-m\" value=\"Leek soup\"> Leek soup, 30 min</label></p>\n  </vg-edit-panel>\n</div>\n<script type=\"module\">\n  const panel = document.getElementById('ep');\n  document.getElementById('ep-open').addEventListener('click', () => { panel.open = true; });\n  panel.addEventListener('vg-save', () => {\n    document.getElementById('ep-meal').textContent = panel.querySelector(':checked').value;\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "refused",
+   "title": "A change that can’t be kept",
+   "note": "preventDefault() on vg-save keeps the panel open; say why inside it.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-edit-panel id=\"er\" heading=\"Bib number of Inès Martin\" save-label=\"Change the bib\" open>\n  <div class=\"ex-stack\">\n    <p><label>Bib<br><input class=\"ex-btn\" id=\"er-bib\" inputmode=\"numeric\" value=\"77\"></label></p>\n    <vg-notice id=\"er-n\" tone=\"error\" heading=\"77 is taken\" message=\"Théo Lambert wears it. The next free one is 419.\" hidden></vg-notice>\n  </div>\n</vg-edit-panel>\n<script type=\"module\">\n  document.getElementById('er').addEventListener('vg-save', (e) => {\n    const taken = document.getElementById('er-bib').value.trim() === '77';\n    document.getElementById('er-n').hidden = !taken;\n    if (taken) e.preventDefault();\n  });\n</script>",
+   "code": "<vg-edit-panel id=\"er\" heading=\"Bib number of Inès Martin\" save-label=\"Change the bib\" open>\n  <div class=\"ex-stack\">\n    <p><label>Bib<br><input class=\"ex-btn\" id=\"er-bib\" inputmode=\"numeric\" value=\"77\"></label></p>\n    <vg-notice id=\"er-n\" tone=\"error\" heading=\"77 is taken\" message=\"Théo Lambert wears it. The next free one is 419.\" hidden></vg-notice>\n  </div>\n</vg-edit-panel>\n<script type=\"module\">\n  document.getElementById('er').addEventListener('vg-save', (e) => {\n    const taken = document.getElementById('er-bib').value.trim() === '77';\n    document.getElementById('er-n').hidden = !taken;\n    if (taken) e.preventDefault();\n  });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 560,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "edit inline change panel form save cancel",
+ "registry": "agent-ux-edit-panel",
+ "file": "layers/edit-panel.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Shown or not"
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is being changed: \"Thursday dinner\""
+  },
+  {
+   "name": "saveLabel",
+   "attr": "save-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Label of the button that keeps the change. Empty when choosing something in the panel is enough."
+  },
+  {
+   "name": "cancelLabel",
+   "attr": "cancel-label",
+   "type": "String",
+   "default": "'Cancel'",
+   "reflect": false,
+   "doc": "Label of the way out"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-save",
+   "cancelable": true
+  },
+  {
+   "name": "vg-cancel",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p><code>open</code>, <code>heading</code>, <code>save-label</code> (empty: no buttons), <code>cancel-label</code>. Events <code>vg-save</code>, <code>vg-cancel</code> (cancelable). In the flow of the page, fades in, takes focus, gives it back; <code>Escape</code> cancels.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "layers/_layer.js",
+  "layers/_logic.js",
+  "layers/_styles.js",
+  "layers/edit-panel.js"
+ ],
+ "install": {
+  "item": "agent-ux-edit-panel",
+  "url": "https://agent-ux.example/registry/r/agent-ux-edit-panel.json",
+  "wrapper": "registry/react/edit-panel.tsx",
+  "target": "components/agent-ux/edit-panel.tsx",
+  "component": "VgEditPanel",
+  "handlers": [
+   "onSave",
+   "onCancel"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-drawer",
+ "next": "vg-footer"
+}

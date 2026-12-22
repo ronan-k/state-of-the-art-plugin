@@ -1,0 +1,46 @@
+<vg-example id="overview" title="Written by the assistant" note="The two fields it filled are tinted for a moment. The line under each stays: who wrote it, what was there before, and a way to put it back." card width="480">
+  <style>
+    .tf { display: grid; gap: var(--vg-s-5); padding: var(--vg-s-6); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }
+    .tf label { display: block; margin-bottom: var(--vg-s-2); font-size: var(--vg-text-sm); font-weight: 600; }
+    .tf input { display: block; width: 100%; height: var(--vg-control-h); padding: 0 var(--vg-s-4); border: var(--vg-border-w) solid var(--vg-line-strong); border-radius: var(--vg-field-radius); background: transparent; color: var(--vg-fg); font: var(--vg-text-md) var(--vg-font-sans); }
+    .tf input:focus-visible { outline: 2px solid var(--vg-ink); outline-offset: 2px; }
+  </style>
+  <div class="tf">
+    <div><label for="tf-w">What</label><input id="tf-w" value="Birthday dinner, Nora"></div>
+    <div><label for="tf-h">Time</label><vg-touched id="tf-th" note="from Nora’s message" was="19:00"><input id="tf-h" value="19:00"></vg-touched></div>
+    <div><label for="tf-p">Where</label><vg-touched id="tf-tp" note="from Nora’s message" was="To decide"><input id="tf-p" value="To decide"></vg-touched></div>
+  </div>
+  <div class="ex-bar"><button type="button" id="tf-go">Fill it in</button></div>
+  <script type="module">
+    const write = (wrap, value) => {
+      wrap.querySelector('input').value = value;
+      wrap.on = false;
+      wrap.on = true;
+    };
+    const time = document.getElementById('tf-th');
+    const place = document.getElementById('tf-tp');
+    for (const w of [time, place]) w.addEventListener('vg-touched-back', () => { w.querySelector('input').value = w.was; });
+    document.getElementById('tf-go').onclick = () => { write(time, '20:00'); setTimeout(() => write(place, 'Chez Mina, back room'), 300); };
+  </script>
+  <script type="module" data-nocode>
+    const go = document.getElementById('tf-go');
+    setTimeout(() => go.click(), 700);
+    if (document.documentElement.classList.contains('fr-fit-card')) setInterval(() => go.click(), 4500);
+  </script>
+</vg-example>
+
+<vg-example id="kinds" title="Five ways to show it" note="trace(el, kind) works on any element, a table row included. Written, pointed at, aimed at by a voice command, a new line, a new answer." width="560">
+  <style>
+    .tk { width: 100%; border-collapse: collapse; background: var(--vg-surface); font-size: var(--vg-text-md); }
+    .tk td { padding: var(--vg-s-4) var(--vg-s-5); border-bottom: var(--vg-border); }
+    .tk td + td { text-align: end; }
+  </style>
+  <table class="tk"><tbody id="tk"><tr><td>Milk</td><td>2</td></tr><tr><td>Eggs</td><td>6</td></tr><tr><td>Honey</td><td>1</td></tr></tbody></table>
+  <div class="ex-bar" id="tk-b"><button type="button" data-k="written">Written</button><button type="button" data-k="pointed">Pointed at</button><button type="button" data-k="target">Aimed at</button><button type="button" data-k="row">New line</button><button type="button" data-k="reply">New answer</button></div>
+  <script type="module">
+    import { trace } from '../act/index.js';
+    const row = document.getElementById('tk').rows[1];
+    document.getElementById('tk-b').onclick = (e) => { const b = e.target.closest('button'); if (b) trace(row, b.dataset.k); };
+    setTimeout(() => trace(row, 'written'), 500);
+  </script>
+</vg-example>

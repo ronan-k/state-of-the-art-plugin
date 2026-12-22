@@ -7,7 +7,7 @@ import { worldFor } from '../kinetic/worlds.js';
 import { applyCase, CASES } from '../kinetic/cases.js';
 import { moodWorld, MOOD_IDS } from '../kinetic/moods.js';
 
-const BRANDS = ['base', 'bonk', 'orvelle', 'segfault', 'overprint', 'fern'];
+const BRANDS = ['base', 'bonk', 'orvelle', 'segfault', 'overprint', 'fern', 'wobble', 'atlas', 'lapcount'];
 
 test('the module loads in node without defining the element', () => {
   assert.equal(typeof globalThis.customElements, 'undefined');

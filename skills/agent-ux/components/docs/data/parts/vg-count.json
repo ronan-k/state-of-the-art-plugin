@@ -1,0 +1,134 @@
+{
+ "tag": "vg-count",
+ "name": "Count badge",
+ "d": "A number on a badge that rolls, grows and leaves",
+ "lib": "controls",
+ "code": "CO·02",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A number that changes",
+   "note": "Digits roll the way the number goes. At zero the badge leaves.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\"><span>Messages <vg-count id=\"c1\" value=\"9\" label=\"messages\"></vg-count></span><span>To answer <vg-count id=\"c2\" tone=\"alert\" value=\"2\" label=\"to answer\"></vg-count></span><span>Archive <vg-count value=\"340\" label=\"archived\"></vg-count></span></div>\n<div class=\"ex-bar\" data-nocode><button type=\"button\" id=\"up\">One more</button><button type=\"button\" id=\"down\">One less</button></div>\n<script type=\"module\">\n  const both = ['c1', 'c2'].map((id) => document.getElementById(id));\n  document.getElementById('up').addEventListener('click', () => both.forEach((c) => { c.value += 1; }));\n  document.getElementById('down').addEventListener('click', () => both.forEach((c) => { c.value = Math.max(0, c.value - 1); }));\n</script>",
+   "code": "<div class=\"ex-row-center\"><span>Messages <vg-count id=\"c1\" value=\"9\" label=\"messages\"></vg-count></span><span>To answer <vg-count id=\"c2\" tone=\"alert\" value=\"2\" label=\"to answer\"></vg-count></span><span>Archive <vg-count value=\"340\" label=\"archived\"></vg-count></span></div>\n<button type=\"button\" id=\"up\">One more</button>\n<button type=\"button\" id=\"down\">One less</button>\n<script type=\"module\">\n  const both = ['c1', 'c2'].map((id) => document.getElementById(id));\n  document.getElementById('up').addEventListener('click', () => both.forEach((c) => { c.value += 1; }));\n  document.getElementById('down').addEventListener('click', () => both.forEach((c) => { c.value = Math.max(0, c.value - 1); }));\n</script>",
+   "react": ""
+  },
+  {
+   "id": "zero",
+   "title": "Zero, when zero matters",
+   "note": "show-zero keeps it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<span>Runners missing <vg-count show-zero value=\"0\" label=\"runners missing\"></vg-count></span>",
+   "code": "<span>Runners missing <vg-count show-zero value=\"0\" label=\"runners missing\"></vg-count></span>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "badge count notification unread number pill",
+ "registry": "agent-ux-count",
+ "file": "controls/count.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "How many"
+  },
+  {
+   "name": "max",
+   "attr": "max",
+   "type": "Number",
+   "default": "99",
+   "reflect": false,
+   "doc": "Above this it reads \"99+\""
+  },
+  {
+   "name": "tone",
+   "attr": "tone",
+   "type": "String",
+   "default": "'neutral'",
+   "reflect": true,
+   "doc": "alert (waits for you) | neutral (just a number)",
+   "values": [
+    "neutral",
+    "alert"
+   ]
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is counted, for screen readers: \"unread alerts\""
+  },
+  {
+   "name": "showZero",
+   "attr": "show-zero",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Show 0 instead of leaving"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>value</code>, <code>max</code></td><td>Number</td><td>0, 99</td><td>Above <code>max</code> it reads &quot;99+&quot;</td></tr><tr><td><code>tone</code></td><td>String</td><td><code>neutral</code></td><td><code>alert</code></td></tr><tr><td><code>label</code></td><td>String</td><td></td><td>What is counted, for a screen reader</td></tr><tr><td><code>show-zero</code></td><td>Boolean</td><td>false</td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>It is not a live region: announce a new alert where it matters.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/count.js",
+  "core/element.js",
+  "core/format.js",
+  "motion/_number.js",
+  "motion/_util.js",
+  "motion/number.js",
+  "motion/spring.js"
+ ],
+ "install": {
+  "item": "agent-ux-count",
+  "url": "https://agent-ux.example/registry/r/agent-ux-count.json",
+  "wrapper": "registry/react/count.tsx",
+  "target": "components/agent-ux/count.tsx",
+  "component": "VgCount",
+  "handlers": []
+ },
+ "usedBy": [
+  "vg-filter-pills",
+  "vg-icon-button",
+  "vg-tab-bar"
+ ],
+ "usedIn": [],
+ "prev": "vg-button",
+ "next": "vg-danger-button"
+}

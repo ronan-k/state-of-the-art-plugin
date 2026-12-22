@@ -1,0 +1,44 @@
+<vg-example id="overview" title="A few letters, then the arrows" note="The bar follows the arrow keys and the mouse. What matched is marked. A word nobody has yet can be suggested." width="440" card>
+  <div style="min-height: 440px">
+    <vg-autocomplete id="ac" label="Ingredient" name="ingredient" value="le" placeholder="Leek, lentils, lemon" allow-new></vg-autocomplete>
+    <p class="ex-ev" id="ac-ev" data-nocode data-nocard style="margin-top: 12px">Type “le”, press the down arrow, then Enter.</p>
+  </div>
+  <script type="module">
+    const field = document.getElementById('ac');
+    const ev = document.getElementById('ac-ev');
+    field.options = [
+      { id: 'lemon', label: 'Lemon', detail: 'Fruit', meta: 'in season' },
+      { id: 'leek', label: 'Leek', detail: 'Vegetables', meta: 'in season' },
+      { id: 'lentils', label: 'Green lentils', detail: 'Dry goods' },
+      { id: 'lettuce', label: 'Lettuce', detail: 'Vegetables' },
+      { id: 'apple', label: 'Apple', detail: 'Fruit', meta: 'in season' },
+      { id: 'creme', label: 'Crème fraîche', detail: 'Dairy' },
+      { id: 'pickle', label: 'Pickled ginger', detail: 'Jars' },
+    ];
+    field.addEventListener('vg-pick', (e) => { ev.textContent = `vg-pick: ${e.detail.label}`; });
+    field.addEventListener('vg-suggest-new', (e) => { ev.textContent = `vg-suggest-new: ${e.detail.value}`; });
+    // Shown open, as after typing.
+    queueMicrotask(() => field.show());
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing by that name" note="The list says so, and offers to suggest it." width="440">
+  <div style="min-height: 180px">
+    <vg-autocomplete id="ac-none" label="Ingredient" name="ingredient" value="salsify" allow-new></vg-autocomplete>
+  </div>
+  <script type="module">
+    const field = document.getElementById('ac-none');
+    field.options = ['Leek', 'Lemon', 'Lentils'];
+    queueMicrotask(() => field.show());
+  </script>
+</vg-example>
+
+<vg-example id="states" title="Filled, wrong, off" note="The same three states as every other field." width="440">
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-autocomplete label="Leather" name="leather" value="Barenia calf, natural" options='["Barenia calf, natural","Box calf, black","Goat, bottle green"]' filled filled-note="The one on your first bag"></vg-autocomplete>
+      <vg-autocomplete label="City" name="city" value="Nantess" options='["Nantes","Nancy","Nanterre"]' error="We do not deliver to a place by that name"></vg-autocomplete>
+      <vg-autocomplete label="Workshop" name="shop" value="Cour des Selliers" disabled></vg-autocomplete>
+    </div>
+  </div>
+</vg-example>

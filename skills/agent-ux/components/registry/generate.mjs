@@ -130,6 +130,21 @@ function classSource(src, tag) {
   return next < 0 ? src.slice(at) : src.slice(at, at + 6 + next);
 }
 
+/** The classes a part inherits from, below VgElement: their methods are the element's too (show() of a layer). */
+function inherited(src, file) {
+  const base = src.match(/^\s*(?:export\s+)?class\s+\w+\s+extends\s+(\w+)/)?.[1];
+  if (!base || base === 'VgElement' || base === 'HTMLElement') return '';
+  for (const f of closure(file)) {
+    const all = read(f);
+    const at = all.search(new RegExp(`class\\s+${base}\\b`));
+    if (at < 0) continue;
+    const next = all.slice(at + 6).search(/^\s*(?:export\s+)?class\s+\w+/m);
+    const own = next < 0 ? all.slice(at) : all.slice(at, at + 6 + next);
+    return `\n${own}${inherited(own, f)}`;
+  }
+  return fail(`cannot find the base class ${base} of ${file}`);
+}
+
 /** Every file a module needs at run time, following static and literal dynamic imports. */
 export function closure(file, seen = new Set()) {
   if (seen.has(file)) return seen;
@@ -203,6 +218,8 @@ export function publicMethods(tag, body, reference = '') {
       if (params || /\breturn [^;]/.test(inside)) fail(`${tag}.${name}(${params}) takes or returns something: write its signature in METHODS (registry/overrides.mjs)`);
       signature = async ? '(): Promise<void>' : '(): void';
     }
+    // A class comes before the one it inherits from: its own version of a method is the one listed.
+    if (out.some((o) => o.name === name)) continue;
     out.push({ name, signature, doc: comment ? comment.replace(/^\/\*\*|\*\/\s*$/g, '').replace(/^\s*\* ?/gm, '').replace(/\s+/g, ' ').trim() : '' });
   }
   return out;
@@ -212,7 +229,8 @@ export function allParts() {
   const files = buildDocs();
   return Object.keys(files['index.json'].parts).map((tag) => {
     const p = files[`parts/${tag}.json`];
-    const body = classSource(read(p.file), tag);
+    const source = classSource(read(p.file), tag);
+    const body = source + inherited(source, p.file);
     const documented = documentedEvents(p.reference);
     const events = new Map(parseEvents(body).map((e) => [e.name, e]));
     for (const m of body.matchAll(/dispatchEvent\(new CustomEvent\('(vg-[a-z0-9-]+)'([^;]*)/g)) events.set(m[1], { name: m[1], cancelable: /cancelable:\s*true/.test(m[2]) });
@@ -277,7 +295,8 @@ export function elementSource(part) {
 export function wrapperSource(part, parts) {
   const comp = componentName(part.tag);
   const own = OVERRIDES[part.tag] || {};
-  const interfaces = [];
+  // Declarations an override needs that no prop gives a name to.
+  const interfaces = [...(own.types || [])];
   const lines = [];
   const properties = [];
 
@@ -305,6 +324,12 @@ export function wrapperSource(part, parts) {
     if (p.default && /^(?:'[^']+'|\d[\d.]*|true)$/.test(p.default) && !/\bdefault/i.test(doc)) {
       doc = `${doc}${doc && !/[.!?]$/.test(doc) ? '.' : ''} Default ${p.default.replace(/'/g, '"')}.`.trim();
     }
+    if (p.name === 'key') {
+      const attr = p.name && part.body.match(/key: \{[^}]*attr: '([\w-]+)'/)?.[1];
+      if (!attr) fail(`${part.tag} has a prop named key, which React never passes on: give it another attribute name`);
+      lines.push(`  /** ${doc}. React keeps \`key\` for itself and never passes it on: write \`${attr}\`. */`, `  ${p.name}?: ${type};`, `  "${attr}"?: ${type};`);
+      continue;
+    }
     if (doc) lines.push(`  /** ${doc} */`);
     lines.push(`  ${p.name}?: ${type};`);
   }
@@ -327,8 +352,8 @@ export function wrapperSource(part, parts) {
     events.push([handler, e.name]);
   }
 
-  const body = [...interfaces, ...lines].join('\n');
-  const types = ['VgHostProps', ...['VgEventHandler', 'VgTier', 'VgBrand', 'VgStep', 'VgStepApproval', 'VgSource'].filter((t) => new RegExp(`\\b${t}\\b`).test(body))];
+  const body = [...interfaces, ...lines, elementSource(part)].join('\n');
+  const types = ['VgHostProps', ...['VgEventHandler', 'VgTier', 'VgBrand', 'VgStep', 'VgStepApproval', 'VgSource', 'VgActRun', 'VgActItem', 'VgActSpot', 'VgActTarget', 'VgActTargets', 'VgActOptions'].filter((t) => new RegExp(`\\b${t}\\b`).test(body))];
   const slots = part.slots.map((s) => s.name).filter(Boolean);
   const usage = [
     part.slots.some((s) => !s.name) ? 'Children go in the default slot.' : '',
@@ -366,6 +391,29 @@ export function wrapperSource(part, parts) {
 
 /* ---------- the registry ---------- */
 
+/** Libraries that can also be installed whole: one item with the folder's index.js and every part it registers. */
+const LIBRARIES = {
+  act: 'The act library whole: act() and trace(), the gestures they are drawn with, and the wrappers of its parts.',
+  controls: 'The controls library whole: everything a finger presses, with its index.js and the wrappers of its parts.',
+  inputs: 'The inputs library whole: the fields a person or an assistant fills, with its index.js and the wrappers of its parts.',
+  data: 'The data library whole: content laid out to be read at a glance, with its index.js and the wrappers of its parts.',
+  layers: 'The layers library whole: the frame of a product and what opens over it, with its index.js and the wrappers of its parts.',
+};
+
+/** agent-ux-<folder>: depends on the items of its parts and ships what index.js imports that none of them does. */
+function libraryItems(parts, files) {
+  return Object.entries(LIBRARIES).map(([dir, description]) => {
+    const names = parts.filter((p) => p.file.startsWith(`${dir}/`)).map((p) => `agent-ux-${p.tag.slice(3)}`);
+    const have = new Set(names.flatMap((n) => files.get(n).map((f) => f.path)));
+    const own = [...closure(`${dir}/index.js`)].filter((f) => !CORE.has(f) && !have.has(f));
+    return {
+      name: `agent-ux-${dir}`, type: 'registry:lib', title: `Agent UX ${dir}`, description,
+      dependencies: [], registryDependencies: ['agent-ux-core', ...names],
+      files: own.map((f) => ({ path: f, type: 'registry:file', target: `components/agent-ux/kit/${f}` })),
+    };
+  });
+}
+
 /** The files a wrapper item ships: the wrapper, the element's module first, then what it imports. */
 const itemFiles = (base, file) => [
   { path: `registry/react/${base}.tsx`, type: 'registry:ui', target: `components/agent-ux/${base}.tsx` },
@@ -393,7 +441,8 @@ export function generate(registry) {
       dependencies: [], registryDependencies: ['agent-ux-core'], files: files.get(`agent-ux-${base}`),
     });
   }
-  const names = new Set(generated.map((i) => i.name));
+  const libraries = libraryItems(parts, files);
+  const names = new Set([...generated, ...libraries].map((i) => i.name));
   const kept = registry.items.filter((i) => !names.has(i.name)).map((i) => (files.has(i.name) ? { ...i, files: files.get(i.name) } : i));
-  return { registry: { ...registry, items: [...kept, ...generated] }, wrappers };
+  return { registry: { ...registry, items: [...kept, ...generated, ...libraries] }, wrappers };
 }

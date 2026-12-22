@@ -96,6 +96,44 @@
   --vg-warn-soft: #f3e9c6;
   --vg-fail: #8e1f2b;
   --vg-fail-soft: #f5e0dd;
+
+  /* Fields: a line to write on, no box */
+  --vg-field-border-w: 0 0 1px;
+  --vg-field-bg: transparent;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-arc: 0.16;
+  --vg-act-dot-size: 6px;
+  --vg-act-halo: 2px;
+  --vg-act-trail: line;
+  --vg-act-ring-w: 1px;
+
+  /* Anatomy: a letter, not a card. No box: a double rule above, everything on the centre line, leaders between label and value */
+  --vg-page-image: none;
+  --vg-frame-bg: transparent;
+  --vg-frame-image:
+    linear-gradient(var(--vg-fg), var(--vg-fg)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--vg-fg), var(--vg-fg)) 0 4px / 100% 1px no-repeat,
+    linear-gradient(var(--vg-fg), var(--vg-fg)) 0 100% / 100% 1px no-repeat;
+  --vg-frame-border: 0 solid transparent;
+  --vg-frame-radius: 0px;
+  --vg-head-pad: 4px;
+  --vg-mark-top: 0px;
+  --vg-mark-left: calc(50% - 3px);
+  --vg-mark-bottom: auto;
+  --vg-mark-w: 6px;
+  --vg-mark-h: 6px;
+  --vg-mark-radius: 50%;
+  --vg-mark-gap: 0px;
+  --vg-title-size: 33px;
+  --vg-title-align: center;
+  --vg-head-justify: center;
+  --vg-rows-cols: minmax(0, 1fr) auto;
+  --vg-kv-pad: 7px;
+  --vg-kv-rule: 1px dotted var(--vg-line-strong);
+  --vg-kv-justify: end;
+  --vg-foot-rule: 0 solid transparent;
+  --vg-actions-justify: center;
 }
 
 /* Dark: ivory on noir */

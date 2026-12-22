@@ -180,6 +180,7 @@
   "handlers": []
  },
  "usedBy": [
+  "vg-busy-region",
   "vg-async"
  ],
  "usedIn": [],

@@ -1,0 +1,150 @@
+{
+ "tag": "vg-disclosure",
+ "name": "Disclosure",
+ "d": "A line with a triangle that opens on more",
+ "lib": "data",
+ "code": "DA·05",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A line that opens",
+   "note": "The triangle turns, the content opens under it. Stacked, they share their rules.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <vg-disclosure heading=\"What we avoid\" detail=\"4 things\" open>Peanuts, shellfish, raw onion, and coriander when Jo is here.</vg-disclosure>\n  <vg-disclosure heading=\"Cravings\" detail=\"2 this week\">Something with chestnuts. A soup that is not orange.</vg-disclosure>\n  <vg-disclosure heading=\"Why it works\" detail=\"1 min read\">Salting the leeks first draws their water out, so the base stays crisp.</vg-disclosure>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <vg-disclosure heading=\"What we avoid\" detail=\"4 things\" open>Peanuts, shellfish, raw onion, and coriander when Jo is here.</vg-disclosure>\n  <vg-disclosure heading=\"Cravings\" detail=\"2 this week\">Something with chestnuts. A soup that is not orange.</vg-disclosure>\n  <vg-disclosure heading=\"Why it works\" detail=\"1 min read\">Salting the leeks first draws their water out, so the base stays crisp.</vg-disclosure>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "framed",
+   "title": "As a card",
+   "note": "One block on its own.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-disclosure heading=\"Budget of the week\" detail=\"about 62 €\" framed open>\n  <p style=\"margin: 0\">Between 58 and 66 € for four dinners, 9 € under your limit. The cheese is a third of it.</p>\n</vg-disclosure>",
+   "code": "<vg-disclosure heading=\"Budget of the week\" detail=\"about 62 €\" framed open>\n  <p style=\"margin: 0\">Between 58 and 66 € for four dinners, 9 € under your limit. The cheese is a third of it.</p>\n</vg-disclosure>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Many words",
+   "note": "A long name wraps and keeps its triangle.",
+   "stage": "pad",
+   "width": 320,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <vg-disclosure heading=\"Everything that was changed in this card since the last time you opened it\" detail=\"11 changes\">The oven time, twice.</vg-disclosure>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <vg-disclosure heading=\"Everything that was changed in this card since the last time you opened it\" detail=\"11 changes\">The oven time, twice.</vg-disclosure>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 520,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "accordion collapse expand details summary toggle faq fold triangle",
+ "registry": "agent-ux-disclosure",
+ "file": "data/disclosure.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "The line itself: \"What I avoid\""
+  },
+  {
+   "name": "detail",
+   "attr": "detail",
+   "type": "String",
+   "reflect": false,
+   "doc": "Two or three words at its end: \"4 things\""
+  },
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Open"
+  },
+  {
+   "name": "framed",
+   "attr": "framed",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Drawn as a card instead of a line between two rules"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-toggle",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A line that opens on more. The content is the slot. Built on vg-collapse, so it reverses in the middle of a movement.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>heading</code></td><td>string</td><td></td><td>The line itself: &quot;What I avoid&quot;</td></tr><tr><td><code>detail</code></td><td>string</td><td></td><td>Two or three words at its end: &quot;4 things&quot;</td></tr><tr><td><code>open</code></td><td>boolean</td><td></td><td>Open</td></tr><tr><td><code>framed</code></td><td>boolean</td><td></td><td>Drawn as a card instead of a line between two rules</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-toggle</code></td><td><code>{ open }</code></td><td>About to open or close. Cancelable.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Enter / Space</td><td>Opens or closes</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>toggle()</code></td><td>Opens it if it is closed, closes it if it is open</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "data/disclosure.js",
+  "motion/collapse.js"
+ ],
+ "install": {
+  "item": "agent-ux-disclosure",
+  "url": "https://agent-ux.example/registry/r/agent-ux-disclosure.json",
+  "wrapper": "registry/react/disclosure.tsx",
+  "target": "components/agent-ux/disclosure.tsx",
+  "component": "VgDisclosure",
+  "handlers": [
+   "onToggle"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-cover",
+ "next": "vg-figure"
+}

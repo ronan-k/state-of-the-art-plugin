@@ -1,0 +1,27 @@
+<vg-example id="overview" title="Still readable while it changes" note="What was there steps back to 70 % and a line goes to and fro. Nothing shows for work shorter than 150 ms." width="560" card>
+  <vg-busy-region id="br" busy label="Drafting next week" done-label="Next week is ready" show-label>
+    <div class="ex-panel ex-stack">
+      <p><strong>Monday</strong><br><span>Leek and potato soup</span></p>
+      <p><strong>Tuesday</strong><br><span>Lentil salad, poached egg</span></p>
+      <p><strong>Wednesday</strong><br><span>Roast squash, feta</span></p>
+    </div>
+  </vg-busy-region>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="br-slow">Draft again, 3 s</button>
+    <button type="button" id="br-fast">A quick one, 100 ms</button>
+    <button type="button" id="br-on">Busy on or off</button>
+  </div>
+  <script type="module">
+    const region = document.getElementById('br');
+    const work = async (ms) => { region.busy = true; await new Promise((r) => setTimeout(r, ms)); region.busy = false; };
+    document.getElementById('br-slow')?.addEventListener('click', () => work(3000));
+    document.getElementById('br-fast')?.addEventListener('click', () => work(100));
+    document.getElementById('br-on')?.addEventListener('click', () => { region.busy = !region.busy; });
+  </script>
+</vg-example>
+
+<vg-example id="block" title="Hands off meanwhile" note="With block, the controls inside can’t be used until it is over." width="560">
+  <vg-busy-region busy block label="Saving the start list">
+    <div class="ex-panel ex-row-center"><p>Inès Martin, bib 418</p><button type="button" class="ex-btn">Change the bib</button></div>
+  </vg-busy-region>
+</vg-example>

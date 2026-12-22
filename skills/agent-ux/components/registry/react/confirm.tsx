@@ -11,6 +11,8 @@ export interface VgConfirmOwn {
   heading?: string;
   /** What will happen and that it can't be undone: "14 orders and 3 open refund requests go with it." */
   consequence?: string;
+  /** The action can be taken back: leaves out "This can't be undone" */
+  reversible?: boolean;
   /** The verb and object on the button: "Delete record". Never "OK" or "Yes". Default "Delete". */
   confirmLabel?: string;
   /** The safe way out. Default "Cancel". */

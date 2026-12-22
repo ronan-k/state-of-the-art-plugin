@@ -1,0 +1,53 @@
+<vg-example id="overview" title="The frame of every page" note="Scroll: the bar gives back 16 px and firms up its edge. Narrow the window: the search becomes a loupe and the words leave." stage="flush" card>
+  <vg-top-bar id="tb" product="Lapcount" section="Results" search-label="Search races and runners" palette="tb-cp" alerts="3" account="Camille Durand"></vg-top-bar>
+  <div class="ex-pad ex-stack">
+    <vg-verdict label="Annecy half marathon" figure="1 204" tone="good" verdict="All runners have a time" note="Three laps were found on the recording"></vg-verdict>
+    <p>The first runner crossed the line at 10:06, the last at 12:18.</p>
+    <p>Results stay open to corrections until Tuesday noon.</p>
+    <p>Prizes are handed out under the big tent at 13:00.</p>
+    <p data-nocard>The recording of the finish line is kept for thirty days.</p>
+    <p data-nocard>Lost bibs can be collected at the timing van.</p>
+    <vg-notice data-nocard heading="Next race" message="Vercors trail, 24 km, Sunday at 08:30."></vg-notice>
+  </div>
+  <vg-command-palette id="tb-cp" label="Search races and runners"></vg-command-palette>
+  <script type="module">
+    const bar = document.getElementById('tb');
+    bar.create = [
+      { id: 'race', label: 'Race', icon: 'flag' },
+      { id: 'runner', label: 'Runner', icon: 'user' },
+      { id: 'import', label: 'Import a start list', icon: 'file', hint: 'CSV' },
+    ];
+    bar.accountItems = [
+      { id: 'profile', label: 'Profile', icon: 'user' },
+      { id: 'prefs', label: 'Preferences', icon: 'sliders' },
+      { id: 'out', label: 'Sign out', icon: 'arrow-right', group: 'Session' },
+    ];
+    document.getElementById('tb-cp').items = [
+      { id: 'r1', label: 'Annecy half marathon', group: 'Races', icon: 'flag' },
+      { id: 'p1', label: 'Inès Martin', hint: 'Bib 418', group: 'Runners', icon: 'user' },
+    ];
+    bar.addEventListener('vg-home', (e) => e.preventDefault()); // your router here
+  </script>
+</vg-example>
+
+<vg-example id="tabs" title="With tabs underneath" note="The nav slot takes a row of tabs or links; the actions slot takes anything else that belongs up there." stage="flush">
+  <vg-top-bar id="tt" product="Bonk" alerts="0" account="Noé Petit">
+    <a slot="nav" href="#tonight" aria-current="page">Tonight</a>
+    <a slot="nav" href="#orders">Orders</a>
+    <a slot="nav" href="#snacks">Snacks</a>
+  </vg-top-bar>
+  <div class="ex-pad"><p>Kitchen open until 04:00.</p></div>
+  <script type="module">
+    const bar = document.getElementById('tt');
+    bar.accountItems = [{ id: 'orders', label: 'My orders', icon: 'bag' }, { id: 'out', label: 'Sign out', icon: 'arrow-right' }];
+    bar.addEventListener('vg-home', (e) => e.preventDefault());
+  </script>
+</vg-example>
+
+<vg-example id="bare" title="Signed out" note="Only a name and one way in: what is not given is not drawn." stage="flush">
+  <vg-top-bar id="tl" product="Hush & Fern"><a slot="actions" class="ex-btn" href="#sign-in">Sign in</a></vg-top-bar>
+  <div class="ex-pad"><p>A monthly box of teas and balms.</p></div>
+  <script type="module">
+    document.getElementById('tl').addEventListener('vg-home', (e) => e.preventDefault());
+  </script>
+</vg-example>

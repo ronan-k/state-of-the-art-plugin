@@ -1,0 +1,132 @@
+{
+ "tag": "vg-figure",
+ "name": "Figure",
+ "d": "A small label over a large value, alone or in a row",
+ "lib": "data",
+ "code": "DA·06",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Four figures of a recipe",
+   "note": "Small label, large value. Change the number of people: the values that move take their place from the right side.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-figure id=\"fg\" framed></vg-figure>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"fg-less\">Fewer people</button>\n  <button type=\"button\" id=\"fg-more\">More people</button>\n</div>\n<script type=\"module\">\n  const fig = document.getElementById('fg');\n  let people = 4;\n  const show = () => {\n    fig.items = [\n      { label: 'People', value: String(people) },\n      { label: 'Preparation', value: String(12 + people * 2), unit: 'min' },\n      { label: 'Oven', value: '35', unit: 'min' },\n      { label: 'About', value: (people * 2.35).toFixed(2).replace('.', ','), unit: '€', note: '2,35 € each' },\n    ];\n  };\n  show();\n  document.getElementById('fg-less').addEventListener('click', () => { people = Math.max(1, people - 1); show(); });\n  document.getElementById('fg-more').addEventListener('click', () => { people = Math.min(12, people + 1); show(); });\n</script>",
+   "code": "<vg-figure id=\"fg\" framed></vg-figure>\n<button type=\"button\" id=\"fg-less\">Fewer people</button>\n<button type=\"button\" id=\"fg-more\">More people</button>\n<script type=\"module\">\n  const fig = document.getElementById('fg');\n  let people = 4;\n  const show = () => {\n    fig.items = [\n      { label: 'People', value: String(people) },\n      { label: 'Preparation', value: String(12 + people * 2), unit: 'min' },\n      { label: 'Oven', value: '35', unit: 'min' },\n      { label: 'About', value: (people * 2.35).toFixed(2).replace('.', ','), unit: '€', note: '2,35 € each' },\n    ];\n  };\n  show();\n  document.getElementById('fg-less').addEventListener('click', () => { people = Math.max(1, people - 1); show(); });\n  document.getElementById('fg-more').addEventListener('click', () => { people = Math.min(12, people + 1); show(); });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "single",
+   "title": "One alone",
+   "note": "With a line under it, or with a vg-number in its slot when it should count.",
+   "stage": "pad",
+   "width": 320,
+   "height": 0,
+   "card": false,
+   "imports": [
+    "../motion/index.js"
+   ],
+   "body": "<div class=\"ex-stack-lg\">\n  <vg-figure label=\"Water used in November\" value=\"7,4\" unit=\"m³\" note=\"1,1 less than in October\" framed></vg-figure>\n  <vg-figure label=\"Lap 14\" framed><vg-number value=\"92.418\" decimals=\"3\"></vg-number></vg-figure>\n</div>",
+   "code": "<div class=\"ex-stack-lg\">\n  <vg-figure label=\"Water used in November\" value=\"7,4\" unit=\"m³\" note=\"1,1 less than in October\" framed></vg-figure>\n  <vg-figure label=\"Lap 14\" framed><vg-number value=\"92.418\" decimals=\"3\"></vg-number></vg-figure>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 560,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "stat statistic kpi metric number value figure big label time price",
+ "registry": "agent-ux-figure",
+ "file": "data/figure.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What it counts: \"Preparation\""
+  },
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "reflect": false,
+   "doc": "The value as it should read: \"25\", \"1 h 10\""
+  },
+  {
+   "name": "unit",
+   "attr": "unit",
+   "type": "String",
+   "reflect": false,
+   "doc": "Its unit, set small: \"min\""
+  },
+  {
+   "name": "note",
+   "attr": "note",
+   "type": "String",
+   "reflect": false,
+   "doc": "A line under it: \"10 less than last time\""
+  },
+  {
+   "name": "items",
+   "attr": "items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ label, value, unit?, note? }]: several figures in one row, instead of the four props above"
+  },
+  {
+   "name": "framed",
+   "attr": "framed",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Drawn as a card"
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A small label over a large value. A value that changes comes in from below when it grows, from above when it shrinks. Put a vg-number in the slot when the digits themselves should roll.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>What it counts: &quot;Preparation&quot;</td></tr><tr><td><code>value</code></td><td>string</td><td></td><td>The value as it should read: &quot;25&quot;, &quot;1 h 10&quot;</td></tr><tr><td><code>unit</code></td><td>string</td><td></td><td>Its unit, set small: &quot;min&quot;</td></tr><tr><td><code>note</code></td><td>string</td><td></td><td>A line under it: &quot;10 less than last time&quot;</td></tr><tr><td><code>items</code></td><td>array</td><td></td><td>[{ label, value, unit?, note? }]: several figures in one row, instead of the four props above</td></tr><tr><td><code>framed</code></td><td>boolean</td><td></td><td>Drawn as a card</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "data/figure.js",
+  "inputs/_util.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-figure",
+  "url": "https://agent-ux.example/registry/r/agent-ux-figure.json",
+  "wrapper": "registry/react/figure.tsx",
+  "target": "components/agent-ux/figure.tsx",
+  "component": "VgFigure",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-disclosure",
+ "next": "vg-mark-text"
+}

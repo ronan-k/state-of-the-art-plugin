@@ -11,7 +11,7 @@
 //  - leaves className, style, id, slot, aria-*, data-* and ordinary React handlers alone.
 import * as React from "react";
 
-export type VgBrand = "base" | "bonk" | "fern" | "orvelle" | "overprint" | "segfault" | "wobble" | "atlas";
+export type VgBrand = "base" | "bonk" | "fern" | "orvelle" | "overprint" | "segfault" | "wobble" | "atlas" | "lapcount";
 export type VgTier = "read" | "write" | "costly";
 
 /** One step of a run, as plans, step lists and tool calls exchange it (CONVENTIONS.md, "Shared data shapes"). */
@@ -43,6 +43,75 @@ export interface VgStepApproval {
   stepId?: string;
   status?: string;
   [key: string]: unknown;
+}
+
+/** What an action starts from or lands on: an element, a Range, a point, or a function that returns one. */
+export type VgActSpot = Element | Range | { x: number; y: number } | (() => Element | Range | { x: number; y: number } | null | undefined);
+
+/** One thing an action changes (act/README.md). */
+export interface VgActTarget {
+  target: VgActSpot;
+  /** This target's own source, when it differs. */
+  source?: VgActSpot | null;
+  /** Makes the change, at the landing. May return a promise, or the element it created. */
+  apply?: (el: Element | Range | null, item: VgActItem) => unknown;
+  /** Takes it back. null: cannot be undone. */
+  undo?: ((el: Element | Range | null, item: VgActItem) => unknown) | null;
+  label?: string;
+  /** "costly" waits for a yes. Default "write". */
+  tier?: VgTier;
+  ask?: string;
+  into?: boolean;
+  data?: unknown;
+}
+
+export type VgActTargets = VgActSpot | VgActTarget | Array<VgActSpot | VgActTarget> | NodeListOf<Element> | HTMLCollection;
+
+export interface VgActOptions {
+  apply?: VgActTarget["apply"];
+  undo?: VgActTarget["undo"];
+  tier?: VgTier;
+  ask?: string;
+  confirm?: (item: VgActItem, run: VgActRun) => boolean | Promise<boolean>;
+  /** The announcement at the end. false: none. */
+  say?: string | false | ((run: VgActRun) => string);
+  unsay?: string | false | ((run: VgActRun) => string);
+  /** The <vg-act-layer> to draw on. */
+  layer?: HTMLElement;
+}
+
+/** One target of a run. */
+export interface VgActItem {
+  source: VgActSpot | null | undefined;
+  target: VgActSpot;
+  apply?: VgActTarget["apply"];
+  undo: VgActTarget["undo"];
+  tier: VgTier;
+  label: string;
+  ask: string;
+  into: boolean;
+  data?: unknown;
+  status: "todo" | "done" | "failed" | "back" | "skipped";
+  /** The element apply() created, if it did. */
+  made: Element | null;
+  error?: unknown;
+}
+
+/** A run in progress, as act() returns it. */
+export interface VgActRun {
+  status: "playing" | "waiting" | "paused" | "done" | "stopped" | "back";
+  items: VgActItem[];
+  finished: Promise<VgActRun>;
+  readonly moving: boolean;
+  readonly canTakeBack: boolean;
+  layer: HTMLElement;
+  pause(): VgActRun;
+  play(): VgActRun;
+  approve(): boolean;
+  decline(): boolean;
+  stop(): Promise<VgActRun>;
+  finish(): VgActRun;
+  takeBack(): Promise<VgActRun>;
 }
 
 /** Something a claim rests on. */

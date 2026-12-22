@@ -1,8 +1,8 @@
-// Eight brands, eight choreographies. Not one flight with different settings: each brand has its own
+// Nine brands, nine choreographies. Not one flight with different settings: each brand has its own
 // way of turning a word into an action.
 //   base      trace   a hairline is drawn from the word to its target, a dot runs along it, the target gets a ring
 //   bonk      cartoon the word is thrown, squashes, hits with impact stars, the phone jolts, coins burst
-//   orvelle   ink     a thread is drawn, then the word is written by hand at its destination, a wax seal
+//   orvelle   ink     a needle sews a row of stitches to the target, then the word is written by hand at its destination, a wax seal
 //   segfault  terminal the word glitches out, teleports, is typed at its target with a cursor, stepped payment bar
 //   overprint print   the word is a paper cut-out slid flat, printed with a misregistered second plate, rubber stamp
 //   fern      drift   the word comes apart into petals that drift on a breeze and re-form, the seal blooms
@@ -10,36 +10,13 @@
 //                     gumballs roll down a candy chute, a sticker is peeled off its backing and slapped on
 //   atlas     flight  the word taxis, takes off on a dotted flight path behind a tiny plane, lands on a lit runway,
 //                     a boarding pass tears off its stub, a passport visa stamp comes down with today's date
+//   lapcount  playhead the sentence is recorded on a timeline; each key word is cut out as a clip, slides along its lane and stops
+//                     dead on a tick at its target; the playhead waits at a marker for your OK (_playhead.js, _tracks.js)
 // Every hook uses the scene's recorder (s._a), so Undo plays any of them backward.
 
 import { flightFrames, anticipationFrames } from './_path.js';
-
-const NS = 'http://www.w3.org/2000/svg';
-const r2 = (n) => Math.round(n * 100) / 100;
-
-function add(s, tag, cls, props = {}) {
-  const el = document.createElement(tag);
-  el.className = cls;
-  Object.assign(el.style, props.style || {});
-  if (props.text != null) el.textContent = props.text;
-  if (props.tier) el.dataset.tier = props.tier;
-  s.$('.layer').append(el);
-  return el;
-}
-
-function svgPath(s, d, tier, cls = 'trace') {
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('class', cls);
-  svg.dataset.tier = tier;
-  const path = document.createElementNS(NS, 'path');
-  path.setAttribute('d', d);
-  svg.append(path);
-  s.$('.layer').append(svg);
-  const len = path.getTotalLength();
-  path.style.strokeDasharray = `${len}`;
-  path.style.strokeDashoffset = `${len}`;
-  return { svg, path, len };
-}
+import { NS, r2, add, svgPath } from './_layer.js';
+import { playhead, playheadCss } from './_playhead.js';
 
 /** Where the flying copy must sit to land centred on b, from its start centred on a. */
 const at = (a, b, scale = 1, extra = '') => `translate(${r2(b.x - a.x)}px, ${r2(b.y - a.y)}px) ${extra} scale(${r2(scale)})`;
@@ -109,6 +86,30 @@ function cubic(p0, c1, c2, p3, t) {
 
 const PLANE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(90 12 12)" d="M11 3.4a1 1 0 012 0V8.6l9 4.9v2.1l-9-2.7v5l2.6 1.8v1.5L12 20.3l-3.6.9v-1.5l2.6-1.8v-5l-9 2.7v-2.1l9-4.9z"/></svg>';
 const reveal = (from = '100%') => [{ clipPath: `inset(-20% ${from} -20% 0)` }, { clipPath: 'inset(-20% 0 -20% 0)' }];
+
+/** Orvelle: a needle runs along `d` and leaves stitches behind it. Returns the parts to animate. */
+function sew(s, d, tier, cls = '') {
+  const { svg, path, len } = svgPath(s, d, tier, `trace sew ${cls}`);
+  // The stitches are a dashed copy, uncovered by the solid line in the mask as it is drawn.
+  const id = `sew${s.$$('.layer svg').length}`;
+  const mask = document.createElementNS(NS, 'mask');
+  mask.id = id;
+  mask.setAttribute('maskUnits', 'userSpaceOnUse');
+  for (const [k, v] of Object.entries({ x: 0, y: 0, width: 4000, height: 4000 })) mask.setAttribute(k, v);
+  const stitches = document.createElementNS(NS, 'path');
+  stitches.setAttribute('d', d);
+  stitches.setAttribute('class', 'stitches');
+  stitches.setAttribute('mask', `url(#${id})`);
+  path.setAttribute('class', 'cover');
+  mask.append(path);
+  svg.append(mask, stitches);
+  const needle = add(s, 'i', 'needle', { style: { offsetPath: `path('${d}')` } });
+  const draw = (duration, easing) => {
+    s._a(needle, [{ offsetDistance: '0%', opacity: 1 }, { offsetDistance: '100%', opacity: 1, offset: 0.97 }, { offsetDistance: '100%', opacity: 0 }], { duration, easing });
+    return s._a(path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: duration * 0.97, easing });
+  };
+  return { svg, draw };
+}
 
 /* ---------------- speak: how the sentence appears ---------------- */
 
@@ -197,7 +198,9 @@ const speak = {
       { offset: 1, opacity: 1, transform: 'perspective(420px) rotateX(0deg)' },
     ], { duration: 620, delay: i * 75, easing: 'linear' }));
     return toks.length * 75 + 620;
-  },};
+  },
+  lapcount: playhead.speak,
+};
 
 /* ---------------- travel: how a word gets to where it acts ----------------
    ctx: { fly, src, target, tier, a, b, tfs, run, p, t }. Resolves with { end, leave? } once the word has arrived. */
@@ -278,10 +281,9 @@ const travel = {
     const { fly, a, b, tfs, tier, run, p } = ctx;
     fly.classList.add('ink');
     s._a(fly, [{ opacity: 0, transform: at(a, b, tfs) }, { opacity: 0, transform: at(a, b, tfs) }], { duration: 1 });
-    // A thread is drawn from the word to its place, slowly, like a pen lifting off the page.
-    const { path, len } = svgPath(s, clearWay(s, ctx), tier, 'trace thread');
-    const dur = Math.round(p.flight * 1.25);
-    const th = s._a(path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: dur, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' });
+    // A needle sews from the word to its place, slowly, one row of stitches.
+    const seam = sew(s, clearWay(s, ctx), tier);
+    const th = seam.draw(Math.round(p.flight * 1.35), 'cubic-bezier(0.45, 0, 0.25, 1)');
     await th.finished;
     s._alive(run);
     // Then the word is written by hand where it acts.
@@ -290,7 +292,7 @@ const travel = {
       { opacity: 1, transform: at(a, b, tfs), clipPath: 'inset(-30% 100% -30% 0)', filter: 'blur(1.5px)' },
       { opacity: 1, transform: at(a, b, tfs), clipPath: 'inset(-30% 0 -30% 0)', filter: 'blur(0)' },
     ], { duration: 120 + n * 60, easing: 'cubic-bezier(0.4, 0, 0.3, 1)' });
-    s._a(path, [{ opacity: 1 }, { opacity: 0 }], { duration: 600, delay: 100 });
+    s._a(seam.svg, [{ opacity: 1 }, { opacity: 0 }], { duration: 600, delay: 100 });
     await w.finished;
     s._alive(run);
     return { end: at(a, b, tfs) };
@@ -572,7 +574,10 @@ const travel = {
     rg.classList.add('runway');
     s._a(rg, [{ opacity: 0.9, transform: 'scale(1, 1)' }, { opacity: 0, transform: 'scale(1.35, 1.6)' }], { duration: 700, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' });
     return { end: frames.at(-1).transform };
-  },};
+  },
+
+  lapcount: playhead.travel,
+};
 
 /* ---------------- pay: how the money moves ---------------- */
 
@@ -599,11 +604,11 @@ const pay = {
     burst(s, to, 'write', 10, 50);
   },
   orvelle: async (s, from, to, run) => {
-    const { path, len } = svgPath(s, `M ${r2(from.x)} ${r2(from.y)} Q ${r2((from.x + to.x) / 2 + 60)} ${r2((from.y + to.y) / 2)}, ${r2(to.x)} ${r2(to.y)}`, 'write', 'trace thread gold');
-    const a1 = s._a(path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 1300, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' });
+    const seam = sew(s, `M ${r2(from.x)} ${r2(from.y)} Q ${r2((from.x + to.x) / 2 + 60)} ${r2((from.y + to.y) / 2)}, ${r2(to.x)} ${r2(to.y)}`, 'write', 'gold');
+    const a1 = seam.draw(1300, 'cubic-bezier(0.45, 0, 0.25, 1)');
     await a1.finished; s._alive(run);
     s._a(s.$('[data-card]'), [{ boxShadow: '0 0 0 0 transparent' }, { boxShadow: '0 0 0 6px color-mix(in srgb, var(--vg-ok) 25%, transparent)', offset: 0.4 }, { boxShadow: '0 0 0 0 transparent' }], { duration: 1100 });
-    s._a(path, [{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 300 });
+    s._a(seam.svg, [{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 300 });
     await s._wait(600, run);
   },
   segfault: async (s, from, to, run) => {
@@ -737,7 +742,9 @@ const pay = {
     s._a(pass, [{ opacity: 1 }, { opacity: 0 }], { duration: 220 });
     s._a(s.$('[data-card]'), [{ boxShadow: '0 0 0 0 transparent' }, { boxShadow: '0 0 0 5px var(--vg-signal, #ffd400)', offset: 0.3 }, { boxShadow: '0 0 0 0 transparent' }], { duration: 700 });
     await s._wait(420, run);
-  },};
+  },
+  lapcount: playhead.pay,
+};
 
 /* ---------------- stamp: how "done" lands ---------------- */
 
@@ -834,9 +841,11 @@ const stamp = {
       { offset: 0.7, opacity: 0.95, transform: 'rotate(-6deg) scale(1)', filter: 'blur(0px)' },
       { offset: 1, opacity: 0.92, transform: 'rotate(-6deg) scale(1)', filter: 'blur(0px)' },
     ], { duration: 1150, easing: 'linear' });
-  },};
+  },
+  lapcount: playhead.stamp,
+};
 
-export const CHOREO_NAMES = { base: 'trace', bonk: 'cartoon', orvelle: 'ink', segfault: 'terminal', overprint: 'print', fern: 'drift', wobble: 'jelly', atlas: 'flight' };
+export const CHOREO_NAMES = { base: 'trace', bonk: 'cartoon', orvelle: 'ink', segfault: 'terminal', overprint: 'print', fern: 'drift', wobble: 'jelly', atlas: 'flight', lapcount: 'playhead' };
 
 export function choreo(id) {
   const k = id in CHOREO_NAMES ? id : 'base';
@@ -850,8 +859,11 @@ export const choreoCss = `
   .layer [data-tier="costly"] { --tc: var(--vg-costly); --tc-soft: var(--vg-costly-soft); }
   .layer svg.trace { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .layer svg.trace path { fill: none; stroke: var(--tc); stroke-width: 2; stroke-linecap: round; }
-  .layer svg.thread path { stroke: var(--vg-fg); stroke-width: 1.2; opacity: 0.45; }
-  .layer svg.gold path { stroke: var(--vg-ok); stroke-width: 1.6; }
+  .layer svg.sew .stitches { stroke: var(--vg-fg); stroke-width: 2.4; stroke-dasharray: 9 6; }
+  .layer svg.sew.gold .stitches { stroke: var(--vg-ok); }
+  .layer svg.sew .cover { stroke: #fff; stroke-width: 8; stroke-linecap: butt; }
+  .layer .needle { position: absolute; left: 0; top: 0; width: 46px; height: 5px; margin: -2.5px 0 0 -4px; offset-anchor: 0 50%; opacity: 0; color: var(--vg-fg);
+    background: radial-gradient(ellipse 5px 1.2px at 8px 50%, var(--vg-bg) 98%, transparent) no-repeat, currentColor; clip-path: polygon(0 50%, 5% 0, 22% 0, 100% 50%, 22% 100%, 5% 100%); }
   .layer .dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--tc); box-shadow: 0 0 0 4px var(--tc-soft); offset-rotate: 0deg; }
   .layer .ring-hit { position: absolute; border: 2px solid var(--tc); opacity: 0; }
   .layer .spark { position: absolute; width: 26px; height: 7px; margin: -3.5px 0 0 -13px; border-radius: 7px; border: 2px solid var(--vg-fg); background: var(--tc); transform-origin: center; opacity: 0; }
@@ -913,4 +925,4 @@ export const choreoCss = `
     border-left: 2px dashed var(--vg-flap, #0a1c3c); transform-origin: 0 0; }
   .layer .stool { position: absolute; border-radius: 12px; opacity: 0;
     background: linear-gradient(160deg, #36507e, #0b1f42 60%); border: 2px solid #061633; }
-`;
+${playheadCss}`;

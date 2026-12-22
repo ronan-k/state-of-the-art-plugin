@@ -1,0 +1,40 @@
+<vg-example id="overview" title="Chips that land" note="Type a word and press Enter, or paste a list. The buttons show the assistant hearing them: each chip leaves from the word that was said." width="520" card>
+  <div class="ex-panel">
+    <p class="ex-prose" id="ti-said" data-nocard style="margin-top: 0">“We are four, no <span data-w="Peanuts">peanuts</span>, and Jo can’t stand <span data-w="Coriander">coriander</span> or <span data-w="Raw onion">raw onion</span>.”</p>
+    <vg-tag-input id="ti" label="Things we avoid" name="avoid" values='["Shellfish","Aubergine","Blue cheese"]'></vg-tag-input>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ti-hear">Hear the sentence</button>
+    <button type="button" id="ti-undo">Take them back</button>
+    <button type="button" id="ti-clear">Remove all</button>
+    <p class="ex-ev" id="ti-ev">Backspace in the empty box: once to point at the last chip, twice to remove it.</p>
+  </div>
+  <script type="module">
+    const field = document.getElementById('ti');
+    const words = [...document.querySelectorAll('#ti-said [data-w]')];
+    const ev = document.getElementById('ti-ev');
+    document.getElementById('ti-hear').addEventListener('click', () => {
+      words.forEach((w, i) => setTimeout(() => field.add([w.dataset.w], w), i * 70));
+    });
+    document.getElementById('ti-undo').addEventListener('click', () => field.drop(words.map((w) => w.dataset.w)));
+    document.getElementById('ti-clear').addEventListener('click', () => field.clear());
+    field.addEventListener('vg-tags-change', (e) => { ev.textContent = `vg-tags-change: ${JSON.stringify({ added: e.detail.added, removed: e.detail.removed })}`; });
+  </script>
+</vg-example>
+
+<vg-example id="states" title="Empty, filled, full, off" note="A limit is counted at the end of the label. A repeated word makes the one already there jump." width="520">
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-tag-input label="Invite" placeholder="A name or an email" optional></vg-tag-input>
+      <vg-tag-input label="Labels" values='["damaged","glassware"]' filled filled-note="From the ticket and its photo"></vg-tag-input>
+      <vg-tag-input label="Three words for this place" values='["windy","kind","far"]' max="3"></vg-tag-input>
+      <vg-tag-input label="Regions served" values='["Brittany","Normandy"]' disabled></vg-tag-input>
+    </div>
+  </div>
+</vg-example>
+
+<vg-example id="long" title="Many, and long" note="Chips wrap, long ones break inside." width="380">
+  <div class="ex-panel">
+    <vg-tag-input label="Allergens on the label" values='["Gluten","Milk","Eggs","Sesame","Mustard","Celery","Sulphur dioxide and sulphites at more than 10 mg per kilo","Lupin","Molluscs"]'></vg-tag-input>
+  </div>
+</vg-example>

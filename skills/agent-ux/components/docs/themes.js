@@ -1,4 +1,4 @@
-// The eight: one live screen that wears each shipped brand, its tokens, its code.
+// The nine: one live screen that wears each shipped brand, its tokens, its code.
 //   themes.html?brand=bonk&theme=dark
 // The screen is the builder's (brand-stage.js). The packs come from themes/scoped.css, already loaded here and in the
 // frames, so pressing a brand only changes an attribute: nothing is fetched and nothing shows unstyled.
@@ -11,7 +11,7 @@ import { loadBases, CHOREO_LINES, PARTS_CSS, parts, stageFrame, sceneFrame, scen
 const params = new URLSearchParams(location.search);
 const known = (id) => brands.some((b) => b.id === id);
 const view = { brand: known(params.get('brand')) ? params.get('brand') : 'bonk', theme: MODES.includes(params.get('theme')) ? params.get('theme') : '', scope: 'page' };
-const theme = () => view.theme || pageTheme();
+const theme = () => view.theme || brandInfo(view.brand).mode || pageTheme(); // a brand known by its dark mode opens in it, until the reader picks
 const worn = () => ({ id: view.brand, theme: theme() });
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 

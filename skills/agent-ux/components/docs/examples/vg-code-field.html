@@ -1,0 +1,48 @@
+<vg-example id="overview" title="A code to type or paste" note="Type it, or copy the whole sentence below and paste it: the digits find their cells. 482 913 is right, anything else is refused." width="480" card>
+  <div class="ex-panel">
+    <vg-code-field id="cf" label="Code sent to camille@example.com" name="code" value="482" resend-in="45"></vg-code-field>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="cf-paste">Paste “Your code is 482 913.”</button>
+    <button type="button" id="cf-wrong">Paste a wrong one</button>
+    <p class="ex-ev" id="cf-ev">vg-code-complete fires with the last digit.</p>
+  </div>
+  <script type="module">
+    const field = document.getElementById('cf');
+    const ev = document.getElementById('cf-ev');
+    let t;
+    field.addEventListener('vg-code-complete', (e) => {
+      ev.textContent = `vg-code-complete: ${e.detail.value}`;
+      field.status = 'checking';
+      clearTimeout(t);
+      t = setTimeout(() => {
+        if (e.detail.value === '482913') field.status = 'ok';
+        else { field.status = 'idle'; field.error = 'That is not the code we sent. Check the last email.'; }
+      }, 900);
+    });
+    field.addEventListener('vg-code-resend', () => { ev.textContent = 'vg-code-resend'; });
+    const paste = (text) => {
+      field.focus();
+      const data = new DataTransfer();
+      data.setData('text', text);
+      field.shadowRoot.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true, composed: true }));
+    };
+    document.getElementById('cf-paste').addEventListener('click', () => paste('Your code is 482 913.'));
+    document.getElementById('cf-wrong').addEventListener('click', () => paste('111 222'));
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="Refused" note="The words say what to do. The next digit clears the colour." width="480">
+  <div class="ex-panel">
+    <vg-code-field label="Code sent to +33 6 12 34 56 78" name="code" value="482931" error="This code has expired. Ask for a new one." resend-in="0.01"></vg-code-field>
+  </div>
+</vg-example>
+
+<vg-example id="done" title="Accepted, and four digits" note="Accepted cells turn one after the other. The length is yours." width="480">
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-code-field label="Door code" name="door" length="4" value="7204" status="ok"></vg-code-field>
+      <vg-code-field label="Locker code" name="locker" length="4" hint="On the screen of the parcel locker"></vg-code-field>
+    </div>
+  </div>
+</vg-example>

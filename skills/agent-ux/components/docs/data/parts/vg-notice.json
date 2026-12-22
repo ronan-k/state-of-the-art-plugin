@@ -1,0 +1,158 @@
+{
+ "tag": "vg-notice",
+ "name": "Notice",
+ "d": "A sentence beside the thing it is about: saved, refused, careful",
+ "lib": "layers",
+ "code": "LA·09",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Four tones",
+   "note": "A bar, an icon and a word carry the tone, never the colour alone.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-notice heading=\"The workshop is closed on Monday\" message=\"Letters are answered on Tuesday.\"></vg-notice>\n  <vg-notice tone=\"success\" heading=\"Your exchange is noted\" message=\"The new strap leaves the bench on the 14th.\"></vg-notice>\n  <vg-notice tone=\"warning\" heading=\"Two items expire tomorrow\" message=\"Cream and fresh basil. Use them tonight.\"></vg-notice>\n  <vg-notice tone=\"error\" heading=\"The label was not printed\" message=\"The printer is out of paper. The parcel is still here.\"></vg-notice>\n</div>",
+   "code": "<div class=\"ex-stack\">\n  <vg-notice heading=\"The workshop is closed on Monday\" message=\"Letters are answered on Tuesday.\"></vg-notice>\n  <vg-notice tone=\"success\" heading=\"Your exchange is noted\" message=\"The new strap leaves the bench on the 14th.\"></vg-notice>\n  <vg-notice tone=\"warning\" heading=\"Two items expire tomorrow\" message=\"Cream and fresh basil. Use them tonight.\"></vg-notice>\n  <vg-notice tone=\"error\" heading=\"The label was not printed\" message=\"The printer is out of paper. The parcel is still here.\"></vg-notice>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "answer",
+   "title": "An answer to what was just done",
+   "note": "With live it is read aloud when it appears. It can offer one step, and be closed.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<button type=\"button\" class=\"ex-btn\" id=\"nt-go\">Send the form</button>\n<div id=\"nt-here\" class=\"ex-pad\"></div>\n<script type=\"module\">\n  document.getElementById('nt-go').addEventListener('click', () => {\n    const n = document.createElement('vg-notice');\n    Object.assign(n, { tone: 'error', heading: 'The form was not sent', message: 'The connection dropped. Your answers are still here.', actionLabel: 'Send again', dismissible: true, live: true });\n    n.addEventListener('vg-action', () => Object.assign(n, { tone: 'success', heading: 'Sent at 14:02', message: 'You will have an answer by tomorrow noon.', actionLabel: '' }));\n    document.getElementById('nt-here').replaceChildren(n);\n  });\n</script>",
+   "code": "<button type=\"button\" class=\"ex-btn\" id=\"nt-go\">Send the form</button>\n<div id=\"nt-here\" class=\"ex-pad\"></div>\n<script type=\"module\">\n  document.getElementById('nt-go').addEventListener('click', () => {\n    const n = document.createElement('vg-notice');\n    Object.assign(n, { tone: 'error', heading: 'The form was not sent', message: 'The connection dropped. Your answers are still here.', actionLabel: 'Send again', dismissible: true, live: true });\n    n.addEventListener('vg-action', () => Object.assign(n, { tone: 'success', heading: 'Sent at 14:02', message: 'You will have an answer by tomorrow noon.', actionLabel: '' }));\n    document.getElementById('nt-here').replaceChildren(n);\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long words, narrow column",
+   "note": "Everything wraps at 320 px.",
+   "stage": "pad",
+   "width": 320,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-notice tone=\"warning\" dismissible heading=\"Contains gluten, celery, mustard and traces of nuts\" message=\"Checked against the list of allergens you gave us in September. par-3-metal-07.rack-14.segfault.example is unrelated and very long.\"></vg-notice>",
+   "code": "<vg-notice tone=\"warning\" dismissible heading=\"Contains gluten, celery, mustard and traces of nuts\" message=\"Checked against the list of allergens you gave us in September. par-3-metal-07.rack-14.segfault.example is unrelated and very long.\"></vg-notice>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 560,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "alert message callout success error warning info note",
+ "registry": "agent-ux-notice",
+ "file": "layers/notice.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "tone",
+   "attr": "tone",
+   "type": "String",
+   "default": "'neutral'",
+   "reflect": true,
+   "doc": "neutral | success | warning | error",
+   "values": [
+    "neutral",
+    "success",
+    "warning",
+    "error"
+   ]
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "The sentence, in a few words"
+  },
+  {
+   "name": "message",
+   "attr": "message",
+   "type": "String",
+   "reflect": false,
+   "doc": "What it means or what to do. Or the default slot."
+  },
+  {
+   "name": "actionLabel",
+   "attr": "action-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "A way forward, as a button"
+  },
+  {
+   "name": "dismissible",
+   "attr": "dismissible",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Can be closed by the reader"
+  },
+  {
+   "name": "live",
+   "attr": "live",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "It answers something the person just did: read it aloud when it appears"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-action",
+   "cancelable": false
+  },
+  {
+   "name": "vg-dismiss",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>tone</code> (<code>neutral</code>, <code>success</code>, <code>warning</code>, <code>error</code>), <code>heading</code>, <code>message</code> (or the slot), <code>action-label</code>, <code>dismissible</code>, <code>live</code> (read aloud when it appears). Events: <code>vg-action</code>, <code>vg-dismiss</code> (cancelable, then it removes itself).</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "layers/_styles.js",
+  "layers/notice.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-notice",
+  "url": "https://agent-ux.example/registry/r/agent-ux-notice.json",
+  "wrapper": "registry/react/notice.tsx",
+  "target": "components/agent-ux/notice.tsx",
+  "component": "VgNotice",
+  "handlers": [
+   "onAction",
+   "onDismiss"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-menu",
+ "next": "vg-page"
+}

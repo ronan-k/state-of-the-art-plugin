@@ -1,9 +1,14 @@
 # Registry (React + Tailwind, shadcn format)
 
-The kit is dependency-free Web Components (`vg-` prefix). This folder distributes all 97 parts
+The kit is dependency-free Web Components (`vg-` prefix). This folder distributes all 159 parts
 to React projects, and to coding agents that install through `npx shadcn add`,
 as a registry in the shadcn format.
 
+> **Added after the app test below.** The 62 wrappers of the act, controls, inputs, data and layers libraries, the five
+> library items, and the method types of the menu, popover and modal layers have **not been run in an app**. They were
+> type-checked with `tsc --noEmit` (strict, React 19 types, `allowJs` on and off) on 2026-12-22, nothing more: no
+> `shadcn add`, no build, no rendering. Their headers carry the same "Tested with" line as the others; read it with this note.
+>
 > **Tested in one stack.** On 2026-12-22 all 101 items were installed in one `npx shadcn@4.24.1 add` from a local
 > server into a fresh Next.js 16.5.3 app (React 19.3.1, TypeScript 5 strict, Tailwind 4.3, App Router, Turbopack,
 > `shadcn init -d`), on one Mac, in headless Chrome:
@@ -100,7 +105,7 @@ branch on the brand. Load the tokens once, then optionally a brand:
 Put these right after `@import "tailwindcss";`. Under `next dev` (Turbopack), restart the dev server after adding
 an `@import`: the running server kept serving the old stylesheet in our test.
 
-Two ways to wear a brand (item `agent-ux-themes` installs the seven packs, `scoped.css` and `brand.js`):
+Two ways to wear a brand (item `agent-ux-themes` installs the eight packs, `scoped.css` and `brand.js`):
 
 1. **The whole page.** Import one pack, for example `themes/bonk.css`, and set `data-brand="bonk"` on `<html>`
    (`setBrand("bonk")` from `kit/themes/brand.js` does both, remembers the choice and fires `vg-brand-change`).
@@ -110,19 +115,19 @@ Two ways to wear a brand (item `agent-ux-themes` installs the seven packs, `scop
    `data-vg-theme="dark"`) on any element: everything inside it wears that brand. `VgKineticScene` and `VgPhone`
    read the nearest `data-vg-brand` (or the page's `data-brand`), or take a `brand` prop.
 
-Brands: `base` (default), `bonk` (loud, springy, hard shadows), `fern`, `orvelle`, `overprint`, `segfault`, `wobble`, `atlas`
+Brands: `base` (default), `bonk` (loud, springy, hard shadows), `fern`, `orvelle`, `overprint`, `segfault`, `wobble`, `atlas`, `lapcount`
 (all but `base` ship as CSS in `agent-ux-themes`; `base` is the default in `tokens.css`).
 
 ## Items
 
-101 items: the core, the brands, 97 wrappers (one per part) and 2 blocks. `Events` are the `vg-*` CustomEvents turned into props;
+168 items: the core, the brands, 159 wrappers (one per part), 2 blocks and 5 whole libraries. `Events` are the `vg-*` CustomEvents turned into props;
 cancelable ones accept `event.preventDefault()`.
 
 <!-- items:start, written by registry/build.mjs -->
 | Item | What it is | Events |
 |---|---|---|
 | `agent-ux-core` | Base class and icons of the Web Components kit, the design tokens and motion CSS, and the React helper every wrapper uses. Install first; every other item depends on it. |  |
-| `agent-ux-themes` | The seven brand packs (bonk, fern, orvelle, overprint, segfault, wobble, atlas) as token stylesheets, the scoped.css that themes one element through data-vg-brand and data-vg-theme, and brand.js to switch the whole page. |  |
+| `agent-ux-themes` | The eight brand packs (bonk, fern, orvelle, overprint, segfault, wobble, atlas, lapcount) as token stylesheets, the scoped.css that themes one element through data-vg-brand and data-vg-theme, and brand.js to switch the whole page. |  |
 | `agent-ux-kinetic-scene` | Signature piece: a sentence is said, its key words fly to the parts of the app they act on, costly steps halt at a gate, money visibly leaves, a receipt lands, and Undo plays it backward. Reads its brand from the page or from the brand prop. | none |
 | `agent-ux-plan` | What the agent intends to do, shown before it does anything: steps with targets and a risk tier each, editable, with three exits (run, do it by hand, edit). | `onDecide` |
 | `agent-ux-approval` | One costly action waiting for a yes: tier, arguments (editable), a countdown to expiry, and who enforces the gate server-side. Resolve events are cancelable. | `onResolve` |
@@ -171,6 +176,12 @@ cancelable ones accept `event.preventDefault()`.
 | `agent-ux-app-bar` | The top of a client screen: back, the brand’s mark and name, one action. | `onBack` `onAction` |
 | `agent-ux-voice-mode` | Full-screen voice: the live transcript, key words turning into actions. | `onMute` `onType` `onEnd` |
 | `agent-ux-kinetic-voice` | A spoken request on a phone: the transcript is the screen, key words become actions. | none |
+| `agent-ux-act-layer` | Your words fly to what they change, on any page, and can be taken back. | `onStart` `onLand` `onWait` `onEnd` |
+| `agent-ux-assistant-panel` | The assistant beside the page, docked or as a column, with its voice and history. | `onClose` `onHistory` `onMic` `onSend` |
+| `agent-ux-proposals` | Numbered ideas from the assistant: pick one, the others leave. | `onChoose` `onReopen` |
+| `agent-ux-recognised-chips` | What was understood in a sentence, sorted into lists. | `onCancel` `onRemove` |
+| `agent-ux-spoken-line` | A sentence, typed or spoken, whose words light up and become actions. | `onChange` `onMic` `onRun` `onDone` `onBack` |
+| `agent-ux-touched` | Shows which field the assistant filled, what was there before, and puts it back. | `onBack` |
 | `agent-ux-attachment` | A file as a chip. | `onRemove` |
 | `agent-ux-code-block` | Code with a language label, copy, optional line numbers and a wrap toggle. | `onCopy` |
 | `agent-ux-markdown` | Markdown that can be read while it is still being written. | `onCiteOpen` `onCopy` |
@@ -207,6 +218,62 @@ cancelable ones accept `event.preventDefault()`.
 | `agent-ux-status` | A small status indicator for an agent or a connection. | none |
 | `agent-ux-voice-bar` | The control strip of a voice session. | `onMute` `onEnd` `onType` `onRetry` |
 | `agent-ux-waveform` | The recent history of a voice level, as bars or as a trace. | `onLevel` |
+| `agent-ux-button` | Every weight of labelled button, with busy and soon as real states. | none |
+| `agent-ux-count` | A number on a badge that rolls, grows and leaves. | none |
+| `agent-ux-danger-button` | The whole flow in one place: button, confirmation, done. | `onConfirm` `onCancel` |
+| `agent-ux-dot` | The smallest marks: a day, an ear, a thought. | none |
+| `agent-ux-filter-pills` | Small pills that narrow a list, several at once or one at a time. | `onChange` |
+| `agent-ux-icon-button` | An icon alone in 44 px, with a badge that rolls and a bell that answers. | none |
+| `agent-ux-initials` | An account as two letters. | none |
+| `agent-ux-list` | Numbered steps or points in the shape of the brand. | none |
+| `agent-ux-mic-button` | The wide button that listens, with a halo and five bars. | `onChange` |
+| `agent-ux-more-menu` | The … button and the secondary actions behind it. | `onSelect` |
+| `agent-ux-radio-group` | One of several, with a point that travels to the new choice. | `onChange` |
+| `agent-ux-rating` | Five numbered steps, the chosen one solid. | `onChange` |
+| `agent-ux-row-actions` | Move up, move down, remove, and the row really moves. | `onMove` `onRemove` |
+| `agent-ux-segmented` | Joined choices with one marker that glides between them. | `onChange` |
+| `agent-ux-stepper` | How many: minus, a number that rolls, plus. | `onChange` |
+| `agent-ux-tab-bar` | The places of an app, with icons drawn as you enter. | `onChange` |
+| `agent-ux-toggle-button` | A button that stays down: follow, remind, favourite. | `onChange` |
+| `agent-ux-autocomplete` | A few letters, then the arrows; new words can be suggested. | `onFieldInput` `onSuggestNew` `onPick` `onFieldChange` |
+| `agent-ux-checkbox` | Swept in, ticked, settled the way the brand settles. | `onFieldChange` |
+| `agent-ux-code-field` | Six cells, one paste, and a new code when it runs out. | `onInput` `onComplete` `onResend` |
+| `agent-ux-date-field` | Type a day the way you say it, or pick it in the month. | `onChange` |
+| `agent-ux-file-field` | Drop files, watch each one arrive, see why one is refused. | `onAdd` `onRetry` `onRemove` |
+| `agent-ux-search-field` | A magnifier, and a key that brings you here from anywhere. | `onInput` `onSearch` |
+| `agent-ux-select` | One out of many, in a list the brand draws. | `onFieldChange` |
+| `agent-ux-tag-input` | Words become chips; heard ones fly in, removed ones shrink. | `onChange` |
+| `agent-ux-text-field` | A text, an email, a number or a note, checked on leaving. | `onInput` `onChange` |
+| `agent-ux-check-list` | A list by sections where every tick is drawn, struck and counted. | `onGroupToggle` `onCheck` `onClear` |
+| `agent-ux-chevron-steps` | Where a thing stands: done, now, to come. | `onPick` |
+| `agent-ux-content-card` | A picture, a name, two facts and a heart. | `onOpen` `onLike` |
+| `agent-ux-cover` | A pile that fans out a little under the pointer. | `onOpen` |
+| `agent-ux-disclosure` | A line with a triangle that opens on more. | `onToggle` |
+| `agent-ux-figure` | A small label over a large value, alone or in a row. | none |
+| `agent-ux-mark-text` | A marker, a strike or a halo drawn along the words. | none |
+| `agent-ux-nav-list` | Rows that lead somewhere, with a chevron that steps forward. | `onPick` `onAction` |
+| `agent-ux-page-title` | A very large title whose key words rise into place. | none |
+| `agent-ux-rule` | A line that means something: a total, a pause, a remark. | none |
+| `agent-ux-table` | Figures lined up on the right, blocks on a phone. | none |
+| `agent-ux-tag` | Six kinds of label, told apart by shape as well as colour. | `onRemove` |
+| `agent-ux-terms` | Names and values: an order, a parcel, a data sheet. | none |
+| `agent-ux-week` | Seven days as dots that fill, or day by day with what is planned. | `onDayPick` `onDayEdit` |
+| `agent-ux-busy-region` | What was there stays readable while it is being updated. | none |
+| `agent-ux-command-palette` | Press slash, type two letters, press Enter. | `onQuery` `onMore` `onSelect` `onClose` `onOpen` |
+| `agent-ux-dialog` | A window over the page, for work that needs it to wait. | `onClose` `onOpen` |
+| `agent-ux-drawer` | A panel from any edge, that can be thrown back with a finger. | `onClose` `onOpen` |
+| `agent-ux-edit-panel` | Change one thing right under its row. | `onSave` `onCancel` |
+| `agent-ux-footer` | The end of a page: name, links, legal line. | none |
+| `agent-ux-level-meter` | Five bars that say I hear you. | none |
+| `agent-ux-menu` | A button and the short list of things it can do. | `onSelect` `onOpen` `onClose` |
+| `agent-ux-notice` | A sentence beside the thing it is about: saved, refused, careful. | `onAction` `onDismiss` |
+| `agent-ux-page` | How a page comes in and leaves: band, title, then its blocks one after the other. | `onArrived` `onDeparted` |
+| `agent-ux-popover` | A small panel hung from a button, for a detail on demand. | `onOpen` `onClose` |
+| `agent-ux-side-rail` | The sections of a product, folding away to their icons. | `onNavigate` `onFold` |
+| `agent-ux-timer` | Minutes going by, and a bell only if you asked for one. | `onDone` `onStart` `onPause` `onStop` |
+| `agent-ux-top-bar` | Product, section, search, new, alerts and account, at the top of every page. | `onCreate` `onAccount` `onSearch` `onAlerts` `onHome` |
+| `agent-ux-undo-bar` | Ten seconds to take it back, with a line that waits for you. | `onExpire` `onUndo` |
+| `agent-ux-verdict` | One big figure and what to think of it. | none |
 | `agent-ux-async` | One region, every state it can be in. | `onSettled` `onState` |
 | `agent-ux-banner` | A condition that affects the whole page. | `onOffline` `onOnline` `onExpired` `onAction` `onStay` `onSignin` `onDismiss` |
 | `agent-ux-confirm` | For the few actions that cannot be undone. | `onConfirm` `onCancel` |
@@ -222,6 +289,11 @@ cancelable ones accept `event.preventDefault()`.
 | `agent-ux-stream-text` | Text that arrives in pieces. | `onSettled` |
 | `agent-ux-swap` | One small piece of UI that changes state in place. | none |
 | `agent-ux-brand-switcher` | Choose the brand the page wears. | `onChange` |
+| `agent-ux-act` | The act library whole: act() and trace(), the gestures they are drawn with, and the wrappers of its parts. |  |
+| `agent-ux-controls` | The controls library whole: everything a finger presses, with its index.js and the wrappers of its parts. |  |
+| `agent-ux-inputs` | The inputs library whole: the fields a person or an assistant fills, with its index.js and the wrappers of its parts. |  |
+| `agent-ux-data` | The data library whole: content laid out to be read at a glance, with its index.js and the wrappers of its parts. |  |
+| `agent-ux-layers` | The layers library whole: the frame of a product and what opens over it, with its index.js and the wrappers of its parts. |  |
 <!-- items:end -->
 
 Some parts also have methods (`show()` on `vg-confirm`, `append()` on `vg-markdown`, `attach()` on `vg-waveform`). Reach them
@@ -246,9 +318,20 @@ The element's module loads after the first render: call methods from an event, o
 functions of the kit modules; import them on the client, for example
 `const { toast } = await import("@/components/agent-ux/kit/states/toaster.js")`.
 
+## A whole library at once
+
+`agent-ux-act`, `agent-ux-controls`, `agent-ux-inputs`, `agent-ux-data` and `agent-ux-layers` install every part of that library, plus
+its `index.js`. The act one is also how you get the functions: `const { act, trace } = await import("@/components/agent-ux/kit/act/index.js")`
+on the client.
+
+Two props are not spelled as on the element:
+
+- `vg-cover` has a prop named `key`, which React keeps for itself: write `cover-key="..."`.
+- `vg-tag-input` has a method `remove(words)` that replaces the DOM's `element.remove()`: calling it with nothing does nothing.
+
 ## Where the wrappers come from
 
-24 wrappers are hand-written (the first ones). The other 73 are written by `registry/generate.mjs` and say so on their
+24 wrappers are hand-written (the first ones). The other 135 are written by `registry/generate.mjs` and say so on their
 third line. It reads each element's `static props` with their comments, its `emit()` calls, its documented methods and the events table of its
 library README. What those cannot say is in `registry/overrides.mjs`. A field it cannot type stops the build.
 A new part gets its wrapper and item by running the build. To take one over by hand, delete the "Generated by" line.

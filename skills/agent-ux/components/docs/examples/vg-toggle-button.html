@@ -1,0 +1,24 @@
+<vg-example id="overview" title="Follow, remind, love" note="The fill sweeps in, the check is drawn, the button bounces once. Click fast: it always ends where you left it." card>
+  <div class="ex-row-center"><vg-toggle-button id="tg" label="Follow the workshop" label-on="Following"></vg-toggle-button><vg-toggle-button on look="tint" icon="none" label="Remind me"></vg-toggle-button><vg-toggle-button on icon-only icon="heart" icon-on="heart" label="Favourite"></vg-toggle-button></div>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="tg-ev">Press Follow to see the event.</p></div>
+  <script type="module" data-nocode>
+    document.getElementById('tg').addEventListener('vg-toggle-change', (e) => { document.getElementById('tg-ev').textContent = `vg-toggle-change ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="favourites" title="Favourites" note="The icon alone, in a 44 px square: the same outline, filled.">
+  <div class="ex-row-center"><vg-toggle-button icon-only icon="heart" icon-on="heart" label="Love this bag"></vg-toggle-button><vg-toggle-button icon-only icon="star" icon-on="star" label="Mark as important"></vg-toggle-button><vg-toggle-button icon-only icon="bookmark" icon-on="bookmark" label="Keep for later"></vg-toggle-button></div>
+</vg-example>
+
+<vg-example id="refused" title="When the change is refused" note="The event can be prevented: the button then stays as it was.">
+  <div class="ex-stack">
+    <div><vg-toggle-button id="rf" label="Notify me" label-on="Notifying"></vg-toggle-button></div>
+    <p class="ex-ev" id="rf-why">Press it: this browser blocks notifications.</p>
+  </div>
+  <script type="module">
+    document.getElementById('rf').addEventListener('vg-toggle-change', (e) => {
+      e.preventDefault();
+      document.getElementById('rf-why').textContent = 'Notifications are blocked in the browser settings, so this stays off.';
+    });
+  </script>
+</vg-example>

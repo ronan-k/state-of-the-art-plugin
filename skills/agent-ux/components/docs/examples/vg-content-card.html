@@ -1,0 +1,15 @@
+<vg-example id="overview" title="Two recipes" note="The card is the link and rises under the pointer. The heart is its own button, and swells when it fills. Without a picture, the brand's surface and a letter." width="560" card>
+  <div class="ex-grid-2" style="grid-template-columns: 1fr 1fr">
+    <vg-content-card id="cc-a" heading="Leek tart" tag="Main course" details='["40 min","4 people"]' href="#leek-tart" likeable liked></vg-content-card>
+    <vg-content-card heading="Rice pudding" details='["1 h 10","6 people"]' href="#rice-pudding" likeable></vg-content-card>
+  </div>
+  <script type="module">
+    // A drawn stand-in for a photo: a tart on a table.
+    document.getElementById('cc-a').image = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#5f7466"/><path d="M0 210h400v90H0z" fill="#4c5f53"/><ellipse cx="205" cy="182" rx="150" ry="86" fill="#2f3b34" opacity=".35"/><ellipse cx="200" cy="166" rx="150" ry="86" fill="#c98b45"/><ellipse cx="200" cy="160" rx="132" ry="73" fill="#f0d58c"/><g fill="none" stroke-width="9"><ellipse cx="150" cy="140" rx="19" ry="11" stroke="#8fae5d"/><ellipse cx="205" cy="124" rx="19" ry="11" stroke="#a9c274"/><ellipse cx="258" cy="142" rx="19" ry="11" stroke="#7f9f4e"/><ellipse cx="172" cy="176" rx="19" ry="11" stroke="#a9c274"/><ellipse cx="232" cy="182" rx="19" ry="11" stroke="#8fae5d"/><ellipse cx="284" cy="172" rx="17" ry="10" stroke="#a9c274"/><ellipse cx="118" cy="166" rx="16" ry="10" stroke="#7f9f4e"/><ellipse cx="198" cy="152" rx="15" ry="9" stroke="#7f9f4e"/></g></svg>')}`;
+    document.addEventListener('vg-card-open', (e) => e.preventDefault());
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Alone, with a long name" note="No link, no heart: a card to look at. Anything can go under the facts." width="280">
+  <vg-content-card heading="Slow-cooked shoulder of lamb with preserved lemon and the last of the olives" details='["4 h 30","8 people","Better the next day"]'></vg-content-card>
+</vg-example>

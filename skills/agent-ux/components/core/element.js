@@ -205,6 +205,8 @@ export const baseStyles = css`
     transition: background var(--vg-dur-1) var(--vg-ease-out), border-color var(--vg-dur-1) var(--vg-ease-out),
       transform var(--vg-dur-1) var(--vg-press-ease, var(--vg-ease-out)), box-shadow var(--vg-dur-1) var(--vg-press-ease, var(--vg-ease-out));
   }
+  .btn:not(.btn-icon)::before { content: var(--vg-btn-before, none); }
+  .btn:not(.btn-icon)::after { content: var(--vg-btn-after, none); }
   .btn:hover { background: var(--vg-surface-2); }
   .btn:active {
     transform: translate(var(--vg-press-x, 0px), var(--vg-press-y, 0px)) scale(var(--vg-press-scale, 0.97));

@@ -258,6 +258,7 @@
   ]
  },
  "usedBy": [
+  "vg-notice",
   "vg-async"
  ],
  "usedIn": [],

@@ -232,7 +232,9 @@
    "onRetry"
   ]
  },
- "usedBy": [],
+ "usedBy": [
+  "vg-mic-button"
+ ],
  "usedIn": [],
  "prev": "vg-status",
  "next": "vg-waveform"

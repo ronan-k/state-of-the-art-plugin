@@ -2,7 +2,7 @@
    Helper classes (ex-*) are the only layout vocabulary examples may use; values are kit tokens. */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; }
-body.vg-page { min-height: 0; background: var(--vg-bg); }
+body.vg-page { min-height: 0; background: var(--vg-page-image, none), var(--vg-bg); background-attachment: fixed; }
 .fr-stage { padding: var(--vg-s-7); margin: 0 auto; }
 .fr-stage[data-stage="flush"] { padding: 0; }
 .fr-stage[data-stage="center"] { display: grid; place-items: center; min-height: 100vh; }

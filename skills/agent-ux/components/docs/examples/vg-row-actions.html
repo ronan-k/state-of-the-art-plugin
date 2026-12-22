@@ -1,0 +1,28 @@
+<vg-example id="overview" title="Rows that really move" note="Press an arrow: the row passes over its neighbour and the focus stays on the arrow, so you can press again." card>
+  <div class="ex-medium" id="ra">
+    <ol style="list-style: none; margin: 0; padding: 0">
+      <li style="display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); padding-inline-start: var(--vg-s-5); margin-bottom: var(--vg-s-2); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface)"><span>Toast the almonds</span><vg-row-actions label="Toast the almonds"></vg-row-actions></li>
+      <li style="display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); padding-inline-start: var(--vg-s-5); margin-bottom: var(--vg-s-2); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface)"><span>Melt the chocolate</span><vg-row-actions label="Melt the chocolate"></vg-row-actions></li>
+      <li style="display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); padding-inline-start: var(--vg-s-5); margin-bottom: var(--vg-s-2); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface)"><span>Whip the cream</span><vg-row-actions label="Whip the cream"></vg-row-actions></li>
+      <li style="display: flex; align-items: center; justify-content: space-between; gap: var(--vg-s-4); padding-inline-start: var(--vg-s-5); margin-bottom: var(--vg-s-2); border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface)"><span>Line the tin</span><vg-row-actions label="Line the tin"></vg-row-actions></li>
+    </ol>
+  </div>
+  <div class="ex-bar" data-nocode><button type="button" id="ra-back" disabled>Put it back</button><p class="ex-ev" id="ra-ev">Move or remove a row to see the event.</p></div>
+  <script type="module">
+    const back = document.getElementById('ra-back');
+    let restore;
+    document.getElementById('ra').addEventListener('vg-row-remove', (e) => { restore = e.detail.restore; back.disabled = false; });
+    back.addEventListener('click', () => { restore(); back.disabled = true; });
+  </script>
+  <script type="module" data-nocode>
+    document.getElementById('ra').addEventListener('vg-row-move', (e) => { document.getElementById('ra-ev').textContent = `vg-row-move ${JSON.stringify(e.detail)}`; });
+    document.getElementById('ra').addEventListener('vg-row-remove', (e) => { document.getElementById('ra-ev').textContent = `vg-row-remove ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="fixed" title="Remove only" note="When the order means nothing, there are no arrows.">
+  <ul style="list-style: none; margin: 0; padding: 0; max-width: 420px">
+    <li style="display: flex; align-items: center; justify-content: space-between"><span>camille@example.com</span><vg-row-actions fixed label="camille@example.com"></vg-row-actions></li>
+    <li style="display: flex; align-items: center; justify-content: space-between"><span>hugo@example.com</span><vg-row-actions fixed label="hugo@example.com"></vg-row-actions></li>
+  </ul>
+</vg-example>

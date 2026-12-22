@@ -154,8 +154,10 @@
    "onLevel"
   ]
  },
- "usedBy": [],
+ "usedBy": [
+  "vg-level-meter"
+ ],
  "usedIn": [],
  "prev": "vg-voice-bar",
- "next": "vg-async"
+ "next": "vg-button"
 }

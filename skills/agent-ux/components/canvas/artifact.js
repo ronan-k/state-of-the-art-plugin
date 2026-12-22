@@ -64,7 +64,7 @@ export class VgArtifact extends VgElement {
     :host([expanded]) { position: fixed; inset: 0; z-index: 1000; background: var(--vg-bg); padding: var(--vg-s-5); }
     .frame {
       display: flex; flex-direction: column; min-height: 0; height: 100%;
-      border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); overflow: hidden;
+      background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); overflow: hidden;
     }
     :host([expanded]) .frame { max-width: 1120px; margin: 0 auto; box-shadow: var(--vg-shadow-pop); }
     .head {

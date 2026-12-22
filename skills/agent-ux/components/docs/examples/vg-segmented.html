@@ -1,0 +1,24 @@
+<vg-example id="overview" title="One of three" note="The marker glides and each letter changes colour exactly where its edge passes. Click another choice on the way: it turns round." card>
+  <vg-segmented id="sg" label="Period" value="week"></vg-segmented>
+  <script type="module">
+    document.getElementById('sg').options = [{ id: 'day', label: 'Day' }, { id: 'week', label: 'Week' }, { id: 'month', label: 'Month' }];
+  </script>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="sg-ev">Choose a period to see the event.</p></div>
+  <script type="module" data-nocode>
+    document.getElementById('sg').addEventListener('vg-segmented-change', (e) => { document.getElementById('sg-ev').textContent = `vg-segmented-change ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="line" title="Underlined" note="The quiet version, for a sort above a list.">
+  <vg-segmented id="so" look="line" label="Sort by"></vg-segmented>
+  <script type="module">
+    document.getElementById('so').options = [{ id: 'new', label: 'Newest' }, { id: 'price', label: 'Price' }, { id: 'near', label: 'Nearest' }];
+  </script>
+</vg-example>
+
+<vg-example id="icons" title="With icons, one closed" note="An unavailable choice stays readable; the arrow keys step over it.">
+  <vg-segmented id="vw" label="View" value="list"></vg-segmented>
+  <script type="module">
+    document.getElementById('vw').options = [{ id: 'list', label: 'List', icon: 'layers' }, { id: 'cal', label: 'Calendar', icon: 'calendar' }, { id: 'map', label: 'Map', icon: 'globe', disabled: true }];
+  </script>
+</vg-example>

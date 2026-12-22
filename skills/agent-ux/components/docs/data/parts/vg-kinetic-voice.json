@@ -84,7 +84,8 @@
     "fern",
     "overprint",
     "wobble",
-    "atlas"
+    "atlas",
+    "lapcount"
    ]
   },
   {
@@ -109,7 +110,10 @@
   "blocks": []
  },
  "files": [
+  "kinetic/_layer.js",
   "kinetic/_path.js",
+  "kinetic/_playhead.js",
+  "kinetic/_tracks.js",
   "kinetic/cases.js",
   "kinetic/choreo.js",
   "kinetic/moods.js",
@@ -136,5 +140,5 @@
   }
  ],
  "prev": "vg-kinetic-scene",
- "next": "vg-attachment"
+ "next": "vg-act-layer"
 }

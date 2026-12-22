@@ -30,7 +30,7 @@ export class VgCodeBlock extends VgElement {
 
   static styles = css`
     :host { display: block; container-type: inline-size; }
-    .cb { border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); overflow: hidden; }
+    .cb { background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); overflow: hidden; }
     header {
       display: flex; align-items: center; gap: var(--vg-s-2);
       min-height: var(--vg-control-h); padding: 0 var(--vg-s-2) 0 var(--vg-s-5);

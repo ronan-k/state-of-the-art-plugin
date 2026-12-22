@@ -1,0 +1,188 @@
+{
+ "tag": "vg-stepper",
+ "name": "Stepper",
+ "d": "How many: minus, a number that rolls, plus",
+ "lib": "controls",
+ "code": "CO·15",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "How many",
+   "note": "Digits roll up when it grows, down when it shrinks. Hold a disc to keep counting; at the end the number leans on the wall.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-stepper id=\"st\" label=\"Guests\" unit=\"guests\" unit-one=\"guest\" value=\"9\" min=\"1\" max=\"12\"></vg-stepper>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"st-ev\">Press plus to see the event.</p></div>\n<script type=\"module\" data-nocode>\n  document.getElementById('st').addEventListener('vg-stepper-change', (e) => { document.getElementById('st-ev').textContent = `vg-stepper-change ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-stepper id=\"st\" label=\"Guests\" unit=\"guests\" unit-one=\"guest\" value=\"9\" min=\"1\" max=\"12\"></vg-stepper>",
+   "react": ""
+  },
+  {
+   "id": "steps",
+   "title": "By half",
+   "note": "Any step: it always lands on the same marks.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-stepper label=\"Flour\" unit=\"cups\" unit-one=\"cup\" value=\"1.5\" min=\"0\" max=\"6\" step=\"0.5\"></vg-stepper>",
+   "code": "<vg-stepper label=\"Flour\" unit=\"cups\" unit-one=\"cup\" value=\"1.5\" min=\"0\" max=\"6\" step=\"0.5\"></vg-stepper>",
+   "react": ""
+  },
+  {
+   "id": "form",
+   "title": "In a form",
+   "note": "It submits under its name and goes back to its first value on reset.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<form id=\"fo\" class=\"ex-row-center\"><vg-stepper name=\"nights\" label=\"Nights\" value=\"2\" min=\"1\" max=\"14\"></vg-stepper><vg-button type=\"submit\" variant=\"primary\">Look for rooms</vg-button><vg-button type=\"reset\">Start again</vg-button></form>\n<div class=\"ex-bar\"><p class=\"ex-ev\" id=\"fo-ev\">Nothing sent yet.</p></div>\n<script type=\"module\">\n  const fo = document.getElementById('fo');\n  fo.addEventListener('submit', (e) => {\n    e.preventDefault();\n    document.getElementById('fo-ev').textContent = `Sent: ${new URLSearchParams(new FormData(fo))}`;\n  });\n</script>",
+   "code": "<form id=\"fo\" class=\"ex-row-center\"><vg-stepper name=\"nights\" label=\"Nights\" value=\"2\" min=\"1\" max=\"14\"></vg-stepper><vg-button type=\"submit\" variant=\"primary\">Look for rooms</vg-button><vg-button type=\"reset\">Start again</vg-button></form>\n<div class=\"ex-bar\"><p class=\"ex-ev\" id=\"fo-ev\">Nothing sent yet.</p></div>\n<script type=\"module\">\n  const fo = document.getElementById('fo');\n  fo.addEventListener('submit', (e) => {\n    e.preventDefault();\n    document.getElementById('fo-ev').textContent = `Sent: ${new URLSearchParams(new FormData(fo))}`;\n  });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "quantity counter number plus minus increment guests spinbutton",
+ "registry": "agent-ux-stepper",
+ "file": "controls/stepper.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "Number",
+   "default": "1",
+   "reflect": true,
+   "doc": "The number"
+  },
+  {
+   "name": "min",
+   "attr": "min",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "Smallest value"
+  },
+  {
+   "name": "max",
+   "attr": "max",
+   "type": "Number",
+   "default": "99",
+   "reflect": false,
+   "doc": "Largest value"
+  },
+  {
+   "name": "step",
+   "attr": "step",
+   "type": "Number",
+   "default": "1",
+   "reflect": false,
+   "doc": "How much one press adds"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is counted: \"Guests\". Shown before the discs and used as the spoken name."
+  },
+  {
+   "name": "unit",
+   "attr": "unit",
+   "type": "String",
+   "reflect": false,
+   "doc": "Word after the number, plural: \"guests\""
+  },
+  {
+   "name": "unitOne",
+   "attr": "unit-one",
+   "type": "String",
+   "reflect": false,
+   "doc": "The same word for exactly one: \"guest\""
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "String",
+   "default": "'md'",
+   "reflect": true,
+   "doc": "sm | md | lg",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Not available now"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-stepper-change",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>value</code>, <code>min</code>, <code>max</code>, <code>step</code></td><td>Number</td><td>1, 0, 99, 1</td><td>Values stay on the grid counted from <code>min</code></td></tr><tr><td><code>label</code></td><td>String</td><td></td><td>&quot;Guests&quot;</td></tr><tr><td><code>unit</code>, <code>unit-one</code></td><td>String</td><td></td><td>Word under the number, plural and for exactly one</td></tr><tr><td><code>size</code>, <code>disabled</code></td><td></td><td></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-stepper-change</code></td><td><code>{ value, previous }</code></td><td>Cancelable. Fires at each step while a disc is held.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: arrows add and take away, Home and End jump to the limits. The new value is announced, once at the end of a long press.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_icons.js",
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/stepper.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "motion/_number.js",
+  "motion/_util.js",
+  "motion/number.js",
+  "motion/spring.js"
+ ],
+ "install": {
+  "item": "agent-ux-stepper",
+  "url": "https://agent-ux.example/registry/r/agent-ux-stepper.json",
+  "wrapper": "registry/react/stepper.tsx",
+  "target": "components/agent-ux/stepper.tsx",
+  "component": "VgStepper",
+  "handlers": [
+   "onChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-segmented",
+ "next": "vg-tab-bar"
+}

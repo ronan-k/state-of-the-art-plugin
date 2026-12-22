@@ -78,7 +78,7 @@ export class VgDataTable extends VgElement {
 
   static styles = css`
     :host { display: block; container-type: inline-size; min-width: 0; }
-    .wrap { position: relative; border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); overflow: hidden; }
+    .wrap { position: relative; background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); overflow: hidden; }
     .bar {
       display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-2) var(--vg-s-5); min-height: 36px;
       padding: var(--vg-s-2) var(--vg-s-5); border-bottom: var(--vg-border); font-size: var(--vg-text-xs); color: var(--vg-fg-2);

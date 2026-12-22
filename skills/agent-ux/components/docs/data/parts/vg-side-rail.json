@@ -1,0 +1,129 @@
+{
+ "tag": "vg-side-rail",
+ "name": "Side rail",
+ "d": "The sections of a product, folding away to their icons",
+ "lib": "layers",
+ "code": "LA·12",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Sections that fold away",
+   "note": "The mark travels to the section you choose. Folded, only the icons stay, and a dot says something is waiting.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-row\">\n  <vg-side-rail id=\"sr\" current=\"orders\"></vg-side-rail>\n  <p class=\"ex-ev\" id=\"sr-ev\" data-nocode>Choose a section.</p>\n</div>\n<script type=\"module\">\n  const rail = document.getElementById('sr');\n  rail.items = [\n    { id: 'home', label: 'Tonight', icon: 'home' },\n    { id: 'orders', label: 'Orders', icon: 'bag', count: 12 },\n    { id: 'refunds', label: 'Refunds', icon: 'coin', count: 2 },\n    { id: 'menu', label: 'Snack list', icon: 'book' },\n    { id: 'prefs', label: 'Preferences', icon: 'sliders', group: 'me' },\n  ];\n  rail.addEventListener('vg-navigate', (e) => { /* show that section; preventDefault() keeps the current one */ });\n</script>\n<script type=\"module\" data-nocode>\n  document.getElementById('sr').addEventListener('vg-navigate', (e) => { document.getElementById('sr-ev').textContent = `vg-navigate ${e.detail.id}`; });\n</script>",
+   "code": "<div class=\"ex-row\">\n  <vg-side-rail id=\"sr\" current=\"orders\"></vg-side-rail>\n\n</div>\n<script type=\"module\">\n  const rail = document.getElementById('sr');\n  rail.items = [\n    { id: 'home', label: 'Tonight', icon: 'home' },\n    { id: 'orders', label: 'Orders', icon: 'bag', count: 12 },\n    { id: 'refunds', label: 'Refunds', icon: 'coin', count: 2 },\n    { id: 'menu', label: 'Snack list', icon: 'book' },\n    { id: 'prefs', label: 'Preferences', icon: 'sliders', group: 'me' },\n  ];\n  rail.addEventListener('vg-navigate', (e) => { /* show that section; preventDefault() keeps the current one */ });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "folded",
+   "title": "Folded",
+   "note": "Each icon keeps its name for screen readers, and shows it under the pointer.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-side-rail id=\"sf\" current=\"servers\" collapsed></vg-side-rail>\n<script type=\"module\">\n  document.getElementById('sf').items = [\n    { id: 'servers', label: 'Servers', icon: 'database' }, { id: 'logs', label: 'Logs', icon: 'terminal', count: 4 },\n    { id: 'network', label: 'Network', icon: 'globe' }, { id: 'keys', label: 'Access keys', icon: 'lock' },\n  ];\n</script>",
+   "code": "<vg-side-rail id=\"sf\" current=\"servers\" collapsed></vg-side-rail>\n<script type=\"module\">\n  document.getElementById('sf').items = [\n    { id: 'servers', label: 'Servers', icon: 'database' }, { id: 'logs', label: 'Logs', icon: 'terminal', count: 4 },\n    { id: 'network', label: 'Network', icon: 'globe' }, { id: 'keys', label: 'Access keys', icon: 'lock' },\n  ];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "sidebar navigation nav menu collapse rail sections",
+ "registry": "agent-ux-side-rail",
+ "file": "layers/side-rail.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "items",
+   "attr": "items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Sections: [{ id, label, icon, href, count, group }]"
+  },
+  {
+   "name": "current",
+   "attr": "current",
+   "type": "String",
+   "reflect": true,
+   "doc": "id of the section one is in"
+  },
+  {
+   "name": "collapsed",
+   "attr": "collapsed",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Folded to its icons"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Sections'",
+   "reflect": false,
+   "doc": "Accessible name"
+  },
+  {
+   "name": "fixed",
+   "attr": "fixed",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Leave out the fold button (inside a drawer)"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-navigate",
+   "cancelable": true
+  },
+  {
+   "name": "vg-fold",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p><code>items</code> <code>[{ id, label, icon, href, count, group }]</code>, <code>current</code>, <code>collapsed</code>, <code>fixed</code> (no fold button, for a drawer), <code>label</code>. CSS: <code>--vg-rail-w</code> (176px). Events: <code>vg-navigate</code> <code>{ id, item }</code> (cancelable), <code>vg-fold</code> <code>{ collapsed }</code>. Keyboard: links and buttons in Tab order.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "layers/_icons.js",
+  "layers/_logic.js",
+  "layers/_styles.js",
+  "layers/side-rail.js"
+ ],
+ "install": {
+  "item": "agent-ux-side-rail",
+  "url": "https://agent-ux.example/registry/r/agent-ux-side-rail.json",
+  "wrapper": "registry/react/side-rail.tsx",
+  "target": "components/agent-ux/side-rail.tsx",
+  "component": "VgSideRail",
+  "handlers": [
+   "onNavigate",
+   "onFold"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-popover",
+ "next": "vg-timer"
+}

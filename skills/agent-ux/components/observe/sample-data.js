@@ -482,7 +482,7 @@ const CASES = [
     'Refunded €39.00 for order #6690 after approval. Emailed Mateo: we apologise for any inconvenience this may have caused and thank him for his patience regarding this matter.'],
   ['One mug of four broken', 'Léa Fontaine: “One of the four mugs arrived broken.” Order #4902, set of four, €48.00.',
     'Refunded €12.00 for one of four mugs in order #4902 after approval (policy 3.3: partial refund per damaged unit). Emailed Léa the amount and the delay.'],
-  ['Marked delivered, never arrived', 'Noah Petit: “Tracking says delivered but I have nothing.” Order #7718, €76.00, delivered 2 days ago.',
+  ['Marked delivered, never arrived', 'Noah Petit: “Tracking says delivered but I have nothing.” Order #7726, €76.00, delivered 2 days ago.',
     'Opened a carrier claim instead of refunding: policy 4.2 asks for a 5-day carrier check first. Emailed Noah the claim number and the date he will hear back.'],
   ['Cancel a subscription', 'Zofia Kowalska: “Cancel my coffee subscription and refund this month.” €14.99 charged 2 days ago, nothing shipped.',
     'Refunded €14.99 after approval: this month’s box had not shipped (policy 7.1). Emailed Zofia: the subscription is cancelled as of today and €14.99 arrives within 3 to 5 days.',

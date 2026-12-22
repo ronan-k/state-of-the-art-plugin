@@ -11,8 +11,15 @@ import { plural } from './_util.js';
 
 const CSS = `
   :host { display: block; container-type: inline-size; position: relative; }
-  .panel { background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); box-shadow: var(--vg-shadow-raised, none); }
+  .panel { background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-shadow-raised, none); }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--vg-s-2) var(--vg-s-5); padding: var(--vg-s-5) var(--vg-s-6); border-bottom: var(--vg-border); }
+  .panel { --tone: var(--vg-ink); }
+  .panel > .head:first-child {
+    --vg-fg: var(--vg-head-fg-1); --vg-fg-2: var(--vg-head-fg-2); --vg-fg-3: var(--vg-head-fg-3); --vg-surface: var(--vg-head-surface); --vg-surface-2: var(--vg-head-surface-2); --vg-ink: var(--vg-head-ink);
+    color: var(--vg-head-fg-1);
+    background: var(--vg-head-image, none), color-mix(in srgb, var(--tone) var(--vg-head-tint, 0%), var(--vg-head-bg, transparent));
+    border-bottom: var(--vg-head-rule, var(--vg-border)); border-radius: calc(var(--vg-frame-radius, var(--vg-radius)) - 1px) calc(var(--vg-frame-radius, var(--vg-radius)) - 1px) 0 0;
+  }
   .title { font: 600 var(--vg-text-lg) / var(--vg-leading-tight) var(--vg-font-display); }
   .sub { font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
   .lead { font-size: var(--vg-text-sm); color: var(--vg-fg-2); max-width: 78ch; }

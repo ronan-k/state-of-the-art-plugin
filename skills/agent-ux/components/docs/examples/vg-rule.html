@@ -1,0 +1,36 @@
+<vg-example id="overview" title="Lines and bars" note="Plain between two things, thick above a total, dotted before what comes next, a bar beside a remark." width="480" card>
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-rule kind="thick" label="Total, 84,00 €"></vg-rule>
+      <vg-rule label="Delivered"></vg-rule>
+      <vg-rule kind="dotted" label="Next step"></vg-rule>
+      <vg-rule kind="bar" tone="warn" label="Contains nuts">The filling is made on the same bench as the praline.</vg-rule>
+      <vg-rule kind="bar" tone="ok" label="Refund sent">It reaches your card in 3 to 5 days.</vg-rule>
+    </div>
+  </div>
+</vg-example>
+
+<vg-example id="tones" title="Four remarks" note="Each tone has its icon and its words: the colour only confirms them." width="480">
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-rule kind="bar" tone="alert" label="Recalled">Do not eat batch 48213. Bring it back for a refund.</vg-rule>
+      <vg-rule kind="bar" tone="warn">The oven has to be hot before the dough goes in.</vg-rule>
+      <vg-rule kind="bar" tone="info">Leeks keep a week, unwashed.</vg-rule>
+      <vg-rule kind="bar" tone="ok">Saved on every device.</vg-rule>
+    </div>
+  </div>
+</vg-example>
+
+<vg-example id="drawn" title="Drawn" note="The line is traced from its start." width="480">
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-rule id="rl-a" intro></vg-rule>
+      <vg-rule id="rl-b" kind="thick" label="What it comes to" intro></vg-rule>
+      <vg-rule id="rl-c" kind="dotted" intro></vg-rule>
+    </div>
+  </div>
+  <div class="ex-bar" data-nocode><button type="button" id="rl-go">Draw them again</button></div>
+  <script type="module">
+    document.getElementById('rl-go').addEventListener('click', () => { for (const id of ['rl-a', 'rl-b', 'rl-c']) document.getElementById(id).play(); });
+  </script>
+</vg-example>

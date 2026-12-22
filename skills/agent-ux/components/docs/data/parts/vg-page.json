@@ -1,0 +1,174 @@
+{
+ "tag": "vg-page",
+ "name": "Page arrival",
+ "d": "How a page comes in and leaves: band, title, then its blocks one after the other",
+ "lib": "layers",
+ "code": "LA·10",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A page arrives",
+   "note": "The band is drawn, the title takes its place, the blocks follow; from the fifth on they come together. Leaving takes 120 ms.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-page id=\"pg\" eyebrow=\"Thursday 3 December\" heading=\"Tonight, mushroom risotto\" accent=\"mushroom risotto\" lead=\"Thirty-five minutes, two pans, and you have everything but the parmesan.\">\n  <button slot=\"actions\" type=\"button\" class=\"ex-btn\">Start cooking</button>\n  <a slot=\"actions\" class=\"ex-btn\" href=\"#other\">Something else</a>\n  <vg-notice heading=\"One thing to buy\" message=\"Parmesan, about 60 g.\"></vg-notice>\n  <vg-verdict label=\"This week’s groceries\" figure=\"62 €\" tone=\"good\" verdict=\"Within your budget\" note=\"8 € less than last week\"></vg-verdict>\n</vg-page>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"pg-again\">Arrive again</button>\n  <button type=\"button\" id=\"pg-go\">Leave, then come back</button>\n</div>\n<script type=\"module\" data-nocode>\n  const page = document.getElementById('pg');\n  document.getElementById('pg-again').addEventListener('click', () => page.arrive());\n  document.getElementById('pg-go').addEventListener('click', async () => { await page.depart(); page.arrive(); });\n</script>",
+   "code": "<vg-page id=\"pg\" eyebrow=\"Thursday 3 December\" heading=\"Tonight, mushroom risotto\" accent=\"mushroom risotto\" lead=\"Thirty-five minutes, two pans, and you have everything but the parmesan.\">\n  <button slot=\"actions\" type=\"button\" class=\"ex-btn\">Start cooking</button>\n  <a slot=\"actions\" class=\"ex-btn\" href=\"#other\">Something else</a>\n  <vg-notice heading=\"One thing to buy\" message=\"Parmesan, about 60 g.\"></vg-notice>\n  <vg-verdict label=\"This week’s groceries\" figure=\"62 €\" tone=\"good\" verdict=\"Within your budget\" note=\"8 € less than last week\"></vg-verdict>\n</vg-page>",
+   "react": ""
+  },
+  {
+   "id": "between",
+   "title": "From one page to the next",
+   "note": "Wait for depart(), change the content, then arrive(). Press quickly: an arrival cut short leaves from where it was.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row\"><button type=\"button\" class=\"ex-btn\" data-go=\"0\">Today</button><button type=\"button\" class=\"ex-btn\" data-go=\"1\">Results</button><button type=\"button\" class=\"ex-btn\" data-go=\"2\">Runners</button></div>\n<vg-page id=\"bt\" heading=\"Today\"><p>Two races on the road, one in the hills.</p><p>The first gun goes at 09:00.</p><p>All mats answer.</p></vg-page>\n<script type=\"module\">\n  const page = document.getElementById('bt');\n  const pages = [\n    ['Today', ['Two races on the road, one in the hills.', 'The first gun goes at 09:00.', 'All mats answer.']],\n    ['Results', ['Annecy: 1 204 finishers.', 'Three laps were found on the recording.', 'Published at 12:31.']],\n    ['Runners', ['Inès Martin, bib 418.', 'Théo Lambert, bib 77.', 'Ana Ruiz, bib 1022.']],\n  ];\n  let turn = 0;\n  document.addEventListener('click', async (e) => {\n    const i = e.target.dataset?.go;\n    if (i === undefined) return;\n    const mine = ++turn;\n    await page.depart();\n    if (mine !== turn) return; // another button was pressed meanwhile\n    page.heading = pages[i][0];\n    page.replaceChildren(...pages[i][1].map((t) => Object.assign(document.createElement('p'), { textContent: t })));\n    page.arrive();\n  });\n</script>",
+   "code": "<div class=\"ex-row\"><button type=\"button\" class=\"ex-btn\" data-go=\"0\">Today</button><button type=\"button\" class=\"ex-btn\" data-go=\"1\">Results</button><button type=\"button\" class=\"ex-btn\" data-go=\"2\">Runners</button></div>\n<vg-page id=\"bt\" heading=\"Today\"><p>Two races on the road, one in the hills.</p><p>The first gun goes at 09:00.</p><p>All mats answer.</p></vg-page>\n<script type=\"module\">\n  const page = document.getElementById('bt');\n  const pages = [\n    ['Today', ['Two races on the road, one in the hills.', 'The first gun goes at 09:00.', 'All mats answer.']],\n    ['Results', ['Annecy: 1 204 finishers.', 'Three laps were found on the recording.', 'Published at 12:31.']],\n    ['Runners', ['Inès Martin, bib 418.', 'Théo Lambert, bib 77.', 'Ana Ruiz, bib 1022.']],\n  ];\n  let turn = 0;\n  document.addEventListener('click', async (e) => {\n    const i = e.target.dataset?.go;\n    if (i === undefined) return;\n    const mine = ++turn;\n    await page.depart();\n    if (mine !== turn) return; // another button was pressed meanwhile\n    page.heading = pages[i][0];\n    page.replaceChildren(...pages[i][1].map((t) => Object.assign(document.createElement('p'), { textContent: t })));\n    page.arrive();\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "many",
+   "title": "Seven days in a row",
+   "note": "A long page: the first five blocks follow each other, the others come with the fifth.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-page id=\"mny\" eyebrow=\"Week 49\" heading=\"Your week\"></vg-page>\n<script type=\"module\">\n  const days = [['Monday', 'Leek and potato soup'], ['Tuesday', 'Nothing planned'], ['Wednesday', 'Lentil salad, poached egg'], ['Thursday', 'Mushroom risotto'], ['Friday', 'Dinner at Noé’s'], ['Saturday', 'Roast chicken'], ['Sunday', 'Leftovers, on purpose']];\n  document.getElementById('mny').append(...days.map(([day, meal]) => {\n    const el = document.createElement('vg-notice');\n    el.heading = day;\n    el.message = meal;\n    return el;\n  }));\n  document.getElementById('mny').arrive();\n</script>",
+   "code": "<vg-page id=\"mny\" eyebrow=\"Week 49\" heading=\"Your week\"></vg-page>\n<script type=\"module\">\n  const days = [['Monday', 'Leek and potato soup'], ['Tuesday', 'Nothing planned'], ['Wednesday', 'Lentil salad, poached egg'], ['Thursday', 'Mushroom risotto'], ['Friday', 'Dinner at Noé’s'], ['Saturday', 'Roast chicken'], ['Sunday', 'Leftovers, on purpose']];\n  document.getElementById('mny').append(...days.map(([day, meal]) => {\n    const el = document.createElement('vg-notice');\n    el.heading = day;\n    el.message = meal;\n    return el;\n  }));\n  document.getElementById('mny').arrive();\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "page transition arrival enter leave cascade stagger title hero header navigation",
+ "registry": "agent-ux-page",
+ "file": "layers/page.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "Title of the page"
+  },
+  {
+   "name": "accent",
+   "attr": "accent",
+   "type": "String",
+   "reflect": false,
+   "doc": "Words of the title to bring forward: they take the accent and rise a moment later"
+  },
+  {
+   "name": "eyebrow",
+   "attr": "eyebrow",
+   "type": "String",
+   "reflect": false,
+   "doc": "Small line above the title: a date, a section"
+  },
+  {
+   "name": "lead",
+   "attr": "lead",
+   "type": "String",
+   "reflect": false,
+   "doc": "One or two sentences under it"
+  },
+  {
+   "name": "noBand",
+   "attr": "no-band",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Leave out the band across the top"
+  },
+  {
+   "name": "still",
+   "attr": "still",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Do not play the arrival when the page is shown; call arrive() yourself"
+  },
+  {
+   "name": "level",
+   "attr": "level",
+   "type": "Number",
+   "default": "1",
+   "reflect": false,
+   "doc": "Heading level of the title"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-arrived",
+   "cancelable": false
+  },
+  {
+   "name": "vg-departed",
+   "cancelable": false
+  }
+ ],
+ "slots": [
+  {
+   "name": "back"
+  },
+  {
+   "name": "actions"
+  },
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>heading</code>, <code>accent</code> (words of the heading), <code>eyebrow</code>, <code>lead</code>, <code>level</code>, <code>no-band</code>, <code>still</code>. Slots: <code>back</code>, <code>actions</code>, default (the blocks). Methods: <code>arrive()</code>, <code>depart()</code>, both promises. Events: <code>vg-arrived</code>, <code>vg-departed</code>. The delay between blocks is <code>--vg-stagger-step</code>, capped at the fifth block rather than by <code>--vg-stagger-max</code>: a page has more to show than a list.</p>"
+   },
+   {
+    "kind": "code",
+    "html": "<pre><code>await page.depart();\nshowNextPage();\npage.arrive();</code></pre>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "layers/_logic.js",
+  "layers/_styles.js",
+  "layers/page.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-page",
+  "url": "https://agent-ux.example/registry/r/agent-ux-page.json",
+  "wrapper": "registry/react/page.tsx",
+  "target": "components/agent-ux/page.tsx",
+  "component": "VgPage",
+  "handlers": [
+   "onArrived",
+   "onDeparted"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Operator desk demo",
+   "file": "demo/index.html"
+  }
+ ],
+ "prev": "vg-notice",
+ "next": "vg-popover"
+}

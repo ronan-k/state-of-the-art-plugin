@@ -172,7 +172,7 @@ test('the palette lists parts, then blocks, then pages, and every address exists
   assert.equal(names('').Parts.length, Object.keys(index.parts).length);
   assert.equal(names('').Blocks.length, index.blocks.length);
   assert.equal(names('voice').Blocks[0], 'Voice mode');
-  for (const q of ['brand', 'brands', 'theme', 'themes']) for (const page of ['Brand builder', 'The eight brands']) assert.ok(names(q).Pages.includes(page), `“${q}” does not find ${page}`);
+  for (const q of ['brand', 'brands', 'theme', 'themes']) for (const page of ['Brand builder', 'The nine brands']) assert.ok(names(q).Pages.includes(page), `“${q}” does not find ${page}`);
   for (const q of ['make', 'colour', 'color', 'own', 'builder']) assert.ok(names(q).Pages.includes('Brand builder'), `“${q}” does not find the brand builder`);
   assert.equal(names('changelog').Pages[0], 'What changed');
   assert.deepEqual(findAll(index, 'zzzz'), []);
@@ -294,7 +294,7 @@ test('choices reads the values a comment lists', () => {
   assert.equal(choices('A sentence, no list'), null);
 });
 
-test('the eight brands: where the picker sits under the screen, it follows it in the page too', () => {
+test('the nine brands: where the picker sits under the screen, it follows it in the page too', () => {
   const css = readFileSync(join(ROOT, 'docs/themes.css'), 'utf8');
   const js = readFileSync(join(ROOT, 'docs/themes.js'), 'utf8');
   const narrow = css.match(/@media \(max-width: (\d+)px\) \{\n(?:  .*\n)*?  \.th-show \.th-stage \{ order: -1;/)?.[1];

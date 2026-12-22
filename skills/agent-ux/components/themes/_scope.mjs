@@ -55,7 +55,7 @@ for (const b of brands) {
 }
 parts.push(`[data-vg-brand] {
   color: var(--vg-fg);
-  background: var(--vg-bg);
+  background: var(--vg-page-image, none), var(--vg-bg);
   font: var(--vg-text-md) / var(--vg-leading) var(--vg-font-sans);
 }
 [data-vg-brand][data-vg-theme="dark"] { color-scheme: dark; }

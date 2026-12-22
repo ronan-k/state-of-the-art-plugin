@@ -1,0 +1,140 @@
+{
+ "tag": "vg-chevron-steps",
+ "name": "Chevron steps",
+ "d": "Where a thing stands: done, now, to come",
+ "lib": "data",
+ "code": "DA·02",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Where it stands",
+   "note": "Move on: the colour leaves one chevron by its point and enters the next. On a phone only the step it is at keeps its words.",
+   "stage": "pad",
+   "width": 640,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-chevron-steps id=\"cs\" label=\"Your bag\" current=\"stitch\" pickable></vg-chevron-steps>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"cs-back\">Back</button>\n  <button type=\"button\" id=\"cs-next\">Move on</button>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('cs');\n  el.steps = [{ id: 'cut', label: 'Cut' }, { id: 'stitch', label: 'Stitched' }, { id: 'wax', label: 'Waxed' }, { id: 'sent', label: 'Sent' }];\n  const ids = [...el.steps.map((s) => s.id), 'done'];\n  const move = (d) => { el.current = ids[Math.min(ids.length - 1, Math.max(0, ids.indexOf(el.current) + d))]; };\n  document.getElementById('cs-back').addEventListener('click', () => move(-1));\n  document.getElementById('cs-next').addEventListener('click', () => move(1));\n</script>",
+   "code": "<vg-chevron-steps id=\"cs\" label=\"Your bag\" current=\"stitch\" pickable></vg-chevron-steps>\n<button type=\"button\" id=\"cs-back\">Back</button>\n<button type=\"button\" id=\"cs-next\">Move on</button>\n<script type=\"module\">\n  const el = document.getElementById('cs');\n  el.steps = [{ id: 'cut', label: 'Cut' }, { id: 'stitch', label: 'Stitched' }, { id: 'wax', label: 'Waxed' }, { id: 'sent', label: 'Sent' }];\n  const ids = [...el.steps.map((s) => s.id), 'done'];\n  const move = (d) => { el.current = ids[Math.min(ids.length - 1, Math.max(0, ids.indexOf(el.current) + d))]; };\n  document.getElementById('cs-back').addEventListener('click', () => move(-1));\n  document.getElementById('cs-next').addEventListener('click', () => move(1));\n</script>",
+   "react": ""
+  },
+  {
+   "id": "phone",
+   "title": "At 320 px, and all done",
+   "note": "The steps behind keep their check, those to come their number.",
+   "stage": "pad",
+   "width": 320,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack-lg\">\n  <vg-chevron-steps label=\"Recipe card\" current=\"1\" steps='[\"Draft\",\"Read by someone else\",\"Published\"]'></vg-chevron-steps>\n  <vg-chevron-steps label=\"Parcel\" current=\"done\" steps='[\"Packed\",\"On its way\",\"Delivered\"]'></vg-chevron-steps>\n</div>",
+   "code": "<div class=\"ex-stack-lg\">\n  <vg-chevron-steps label=\"Recipe card\" current=\"1\" steps='[\"Draft\",\"Read by someone else\",\"Published\"]'></vg-chevron-steps>\n  <vg-chevron-steps label=\"Parcel\" current=\"done\" steps='[\"Packed\",\"On its way\",\"Delivered\"]'></vg-chevron-steps>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 640,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "steps stepper progress path stage pipeline chevron status order tracking",
+ "registry": "agent-ux-chevron-steps",
+ "file": "data/chevron-steps.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What moves along: \"Recipe card\". Empty: \"Progress\", in the language of the page."
+  },
+  {
+   "name": "steps",
+   "attr": "steps",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label }] or plain strings"
+  },
+  {
+   "name": "current",
+   "attr": "current",
+   "type": "String",
+   "default": "'0'",
+   "reflect": false,
+   "doc": "Id or position (from 0) of the step it is at; \"done\" when all are behind"
+  },
+  {
+   "name": "pickable",
+   "attr": "pickable",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Steps already done can be gone back to"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ progress?: string, done?: string, current?: string, todo?: string, allDone?: string, at?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-step-pick",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Where something stands. Under 520 px only the step it is at keeps its words; the others keep a check or a number.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>What moves along: &quot;Recipe card&quot;. Empty: &quot;Progress&quot;, in the language of the page.</td></tr><tr><td><code>steps</code></td><td>array</td><td></td><td>[{ id, label }] or plain strings</td></tr><tr><td><code>current</code></td><td>string</td><td><code>0</code></td><td>Id or position (from 0) of the step it is at; &quot;done&quot; when all are behind</td></tr><tr><td><code>pickable</code></td><td>boolean</td><td></td><td>Steps already done can be gone back to</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ progress?: string, done?: string, current?: string, todo?: string, allDone?: string, at?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-step-pick</code></td><td><code>{ id }</code></td><td>A step already done is chosen (with <code>pickable</code>). Cancelable.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Tab</td><td>Goes through the steps that can be gone back to</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "data/_logic.js",
+  "data/_words.js",
+  "data/chevron-steps.js",
+  "inputs/_logic.js",
+  "inputs/_words.js"
+ ],
+ "install": {
+  "item": "agent-ux-chevron-steps",
+  "url": "https://agent-ux.example/registry/r/agent-ux-chevron-steps.json",
+  "wrapper": "registry/react/chevron-steps.tsx",
+  "target": "components/agent-ux/chevron-steps.tsx",
+  "component": "VgChevronSteps",
+  "handlers": [
+   "onPick"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-check-list",
+ "next": "vg-content-card"
+}

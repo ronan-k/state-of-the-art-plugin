@@ -1,0 +1,23 @@
+<vg-example id="overview" title="Collections" note="A pile, its name, how many are in it. Under the pointer the sheets behind slide out." width="560" card>
+  <div class="ex-grid-2" style="grid-template-columns: 1fr 1fr">
+    <vg-cover id="cv-a" heading="Winter dinners" count="12" unit="recipe" cover-key="winter"></vg-cover>
+    <vg-cover heading="For Jo" count="3" unit="recipe" cover-key="jo"></vg-cover>
+  </div>
+  <script type="module">
+    // Drawn stand-ins for photos: a bowl, a loaf, a pear, a pot.
+    const svg = (bg, body) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice"><rect width="200" height="150" fill="${bg}"/>${body}</svg>`)}`;
+    document.getElementById('cv-a').images = [
+      svg('#6b4a3a', '<ellipse cx="100" cy="82" rx="62" ry="38" fill="#f1e6d2"/><ellipse cx="100" cy="78" rx="50" ry="28" fill="#d9772f"/>'),
+      svg('#c9b48c', '<path d="M40 95c0-34 28-48 60-48s60 14 60 48z" fill="#8d5a2c"/><path d="M75 62l10 22M100 57l8 25M125 62l6 22" stroke="#e8cf9e" stroke-width="5"/>'),
+      svg('#7f8f6a', '<path d="M100 32c14 0 14 24 22 38 10 18 4 48-22 48s-32-30-22-48c8-14 8-38 22-38z" fill="#d8c94f"/><path d="M100 34v-14" stroke="#4d3a22" stroke-width="5"/>'),
+      svg('#37505a', '<path d="M52 62h96v38a16 16 0 01-16 16H68a16 16 0 01-16-16z" fill="#c4552f"/><path d="M46 56h108v9H46z" fill="#e57a4e"/>'),
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="New, and one inside" note="An empty collection is a single sheet, and says so." width="560">
+  <div class="ex-grid-2" style="grid-template-columns: 1fr 1fr">
+    <vg-cover heading="Next summer" count="0" unit="recipe"></vg-cover>
+    <vg-cover heading="Things my grandmother never wrote down" count="1" unit="recipe"></vg-cover>
+  </div>
+</vg-example>

@@ -1,0 +1,146 @@
+{
+ "tag": "vg-more-menu",
+ "name": "More menu",
+ "d": "The … button and the secondary actions behind it",
+ "lib": "controls",
+ "code": "CO·10",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "The rest of the actions",
+   "note": "Arrows, first letters, Escape. The menu opens towards the side that has room and nothing can cut it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-narrow\" style=\"display: flex; align-items: center; justify-content: space-between\"><span>Weekend bag, cognac</span><vg-more-menu id=\"mm\" label=\"More actions for the weekend bag\"></vg-more-menu></div>\n<script type=\"module\">\n  document.getElementById('mm').items = [\n    { id: 'edit', label: 'Change the initials', icon: 'edit' },\n    { id: 'link', label: 'Copy the link', icon: 'link' },\n    { id: 'gift', label: 'Send as a gift', icon: 'gift', soon: true },\n    { separator: true },\n    { id: 'cancel', label: 'Cancel the order…', icon: 'trash', danger: true },\n  ];\n</script>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"mm-ev\">Choose an action to see the event.</p></div>\n<script type=\"module\" data-nocode>\n  document.getElementById('mm').addEventListener('vg-menu-select', (e) => { document.getElementById('mm-ev').textContent = `vg-menu-select ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<div class=\"ex-panel ex-narrow\" style=\"display: flex; align-items: center; justify-content: space-between\"><span>Weekend bag, cognac</span><vg-more-menu id=\"mm\" label=\"More actions for the weekend bag\"></vg-more-menu></div>\n<script type=\"module\">\n  document.getElementById('mm').items = [\n    { id: 'edit', label: 'Change the initials', icon: 'edit' },\n    { id: 'link', label: 'Copy the link', icon: 'link' },\n    { id: 'gift', label: 'Send as a gift', icon: 'gift', soon: true },\n    { separator: true },\n    { id: 'cancel', label: 'Cancel the order…', icon: 'trash', danger: true },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "disc",
+   "title": "In a disc",
+   "note": "The same look as the round icon buttons beside it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\"><vg-icon-button look=\"disc\" icon=\"edit\" label=\"Edit\"></vg-icon-button><vg-more-menu id=\"md\" look=\"disc\" label=\"More for this run\"></vg-more-menu></div>\n<script type=\"module\">\n  document.getElementById('md').items = [{ id: 'export', label: 'Export the results', icon: 'external' }, { id: 'copy', label: 'Duplicate the race', icon: 'copy' }];\n</script>",
+   "code": "<div class=\"ex-row-center\"><vg-icon-button look=\"disc\" icon=\"edit\" label=\"Edit\"></vg-icon-button><vg-more-menu id=\"md\" look=\"disc\" label=\"More for this run\"></vg-more-menu></div>\n<script type=\"module\">\n  document.getElementById('md').items = [{ id: 'export', label: 'Export the results', icon: 'external' }, { id: 'copy', label: 'Duplicate the race', icon: 'copy' }];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "menu dropdown kebab overflow more actions context popover",
+ "registry": "agent-ux-more-menu",
+ "file": "controls/more-menu.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "items",
+   "attr": "items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label, icon?, danger?, disabled?, soon? }]; { separator: true } draws a rule. End a label with \"…\" when it asks something first."
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'More actions'",
+   "reflect": false,
+   "doc": "Name of the button: \"More actions for order 4821\""
+  },
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Shown open"
+  },
+  {
+   "name": "look",
+   "attr": "look",
+   "type": "String",
+   "default": "'plain'",
+   "reflect": true,
+   "doc": "plain | disc, as on vg-icon-button",
+   "values": [
+    "plain",
+    "disc"
+   ]
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "String",
+   "default": "'md'",
+   "reflect": true,
+   "doc": "sm | md | lg",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-menu-select",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>items</code></td><td>Array</td><td></td><td><code>[{ id, label, icon?, danger?, disabled?, soon? }]</code>, <code>{ separator: true }</code></td></tr><tr><td><code>label</code></td><td>String</td><td><code>More actions</code></td><td>Spoken name of the button</td></tr><tr><td><code>open</code></td><td>Boolean</td><td>false</td><td></td></tr><tr><td><code>look</code>, <code>size</code></td><td>String</td><td><code>plain</code>, <code>md</code></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-menu-select</code></td><td><code>{ id }</code></td><td>The menu is closed and the focus is back on the button</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Methods: <code>show(first)</code>, <code>close(refocus)</code>. Keyboard: Down or Up opens; arrows wrap, Home, End, first letters; Escape closes; Tab closes and moves on.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_icons.js",
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/more-menu.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-more-menu",
+  "url": "https://agent-ux.example/registry/r/agent-ux-more-menu.json",
+  "wrapper": "registry/react/more-menu.tsx",
+  "target": "components/agent-ux/more-menu.tsx",
+  "component": "VgMoreMenu",
+  "handlers": [
+   "onSelect"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-mic-button",
+ "next": "vg-radio-group"
+}

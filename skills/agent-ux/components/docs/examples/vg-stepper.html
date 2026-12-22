@@ -1,0 +1,23 @@
+<vg-example id="overview" title="How many" note="Digits roll up when it grows, down when it shrinks. Hold a disc to keep counting; at the end the number leans on the wall." card>
+  <vg-stepper id="st" label="Guests" unit="guests" unit-one="guest" value="9" min="1" max="12"></vg-stepper>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="st-ev">Press plus to see the event.</p></div>
+  <script type="module" data-nocode>
+    document.getElementById('st').addEventListener('vg-stepper-change', (e) => { document.getElementById('st-ev').textContent = `vg-stepper-change ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="steps" title="By half" note="Any step: it always lands on the same marks.">
+  <vg-stepper label="Flour" unit="cups" unit-one="cup" value="1.5" min="0" max="6" step="0.5"></vg-stepper>
+</vg-example>
+
+<vg-example id="form" title="In a form" note="It submits under its name and goes back to its first value on reset.">
+  <form id="fo" class="ex-row-center"><vg-stepper name="nights" label="Nights" value="2" min="1" max="14"></vg-stepper><vg-button type="submit" variant="primary">Look for rooms</vg-button><vg-button type="reset">Start again</vg-button></form>
+  <div class="ex-bar"><p class="ex-ev" id="fo-ev">Nothing sent yet.</p></div>
+  <script type="module">
+    const fo = document.getElementById('fo');
+    fo.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('fo-ev').textContent = `Sent: ${new URLSearchParams(new FormData(fo))}`;
+    });
+  </script>
+</vg-example>

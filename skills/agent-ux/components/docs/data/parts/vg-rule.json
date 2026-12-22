@@ -1,0 +1,163 @@
+{
+ "tag": "vg-rule",
+ "name": "Rule",
+ "d": "A line that means something: a total, a pause, a remark",
+ "lib": "data",
+ "code": "DA·10",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Lines and bars",
+   "note": "Plain between two things, thick above a total, dotted before what comes next, a bar beside a remark.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule kind=\"thick\" label=\"Total, 84,00 €\"></vg-rule>\n    <vg-rule label=\"Delivered\"></vg-rule>\n    <vg-rule kind=\"dotted\" label=\"Next step\"></vg-rule>\n    <vg-rule kind=\"bar\" tone=\"warn\" label=\"Contains nuts\">The filling is made on the same bench as the praline.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"ok\" label=\"Refund sent\">It reaches your card in 3 to 5 days.</vg-rule>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule kind=\"thick\" label=\"Total, 84,00 €\"></vg-rule>\n    <vg-rule label=\"Delivered\"></vg-rule>\n    <vg-rule kind=\"dotted\" label=\"Next step\"></vg-rule>\n    <vg-rule kind=\"bar\" tone=\"warn\" label=\"Contains nuts\">The filling is made on the same bench as the praline.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"ok\" label=\"Refund sent\">It reaches your card in 3 to 5 days.</vg-rule>\n  </div>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "tones",
+   "title": "Four remarks",
+   "note": "Each tone has its icon and its words: the colour only confirms them.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule kind=\"bar\" tone=\"alert\" label=\"Recalled\">Do not eat batch 48213. Bring it back for a refund.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"warn\">The oven has to be hot before the dough goes in.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"info\">Leeks keep a week, unwashed.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"ok\">Saved on every device.</vg-rule>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule kind=\"bar\" tone=\"alert\" label=\"Recalled\">Do not eat batch 48213. Bring it back for a refund.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"warn\">The oven has to be hot before the dough goes in.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"info\">Leeks keep a week, unwashed.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"ok\">Saved on every device.</vg-rule>\n  </div>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "drawn",
+   "title": "Drawn",
+   "note": "The line is traced from its start.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule id=\"rl-a\" intro></vg-rule>\n    <vg-rule id=\"rl-b\" kind=\"thick\" label=\"What it comes to\" intro></vg-rule>\n    <vg-rule id=\"rl-c\" kind=\"dotted\" intro></vg-rule>\n  </div>\n</div>\n<div class=\"ex-bar\" data-nocode><button type=\"button\" id=\"rl-go\">Draw them again</button></div>\n<script type=\"module\">\n  document.getElementById('rl-go').addEventListener('click', () => { for (const id of ['rl-a', 'rl-b', 'rl-c']) document.getElementById(id).play(); });\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule id=\"rl-a\" intro></vg-rule>\n    <vg-rule id=\"rl-b\" kind=\"thick\" label=\"What it comes to\" intro></vg-rule>\n    <vg-rule id=\"rl-c\" kind=\"dotted\" intro></vg-rule>\n  </div>\n</div>\n<button type=\"button\" id=\"rl-go\">Draw them again</button>\n<script type=\"module\">\n  document.getElementById('rl-go').addEventListener('click', () => { for (const id of ['rl-a', 'rl-b', 'rl-c']) document.getElementById(id).play(); });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 480,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "divider separator line hr rule dotted thick total callout note warning bar aside filet",
+ "registry": "agent-ux-rule",
+ "file": "data/rule.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "kind",
+   "attr": "kind",
+   "type": "String",
+   "default": "'solid'",
+   "reflect": true,
+   "doc": "solid | thick | dotted | bar",
+   "values": [
+    "solid",
+    "thick",
+    "dotted",
+    "bar"
+   ]
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Words on the line, or at the head of a bar"
+  },
+  {
+   "name": "tone",
+   "attr": "tone",
+   "type": "String",
+   "default": "'info'",
+   "reflect": true,
+   "doc": "alert | ok | info | warn (for a bar)",
+   "values": [
+    "alert",
+    "ok",
+    "info",
+    "warn"
+   ]
+  },
+  {
+   "name": "intro",
+   "attr": "intro",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Draw the line when it comes on screen"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ alert?: string, ok?: string, info?: string, warn?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A line that means something. A labelled bar is a note for a screen reader, a bare line a separator.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>kind</code></td><td>string</td><td><code>solid</code></td><td>solid | thick | dotted | bar</td></tr><tr><td><code>label</code></td><td>string</td><td></td><td>Words on the line, or at the head of a bar</td></tr><tr><td><code>tone</code></td><td>string</td><td><code>info</code></td><td>alert | ok | info | warn (for a bar)</td></tr><tr><td><code>intro</code></td><td>boolean</td><td></td><td>Draw the line when it comes on screen</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ alert?: string, ok?: string, info?: string, warn?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>play()</code></td><td>Draws the line again</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>For an alert that arrives, closes or needs an answer, use a message: this one is part of the text.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "data/_words.js",
+  "data/rule.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-rule",
+  "url": "https://agent-ux.example/registry/r/agent-ux-rule.json",
+  "wrapper": "registry/react/rule.tsx",
+  "target": "components/agent-ux/rule.tsx",
+  "component": "VgRule",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-page-title",
+ "next": "vg-table"
+}

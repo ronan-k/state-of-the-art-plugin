@@ -67,6 +67,57 @@
   --vg-caps-weight: 600;
   --vg-caps-font: inherit;
   --vg-heading-weight: 650;
+
+  /* Anatomy: how a surface is built, not only painted. The defaults draw the plain default card; a brand
+     pack turns them into a boarding pass, a stitched label, a terminal, a recorded track. */
+  /* The -image tokens are whole background layers: "gradient position / size repeat", comma separated */
+  --vg-page-image: none;
+  --vg-frame-bg: var(--vg-surface);
+  --vg-frame-image: none;
+  --vg-frame-border: var(--vg-border);
+  --vg-frame-radius: var(--vg-radius);
+  --vg-frame-shadow: none;
+  /* The tier mark of a card: a bar down the left edge unless the brand moves it */
+  --vg-mark-top: 0px;
+  --vg-mark-right: auto;
+  --vg-mark-bottom: 0px;
+  --vg-mark-left: 0px;
+  --vg-mark-w: 4px;
+  --vg-mark-h: auto;
+  --vg-mark-radius: 0;
+  --vg-mark-gap: 4px;
+  /* The top strip of a card: tint is how much of the tier colour it takes, over head-bg */
+  --vg-head-image: none;
+  --vg-head-bg: transparent;
+  /* Inside a strip the text levels, surfaces and accent take these, so everything in it stays readable on a solid colour */
+  --vg-head-fg-1: var(--vg-fg);
+  --vg-head-fg-2: var(--vg-fg-2);
+  --vg-head-fg-3: var(--vg-fg-3);
+  --vg-head-surface: var(--vg-surface);
+  --vg-head-surface-2: var(--vg-surface-2);
+  --vg-head-ink: var(--vg-ink);
+  --vg-head-tint: 0%;
+  --vg-head-pad: 0px;
+  --vg-head-justify: space-between;
+  --vg-head-rule: 0 solid transparent;
+  --vg-title-size: var(--vg-text-lg);
+  --vg-title-align: start;
+  /* Label and value rows */
+  --vg-rows-cols: minmax(96px, max-content) minmax(0, 1fr);
+  --vg-kv-span: 1 / -1;
+  --vg-kv-cols: subgrid;
+  --vg-kv-pad: 0px;
+  --vg-kv-rule: 0 solid transparent;
+  --vg-kv-justify: start;
+  --vg-kv-weight: inherit;
+  --vg-foot-bg: transparent;
+  --vg-foot-rule: var(--vg-border);
+  --vg-actions-justify: flex-start;
+  --vg-action-flex: 0 1 auto;
+  --vg-btn-before: none;
+  --vg-btn-after: none;
+  --vg-title-before: none;
+
   /* Unset by default (headings inherit): --vg-heading-tracking, --vg-heading-transform, --vg-heading-shadow */
 
   /* Motion */
@@ -186,7 +237,7 @@
 /* Page defaults for hosts that want them (opt in with class="vg-page") */
 .vg-page {
   margin: 0;
-  background: var(--vg-bg);
+  background: var(--vg-page-image, none), var(--vg-bg);
   color: var(--vg-fg);
   font: var(--vg-text-md) / var(--vg-leading) var(--vg-font-sans);
   -webkit-font-smoothing: antialiased;

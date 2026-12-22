@@ -1,0 +1,82 @@
+<vg-example id="overview" title="Beside the page" note="Press the microphone. Its mark leans in to listen, tilts to think, then speaks; the bars follow. The arrow opens everything that was said." card width="520">
+  <vg-assistant-panel id="pa" open name="Pip" voice></vg-assistant-panel>
+  <script type="module">
+    const el = document.getElementById('pa');
+    el.messages = [
+      { id: 1, role: 'user', text: 'What is left to buy for Friday?' },
+      { id: 2, role: 'agent', text: 'Basil and honey. Everything else is at home.' },
+    ];
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    let turn = 0;
+    async function talk(ask, answer) {
+      const me = ++turn;
+      const go = async (state, label, ms) => { if (me !== turn) throw 0; el.state = state; el.label = label; await wait(ms); };
+      try {
+        el.state = 'listening';
+        el.label = '';
+        for (let i = 0; i < 16; i++) { el.level = 0.3 + 0.6 * Math.abs(Math.sin(i * 1.3)); await wait(110); if (me !== turn) return; }
+        el.level = 0;
+        el.messages = [...el.messages, { id: `u${me}`, role: 'user', text: ask }];
+        await go('thinking', 'Looking at your list', 1300);
+        el.messages = [...el.messages, { id: `a${me}`, role: 'agent', text: answer }];
+        await go('speaking', '', 2000);
+        await go('idle', '', 0);
+      } catch { /* a newer turn took over */ }
+    }
+    el.addEventListener('vg-panel-mic', (e) => { if (e.detail.on) talk('Is there a shop open late?', 'Yes, the one by the station, until 22:00.'); else { turn++; el.level = 0; el.state = 'idle'; } });
+    el.addEventListener('vg-panel-send', (e) => { talk(e.detail.text, 'Noted. I added it to the list.'); });
+    el.addEventListener('vg-panel-close', (e) => e.preventDefault());
+    talk('Is there a shop open late?', 'Yes, the one by the station, until 22:00.');
+  </script>
+  <script type="module" data-nocode>
+    const el = document.getElementById('pa');
+    if (document.documentElement.classList.contains('fr-fit-card')) {
+      el.history = true;
+      setInterval(() => { if (el.messages.length > 4) el.messages = el.messages.slice(0, 2); el.dispatchEvent(new CustomEvent('vg-panel-mic', { detail: { on: true } })); }, 9000);
+    }
+  </script>
+</vg-example>
+
+<vg-example id="column" title="As a column, acting on the page" note="Docked on the right with a spoken line inside. The sentence is on one side, the shopping list on the other, and the dots cross from one to the other." stage="pad">
+  <style>
+    .co { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: var(--vg-s-6); min-height: 420px; }
+    .co ul { margin: 0; padding: 0; list-style: none; background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }
+    .co li { display: flex; justify-content: space-between; padding: var(--vg-s-5) var(--vg-s-6); border-bottom: var(--vg-border); }
+    .co h3 { margin: 0 0 var(--vg-s-4); font: var(--vg-heading-weight) var(--vg-text-xl) / 1.3 var(--vg-font-display); }
+    @media (max-width: 640px) { .co { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <div class="co">
+    <div><h3>To buy</h3><ul id="co-l"><li data-n="Milk">Milk <b>1</b></li><li data-n="Eggs">Eggs <b>6</b></li><li data-n="Honey">Honey <b>1</b></li></ul></div>
+    <vg-assistant-panel id="co-p" open layout="column" name="Pip">
+      <vg-spoken-line slot="line" id="co-s" placeholder="Add something"></vg-spoken-line>
+    </vg-assistant-panel>
+  </div>
+  <script type="module">
+    const list = document.getElementById('co-l');
+    const panel = document.getElementById('co-p');
+    const line = document.getElementById('co-s');
+    panel.messages = [{ id: 1, role: 'agent', text: 'Tell me what is missing.' }];
+    const add = (name) => { const li = document.createElement('li'); li.append(name, Object.assign(document.createElement('b'), { textContent: '1' })); list.append(li); return li; };
+    line.plan = (text) => {
+      const out = [];
+      if (/two milks/i.test(text)) { const li = list.querySelector('[data-n="Milk"]'); const b = li.querySelector('b'); out.push({ word: 'two milks', target: li, label: 'Two milks', apply: () => { b.textContent = '2'; }, undo: () => { b.textContent = '1'; } }); }
+      for (const w of ['basil', 'lemons', 'coffee']) if (text.toLowerCase().includes(w)) out.push({ word: w, target: list, into: true, label: w, apply: () => add(w[0].toUpperCase() + w.slice(1)), undo: (li) => li.remove() });
+      return out;
+    };
+    line.addEventListener('vg-line-run', () => { panel.state = 'acting'; });
+    line.addEventListener('vg-line-done', () => { panel.state = 'idle'; });
+    line.addEventListener('vg-line-back', () => { panel.state = 'idle'; });
+    customElements.whenDefined('vg-spoken-line').then(() => line.say('Two milks, basil and some coffee'));
+  </script>
+</vg-example>
+
+<vg-example id="waiting" title="Waiting for you" note="When it needs an answer, the words under its name change colour and say so. Nothing blinks." width="520">
+  <vg-assistant-panel open name="Pip" state="waiting" label="Pay 60 € to Chez Mina?" messages='[{"id":1,"role":"agent","text":"The table is free on Friday. They ask for a deposit of 60 €. Shall I pay it?"}]'></vg-assistant-panel>
+</vg-example>
+
+<vg-example id="empty" title="Just opened" note="show() brings it in and puts the keyboard in its field; Escape closes it and gives the keyboard back to the button." width="520">
+  <div class="ex-stack"><div><button type="button" class="ex-btn" id="em-b">Ask Pip</button></div><vg-assistant-panel id="em" name="Pip"></vg-assistant-panel></div>
+  <script type="module">
+    document.getElementById('em-b').onclick = () => document.getElementById('em').show();
+  </script>
+</vg-example>

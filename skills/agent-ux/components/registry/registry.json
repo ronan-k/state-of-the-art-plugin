@@ -52,7 +52,7 @@
       "name": "agent-ux-themes",
       "type": "registry:block",
       "title": "Brands",
-      "description": "The seven brand packs (bonk, fern, orvelle, overprint, segfault, wobble, atlas) as token stylesheets, the scoped.css that themes one element through data-vg-brand and data-vg-theme, and brand.js to switch the whole page.",
+      "description": "The eight brand packs (bonk, fern, orvelle, overprint, segfault, wobble, atlas, lapcount) as token stylesheets, the scoped.css that themes one element through data-vg-brand and data-vg-theme, and brand.js to switch the whole page.",
       "dependencies": [],
       "registryDependencies": [
         "agent-ux-core"
@@ -97,6 +97,11 @@
           "path": "themes/atlas.css",
           "type": "registry:file",
           "target": "components/agent-ux/kit/themes/atlas.css"
+        },
+        {
+          "path": "themes/lapcount.css",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/themes/lapcount.css"
         },
         {
           "path": "themes/scoped.css",
@@ -149,6 +154,21 @@
           "path": "kinetic/choreo.js",
           "type": "registry:file",
           "target": "components/agent-ux/kit/kinetic/choreo.js"
+        },
+        {
+          "path": "kinetic/_layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/_layer.js"
+        },
+        {
+          "path": "kinetic/_playhead.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/_playhead.js"
+        },
+        {
+          "path": "kinetic/_tracks.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/_tracks.js"
         },
         {
           "path": "kinetic/cases.js",
@@ -1790,6 +1810,21 @@
           "target": "components/agent-ux/kit/kinetic/choreo.js"
         },
         {
+          "path": "kinetic/_layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/_layer.js"
+        },
+        {
+          "path": "kinetic/_playhead.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/_playhead.js"
+        },
+        {
+          "path": "kinetic/_tracks.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/kinetic/_tracks.js"
+        },
+        {
           "path": "kinetic/cases.js",
           "type": "registry:file",
           "target": "components/agent-ux/kit/kinetic/cases.js"
@@ -1798,6 +1833,298 @@
           "path": "themes/brand.js",
           "type": "registry:file",
           "target": "components/agent-ux/kit/themes/brand.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-act-layer",
+      "type": "registry:ui",
+      "title": "Act on the page",
+      "description": "Your words fly to what they change, on any page, and can be taken back.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/act-layer.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/act-layer.tsx"
+        },
+        {
+          "path": "act/act-layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/act-layer.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "act/_math.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/_math.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "act/_dom.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/_dom.js"
+        },
+        {
+          "path": "act/engine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/engine.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-assistant-panel",
+      "type": "registry:ui",
+      "title": "Assistant panel",
+      "description": "The assistant beside the page, docked or as a column, with its voice and history.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/assistant-panel.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/assistant-panel.tsx"
+        },
+        {
+          "path": "act/assistant-panel.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/assistant-panel.js"
+        },
+        {
+          "path": "act/_bars.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/_bars.js"
+        },
+        {
+          "path": "presence/presence.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/presence.js"
+        },
+        {
+          "path": "presence/state-machine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/state-machine.js"
+        },
+        {
+          "path": "presence/_poses.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_poses.js"
+        },
+        {
+          "path": "presence/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/presence/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-proposals",
+      "type": "registry:ui",
+      "title": "Proposals",
+      "description": "Numbered ideas from the assistant: pick one, the others leave.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/proposals.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/proposals.tsx"
+        },
+        {
+          "path": "act/proposals.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/proposals.js"
+        },
+        {
+          "path": "act/_math.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/_math.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-recognised-chips",
+      "type": "registry:ui",
+      "title": "Recognised chips",
+      "description": "What was understood in a sentence, sorted into lists.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/recognised-chips.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/recognised-chips.tsx"
+        },
+        {
+          "path": "act/recognised-chips.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/recognised-chips.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "act/act-layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/act-layer.js"
+        },
+        {
+          "path": "act/_math.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/_math.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "act/_dom.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/_dom.js"
+        },
+        {
+          "path": "act/engine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/engine.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-spoken-line",
+      "type": "registry:ui",
+      "title": "Spoken line",
+      "description": "A sentence, typed or spoken, whose words light up and become actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/spoken-line.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/spoken-line.tsx"
+        },
+        {
+          "path": "act/spoken-line.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/spoken-line.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "act/engine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/engine.js"
+        },
+        {
+          "path": "act/_math.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/_math.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "act/_dom.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/_dom.js"
+        },
+        {
+          "path": "act/act-layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/act-layer.js"
+        },
+        {
+          "path": "act/_bars.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/_bars.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-touched",
+      "type": "registry:ui",
+      "title": "Written by the assistant",
+      "description": "Shows which field the assistant filled, what was there before, and puts it back.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/touched.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/touched.tsx"
+        },
+        {
+          "path": "act/touched.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/touched.js"
+        },
+        {
+          "path": "act/trace.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/trace.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "act/act-layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/act-layer.js"
+        },
+        {
+          "path": "act/_math.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/_math.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "act/_dom.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/_dom.js"
+        },
+        {
+          "path": "act/engine.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/engine.js"
         }
       ]
     },
@@ -3054,6 +3381,2523 @@
       ]
     },
     {
+      "name": "agent-ux-button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Every weight of labelled button, with busy and soon as real states.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/button.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/button.tsx"
+        },
+        {
+          "path": "controls/button.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/button.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        },
+        {
+          "path": "controls/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_icons.js"
+        },
+        {
+          "path": "controls/dot.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/dot.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-count",
+      "type": "registry:ui",
+      "title": "Count badge",
+      "description": "A number on a badge that rolls, grows and leaves.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/count.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/count.tsx"
+        },
+        {
+          "path": "controls/count.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/count.js"
+        },
+        {
+          "path": "motion/number.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/number.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "motion/_number.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_number.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-danger-button",
+      "type": "registry:ui",
+      "title": "Destructive button",
+      "description": "The whole flow in one place: button, confirmation, done.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/danger-button.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/danger-button.tsx"
+        },
+        {
+          "path": "controls/danger-button.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/danger-button.js"
+        },
+        {
+          "path": "states/confirm.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/confirm.js"
+        },
+        {
+          "path": "states/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/states/_util.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        },
+        {
+          "path": "controls/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_icons.js"
+        },
+        {
+          "path": "controls/button.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/button.js"
+        },
+        {
+          "path": "controls/dot.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/dot.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-dot",
+      "type": "registry:ui",
+      "title": "Dot",
+      "description": "The smallest marks: a day, an ear, a thought.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/dot.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/dot.tsx"
+        },
+        {
+          "path": "controls/dot.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/dot.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-filter-pills",
+      "type": "registry:ui",
+      "title": "Filter pills",
+      "description": "Small pills that narrow a list, several at once or one at a time.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/filter-pills.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/filter-pills.tsx"
+        },
+        {
+          "path": "controls/filter-pills.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/filter-pills.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        },
+        {
+          "path": "controls/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_icons.js"
+        },
+        {
+          "path": "controls/count.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/count.js"
+        },
+        {
+          "path": "motion/number.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/number.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "motion/_number.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_number.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-icon-button",
+      "type": "registry:ui",
+      "title": "Icon button",
+      "description": "An icon alone in 44 px, with a badge that rolls and a bell that answers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/icon-button.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/icon-button.tsx"
+        },
+        {
+          "path": "controls/icon-button.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/icon-button.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        },
+        {
+          "path": "controls/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_icons.js"
+        },
+        {
+          "path": "controls/count.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/count.js"
+        },
+        {
+          "path": "motion/number.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/number.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "motion/_number.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_number.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-initials",
+      "type": "registry:ui",
+      "title": "Initials",
+      "description": "An account as two letters.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/initials.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/initials.tsx"
+        },
+        {
+          "path": "controls/initials.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/initials.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-list",
+      "type": "registry:ui",
+      "title": "Written list",
+      "description": "Numbered steps or points in the shape of the brand.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/list.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/list.tsx"
+        },
+        {
+          "path": "controls/list.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/list.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-mic-button",
+      "type": "registry:ui",
+      "title": "Microphone button",
+      "description": "The wide button that listens, with a halo and five bars.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/mic-button.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/mic-button.tsx"
+        },
+        {
+          "path": "controls/mic-button.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/mic-button.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        },
+        {
+          "path": "controls/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_icons.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-more-menu",
+      "type": "registry:ui",
+      "title": "More menu",
+      "description": "The … button and the secondary actions behind it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/more-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/more-menu.tsx"
+        },
+        {
+          "path": "controls/more-menu.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/more-menu.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        },
+        {
+          "path": "controls/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_icons.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "One of several, with a point that travels to the new choice.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/radio-group.tsx"
+        },
+        {
+          "path": "controls/radio-group.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/radio-group.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Five numbered steps, the chosen one solid.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/rating.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/rating.tsx"
+        },
+        {
+          "path": "controls/rating.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/rating.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-row-actions",
+      "type": "registry:ui",
+      "title": "Row actions",
+      "description": "Move up, move down, remove, and the row really moves.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/row-actions.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/row-actions.tsx"
+        },
+        {
+          "path": "controls/row-actions.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/row-actions.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        },
+        {
+          "path": "controls/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_icons.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-segmented",
+      "type": "registry:ui",
+      "title": "Segmented control",
+      "description": "Joined choices with one marker that glides between them.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/segmented.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/segmented.tsx"
+        },
+        {
+          "path": "controls/segmented.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/segmented.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        },
+        {
+          "path": "controls/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_icons.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "How many: minus, a number that rolls, plus.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/stepper.tsx"
+        },
+        {
+          "path": "controls/stepper.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/stepper.js"
+        },
+        {
+          "path": "motion/number.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/number.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "motion/_number.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_number.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        },
+        {
+          "path": "controls/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_icons.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-tab-bar",
+      "type": "registry:ui",
+      "title": "Tab bar",
+      "description": "The places of an app, with icons drawn as you enter.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/tab-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/tab-bar.tsx"
+        },
+        {
+          "path": "controls/tab-bar.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/tab-bar.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        },
+        {
+          "path": "controls/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_icons.js"
+        },
+        {
+          "path": "controls/count.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/count.js"
+        },
+        {
+          "path": "motion/number.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/number.js"
+        },
+        {
+          "path": "motion/spring.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/spring.js"
+        },
+        {
+          "path": "motion/_number.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_number.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-toggle-button",
+      "type": "registry:ui",
+      "title": "Toggle button",
+      "description": "A button that stays down: follow, remind, favourite.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/toggle-button.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/toggle-button.tsx"
+        },
+        {
+          "path": "controls/toggle-button.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/toggle-button.js"
+        },
+        {
+          "path": "controls/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "controls/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_logic.js"
+        },
+        {
+          "path": "controls/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/_icons.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A few letters, then the arrows; new words can be suggested.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/autocomplete.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/autocomplete.tsx"
+        },
+        {
+          "path": "inputs/autocomplete.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/autocomplete.js"
+        },
+        {
+          "path": "inputs/_field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_field.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "inputs/_listbox.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_listbox.js"
+        },
+        {
+          "path": "inputs/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_icons.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Swept in, ticked, settled the way the brand settles.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/checkbox.tsx"
+        },
+        {
+          "path": "inputs/checkbox.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/checkbox.js"
+        },
+        {
+          "path": "inputs/_field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_field.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "inputs/_check.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_check.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-code-field",
+      "type": "registry:ui",
+      "title": "One-time code",
+      "description": "Six cells, one paste, and a new code when it runs out.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/code-field.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/code-field.tsx"
+        },
+        {
+          "path": "inputs/code-field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/code-field.js"
+        },
+        {
+          "path": "inputs/_field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_field.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-date-field",
+      "type": "registry:ui",
+      "title": "Date field",
+      "description": "Type a day the way you say it, or pick it in the month.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/date-field.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/date-field.tsx"
+        },
+        {
+          "path": "inputs/date-field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/date-field.js"
+        },
+        {
+          "path": "inputs/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_icons.js"
+        },
+        {
+          "path": "inputs/_field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_field.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "inputs/_listbox.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_listbox.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-file-field",
+      "type": "registry:ui",
+      "title": "File field",
+      "description": "Drop files, watch each one arrive, see why one is refused.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/file-field.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/file-field.tsx"
+        },
+        {
+          "path": "inputs/file-field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/file-field.js"
+        },
+        {
+          "path": "inputs/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_icons.js"
+        },
+        {
+          "path": "inputs/_field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_field.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-search-field",
+      "type": "registry:ui",
+      "title": "Search field",
+      "description": "A magnifier, and a key that brings you here from anywhere.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/search-field.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/search-field.tsx"
+        },
+        {
+          "path": "inputs/search-field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/search-field.js"
+        },
+        {
+          "path": "inputs/_field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_field.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "One out of many, in a list the brand draws.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/select.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/select.tsx"
+        },
+        {
+          "path": "inputs/select.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/select.js"
+        },
+        {
+          "path": "inputs/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_icons.js"
+        },
+        {
+          "path": "inputs/_field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_field.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "inputs/_listbox.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_listbox.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-tag-input",
+      "type": "registry:ui",
+      "title": "Tag input",
+      "description": "Words become chips; heard ones fly in, removed ones shrink.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/tag-input.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/tag-input.tsx"
+        },
+        {
+          "path": "inputs/tag-input.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/tag-input.js"
+        },
+        {
+          "path": "inputs/_field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_field.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-text-field",
+      "type": "registry:ui",
+      "title": "Text field",
+      "description": "A text, an email, a number or a note, checked on leaving.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/text-field.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/text-field.tsx"
+        },
+        {
+          "path": "inputs/text-field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/text-field.js"
+        },
+        {
+          "path": "inputs/_field.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_field.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-check-list",
+      "type": "registry:ui",
+      "title": "Check list",
+      "description": "A list by sections where every tick is drawn, struck and counted.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/check-list.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/check-list.tsx"
+        },
+        {
+          "path": "data/check-list.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/check-list.js"
+        },
+        {
+          "path": "motion/collapse.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/collapse.js"
+        },
+        {
+          "path": "inputs/_check.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_check.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "data/_frame.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_frame.js"
+        },
+        {
+          "path": "data/disclosure.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/disclosure.js"
+        },
+        {
+          "path": "data/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_logic.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "data/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_words.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-chevron-steps",
+      "type": "registry:ui",
+      "title": "Chevron steps",
+      "description": "Where a thing stands: done, now, to come.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/chevron-steps.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/chevron-steps.tsx"
+        },
+        {
+          "path": "data/chevron-steps.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/chevron-steps.js"
+        },
+        {
+          "path": "data/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_logic.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "data/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_words.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-content-card",
+      "type": "registry:ui",
+      "title": "Content card",
+      "description": "A picture, a name, two facts and a heart.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/content-card.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/content-card.tsx"
+        },
+        {
+          "path": "data/content-card.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/content-card.js"
+        },
+        {
+          "path": "inputs/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_icons.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "data/_picture.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_picture.js"
+        },
+        {
+          "path": "data/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_logic.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "data/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_words.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-cover",
+      "type": "registry:ui",
+      "title": "Collection cover",
+      "description": "A pile that fans out a little under the pointer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/cover.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/cover.tsx"
+        },
+        {
+          "path": "data/cover.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/cover.js"
+        },
+        {
+          "path": "data/_picture.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_picture.js"
+        },
+        {
+          "path": "data/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_logic.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "data/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_words.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-disclosure",
+      "type": "registry:ui",
+      "title": "Disclosure",
+      "description": "A line with a triangle that opens on more.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/disclosure.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/disclosure.tsx"
+        },
+        {
+          "path": "data/disclosure.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/disclosure.js"
+        },
+        {
+          "path": "motion/collapse.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/collapse.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-figure",
+      "type": "registry:ui",
+      "title": "Figure",
+      "description": "A small label over a large value, alone or in a row.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/figure.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/figure.tsx"
+        },
+        {
+          "path": "data/figure.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/figure.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-mark-text",
+      "type": "registry:ui",
+      "title": "Marked text",
+      "description": "A marker, a strike or a halo drawn along the words.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/mark-text.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/mark-text.tsx"
+        },
+        {
+          "path": "data/mark-text.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/mark-text.js"
+        },
+        {
+          "path": "data/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_logic.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-nav-list",
+      "type": "registry:ui",
+      "title": "Navigation list",
+      "description": "Rows that lead somewhere, with a chevron that steps forward.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/nav-list.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/nav-list.tsx"
+        },
+        {
+          "path": "data/nav-list.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/nav-list.js"
+        },
+        {
+          "path": "inputs/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_icons.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "data/_frame.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_frame.js"
+        },
+        {
+          "path": "data/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_logic.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "data/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_words.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-page-title",
+      "type": "registry:ui",
+      "title": "Page title",
+      "description": "A very large title whose key words rise into place.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/page-title.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/page-title.tsx"
+        },
+        {
+          "path": "data/page-title.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/page-title.js"
+        },
+        {
+          "path": "data/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_logic.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-rule",
+      "type": "registry:ui",
+      "title": "Rule",
+      "description": "A line that means something: a total, a pause, a remark.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/rule.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/rule.tsx"
+        },
+        {
+          "path": "data/rule.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/rule.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "data/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_words.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Figures lined up on the right, blocks on a phone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/table.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/table.tsx"
+        },
+        {
+          "path": "data/table.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/table.js"
+        },
+        {
+          "path": "data/_frame.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_frame.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "data/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_logic.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "data/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_words.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "Six kinds of label, told apart by shape as well as colour.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/tag.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/tag.tsx"
+        },
+        {
+          "path": "data/tag.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/tag.js"
+        },
+        {
+          "path": "inputs/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_icons.js"
+        },
+        {
+          "path": "data/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_logic.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "data/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_words.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-terms",
+      "type": "registry:ui",
+      "title": "Terms",
+      "description": "Names and values: an order, a parcel, a data sheet.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/terms.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/terms.tsx"
+        },
+        {
+          "path": "data/terms.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/terms.js"
+        },
+        {
+          "path": "data/_frame.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_frame.js"
+        },
+        {
+          "path": "data/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_logic.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "data/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_words.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-week",
+      "type": "registry:ui",
+      "title": "Week",
+      "description": "Seven days as dots that fill, or day by day with what is planned.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/week.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/week.tsx"
+        },
+        {
+          "path": "data/week.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/week.js"
+        },
+        {
+          "path": "data/_frame.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_frame.js"
+        },
+        {
+          "path": "inputs/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_util.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "inputs/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_logic.js"
+        },
+        {
+          "path": "inputs/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/_words.js"
+        },
+        {
+          "path": "data/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_logic.js"
+        },
+        {
+          "path": "data/_words.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/_words.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-busy-region",
+      "type": "registry:ui",
+      "title": "Busy region",
+      "description": "What was there stays readable while it is being updated.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/busy-region.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/busy-region.tsx"
+        },
+        {
+          "path": "layers/busy-region.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/busy-region.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-command-palette",
+      "type": "registry:ui",
+      "title": "Command palette",
+      "description": "Press slash, type two letters, press Enter.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/command-palette.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/command-palette.tsx"
+        },
+        {
+          "path": "layers/command-palette.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/command-palette.js"
+        },
+        {
+          "path": "layers/_layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_layer.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        },
+        {
+          "path": "layers/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_icons.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A window over the page, for work that needs it to wait.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/dialog.tsx"
+        },
+        {
+          "path": "layers/dialog.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/dialog.js"
+        },
+        {
+          "path": "layers/_layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_layer.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel from any edge, that can be thrown back with a finger.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/drawer.tsx"
+        },
+        {
+          "path": "layers/drawer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/drawer.js"
+        },
+        {
+          "path": "layers/_layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_layer.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-edit-panel",
+      "type": "registry:ui",
+      "title": "Edit panel",
+      "description": "Change one thing right under its row.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/edit-panel.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/edit-panel.tsx"
+        },
+        {
+          "path": "layers/edit-panel.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/edit-panel.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        },
+        {
+          "path": "layers/_layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_layer.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-footer",
+      "type": "registry:ui",
+      "title": "Footer",
+      "description": "The end of a page: name, links, legal line.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/footer.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/footer.tsx"
+        },
+        {
+          "path": "layers/footer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/footer.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-level-meter",
+      "type": "registry:ui",
+      "title": "Level meter",
+      "description": "Five bars that say I hear you.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/level-meter.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/level-meter.tsx"
+        },
+        {
+          "path": "layers/level-meter.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/level-meter.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "A button and the short list of things it can do.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/menu.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/menu.tsx"
+        },
+        {
+          "path": "layers/menu.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/menu.js"
+        },
+        {
+          "path": "layers/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_icons.js"
+        },
+        {
+          "path": "layers/_float.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_float.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        },
+        {
+          "path": "layers/_layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_layer.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-notice",
+      "type": "registry:ui",
+      "title": "Notice",
+      "description": "A sentence beside the thing it is about: saved, refused, careful.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/notice.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/notice.tsx"
+        },
+        {
+          "path": "layers/notice.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/notice.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-page",
+      "type": "registry:ui",
+      "title": "Page arrival",
+      "description": "How a page comes in and leaves: band, title, then its blocks one after the other.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/page.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/page.tsx"
+        },
+        {
+          "path": "layers/page.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/page.js"
+        },
+        {
+          "path": "motion/_util.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/motion/_util.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small panel hung from a button, for a detail on demand.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/popover.tsx"
+        },
+        {
+          "path": "layers/popover.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/popover.js"
+        },
+        {
+          "path": "layers/_float.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_float.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        },
+        {
+          "path": "layers/_layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_layer.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-side-rail",
+      "type": "registry:ui",
+      "title": "Side rail",
+      "description": "The sections of a product, folding away to their icons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/side-rail.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/side-rail.tsx"
+        },
+        {
+          "path": "layers/side-rail.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/side-rail.js"
+        },
+        {
+          "path": "layers/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_icons.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-timer",
+      "type": "registry:ui",
+      "title": "Timer",
+      "description": "Minutes going by, and a bell only if you asked for one.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/timer.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/timer.tsx"
+        },
+        {
+          "path": "layers/timer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/timer.js"
+        },
+        {
+          "path": "layers/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_icons.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-top-bar",
+      "type": "registry:ui",
+      "title": "Top bar",
+      "description": "Product, section, search, new, alerts and account, at the top of every page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/top-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/top-bar.tsx"
+        },
+        {
+          "path": "layers/top-bar.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/top-bar.js"
+        },
+        {
+          "path": "layers/_icons.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_icons.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        },
+        {
+          "path": "layers/menu.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/menu.js"
+        },
+        {
+          "path": "layers/_float.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_float.js"
+        },
+        {
+          "path": "layers/_layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_layer.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-undo-bar",
+      "type": "registry:ui",
+      "title": "Undo bar",
+      "description": "Ten seconds to take it back, with a line that waits for you.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/undo-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/undo-bar.tsx"
+        },
+        {
+          "path": "layers/undo-bar.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/undo-bar.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        },
+        {
+          "path": "layers/_layer.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_layer.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-verdict",
+      "type": "registry:ui",
+      "title": "Verdict",
+      "description": "One big figure and what to think of it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core"
+      ],
+      "files": [
+        {
+          "path": "registry/react/verdict.tsx",
+          "type": "registry:ui",
+          "target": "components/agent-ux/verdict.tsx"
+        },
+        {
+          "path": "layers/verdict.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/verdict.js"
+        },
+        {
+          "path": "layers/_styles.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_styles.js"
+        },
+        {
+          "path": "layers/_logic.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/_logic.js"
+        }
+      ]
+    },
+    {
       "name": "agent-ux-async",
       "type": "registry:ui",
       "title": "Async region",
@@ -3540,6 +6384,153 @@
           "path": "themes/brand.js",
           "type": "registry:file",
           "target": "components/agent-ux/kit/themes/brand.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-act",
+      "type": "registry:lib",
+      "title": "Agent UX act",
+      "description": "The act library whole: act() and trace(), the gestures they are drawn with, and the wrappers of its parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core",
+        "agent-ux-act-layer",
+        "agent-ux-assistant-panel",
+        "agent-ux-proposals",
+        "agent-ux-recognised-chips",
+        "agent-ux-spoken-line",
+        "agent-ux-touched"
+      ],
+      "files": [
+        {
+          "path": "act/index.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/act/index.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-controls",
+      "type": "registry:lib",
+      "title": "Agent UX controls",
+      "description": "The controls library whole: everything a finger presses, with its index.js and the wrappers of its parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core",
+        "agent-ux-button",
+        "agent-ux-count",
+        "agent-ux-danger-button",
+        "agent-ux-dot",
+        "agent-ux-filter-pills",
+        "agent-ux-icon-button",
+        "agent-ux-initials",
+        "agent-ux-list",
+        "agent-ux-mic-button",
+        "agent-ux-more-menu",
+        "agent-ux-radio-group",
+        "agent-ux-rating",
+        "agent-ux-row-actions",
+        "agent-ux-segmented",
+        "agent-ux-stepper",
+        "agent-ux-tab-bar",
+        "agent-ux-toggle-button"
+      ],
+      "files": [
+        {
+          "path": "controls/index.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/controls/index.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-inputs",
+      "type": "registry:lib",
+      "title": "Agent UX inputs",
+      "description": "The inputs library whole: the fields a person or an assistant fills, with its index.js and the wrappers of its parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core",
+        "agent-ux-autocomplete",
+        "agent-ux-checkbox",
+        "agent-ux-code-field",
+        "agent-ux-date-field",
+        "agent-ux-file-field",
+        "agent-ux-search-field",
+        "agent-ux-select",
+        "agent-ux-tag-input",
+        "agent-ux-text-field"
+      ],
+      "files": [
+        {
+          "path": "inputs/index.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/inputs/index.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-data",
+      "type": "registry:lib",
+      "title": "Agent UX data",
+      "description": "The data library whole: content laid out to be read at a glance, with its index.js and the wrappers of its parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core",
+        "agent-ux-check-list",
+        "agent-ux-chevron-steps",
+        "agent-ux-content-card",
+        "agent-ux-cover",
+        "agent-ux-disclosure",
+        "agent-ux-figure",
+        "agent-ux-mark-text",
+        "agent-ux-nav-list",
+        "agent-ux-page-title",
+        "agent-ux-rule",
+        "agent-ux-table",
+        "agent-ux-tag",
+        "agent-ux-terms",
+        "agent-ux-week"
+      ],
+      "files": [
+        {
+          "path": "data/index.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/data/index.js"
+        }
+      ]
+    },
+    {
+      "name": "agent-ux-layers",
+      "type": "registry:lib",
+      "title": "Agent UX layers",
+      "description": "The layers library whole: the frame of a product and what opens over it, with its index.js and the wrappers of its parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "agent-ux-core",
+        "agent-ux-busy-region",
+        "agent-ux-command-palette",
+        "agent-ux-dialog",
+        "agent-ux-drawer",
+        "agent-ux-edit-panel",
+        "agent-ux-footer",
+        "agent-ux-level-meter",
+        "agent-ux-menu",
+        "agent-ux-notice",
+        "agent-ux-page",
+        "agent-ux-popover",
+        "agent-ux-side-rail",
+        "agent-ux-timer",
+        "agent-ux-top-bar",
+        "agent-ux-undo-bar",
+        "agent-ux-verdict"
+      ],
+      "files": [
+        {
+          "path": "layers/index.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/layers/index.js"
         }
       ]
     }

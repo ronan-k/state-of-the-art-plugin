@@ -36,7 +36,7 @@ export class VgAsync extends VgElement {
     .refresh {
       position: absolute; top: var(--vg-s-3); right: var(--vg-s-3); z-index: 1;
       display: inline-flex; align-items: center; gap: var(--vg-s-3); height: var(--vg-control-h-sm); padding: 0 var(--vg-s-4);
-      background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius);
+      background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none);
       font-size: var(--vg-text-xs); color: var(--vg-fg-2);
       animation: in var(--vg-dur-2) var(--vg-ease-out);
     }

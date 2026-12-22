@@ -94,6 +94,33 @@
   --vg-warn-soft: #f4e8c8;
   --vg-fail: #a63a3a;
   --vg-fail-soft: #f6dedb;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-arc: 0.34;
+  --vg-act-sway: 26px;
+  --vg-act-dot-size: 15px;
+  --vg-act-dot-radius: 0 100% 0 100%;
+  --vg-act-turn: 220deg;
+  --vg-act-ring-w: 1.5px;
+
+  /* Anatomy: a cushion. No line anywhere, only a soft shadow and a wash of light; the mark is a leaf in the corner */
+  --vg-page-image: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--vg-write) 15%, transparent), transparent 60%), radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--vg-costly) 11%, transparent), transparent 62%);
+  --vg-frame-border: 0 solid transparent;
+  --vg-frame-radius: 34px;
+  --vg-frame-shadow: 0 26px 60px -26px color-mix(in srgb, var(--vg-fg) 42%, transparent), 0 2px 10px -4px color-mix(in srgb, var(--vg-fg) 14%, transparent);
+  --vg-head-pad: 2px;
+  --vg-mark-left: auto;
+  --vg-mark-right: 0px;
+  --vg-mark-top: 0px;
+  --vg-mark-bottom: auto;
+  --vg-mark-w: 34px;
+  --vg-mark-h: 34px;
+  --vg-mark-radius: 0 0 0 100%;
+  --vg-mark-gap: 0px;
+  --vg-title-size: 27px;
+  --vg-kv-pad: 3px;
+  --vg-foot-rule: 0 solid transparent;
+  --vg-foot-bg: color-mix(in srgb, var(--vg-ink-soft) 55%, transparent);
 }
 
 /* Dark: moss at night */

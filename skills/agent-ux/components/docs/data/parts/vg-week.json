@@ -1,0 +1,218 @@
+{
+ "tag": "vg-week",
+ "name": "Week",
+ "d": "Seven days as dots that fill, or day by day with what is planned",
+ "lib": "data",
+ "code": "DA·14",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Seven days",
+   "note": "One dot per planned day, filled one after the other. Today is underlined. Pick a day, or let the assistant plan one.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-week id=\"wk\" kicker=\"This week\" label=\"Four dinners planned\" start=\"2026-12-21\" today=\"2026-12-22\" value=\"2026-12-22\" locale=\"en-GB\" intro></vg-week>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"wk-plan\">Plan Thursday</button>\n  <button type=\"button\" id=\"wk-again\">Fill the dots again</button>\n  <p class=\"ex-ev\" id=\"wk-ev\">Tuesday: Leek tart</p>\n</div>\n<script type=\"module\">\n  const week = document.getElementById('wk');\n  const ev = document.getElementById('wk-ev');\n  week.days = [\n    { date: '2026-12-21', items: [{ label: 'Pumpkin soup' }] },\n    { date: '2026-12-22', items: [{ label: 'Leek tart' }] },\n    { date: '2026-12-23', items: [{ label: 'Raclette' }] },\n    { date: '2026-12-26', items: [{ label: 'Rice and what is left' }] },\n  ];\n  week.addEventListener('vg-day-pick', (e) => { ev.textContent = `vg-day-pick: ${e.detail.date}, ${e.detail.day.items.map((i) => i.label).join(', ') || 'nothing planned'}`; });\n  document.getElementById('wk-plan').addEventListener('click', () => {\n    if (!week.days.some((d) => d.date === '2026-12-24')) week.days = [...week.days, { date: '2026-12-24', items: [{ label: 'Oysters, then the capon' }] }];\n    week.label = 'Five dinners planned';\n  });\n  document.getElementById('wk-again').addEventListener('click', () => week.play());\n</script>",
+   "code": "<vg-week id=\"wk\" kicker=\"This week\" label=\"Four dinners planned\" start=\"2026-12-21\" today=\"2026-12-22\" value=\"2026-12-22\" locale=\"en-GB\" intro></vg-week>\n<button type=\"button\" id=\"wk-plan\">Plan Thursday</button>\n<button type=\"button\" id=\"wk-again\">Fill the dots again</button>\n<p id=\"wk-ev\">Tuesday: Leek tart</p>\n<script type=\"module\">\n  const week = document.getElementById('wk');\n  const ev = document.getElementById('wk-ev');\n  week.days = [\n    { date: '2026-12-21', items: [{ label: 'Pumpkin soup' }] },\n    { date: '2026-12-22', items: [{ label: 'Leek tart' }] },\n    { date: '2026-12-23', items: [{ label: 'Raclette' }] },\n    { date: '2026-12-26', items: [{ label: 'Rice and what is left' }] },\n  ];\n  week.addEventListener('vg-day-pick', (e) => { ev.textContent = `vg-day-pick: ${e.detail.date}, ${e.detail.day.items.map((i) => i.label).join(', ') || 'nothing planned'}`; });\n  document.getElementById('wk-plan').addEventListener('click', () => {\n    if (!week.days.some((d) => d.date === '2026-12-24')) week.days = [...week.days, { date: '2026-12-24', items: [{ label: 'Oysters, then the capon' }] }];\n    week.label = 'Five dinners planned';\n  });\n  document.getElementById('wk-again').addEventListener('click', () => week.play());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "rows",
+   "title": "Day by day",
+   "note": "The date on the left, two meals on the right, each with its Add or Change.",
+   "stage": "pad",
+   "width": 620,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-week id=\"wk-r\" kicker=\"21 to 27 December\" layout=\"rows\" start=\"2026-12-21\" today=\"2026-12-22\" locale=\"en-GB\" slots='[\"Lunch\",\"Dinner\"]' editable intro></vg-week>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"wk-point\">Point at Thursday</button>\n  <p class=\"ex-ev\" id=\"wk-rev\">Add or change a meal.</p>\n</div>\n<script type=\"module\">\n  const week = document.getElementById('wk-r');\n  week.days = [\n    { date: '2026-12-21', items: [{ id: '1', slot: 'Dinner', label: 'Pumpkin soup', detail: '4 people', href: '#soup' }] },\n    { date: '2026-12-22', items: [{ id: '2', slot: 'Lunch', label: 'Soup, again', detail: '2 people' }, { id: '3', slot: 'Dinner', label: 'Leek tart', detail: '4 people', href: '#tart' }] },\n    { date: '2026-12-24', items: [{ id: '4', slot: 'Dinner', label: 'Oysters, then the capon', detail: '9 people' }], note: 'The capon goes in the oven at 16:30.' },\n    { date: '2026-12-26', items: [{ id: '5', slot: 'Lunch', label: 'Rice and what is left', detail: '4 people' }] },\n  ];\n  week.addEventListener('vg-day-edit', (e) => {\n    const { date, slot, id } = e.detail;\n    document.getElementById('wk-rev').textContent = `vg-day-edit: ${JSON.stringify(e.detail)}`;\n    if (id) return;\n    const item = { id: `${date}-${slot}`, slot, label: 'Omelette and salad', detail: '4 people' };\n    week.days = week.days.some((d) => d.date === date) ? week.days.map((d) => (d.date === date ? { ...d, items: [...d.items, item] } : d)) : [...week.days, { date, items: [item] }];\n  });\n  document.getElementById('wk-point').addEventListener('click', () => week.point('2026-12-24'));\n</script>",
+   "code": "<vg-week id=\"wk-r\" kicker=\"21 to 27 December\" layout=\"rows\" start=\"2026-12-21\" today=\"2026-12-22\" locale=\"en-GB\" slots='[\"Lunch\",\"Dinner\"]' editable intro></vg-week>\n<button type=\"button\" id=\"wk-point\">Point at Thursday</button>\n<p id=\"wk-rev\">Add or change a meal.</p>\n<script type=\"module\">\n  const week = document.getElementById('wk-r');\n  week.days = [\n    { date: '2026-12-21', items: [{ id: '1', slot: 'Dinner', label: 'Pumpkin soup', detail: '4 people', href: '#soup' }] },\n    { date: '2026-12-22', items: [{ id: '2', slot: 'Lunch', label: 'Soup, again', detail: '2 people' }, { id: '3', slot: 'Dinner', label: 'Leek tart', detail: '4 people', href: '#tart' }] },\n    { date: '2026-12-24', items: [{ id: '4', slot: 'Dinner', label: 'Oysters, then the capon', detail: '9 people' }], note: 'The capon goes in the oven at 16:30.' },\n    { date: '2026-12-26', items: [{ id: '5', slot: 'Lunch', label: 'Rice and what is left', detail: '4 people' }] },\n  ];\n  week.addEventListener('vg-day-edit', (e) => {\n    const { date, slot, id } = e.detail;\n    document.getElementById('wk-rev').textContent = `vg-day-edit: ${JSON.stringify(e.detail)}`;\n    if (id) return;\n    const item = { id: `${date}-${slot}`, slot, label: 'Omelette and salad', detail: '4 people' };\n    week.days = week.days.some((d) => d.date === date) ? week.days.map((d) => (d.date === date ? { ...d, items: [...d.items, item] } : d)) : [...week.days, { date, items: [item] }];\n  });\n  document.getElementById('wk-point').addEventListener('click', () => week.point('2026-12-24'));\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing planned yet",
+   "note": "Seven empty circles. The week starts on the day the locale starts on.",
+   "stage": "pad",
+   "width": 420,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-week kicker=\"Next week\" start=\"2026-12-27\" today=\"2026-12-22\" locale=\"en-US\"></vg-week>",
+   "code": "<vg-week kicker=\"Next week\" start=\"2026-12-27\" today=\"2026-12-22\" locale=\"en-US\"></vg-week>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 520,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "week calendar planner schedule days meals plan strip dots agenda today",
+ "registry": "agent-ux-week",
+ "file": "data/week.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Title of the week"
+  },
+  {
+   "name": "kicker",
+   "attr": "kicker",
+   "type": "String",
+   "reflect": false,
+   "doc": "Small capitals on the top strip"
+  },
+  {
+   "name": "layout",
+   "attr": "layout",
+   "type": "String",
+   "default": "'strip'",
+   "reflect": true,
+   "doc": "strip | rows",
+   "values": [
+    "strip",
+    "rows"
+   ]
+  },
+  {
+   "name": "start",
+   "attr": "start",
+   "type": "String",
+   "reflect": false,
+   "doc": "First day shown, as 2026-12-21. Empty: the first day in `days`, or this week."
+  },
+  {
+   "name": "days",
+   "attr": "days",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ date, items?: [{ id, label, detail?, slot?, href? }], note? }]: only the days that have something"
+  },
+  {
+   "name": "slots",
+   "attr": "slots",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[\"Lunch\", \"Dinner\"]: the places in a day, one column each in rows. An item says which with `slot`."
+  },
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "reflect": false,
+   "doc": "The chosen day in the strip, as 2026-12-24"
+  },
+  {
+   "name": "today",
+   "attr": "today",
+   "type": "String",
+   "reflect": false,
+   "doc": "The day marked as today, for examples and tests. Empty: the real one."
+  },
+  {
+   "name": "locale",
+   "attr": "locale",
+   "type": "String",
+   "reflect": false,
+   "doc": "Language of the day names: \"en-GB\". Empty: the closest `lang`, else the page's."
+  },
+  {
+   "name": "editable",
+   "attr": "editable",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Rows offer Add and Change"
+  },
+  {
+   "name": "intro",
+   "attr": "intro",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Fill the dots, or bring the rows in, when it comes on screen"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ week?: string, nothingPlanned?: string, emptySlot?: string, add?: string, change?: string, addTo?: string, changeThis?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-day-pick",
+   "cancelable": true
+  },
+  {
+   "name": "vg-day-edit",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Seven days, as a strip or as rows. Give only the days that have something. A day that has just been planned swells (strip) or takes a tint (rows).</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>Title of the week</td></tr><tr><td><code>kicker</code></td><td>string</td><td></td><td>Small capitals on the top strip</td></tr><tr><td><code>layout</code></td><td>string</td><td><code>strip</code></td><td>strip | rows</td></tr><tr><td><code>start</code></td><td>string</td><td></td><td>First day shown, as 2026-12-21. Empty: the first day in <code>days</code>, or this week.</td></tr><tr><td><code>days</code></td><td>array</td><td></td><td>[{ date, items?: [{ id, label, detail?, slot?, href? }], note? }]: only the days that have something</td></tr><tr><td><code>slots</code></td><td>array</td><td></td><td>[&quot;Lunch&quot;, &quot;Dinner&quot;]: the places in a day, one column each in rows. An item says which with <code>slot</code>.</td></tr><tr><td><code>value</code></td><td>string</td><td></td><td>The chosen day in the strip, as 2026-12-24</td></tr><tr><td><code>today</code></td><td>string</td><td></td><td>The day marked as today, for examples and tests. Empty: the real one.</td></tr><tr><td><code>locale</code></td><td>string</td><td></td><td>Language of the day names: &quot;en-GB&quot;. Empty: the closest <code>lang</code>, else the page's.</td></tr><tr><td><code>editable</code></td><td>boolean</td><td></td><td>Rows offer Add and Change</td></tr><tr><td><code>intro</code></td><td>boolean</td><td></td><td>Fill the dots, or bring the rows in, when it comes on screen</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ week?: string, nothingPlanned?: string, emptySlot?: string, add?: string, change?: string, addTo?: string, changeThis?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-day-pick</code></td><td><code>{ date, day }</code></td><td>Strip: a day is chosen. Cancelable.</td></tr><tr><td><code>vg-day-edit</code></td><td><code>{ date, slot, id }</code></td><td>Rows: Add (no <code>id</code>) or Change is pressed</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Tab</td><td>Next day, or next action</td></tr><tr><td>Enter / Space</td><td>Chooses the day</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>play()</code></td><td>Fills the dots again, or brings the rows in</td></tr><tr><td><code>point(date)</code></td><td>Brings a day into view and points at it</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "data/_frame.js",
+  "data/_logic.js",
+  "data/_words.js",
+  "data/week.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-week",
+  "url": "https://agent-ux.example/registry/r/agent-ux-week.json",
+  "wrapper": "registry/react/week.tsx",
+  "target": "components/agent-ux/week.tsx",
+  "component": "VgWeek",
+  "handlers": [
+   "onDayPick",
+   "onDayEdit"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-terms",
+ "next": "vg-busy-region"
+}

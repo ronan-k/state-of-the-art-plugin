@@ -1,0 +1,30 @@
+<vg-example id="overview" title="Sections that fold away" note="The mark travels to the section you choose. Folded, only the icons stay, and a dot says something is waiting." card>
+  <div class="ex-row">
+    <vg-side-rail id="sr" current="orders"></vg-side-rail>
+    <p class="ex-ev" id="sr-ev" data-nocode>Choose a section.</p>
+  </div>
+  <script type="module">
+    const rail = document.getElementById('sr');
+    rail.items = [
+      { id: 'home', label: 'Tonight', icon: 'home' },
+      { id: 'orders', label: 'Orders', icon: 'bag', count: 12 },
+      { id: 'refunds', label: 'Refunds', icon: 'coin', count: 2 },
+      { id: 'menu', label: 'Snack list', icon: 'book' },
+      { id: 'prefs', label: 'Preferences', icon: 'sliders', group: 'me' },
+    ];
+    rail.addEventListener('vg-navigate', (e) => { /* show that section; preventDefault() keeps the current one */ });
+  </script>
+  <script type="module" data-nocode>
+    document.getElementById('sr').addEventListener('vg-navigate', (e) => { document.getElementById('sr-ev').textContent = `vg-navigate ${e.detail.id}`; });
+  </script>
+</vg-example>
+
+<vg-example id="folded" title="Folded" note="Each icon keeps its name for screen readers, and shows it under the pointer.">
+  <vg-side-rail id="sf" current="servers" collapsed></vg-side-rail>
+  <script type="module">
+    document.getElementById('sf').items = [
+      { id: 'servers', label: 'Servers', icon: 'database' }, { id: 'logs', label: 'Logs', icon: 'terminal', count: 4 },
+      { id: 'network', label: 'Network', icon: 'globe' }, { id: 'keys', label: 'Access keys', icon: 'lock' },
+    ];
+  </script>
+</vg-example>

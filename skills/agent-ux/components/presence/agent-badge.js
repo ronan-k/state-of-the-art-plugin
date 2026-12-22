@@ -49,7 +49,7 @@ export class VgAgentBadge extends VgElement {
     :host(:not([variant="compact"])) { display: block; container-type: inline-size; }
     .badge {
       display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--vg-s-3) var(--vg-s-6);
-      padding: var(--vg-s-5) var(--vg-s-6); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius);
+      padding: var(--vg-s-5) var(--vg-s-6); background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none);
     }
     .name { font: var(--vg-heading-weight, 650) var(--vg-text-lg) / var(--vg-leading-tight) var(--vg-font-display); }
     .role { color: var(--vg-fg-2); font-size: var(--vg-text-sm); }
@@ -66,7 +66,7 @@ export class VgAgentBadge extends VgElement {
 
     .chip {
       display: inline-flex; align-items: center; gap: var(--vg-s-3); max-width: 100%; height: var(--vg-control-h); padding: 0 var(--vg-s-4) 0 var(--vg-s-3);
-      border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); cursor: pointer;
+      background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); cursor: pointer;
       font-size: var(--vg-text-sm); font-weight: 550;
       transition: background var(--vg-dur-1) var(--vg-ease-out);
     }

@@ -31,7 +31,7 @@ export class VgAttachment extends VgElement {
     .chip {
       position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--vg-s-4);
       width: 232px; max-width: 100%; min-height: 44px; padding: var(--vg-s-3) var(--vg-s-3) var(--vg-s-3) var(--vg-s-3);
-      border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); overflow: hidden;
+      background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); overflow: hidden;
     }
     :host([status="error"]) .chip { border-color: var(--vg-fail); }
     .thumb {

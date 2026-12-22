@@ -39,7 +39,7 @@ export class VgSuggestDoc extends VgElement {
 
   static styles = [changeStyles, css`
     :host { display: block; container-type: inline-size; }
-    .sd { border: var(--vg-border); border-radius: var(--vg-radius); background: var(--vg-surface); }
+    .sd { background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); }
     .tool {
       display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-3) var(--vg-s-4);
       padding: var(--vg-s-4) var(--vg-s-5); border-bottom: var(--vg-border);

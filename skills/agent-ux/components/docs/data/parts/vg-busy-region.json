@@ -1,0 +1,117 @@
+{
+ "tag": "vg-busy-region",
+ "name": "Busy region",
+ "d": "What was there stays readable while it is being updated",
+ "lib": "layers",
+ "code": "LA·01",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Still readable while it changes",
+   "note": "What was there steps back to 70 % and a line goes to and fro. Nothing shows for work shorter than 150 ms.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-busy-region id=\"br\" busy label=\"Drafting next week\" done-label=\"Next week is ready\" show-label>\n  <div class=\"ex-panel ex-stack\">\n    <p><strong>Monday</strong><br><span>Leek and potato soup</span></p>\n    <p><strong>Tuesday</strong><br><span>Lentil salad, poached egg</span></p>\n    <p><strong>Wednesday</strong><br><span>Roast squash, feta</span></p>\n  </div>\n</vg-busy-region>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"br-slow\">Draft again, 3 s</button>\n  <button type=\"button\" id=\"br-fast\">A quick one, 100 ms</button>\n  <button type=\"button\" id=\"br-on\">Busy on or off</button>\n</div>\n<script type=\"module\">\n  const region = document.getElementById('br');\n  const work = async (ms) => { region.busy = true; await new Promise((r) => setTimeout(r, ms)); region.busy = false; };\n  document.getElementById('br-slow')?.addEventListener('click', () => work(3000));\n  document.getElementById('br-fast')?.addEventListener('click', () => work(100));\n  document.getElementById('br-on')?.addEventListener('click', () => { region.busy = !region.busy; });\n</script>",
+   "code": "<vg-busy-region id=\"br\" busy label=\"Drafting next week\" done-label=\"Next week is ready\" show-label>\n  <div class=\"ex-panel ex-stack\">\n    <p><strong>Monday</strong><br><span>Leek and potato soup</span></p>\n    <p><strong>Tuesday</strong><br><span>Lentil salad, poached egg</span></p>\n    <p><strong>Wednesday</strong><br><span>Roast squash, feta</span></p>\n  </div>\n</vg-busy-region>\n<button type=\"button\" id=\"br-slow\">Draft again, 3 s</button>\n<button type=\"button\" id=\"br-fast\">A quick one, 100 ms</button>\n<button type=\"button\" id=\"br-on\">Busy on or off</button>\n<script type=\"module\">\n  const region = document.getElementById('br');\n  const work = async (ms) => { region.busy = true; await new Promise((r) => setTimeout(r, ms)); region.busy = false; };\n  document.getElementById('br-slow')?.addEventListener('click', () => work(3000));\n  document.getElementById('br-fast')?.addEventListener('click', () => work(100));\n  document.getElementById('br-on')?.addEventListener('click', () => { region.busy = !region.busy; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "block",
+   "title": "Hands off meanwhile",
+   "note": "With block, the controls inside can’t be used until it is over.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-busy-region busy block label=\"Saving the start list\">\n  <div class=\"ex-panel ex-row-center\"><p>Inès Martin, bib 418</p><button type=\"button\" class=\"ex-btn\">Change the bib</button></div>\n</vg-busy-region>",
+   "code": "<vg-busy-region busy block label=\"Saving the start list\">\n  <div class=\"ex-panel ex-row-center\"><p>Inès Martin, bib 418</p><button type=\"button\" class=\"ex-btn\">Change the bib</button></div>\n</vg-busy-region>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 560,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "loading busy refresh updating progress line",
+ "registry": "agent-ux-busy-region",
+ "file": "layers/busy-region.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "busy",
+   "attr": "busy",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Work is going on. The line waits 150 ms, so quick work never flickers."
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Updating'",
+   "reflect": false,
+   "doc": "What is going on, read aloud and shown: \"Drafting next week\""
+  },
+  {
+   "name": "doneLabel",
+   "attr": "done-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Read aloud when it is over: \"Next week is ready\""
+  },
+  {
+   "name": "showLabel",
+   "attr": "show-label",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Show the label under the line"
+  },
+  {
+   "name": "block",
+   "attr": "block",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Clicks inside do nothing while it is busy"
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p><code>busy</code>, <code>label</code>, <code>done-label</code>, <code>show-label</code>, <code>block</code>. Sets <code>aria-busy</code>; the label is read after 400 ms, so quick work stays silent.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "layers/busy-region.js"
+ ],
+ "install": {
+  "item": "agent-ux-busy-region",
+  "url": "https://agent-ux.example/registry/r/agent-ux-busy-region.json",
+  "wrapper": "registry/react/busy-region.tsx",
+  "target": "components/agent-ux/busy-region.tsx",
+  "component": "VgBusyRegion",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-week",
+ "next": "vg-command-palette"
+}

@@ -26,7 +26,7 @@ export class VgChecklistArtifact extends VgElement {
 
   static styles = css`
     :host { display: block; container-type: inline-size; }
-    .cl { background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }
+    .cl { background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none); }
     .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-2) var(--vg-s-5); padding: var(--vg-s-4) var(--vg-s-5); border-bottom: var(--vg-border); font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
     .top b { color: var(--vg-fg); font-weight: 600; font-variant-numeric: tabular-nums; }
     .away { display: inline-flex; align-items: center; gap: var(--vg-s-3); color: var(--vg-ink); font-weight: 550; font-size: var(--vg-text-xs); }

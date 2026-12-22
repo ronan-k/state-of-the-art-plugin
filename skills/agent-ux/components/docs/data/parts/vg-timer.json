@@ -1,0 +1,160 @@
+{
+ "tag": "vg-timer",
+ "name": "Timer",
+ "d": "Minutes going by, and a bell only if you asked for one",
+ "lib": "layers",
+ "code": "LA·13",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Eighteen minutes of rice",
+   "note": "The gauge fills as time goes. It rings only if you pressed Start, thirty seconds at most.",
+   "stage": "pad",
+   "width": 460,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-timer id=\"tm\" label=\"Rice, first stir\" seconds=\"1080\"></vg-timer>\n<script type=\"module\" data-nocode>\n  // The gallery card shows it under way.\n  if (document.documentElement.classList.contains('fr-fit-card')) { const t = document.getElementById('tm'); t.seconds = 1080; t.state = 'running'; }\n</script>",
+   "code": "<vg-timer id=\"tm\" label=\"Rice, first stir\" seconds=\"1080\"></vg-timer>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Time is up",
+   "note": "Three seconds, to see the end: the colour turns, it is announced, and Stop silences it.",
+   "stage": "pad",
+   "width": 460,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-timer id=\"td\" label=\"Tea\" seconds=\"3\"></vg-timer>\n<p class=\"ex-ev\" id=\"td-ev\" data-nocode>Press Start.</p>\n<script type=\"module\" data-nocode>\n  const t = document.getElementById('td');\n  for (const n of ['vg-start', 'vg-pause', 'vg-done', 'vg-stop']) t.addEventListener(n, (e) => { document.getElementById('td-ev').textContent = `${n} ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-timer id=\"td\" label=\"Tea\" seconds=\"3\"></vg-timer>",
+   "react": ""
+  },
+  {
+   "id": "compact",
+   "title": "Several at once",
+   "note": "compact holds on one line: for a header, or a corner of the screen while you read something else.",
+   "stage": "pad",
+   "width": 340,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-timer compact label=\"Rice\" seconds=\"1080\" state=\"running\"></vg-timer>\n  <vg-timer compact label=\"Stock\" seconds=\"2400\" state=\"running\"></vg-timer>\n  <vg-timer compact label=\"Parmesan crisps in the lower oven\" seconds=\"420\"></vg-timer>\n</div>",
+   "code": "<div class=\"ex-stack\">\n  <vg-timer compact label=\"Rice\" seconds=\"1080\" state=\"running\"></vg-timer>\n  <vg-timer compact label=\"Stock\" seconds=\"2400\" state=\"running\"></vg-timer>\n  <vg-timer compact label=\"Parmesan crisps in the lower oven\" seconds=\"420\"></vg-timer>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 460,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "timer countdown clock alarm minutes cooking",
+ "registry": "agent-ux-timer",
+ "file": "layers/timer.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Timer'",
+   "reflect": false,
+   "doc": "What is being timed: \"Rice\""
+  },
+  {
+   "name": "seconds",
+   "attr": "seconds",
+   "type": "Number",
+   "default": "300",
+   "reflect": false,
+   "doc": "Length in seconds"
+  },
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'idle'",
+   "reflect": true,
+   "doc": "idle | running | paused | done",
+   "values": [
+    "idle",
+    "running",
+    "paused",
+    "done"
+   ]
+  },
+  {
+   "name": "muted",
+   "attr": "muted",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "No sound at the end"
+  },
+  {
+   "name": "compact",
+   "attr": "compact",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "One line: for a header or a corner of the screen"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-done",
+   "cancelable": false
+  },
+  {
+   "name": "vg-start",
+   "cancelable": false
+  },
+  {
+   "name": "vg-pause",
+   "cancelable": false
+  },
+  {
+   "name": "vg-stop",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>label</code>, <code>seconds</code>, <code>state</code> (<code>idle</code>, <code>running</code>, <code>paused</code>, <code>done</code>), <code>muted</code>, <code>compact</code>. Methods <code>start()</code>, <code>pause()</code>, <code>reset()</code>, <code>stop()</code>; getter <code>left</code>. Events: <code>vg-start</code>, <code>vg-pause</code> <code>{ left }</code>, <code>vg-done</code> <code>{ label }</code>, <code>vg-stop</code>. It rings and vibrates only after a click on Start or on the sound button, 30 s at most.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "layers/_icons.js",
+  "layers/_logic.js",
+  "layers/_styles.js",
+  "layers/timer.js"
+ ],
+ "install": {
+  "item": "agent-ux-timer",
+  "url": "https://agent-ux.example/registry/r/agent-ux-timer.json",
+  "wrapper": "registry/react/timer.tsx",
+  "target": "components/agent-ux/timer.tsx",
+  "component": "VgTimer",
+  "handlers": [
+   "onDone",
+   "onStart",
+   "onPause",
+   "onStop"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-side-rail",
+ "next": "vg-top-bar"
+}

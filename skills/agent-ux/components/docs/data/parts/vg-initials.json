@@ -1,0 +1,107 @@
+{
+ "tag": "vg-initials",
+ "name": "Initials",
+ "d": "An account as two letters",
+ "lib": "controls",
+ "code": "CO·07",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "An account in two letters",
+   "note": "Three sizes. With an action it is a button; hover for the full name.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\"><vg-initials size=\"lg\" name=\"Inès Martin\"></vg-initials><vg-initials name=\"Camille Durand\" action=\"Open your account\"></vg-initials><vg-initials size=\"sm\" name=\"Hugo Marchand\"></vg-initials></div>",
+   "code": "<div class=\"ex-row-center\"><vg-initials size=\"lg\" name=\"Inès Martin\"></vg-initials><vg-initials name=\"Camille Durand\" action=\"Open your account\"></vg-initials><vg-initials size=\"sm\" name=\"Hugo Marchand\"></vg-initials></div>",
+   "react": ""
+  },
+  {
+   "id": "names",
+   "title": "Any name",
+   "note": "First and last word, or the first two letters when there is only one.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\"><vg-initials name=\"Jean-Marc de la Tour\"></vg-initials><vg-initials name=\"Noa\"></vg-initials><vg-initials name=\"Élodie Åkerström\"></vg-initials><vg-initials></vg-initials></div>",
+   "code": "<div class=\"ex-row-center\"><vg-initials name=\"Jean-Marc de la Tour\"></vg-initials><vg-initials name=\"Noa\"></vg-initials><vg-initials name=\"Élodie Åkerström\"></vg-initials><vg-initials></vg-initials></div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "avatar account user profile monogram initials",
+ "registry": "agent-ux-initials",
+ "file": "controls/initials.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": false,
+   "doc": "The full name, spoken and shown on hover: \"Camille Durand\""
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "String",
+   "default": "'md'",
+   "reflect": true,
+   "doc": "sm (28 px) | md (36 px) | lg (52 px)",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  {
+   "name": "action",
+   "attr": "action",
+   "type": "String",
+   "reflect": false,
+   "doc": "It opens something: draws a real button, spoken as this (\"Open your account\")"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>name</code></td><td>String</td><td></td><td>Full name, spoken and shown on hover</td></tr><tr><td><code>size</code></td><td>String</td><td><code>md</code></td><td>28, 36, 52 px</td></tr><tr><td><code>action</code></td><td>String</td><td></td><td>Makes it a button, spoken as this</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/initials.js",
+  "core/element.js",
+  "core/format.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-initials",
+  "url": "https://agent-ux.example/registry/r/agent-ux-initials.json",
+  "wrapper": "registry/react/initials.tsx",
+  "target": "components/agent-ux/initials.tsx",
+  "component": "VgInitials",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-icon-button",
+ "next": "vg-list"
+}

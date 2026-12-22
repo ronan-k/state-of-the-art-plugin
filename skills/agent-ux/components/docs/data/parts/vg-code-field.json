@@ -1,0 +1,217 @@
+{
+ "tag": "vg-code-field",
+ "name": "One-time code",
+ "d": "Six cells, one paste, and a new code when it runs out",
+ "lib": "inputs",
+ "code": "IN·03",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A code to type or paste",
+   "note": "Type it, or copy the whole sentence below and paste it: the digits find their cells. 482 913 is right, anything else is refused.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <vg-code-field id=\"cf\" label=\"Code sent to camille@example.com\" name=\"code\" value=\"482\" resend-in=\"45\"></vg-code-field>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"cf-paste\">Paste “Your code is 482 913.”</button>\n  <button type=\"button\" id=\"cf-wrong\">Paste a wrong one</button>\n  <p class=\"ex-ev\" id=\"cf-ev\">vg-code-complete fires with the last digit.</p>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('cf');\n  const ev = document.getElementById('cf-ev');\n  let t;\n  field.addEventListener('vg-code-complete', (e) => {\n    ev.textContent = `vg-code-complete: ${e.detail.value}`;\n    field.status = 'checking';\n    clearTimeout(t);\n    t = setTimeout(() => {\n      if (e.detail.value === '482913') field.status = 'ok';\n      else { field.status = 'idle'; field.error = 'That is not the code we sent. Check the last email.'; }\n    }, 900);\n  });\n  field.addEventListener('vg-code-resend', () => { ev.textContent = 'vg-code-resend'; });\n  const paste = (text) => {\n    field.focus();\n    const data = new DataTransfer();\n    data.setData('text', text);\n    field.shadowRoot.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true, composed: true }));\n  };\n  document.getElementById('cf-paste').addEventListener('click', () => paste('Your code is 482 913.'));\n  document.getElementById('cf-wrong').addEventListener('click', () => paste('111 222'));\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <vg-code-field id=\"cf\" label=\"Code sent to camille@example.com\" name=\"code\" value=\"482\" resend-in=\"45\"></vg-code-field>\n</div>\n<button type=\"button\" id=\"cf-paste\">Paste “Your code is 482 913.”</button>\n<button type=\"button\" id=\"cf-wrong\">Paste a wrong one</button>\n<p id=\"cf-ev\">vg-code-complete fires with the last digit.</p>\n<script type=\"module\">\n  const field = document.getElementById('cf');\n  const ev = document.getElementById('cf-ev');\n  let t;\n  field.addEventListener('vg-code-complete', (e) => {\n    ev.textContent = `vg-code-complete: ${e.detail.value}`;\n    field.status = 'checking';\n    clearTimeout(t);\n    t = setTimeout(() => {\n      if (e.detail.value === '482913') field.status = 'ok';\n      else { field.status = 'idle'; field.error = 'That is not the code we sent. Check the last email.'; }\n    }, 900);\n  });\n  field.addEventListener('vg-code-resend', () => { ev.textContent = 'vg-code-resend'; });\n  const paste = (text) => {\n    field.focus();\n    const data = new DataTransfer();\n    data.setData('text', text);\n    field.shadowRoot.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true, composed: true }));\n  };\n  document.getElementById('cf-paste').addEventListener('click', () => paste('Your code is 482 913.'));\n  document.getElementById('cf-wrong').addEventListener('click', () => paste('111 222'));\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Refused",
+   "note": "The words say what to do. The next digit clears the colour.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <vg-code-field label=\"Code sent to +33 6 12 34 56 78\" name=\"code\" value=\"482931\" error=\"This code has expired. Ask for a new one.\" resend-in=\"0.01\"></vg-code-field>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <vg-code-field label=\"Code sent to +33 6 12 34 56 78\" name=\"code\" value=\"482931\" error=\"This code has expired. Ask for a new one.\" resend-in=\"0.01\"></vg-code-field>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Accepted, and four digits",
+   "note": "Accepted cells turn one after the other. The length is yours.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-code-field label=\"Door code\" name=\"door\" length=\"4\" value=\"7204\" status=\"ok\"></vg-code-field>\n    <vg-code-field label=\"Locker code\" name=\"locker\" length=\"4\" hint=\"On the screen of the parcel locker\"></vg-code-field>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-code-field label=\"Door code\" name=\"door\" length=\"4\" value=\"7204\" status=\"ok\"></vg-code-field>\n    <vg-code-field label=\"Locker code\" name=\"locker\" length=\"4\" hint=\"On the screen of the parcel locker\"></vg-code-field>\n  </div>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 480,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "otp code verification sms email 2fa pin digits paste resend countdown sign in login input",
+ "registry": "agent-ux-code-field",
+ "file": "inputs/code-field.js",
+ "module": "inputs/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What to type: \"Code sent to camille@example.com\". Empty: \"One-time code\", in the language of the page."
+  },
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": true,
+   "doc": "Key in events and in a surrounding form"
+  },
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "reflect": false,
+   "doc": "The digits so far"
+  },
+  {
+   "name": "length",
+   "attr": "length",
+   "type": "Number",
+   "default": "6",
+   "reflect": false,
+   "doc": "How many digits the code has (3 to 8)"
+  },
+  {
+   "name": "hint",
+   "attr": "hint",
+   "type": "String",
+   "reflect": false,
+   "doc": "One line of help above the cells"
+  },
+  {
+   "name": "error",
+   "attr": "error",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is wrong: \"This code has expired\". Clears the cells' colour on the next digit."
+  },
+  {
+   "name": "status",
+   "attr": "status",
+   "type": "String",
+   "default": "'idle'",
+   "reflect": true,
+   "doc": "idle | checking | ok",
+   "values": [
+    "idle",
+    "checking",
+    "ok"
+   ]
+  },
+  {
+   "name": "resendIn",
+   "attr": "resend-in",
+   "type": "Number",
+   "reflect": false,
+   "doc": "Seconds before a new code can be asked for (0: no such button)"
+  },
+  {
+   "name": "resendLabel",
+   "attr": "resend-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "The button that asks for a new code. Empty: \"New code\", in the language of the page."
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Seen, not changed"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ code?: string, newCode?: string, newCodeIn?: string, checking?: string, accepted?: string, canAsk?: string, sent?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-field-input",
+   "cancelable": false
+  },
+  {
+   "name": "vg-code-complete",
+   "cancelable": false
+  },
+  {
+   "name": "vg-code-resend",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "inputs/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A one-time code. One real input under drawn cells, so paste, autofill from a message and screen readers work. Pasting a whole sentence keeps the digits.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>What to type: &quot;Code sent to camille@example.com&quot;. Empty: &quot;One-time code&quot;, in the language of the page.</td></tr><tr><td><code>name</code></td><td>string</td><td></td><td>Key in events and in a surrounding form</td></tr><tr><td><code>value</code></td><td>string</td><td></td><td>The digits so far</td></tr><tr><td><code>length</code></td><td>number</td><td><code>6</code></td><td>How many digits the code has (3 to 8)</td></tr><tr><td><code>hint</code></td><td>string</td><td></td><td>One line of help above the cells</td></tr><tr><td><code>error</code></td><td>string</td><td></td><td>What is wrong: &quot;This code has expired&quot;. Clears the cells' colour on the next digit.</td></tr><tr><td><code>status</code></td><td>string</td><td><code>idle</code></td><td>idle | checking | ok</td></tr><tr><td><code>resendIn</code> (<code>resend-in</code>)</td><td>number</td><td></td><td>Seconds before a new code can be asked for (0: no such button)</td></tr><tr><td><code>resendLabel</code> (<code>resend-label</code>)</td><td>string</td><td></td><td>The button that asks for a new code. Empty: &quot;New code&quot;, in the language of the page.</td></tr><tr><td><code>disabled</code></td><td>boolean</td><td></td><td>Seen, not changed</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ code?: string, newCode?: string, newCodeIn?: string, checking?: string, accepted?: string, canAsk?: string, sent?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-field-input</code></td><td><code>{ name, value }</code></td><td>At each digit</td></tr><tr><td><code>vg-code-complete</code></td><td><code>{ name, value }</code></td><td>With the last digit. Set <code>status</code> to <code>checking</code>, then <code>ok</code>, or set <code>error</code></td></tr><tr><td><code>vg-code-resend</code></td><td><code>{ name }</code></td><td>A new code is asked for; the count starts again. Cancelable.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>0 to 9</td><td>Fills the cell; on a full cell, replaces it</td></tr><tr><td>Backspace</td><td>Removes the last digit</td></tr><tr><td>Left / Right</td><td>Moves between cells</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>clear()</code></td><td>Empties the cells and puts the caret in the first</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "inputs/_field.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "inputs/code-field.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-code-field",
+  "url": "https://agent-ux.example/registry/r/agent-ux-code-field.json",
+  "wrapper": "registry/react/code-field.tsx",
+  "target": "components/agent-ux/code-field.tsx",
+  "component": "VgCodeField",
+  "handlers": [
+   "onInput",
+   "onComplete",
+   "onResend"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-checkbox",
+ "next": "vg-date-field"
+}

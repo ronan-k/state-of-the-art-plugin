@@ -173,7 +173,9 @@
    "onToggle"
   ]
  },
- "usedBy": [],
+ "usedBy": [
+  "vg-list"
+ ],
  "usedIn": [
   {
    "label": "Operator desk demo",

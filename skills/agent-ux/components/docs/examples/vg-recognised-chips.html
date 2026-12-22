@@ -1,0 +1,32 @@
+<vg-example id="overview" title="From the sentence to the lists" note="Each thing you said leaves its word and lands in the right list. Cancel shrinks them away, one after the other." card width="560">
+  <style>
+    .sb { padding: var(--vg-s-6); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }
+    .sy { margin: 0 0 var(--vg-s-6); font: var(--vg-heading-weight, 600) var(--vg-text-xl) / 1.5 var(--vg-font-display); }
+    .sy b { font-weight: inherit; color: var(--vg-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  </style>
+  <div class="sb"><p class="sy" id="sy">“We are out of <b data-c="milk">milk</b>, get <b data-c="eggs">six eggs</b> and <b data-c="basil">basil</b>, and I must <b data-c="plumber">call the plumber</b>.”</p>
+  <vg-recognised-chips id="ch" lists='[{"id":"shop","label":"To buy","empty":"Nothing to buy"},{"id":"todo","label":"To do","empty":"Nothing to do"}]'></vg-recognised-chips></div>
+  <div class="ex-bar"><button type="button" id="ch-go">Sort it</button><button type="button" id="ch-no">Cancel</button></div>
+  <script type="module">
+    const el = document.getElementById('ch');
+    const word = (c) => document.querySelector(`#sy [data-c="${c}"]`);
+    document.getElementById('ch-go').onclick = () => el.take([
+      { id: 'milk', text: 'Milk', list: 'shop', from: word('milk') },
+      { id: 'eggs', text: 'Eggs', note: '6', list: 'shop', from: word('eggs') },
+      { id: 'basil', text: 'Basil', list: 'shop', from: word('basil') },
+      { id: 'plumber', text: 'Call the plumber', list: 'todo', from: word('plumber') },
+    ]);
+    document.getElementById('ch-no').onclick = () => el.cancel();
+  </script>
+  <script type="module" data-nocode>
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    await wait(700);
+    document.getElementById('ch-go').click();
+    while (document.documentElement.classList.contains('fr-fit-card')) { await wait(3600); document.getElementById('ch-no').click(); await wait(1500); document.getElementById('ch-go').click(); }
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Already sorted" note="Chips are plain data too. Each has its own remove button; the keyboard moves on to the next chip when one goes." width="560">
+  <vg-recognised-chips lists='[{"id":"shop","label":"To buy","empty":"Nothing to buy"},{"id":"todo","label":"To do","empty":"Nothing to do"}]'
+    chips='[{"id":1,"text":"Oat milk","note":"2","list":"shop"},{"id":2,"text":"The big box of dishwasher tablets from the shop by the station","list":"shop"},{"id":3,"text":"Lemons","list":"shop"}]'></vg-recognised-chips>
+</vg-example>

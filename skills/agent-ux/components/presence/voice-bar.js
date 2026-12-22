@@ -55,7 +55,7 @@ export class VgVoiceBar extends VgElement {
     .bar {
       display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--vg-s-4) var(--vg-s-6);
       padding: var(--vg-s-5) var(--vg-s-6); min-height: 64px;
-      background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius);
+      background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none);
     }
     .top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--vg-s-4); }
     .state { font-weight: 600; font-size: var(--vg-text-md); line-height: var(--vg-leading-tight); }

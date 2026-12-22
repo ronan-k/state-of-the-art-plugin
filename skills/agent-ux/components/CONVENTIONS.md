@@ -142,3 +142,10 @@ everything). The dev server is already running on port 4173; do not start anothe
 Tall pages: `--full` captures everything.
 
 Your report lists: components built (tag names), what you verified and how, and what is **not** done or not verified.
+
+## Anatomy tokens
+
+A framed surface reads how it is built, not only its colours, so a brand can change its silhouette:
+`background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none);`
+Header strips, tier marks, label and value rows, footers and button rows have their own tokens (`--vg-head-*`, `--vg-mark-*`,
+`--vg-kv-*`, `--vg-foot-*`, `--vg-action*`). They are listed with their defaults in `tokens/tokens.css`; the defaults draw the plain card.

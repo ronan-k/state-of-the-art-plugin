@@ -1,0 +1,180 @@
+{
+ "tag": "vg-nav-list",
+ "name": "Navigation list",
+ "d": "Rows that lead somewhere, with a chevron that steps forward",
+ "lib": "data",
+ "code": "DA·08",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Where next",
+   "note": "Put the pointer on a row: its chevron steps forward. A row can carry an icon, a picture, a count.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-nav-list id=\"nl\" kicker=\"Before tonight\"></vg-nav-list>\n<script type=\"module\">\n  document.getElementById('nl').items = [\n    { id: 'shop', label: 'Shopping', detail: 'Cream and lemons are missing', meta: '2 left', icon: 'bag', href: '#shopping' },\n    { id: 'cards', label: 'Recipes for this week', detail: 'Leek tart, soup, raclette, rice', meta: '4', icon: 'layers', href: '#recipes' },\n    { id: 'guests', label: 'Guests', detail: 'Jo has not answered yet', meta: '3 of 4', icon: 'user', href: '#guests' },\n    { id: 'cellar', label: 'Cellar', detail: 'Opens in January', icon: 'lock', disabled: true },\n  ];\n</script>",
+   "code": "<vg-nav-list id=\"nl\" kicker=\"Before tonight\"></vg-nav-list>\n<script type=\"module\">\n  document.getElementById('nl').items = [\n    { id: 'shop', label: 'Shopping', detail: 'Cream and lemons are missing', meta: '2 left', icon: 'bag', href: '#shopping' },\n    { id: 'cards', label: 'Recipes for this week', detail: 'Leek tart, soup, raclette, rice', meta: '4', icon: 'layers', href: '#recipes' },\n    { id: 'guests', label: 'Guests', detail: 'Jo has not answered yet', meta: '3 of 4', icon: 'user', href: '#guests' },\n    { id: 'cellar', label: 'Cellar', detail: 'Opens in January', icon: 'lock', disabled: true },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "actions",
+   "title": "With one thing to do",
+   "note": "The name leads to the page, the button acts here. New rows rise in.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-nav-list id=\"nl-act\" label=\"Shared with you\"></vg-nav-list>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"nl-ev\">Accept one.</p></div>\n<script type=\"module\">\n  const pic = (a, b) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><rect width=\"36\" height=\"36\" fill=\"${a}\"/><circle cx=\"18\" cy=\"18\" r=\"11\" fill=\"${b}\"/></svg>`)}`;\n  const list = document.getElementById('nl-act');\n  list.items = [\n    { id: '1', label: 'Buckwheat pancakes', detail: 'From Inès Martin', image: pic('#d9c3a0', '#8a5a2b'), action: 'Accept', href: '#pancakes' },\n    { id: '2', label: 'The soup we had in Porto, or something close to it', detail: 'From Jo', image: pic('#cfe0c4', '#4c7a3d'), action: 'Accept', href: '#soup' },\n  ];\n  list.addEventListener('vg-nav-action', (e) => {\n    list.items = list.items.filter((i) => i.id !== e.detail.id);\n    document.getElementById('nl-ev').textContent = `vg-nav-action: ${e.detail.item.label}`;\n  });\n</script>",
+   "code": "<vg-nav-list id=\"nl-act\" label=\"Shared with you\"></vg-nav-list>\n<p id=\"nl-ev\">Accept one.</p>\n<script type=\"module\">\n  const pic = (a, b) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 36 36\"><rect width=\"36\" height=\"36\" fill=\"${a}\"/><circle cx=\"18\" cy=\"18\" r=\"11\" fill=\"${b}\"/></svg>`)}`;\n  const list = document.getElementById('nl-act');\n  list.items = [\n    { id: '1', label: 'Buckwheat pancakes', detail: 'From Inès Martin', image: pic('#d9c3a0', '#8a5a2b'), action: 'Accept', href: '#pancakes' },\n    { id: '2', label: 'The soup we had in Porto, or something close to it', detail: 'From Jo', image: pic('#cfe0c4', '#4c7a3d'), action: 'Accept', href: '#soup' },\n  ];\n  list.addEventListener('vg-nav-action', (e) => {\n    list.items = list.items.filter((i) => i.id !== e.detail.id);\n    document.getElementById('nl-ev').textContent = `vg-nav-action: ${e.detail.item.label}`;\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "plain",
+   "title": "Inside a card, and empty",
+   "note": "Without its own frame, and with the row someone is on.",
+   "stage": "pad",
+   "width": 440,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack-lg\">\n  <div class=\"ex-panel\"><vg-nav-list plain current=\"b\" items='[{\"id\":\"a\",\"label\":\"Profile\"},{\"id\":\"b\",\"label\":\"Reminders\",\"meta\":\"3 on\"},{\"id\":\"c\",\"label\":\"Language\",\"meta\":\"English\"}]'></vg-nav-list></div>\n  <vg-nav-list label=\"Alerts\" empty=\"Nothing needs you.\"></vg-nav-list>\n</div>",
+   "code": "<div class=\"ex-stack-lg\">\n  <div class=\"ex-panel\"><vg-nav-list plain current=\"b\" items='[{\"id\":\"a\",\"label\":\"Profile\"},{\"id\":\"b\",\"label\":\"Reminders\",\"meta\":\"3 on\"},{\"id\":\"c\",\"label\":\"Language\",\"meta\":\"English\"}]'></vg-nav-list></div>\n  <vg-nav-list label=\"Alerts\" empty=\"Nothing needs you.\"></vg-nav-list>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 480,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "list rows navigation chevron menu settings links thumbnail icon action accept",
+ "registry": "agent-ux-nav-list",
+ "file": "data/nav-list.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Title of the list"
+  },
+  {
+   "name": "kicker",
+   "attr": "kicker",
+   "type": "String",
+   "reflect": false,
+   "doc": "Small capitals on the top strip"
+  },
+  {
+   "name": "items",
+   "attr": "items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label, detail?, meta?, href?, icon?, image?, action?, disabled? }]: `action` is the word on a button at the end of the row, instead of the chevron"
+  },
+  {
+   "name": "plain",
+   "attr": "plain",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "No frame: rows between plain rules, for a page that is already a card"
+  },
+  {
+   "name": "current",
+   "attr": "current",
+   "type": "String",
+   "reflect": false,
+   "doc": "Id of the row someone is on"
+  },
+  {
+   "name": "empty",
+   "attr": "empty",
+   "type": "String",
+   "reflect": false,
+   "doc": "What to say when there is nothing in it. Empty: \"Nothing here yet.\", in the language of the page."
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ list?: string, noRows?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-nav-pick",
+   "cancelable": true
+  },
+  {
+   "name": "vg-nav-action",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Rows that lead somewhere, or rows with one action. With <code>action</code>, the name is the link and the button acts here: two targets, never one inside the other.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>Title of the list</td></tr><tr><td><code>kicker</code></td><td>string</td><td></td><td>Small capitals on the top strip</td></tr><tr><td><code>items</code></td><td>array</td><td></td><td>[{ id, label, detail?, meta?, href?, icon?, image?, action?, disabled? }]: <code>action</code> is the word on a button at the end of the row, instead of the chevron</td></tr><tr><td><code>plain</code></td><td>boolean</td><td></td><td>No frame: rows between plain rules, for a page that is already a card</td></tr><tr><td><code>current</code></td><td>string</td><td></td><td>Id of the row someone is on</td></tr><tr><td><code>empty</code></td><td>string</td><td></td><td>What to say when there is nothing in it. Empty: &quot;Nothing here yet.&quot;, in the language of the page.</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ list?: string, noRows?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-nav-pick</code></td><td><code>{ id, item }</code></td><td>A row is chosen; prevent it to route in the page. Cancelable.</td></tr><tr><td><code>vg-nav-action</code></td><td><code>{ id, item }</code></td><td>The button of a row is pressed</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Tab</td><td>Next row</td></tr><tr><td>Enter</td><td>Follows it</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>point(id)</code></td><td>Brings a row into view and tints it for a second</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "data/_frame.js",
+  "data/_logic.js",
+  "data/_words.js",
+  "data/nav-list.js",
+  "inputs/_icons.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-nav-list",
+  "url": "https://agent-ux.example/registry/r/agent-ux-nav-list.json",
+  "wrapper": "registry/react/nav-list.tsx",
+  "target": "components/agent-ux/nav-list.tsx",
+  "component": "VgNavList",
+  "handlers": [
+   "onPick",
+   "onAction"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-mark-text",
+ "next": "vg-page-title"
+}

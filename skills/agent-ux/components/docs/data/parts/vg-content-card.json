@@ -1,0 +1,180 @@
+{
+ "tag": "vg-content-card",
+ "name": "Content card",
+ "d": "A picture, a name, two facts and a heart",
+ "lib": "data",
+ "code": "DA·03",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Two recipes",
+   "note": "The card is the link and rises under the pointer. The heart is its own button, and swells when it fills. Without a picture, the brand's surface and a letter.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-grid-2\" style=\"grid-template-columns: 1fr 1fr\">\n  <vg-content-card id=\"cc-a\" heading=\"Leek tart\" tag=\"Main course\" details='[\"40 min\",\"4 people\"]' href=\"#leek-tart\" likeable liked></vg-content-card>\n  <vg-content-card heading=\"Rice pudding\" details='[\"1 h 10\",\"6 people\"]' href=\"#rice-pudding\" likeable></vg-content-card>\n</div>\n<script type=\"module\">\n  // A drawn stand-in for a photo: a tart on a table.\n  document.getElementById('cc-a').image = `data:image/svg+xml,${encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"#5f7466\"/><path d=\"M0 210h400v90H0z\" fill=\"#4c5f53\"/><ellipse cx=\"205\" cy=\"182\" rx=\"150\" ry=\"86\" fill=\"#2f3b34\" opacity=\".35\"/><ellipse cx=\"200\" cy=\"166\" rx=\"150\" ry=\"86\" fill=\"#c98b45\"/><ellipse cx=\"200\" cy=\"160\" rx=\"132\" ry=\"73\" fill=\"#f0d58c\"/><g fill=\"none\" stroke-width=\"9\"><ellipse cx=\"150\" cy=\"140\" rx=\"19\" ry=\"11\" stroke=\"#8fae5d\"/><ellipse cx=\"205\" cy=\"124\" rx=\"19\" ry=\"11\" stroke=\"#a9c274\"/><ellipse cx=\"258\" cy=\"142\" rx=\"19\" ry=\"11\" stroke=\"#7f9f4e\"/><ellipse cx=\"172\" cy=\"176\" rx=\"19\" ry=\"11\" stroke=\"#a9c274\"/><ellipse cx=\"232\" cy=\"182\" rx=\"19\" ry=\"11\" stroke=\"#8fae5d\"/><ellipse cx=\"284\" cy=\"172\" rx=\"17\" ry=\"10\" stroke=\"#a9c274\"/><ellipse cx=\"118\" cy=\"166\" rx=\"16\" ry=\"10\" stroke=\"#7f9f4e\"/><ellipse cx=\"198\" cy=\"152\" rx=\"15\" ry=\"9\" stroke=\"#7f9f4e\"/></g></svg>')}`;\n  document.addEventListener('vg-card-open', (e) => e.preventDefault());\n</script>",
+   "code": "<div class=\"ex-grid-2\" style=\"grid-template-columns: 1fr 1fr\">\n  <vg-content-card id=\"cc-a\" heading=\"Leek tart\" tag=\"Main course\" details='[\"40 min\",\"4 people\"]' href=\"#leek-tart\" likeable liked></vg-content-card>\n  <vg-content-card heading=\"Rice pudding\" details='[\"1 h 10\",\"6 people\"]' href=\"#rice-pudding\" likeable></vg-content-card>\n</div>\n<script type=\"module\">\n  // A drawn stand-in for a photo: a tart on a table.\n  document.getElementById('cc-a').image = `data:image/svg+xml,${encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"#5f7466\"/><path d=\"M0 210h400v90H0z\" fill=\"#4c5f53\"/><ellipse cx=\"205\" cy=\"182\" rx=\"150\" ry=\"86\" fill=\"#2f3b34\" opacity=\".35\"/><ellipse cx=\"200\" cy=\"166\" rx=\"150\" ry=\"86\" fill=\"#c98b45\"/><ellipse cx=\"200\" cy=\"160\" rx=\"132\" ry=\"73\" fill=\"#f0d58c\"/><g fill=\"none\" stroke-width=\"9\"><ellipse cx=\"150\" cy=\"140\" rx=\"19\" ry=\"11\" stroke=\"#8fae5d\"/><ellipse cx=\"205\" cy=\"124\" rx=\"19\" ry=\"11\" stroke=\"#a9c274\"/><ellipse cx=\"258\" cy=\"142\" rx=\"19\" ry=\"11\" stroke=\"#7f9f4e\"/><ellipse cx=\"172\" cy=\"176\" rx=\"19\" ry=\"11\" stroke=\"#a9c274\"/><ellipse cx=\"232\" cy=\"182\" rx=\"19\" ry=\"11\" stroke=\"#8fae5d\"/><ellipse cx=\"284\" cy=\"172\" rx=\"17\" ry=\"10\" stroke=\"#a9c274\"/><ellipse cx=\"118\" cy=\"166\" rx=\"16\" ry=\"10\" stroke=\"#7f9f4e\"/><ellipse cx=\"198\" cy=\"152\" rx=\"15\" ry=\"9\" stroke=\"#7f9f4e\"/></g></svg>')}`;\n  document.addEventListener('vg-card-open', (e) => e.preventDefault());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Alone, with a long name",
+   "note": "No link, no heart: a card to look at. Anything can go under the facts.",
+   "stage": "pad",
+   "width": 280,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-content-card heading=\"Slow-cooked shoulder of lamb with preserved lemon and the last of the olives\" details='[\"4 h 30\",\"8 people\",\"Better the next day\"]'></vg-content-card>",
+   "code": "<vg-content-card heading=\"Slow-cooked shoulder of lamb with preserved lemon and the last of the olives\" details='[\"4 h 30\",\"8 people\",\"Better the next day\"]'></vg-content-card>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 560,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "card image photo recipe product favourite like heart hover link grid",
+ "registry": "agent-ux-content-card",
+ "file": "data/content-card.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "Its name"
+  },
+  {
+   "name": "image",
+   "attr": "image",
+   "type": "String",
+   "reflect": false,
+   "doc": "Picture address. Without one, the brand's surface with the first letter."
+  },
+  {
+   "name": "alt",
+   "attr": "alt",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the picture shows, for someone who cannot see it. Empty when it adds nothing to the name."
+  },
+  {
+   "name": "details",
+   "attr": "details",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Two or three facts: [\"25 min\", \"4 people\"]"
+  },
+  {
+   "name": "tag",
+   "attr": "tag",
+   "type": "String",
+   "reflect": false,
+   "doc": "One word on the picture: \"Dessert\""
+  },
+  {
+   "name": "href",
+   "attr": "href",
+   "type": "String",
+   "reflect": false,
+   "doc": "Where it leads"
+  },
+  {
+   "name": "likeable",
+   "attr": "likeable",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Offer the heart"
+  },
+  {
+   "name": "liked",
+   "attr": "liked",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The heart is full"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ keep?: string, kept?: string, unkept?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-card-open",
+   "cancelable": true
+  },
+  {
+   "name": "vg-like",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A thing with a picture. The link covers the card, the heart stays its own button. The slot goes under the facts.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>heading</code></td><td>string</td><td></td><td>Its name</td></tr><tr><td><code>image</code></td><td>string</td><td></td><td>Picture address. Without one, the brand's surface with the first letter.</td></tr><tr><td><code>alt</code></td><td>string</td><td></td><td>What the picture shows, for someone who cannot see it. Empty when it adds nothing to the name.</td></tr><tr><td><code>details</code></td><td>array</td><td></td><td>Two or three facts: [&quot;25 min&quot;, &quot;4 people&quot;]</td></tr><tr><td><code>tag</code></td><td>string</td><td></td><td>One word on the picture: &quot;Dessert&quot;</td></tr><tr><td><code>href</code></td><td>string</td><td></td><td>Where it leads</td></tr><tr><td><code>likeable</code></td><td>boolean</td><td></td><td>Offer the heart</td></tr><tr><td><code>liked</code></td><td>boolean</td><td></td><td>The heart is full</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ keep?: string, kept?: string, unkept?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-card-open</code></td><td><code>{ href }</code></td><td>The card is followed; prevent it to route in the page. Cancelable.</td></tr><tr><td><code>vg-like</code></td><td><code>{ liked }</code></td><td>The heart is pressed. Cancelable.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Tab</td><td>The card, then its heart</td></tr><tr><td>Enter</td><td>Follows the card, or presses the heart</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "data/_logic.js",
+  "data/_picture.js",
+  "data/_words.js",
+  "data/content-card.js",
+  "inputs/_icons.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-content-card",
+  "url": "https://agent-ux.example/registry/r/agent-ux-content-card.json",
+  "wrapper": "registry/react/content-card.tsx",
+  "target": "components/agent-ux/content-card.tsx",
+  "component": "VgContentCard",
+  "handlers": [
+   "onOpen",
+   "onLike"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-chevron-steps",
+ "next": "vg-cover"
+}
