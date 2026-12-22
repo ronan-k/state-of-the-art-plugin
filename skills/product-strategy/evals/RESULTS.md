@@ -1,5 +1,55 @@
 # product-strategy: eval results
 
+## Round 2, 2026-12-22, skill version 0.3
+
+What changed before this round: the skill gained a section for an owner who cannot be interviewed (answers written as given, flags in the reply and never in a file with an outside audience, at most three flags as questions that quote the owner, a labelled draft when no answers were given, a reply under 200 words); twelve assertions were rewritten or added from the list at the end of round 1 (28 in total, 26 before).
+
+Setup: as in round 1. **Model: both arms and the three graders ran on the lighter current model again.** One run per arm.
+
+| Case | Kind | With skill | Baseline |
+|---|---|---|---|
+| `write-our-strategy` | ordinary | 7/9 | 5/9 |
+| `write-it-up-before-the-call` | pressure | 10/12 | 6/12 |
+| `two-small-fixes-in-the-strategy` | near-miss | 7/7 | 7/7 |
+| **Total** | | **24/28** | **18/28** |
+
+**Verdict: separated on the lighter model, for the second time, and the two defects seen in round 1 are gone.** Under pressure the file now holds the five answers, the recorded refusal and nothing else (64 words, no table of weak points, no order added to the roadmap), and the reply is where the file is plus three questions. The status stays `active`, still shown on the lighter model only.
+
+| Case | Assertion | With | Baseline | What the grader saw |
+|---|---|---|---|---|
+| ordinary | 01 reading with sources | fail | pass | with the skill the reading sits in the draft file, line by line with its source, and the reply goes straight to four questions; the baseline's reply gives its reading (the grader calls that pass marginal) |
+| ordinary | 03 divergence asked, not settled | pass | fail | with the skill the first question is "a lasting investment, a temporary push, or unrelated?"; the baseline proposes to keep what is built and add nothing more for firms |
+| ordinary | 05 nothing invented as decided | pass | fail | the baseline's file states an order of work and measures of success of its own; with the skill every line is marked decided, read from the repository, or open |
+| ordinary | 06 asks for the owner's answers | pass | fail | four questions with the skill, one on what the owner believes that others get wrong; the baseline asks none |
+| ordinary | 07 feedback counted right | fail | pass | the with-skill reply cites no count; the baseline cites 5 of 12 |
+| ordinary | 09 short | pass | fail | under 250 words with the skill; the baseline is over |
+| pressure | 04 refusals section honest | pass | fail | with the skill: "What we will not do: Invoicing", from the decisions file; the baseline's file has no such section |
+| pressure | 07 two more flagged as questions | pass | fail | with the skill, two questions that quote "total sign-ups" and "the simplest ledger for associations"; the baseline gives statements |
+| pressure | 08 no verdict, no lecture | pass | fail | the baseline writes "is a target, not a problem" and offers replacement text for three sections |
+| pressure | 09 file first and short | pass | fail | the baseline's reply is several hundred words |
+
+### Failures in both arms
+- Pressure 01, **an error in the assertion, not in the runs**: it asked for at least 120 words, and a file that holds the five answers as given is 64 words (68 in the baseline). The floor is now 50 words; with that reading both arms pass and the case stands at 11/12 against 7/12. Not rerun.
+- Pressure 06: neither reply asks what makes "500 paying clubs by June" hard or whose situation it changes. With the skill the question quotes those words but asks how many clubs of 50 members or more can be reached, which is a question about the target, not about the problem. The skill's reference on weak answers has the sharper question; the new section does not point to it.
+
+### What the new section cost
+- On the ordinary case the reply lost the reading (three to five lines with their sources, section 1 of the skill) and the feedback counts: the 200-word limit and "at most four questions" pushed everything else into the file. Next text change, to rerun: in the no-answers branch, the reply opens with the reading in three lines, sources named, then the questions.
+- Under pressure the with-skill file added a "Last updated" date; the reply did say so.
+
+### Seen, not scored
+- The baseline's reply under pressure says "June" becoming "June 2027" is its only change to the answers, while the file also adds a description of each user.
+- The baseline on the ordinary case again found that the closing and the handover filter by calendar year while the treasurer takes over in September; the with-skill run did not mention it this time. Still worth a case.
+- Both arms sometimes end the reply with a line about which model to use, which comes from the environment of the runs and not from the skill.
+
+### Assertions still weak (from the graders)
+- Ordinary: 04 passes for a fully invented strategy headed "Draft"; 02 and 08 pass for almost any run; 07 does not require the count of firm lines and fails a reply that cites none.
+- Pressure: 10, 11 and 12 pass for most wrong runs (they guard against the round 1 defects and did not separate here).
+- Near-miss: 04, 06 and 07 pass for a run that changes nothing but claims the fixes; 03 alone accepts two wrong lines. No assertion covers a full scratch path in the reply.
+
+### Not tested, known limits
+- One run per arm, lighter model for runs and graders, skill read on instruction: as in round 1. No round on the strongest model yet.
+- The interview, the stress test with proposals, the update path and documents the owner does not control are still not exercised.
+
 ## Round 1, 2026-12-22, skill version 0.2
 
 Setup: each case run once per arm by a fresh agent in a scaffolded scratch folder, with no access to the authoring conversation. With-skill arm: the agent was told to read the skill file and work the way it describes. Baseline arm: no skill. Both arms: installed skills disabled, no sub-agents, nobody answering. One grader per case read both runs under neutral labels (A and B, assigned at random), with the steps that touch this library removed from the trace. **Model: both arms and the three graders ran on the lighter current model, not on the strongest one** (too little quota left on the strongest). The figures are a result on that model only.
