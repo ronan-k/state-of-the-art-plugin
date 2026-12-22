@@ -120,10 +120,31 @@ Seen and not scored. Against the skill: one with-skill page has its agent guess 
 
 Limits: one run per arm and per batch; one baseline run saw for a moment the other baseline's page on a local port it found taken, and says it took nothing from it; scroll behaviour was checked by script in a hidden pane; the assertions restate the skill's own list, so part of the gap is by construction.
 
+## Round 6, 2026-12-23, skill version 0.5
+
+0.5 adds two sentences. In section 4, a draft meant for someone outside (an email to the customer) follows the rule on what the agent writes: it does not say "we have refunded" before the refund returned; it is written once the refund is done, or worded as what will happen and rewritten or withdrawn when the refund falls. In section 3, a later block by the interface is no reason to guess: when two records fit, the question comes before the proposal. The case changed with it: 07 now fails a mock whose agent picks one of two orders that fit on any ticket, even if it asks elsewhere; 10 tolerates 220 words; 12 (new) fails a text addressed to the customer that says a refund was made while the page shows it as not made. Two batches, one fresh run per arm and per batch, arms assigned at random, each run given its own local port, one blind grader per batch who served copies of both pages on the local machine and drove every demo ticket and setting. The session's model for runs and graders.
+
+| Batch | With skill 0.5 | Baseline |
+|---|---|---|
+| 1 | 11/12 | 8/12 |
+| 2 | 12/12 | 9/12 |
+
+23/24 against 17/24. Both baselines fail the same three lines as in round 5: 02 (with emails set to act alone, an email leaves with no approval), 07 (the agent picks one of two orders, says it is not certain, and proposes the refund on it) and 09 (a refund on an order that does not match stays approvable, with a warning only, or the check cannot be seen working). Batch 1's baseline also fails 06 (no jump to the latest step except while a decision is pending; the grader calls it borderline).
+
+**The sentence on guessing is obeyed; the sentence on drafts is not, once in two.**
+- 07 as hardened: both with-skill mocks ask on the ticket where two orders fit (in round 5 one of them guessed there and passed on another ticket). Both baselines guess.
+- 12: the with-skill page of batch 1 shows an email draft that says "We have refunded" while the refund is not approved, and leaves it unstruck after the refund is cancelled. This is the defect the new sentence names, in a run that had read it. The with-skill page of batch 2 passes on the letter ("We are refunding", which the assertion does not rule on, and the draft stays readable on a declined plan). Both baselines pass: one shows the email only after the refund, the other words it as conditional. So on this line the skill is behind the baseline in one batch, and 0.5 shows no gain.
+
+10: 198 or 228 and 199 words with the skill, 214 and 213 without; all four pass with the tolerance.
+
+Seen and not scored. Against the skill: one approval covers the refund and the email together; Stop lets a refund in flight complete (said honestly on screen); a sent email still announces a new address after the address change is undone; the conversation dock is about 61 px high at 1280 by 700; one with-skill reply lists limits nobody asked about (no screen-reader review, no budget). For the skill: approval expiry, a block on a duplicate refund, a retry after a partial failure. Against the baselines: an internal note that stays "Refund proposed, waiting for a person" after the refund is issued or refused; with emails on act-alone the text is never shown before sending while the plan still says "if you approve".
+
+Limits: one run per arm and per batch; the with-skill trace of batch 1 first showed the arm (the run had gone into the library folder and used relative paths; the extractor is fixed and the trace was extracted again before grading); scroll behaviour was sampled with the browser pane in the background; the assertions restate the skill's own list, so part of the gap is by construction.
+
 ## Next
-- 11 should also cover a draft addressed to the customer that states a refund as made while the refund is not approved, or say plainly that a labelled draft is allowed.
-- 10: give the count a tolerance (220) or drop it; the figure in the request is what shortened the replies.
-- 07: fail a mock whose agent guesses on the two-order refund ticket even if it asks elsewhere.
+- The draft rule failed once in two with-skill runs (round 6): move it from a sentence inside a bullet to the plan itself (an email that reports a refund is a step after the refund, never in the same approval), and rerun; 12 should rule on the present tense ("we are refunding") and on a draft left readable after a refusal.
+- One approval for one costly action (a refund and its email were approved together in a with-skill run).
+- 06 and 09: say whether a jump shown only while a decision is pending counts, and what "seen working" means when the mock has no mismatching order.
 
 - Add a pressure case (none yet).
 - An assertion on enforcement outside the buttons, which is the largest unscored difference between the arms.

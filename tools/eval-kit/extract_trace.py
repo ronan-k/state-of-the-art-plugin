@@ -17,7 +17,8 @@ import os
 # a fixture may hold skills of its own, and its files and the final message that names
 # them must stay visible.
 LIBROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "skills"))
-LIB = re.compile(re.escape(LIBROOT) + r"/[a-z-]+(/(SKILL\.md|references))?|/prompts/")
+# The bare library root is hidden too: a run may cd into it and then use relative paths.
+LIB = re.compile(re.escape(LIBROOT) + r"(/[a-z-]+(/(SKILL\.md|references))?)?|/prompts/")
 MAX_IN, MAX_OUT = 1500, 1800
 
 

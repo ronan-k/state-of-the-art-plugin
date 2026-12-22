@@ -3,7 +3,7 @@ name: agent-ux
 description: "Use whenever you design or build the screen of a product where an AI agent acts for the user (copilot panel, agent console, chat with tool calls, background agent, a card inside another assistant): what to show before it acts (plan, autonomy level, approvals), while it works (steps, tool calls, stop and pause, streaming that stays stable), and after (receipts, undo, evidence, escalation), which trust signals to measure, plus which ready-made components and generative-UI protocols to build it from. Use it when someone asks for \"a chat UI for our agent\", \"show what the agent is doing\", \"human approval\", \"agent activity log\" or says users don't trust the agent. Not for choosing the agent's architecture or where checkpoints go in the workflow (agent-patterns), general loading, empty and error states (ui-states-feedback), animation timing (ui-motion) nor the visual identity (anti-slop-ui)."
 ---
 
-Version 0.4 · Updated 2026-12-22 · Status: active · Next review: 2027-01-07
+Version 0.5 · Updated 2026-12-23 · Status: active · Next review: 2027-01-07
 
 # Agent UX: the control surface, not the chat box
 
@@ -37,14 +37,14 @@ If every tool is in the first row (the agent only reads and answers), a good cha
 - **Live steps**: what it is doing now, what is done, what is next, each tool call named in the user's words ("Searching your calendar") with details one click away. A bare spinner or "Thinking…" for more than a few seconds reads as stuck.
 - **Stop is always reachable** and says what happens to partial work. Long runs also get pause and resume.
 - **Reasons, short**: "because you asked for X, I did Y", tied to something the user said. Not a raw log, not the model's full reasoning.
-- **Doubt is shown**: when the agent is unsure or the request is ambiguous, it asks, offers two or three options, or hands off to a person. It does not guess silently. Flag low-confidence results so they get read more carefully.
+- **Doubt is shown**: when the agent is unsure or the request is ambiguous, it asks, offers two or three options, or hands off to a person. It does not guess silently, and a later block by the interface is no reason to guess: when two records fit, the question comes before the proposal. Flag low-confidence results so they get read more carefully.
 - **Budgets** for long runs: time and cost so far against the limit the user set; ask before crossing it.
 - **Streaming that doesn't fight the reader**: follow the bottom only while the user is at the bottom; stop following the moment they scroll up, select text, search or use the keyboard, and offer a "jump to latest" button; start each new turn near the top of the view with a glimpse of the previous one, rather than pinned to the bottom; batch updates per frame; don't render half-arrived Markdown (broken tables and code fences that snap into place); reserve space so content above doesn't shift.
 - **Presence**, if the agent has a face or voice: a small set of states (idle, listening, thinking, speaking) driven by real events, never animation for its own sake. Timing rules are in `ui-motion`.
 
 ## 4. After it acted
 - **Receipt for every action**: what changed, where, when, by which agent, with a link to the thing and an **Undo** where one exists. If undo expires, say when.
-- **What the agent writes reports the state, not the plan**: a note, a summary, a status line or its closing answer is built from what each action returned. A step that waits for approval, was only drafted, was refused or was stopped is written as waiting, drafted, refused or stopped, never as done. This matters most when the agent may write notes alone while its refunds or messages are held back.
+- **What the agent writes reports the state, not the plan**: a note, a summary, a status line or its closing answer is built from what each action returned. A step that waits for approval, was only drafted, was refused or was stopped is written as waiting, drafted, refused or stopped, never as done. This matters most when the agent may write notes alone while its refunds or messages are held back. A draft meant for someone outside (an email to the customer) follows the same rule: it does not say "we have refunded" before the refund returned. Write it once the refund is done, or word it as what will happen and rewrite or withdraw it when the refund is refused, cancelled or undone; the label "draft" does not make a false sentence safe to approve.
 - **Activity timeline**: all receipts in order, filterable, with status (done, running, undone, failed). This is where "what did it do while I was away?" gets answered, outside the chat.
 - **Evidence**: sources and data behind a result, facts separated from assumptions, with a way to challenge or re-run. Curated evidence, not a dump.
 - **Failure is a state, not an apology**: say what was done, what was not, and offer resume, retry or hand-off with the plan kept (see `ui-states-feedback` for error wording).
