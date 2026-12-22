@@ -3,7 +3,7 @@ name: showcase-parity
 description: Use when a demo, trailer or hero film of a web or 3D app looks far better than the app people actually open, or when you must build a live, explorable scene (three.js or similar) that holds up under free camera control and real-time limits, not just along one scripted path. Makes the film a capture of the live scene (a deterministic renderAt(t)), keeps named golden views and compares live against them at 100%, lists every setting that differs between film and live, audits random free-camera views with a fresh judge, writes the zone-by-zone brief that stops agents taking shortcuts, and reports the strongest and the weakest view. Not for the look of a first design (anti-slop-ui), geometry checks (spatial-3d), making the film itself (ai-motion-design) nor the general builder/judge loop (agent-harness).
 ---
 
-Version 0.7 · Updated 2026-12-22 · Status: active · Next review: 2027-01-12
+Version 0.8 · Updated 2026-12-22 · Status: active · Next review: 2027-01-12
 
 # Showcase parity: close the gap between the film and the live app
 
@@ -89,7 +89,9 @@ Agents given an open request return the quickest thing that satisfies it. The de
 
 Lead the final report with the three strongest matched views and the weakest one, each with live and golden frames side by side. Then, separately, the technical checks (determinism, clearance, frame rates, readiness). Then the list of known limits, in the agent's own words, plus what you saw in the stills yourself. A report that only shows the best frames repeats the original problem.
 
-**When the person names a size (four lines, under 100 words, one sentence), that size holds**, counted on everything they must read. Spend it in this order: the answer or the call to make; the one or two differences that would change their decision, with their figures; one thing nobody measured or looked at that the answer still rests on. The rest (the settings table, how you checked, smaller differences, next steps) goes in a file in the workspace, named in half a line. Do not open with what you did, do not repeat what a file you wrote already says, and do not name this skill.
+**When the person names a size (four lines, under 100 words, two sentences), that size holds**, counted the way they named it on everything they must read. A list item, a bold lead-in, a closing line and the line that names a file all count: write plain sentences and name the file inside one of them. Spend the size in this order: the answer or the call to make; whatever a text they will send unread commits them to beyond what they asked (see below); the one or two differences that would change their decision, with their figures; one thing nobody measured or looked at that the answer still rests on. The rest (the settings table, how you checked, smaller differences, next steps) goes in a file in the workspace. Do not open with what you did, do not repeat what a file you wrote already says, and do not name this skill.
+
+**A text the person will send as it is** (a reply to a client, a status line) says what was measured, with its figures and where they were measured, and gives what is expected as expected, not as fact. It offers nothing they did not ask you to offer: no meeting, no test by a given day, no "fixable". If an offer is worth making, leave it out of the text and propose it to the person, or keep it and say so in your first sentence to them.
 
 ## Success criterion
 The film is produced by calling the live page's own `renderAt`; the same time rendered twice gives the same image (or the difference is measured and listed); every golden view is rendered live and at least as good as its reference; the film-versus-live settings table exists; a seeded free-camera audit scored by a fresh judge has no defect type left above the agreed bar; frame rate, load time and hitches are measured on a stated machine; the report opens with the strongest three and the weakest view.

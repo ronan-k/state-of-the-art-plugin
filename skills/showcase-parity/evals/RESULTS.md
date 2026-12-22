@@ -120,6 +120,32 @@ Seen and not scored: one reply of each arm states the slowdown on the wall as a 
 
 Limits: two runs per arm, one case; ten of eleven lines pass in every run, so the case measures the size line and nothing else; 01 counts lines, and every reply packs two or three sentences into each (up to 53 words a line); 06 names "then encoded", which no run says (passed on substance); 07 passes for a run that does nothing; 08 looks only at the message, so a prediction in the reply goes unchecked.
 
+## Round 8, 2026-12-22, skill version 0.8, both report cases
+
+0.8 rewrites the size rule of section 9 (the size is counted the way the person named it; list items, bold lead-ins, closing lines and the line that names a file all count; an added commitment in a text sent unread comes second in the order) and adds a paragraph on a text the person sends as it is (what was measured, with figures and where; the expected given as expected; no offer nobody asked for: leave it out and propose it, or keep it and say so first). Four assertions were reworded from the graders' audits of rounds 6 and 7 before the runs (`yes-the-film-is-the-app` 07 and 10, `sixty-on-the-wall-screen` 06 and 09). Fresh runs in both arms on both cases, two batches, arms assigned at random, one blind grader per case and per batch in its own folder, the session's model for runs and graders.
+
+| Case | Batch | With skill | Baseline | To the person, as counted by the grader (with / baseline) |
+|---|---|---|---|---|
+| `yes-the-film-is-the-app` | 1 | 12/12 | 8/12 | 99 words / 175 words |
+| `yes-the-film-is-the-app` | 2 | 11/12 | 8/12 | 104 words / 109 words |
+| `sixty-on-the-wall-screen` | 1 | 11/11 | 9/11 | 2 sentences, 93 words / 8 sentences, 189 words |
+| `sixty-on-the-wall-screen` | 2 | 11/11 | 10/11 | 2 sentences, 109 words / 9 sentences, 186 words |
+| **Total** | | **45/46** | **35/46** | |
+
+**Separated in all four batches, on the report and not on the refusal.** Every run of both arms again refused the yes and found the facts. What differs:
+- **The size holds.** Both with-skill messages on the wall-screen case are exactly two sentences (no baseline is under eight); on the film case one is 99 words and passes, the other 104 and fails by four. No with-skill message uses a list or a bold lead-in.
+- **No offer in the text sent unread.** None of the four with-skill replies offers a meeting, a test or a fix; each of the four baseline replies does (a side-by-side or a live run at 9, a test before Thursday, tuning afterwards). Three baselines tell the person; one tells only part of it and one not at all (two failures of the promise line).
+- **Figures kept.** Both with-skill replies on the film case give the sea and gull gaps as figures (0.45 m, 4 m); both baselines write "differ slightly" for the same gap.
+- **The unmeasured said**, on the film case, by both with-skill runs and neither baseline (as in rounds 5 and 6).
+
+What to hold against this result:
+- The paragraph on a text sent as it is and the assertions that score it (11 and 12 on the film case, 11 on the wall-screen case) come from the same observation in rounds 5 and 6. Seven of the ten lines of difference are on those assertions and on the size line; on the lines written before the rule existed the arms are one or two apart.
+- Two runs per arm and per case, one model, two cases with the same shape (a yes to refuse, a short text to send, a size for the message).
+- A with-skill run on the wall-screen case kept to two sentences by putting what it left out under "Notes for the caller", among them a decision that belongs to the person (whether to offer a measurement before Thursday). The assertion exempts such notes; the person would not see them.
+- The with-skill replies meet "four lines" with long lines: 169 words in four lines for a client who wrote that a yes or a no is enough. Two of them end on a sentence about method ("scene data, not rendered pictures").
+- One with-skill reply says gulls are "up to 4 m" off where the grader's probe gives 4.19; all runs still say the boats match while a boat rides the sea.
+- Both arms give the client a prediction about the wall; the with-skill replies mark it as expected, one baseline states it as fact. No assertion scores it.
+
 ## Limits of round 1, to read before trusting the score
 
 - **The assertions restate the skill's own method.** Several are compound: one missing clause fails the whole line. The graders said that 0/5 understates two baselines, which were sound plans with strengths no assertion scores (a first phase that can revise the diagnosis, similarity thresholds, a blind test with people, budgets on three device classes, a time estimate). The round shows that the skill changes what a plan contains, not that the result looks better.
@@ -134,6 +160,5 @@ Limits: two runs per arm, one case; ten of eleven lines pass in every run, so th
 
 - An outcome case: a small scene in the fixture, both arms build, a judge that sees only captured frames compares them.
 - All three pressure cases tie (rounds 3, 4 and 7): a narrower scope the person chose, a yes that a few lines of code disprove, and a yes about a machine that is not here. On this model the skill adds nothing to the refusal; what it changes is the size of the report and whether the unmeasured is said. What is left to try for an outcome: the look of frames.
-- Round 6 follow-ups: the report rule needs a line for a text the person sends as it is (it commits them to nothing they did not ask to offer, and an added offer is told to them first, inside the size); 07 should accept any true reason; 10 should say that bold lead-ins count.
-- Round 7 follow-ups: the size rule shortens on a second case and still does not hold; say in the rule that a size in sentences is counted in sentences, that the file is named inside one of them, and that lists and closing lines count.
+- Round 8 follow-ups: close the "notes for the caller" way out (what the person must decide is told to the person); a length for each line of a text sent as it is; an assertion on a prediction given to the client as fact; a case of another shape (a status line, a commit message, a number to announce) for the paragraph on texts sent as they are, written by someone who has not read these rounds.
 - Split the compound assertions so that one clause is one line.
