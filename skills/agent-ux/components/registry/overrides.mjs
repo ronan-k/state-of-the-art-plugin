@@ -26,7 +26,7 @@ const NAMED = '{ name: string }';
 const TEXT = '{ name: string; value: string }';
 const CHECK_LINE = '{ id: string; label: string; amount?: string; note?: string; done?: boolean; fresh?: boolean }';
 const NAV_ROW = '{ id: string; label: string; detail?: string; meta?: string; href?: string; icon?: string; image?: string; action?: string; disabled?: boolean }';
-const DAY = '{ date: string; items?: Array<{ id: string; label: string; detail?: string; slot?: string; href?: string }>; note?: string }';
+const DAY = '{ date: string; items?: Array<{ id?: string; label: string; detail?: string; slot?: string; href?: string }>; note?: string }';
 const SUGGESTION = '{ label: string; detail?: string; prompt?: string; id?: string }';
 
 /**
@@ -128,7 +128,7 @@ export type VgSpokenPhrase = Omit<VgActTarget, "source" | "data"> & {
     events: { 'vg-radio-change': '{ value: string; previous: string }' },
   },
   'vg-rating': { events: { 'vg-rating-change': '{ value: number; previous: number }' } },
-  'vg-row-actions': { events: { 'vg-row-move': '{ from: number; to: number; label: string }', 'vg-row-remove': '{ index: number; label: string; restore: () => void }' } },
+  'vg-row-actions': { owned: ['vg-row-move', 'vg-row-remove'], events: { 'vg-row-move': '{ from: number; to: number; label: string }', 'vg-row-remove': '{ index: number; label: string; restore: () => void }' } },
   'vg-segmented': {
     props: { options: 'Array<{ id: string; label?: string; icon?: string; disabled?: boolean }>' },
     events: { 'vg-segmented-change': '{ value: string; previous: string | null }' },

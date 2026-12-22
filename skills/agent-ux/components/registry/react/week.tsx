@@ -5,7 +5,7 @@ import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";
 
 export interface VgWeekDay {
   date: string;
-  items?: Array<{ id: string; label: string; detail?: string; slot?: string; href?: string }>;
+  items?: Array<{ id?: string; label: string; detail?: string; slot?: string; href?: string }>;
   note?: string;
 }
 
@@ -42,7 +42,7 @@ export interface VgWeekOwn {
   intro?: boolean;
   labels?: VgWeekLabels | null;
   /** Event `vg-day-pick`. Cancelable: preventDefault() refuses it. Strip: a day is chosen. Cancelable. */
-  onDayPick?: VgEventHandler<{ date: string; day: { date: string; items?: Array<{ id: string; label: string; detail?: string; slot?: string; href?: string }>; note?: string } }>;
+  onDayPick?: VgEventHandler<{ date: string; day: { date: string; items?: Array<{ id?: string; label: string; detail?: string; slot?: string; href?: string }>; note?: string } }>;
   /** Event `vg-day-edit`. Rows: Add (no id) or Change is pressed. */
   onDayEdit?: VgEventHandler<{ date: string; slot?: string; id?: string }>;
 }

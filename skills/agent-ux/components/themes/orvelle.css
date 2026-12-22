@@ -10,16 +10,21 @@
             over-damped spring, lists appear one line at a time, and a pressed button dims
             instead of moving. */
 
+/* Off a Mac, the brand's own faces are missing. This name stands for fonts that Windows or Android already ship, resized to take
+   the room the Mac face takes. Nothing is downloaded: local() only. */
+@font-face { font-family: "Orvelle Text"; src: local("Palatino Linotype"), local("PalatinoLinotype-Roman"), local("Georgia"), local("Noto Serif"), local("NotoSerif"), local("NotoSerif-Regular"); font-weight: 100 500; size-adjust: 92%; }
+@font-face { font-family: "Orvelle Text"; src: local("Palatino Linotype Bold"), local("PalatinoLinotype-Bold"), local("Georgia Bold"), local("Georgia-Bold"), local("Noto Serif Bold"), local("NotoSerif-Bold"); font-weight: 600 900; size-adjust: 92%; }
+
 :root[data-brand="orvelle"] {
   /* Type */
-  --vg-font-sans: Baskerville, "Baskerville Old Face", "Hoefler Text", "Iowan Old Style", Garamond, "Times New Roman", serif;
-  --vg-font-display: Didot, "Bodoni 72", "Bodoni MT", Baskerville, "Times New Roman", serif;
+  --vg-font-sans: Baskerville, "Baskerville Old Face", "Hoefler Text", "Iowan Old Style", "Orvelle Text", Georgia, "Times New Roman", serif;
+  --vg-font-display: Didot, "Bodoni 72", "Bodoni MT", "Sitka Banner", Georgia, "Noto Serif", "Times New Roman", serif;
   --vg-font-mono: "Andale Mono", Menlo, Consolas, monospace;
-  --vg-text-2xs: 11.5px;
-  --vg-text-xs: 13px;
-  --vg-text-sm: 14.5px;
-  --vg-text-md: 16px;
-  --vg-text-lg: 19px;
+  --vg-text-2xs: 13px;
+  --vg-text-xs: 14.5px;
+  --vg-text-sm: 15.5px;
+  --vg-text-md: 17px;
+  --vg-text-lg: 20px;
   --vg-text-xl: 26px;
   --vg-text-2xl: 46px;
   --vg-leading-tight: 1.15;
@@ -78,8 +83,8 @@
   --vg-line: #d9cfbc;
   --vg-line-strong: #8e836f;
   --vg-fg: #1a1613;
-  --vg-fg-2: #4a4238;
-  --vg-fg-3: #6b6152;
+  --vg-fg-2: #463e35;
+  --vg-fg-3: #5b5245;
   --vg-ink: #1a1613;
   --vg-ink-hover: #3a322b;
   --vg-on-ink: #fffdf8;
@@ -144,8 +149,8 @@
   --vg-line: #36302a;
   --vg-line-strong: #7a6f60;
   --vg-fg: #f2eadb;
-  --vg-fg-2: #c4b9a6;
-  --vg-fg-3: #9c917f;
+  --vg-fg-2: #cac0ad;
+  --vg-fg-3: #afa593;
   --vg-ink: #f2eadb;
   --vg-ink-hover: #ffffff;
   --vg-on-ink: #12100e;
@@ -184,8 +189,8 @@
     --vg-line: #36302a;
     --vg-line-strong: #7a6f60;
     --vg-fg: #f2eadb;
-    --vg-fg-2: #c4b9a6;
-    --vg-fg-3: #9c917f;
+    --vg-fg-2: #cac0ad;
+    --vg-fg-3: #afa593;
     --vg-ink: #f2eadb;
     --vg-ink-hover: #ffffff;
     --vg-on-ink: #12100e;

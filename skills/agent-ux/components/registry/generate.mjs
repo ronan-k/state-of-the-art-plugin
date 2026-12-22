@@ -380,6 +380,7 @@ export function wrapperSource(part, parts) {
     `  load: () => import("./kit/${part.file}"),`,
     ...(events.length ? [`  events: { ${events.map(([h, n]) => `${h}: "${n}"`).join(', ')} },`] : []),
     ...(properties.length ? [`  properties: [${properties.map((n) => `"${n}"`).join(', ')}],`] : []),
+    ...(own.owned ? [`  owned: [${own.owned.map((n) => `"${n}"`).join(', ')}],`] : []),
     '} as const;',
     '',
     `export function ${comp}(props: ${comp}Props) {`,

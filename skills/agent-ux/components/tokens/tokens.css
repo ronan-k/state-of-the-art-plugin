@@ -9,13 +9,13 @@
   --vg-font-sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
   --vg-font-display: "Avenir Next", "Segoe UI Variable Display", system-ui, sans-serif;
   --vg-font-mono: "SF Mono", ui-monospace, "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-  --vg-text-2xs: 11px;
-  --vg-text-xs: 12px;
-  --vg-text-sm: 13px;
-  --vg-text-md: 14px;
-  --vg-text-lg: 16px;
-  --vg-text-xl: 20px;
-  --vg-text-2xl: 28px;
+  --vg-text-2xs: 12px;
+  --vg-text-xs: 13px;
+  --vg-text-sm: 14px;
+  --vg-text-md: 15px;
+  --vg-text-lg: 17px;
+  --vg-text-xl: 21px;
+  --vg-text-2xl: 29px;
   --vg-leading-tight: 1.25;
   --vg-leading: 1.5;
   --vg-tracking-caps: 0.06em;
@@ -138,8 +138,8 @@
   --vg-line: #d9dcd4;
   --vg-line-strong: #8e9488;
   --vg-fg: #14171a;
-  --vg-fg-2: #454c53;
-  --vg-fg-3: #61686f;
+  --vg-fg-2: #3e454b;
+  --vg-fg-3: #535960;
 
   /* The agent's own colour: presence, focus, primary action */
   --vg-ink: #2438e0;
@@ -175,8 +175,8 @@
     --vg-line: #2a2f35;
     --vg-line-strong: #636c76;
     --vg-fg: #eceef0;
-    --vg-fg-2: #b0b7bf;
-    --vg-fg-3: #8b949d;
+    --vg-fg-2: #b6bdc4;
+    --vg-fg-3: #99a1a9;
     --vg-ink: #93a2ff;
     --vg-ink-hover: #b0bbff;
     --vg-on-ink: #0a0d2b;
@@ -204,8 +204,8 @@
   --vg-line: #2a2f35;
   --vg-line-strong: #636c76;
   --vg-fg: #eceef0;
-  --vg-fg-2: #b0b7bf;
-  --vg-fg-3: #8b949d;
+  --vg-fg-2: #b6bdc4;
+  --vg-fg-3: #99a1a9;
   --vg-ink: #93a2ff;
   --vg-ink-hover: #b0bbff;
   --vg-on-ink: #0a0d2b;

@@ -15,13 +15,13 @@
   --vg-font-sans: "SF Mono", ui-monospace, Menlo, "Cascadia Mono", "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
   --vg-font-display: "SF Mono", ui-monospace, Menlo, "Cascadia Mono", "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
   --vg-font-mono: "SF Mono", ui-monospace, Menlo, "Cascadia Mono", "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
-  --vg-text-2xs: 11px;
-  --vg-text-xs: 11px;
-  --vg-text-sm: 12px;
-  --vg-text-md: 13px;
-  --vg-text-lg: 14px;
-  --vg-text-xl: 16px;
-  --vg-text-2xl: 22px;
+  --vg-text-2xs: 12px;
+  --vg-text-xs: 13px;
+  --vg-text-sm: 13.5px;
+  --vg-text-md: 14.5px;
+  --vg-text-lg: 16px;
+  --vg-text-xl: 18px;
+  --vg-text-2xl: 25px;
   --vg-leading: 1.45;
   --vg-tracking-caps: 0em;
 
@@ -81,8 +81,8 @@
   --vg-line: #c3d1bc;
   --vg-line-strong: #6e8a68;
   --vg-fg: #0b1a0b;
-  --vg-fg-2: #2f4a30;
-  --vg-fg-3: #4c6a4c;
+  --vg-fg-2: #2e492f;
+  --vg-fg-3: #425d42;
   --vg-ink: #0a6b1d;
   --vg-ink-hover: #075216;
   --vg-on-ink: #f2fff0;
@@ -139,7 +139,7 @@
   --vg-line-strong: #3e7c47;
   --vg-fg: #c8f7c5;
   --vg-fg-2: #8fcb8c;
-  --vg-fg-3: #6fa36d;
+  --vg-fg-3: #78ab76;
   --vg-ink: #39ff14;
   --vg-ink-hover: #7cff63;
   --vg-on-ink: #031403;
@@ -169,7 +169,7 @@
     --vg-line-strong: #3e7c47;
     --vg-fg: #c8f7c5;
     --vg-fg-2: #8fcb8c;
-    --vg-fg-3: #6fa36d;
+    --vg-fg-3: #78ab76;
     --vg-ink: #39ff14;
     --vg-ink-hover: #7cff63;
     --vg-on-ink: #031403;

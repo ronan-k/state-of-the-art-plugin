@@ -10,16 +10,20 @@
    Motion   Stamped. A short firm spring with a 9 % thud, a long 90 ms stagger so a list
             arrives sheet by sheet, and a button that squashes to 0.95 like a rubber stamp. */
 
+/* Off a Mac, the brand's own faces are missing. This name stands for fonts that Windows or Android already ship, resized to take
+   the room the Mac face takes. Nothing is downloaded: local() only. */
+@font-face { font-family: "Overprint Machine"; src: local("Courier New Bold"), local("CourierNewPS-BoldMT"), local("Cutive Mono"), local("CutiveMono-Regular"); font-weight: 100 900; size-adjust: 88%; }
+
 :root[data-brand="overprint"] {
   /* Type */
   --vg-font-sans: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", Calibri, "Trebuchet MS", sans-serif;
-  --vg-font-display: "American Typewriter", Rockwell, "Courier New", serif;
+  --vg-font-display: "American Typewriter", Rockwell, "Rockwell Nova", "Overprint Machine", "serif-monospace", "Courier New", serif;
   --vg-font-mono: Courier, "Courier New", monospace;
-  --vg-text-2xs: 11px;
-  --vg-text-xs: 12.5px;
-  --vg-text-sm: 14px;
-  --vg-text-md: 15px;
-  --vg-text-lg: 17px;
+  --vg-text-2xs: 12.5px;
+  --vg-text-xs: 14px;
+  --vg-text-sm: 15px;
+  --vg-text-md: 16px;
+  --vg-text-lg: 18px;
   --vg-text-xl: 22px;
   --vg-text-2xl: 36px;
   --vg-leading-tight: 1.15;
@@ -82,8 +86,8 @@
   --vg-line: #aeb6e0;
   --vg-line-strong: #3a4595;
   --vg-fg: #1b2466;
-  --vg-fg-2: #37418a;
-  --vg-fg-3: #4f5899;
+  --vg-fg-2: #303a81;
+  --vg-fg-3: #475091;
   --vg-ink: #b80f74;
   --vg-ink-hover: #990c60;
   --vg-on-ink: #fff8ee;
@@ -135,7 +139,7 @@
   --vg-line-strong: #6b76c4;
   --vg-fg: #f3ecdd;
   --vg-fg-2: #c4c6e6;
-  --vg-fg-3: #9ea3d6;
+  --vg-fg-3: #a0a4d6;
   --vg-ink: #ff6fc0;
   --vg-ink-hover: #ff94d1;
   --vg-on-ink: #2a0a1e;
@@ -175,7 +179,7 @@
     --vg-line-strong: #6b76c4;
     --vg-fg: #f3ecdd;
     --vg-fg-2: #c4c6e6;
-    --vg-fg-3: #9ea3d6;
+    --vg-fg-3: #a0a4d6;
     --vg-ink: #ff6fc0;
     --vg-ink-hover: #ff94d1;
     --vg-on-ink: #2a0a1e;

@@ -200,7 +200,7 @@
 
     <section class="s-panel" role="tabpanel" id="react" aria-labelledby="t-react" tabindex="0" hidden>
       <p class="s-intro">All <span id="s-react-n">97</span> parts and two blocks have a typed wrapper, distributed as a registry in the shadcn format. A wrapper turns props into attributes or properties, <code>vg-*</code> events into <code>onXxx</code> handlers, and loads the kit in an effect so a server render never touches <code>HTMLElement</code>.</p>
-      <p class="s-callout"><b>Tested in one stack.</b> On 2026-12-22 all 101 registry items (97 parts, two blocks, the core and the themes) were installed, type-checked, built and rendered in Next.js 16 with React 19. That run came before the items took their <code>agent-ux-</code> prefix; it was not repeated since.</p>
+      <p class="s-callout"><b>Tested in one stack.</b> On 2026-12-22 all 101 registry items (97 parts, two blocks, the core and the themes) were installed, type-checked, built and rendered in Next.js 16 with React 19. The 62 newer parts passed the same test that day. React 19 or later is required. Set <code>data-theme="light"</code> or <code>"dark"</code> on <code>&lt;html&gt;</code>, or the parts follow the system while your page does not. Both runs came before the items took their <code>agent-ux-</code> prefix; they were not repeated since.</p>
       <div class="s-with">
       <ol class="s-steps">
         <li class="s-step">

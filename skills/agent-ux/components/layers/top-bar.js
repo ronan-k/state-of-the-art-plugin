@@ -63,7 +63,7 @@ export class VgTopBar extends VgElement {
     .find + .acts { margin-inline-start: 0; }
     .bell { position: relative; min-width: 36px; }
     .cnt {
-      position: absolute; top: -3px; inset-inline-end: -1px; min-width: 18px; height: 18px; padding: 0 4px; display: grid; place-items: center; font: 700 11px / 1 var(--vg-font-sans); font-variant-numeric: tabular-nums;
+      position: absolute; top: -3px; inset-inline-end: -1px; min-width: 18px; height: 18px; padding: 0 4px; display: grid; place-items: center; font: 700 12px / 1 var(--vg-font-sans); font-variant-numeric: tabular-nums;
       color: var(--out-surface); background: var(--vg-fail); border-radius: var(--vg-radius-pill); outline: 2px solid var(--out-surface);
     }
     .me { width: max(36px, var(--vg-control-h)); height: max(36px, var(--vg-control-h)); padding: 0; border-radius: max(var(--vg-radius-pill), 0px); font-size: var(--vg-text-xs); letter-spacing: 0; }

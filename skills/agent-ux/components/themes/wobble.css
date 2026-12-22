@@ -13,12 +13,12 @@
 :root[data-brand="wobble"] {
   /* Type */
   --vg-font-sans: "Trebuchet MS", "Nunito", "Varela Round", system-ui, sans-serif;
-  --vg-font-display: "Arial Rounded MT Bold", ui-rounded, "SF Pro Rounded", "Varela Round", "Nunito", "Trebuchet MS", sans-serif;
-  --vg-font-mono: "Arial Rounded MT Bold", ui-rounded, Menlo, "Cascadia Mono", monospace;
-  --vg-text-2xs: 11.5px;
-  --vg-text-xs: 13px;
-  --vg-text-sm: 14.5px;
-  --vg-text-md: 16px;
+  --vg-font-display: "Arial Rounded MT Bold", ui-rounded, "SF Pro Rounded", "Varela Round", "Nunito", "Trebuchet MS", "sans-serif-black", sans-serif;
+  --vg-font-mono: "Arial Rounded MT Bold", ui-rounded, "Trebuchet MS", Menlo, "Cascadia Mono", monospace;
+  --vg-text-2xs: 12.5px;
+  --vg-text-xs: 14px;
+  --vg-text-sm: 15px;
+  --vg-text-md: 16.5px;
   --vg-text-lg: 19px;
   --vg-text-xl: 25px;
   --vg-text-2xl: 42px;
@@ -111,7 +111,7 @@
   --vg-write-soft: #c6f6e3;
   --vg-costly: #1652c4;
   --vg-costly-soft: #dce8ff;
-  --vg-ok: #1b7a33;
+  --vg-ok: #1e7136;
   --vg-ok-soft: #d4f5d9;
   --vg-warn: #8a5000;
   --vg-warn-soft: #ffeab3;
@@ -126,7 +126,8 @@
   --vg-act-ring-w: 5px;
 
   /* Anatomy: a sweet wrapper. Striped candy lid, everything centred, one fat button per row */
-  --vg-page-image: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--vg-candy-3) 55%, transparent) 0 4px, transparent 4.6px) 0 0 / 168px 168px, radial-gradient(circle at 70% 60%, color-mix(in srgb, var(--vg-candy-2) 38%, transparent) 0 4px, transparent 4.6px) 22px 48px / 168px 168px, radial-gradient(circle at 50% 80%, color-mix(in srgb, var(--vg-candy-4) 38%, transparent) 0 4px, transparent 4.6px) 74px 8px / 168px 168px;
+  /* The pattern keeps to the margins: nothing runs behind what is read */
+  --vg-page-image: linear-gradient(90deg, transparent calc(50% - 610px), var(--vg-bg) calc(50% - 610px) calc(50% + 610px), transparent calc(50% + 610px)), radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--vg-candy-3) 55%, transparent) 0 4px, transparent 4.6px) 0 0 / 168px 168px, radial-gradient(circle at 70% 60%, color-mix(in srgb, var(--vg-candy-2) 38%, transparent) 0 4px, transparent 4.6px) 22px 48px / 168px 168px, radial-gradient(circle at 50% 80%, color-mix(in srgb, var(--vg-candy-4) 38%, transparent) 0 4px, transparent 4.6px) 74px 8px / 168px 168px;
   --vg-frame-border: 4px solid var(--vg-line-strong);
   --vg-frame-radius: 38px;
   --vg-frame-shadow: 0 10px 0 var(--vg-line-strong);

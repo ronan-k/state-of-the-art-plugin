@@ -4,7 +4,7 @@ import { define, html, css } from '../core/element.js';
 import { icon } from '../core/icons.js';
 import { glyph } from './_icons.js';
 import { VgField, fieldStyles } from './_field.js';
-import { listStyles, optionRow, placeBar, flipUp } from './_listbox.js';
+import { listStyles, optionRow, placeBar, hang } from './_listbox.js';
 import { optionsOf, moveIndex, typeAhead, lower } from './_logic.js';
 import { arrive } from './_util.js';
 import { word } from './_words.js';
@@ -94,7 +94,7 @@ export class VgSelect extends VgField {
             </button>
           </div>
           ${this._open
-            ? html`<div class="pop" part="list">
+            ? html`<div class="pop" popover="manual" part="list">
                 ${list.length ? '' : html`<p class="none">${word(this, 'nothingYet')}</p>`}
                 <div class="list" role="listbox" id="${this._uid}-list" aria-label="${this.label || word(this, 'options')}">
                   <span class="bar" data-keep aria-hidden="true"></span>
@@ -112,7 +112,7 @@ export class VgSelect extends VgField {
     this.toggleAttribute('data-open', this._open);
     const pop = this.$('.pop');
     if (!pop) return;
-    if (!this._placed) { flipUp(this.$('.box'), pop); this._placed = true; }
+    hang(this.$('.box'), pop);
     placeBar(this.shadowRoot, this._at);
   }
 
@@ -125,7 +125,6 @@ export class VgSelect extends VgField {
     if (this._open || this.disabled) return;
     const list = this._list;
     this._open = true;
-    this._placed = false;
     const cur = list.findIndex((o) => o.id === String(this.value));
     this._at = cur >= 0 ? cur : moveIndex('Home', -1, list);
     this.requestUpdate();

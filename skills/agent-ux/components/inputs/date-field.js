@@ -4,7 +4,7 @@ import { define, html, css, kitLocale, safeLocale } from '../core/element.js';
 import { icon } from '../core/icons.js';
 import { glyph } from './_icons.js';
 import { VgField, fieldStyles } from './_field.js';
-import { listStyles, flipUp } from './_listbox.js';
+import { listStyles, hang } from './_listbox.js';
 import { parseDay, monthGrid, firstWeekday, dayOrder, isDay, addDays, addMonths, partsOf, utc, localToday } from './_logic.js';
 import { play, motionOff, settle, tokenPx, bounce } from './_util.js';
 import { word, langOf, known } from './_words.js';
@@ -48,7 +48,7 @@ export class VgDateField extends VgField {
     .in { font-variant-numeric: tabular-nums; }
     .say { flex: none; color: var(--vg-fg-2); font-size: var(--vg-text-sm); }
     @container (max-width: 250px) { .say { display: none; } }
-    .pop { right: auto; width: min(100cqi, 324px); max-height: none; padding: var(--vg-s-5); overflow: hidden; }
+    .pop { width: min(100cqi, 324px); max-height: none; padding: var(--vg-s-5); overflow: hidden; }
     .mh { display: flex; align-items: center; gap: var(--vg-s-3); margin-bottom: var(--vg-s-3); }
     .mh h4 { flex: 1; font-family: var(--vg-font-display); font-size: var(--vg-text-lg); font-weight: var(--vg-heading-weight, 650); line-height: var(--vg-leading-tight); }
     .mh .btn { width: 34px; height: 34px; }
@@ -121,7 +121,7 @@ export class VgDateField extends VgField {
     const { m } = partsOf(month);
     const rows = monthGrid(month, firstWeekday(this._loc));
     return html`
-      <div class="pop" role="dialog" aria-label="${word(this, 'chooseDay')}" data-keydown="onGridKey">
+      <div class="pop" popover="manual" role="dialog" aria-label="${word(this, 'chooseDay')}" data-keydown="onGridKey">
         <div class="mh">
           <h4 aria-live="polite">${this._fmt(month, { month: 'long', year: 'numeric' })}</h4>
           <button type="button" class="btn btn-ghost btn-icon" aria-label="${word(this, 'previousMonth')}" data-click="onPrev">${glyph('chevron-left')}</button>
@@ -139,7 +139,7 @@ export class VgDateField extends VgField {
     super.updated();
     this.toggleAttribute('data-open', this._open);
     const pop = this.$('.pop');
-    if (pop && !this._placed) { flipUp(this.$('.box'), pop); this._placed = true; }
+    if (pop) hang(this.$('.box'), pop, { fit: false });
     if (this._wantFocus) { this._wantFocus = false; this.$(`.day[data-day="${this._month}"]`)?.focus(); }
     if (this._slide) {
       const dx = tokenPx(this, '--vg-enter-distance', 8) * 2 * this._slide;
@@ -167,7 +167,6 @@ export class VgDateField extends VgField {
     if (this._open || this.disabled) return;
     this._month = isDay(this.value) ? this.value : isDay(this.min) && this.min > this._today ? this.min : this._today;
     this._open = true;
-    this._placed = false;
     this.requestUpdate();
   }
   _hide(back) {

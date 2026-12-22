@@ -3,7 +3,7 @@
 import { define, html, css, announce } from '../core/element.js';
 import { icon } from '../core/icons.js';
 import { VgField, fieldStyles } from './_field.js';
-import { listStyles, optionRow, placeBar, flipUp } from './_listbox.js';
+import { listStyles, optionRow, placeBar, hang } from './_listbox.js';
 import { filterOptions, moveIndex, fold } from './_logic.js';
 import { word } from './_words.js';
 
@@ -107,7 +107,7 @@ export class VgAutocomplete extends VgField {
             ${this.value && !this.disabled ? html`<button type="button" class="x" tabindex="-1" aria-label="${word(this, 'clear')}" data-click="clear">${icon('x')}</button>` : ''}
           </div>
           ${this._open
-            ? html`<div class="pop" part="list">
+            ? html`<div class="pop" popover="manual" part="list">
                 ${found.length ? '' : html`<p class="none">${this.loading ? word(this, 'looking') : String(this.value || '').trim() ? word(this, 'noMatch', { text: this.value.trim() }) : word(this, 'nothingYet')}</p>`}
                 <div class="list" role="listbox" id="${this._uid}-list" aria-label="${this.label || word(this, 'options')}">
                   <span class="bar" data-keep aria-hidden="true"></span>
@@ -127,7 +127,7 @@ export class VgAutocomplete extends VgField {
     this.toggleAttribute('data-open', this._open);
     const pop = this.$('.pop');
     if (!pop) return;
-    if (!this._placed) { flipUp(this.$('.box'), pop); this._placed = true; }
+    hang(this.$('.box'), pop);
     placeBar(this.shadowRoot, this._at);
   }
 
@@ -139,7 +139,6 @@ export class VgAutocomplete extends VgField {
   _show() {
     if (this._open || this.disabled) return;
     this._open = true;
-    this._placed = false;
     this._at = this._firstAt();
     this.requestUpdate();
   }
@@ -176,6 +175,10 @@ export class VgAutocomplete extends VgField {
     } else if (e.key === 'Enter' && this._open && this._at >= 0) {
       e.preventDefault();
       this._choose(this._rows[this._at]);
+    } else if (e.key === 'Enter' && !e.defaultPrevented) {
+      // Nothing left to choose: Enter sends the form, as in a plain <input>.
+      const form = this.closest('form');
+      if (form) { e.preventDefault(); this._hide(); form.requestSubmit(); }
     } else if (e.key === 'Escape') {
       if (this._open) { e.preventDefault(); e.stopPropagation(); this._hide(); } else if (this.value) this.clear();
     }

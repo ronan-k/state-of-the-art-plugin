@@ -26,7 +26,21 @@ const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/M
 
 const profile = mkdtempSync(join(tmpdir(), 'cap-'));
 const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-const done = (code) => { try { chrome.kill(); } catch {} try { rmSync(profile, { recursive: true, force: true }); } catch {} process.exit(code); };
+// Chrome still writes to its profile while it closes: wait for it to be gone, or the folder comes back and the disk fills.
+let closing = false;
+const done = async (code) => {
+  if (closing) return;
+  closing = true;
+  const gone = new Promise((r) => (chrome.exitCode !== null || chrome.signalCode ? r() : chrome.once('exit', r)));
+  chrome.kill();
+  const hard = setTimeout(() => chrome.kill('SIGKILL'), 3000);
+  await gone;
+  clearTimeout(hard);
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch {}
+  process.exit(code);
+};
+for (const e of ['uncaughtException', 'unhandledRejection']) process.on(e, (err) => { console.error(String(err?.message || err)); done(1); });
+for (const e of ['SIGINT', 'SIGTERM']) process.on(e, () => done(130));
 const timer = setTimeout(() => { console.error('timeout'); done(3); }, 60000);
 
 const wsUrl = await new Promise((resolve) => {

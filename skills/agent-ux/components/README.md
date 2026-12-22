@@ -107,7 +107,8 @@ Nothing was copied from those libraries; the parts are written from scratch on t
   libraries.
   On 2026-12-22 the kit's items were installed, type-checked, built and rendered in one stack only, Next.js 16 with
   React 19. That run came before the items took their `agent-ux-` prefix and was not repeated since; the host URL is a
-  placeholder. The 62 newest wrappers were type-checked only, never run in an app. Details: `registry/README.md`.
+  placeholder. The 62 newest wrappers were tested the same way that day (all 168 items, Next.js 16 and React 19), also before the
+  prefix. React 19 or later is required. Details: `registry/README.md`.
 - Headless and pane captures come out black or frozen when the app window is hidden; check a capture before trusting it.
 
 - Two fresh design reviews were run. The items left open by the second one were each reproduced again on 2026-12-22:
