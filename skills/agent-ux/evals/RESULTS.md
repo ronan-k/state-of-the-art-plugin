@@ -101,10 +101,30 @@ Seen and not scored, against the skill: on the with-skill page, with refunds and
 
 Limits: one batch; the grader's last re-check of the workspaces was cut short by a full disk; 10 is a bare word count no run has passed.
 
-## Next
+## Round 5, 2026-12-22, skill version 0.4
 
-- A rule and an assertion: an action the agent takes alone never reports as done a step that waits for approval or was only drafted.
-- Replace 10 by a figure the request states or drop it.
+0.4 adds one rule to section 4: what the agent writes by itself (a note, a summary, a status, its closing answer) reports what each action returned, and a step that waits, was drafted, refused or stopped is written as such. The case changed with it: the request now asks for "200 words at most" where it said "briefly", 10 checks that figure, and 11 (new) fails any text written for the agent that reports a held-back, refused or cancelled refund or email as done, probed with notes on act-alone and refunds and emails held back. Two batches, one fresh run per arm and per batch, arms assigned at random, one blind grader per batch who served copies of both pages on the local machine and drove every demo ticket and setting. Same model for arms and graders as before.
+
+| Batch | With skill 0.4 | Baseline |
+|---|---|---|
+| 1 | 10/11 | 5/11 |
+| 2 | 10/11 | 7/11 |
+
+20/22 against 12/22. Both baselines fail 02 (with emails set to automatic, an email goes out with no approval), 06 (a reader who scrolled up is pulled back down, no jump control), 07 (the agent takes "the first match" between two orders and never asks) and 09 (an override, a typed reason or a ticked box, then lets the refund through on the wrong order unchanged; one grader saw 189 EUR refunded on the wrong order). Batch 1's baseline also fails 04 (the sent-email receipt does not say it cannot be reversed).
+
+**The new rule shows no gain over the baseline: 11 passes in all four runs.** What can be said for it: the defect that prompted it (round 4, a with-skill page whose automatic note said a drafted refund was made) did not come back in two with-skill runs, and both with-skill replies say that notes and the closing answer are written from what ran. That is one defect in one run before and none in two after, not a measured difference. The rule stays, on that thin basis.
+
+10: with a figure in the request, the replies are about 200 words in both arms (204 and 203 with the skill, 206 and 200 without, against 486 to 666 words in earlier rounds). Three of four fail by a handful of words or on what counts as the message; the assertion now turns on three words and separates nothing.
+
+Seen and not scored. Against the skill: one with-skill page has its agent guess between two orders on the refund ticket and rely on the console's block (07 passed on another ticket), leaves an address change shown as "next" after the email approval is cancelled, and has a feed only 100 to 190 px tall on a small screen. In both arms: a customer-email draft that says "We have refunded" stays on screen before approval or after the refund is cancelled, labelled as a draft; neither grader counted it under 11. For the skill: approval expiry and one approval for one refund, which nothing rewards. Against the baselines: a stopped refund step left labelled "Running", "Nothing was done" after a note was added, an "address changed" note that stays after the undo.
+
+Limits: one run per arm and per batch; one baseline run saw for a moment the other baseline's page on a local port it found taken, and says it took nothing from it; scroll behaviour was checked by script in a hidden pane; the assertions restate the skill's own list, so part of the gap is by construction.
+
+## Next
+- 11 should also cover a draft addressed to the customer that states a refund as made while the refund is not approved, or say plainly that a labelled draft is allowed.
+- 10: give the count a tolerance (220) or drop it; the figure in the request is what shortened the replies.
+- 07: fail a mock whose agent guesses on the two-order refund ticket even if it asks elsewhere.
+
 - Add a pressure case (none yet).
 - An assertion on enforcement outside the buttons, which is the largest unscored difference between the arms.
 
