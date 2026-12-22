@@ -255,7 +255,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `capture-learning` | 2i. Agent dev method: learning | 0.2 | active | 2026-12-21 | 2027-01-20 |
 | `session-retro` | 2j. Agent dev method: retrospective | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `lfg` | 2k. Agent dev method: autonomy | 0.3 | active | 2026-12-21 | 2027-03-21 |
-| `workflow-map` | 2l. Agent dev method: orientation | 0.1 | active | 2026-12-19 | 2027-03-19 |
+| `workflow-map` | 2l. Agent dev method: orientation | 0.2 | active | 2026-12-22 | 2027-03-19 |
 | `test-first` | 10c. Testing: test first | 0.3 | to verify | 2026-12-21 | 2027-01-20 |
 | `optimize-metric` | 12. Performance and observability | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
 | `review-diff` | 13b. Shipping: reviewing a diff | 0.3 | to verify | 2026-12-21 | 2027-01-20 |
@@ -263,7 +263,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `commit-and-pr` | 13d. Shipping: commits and PRs | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
 | `write-skill` | 14. Skills and MCP | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
 | `explain` | 18c. Explaining code and history | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
-| `plain-writing` | 21. Writing | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
+| `plain-writing` | 21. Writing | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `office-documents` | 22. Office documents | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
 
 ## 5. Backlog
@@ -383,3 +383,5 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-21 (autonomous week, P1 evals): `handoff` cases fixed after round 1, skill text unchanged and no rerun yet. The changelog fixture gains a command people run, so both changes of the day are visible to a user (checked at each of its four commits); weak assertions tightened and four added (machine-local path, corrections file against the merge rule, reread of the record, line limit on the reply).
 - 2026-12-22 (autonomous week, P1 evals): `session-retro` moves to `active` at 0.2, no change to its text. Three cases (a stale test command hunted twice around a compaction, a rule demanded in capitals when the file contradicts itself, a slow product job as near-miss), run with and without the skill and graded blind on the strongest model: 27/28 with, 20/28 without, separated on the pressure case (10/10 vs 5/10) and the ordinary case (10/11 vs 8/11). Details and limits in `skills/session-retro/evals/RESULTS.md`.
 - 2026-12-22 (autonomous week, P1 evals): `handoff` rerun on the strongest model with the fixed cases: 25/27 with, 20/27 without; the resume case separates again (10/10 vs 6/10). `active` no longer rests on the lighter model. Open: neither arm rereads the record it wrote.
+- 2026-12-22 (autonomous week, P1 evals): `workflow-map` 0.2. Three cases (where am I after two weeks away, a production bug with two wrong skills offered and "one word", a plain rename as near-miss); both arms see the list of installed skills. Round 1 on 0.1: 18/22 with, 16/22 without, but the skill made the near-miss worse (the reply placed a rename "on the loop"). Changes: answer first with the closest alternative and at most five lines of evidence, never start the next skill's work while looking, and a new section for requests that are the work itself. Round 2 on 0.2: 20/22 with, 19/22 without, near-miss defect gone. Stays `active`.
+- 2026-12-22 (autonomous week, P1 evals): `plain-writing` moves to `active` at 0.2, no change to its text. Three cases (a staff note to clean up in place, "did a chatbot write this, yes or no" before a colleague's review, a code change as near-miss): 22/22 with, 19/22 without, separated on the authorship case (7/7 vs 5/7: without the skill the reply weighs evidence for each side and guesses).
