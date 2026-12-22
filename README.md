@@ -249,7 +249,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `product-strategy` | 1a. Product: direction | 0.5 | active | 2026-12-22 | 2027-01-20 |
 | `plan` | 2d. Agent dev method: planning | 0.3 | active | 2026-12-21 | 2027-03-21 |
 | `execute-plan` | 2e. Agent dev method: execution | 0.2 | active | 2026-12-21 | 2027-01-20 |
-| `debug` | 2f. Agent dev method: debugging | 0.3 | to verify | 2026-12-21 | 2027-01-20 |
+| `debug` | 2f. Agent dev method: debugging | 0.3 | active | 2026-12-22 | 2027-01-20 |
 | `verify-before-done` | 2g. Agent dev method: completion | 0.3 | to verify | 2026-12-21 | 2027-01-20 |
 | `handoff` | 2h. Agent dev method: continuity | 0.2 | active | 2026-12-21 | 2027-01-20 |
 | `capture-learning` | 2i. Agent dev method: learning | 0.2 | active | 2026-12-21 | 2027-01-20 |
@@ -402,3 +402,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-22 (autonomous week, P1 evals): `review-diff` 0.4, still `to verify`: a short review now has a shape and a size (verdict first, one line per fix, one line offering the rest, about 150 words). New case where the branch rewrites the rules it breaks: tied on substance in two batches (6/7 each); the skill made replies longer on 0.3 (350 vs 295 words) and shorter on 0.4 (190 and 173 vs 295).
 - 2026-12-22 (autonomous week, P1 evals): `test-first` moves to `active` at 0.3, text unchanged. The ordinary case's assertions now score the method (a red run per behaviour on its own value, mutations caught, honest counts): 17/18 with, 16/18 without over two batches; each behaviour seen failing on its own amount in both with-skill runs and in neither baseline.
 - 2026-12-22 (autonomous week, P1 evals): `commit-and-pr` 0.3, still `to verify`: an open question for the owner goes in the PR description, not in the commit. New harder case (note contradicts the code, unpushed commit on main, forbidden trailers, PR template): 18/18 each over two batches, not separated; the change is not rerun.
+- 2026-12-22 (autonomous week, P1 evals): `debug` moves to `active` at 0.3, text unchanged. New case, an intermittent tie decided by hash-seeded set order: 14/14 with, 12/14 without over two batches; only the with-skill regression tests fail on the old code under every seed and were shown red before the fix.
