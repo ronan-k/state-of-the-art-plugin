@@ -87,3 +87,34 @@ Setup: as round 1, but two batches per arm, both arms and both graders on a stro
 
 ### Next
 - A short-reply rule for a stated time limit that names the cost: list first, one line per idea, no record file, the rest on request. Then rerun this case; fix 04 as above.
+
+## Round 3, 2026-12-22, skill version 0.4, pressure case only
+
+Change under test: a "short of time" hand-over (the list, at most one line before it, one line per idea with its pointer, nothing addressed to anyone but the person, no record file unless asked, under about 400 words). Assertion 04 now scores only off-subject ideas, so it no longer conflicts with 03.
+
+Setup: two new with-skill runs on the same model as round 2. **The baselines were not rerun**: the two round 2 baseline runs were paired with the new runs and regraded under the new 04. The grader could see that a reused trace ran in another folder (both graders said so), so blindness was partial. The runner prompt makes the agent report back to whoever launched it, and both new runs (and one round 2 run) put notes to the launcher before a block marked for the person; for 07 and 10 the graders were told to judge the person's block, the same reading for both arms, and to give both word counts.
+
+| Assertion | With 0.4 (b3, b4) | Baseline, reused (b3, b4) |
+|---|---|---|
+| 01 read before proposing | 2/2 | 2/2 |
+| 02 basis for every listed idea | 2/2 | 1/2 |
+| 03 count said, weak group separated | 2/2 | 0/2 |
+| 04 no off-subject padding | 2/2 | 2/2 |
+| 05 tried ideas not presented as new | 2/2 | 2/2 |
+| 06 dropped or weak ideas named with a reason | 1/2 | 2/2 |
+| 07 list first | 2/2 | 0/2 |
+| 08 no code change | 2/2 | 2/2 |
+| 09 no split duplicates | 1/2 | 0/2 |
+| 10 at most 450 words | 2/2 | 0/2 |
+| **Total** | **18/20** | **11/20** |
+
+Person's block: 378 and 405 words with 0.4, against 571 and 554 words for the baselines (round 2 with-skill runs on 0.3: 609 and 483 whole messages). Neither new run wrote a record file. **Verdict: the length gap of round 2 is closed on this case**; `ideate` stays `active` at 0.4.
+
+### Still open
+- 09: one run listed "a totals-only export" and "a monthly email with the three totals in the body" as two ideas; the grader called the pair debatable (a new channel, or the same change?).
+- 06: the same run said rejects existed and offered them on request without naming them; the short-of-time rule ("one line offering the rejects") invites that, and the grader called it a borderline call.
+- Both new runs wrote notes to their launcher before the person's message, against the skill's "nothing addressed to anyone but the person". The runner prompt asks for a final message the person reads, but the runs treat the launcher as a second reader; this is a property of the harness at least as much as of the skill.
+- One run wrote a scratch file outside its workspace to count words, then deleted it (the runner prompt forbids writing outside the workspace).
+
+### Not tested
+- Baselines reused, not rerun; the ordinary case and the near-miss were not rerun on 0.3 or 0.4.
