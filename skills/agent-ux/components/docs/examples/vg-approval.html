@@ -68,9 +68,9 @@ import { VgApproval } from "@/components/agent-ux/approval";
   <vg-approval id="ap" enforced-by="Finance API" approve-label="Approve refund"></vg-approval>
   <script type="module">
     document.getElementById('ap').approval = {
-      id: 'apr_2b8q', title: 'Refund 60,00 € to Hugo Marchand', tier: 'costly', tool: 'refunds.create',
+      id: 'apr_2b8q', title: 'Refund 46,00 € to Hugo Marchand', tier: 'costly', tool: 'refunds.create',
       toolLabel: 'Money goes back to the card used for order #4830',
-      args: { order: '#4830', amount: '60,00 €', reason: 'Arrived late' },
+      args: { order: '#4830', amount: '46,00 €', reason: 'Arrived late' },
       expiresAt: Date.now() + 3 * 60000, status: 'edited',
     };
   </script>

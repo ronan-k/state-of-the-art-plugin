@@ -490,12 +490,12 @@ test('diffRecord: changed, added, removed, unchanged, long values', () => {
   const before = {
     name: 'Camille Durand', email: 'camille.durand@example.com', status: 'Open',
     address: { city: 'Lyon', postalCode: '69003' }, phone: '+33 6 12 34 56 78',
-    notes: 'Kettle arrived cracked.\nCustomer sent two photos.', vip: false,
+    notes: 'Lamp arrived cracked.\nCustomer sent two photos.', vip: false,
   };
   const after = {
     name: 'Camille Durand', email: 'camille.durand@example.com', status: 'Refunded',
     address: { city: 'Lyon', postalCode: '69007' },
-    notes: 'Kettle arrived cracked.\nCustomer sent two photos.\nRefunded 84,00 € on order #4821.', vip: true,
+    notes: 'Lamp arrived cracked.\nCustomer sent two photos.\nRefunded 84,00 € on order #4821.', vip: true,
     refund: { amount: 84, currency: 'EUR' },
   };
   const fields = diffRecord(before, after);

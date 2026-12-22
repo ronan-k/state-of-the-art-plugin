@@ -70,7 +70,7 @@
    "attr": "reference",
    "type": "String",
    "reflect": false,
-   "doc": "Reference the customer can quote: \"Commission 4821\""
+   "doc": "Reference the customer can quote: \"Commission 1188\""
   },
   {
    "name": "eta",

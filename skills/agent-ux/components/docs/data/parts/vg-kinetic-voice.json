@@ -75,7 +75,17 @@
    "attr": "brand",
    "type": "String",
    "reflect": false,
-   "doc": "Force a brand instead of reading it from the page."
+   "doc": "Force a brand instead of reading it from the page.",
+   "values": [
+    "base",
+    "bonk",
+    "orvelle",
+    "segfault",
+    "fern",
+    "overprint",
+    "wobble",
+    "atlas"
+   ]
   },
   {
    "name": "mood",

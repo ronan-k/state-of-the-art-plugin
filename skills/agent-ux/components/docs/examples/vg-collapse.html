@@ -27,8 +27,8 @@
 
 <vg-example id="long" title="Long content, opened later" note="Closed at first, with five reasons and a long heading. The height is never measured: the grid row goes from 0fr to 1fr, so any amount of content opens in the same 200 ms.">
   <div class="ex-panel ex-medium ex-stack">
-    <button type="button" class="ex-btn vg-pressable" aria-controls="why-4790" aria-expanded="false">Why decline order #4790 for Idris Okonkwo-Fairweather, second request this month, 312,40 €</button>
-    <vg-collapse id="why-4790">
+    <button type="button" class="ex-btn vg-pressable" aria-controls="why-6102" aria-expanded="false">Why decline order #6102 for Idris Okonkwo-Fairweather, second request this month, 312,40 €</button>
+    <vg-collapse id="why-6102">
       <ol class="ex-prose">
         <li>The order was delivered 47 days ago, outside the 30-day window.</li>
         <li>312,40 € is over the 150,00 € limit, so a person on the desk has to approve it.</li>
@@ -43,7 +43,7 @@
     <button type="button" id="cl-replay">Open and close</button>
   </div>
   <script type="module" data-nocode>
-    const el = document.getElementById('why-4790');
+    const el = document.getElementById('why-6102');
     document.getElementById('cl-replay').addEventListener('click', () => {
       el.toggle(true);
       setTimeout(() => el.toggle(false), 1200);

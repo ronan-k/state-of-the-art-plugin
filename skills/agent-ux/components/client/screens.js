@@ -61,7 +61,7 @@ function timers() {
 /* Trusted markup written here, for the app behind the Bonk sheet. Tokens only. */
 const BONK_ORDER = `
   <div style="padding:4px 24px 0;display:grid;gap:14px">
-    <p style="margin:0;font:700 var(--vg-text-xs)/1 var(--vg-font-display);letter-spacing:var(--vg-tracking-caps);text-transform:uppercase;color:var(--vg-fg-2)">Order #4821 · delivered 01:58</p>
+    <p style="margin:0;font:700 var(--vg-text-xs)/1 var(--vg-font-display);letter-spacing:var(--vg-tracking-caps);text-transform:uppercase;color:var(--vg-fg-2)">Order #5307 · delivered 01:58</p>
     <h2 style="margin:0;font:var(--vg-heading-weight) var(--vg-text-2xl)/var(--vg-leading-tight) var(--vg-font-display);text-transform:uppercase">Your midnight haul</h2>
     <div style="background:var(--vg-surface);border:var(--vg-border);border-radius:calc(var(--vg-radius) * 2);box-shadow:var(--vg-shadow-raised);padding:6px 18px">
       ${[['2 × Chili Puffs, family bag', '€8.00'], ['1 × Fizz cola, 1.5 l', '€2.90'], ['Delivery at 2 am', '€0']].map(([a, b], i) => `
@@ -83,7 +83,7 @@ export const screens = [
       const scrim = el('div', {}, 'position:absolute;inset:0;background:rgb(0 0 0 / 0.28);z-index:1');
       const sheet = el('vg-assistant-sheet', {
         heading: 'Bonk assistant',
-        messages: [{ role: 'agent', text: 'Hi Camille. Anything wrong with order #4821?' }],
+        messages: [{ role: 'agent', text: 'Hi Camille. Anything wrong with order #5307?' }],
         suggestions: [],
       }, 'position:absolute;left:0;right:0;bottom:0;z-index:2');
       frame(container, el('vg-app-bar', { brand: 'bonk', action: 'Help' }), back, scrim, sheet);
@@ -109,8 +109,8 @@ export const screens = [
         lede: 'Check each line. Change anything you like.',
         fields: [
           { name: 'name', label: 'Name', value: 'Camille Durand', source: 'From your account' },
-          { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From box #4821' },
-          { name: 'item', label: 'Replace', value: 'Night balm, lavender, 60 ml', source: 'From box #4821' },
+          { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From box #2614' },
+          { name: 'item', label: 'Replace', value: 'Night balm, lavender, 50 ml', source: 'From box #2614' },
           { name: 'what', label: 'What happened', type: 'textarea', value: 'The lid split in transit and the balm leaked onto the teas.', source: 'From your message at 09:12' },
         ],
         confirmLabel: 'Looks right, send it',
@@ -134,7 +134,7 @@ export const screens = [
           heading: 'Your cardholder repair',
           eta: 'Thursday 7 January',
           etaLabel: 'Back with you by',
-          reference: 'Commission 4821 · cognac calf',
+          reference: 'Commission 1188 · cognac calf',
           stations: [
             { label: 'Received at the workshop', at: '2 Dec' },
             { label: 'Inspected', detail: 'Stitch opened on one edge' },
@@ -160,7 +160,7 @@ export const screens = [
         transcript: 'My Chili Puffs showed up squashed again. Can you refund the two bags and pack snacks on top next time?',
         keywords: ['Chili Puffs', 'squashed', 'refund the two bags', 'snacks on top'],
         actions: [
-          { label: 'Found order #4821: 2 bags of Chili Puffs', at: 6, icon: 'search', note: 'Delivered at 01:58' },
+          { label: 'Found order #5307: 2 bags of Chili Puffs', at: 6, icon: 'search', note: 'Delivered at 01:58' },
           { label: 'Refund €8 to your card', at: 13, needsYes: true },
           { label: 'Note for riders: snacks on top', at: 19, icon: 'edit', note: 'Saved to your account, undo any time' },
         ],
@@ -207,7 +207,7 @@ export const screens = [
         steps: [
           { label: 'Matching the outage to bm-xl-17', detail: '14 Dec 03:10 to 15 Dec 16:10' },
           { label: 'Counting hours past your limit', detail: '33 hours' },
-          { label: 'Applying it to invoice INV-4821', detail: 'Credit of €84' },
+          { label: 'Applying it to invoice INV-7740', detail: 'Credit of €84' },
           { label: 'Waiting for your yes' },
         ],
         note: 'No money moves until you approve the amount.',
@@ -274,7 +274,7 @@ export const screens = [
           heading: 'Your new desk lamp',
           eta: 'Tuesday 22 December',
           etaLabel: 'Carrier estimate',
-          reference: 'Order #4821 · ceramic lamp, sand',
+          reference: 'Order #4821 · brass desk lamp',
           stations: [
             { label: 'Replacement approved', detail: 'You said yes', at: '14:02' },
             { label: 'Packed at the warehouse', at: '17:45' },
@@ -302,7 +302,7 @@ export const screens = [
           person: { name: 'Inès', role: 'Leather artisan at the Orvelle workshop' },
           wait: 'About 6 minutes',
           summary: [
-            'Your cardholder, commission 4821, cognac calf',
+            'Your cardholder, commission 1188, cognac calf',
             'The saddle stitch opened along one edge after three weeks',
             'You would rather have it repaired than replaced',
           ],
@@ -325,7 +325,7 @@ export const screens = [
           heading: 'Refund sent', amount: 8, currency: 'EUR',
           what: 'For 2 bags of Chili Puffs that arrived flat. A free bag rides along with your next order.',
           method: 'Visa ending 4410', arrives: 'Usually 3 to 5 working days',
-          at: String(now - 1 * MIN), reference: 'BNK-4821-R1',
+          at: String(now - 1 * MIN), reference: 'BNK-5307-R1',
           undoUntil: String(now + 28 * MIN), now,
         })));
       return timers();

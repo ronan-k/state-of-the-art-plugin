@@ -54,8 +54,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<div class=\"ex-medium\">\n  <vg-confirm open busy busy-label=\"Declining…\" heading=\"Decline Hugo Marchand’s refund of 60,00 €?\"\n    consequence=\"Hugo gets an email saying the request for order #4830 was declined.\"\n    confirm-label=\"Decline and send email\" cancel-label=\"Keep the request\"></vg-confirm>\n</div>",
-   "code": "<div class=\"ex-medium\">\n  <vg-confirm open busy busy-label=\"Declining…\" heading=\"Decline Hugo Marchand’s refund of 60,00 €?\"\n    consequence=\"Hugo gets an email saying the request for order #4830 was declined.\"\n    confirm-label=\"Decline and send email\" cancel-label=\"Keep the request\"></vg-confirm>\n</div>",
+   "body": "<div class=\"ex-medium\">\n  <vg-confirm open busy busy-label=\"Declining…\" heading=\"Decline Hugo Marchand’s refund of 46,00 €?\"\n    consequence=\"Hugo gets an email saying the request for order #4830 was declined.\"\n    confirm-label=\"Decline and send email\" cancel-label=\"Keep the request\"></vg-confirm>\n</div>",
+   "code": "<div class=\"ex-medium\">\n  <vg-confirm open busy busy-label=\"Declining…\" heading=\"Decline Hugo Marchand’s refund of 46,00 €?\"\n    consequence=\"Hugo gets an email saying the request for order #4830 was declined.\"\n    confirm-label=\"Decline and send email\" cancel-label=\"Keep the request\"></vg-confirm>\n</div>",
    "react": ""
   }
  ],

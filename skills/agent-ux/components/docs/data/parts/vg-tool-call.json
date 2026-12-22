@@ -16,7 +16,7 @@
    "card": true,
    "imports": [],
    "body": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <p class=\"ex-ev\" id=\"tc-ev\">Fold the call or copy a block to see the event.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('tc');\n  el.call = {\n    id: 't1', label: 'Check the refund policy', targets: ['order #4821'], tool: 'policy.lookup', tier: 'read', status: 'done', durationMs: 640,\n    args: { topic: 'damaged goods', amount: 84 },\n    result: { allowed: true, rule: 'Refund in full, no return needed.', needs: ['photo', 'order number'] },\n  };\n  const ev = document.getElementById('tc-ev');\n  el.addEventListener('vg-tool-call-toggle', (e) => { ev.textContent = `vg-tool-call-toggle ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-copy', (e) => { ev.textContent = `vg-copy { what: \"${e.detail.what}\", ${e.detail.text.length} characters }`; });\n</script>",
-   "code": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n\n<script type=\"module\">\n  const el = document.getElementById('tc');\n  el.call = {\n    id: 't1', label: 'Check the refund policy', targets: ['order #4821'], tool: 'policy.lookup', tier: 'read', status: 'done', durationMs: 640,\n    args: { topic: 'damaged goods', amount: 84 },\n    result: { allowed: true, rule: 'Refund in full, no return needed.', needs: ['photo', 'order number'] },\n  };\n  const ev = document.getElementById('tc-ev');\n  el.addEventListener('vg-tool-call-toggle', (e) => { ev.textContent = `vg-tool-call-toggle ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-copy', (e) => { ev.textContent = `vg-copy { what: \"${e.detail.what}\", ${e.detail.text.length} characters }`; });\n</script>",
+   "code": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n<p id=\"tc-ev\">Fold the call or copy a block to see the event.</p>\n<script type=\"module\">\n  const el = document.getElementById('tc');\n  el.call = {\n    id: 't1', label: 'Check the refund policy', targets: ['order #4821'], tool: 'policy.lookup', tier: 'read', status: 'done', durationMs: 640,\n    args: { topic: 'damaged goods', amount: 84 },\n    result: { allowed: true, rule: 'Refund in full, no return needed.', needs: ['photo', 'order number'] },\n  };\n  const ev = document.getElementById('tc-ev');\n  el.addEventListener('vg-tool-call-toggle', (e) => { ev.textContent = `vg-tool-call-toggle ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-copy', (e) => { ev.textContent = `vg-copy { what: \"${e.detail.what}\", ${e.detail.text.length} characters }`; });\n</script>",
    "react": ""
   },
   {
@@ -54,8 +54,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n<script type=\"module\">\n  document.getElementById('tc').call = {\n    id: 't3', label: 'List this week’s refund requests', tool: 'tickets.search', tier: 'read', status: 'done', durationMs: 2310,\n    args: { queue: 'Refunds', openedAfter: '2026-12-14', status: ['open', 'pending'] },\n    result: {\n      total: 34,\n      note: 'Customer wrote on 11 December: the outer box arrived crushed on one corner and the lamp base has a crack right across it. She attached two photos and asked for a refund rather than a replacement because she has already bought another lamp locally.',\n      tickets: Array.from({ length: 34 }, (_, i) => ({ id: `#${9880 + i}`, order: `#${4790 + i}`, amount: 12 + ((i * 37) % 90) })),\n    },\n  };\n</script>",
-   "code": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n<script type=\"module\">\n  document.getElementById('tc').call = {\n    id: 't3', label: 'List this week’s refund requests', tool: 'tickets.search', tier: 'read', status: 'done', durationMs: 2310,\n    args: { queue: 'Refunds', openedAfter: '2026-12-14', status: ['open', 'pending'] },\n    result: {\n      total: 34,\n      note: 'Customer wrote on 11 December: the outer box arrived crushed on one corner and the lamp base has a crack right across it. She attached two photos and asked for a refund rather than a replacement because she has already bought another lamp locally.',\n      tickets: Array.from({ length: 34 }, (_, i) => ({ id: `#${9880 + i}`, order: `#${4790 + i}`, amount: 12 + ((i * 37) % 90) })),\n    },\n  };\n</script>",
+   "body": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n<script type=\"module\">\n  document.getElementById('tc').call = {\n    id: 't3', label: 'List this week’s refund requests', tool: 'tickets.search', tier: 'read', status: 'done', durationMs: 2310,\n    args: { queue: 'Refunds', openedAfter: '2026-12-14', status: ['open', 'pending'] },\n    result: {\n      total: 34,\n      note: 'Customer wrote on 18 December: the box looked fine but the lamp base has a crack right across it. She attached a photo and asked for a refund to her card rather than a replacement. No return is needed under 100 €.',\n      tickets: Array.from({ length: 34 }, (_, i) => ({ id: `#${9880 + i}`, order: `#${6401 + i}`, amount: 12 + ((i * 37) % 90) })),\n    },\n  };\n</script>",
+   "code": "<vg-tool-call id=\"tc\" open></vg-tool-call>\n<script type=\"module\">\n  document.getElementById('tc').call = {\n    id: 't3', label: 'List this week’s refund requests', tool: 'tickets.search', tier: 'read', status: 'done', durationMs: 2310,\n    args: { queue: 'Refunds', openedAfter: '2026-12-14', status: ['open', 'pending'] },\n    result: {\n      total: 34,\n      note: 'Customer wrote on 18 December: the box looked fine but the lamp base has a crack right across it. She attached a photo and asked for a refund to her card rather than a replacement. No return is needed under 100 €.',\n      tickets: Array.from({ length: 34 }, (_, i) => ({ id: `#${9880 + i}`, order: `#${6401 + i}`, amount: 12 + ((i * 37) % 90) })),\n    },\n  };\n</script>",
    "react": ""
   }
  ],
@@ -96,14 +96,27 @@
    "attr": "tier",
    "type": "String",
    "reflect": false,
-   "doc": "read | write | costly"
+   "doc": "read | write | costly",
+   "values": [
+    "read",
+    "write",
+    "costly"
+   ]
   },
   {
    "name": "status",
    "attr": "status",
    "type": "String",
    "reflect": false,
-   "doc": "pending | running | done | failed | skipped | waiting"
+   "doc": "pending | running | done | failed | skipped | waiting",
+   "values": [
+    "pending",
+    "running",
+    "done",
+    "failed",
+    "skipped",
+    "waiting"
+   ]
   },
   {
    "name": "durationMs",
@@ -116,7 +129,6 @@
    "name": "args",
    "attr": "args",
    "type": "Object",
-   "default": "undefined",
    "reflect": false,
    "doc": "Arguments sent to the tool (any JSON value)"
   },
@@ -124,7 +136,6 @@
    "name": "result",
    "attr": "result",
    "type": "Object",
-   "default": "undefined",
    "reflect": false,
    "doc": "What the tool returned (any JSON value)"
   },

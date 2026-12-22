@@ -77,7 +77,11 @@
    "type": "String",
    "default": "'day'",
    "reflect": false,
-   "doc": "day | week"
+   "doc": "day | week",
+   "values": [
+    "day",
+    "week"
+   ]
   },
   {
    "name": "by",
@@ -85,7 +89,11 @@
    "type": "String",
    "default": "'category'",
    "reflect": false,
-   "doc": "category (model, tools) | agent"
+   "doc": "category (model, tools) | agent",
+   "values": [
+    "category",
+    "agent"
+   ]
   },
   {
    "name": "days",

@@ -55,12 +55,12 @@ export class VgAuditLog extends VgObserveElement {
     .e { display: grid; grid-template-columns: 22px 116px minmax(0, 0.8fr) minmax(0, 1.5fr) 148px; padding: 0 var(--vg-s-6) 0 var(--vg-s-5); font-size: var(--vg-text-sm); }
     .e > div { padding: var(--vg-s-4) 0 var(--vg-s-4) var(--vg-s-5); min-width: 0; }
     .e + .e > div:not(.rail) { border-top: var(--vg-border); }
-    /* The chain is drawn: a rail through every entry, a node per entry */
+    /* The chain is drawn: a rail through every entry, a node per entry. Always round: a mark's shape is not a brand's to change. */
     .e > .rail { position: relative; padding: 0; }
     .rail::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--vg-line-strong); }
     .e:first-child .rail::before { top: 18px; }
     .e:last-child .rail::before { bottom: calc(100% - 18px); }
-    .node { position: absolute; left: 5px; top: 13px; width: 12px; height: 12px; border-radius: var(--vg-radius-sm); background: var(--vg-surface); border: 2px solid var(--vg-fg-2); display: flex; align-items: center; justify-content: center; }
+    .node { position: absolute; left: 5px; top: 13px; width: 12px; height: 12px; border-radius: 50%; background: var(--vg-surface); border: 2px solid var(--vg-fg-2); display: flex; align-items: center; justify-content: center; }
     .e[data-link="changed"] .node, .e[data-link="unlinked"] .node { left: 2px; top: 10px; width: 18px; height: 18px; border-color: var(--vg-fail); background: var(--vg-fail); color: var(--vg-surface); }
     .e[data-link="after"] .node { border-style: dashed; border-color: var(--vg-fg-3); }
     .e[data-link="after"] .rail::before, .e[data-link="changed"] .rail::before, .e[data-link="unlinked"] .rail::before { background: repeating-linear-gradient(var(--vg-fg-3) 0 3px, transparent 3px 7px); }

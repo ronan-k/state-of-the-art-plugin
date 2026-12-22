@@ -125,7 +125,7 @@
    "attr": "what",
    "type": "String",
    "reflect": false,
-   "doc": "What will happen, one sentence: \"We send €9.80 back to your card\""
+   "doc": "What will happen, one sentence: \"We send €8.00 back to your card\""
   },
   {
    "name": "to",
@@ -169,13 +169,26 @@
    "type": "String",
    "default": "'pending'",
    "reflect": true,
-   "doc": "pending | approved | declined"
+   "doc": "pending | approved | declined",
+   "values": [
+    "pending",
+    "approved",
+    "declined"
+   ]
   }
  ],
  "events": [
   {
    "name": "vg-change",
    "cancelable": false
+  },
+  {
+   "name": "vg-approve",
+   "cancelable": true
+  },
+  {
+   "name": "vg-decline",
+   "cancelable": true
   }
  ],
  "slots": [],

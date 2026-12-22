@@ -63,7 +63,17 @@
    "attr": "brand",
    "type": "String",
    "reflect": false,
-   "doc": "Brand id: its mark and name are shown (from themes/brand.js, trusted markup of this kit). Without it, the brand of the nearest [data-vg-brand] (the phone it sits in), else base."
+   "doc": "Brand id: its mark and name are shown (from themes/brand.js, trusted markup of this kit). Without it, the brand of the nearest [data-vg-brand] (the phone it sits in), else base.",
+   "values": [
+    "base",
+    "bonk",
+    "orvelle",
+    "segfault",
+    "fern",
+    "overprint",
+    "wobble",
+    "atlas"
+   ]
   },
   {
    "name": "heading",

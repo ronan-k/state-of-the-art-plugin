@@ -91,7 +91,12 @@
    "attr": "confidence",
    "type": "String",
    "reflect": true,
-   "doc": "high | medium | low. Low asks the user to check."
+   "doc": "high | medium | low. Low asks the user to check.",
+   "values": [
+    "high",
+    "medium",
+    "low"
+   ]
   }
  ],
  "events": [],

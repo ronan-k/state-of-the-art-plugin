@@ -90,7 +90,13 @@
    "type": "String",
    "default": "'acting'",
    "reflect": false,
-   "doc": "thinking | acting | speaking | waiting : the pose of the small mark"
+   "doc": "thinking | acting | speaking | waiting : the pose of the small mark",
+   "values": [
+    "thinking",
+    "acting",
+    "speaking",
+    "waiting"
+   ]
   },
   {
    "name": "startedAt",

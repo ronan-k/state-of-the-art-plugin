@@ -28,8 +28,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<div class=\"ex-narrow ex-stack\">\n  <div><p class=\"ex-label\">Refund amount, order #4830</p><p>60,00 €</p></div>\n  <vg-error variant=\"inline\" heading=\"Not saved.\" message=\"Hugo changed this order 2 minutes ago.\" retry-label=\"Save again\"></vg-error>\n</div>",
-   "code": "<div class=\"ex-narrow ex-stack\">\n  <div><p class=\"ex-label\">Refund amount, order #4830</p><p>60,00 €</p></div>\n  <vg-error variant=\"inline\" heading=\"Not saved.\" message=\"Hugo changed this order 2 minutes ago.\" retry-label=\"Save again\"></vg-error>\n</div>",
+   "body": "<div class=\"ex-narrow ex-stack\">\n  <div><p class=\"ex-label\">Refund amount, order #4830</p><p>46,00 €</p></div>\n  <vg-error variant=\"inline\" heading=\"Not saved.\" message=\"Hugo changed this order 2 minutes ago.\" retry-label=\"Save again\"></vg-error>\n</div>",
+   "code": "<div class=\"ex-narrow ex-stack\">\n  <div><p class=\"ex-label\">Refund amount, order #4830</p><p>46,00 €</p></div>\n  <vg-error variant=\"inline\" heading=\"Not saved.\" message=\"Hugo changed this order 2 minutes ago.\" retry-label=\"Save again\"></vg-error>\n</div>",
    "react": "import { VgError } from \"@/components/agent-ux/error\";\n\n<VgError variant=\"inline\" heading=\"Not saved.\" message={conflictMessage} retryLabel=\"Save again\" onRetry={save} />"
   },
   {
@@ -76,7 +76,12 @@
    "type": "String",
    "default": "'block'",
    "reflect": true,
-   "doc": "inline (inside a form or row) | block (a region failed) | page"
+   "doc": "inline (inside a form or row) | block (a region failed) | page",
+   "values": [
+    "inline",
+    "block",
+    "page"
+   ]
   },
   {
    "name": "heading",

@@ -99,7 +99,13 @@
    "doc": "Do not call setBrand(): only emit, and let the host apply the choice"
   }
  ],
- "events": [],
+ "events": [
+  {
+   "name": "vg-brand-change",
+   "cancelable": true,
+   "bubbles": false
+  }
+ ],
  "slots": [],
  "reference": {
   "from": "themes/README.md",

@@ -126,6 +126,19 @@ Reasons: `unknown-approval`, `bad-token`, `token-used`, `expired`, `run-ended`, 
 - Expiry is a real timer (`approval.expiresInMs`, default `approvalExpiryMs`, 60 s). It is not scaled by `speed` and not held by `pause()`. On expiry: `approval.resolved { decision: 'expired' }`, the step is skipped.
 - Cancel or expiry: the step is skipped, then the run continues (`onCancel: 'continue'`, default) or stops (`onCancel: 'stop'`, reason `approval-cancelled` / `approval-expired`).
 
+#### When expiry is checked
+
+A pause can put time between the decision and the start of the action: approved in time, paused, resumed after `expiresAt`.
+The mock can do either of two things:
+
+| `recheckExpiryAtStart` | Expiry is checked | Approved in time, resumed after expiry |
+|---|---|---|
+| `false` (default) | When the person decides | The action runs. The expiry limits how long the person has to answer. |
+| `true` | When the person decides, and again when the action starts | The action does not run. `approval.resolved { decision: 'expired' }` is emitted for the approved request, then a new `approval.requested` with a new id, a new expiry and the args as last edited. The run waits for that answer. |
+
+In both cases an action that has already started is not interrupted by the expiry. Which behaviour a real server should
+have, and why, is for its integrator or owner to decide; the mock does not recommend one.
+
 ### Autonomy
 
 | Level | Behaviour |
@@ -152,6 +165,7 @@ A script is `{ steps, ...options }` or just the `steps` array.
 | `planMs` | 400 | Delay before `plan.proposed`. |
 | `chunkMs`, `chunkWords` | 40, 3 | Text streaming pace. |
 | `approvalExpiryMs` | 60000 | Default approval lifetime. |
+| `recheckExpiryAtStart` | `false` | `true`: an approval must still be valid when its action starts, otherwise the action asks again. See "When expiry is checked". |
 | `estimate` | none | `{ ms, cost, currency }` copied onto the plan. |
 | `budget` | none | `{ limit: { cost?, ms? }, currency, raiseBy? }`. |
 | `preApproved` | `[]` | Task types `alone` may run without approval. |

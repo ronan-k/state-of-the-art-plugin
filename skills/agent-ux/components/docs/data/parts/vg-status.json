@@ -63,7 +63,15 @@
    "type": "String",
    "default": "'online'",
    "reflect": true,
-   "doc": "online | working | needs-you | paused | failed | offline"
+   "doc": "online | working | needs-you | paused | failed | offline",
+   "values": [
+    "online",
+    "working",
+    "needs-you",
+    "paused",
+    "failed",
+    "offline"
+   ]
   },
   {
    "name": "label",

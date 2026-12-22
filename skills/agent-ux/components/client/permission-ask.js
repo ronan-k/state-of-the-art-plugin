@@ -14,7 +14,7 @@ export class VgPermissionAsk extends VgElement {
     amount: { type: Number, default: NaN },
     /** ISO currency of the amount */
     currency: { type: String, default: 'EUR' },
-    /** What will happen, one sentence: "We send €9.80 back to your card" */
+    /** What will happen, one sentence: "We send €8.00 back to your card" */
     what: String,
     /** Who it goes to or who is affected: "Visa ending 4410" */
     to: String,

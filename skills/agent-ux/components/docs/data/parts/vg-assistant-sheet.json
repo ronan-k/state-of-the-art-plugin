@@ -107,7 +107,12 @@
    "type": "String",
    "default": "'idle'",
    "reflect": true,
-   "doc": "idle | listening | thinking: what the assistant is doing now"
+   "doc": "idle | listening | thinking: what the assistant is doing now",
+   "values": [
+    "idle",
+    "listening",
+    "thinking"
+   ]
   }
  ],
  "events": [

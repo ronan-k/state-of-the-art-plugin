@@ -13,9 +13,9 @@
   <script type="module">
     const requests = [
       { name: 'Camille Durand', order: '#4821', reason: 'Arrived damaged', amount: '84,00 €' },
-      { name: 'Hugo Marchand', order: '#4830', reason: 'Arrived late', amount: '60,00 €' },
-      { name: 'Nadia Benali', order: '#4862', reason: 'Wrong item', amount: '19,90 €' },
-      { name: 'Bastien Leroy', order: '#4907', reason: 'Charged twice', amount: '212,50 €' },
+      { name: 'Hugo Marchand', order: '#4830', reason: 'Arrived late', amount: '46,00 €' },
+      { name: 'Nadia Benali', order: '#4862', reason: 'Arrived damaged', amount: '19,90 €' },
+      { name: 'Bastien Leroy', order: '#4907', reason: 'Returned to sender', amount: '212,50 €' },
     ];
     const el = document.getElementById('as');
     const list = document.getElementById('as-list');
@@ -82,7 +82,7 @@
     el.load = async () => {
       await new Promise((r) => setTimeout(r, 600));
       if (calls++ % 2 === 0) throw new Error('503 Service Unavailable');
-      return ['Camille Durand · order #4821 · 84,00 €', 'Hugo Marchand · order #4830 · 60,00 €'];
+      return ['Camille Durand · order #4821 · 84,00 €', 'Hugo Marchand · order #4830 · 46,00 €'];
     };
   </script>
   <script type="module" data-nocode>
@@ -104,7 +104,7 @@
       document.getElementById('as-list').replaceChildren(...items.map((t) => Object.assign(document.createElement('p'), { textContent: t, style: 'margin: 0' })));
     });
     el.load = async () => ({
-      items: ['Camille Durand · order #4821 · 84,00 €', 'Hugo Marchand · order #4830 · 60,00 €', 'Nadia Benali · order #4862 · 19,90 €'],
+      items: ['Camille Durand · order #4821 · 84,00 €', 'Hugo Marchand · order #4830 · 46,00 €', 'Nadia Benali · order #4862 · 19,90 €'],
       failed: ['#4907', '#4916'],
     });
   </script>

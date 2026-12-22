@@ -5,7 +5,8 @@
       <vg-message id="ms-d-a" role="agent" author="Refund agent" branch="2" branches="3" feedback="good">
         <vg-reasoning duration-ms="6000" reasons='["Order #4821 was delivered 6 days ago, inside the 30-day window", "84,00 € is under the 100 € approval threshold"]'></vg-reasoning>
         <vg-markdown>Refunded **84,00 €** to the Visa ending 4410. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.</vg-markdown>
-        <p slot="sources">From <a href="#order-4821">order #4821</a> and <a href="#policy">Refund policy, section 4</a></p>
+        <a slot="sources" href="#order-4821">Order #4821</a>
+        <a slot="sources" href="#policy">Refund policy, section 4</a>
       </vg-message>
     </div>
     <div class="ex-bar" data-nocode data-nocard>
@@ -78,7 +79,7 @@ import { VgMessage } from "@/components/agent-ux/message";
     const md = m.querySelector('vg-markdown');
     const ev = document.getElementById('ms-s-ev');
     m.at = Date.now();
-    const text = 'The refund is **84,00 €** to the Visa ending 4410. Before I send it I am checking whether the carrier claim has to be opened first, because the policy asks for it on damaged items above 50 €.\n\n- Delivered 6 days ago, inside the 30-day window\n- Photo of the cracked base attached to ticket #9912\n- No earlier refund on this order\n\nOnce the claim reference is back I will ask for your approval.';
+    const text = 'The refund is **84,00 €** to the Visa ending 4410. Before I send it I am checking whether the carrier claim has to be opened first, because the policy asks for it on damaged items above 50 €.\n\n- Delivered 9 days ago, inside the 30-day window\n- Photo of the cracked base attached to ticket #9912\n- No earlier refund on this order\n\nOnce the claim reference is back I will ask for your approval.';
     let abort = null;
     async function play() {
       abort?.abort();

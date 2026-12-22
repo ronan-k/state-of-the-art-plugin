@@ -29,7 +29,7 @@
    "card": false,
    "imports": [],
    "body": "<div class=\"ex-stack ex-medium\">\n  <div class=\"ex-row\"><button type=\"button\" class=\"ex-btn\" id=\"to-del\">Delete Camille Durand’s request</button></div>\n  <p class=\"ex-prose\" id=\"to-state\">Request from Camille Durand, order #4821, 84,00 €.</p>\n</div>\n<p class=\"ex-ev\" id=\"to-ev\" data-nocode>Delete, then Undo or wait.</p>\n<script type=\"module\">\n  import { undoable } from '../states/toaster.js';\n  const state = document.getElementById('to-state');\n  document.getElementById('to-del').addEventListener('click', async () => {\n    const result = await undoable({\n      do: () => { state.textContent = 'Deleted. It is removed for good when the toast closes.'; },\n      undo: () => { state.textContent = 'Request from Camille Durand, order #4821, 84,00 €.'; },\n      commit: async () => { /* delete on your server */ },\n      message: 'Deleted the request from Camille Durand',\n      window: 6000,\n    });\n    document.getElementById('to-ev').textContent = `undoable() resolved ${JSON.stringify(result)}`;\n  });\n</script>",
-   "code": "<div class=\"ex-stack ex-medium\">\n  <div class=\"ex-row\"><button type=\"button\" class=\"ex-btn\" id=\"to-del\">Delete Camille Durand’s request</button></div>\n  <p class=\"ex-prose\" id=\"to-state\">Request from Camille Durand, order #4821, 84,00 €.</p>\n</div>\n\n<script type=\"module\">\n  import { undoable } from '../states/toaster.js';\n  const state = document.getElementById('to-state');\n  document.getElementById('to-del').addEventListener('click', async () => {\n    const result = await undoable({\n      do: () => { state.textContent = 'Deleted. It is removed for good when the toast closes.'; },\n      undo: () => { state.textContent = 'Request from Camille Durand, order #4821, 84,00 €.'; },\n      commit: async () => { /* delete on your server */ },\n      message: 'Deleted the request from Camille Durand',\n      window: 6000,\n    });\n    document.getElementById('to-ev').textContent = `undoable() resolved ${JSON.stringify(result)}`;\n  });\n</script>",
+   "code": "<div class=\"ex-stack ex-medium\">\n  <div class=\"ex-row\"><button type=\"button\" class=\"ex-btn\" id=\"to-del\">Delete Camille Durand’s request</button></div>\n  <p class=\"ex-prose\" id=\"to-state\">Request from Camille Durand, order #4821, 84,00 €.</p>\n</div>\n<p id=\"to-ev\">Delete, then Undo or wait.</p>\n<script type=\"module\">\n  import { undoable } from '../states/toaster.js';\n  const state = document.getElementById('to-state');\n  document.getElementById('to-del').addEventListener('click', async () => {\n    const result = await undoable({\n      do: () => { state.textContent = 'Deleted. It is removed for good when the toast closes.'; },\n      undo: () => { state.textContent = 'Request from Camille Durand, order #4821, 84,00 €.'; },\n      commit: async () => { /* delete on your server */ },\n      message: 'Deleted the request from Camille Durand',\n      window: 6000,\n    });\n    document.getElementById('to-ev').textContent = `undoable() resolved ${JSON.stringify(result)}`;\n  });\n</script>",
    "react": ""
   },
   {
@@ -76,7 +76,15 @@
    "type": "String",
    "default": "'bottom-end'",
    "reflect": true,
-   "doc": "Where the stack sits: bottom-end (default) | bottom-start | bottom-center | top-end | top-start | top-center"
+   "doc": "Where the stack sits: bottom-end (default) | bottom-start | bottom-center | top-end | top-start | top-center",
+   "values": [
+    "bottom-end",
+    "bottom-start",
+    "bottom-center",
+    "top-end",
+    "top-start",
+    "top-center"
+   ]
   },
   {
    "name": "shortcut",

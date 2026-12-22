@@ -2,7 +2,7 @@
 
   <vg-app-bar brand="bonk" action="Help"></vg-app-bar>
   <div class="ex-pad ex-stack">
-    <p class="ex-label">Order #4821 · delivered 01:58</p>
+    <p class="ex-label">Order #5307 · delivered 01:58</p>
     <div class="ex-panel ex-stack">
       <div class="ex-row-center" style="justify-content: space-between"><span>2 × Chili Puffs, family bag</span><b>€8.00</b></div>
       <div class="ex-row-center" style="justify-content: space-between"><span>1 × Fizz cola, 1.5 l</span><b>€2.90</b></div>
@@ -11,7 +11,7 @@
   <vg-assistant-sheet id="sheet" heading="Bonk assistant"></vg-assistant-sheet>
   <script type="module">
     const sheet = document.getElementById('sheet');
-    sheet.messages = [{ role: 'agent', text: 'Hi Camille. Anything wrong with order #4821?' }];
+    sheet.messages = [{ role: 'agent', text: 'Hi Camille. Anything wrong with order #5307?' }];
     setTimeout(() => sheet.say('user', 'Both bags of Chili Puffs came flat. Like, pancake flat.'), 700);
     setTimeout(() => { sheet.state = 'thinking'; }, 1300);
     setTimeout(() => {

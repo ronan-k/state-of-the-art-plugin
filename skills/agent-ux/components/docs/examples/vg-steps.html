@@ -120,9 +120,9 @@
     const rows = [
       ['Read this week’s refund requests', 'read', 'done', 2300], ['Match each request to its order', 'read', 'done', 4100],
       ['Check the policy for 14 orders', 'read', 'done', 1900], ['Label 14 tickets', 'write', 'done', 2600],
-      ['Refund order #4790', 'costly', 'done', 1200], ['Refund order #4795', 'costly', 'done', 1100],
-      ['Refund order #4802', 'costly', 'done', 1300], ['Refund order #4807', 'costly', 'failed', 600],
-      ['Refund order #4811', 'costly', 'pending'], ['Refund order #4816', 'costly', 'pending'],
+      ['Refund order #6111', 'costly', 'done', 1200], ['Refund order #6112', 'costly', 'done', 1100],
+      ['Refund order #6113', 'costly', 'done', 1300], ['Refund order #6114', 'costly', 'failed', 600],
+      ['Refund order #6115', 'costly', 'pending'], ['Refund order #6116', 'costly', 'pending'],
       ['Refund order #4821', 'costly', 'pending'], ['Draft 14 confirmation emails', 'write', 'pending'],
       ['Send 14 emails', 'costly', 'pending'], ['Close 14 tickets', 'write', 'pending'],
     ];
@@ -131,8 +131,8 @@
       tool: tier === 'costly' ? 'refunds.create' : tier === 'write' ? 'tickets.update' : 'orders.search',
       args: { batch: 'week-51', position: n + 1 },
       ...(status === 'failed' ? {
-        error: 'Finance API refused the request: the card for order #4807 was closed by the bank.',
-        reason: 'order #4807 is on this week’s list of approved refunds.',
+        error: 'Finance API refused the request: the card for order #6114 was closed by the bank.',
+        reason: 'order #6114 is on this week’s list of approved refunds.',
       } : {}),
     }));
   </script>

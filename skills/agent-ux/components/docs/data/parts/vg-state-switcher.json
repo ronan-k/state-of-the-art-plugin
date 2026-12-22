@@ -50,7 +50,17 @@
    "type": "String",
    "default": "'live'",
    "reflect": true,
-   "doc": "The selected state: live | loading | empty | error | partial | ready | long | slow"
+   "doc": "The selected state: live | loading | empty | error | partial | ready | long | slow",
+   "values": [
+    "live",
+    "loading",
+    "empty",
+    "error",
+    "partial",
+    "ready",
+    "long",
+    "slow"
+   ]
   },
   {
    "name": "states",

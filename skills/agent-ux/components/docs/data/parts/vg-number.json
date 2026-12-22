@@ -71,7 +71,13 @@
    "type": "String",
    "default": "'decimal'",
    "reflect": false,
-   "doc": "decimal | currency | percent | compact"
+   "doc": "decimal | currency | percent | compact",
+   "values": [
+    "decimal",
+    "currency",
+    "percent",
+    "compact"
+   ]
   },
   {
    "name": "currency",

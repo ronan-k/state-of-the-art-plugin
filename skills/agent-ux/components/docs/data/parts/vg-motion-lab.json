@@ -50,7 +50,15 @@
    "type": "String",
    "default": "'snappy'",
    "reflect": true,
-   "doc": "Which curve is plotted: snappy | gentle | firm | playful | ease-out | ease-in-out"
+   "doc": "Which curve is plotted: snappy | gentle | firm | playful | ease-out | ease-in-out",
+   "values": [
+    "snappy",
+    "gentle",
+    "firm",
+    "playful",
+    "ease-out",
+    "ease-in-out"
+   ]
   }
  ],
  "events": [

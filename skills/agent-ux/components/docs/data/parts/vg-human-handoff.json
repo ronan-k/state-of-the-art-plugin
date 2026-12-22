@@ -78,7 +78,11 @@
    "type": "String",
    "default": "'queued'",
    "reflect": true,
-   "doc": "queued | joined"
+   "doc": "queued | joined",
+   "values": [
+    "queued",
+    "joined"
+   ]
   },
   {
    "name": "summary",

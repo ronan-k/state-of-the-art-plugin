@@ -46,6 +46,8 @@ export class VgMessage extends VgElement {
     .mark { width: 8px; height: 8px; border-radius: var(--vg-radius-sm); background: var(--vg-ink); flex: none; }
     .when, .tag { font-size: var(--vg-text-xs); color: var(--vg-fg-3); }
     .body { min-width: 0; }
+    /* A link the page puts straight in a slot. Deeper links belong to the page: see the README. */
+    ::slotted(a) { color: var(--vg-ink); text-underline-offset: 2px; }
     ::slotted(vg-reasoning) { display: block; margin-bottom: var(--vg-s-4); }
 
     /* User turn: an inset block on the well colour. */
@@ -58,7 +60,8 @@ export class VgMessage extends VgElement {
     .inset[data-rich="true"] { width: auto; }
     .inset .body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: calc(var(--vg-leading) + 0.05); }
 
-    .sources { margin-top: var(--vg-s-5); }
+    .sources { display: flex; flex-wrap: wrap; gap: var(--vg-s-2) var(--vg-s-5); margin-top: var(--vg-s-5); }
+    .sources slot::slotted(:not(a)) { flex: 1 1 100%; min-width: 0; }
     .sources:not([data-has]) { display: none; }
 
     .note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vg-s-3) var(--vg-s-4); margin-top: var(--vg-s-5); font-size: var(--vg-text-sm); color: var(--vg-fg-2); }

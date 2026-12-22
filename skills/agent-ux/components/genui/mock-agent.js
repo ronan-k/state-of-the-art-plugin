@@ -98,6 +98,7 @@ export function normalizeScript(script) {
     chunkMs: src.chunkMs ?? 40,
     chunkWords: src.chunkWords ?? 3,
     approvalExpiryMs: src.approvalExpiryMs ?? 60000,
+    recheckExpiryAtStart: src.recheckExpiryAtStart === true,
     estimate: src.estimate || null,
     budget: src.budget || null,
     preApproved: Array.isArray(src.preApproved) ? src.preApproved : [],
@@ -524,8 +525,21 @@ export function createMockAgent({ script, autonomy = 'approve', speed = 1, clock
     emit('approval.resolved', { id, decision, ...(finalArgs ? { args: clone(finalArgs) } : {}) });
     run.status = 'running';
     live.status = 'pending';
-    next(() => execute(rec.entry));
+    next(() => startApproved(rec));
     return ok();
+  }
+
+  // An approved step can start later than the decision: a pause holds it. By default the decision stands,
+  // however late the start. With `recheckExpiryAtStart`, an approval that ran out meanwhile is reported
+  // as expired and the step asks again: new id, new token, same args (with the person's edits).
+  function startApproved(rec) {
+    if (cfg.recheckExpiryAtStart && clock.now() >= rec.expiresAt) {
+      rec.status = 'expired';
+      emit('approval.resolved', { id: rec.id, decision: 'expired' });
+      requestApproval(rec.entry);
+      return;
+    }
+    execute(rec.entry);
   }
 
   function voidApprovals() {

@@ -7,7 +7,7 @@
       "name": "agent-ux-core",
       "type": "registry:lib",
       "title": "Core",
-      "description": "Base class and icons of the kit Web Components kit, the design tokens and motion CSS, and the React helper every wrapper uses. Install first; every other item depends on it.",
+      "description": "Base class and icons of the Web Components kit, the design tokens and motion CSS, and the React helper every wrapper uses. Install first; every other item depends on it.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [

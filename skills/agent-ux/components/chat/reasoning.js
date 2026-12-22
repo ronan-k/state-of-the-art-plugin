@@ -42,6 +42,7 @@ export class VgReasoning extends VgElement {
     ol { display: grid; gap: var(--vg-s-3); font-size: var(--vg-text-sm); color: var(--vg-fg-2); line-height: var(--vg-leading-tight); }
     .none { font-size: var(--vg-text-sm); color: var(--vg-fg-3); }
     ::slotted(*) { font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
+    ::slotted(a) { color: var(--vg-ink); text-underline-offset: 2px; }
   `;
 
   connected() {

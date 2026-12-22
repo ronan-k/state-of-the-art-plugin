@@ -158,7 +158,11 @@
    "type": "String",
    "default": "'done'",
    "reflect": true,
-   "doc": "done | undone"
+   "doc": "done | undone",
+   "values": [
+    "done",
+    "undone"
+   ]
   }
  ],
  "events": [

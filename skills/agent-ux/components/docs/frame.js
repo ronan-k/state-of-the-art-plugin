@@ -1,6 +1,8 @@
 // Runs one example of one part (or one block) inside the preview frame.
 //   frame.html?c=vg-plan&ex=waiting&brand=bonk&theme=dark&rm=1&fit=card
 // The page that embeds the frame learns its height and its errors through postMessage.
+import { attrText, isRich } from './code.js';
+
 const q = new URLSearchParams(location.search);
 const stage = document.getElementById('stage');
 const fid = q.get('fid') || '';
@@ -51,7 +53,70 @@ function unreachable(detail) {
 }
 addEventListener('error', (e) => tell({ type: 'error', text: e.message || 'Script error' }));
 addEventListener('unhandledrejection', (e) => tell({ type: 'error', text: String(e.reason?.message || e.reason) }));
-addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'vg-replay') location.reload(); });
+/* Messages from the page that embeds the frame, and only from it: same origin, and the window that holds this one.
+     { type: 'vg-replay' }                               start again
+     { type: 'vg-props-read', n }                        answered by { type: 'props', n, values, count }: what each prop of the part's first
+                                                         element holds, { value } or { opaque: true } when it is not plain data; null when there is no element;
+                                                         count: how many elements of the part the example has
+     { type: 'vg-props-set', props: [[name, value]] }    set props the part declares; anything else is ignored */
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || e.source !== parent || parent === window) return;
+  if (e.data?.type === 'vg-replay') location.reload();
+  else if (e.data?.type === 'vg-props-read') readProps(e.data.n);
+  else if (e.data?.type === 'vg-props-set' && Array.isArray(e.data.props)) setProps(e.data.props);
+});
+
+/* ---------- props, for the playground of the part page ---------- */
+
+let part = null;
+let ran; // resolves once the example's scripts have run
+const example = new Promise((r) => { ran = r; });
+
+/** The part's first element: what `document.querySelector(tag)` finds in the pasted code too. Some examples make it a moment later. */
+async function target() {
+  await example;
+  if (!part) return null;
+  for (let i = 0; i < 12; i++) {
+    const el = document.querySelector(part.tag);
+    if (el && customElements.get(part.tag)) return el;
+    await sleep(80);
+  }
+  return null;
+}
+
+/** Plain data survives JSON unchanged: no function, date, element or loop inside. */
+function isPlain(v, seen = []) {
+  if (v === null || v === undefined || typeof v === 'string' || typeof v === 'boolean') return true;
+  if (typeof v === 'number') return Number.isFinite(v);
+  if (typeof v !== 'object' || seen.includes(v)) return false;
+  const proto = Object.getPrototypeOf(v);
+  if (!Array.isArray(v) && proto !== Object.prototype && proto !== null) return false;
+  return Object.values(v).every((x) => isPlain(x, [...seen, v]));
+}
+
+async function readProps(n) {
+  const el = await target();
+  const values = el && Object.fromEntries(part.props.map((p) => {
+    const v = el[p.name];
+    return [p.name, isPlain(v) ? { value: v === undefined ? undefined : JSON.parse(JSON.stringify(v)) } : { opaque: true }];
+  }));
+  tell({ type: 'props', n, values, count: document.querySelectorAll(part.tag).length });
+}
+
+async function setProps(props) {
+  const el = await target();
+  if (!el) return;
+  for (const [name, value] of props) {
+    const p = part.props.find((x) => x.name === name);
+    if (!p) continue;
+    // The attribute first, as the copied code has it (a brand's or the part's CSS may read it), then the property if that was not enough.
+    if (p.attr && !isRich(p)) {
+      const text = attrText(p, value);
+      if (text === null) el.removeAttribute(p.attr); else el.setAttribute(p.attr, text === true ? '' : text);
+    }
+    if (el[name] !== value) el[name] = value;
+  }
+}
 
 async function run() {
   const block = q.get('block');
@@ -65,6 +130,7 @@ async function run() {
   if (!ex) return fail(`${id} has no example${want ? ` “${want}”` : ''} yet.`);
 
   document.title = `${data.name}: ${ex.title}`;
+  if (!block) part = data;
   stage.dataset.stage = ex.stage;
   if (ex.width && !q.get('fit')) stage.style.maxWidth = ex.width + 'px';
 
@@ -109,8 +175,16 @@ async function run() {
     const n = document.createElement('script');
     for (const a of s.attributes) n.setAttribute(a.name, a.value);
     n.textContent = s.textContent;
+    n.async = false; // in the order they are written, as in a pasted page
     document.body.append(n);
   }
+  const last = document.createElement('script');
+  last.type = 'module';
+  last.async = false;
+  last.textContent = 'document.dispatchEvent(new Event("vg-example-ran"));';
+  document.addEventListener('vg-example-ran', () => ran(), { once: true });
+  setTimeout(ran, 4000); // a script that never arrives does not hold the props back
+  document.body.append(last);
 
   const report = () => tell({ type: 'size', height: Math.ceil(stage.getBoundingClientRect().height) });
   new ResizeObserver(report).observe(stage);

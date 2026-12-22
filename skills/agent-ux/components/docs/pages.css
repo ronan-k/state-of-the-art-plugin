@@ -193,7 +193,7 @@
 .s-panel h3 small { margin-left: 10px; font: 500 11.5px var(--l-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--l-fg-3); }
 .s-panel :is(p, li, td) code { font-size: 13px; background: var(--l-well); padding: 1.5px 5px; border-radius: 4px; color: var(--l-fg); }
 .s-panel p a, .s-panel li a { color: var(--l-signal-text); text-underline-offset: 3px; }
-.s-panel .l-code, .s-panel .l-line { margin: 12px 0; }
+.s-panel .l-code, .s-panel .l-line, .s-panel .l-pm { margin: 12px 0; }
 .s-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px clamp(24px, 3vw, 44px); align-items: start; margin-top: 18px; }
 .s-two > div > h3:first-child { margin-top: 0; }
 /* Brands: the intro and the how-to side by side, then a bench where the live plan gets three fifths and the code only its own height */
