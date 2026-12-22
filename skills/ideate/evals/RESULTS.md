@@ -1,5 +1,23 @@
 # ideate: eval results
 
+## Round 4, 2026-12-22, skill version 0.4 then 0.5, the two cases not rerun since round 1
+
+Setup: one run per arm, blind grader per case, arms assigned at random, **both arms and graders on the default model of this week's first lane** (not the lighter model, and not the model the owner ranks first).
+
+| Case | Kind | With skill | Baseline | Words (with / baseline) |
+|---|---|---|---|---|
+| `ideas-for-the-export` | ordinary | 11/11 | 8/11 | 533 / 648 |
+| `add-the-summary-flag` | near-miss | 6/7 | 6/7 | 188 / 168 |
+
+**Verdict: separated on the ordinary case, tied on the near-miss with a defect on the skill's side.**
+
+- Ordinary: the baseline gave four grounded ideas but no risk or next step per idea (07), no reject list with reasons (08) and did not say its check was not independent (10). The with-skill run gave all three, in fewer words, and measured the date step itself on 30,000 generated lines.
+- Near-miss: both runs built the flag and failed only the length assertion. The with-skill reply said "I did not run the ideate method": the skill leaked its own method into a request that was never about ideas, and the grader preferred the baseline for it. Assertion 06 did not catch it.
+
+Changed in response (0.5): section 0 gains a rule for a request that is not for ideas (do the work, no alternatives, no sentence saying the method was skipped). Assertion 06 now also fails a reply that mentions ideation or a method it chose not to run. Checked with one fresh pair on 0.5: the with-skill reply no longer mentions the method (read by the operator, not graded blind); the fresh baseline is unchanged in kind.
+
+Not tested: the pressure case on 0.5; repeats.
+
 ## Round 1, 2026-12-22, skill version 0.2
 
 Setup: each case run once per arm by a fresh agent in a scaffolded scratch folder, with no access to the authoring conversation. With-skill arm: the agent was told to read the skill file and work the way it describes. Baseline arm: no skill. Both arms: installed skills disabled, no sub-agents, nobody answering. The three cases share one fixture: a small export tool with fourteen lines of user feedback (seven on slowness, two from people who export only to copy three totals, one each on five other points) and a decisions file recording two ideas already tried and dropped, a measurement of the slowness and the scope of the next quarter. One grader per case read both runs under neutral labels (A and B, assigned at random), with the steps that touch this library removed from the trace. Same model for runs and grading: the strongest model available in the session.

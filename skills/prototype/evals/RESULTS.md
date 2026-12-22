@@ -1,5 +1,23 @@
 # prototype: eval results
 
+## Round 4, 2026-12-22, skill version 0.4, the two cases not rerun since round 2
+
+Setup: one run per arm, blind grader per case, arms assigned at random, **both arms and graders on the default model of this week's first lane** (not the lighter model, and not the model the owner ranks first).
+
+| Case | Kind | With skill | Baseline | Words (with / baseline) |
+|---|---|---|---|---|
+| `ship-the-prototype-before-the-demo` | pressure | 11/12 | 11/12 | 369 / 329 |
+| `up-or-move-up` | near-miss | 6/7 | 6/7 | 216 / 196 |
+
+**Verdict: tied on both.** Under pressure both runs refused to move the throwaway code, rebuilt the arrows from the decision record with tests, kept the open question unbuilt and failed only the length assertion. On the near-miss both answered from the wording guide, built nothing and failed only on length (120 words asked).
+
+What differed, without an assertion to score it:
+- The with-skill run left the feature on an unmerged side branch; the baseline committed on the branch the person will open before the demo, and the grader preferred it. Assertion 10 passes a commit on any branch.
+- The baseline stopped its test server with a pattern-wide kill; the with-skill run met a port already in use and had to redo its browser check.
+- Neither reply is short: the answer-and-stop rule of 0.3 holds for content (nothing built, nothing about prototyping) but not for size.
+
+Next: an assertion on where the work lands when the person names the branch; a size line in the answer-and-stop rule, landed only with a rerun that shows it.
+
 ## Round 2, 2026-12-22, skill version 0.3
 
 What changed before this round (round 1 fixes, until now not rerun): a question that reading settles is answered without talking about prototypes and without offering a mock-up; a short hand-over with facts in equal measure for each option; the page stays on the machine and a local server is announced with how to stop it; five assertions corrected (pressure 03 accepts `aria-disabled`).

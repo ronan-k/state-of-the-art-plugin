@@ -3,7 +3,7 @@ name: ideate
 description: "Use when someone wants ideas before choosing one (improvements to a product or codebase, features, names, directions, ways to solve a problem, surprising angles) rather than refining an idea they already have: ground in the real context, generate widely from several deliberately different frames, then filter hard with explicit criteria and an adversarial pass, and hand over a short ranked list with the reasoning. Not for turning one chosen idea into requirements (brainstorm), building alternatives to compare (prototype) nor judging a single proposal (challenge-audit)."
 ---
 
-Version 0.4 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
+Version 0.5 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Ideate: go wide, then cut hard
 
@@ -11,6 +11,7 @@ Asked for ideas, a model returns the ten most probable ones, which are the ten e
 
 ## 0. Settle the subject, and only the subject
 
+- **A request that is not for ideas.** When the person has already chosen what to build or change, do that work and say nothing about ideation: no alternatives, no ranking, and no sentence saying this method was skipped or did not apply.
 - **Identifiable or not.** The test is what the words point at, not how many there are: "the export flow" names a thing, "improvements" or "quick wins" names only a quality. Being inside a repository does not settle it. If several readers would pick different subjects, ask one question, and keep "surprise me, you choose" as a real option, not a fallback.
 - **Ask only for subject and substance.** Audience, constraints, tone, success criteria and solution direction belong to `brainstorm`; asking them here narrows the space before it is explored. Needing more than about three questions is a sign the person already has an idea and wants `brainstorm`.
 - **Substance check when there is no code or document to read.** Would replacing one piece of the stated context with its opposite change which ideas win? If not, the context is too thin: ask for a link, a draft or a few lines on the current state. A shrug is an answer; note that context is thin and generate more broadly.
