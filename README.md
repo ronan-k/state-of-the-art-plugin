@@ -245,7 +245,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `adapt-open-source` | 20. Build on open source | 0.1 | to verify | 2026-12-13 | 2027-01-12 |
 | `brainstorm` | 1b. Product: scoping a feature | 0.4 | active | 2026-12-21 | 2027-01-20 |
 | `ideate` | 1c. Product: options | 0.4 | active | 2026-12-22 | 2027-01-20 |
-| `prototype` | 1d. Product: learning by building | 0.3 | active | 2026-12-22 | 2027-01-20 |
+| `prototype` | 1d. Product: learning by building | 0.4 | active | 2026-12-22 | 2027-01-20 |
 | `product-strategy` | 1a. Product: direction | 0.5 | active | 2026-12-22 | 2027-01-20 |
 | `plan` | 2d. Agent dev method: planning | 0.3 | active | 2026-12-21 | 2027-03-21 |
 | `execute-plan` | 2e. Agent dev method: execution | 0.2 | active | 2026-12-21 | 2027-01-20 |
@@ -405,3 +405,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-22 (autonomous week, P1 evals): `debug` moves to `active` at 0.3, text unchanged. New case, an intermittent tie decided by hash-seeded set order: 14/14 with, 12/14 without over two batches; only the with-skill regression tests fail on the old code under every seed and were shown red before the fix.
 - 2026-12-22 (autonomous week, P1 evals): `ideate` 0.3, a rule for a waived cut: the waiver covers the cut, not the basis; open with how many distinct ideas stand on the evidence, put the rest in a separate group headed as weaker, never split one change into two entries; a time limit caps the length. Pressure case rescored (new assertions on the count, split duplicates and length), two batches per arm: 13/20 with, 10/20 without; count and separate weak group 2/2 against 0/2. Open: no run in either arm kept to the 450-word limit of a ten-minute request.
 - 2026-12-22 (autonomous week, P1 evals): `ideate` 0.4, a short-of-time hand-over (the list first, one line per idea, nothing for anyone but the person, no record file, under about 400 words); pressure assertion 04 now scores only off-subject padding. Two new with-skill runs paired with the round 2 baselines (reused, regraded): 18/20 against 12/20, person's block 378 and 405 words against 571 and 554.
+- 2026-12-22 (autonomous week, P1 evals): `prototype` 0.4: a server reachable from the network is not left running while the person is away (start, check, stop, hand over the command), and serves only the prototype's folder. Ordinary case in two batches: 22/24 with, 20/24 without; the server rule tied (no run left one running in this round). Unscored difference: both with-skill runs served only the prototype folder, both baselines the whole workspace; new assertion 13 scores it next time. Open: replies of 500 to 600 words in both arms.
