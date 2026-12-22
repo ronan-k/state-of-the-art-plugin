@@ -1,0 +1,14 @@
+1	explain how the checkout flow works, I just joined the team
+2	can you explain how it works? I mean our sync engine, in plain text
+3	explain how our deploy pipeline works end to end
+4	make a site the sponsor can click through that tells the story of our architecture
+5	write a skill for our release steps so the agent stops forgetting the changelog
+6	help me write a SKILL.md for database backups and test that it loads when it should
+7	how should I write the CLAUDE.md for this repo so the agent follows it
+8	my deploy skill never triggers, fix it
+9	that session ignored the plan, redid work twice and the skill did not fire. what went wrong?
+10	the orders page got really slow since yesterday, find out why
+11	get the p95 latency of search under 200 ms and prove the gain
+12	the nightly import is slow, it takes 40 minutes
+13	how do I write skills well for the current models, any habits to adopt?
+14	explain how it works

@@ -1,9 +1,9 @@
 ---
 name: story-explainer
-description: Use when someone wants to explain a system's design or architecture to people (a team, developers, a sponsor, a weekly meeting) as an interactive animated site that they step through, chapter by chapter and scene by scene. Covers an isometric story engine (objects on a grid, moving dots, a camera that reframes each scene, info cards, EN/FR, light/dark), the story written as data, a layout check run in the browser, and optional private hosting on Cloud Run behind IAP for a named list of viewers. Use it even when the request only says "explain how it works", "architecture story" or "animated diagram site". Not for a video or motion film (see ai-motion-design) nor for designing an app's own interface (see anti-slop-ui).
+description: "Use when someone wants to explain a system's design or architecture to people (a team, developers, a sponsor, a weekly meeting) as an interactive animated site that they step through, chapter by chapter and scene by scene. Covers an isometric story engine (objects on a grid, moving dots, a camera that reframes each scene, info cards, EN/FR, light/dark), the story written as data, a layout check run in the browser, and optional private hosting on Cloud Run behind IAP for a named list of viewers. Use it even when the request only says \"architecture story\" or \"animated diagram site\". Not for an explanation given as text in the conversation (see explain), a video or motion film (see ai-motion-design) nor for designing an app's own interface (see anti-slop-ui)."
 ---
 
-Version 0.1 · Updated 2026-12-07 · Status: active · Next review: 2027-03-07
+Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-03-07
 
 # Story explainer
 
@@ -131,6 +131,8 @@ each chapter names its sources; and the user approved each chapter before the ne
 
 ## Out of scope
 
+- An explanation given as text in the conversation (why this code has this shape, how a
+  flow works): see `explain`. This skill is for a site an audience steps through.
 - A video, launch film or motion graphics cut: see `ai-motion-design`. This skill makes
   a site people click through, not a film.
 - The visual identity of an app's own interface: see `anti-slop-ui`. Here the look is
