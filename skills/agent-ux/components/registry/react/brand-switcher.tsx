@@ -17,7 +17,13 @@ export interface VgBrandSwitcherOwn {
   /** Event `vg-brand-change`. Cancelable: preventDefault() refuses it. On the element, cancelable, not bubbling. Unless prevented (or manual), setBrand() then fires the same event name on document. */
   onChange?: VgEventHandler<{ brand: VgBrand; previous: VgBrand; info: unknown }>;
 }
-export type VgBrandSwitcherProps = VgHostProps<VgBrandSwitcherOwn>;
+export type VgBrandSwitcherProps = VgHostProps<VgBrandSwitcherOwn, VgBrandSwitcherElement>;
+
+/** The `<vg-brand-switcher>` element, for a ref: `useRef<VgBrandSwitcherElement>(null)`. Its methods exist once the element is defined. */
+export interface VgBrandSwitcherElement extends HTMLElement {
+  /** Select a brand. Fires a cancelable `vg-brand-change` on this element; unless a listener prevents it (or `manual` is set) the page then wears the brand through setBrand(). */
+  select(id: string): boolean;
+}
 
 const spec = {
   tag: "vg-brand-switcher",

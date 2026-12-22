@@ -30,7 +30,15 @@ export interface VgChoiceOwn {
   /** Event `vg-choice-change`. */
   onChange?: VgEventHandler<{ name: string; value: string | string[] }>;
 }
-export type VgChoiceProps = VgHostProps<VgChoiceOwn>;
+export type VgChoiceProps = VgHostProps<VgChoiceOwn, VgChoiceElement>;
+
+/** The `<vg-choice>` element, for a ref: `useRef<VgChoiceElement>(null)`. Its methods exist once the element is defined. */
+export interface VgChoiceElement extends HTMLElement {
+  /** True when the choice can be sent. Shows the error under the group when it cannot. */
+  validate(): boolean;
+  /** Move focus to the first option (used after a failed validate). */
+  focusFirst(): void;
+}
 
 const spec = {
   tag: "vg-choice",

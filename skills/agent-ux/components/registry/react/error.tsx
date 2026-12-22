@@ -44,7 +44,10 @@ export interface VgErrorOwn {
   /** Event `vg-alt`. Cancelable. */
   onAlt?: VgEventHandler<{ href: string }>;
 }
-export type VgErrorProps = VgHostProps<VgErrorOwn>;
+export type VgErrorProps = VgHostProps<VgErrorOwn, VgErrorElement>;
+
+/** The `<vg-error>` element, for a ref: `useRef<VgErrorElement>(null)`. It has no methods of its own. */
+export type VgErrorElement = HTMLElement;
 
 const spec = {
   tag: "vg-error",

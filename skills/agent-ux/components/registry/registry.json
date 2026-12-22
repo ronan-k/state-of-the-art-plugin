@@ -27,6 +27,11 @@
           "target": "components/agent-ux/kit/core/element.js"
         },
         {
+          "path": "core/format.js",
+          "type": "registry:file",
+          "target": "components/agent-ux/kit/core/format.js"
+        },
+        {
           "path": "core/icons.js",
           "type": "registry:file",
           "target": "components/agent-ux/kit/core/icons.js"

@@ -58,10 +58,10 @@ export interface VgSource {
 /** Handler for a `vg-*` CustomEvent. Events are cancelable where the host may refuse the change: call event.preventDefault(). */
 export type VgEventHandler<Detail = unknown> = (event: CustomEvent<Detail>) => void;
 
-/** Props every wrapper accepts: the usual HTML attributes of the host element, plus a ref to it. */
-export type VgHostProps<Own> = Own &
+/** Props every wrapper accepts: the usual HTML attributes of the host element, plus a ref to it (typed with the element's methods). */
+export type VgHostProps<Own, El extends HTMLElement = HTMLElement> = Own &
   Omit<React.HTMLAttributes<HTMLElement>, keyof Own> & {
-    ref?: React.Ref<HTMLElement>;
+    ref?: React.Ref<El>;
     children?: React.ReactNode;
   };
 

@@ -34,7 +34,10 @@ export interface VgAutonomyLedgerOwn {
   /** Event `vg-ledger-select`. */
   onSelect?: VgEventHandler<{ id: string | null; entry: VgAutonomyLedgerEntry | null }>;
 }
-export type VgAutonomyLedgerProps = VgHostProps<VgAutonomyLedgerOwn>;
+export type VgAutonomyLedgerProps = VgHostProps<VgAutonomyLedgerOwn, VgAutonomyLedgerElement>;
+
+/** The `<vg-autonomy-ledger>` element, for a ref: `useRef<VgAutonomyLedgerElement>(null)`. It has no methods of its own. */
+export type VgAutonomyLedgerElement = HTMLElement;
 
 const spec = {
   tag: "vg-autonomy-ledger",

@@ -4,7 +4,7 @@
 //   between chart marks with the arrow keys (one tab stop per chart, not one per bar).
 // - observeStyles(): panel, toolbar, segmented radio group, chips, tables, chart text, tooltip.
 // - valueTree(): a JSON value as a nested, collapsible definition list.
-import { VgElement, html, formatMoney, formatTime, kitLocale } from '../core/element.js';
+import { VgElement, html, formatMoney, formatTime, kitLocale, numberFormat } from '../core/element.js';
 import { fmtCost as costIn } from './_util.js';
 import { icon } from '../core/icons.js';
 import { plural } from './_util.js';
@@ -246,7 +246,7 @@ export function fmtCost(n, currency = 'EUR') {
 
 /** An amount written with its cents whatever its size: a price or a refund, "84,00 €". */
 export function fmtPrice(n, currency = 'EUR') {
-  return new Intl.NumberFormat(kitLocale(), { style: 'currency', currency }).format(Number(n));
+  return numberFormat(kitLocale(), { style: 'currency', currency }).format(Number(n));
 }
 
 /** 16:18, always on a 24-hour clock (core formatTime). */

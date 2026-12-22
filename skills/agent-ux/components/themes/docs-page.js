@@ -135,7 +135,7 @@ class ThWall extends VgElement {
     return html`
       <div class="bar">
         ${themeSwitch('onWallTheme')}
-        <span class="hint">Six frames, one page: <code class="mono">themes/board.html?brand=…</code>. Nothing in it names a brand.</span>
+        <span class="hint">Eight frames, one page: <code class="mono">themes/board.html?brand=…</code>. Nothing in it names a brand.</span>
       </div>
       <div class="wall">
         ${brands.map((b) => html`

@@ -117,6 +117,7 @@
  },
  "files": [
   "core/element.js",
+  "core/format.js",
   "motion/_util.js",
   "motion/_words.js",
   "motion/stream-text.js"

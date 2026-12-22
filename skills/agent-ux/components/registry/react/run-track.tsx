@@ -22,7 +22,10 @@ export interface VgRunTrackOwn {
   /** Event `vg-step-select`. */
   onStepSelect?: VgEventHandler<{ stepId: string | null }>;
 }
-export type VgRunTrackProps = VgHostProps<VgRunTrackOwn>;
+export type VgRunTrackProps = VgHostProps<VgRunTrackOwn, VgRunTrackElement>;
+
+/** The `<vg-run-track>` element, for a ref: `useRef<VgRunTrackElement>(null)`. It has no methods of its own. */
+export type VgRunTrackElement = HTMLElement;
 
 const spec = {
   tag: "vg-run-track",

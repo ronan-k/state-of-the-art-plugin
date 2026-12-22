@@ -155,6 +155,7 @@
  },
  "files": [
   "core/element.js",
+  "core/format.js",
   "presence/_poses.js",
   "presence/_util.js",
   "presence/presence.js",

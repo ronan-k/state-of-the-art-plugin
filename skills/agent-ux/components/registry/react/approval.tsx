@@ -40,7 +40,10 @@ export interface VgApprovalOwn {
   /** Event `vg-approval-resolve`. Cancelable (not when the decision is "expired"). Enforce the approval on your server too: this event is a request, not a permission. */
   onResolve?: VgEventHandler<{ id: string; decision: VgApprovalDecision; args: Record<string, unknown> }>;
 }
-export type VgApprovalProps = VgHostProps<VgApprovalOwn>;
+export type VgApprovalProps = VgHostProps<VgApprovalOwn, VgApprovalElement>;
+
+/** The `<vg-approval>` element, for a ref: `useRef<VgApprovalElement>(null)`. It has no methods of its own. */
+export type VgApprovalElement = HTMLElement;
 
 const spec = {
   tag: "vg-approval",

@@ -137,6 +137,7 @@
   "chat/_util.js",
   "chat/reasoning.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

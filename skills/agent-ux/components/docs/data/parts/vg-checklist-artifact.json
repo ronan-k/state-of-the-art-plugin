@@ -142,6 +142,7 @@
   "canvas/checklist-artifact.js",
   "canvas/split.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

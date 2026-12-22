@@ -201,6 +201,7 @@
   "client/_styles.js",
   "client/customer-receipt.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

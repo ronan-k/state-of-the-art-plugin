@@ -1,7 +1,7 @@
 "use client";
 // <vg-permission-ask> for React: Permission ask. Tested with Next.js 16 and React 19 only (see registry/README.md).
 // Source element: client/permission-ask.js. Example:
-//   <VgPermissionAsk heading="Refund your two bags?" amount={9.8} what="We send 9,80 € back to your card" to="Visa ending 4410" undo="You can undo it for 30 minutes" onApprove={approve} />
+//   <VgPermissionAsk heading="Refund your two bags?" amount={8} what="We send 8 € back to your card" to="Visa ending 4410" undo="You can undo it for 30 minutes" onApprove={approve} />
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";
 
 export interface VgPermissionAskOwn {
@@ -32,7 +32,10 @@ export interface VgPermissionAskOwn {
   /** Event `vg-change`. The customer pressed "Change something". */
   onChangeRequest?: VgEventHandler<{ amount: number; what: string }>;
 }
-export type VgPermissionAskProps = VgHostProps<VgPermissionAskOwn>;
+export type VgPermissionAskProps = VgHostProps<VgPermissionAskOwn, VgPermissionAskElement>;
+
+/** The `<vg-permission-ask>` element, for a ref: `useRef<VgPermissionAskElement>(null)`. It has no methods of its own. */
+export type VgPermissionAskElement = HTMLElement;
 
 const spec = {
   tag: "vg-permission-ask",

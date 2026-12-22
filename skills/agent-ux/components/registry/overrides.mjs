@@ -122,7 +122,7 @@ export const OVERRIDES = {
   'vg-kinetic-voice': {
     props: {
       mood: '"relaxed" | "hurried" | "letdown" | "annoyed"',
-      usecase: '"reorder" | "party" | "pause" | "swap" | "fitting" | "engrave" | "clone" | "nightly" | "gift" | "tickets" | "train" | "table"',
+      usecase: '"reorder" | "party" | "pause" | "swap" | "fitting" | "engrave" | "clone" | "nightly" | "gift" | "tickets" | "train" | "table" | "birthday" | "rebook" | "upgrade"',
     },
   },
   'vg-latency-chart': { props: { values: 'number[]' } },
@@ -233,4 +233,65 @@ export const LOCAL = {
   'vg-subagent.agent.step': 'string',
   'vg-trace.trace.parentId': 'string | null',
   'vg-voice-mode.actions.at': 'number',
+};
+
+/**
+ * Signatures of public methods that take something or give something back: the source cannot say those types.
+ * null: the method has a doc comment but is not for hosts. A public method the generator cannot type stops the build.
+ */
+export const METHODS = {
+  'vg-activity': { push: '(label: string): void' },
+  'vg-agent-fill': { play: '(): Promise<void>' },
+  'vg-artifact': { queueEdit: '(edit: { key?: string; [field: string]: unknown }): void' },
+  'vg-assistant-sheet': { say: '(role: "user" | "agent", text: string): void' },
+  'vg-async': { run: '(): Promise<unknown> | undefined', retry: '(): Promise<unknown> | undefined' },
+  'vg-audit-log': { exportText: '(format: "csv" | "json"): string' },
+  'vg-brand-switcher': { select: '(id: string): boolean' },
+  'vg-canvas-layout': {
+    setSplit: '(fraction: number, done?: boolean): void',
+    show: '(pane: "conversation" | "artifact", options?: { focus?: boolean }): void',
+  },
+  'vg-checklist-artifact': { markSeen: '(ids: string[]): void' },
+  'vg-choice': { validate: '(): boolean' },
+  'vg-citation': { place: null },
+  'vg-collapse': { toggle: '(open?: boolean): boolean' },
+  'vg-diff': { decide: '(ids: string[], state: "accepted" | "rejected" | "pending", all?: boolean): boolean' },
+  'vg-email-draft': {
+    edit: '(field: "to" | "cc" | "subject" | "body", value: string | string[]): void',
+    setBody: '(text: string): void',
+  },
+  'vg-form': {
+    describe: '(): Array<{ name: string; label: string; value: string }>',
+    getValues: '(): Record<string, string | number | boolean | null>',
+    submit: '(): boolean',
+    validate: '(options?: { focus?: boolean }): { ok: boolean; errors: Array<{ name: string; label: string; message: string }> }',
+  },
+  'vg-inline-ask': {
+    ask: '(request: { action: { id: string; label: string }; question?: string }): void',
+    dismiss: '(refocus?: boolean): void',
+    propose: '(reply: string | { replacement?: string; answer?: string; error?: string }): boolean',
+  },
+  'vg-inline-edit': { reject: '(message?: string): void' },
+  'vg-markdown': { append: '(delta: string): void' },
+  'vg-prompt-input': {
+    addFiles: '(files: File[]): string[]',
+    removeAttachment: '(id: string): void',
+    submit: '(): boolean',
+    updateAttachment: '(id: string, patch: { status?: string; progress?: number; error?: string; [field: string]: unknown }): void',
+  },
+  'vg-queue': { commit: null },
+  'vg-record-diff': { decide: '(paths: string[], take: boolean, all?: boolean): boolean', isOn: '(path: string): boolean' },
+  'vg-stream-text': { append: '(chunk: string): void' },
+  'vg-suggest-doc': {
+    go: '(by: 1 | -1, fromId?: string): boolean',
+    resolve: '(id: string, status: "accepted" | "rejected", replacement?: string): boolean',
+  },
+  'vg-surface': {
+    collect: '(): { data: Record<string, unknown>; lines: Array<{ label: string; value: string }> }',
+    patchData: '(patch: unknown): { ok: boolean; data: unknown; errors: Array<{ code: string; path: string; message: string }> }',
+  },
+  'vg-thread': { startTurn: '(message: Element): void' },
+  'vg-voice-mode': { play: '(): Promise<void>' },
+  'vg-waiting': { play: '(): Promise<void>' },
+  'vg-waveform': { attach: '(stream: MediaStream): boolean', push: '(level: number): void' },
 };

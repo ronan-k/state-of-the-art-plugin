@@ -17,7 +17,10 @@ export interface VgAppBarOwn {
   /** Event `vg-action`. */
   onAction?: VgEventHandler<{ label: string }>;
 }
-export type VgAppBarProps = VgHostProps<VgAppBarOwn>;
+export type VgAppBarProps = VgHostProps<VgAppBarOwn, VgAppBarElement>;
+
+/** The `<vg-app-bar>` element, for a ref: `useRef<VgAppBarElement>(null)`. It has no methods of its own. */
+export type VgAppBarElement = HTMLElement;
 
 const spec = {
   tag: "vg-app-bar",

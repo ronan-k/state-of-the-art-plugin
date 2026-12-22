@@ -53,7 +53,13 @@ export interface VgArtifactOwn {
   /** Event `vg-artifact-expand`. Cancelable: preventDefault() refuses it. */
   onExpand?: VgEventHandler<{ expanded: boolean }>;
 }
-export type VgArtifactProps = VgHostProps<VgArtifactOwn>;
+export type VgArtifactProps = VgHostProps<VgArtifactOwn, VgArtifactElement>;
+
+/** The `<vg-artifact>` element, for a ref: `useRef<VgArtifactElement>(null)`. Its methods exist once the element is defined. */
+export interface VgArtifactElement extends HTMLElement {
+  /** Hold an edit until the agent finishes (called for you when the body emits a change event while drafting). */
+  queueEdit(edit: { key?: string; [field: string]: unknown }): void;
+}
 
 const spec = {
   tag: "vg-artifact",

@@ -1,5 +1,5 @@
 // Home: every part as a live card, grouped by library, with library chips and a text filter.
-import { mountShell, searchParts, liveFrame, loadPart, pageTheme, codeBlock, registryLine, registryNote, htmlSnippet, copyText, plural, reveal, esc, $ } from './lib.js';
+import { mountShell, searchParts, liveFrame, loadPart, pageTheme, codeBlock, registryLine, registryNote, htmlSnippet, copyText, plural, reveal, esc, $, fitCard } from './lib.js';
 
 const index = await mountShell('parts');
 const total = Object.keys(index.parts).length;
@@ -75,7 +75,7 @@ if (hero) {
   }
   controls.addEventListener('click', (e) => {
     const b = e.target.closest('button');
-    if (b && scene) { if (b === toggle) scene.onToggle(); else scene.restart(); }
+    if (b && scene) { if (b === toggle) scene.onToggle(); else scene.onReplay(); }
   });
   still.addEventListener('change', () => { paint(); frame.replay(); });
 
@@ -99,75 +99,6 @@ if (hero) {
 }
 
 /* ---------- cards ---------- */
-
-// A card's part is drawn at READ_SCALE or larger (14 px text reads at 11 px): small parts grow to fill the well, large ones shrink to fit it,
-// and either way they sit in its middle. Only a part taller than the well keeps its top edge.
-// Phone screens are never shrunk to fit: the well is a window onto the device at reading size, placed where the part is (crop.top).
-const READ_SCALE = 0.8;
-const MAX_SCALE = 1.1;
-const PHONE = { w: 410, h: 864, bezel: 10 };
-const THUMB = 200; // a well narrower than this is a phone row's thumbnail
-function fitCard(stage, frame, p) {
-  const W = stage.clientWidth;
-  const H = stage.clientHeight;
-  if (!W || !H) return;
-  const el = frame.el;
-  const thumb = W < THUMB;
-  const put = (x, y, s) => { el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) scale(${s})`; };
-  if (p.card.stage === 'phone') {
-    const fh = PHONE.h + 24;
-    const top = 12 + (p.card.top || 0);
-    // A thumbnail looks at the left of the screen, inside the bezel; a wide well shows the device's width with its edges.
-    const s = thumb ? 0.62 : Math.min(1.15, (W - 24) / PHONE.w);
-    // Tall enough for the device at full size (frame.js keeps 12 px around it), wide enough that its shadow is not cut.
-    const fw = Math.max(PHONE.w + 24, thumb ? 0 : Math.ceil(W / s));
-    el.style.width = fw + 'px';
-    el.style.height = fh + 'px';
-    const y = Math.max(-top * s, H - (fh - 12) * s - 10);
-    put(thumb ? -(12 + PHONE.bezel + 4) * s : (W - fw * s) / 2, y, s);
-    stage.setAttribute('data-crop', '');
-    return;
-  }
-  // A thumbnail is a crop too: the part laid out as on a phone, its top left corner at a readable size.
-  const base = thumb ? 0.7 : READ_SCALE;
-  // A wide well does not stretch the part: past 640 px it keeps its width and is centred. crop.width narrows it, to enlarge a small part.
-  const narrow = p.card.width && p.card.zoom;
-  const lw = narrow ? p.card.width : thumb ? 340 : Math.min(Math.ceil(W / base), 640);
-  const lh = Math.ceil(H / base);
-  el.style.width = lw + 'px';
-  el.style.height = lh + 'px';
-  let box = null;
-  try {
-    const doc = el.contentDocument;
-    const root = doc?.getElementById('stage');
-    if (root && el.hasAttribute('data-ready')) {
-      for (const n of root.children) {
-        const r = n.getBoundingClientRect();
-        if (!r.width || !r.height) continue;
-        box = box ? { l: Math.min(box.l, r.left), t: Math.min(box.t, r.top), r: Math.max(box.r, r.right), b: Math.max(box.b, r.bottom) } : { l: r.left, t: r.top, r: r.right, b: r.bottom };
-      }
-    }
-  } catch { box = null; }
-  if (!box) { el.style.transform = `scale(${base})`; stage.removeAttribute('data-tall'); return; }
-  const bw = box.r - box.l;
-  const bh = box.b - box.t;
-  const tall = bh * base > H - 8;
-  stage.toggleAttribute('data-tall', tall);
-  stage.toggleAttribute('data-wide', thumb && bw * base > W - 10);
-  if (thumb) {
-    put(8 - box.l * base, tall ? 8 - box.t * base : (H - bh * base) / 2 - box.t * base, base);
-    return;
-  }
-  if (tall) {
-    // Keep the top, centre across.
-    const s = Math.min(base, (W - 16) / bw);
-    put((W - bw * s) / 2 - box.l * s, Math.min(12, 12 - box.t * s), s);
-    return;
-  }
-  const pad = 22;
-  const s = Math.max(Math.min(narrow ? p.card.zoom : MAX_SCALE, (W - 2 * pad) / bw, (H - 2 * pad) / bh), Math.min(base, (W - 8) / bw));
-  put((W - bw * s) / 2 - box.l * s, (H - bh * s) / 2 - box.t * s, s);
-}
 
 function card(p) {
   // The card is a box, not a link: its name is the link and covers the whole card (::after), and Copy sits above that.
@@ -193,10 +124,10 @@ function card(p) {
   });
   // About two rows ahead of the reader (lib.js queues the loads, nearest first, a few at a time).
   let settle = 0;
-  const refit = () => { clearTimeout(settle); settle = setTimeout(() => fitCard(stage, frame, p), 250); };
+  const refit = () => { clearTimeout(settle); settle = setTimeout(() => fitCard(stage, frame, p.card), 250); };
   const frame = liveFrame(p.tag, { fit: 'card', theme: pageTheme(), scope: p.card.stage === 'phone' ? 'phone' : '' }, {
     lazy: true, margin: '1500px 0px', inert: true, title: `${p.name}, live`,
-    onReady: () => { fitCard(stage, frame, p); refit(); },
+    onReady: () => { fitCard(stage, frame, p.card); refit(); },
     onSize: refit,
   });
   // Until the frame has drawn: the part's number and the outline of a part, never an empty box.
@@ -206,7 +137,7 @@ function card(p) {
   ph.innerHTML = `<span class="k">${esc(p.code)}</span><i></i><i></i><i></i><span class="t">&lt;${esc(p.tag)}&gt;</span>`;
   stage.append(frame.el, ph);
   live.push(frame);
-  new ResizeObserver(() => fitCard(stage, frame, p)).observe(stage);
+  new ResizeObserver(() => fitCard(stage, frame, p.card)).observe(stage);
   let last = 0;
   a.addEventListener('mouseenter', () => { if (Date.now() - last > 2500) { last = Date.now(); frame.replay(); } });
   return a;

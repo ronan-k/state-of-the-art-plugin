@@ -10,7 +10,10 @@
 // Segfault jumps them in steps. Change the attribute and the scene restarts in the new brand.
 //
 //   <vg-kinetic-scene></vg-kinetic-scene>                 autoplay, loops
-//   <vg-kinetic-scene paused></vg-kinetic-scene>          waits for Play
+//   <vg-kinetic-scene paused></vg-kinetic-scene>          first frame, waits for Play
+//
+// `paused` holds: restart() on a paused scene goes back to the first frame and stays there. Removing the
+// attribute (or the scene's own Play and Replay buttons) plays.
 import { VgElement, define, html, css, raw, formatMoney, prefersReducedMotion } from '../core/element.js';
 import { icon } from '../core/icons.js';
 import { brands } from '../themes/brand.js';
@@ -25,7 +28,7 @@ const ROLE_TIER = { item: 'read', defect: 'write', action: 'costly', amount: 'wr
 
 export class VgKineticScene extends VgElement {
   static props = {
-    /** Start without playing; Play starts it. */
+    /** Hold on the first frame until Play, or until the attribute is removed. Set while playing: hold where it is. */
     paused: { type: Boolean, reflect: true },
     /** Play once instead of looping. */
     once: Boolean,
@@ -364,9 +367,7 @@ export class VgKineticScene extends VgElement {
       if (e.isIntersecting && !this._started) {
         this._started = true;
         this.restart();
-      } else if (this._started && !this.paused) {
-        this.shadowRoot.getAnimations().forEach((a) => (e.isIntersecting ? a.play() : a.pause()));
-      }
+      } else this._sync();
     }, { threshold: 0.25 });
     this._io.observe(this);
   }
@@ -411,7 +412,18 @@ export class VgKineticScene extends VgElement {
       { duration: 380, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
   }
 
+  // Once started, renders happen only on restart: a stray one (setting `paused`) would wipe the words in flight.
+  requestUpdate() { if (!this._started) super.requestUpdate(); }
+
   changed(name) {
+    if (name === 'paused' && this._started) {
+      this._setPlayButton();
+      const run = this._held;
+      if (run && !this.paused) { this._held = null; this._loop(run); return; }
+      this._sync();
+      // A step that ended just now may still start its next moves: catch those too.
+      if (this.paused) requestAnimationFrame(() => this._sync());
+    }
     if ((name === 'brand' || name === 'mood' || name === 'usecase') && this._started) queueMicrotask(() => this.restart());
   }
 
@@ -442,8 +454,8 @@ export class VgKineticScene extends VgElement {
           <ol class="chapters" aria-label="What happens">${CHAPTERS.map((c, i) => html`
             <li data-ch="${i}"><span class="bar"><i></i></span><span class="n">0${i + 1}</span><span class="l" data-step="Step ${i + 1} of ${CHAPTERS.length} · ">${c}</span></li>`)}</ol>
           <div class="controls">
-            <button class="btn btn-sm" type="button" data-click="onToggle" data-play>${icon('pause', 14)} Pause</button>
-            <button class="btn btn-sm btn-ghost" type="button" data-click="restart">${icon('refresh', 14)} Replay</button>
+            <button class="btn btn-sm" type="button" data-click="onToggle" data-play>${this.paused ? icon('play', 14) : icon('pause', 14)} ${this.paused ? 'Play' : 'Pause'}</button>
+            <button class="btn btn-sm btn-ghost" type="button" data-click="onReplay">${icon('refresh', 14)} Replay</button>
           </div>
         </div>
 
@@ -524,12 +536,21 @@ export class VgKineticScene extends VgElement {
     };
   }
 
+  /** Freeze or resume what is under way. Finished moves are left alone: play() would run them again. */
+  _sync() {
+    const go = !this.paused && this._visible !== false;
+    this.shadowRoot.getAnimations().forEach((a) => {
+      if (go ? a.playState === 'paused' : a.playState === 'running') a[go ? 'play' : 'pause']();
+    });
+  }
+
+  /** Back to the first frame, then play; a paused scene stays on the first frame. */
   async restart() {
     const run = {};
     this._run = run;
+    this._held = null;
     this.shadowRoot.getAnimations?.().forEach((a) => a.cancel());
     this.update();
-    this.paused = false;
     this._setPlayButton();
     const stage = this.$('.stage');
     if (prefersReducedMotion() || document.documentElement.classList.contains('still')) {
@@ -545,6 +566,11 @@ export class VgKineticScene extends VgElement {
     ({ p: this._p, t: this._t } = moodMotion(this._p, this._t, this.mood));
     // Stepped brands (Segfault) keep their steps for flights; the rest fly on a smooth curve and land on their spring.
     this._flyEase = this._p.stepped ? this._t.easeOut : 'cubic-bezier(0.45, 0, 0.2, 1)';
+    if (this.paused) { this._held = run; return; }
+    await this._loop(run);
+  }
+
+  async _loop(run) {
     try {
       do {
         await this._play(run);
@@ -825,16 +851,12 @@ export class VgKineticScene extends VgElement {
     this.$('[data-listen]').textContent = 'Listening';
   }
 
-  onToggle() {
-    const anims = this.shadowRoot.getAnimations();
-    if (this.paused) {
-      anims.forEach((a) => a.play());
-      this.paused = false;
-    } else {
-      anims.forEach((a) => a.pause());
-      this.paused = true;
-    }
-    this._setPlayButton();
+  onToggle() { this.paused = !this.paused; }
+
+  /** The Replay button: asking for a replay is asking to play. */
+  onReplay() {
+    this.paused = false;
+    return this.restart();
   }
 
   _setPlayButton() {

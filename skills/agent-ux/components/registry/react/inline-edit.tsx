@@ -25,7 +25,15 @@ export interface VgInlineEditOwn {
   /** Event `vg-save-failed`. */
   onSaveFailed?: VgEventHandler<{ value: string; error: string }>;
 }
-export type VgInlineEditProps = VgHostProps<VgInlineEditOwn>;
+export type VgInlineEditProps = VgHostProps<VgInlineEditOwn, VgInlineEditElement>;
+
+/** The `<vg-inline-edit>` element, for a ref: `useRef<VgInlineEditElement>(null)`. Its methods exist once the element is defined. */
+export interface VgInlineEditElement extends HTMLElement {
+  /** The save worked. */
+  resolve(): void;
+  /** The save failed. The field reopens with the user's text. */
+  reject(message?: string): void;
+}
 
 const spec = {
   tag: "vg-inline-edit",

@@ -605,6 +605,7 @@ if (typeof window !== 'undefined' && typeof HTMLElement !== 'undefined') {
       };
     }
 
+    /** Back to the first word, then play. */
     async restart() {
       const run = {};
       this._run = run;

@@ -31,7 +31,10 @@ export interface VgCompareOwn {
   /** Event `vg-compare-verdict`. */
   onVerdict?: VgEventHandler<{ verdict: "a" | "b" | "same" | ""; caseId: string; a?: string; b?: string }>;
 }
-export type VgCompareProps = VgHostProps<VgCompareOwn>;
+export type VgCompareProps = VgHostProps<VgCompareOwn, VgCompareElement>;
+
+/** The `<vg-compare>` element, for a ref: `useRef<VgCompareElement>(null)`. It has no methods of its own. */
+export type VgCompareElement = HTMLElement;
 
 const spec = {
   tag: "vg-compare",

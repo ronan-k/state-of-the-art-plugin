@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, normalize } from 'node:path';
 import { ROOT, OUT, DEFAULT_BASE, buildItem, sources } from '../registry/build.mjs';
-import { allParts, closure, componentName, handlerName, shapeType, choices, MARK } from '../registry/generate.mjs';
+import { allParts, closure, componentName, elementSource, handlerName, publicMethods, shapeType, choices, MARK } from '../registry/generate.mjs';
 
 // Enough of a browser to load the elements and read their real `static props`.
 const defined = new Map();
@@ -249,4 +249,45 @@ test('wrappers declare "use client" and say where they were tested', () => {
 test('every wrapper is listed in the README table', () => {
   const readme = read('registry/README.md');
   for (const item of items) assert.ok(readme.includes('`' + item.name + '`'), `README is missing ${item.name}`);
+});
+
+test('every wrapper types its ref with the methods the element really has', async () => {
+  const listed = [];
+  for (const part of allParts()) {
+    const comp = componentName(part.tag);
+    const src = read(`registry/react/${part.tag.slice(3)}.tsx`);
+    assert.ok(src.includes(elementSource(part)), `${comp}Element is missing or stale: a hand-written wrapper must carry what elementSource() gives`);
+    assert.ok(src.includes(`export type ${comp}Props = VgHostProps<${comp}Own, ${comp}Element>;`), `${comp}: ref is not typed`);
+    await import(`../${part.file}`);
+    const proto = defined.get(part.tag).prototype;
+    for (const m of part.methods) {
+      listed.push(`${part.tag}.${m.name}`);
+      assert.doesNotMatch(m.name, /^(_|on[A-Z]|render$|update$|connected$|disconnected$|changed$)/);
+      assert.equal(typeof proto[m.name], 'function', `${part.tag}.${m.name}`);
+    }
+  }
+  for (const known of ['vg-kinetic-scene.restart', 'vg-kinetic-voice.restart', 'vg-confirm.show', 'vg-confirm.close', 'vg-markdown.append', 'vg-waveform.attach', 'vg-form.validate', 'vg-waiting.play']) {
+    assert.ok(listed.includes(known), known);
+  }
+});
+
+test('publicMethods: documented methods only, and one it cannot type stops the build', () => {
+  const body = `class X extends VgElement {
+  /** Start again. */
+  async restart() {
+    return;
+  }
+  /** One line. */
+  close() { this.open = false; }
+  helper(a) { return a; }
+  inReadme() { this.go(); }
+  /** A click. */
+  onClick(e) { return e; }
+  /** Private. */
+  _secret() {}
+  /** The base class calls it. */
+  render() { return html\`\`; }
+}`;
+  assert.deepEqual(publicMethods('vg-x', body, '<p>Call <code>inReadme()</code>.</p>').map((m) => m.name + m.signature), ['restart(): Promise<void>', 'close(): void', 'inReadme(): void']);
+  assert.throws(() => publicMethods('vg-x', '\n  /** Sum. */\n  add(n) {\n    this.n += n;\n  }\n'), /METHODS/);
 });

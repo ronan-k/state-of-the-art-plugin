@@ -22,7 +22,10 @@ export interface VgToolHealthOwn {
   /** Heading of the panel. Default "Tool health". */
   heading?: string;
 }
-export type VgToolHealthProps = VgHostProps<VgToolHealthOwn>;
+export type VgToolHealthProps = VgHostProps<VgToolHealthOwn, VgToolHealthElement>;
+
+/** The `<vg-tool-health>` element, for a ref: `useRef<VgToolHealthElement>(null)`. It has no methods of its own. */
+export type VgToolHealthElement = HTMLElement;
 
 const spec = {
   tag: "vg-tool-health",

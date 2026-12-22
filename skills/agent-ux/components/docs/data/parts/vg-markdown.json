@@ -159,6 +159,7 @@
   "chat/markdown.js",
   "chat/stream.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

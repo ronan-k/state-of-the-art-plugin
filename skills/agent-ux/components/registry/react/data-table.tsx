@@ -39,7 +39,10 @@ export interface VgDataTableOwn {
   /** Event `vg-table-select`. */
   onSelect?: VgEventHandler<{ keys: Array<string | number>; rows: Array<Record<string, unknown>> }>;
 }
-export type VgDataTableProps = VgHostProps<VgDataTableOwn>;
+export type VgDataTableProps = VgHostProps<VgDataTableOwn, VgDataTableElement>;
+
+/** The `<vg-data-table>` element, for a ref: `useRef<VgDataTableElement>(null)`. It has no methods of its own. */
+export type VgDataTableElement = HTMLElement;
 
 const spec = {
   tag: "vg-data-table",

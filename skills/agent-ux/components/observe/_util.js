@@ -1,5 +1,6 @@
 // Pure helpers of the observe library: formatters, scales, statistics, sorting, filtering,
 // aggregation and CSV. No DOM anywhere in this file: everything runs under node --test.
+import { numberFormat } from '../core/format.js';
 
 /* ---------- formatters (deterministic: no Intl, no locale) ---------- */
 
@@ -53,7 +54,7 @@ export function fmtCost(n, currency = 'EUR', locale = undefined) {
   const v = Number(n);
   const a = Math.abs(v);
   const digits = a > 0 && a < 0.0995 ? 3 : Number.isInteger(v) && a >= 10 ? 0 : 2;
-  return new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
+  return numberFormat(locale, { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
 }
 
 /** 842, 1.2k, 12.4k, 128k, 1.2M */

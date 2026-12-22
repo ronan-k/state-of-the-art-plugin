@@ -24,7 +24,15 @@ export interface VgRecordDiffOwn {
   /** Event `vg-record-change`. Record is the resulting object. */
   onChange?: VgEventHandler<{ record: Record<string, unknown>; decisions: Record<string, string>; pending: number }>;
 }
-export type VgRecordDiffProps = VgHostProps<VgRecordDiffOwn>;
+export type VgRecordDiffProps = VgHostProps<VgRecordDiffOwn, VgRecordDiffElement>;
+
+/** The `<vg-record-diff>` element, for a ref: `useRef<VgRecordDiffElement>(null)`. Its methods exist once the element is defined. */
+export interface VgRecordDiffElement extends HTMLElement {
+  /** Is the new value in force for this field? Applied writes are until reverted; proposed ones only once accepted. */
+  isOn(path: string): boolean;
+  /** Take (true) or refuse (false) the new value of some fields. The host may cancel vg-record-accept / vg-record-revert. */
+  decide(paths: string[], take: boolean, all?: boolean): boolean;
+}
 
 const spec = {
   tag: "vg-record-diff",

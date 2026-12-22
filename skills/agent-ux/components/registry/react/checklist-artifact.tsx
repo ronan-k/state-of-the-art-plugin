@@ -27,7 +27,13 @@ export interface VgChecklistArtifactOwn {
   /** Event `vg-checklist-seen`. A marker cleared. */
   onSeen?: VgEventHandler<{ ids: string[]; remaining: number }>;
 }
-export type VgChecklistArtifactProps = VgHostProps<VgChecklistArtifactOwn>;
+export type VgChecklistArtifactProps = VgHostProps<VgChecklistArtifactOwn, VgChecklistArtifactElement>;
+
+/** The `<vg-checklist-artifact>` element, for a ref: `useRef<VgChecklistArtifactElement>(null)`. Its methods exist once the element is defined. */
+export interface VgChecklistArtifactElement extends HTMLElement {
+  /** Clear the "changed while you were away" mark on these items. */
+  markSeen(ids: string[]): void;
+}
 
 const spec = {
   tag: "vg-checklist-artifact",

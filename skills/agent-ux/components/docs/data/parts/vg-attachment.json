@@ -160,6 +160,7 @@
   "chat/attachment.js",
   "chat/prompt-logic.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

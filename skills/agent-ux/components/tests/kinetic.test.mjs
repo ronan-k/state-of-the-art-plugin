@@ -56,3 +56,55 @@ test('overshoot detection reads the curve, not the function name', () => {
   assert.equal(overshoots('linear(0, 0.7 10%, 1.2745 19.65%, 1)'), true);
   assert.equal(overshoots('steps(2, end)'), false);
 });
+
+/* ---------- <vg-kinetic-scene paused> ---------- */
+
+globalThis.HTMLElement ??= class { attachShadow() { return {}; } };
+globalThis.CSSStyleSheet ??= class { replaceSync() {} };
+globalThis.customElements ??= { get: () => undefined, define() {} };
+const { VgKineticScene } = await import('../kinetic/scene.js');
+
+/** A scene without a page: only what restart(), onToggle() and the `paused` prop touch. */
+function scene(paused) {
+  const anim = (playState) => ({ playState, play() { this.playState = 'running'; }, pause() { this.playState = 'paused'; }, cancel() {} });
+  const el = Object.create(VgKineticScene.prototype);
+  const anims = [anim('running'), anim('finished')];
+  Object.assign(el, { played: 0, anims, _started: true, once: true, mood: '', _v: { paused } });
+  Object.defineProperty(el, 'paused', { get() { return this._v.paused; }, set(v) { if (v !== this._v.paused) { this._v.paused = v; this.changed('paused', v); } } });
+  Object.defineProperty(el, 'shadowRoot', { value: { getAnimations: () => anims } });
+  el.update = () => {};
+  el._setPlayButton = () => {};
+  el.$ = () => ({ classList: { add() {} } });
+  el._tokens = () => ({ dur1: 120, dur2: 200, dur3: 320, easeOut: 'ease-out', spring: 'ease-out', gentle: 'ease-out' });
+  el._play = async () => { el.played++; };
+  return el;
+}
+
+test('a paused scene holds: restart() keeps `paused` and plays nothing until it is released', async () => {
+  globalThis.matchMedia ??= () => ({ matches: false });
+  globalThis.document ??= {};
+  document.documentElement ??= { classList: { contains: () => false } };
+  globalThis.requestAnimationFrame ??= (f) => setTimeout(f, 0);
+  const el = scene(true);
+  await el.restart();
+  await el.restart();
+  assert.equal(el.paused, true);
+  assert.equal(el.played, 0);
+  el.paused = false;
+  assert.equal(el.played, 1, 'released: the story starts');
+  const auto = scene(false);
+  await auto.restart();
+  assert.equal(auto.played, 1, 'without paused it plays at once');
+  const again = scene(true);
+  await again.onReplay();
+  assert.deepEqual([again.paused, again.played], [false, 1], 'Replay asks to play');
+});
+
+test('pausing at run time freezes the moves under way and resuming leaves finished ones alone', () => {
+  const el = scene(false);
+  el.paused = true;
+  assert.deepEqual(el.anims.map((a) => a.playState), ['paused', 'finished']);
+  el.onToggle();
+  assert.equal(el.paused, false);
+  assert.deepEqual(el.anims.map((a) => a.playState), ['running', 'finished']);
+});

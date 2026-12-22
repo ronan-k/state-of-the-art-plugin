@@ -9,7 +9,10 @@ export interface VgToasterOwn {
   /** Key that moves focus to the toasts and back. Default "F6". */
   shortcut?: string;
 }
-export type VgToasterProps = VgHostProps<VgToasterOwn>;
+export type VgToasterProps = VgHostProps<VgToasterOwn, VgToasterElement>;
+
+/** The `<vg-toaster>` element, for a ref: `useRef<VgToasterElement>(null)`. It has no methods of its own. */
+export type VgToasterElement = HTMLElement;
 
 const spec = {
   tag: "vg-toaster",

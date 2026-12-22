@@ -1,6 +1,6 @@
 // Part page: c.html?c=vg-plan[&ex=waiting&brand=bonk&theme=dark&vp=phone&view=html]
 // One template for every part, driven by docs/data/parts/<tag>.json.
-import { mountShell, loadPart, liveFrame, pageTheme, codeBlock, copyText, registryLine, registryNote, plural, reveal, esc, $, $$ } from './lib.js';
+import { mountShell, loadPart, liveFrame, fitCard, pageTheme, codeBlock, copyText, registryLine, registryNote, plural, reveal, esc, $, $$ } from './lib.js';
 import { htmlSnippet, reactCode, jsxWithProps, brief, tableRows, sentence, isRich } from './code.js';
 import { playground } from './playground.js';
 
@@ -351,14 +351,21 @@ function states() {
     b.className = 'c-thumb';
     b.innerHTML = `<span class="st"></span><span class="cap"><strong>${esc(ex.title)}<em class="c-showing" aria-hidden="true">Showing</em></strong><span>${esc(ex.note)}</span></span>`;
     const st = $('.st', b);
-    const f = liveFrame(part.tag, { ex: ex.id, fit: 'card', theme: pageTheme(), scope: ex.stage === 'phone' ? 'phone' : '' }, { lazy: true, inert: true, title: `${ex.title}, live` });
+    const f = liveFrame(part.tag, { ex: ex.id, fit: 'card', theme: pageTheme(), scope: ex.stage === 'phone' ? 'phone' : '' }, {
+      lazy: true, inert: true, title: `${ex.title}, live`,
+      onReady: () => { fit(); refit(); },
+      onSize: () => refit(),
+    });
     st.dataset.theme = pageTheme();
     st.append(f.el);
-    new ResizeObserver(() => {
-      const scale = st.clientHeight / 390;
-      f.el.style.width = Math.ceil(st.clientWidth / scale) + 'px';
-      f.el.style.transform = `scale(${scale})`;
-    }).observe(st);
+    // At a readable size, as the cards of the home page: the states of a part share its place on a phone screen.
+    const { top, min, whole } = index.parts[part.tag].card || {};
+    const card = { stage: ex.stage, top, min: whole?.[ex.id] || min, whole: whole === true || Boolean(whole?.[ex.id]) };
+    st.toggleAttribute('data-phone', ex.stage === 'phone');
+    const fit = () => fitCard(st, f, card);
+    let settle = 0;
+    const refit = () => { clearTimeout(settle); settle = setTimeout(fit, 250); };
+    new ResizeObserver(fit).observe(st);
     b.addEventListener('click', () => { selectExample(ex.id); $('#bench').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
     document.addEventListener('l-theme', (e) => { st.dataset.theme = e.detail; f.set({ theme: e.detail }); });
     grid.append(b);
@@ -429,6 +436,13 @@ function api() {
   if (rest.length) out.push(`<h3>Notes</h3><div class="c-prose">${rest.map((b) => b.html).join('')}</div>`);
   if (part.reference.from) out.push(`<p class="c-from">From ${esc(part.reference.from)} and ${esc(part.file)}</p>`);
   sec.innerHTML = out.join('');
+  // On a phone a table of three columns or more is read row by row, each cell under its column's name (c.css).
+  for (const table of $$('.c-prose table', sec)) {
+    const heads = $$('thead th', table).map((th) => th.textContent.trim());
+    if (heads.length < 3) continue;
+    table.dataset.stack = '';
+    for (const tr of $$('tbody tr', table)) [...tr.cells].forEach((td, i) => { if (i && heads[i]) td.dataset.l = heads[i]; });
+  }
 }
 
 function used() {

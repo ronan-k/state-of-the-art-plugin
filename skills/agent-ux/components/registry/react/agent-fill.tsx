@@ -29,7 +29,13 @@ export interface VgAgentFillOwn {
   /** Event `vg-confirm`. Cancelable. */
   onConfirm?: VgEventHandler<{ values: Record<string, string> }>;
 }
-export type VgAgentFillProps = VgHostProps<VgAgentFillOwn>;
+export type VgAgentFillProps = VgHostProps<VgAgentFillOwn, VgAgentFillElement>;
+
+/** The `<vg-agent-fill>` element, for a ref: `useRef<VgAgentFillElement>(null)`. Its methods exist once the element is defined. */
+export interface VgAgentFillElement extends HTMLElement {
+  /** Fill the form in front of the customer, field by field. Returns a promise that settles when done. */
+  play(): Promise<void>;
+}
 
 const spec = {
   tag: "vg-agent-fill",

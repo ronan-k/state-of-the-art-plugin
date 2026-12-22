@@ -28,7 +28,10 @@ export interface VgRunControlsOwn {
   /** Event `vg-run-stop`. Cancelable. */
   onStop?: VgEventHandler<{ reason: "user"; partialNote?: string }>;
 }
-export type VgRunControlsProps = VgHostProps<VgRunControlsOwn>;
+export type VgRunControlsProps = VgHostProps<VgRunControlsOwn, VgRunControlsElement>;
+
+/** The `<vg-run-controls>` element, for a ref: `useRef<VgRunControlsElement>(null)`. It has no methods of its own. */
+export type VgRunControlsElement = HTMLElement;
 
 const spec = {
   tag: "vg-run-controls",

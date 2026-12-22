@@ -30,7 +30,10 @@ export interface VgFailureOwn {
   /** Event `vg-handoff`. Cancelable. */
   onHandoff?: VgEventHandler<{ title: string; done: string[]; notDone: string[]; error: unknown }>;
 }
-export type VgFailureProps = VgHostProps<VgFailureOwn>;
+export type VgFailureProps = VgHostProps<VgFailureOwn, VgFailureElement>;
+
+/** The `<vg-failure>` element, for a ref: `useRef<VgFailureElement>(null)`. It has no methods of its own. */
+export type VgFailureElement = HTMLElement;
 
 const spec = {
   tag: "vg-failure",

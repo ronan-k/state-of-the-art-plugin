@@ -135,9 +135,9 @@ kbd { font: 500 11px / 1 var(--l-mono); padding: 4px 5px; border: 1px solid var(
 .l-fold:hover { background: rgb(255 255 255 / 0.06); }
 .l-copy {
   position: absolute; top: 10px; right: 10px; height: 28px; padding: 0 10px; border: 1px solid rgb(255 255 255 / 0.22); border-radius: 5px;
-  background: rgb(255 255 255 / 0.06); color: var(--l-code-fg); font: 500 12px var(--l-body); cursor: pointer;
+  background: color-mix(in srgb, #fff 8%, var(--l-code-bg)); color: var(--l-code-fg); font: 500 12px var(--l-body); cursor: pointer;
 }
-.l-copy:hover { background: rgb(255 255 255 / 0.14); }
+.l-copy:hover { background: color-mix(in srgb, #fff 16%, var(--l-code-bg)); }
 .l-copy[data-done] { border-color: var(--l-code-str); color: var(--l-code-str); }
 .l-line { display: flex; align-items: center; gap: 12px; padding: 0 6px 0 16px; height: 46px; border-radius: 8px; background: var(--l-code-bg); color: var(--l-code-fg); font: 13px var(--l-mono); }
 .l-line code { flex: 1; min-width: 0; overflow: auto; white-space: nowrap; scrollbar-width: none; font-size: 13px; }

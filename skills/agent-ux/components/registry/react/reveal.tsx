@@ -10,7 +10,10 @@ export interface VgRevealOwn {
   /** Event `vg-reveal`. The enter started. */
   onReveal?: VgEventHandler<Record<string, never>>;
 }
-export type VgRevealProps = VgHostProps<VgRevealOwn>;
+export type VgRevealProps = VgHostProps<VgRevealOwn, VgRevealElement>;
+
+/** The `<vg-reveal>` element, for a ref: `useRef<VgRevealElement>(null)`. It has no methods of its own. */
+export type VgRevealElement = HTMLElement;
 
 const spec = {
   tag: "vg-reveal",

@@ -18,7 +18,10 @@ export interface VgRunDebugOwn {
   /** Event `vg-debug-command`. */
   onCommand?: VgEventHandler<{ type: string; id?: string; decision?: string; [key: string]: unknown }>;
 }
-export type VgRunDebugProps = VgHostProps<VgRunDebugOwn>;
+export type VgRunDebugProps = VgHostProps<VgRunDebugOwn, VgRunDebugElement>;
+
+/** The `<vg-run-debug>` element, for a ref: `useRef<VgRunDebugElement>(null)`. It has no methods of its own. */
+export type VgRunDebugElement = HTMLElement;
 
 const spec = {
   tag: "vg-run-debug",

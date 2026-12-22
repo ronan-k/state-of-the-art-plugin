@@ -160,6 +160,7 @@
   "agent/steps.js",
   "agent/tool-call.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

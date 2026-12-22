@@ -16,7 +16,10 @@ export interface VgRationaleOwn {
   /** high | medium | low. Low asks the user to check. */
   confidence?: "high" | "medium" | "low" | "";
 }
-export type VgRationaleProps = VgHostProps<VgRationaleOwn>;
+export type VgRationaleProps = VgHostProps<VgRationaleOwn, VgRationaleElement>;
+
+/** The `<vg-rationale>` element, for a ref: `useRef<VgRationaleElement>(null)`. It has no methods of its own. */
+export type VgRationaleElement = HTMLElement;
 
 const spec = {
   tag: "vg-rationale",

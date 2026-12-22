@@ -31,7 +31,10 @@ export interface VgSubagentOwn {
   /** Event `vg-subagent-toggle`. */
   onToggle?: VgEventHandler<{ id: string; open: boolean }>;
 }
-export type VgSubagentProps = VgHostProps<VgSubagentOwn>;
+export type VgSubagentProps = VgHostProps<VgSubagentOwn, VgSubagentElement>;
+
+/** The `<vg-subagent>` element, for a ref: `useRef<VgSubagentElement>(null)`. It has no methods of its own. */
+export type VgSubagentElement = HTMLElement;
 
 const spec = {
   tag: "vg-subagent",

@@ -123,6 +123,7 @@
   "client/_styles.js",
   "client/did-for-you.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

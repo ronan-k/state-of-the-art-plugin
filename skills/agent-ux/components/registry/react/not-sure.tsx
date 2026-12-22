@@ -27,7 +27,10 @@ export interface VgNotSureOwn {
   /** Event `vg-person`. The customer asks for a person. */
   onPerson?: VgEventHandler<{}>;
 }
-export type VgNotSureProps = VgHostProps<VgNotSureOwn>;
+export type VgNotSureProps = VgHostProps<VgNotSureOwn, VgNotSureElement>;
+
+/** The `<vg-not-sure>` element, for a ref: `useRef<VgNotSureElement>(null)`. It has no methods of its own. */
+export type VgNotSureElement = HTMLElement;
 
 const spec = {
   tag: "vg-not-sure",

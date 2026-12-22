@@ -32,7 +32,13 @@ export interface VgVoiceModeOwn {
   /** Event `vg-end`. */
   onEnd?: VgEventHandler<Record<string, never>>;
 }
-export type VgVoiceModeProps = VgHostProps<VgVoiceModeOwn>;
+export type VgVoiceModeProps = VgHostProps<VgVoiceModeOwn, VgVoiceModeElement>;
+
+/** The `<vg-voice-mode>` element, for a ref: `useRef<VgVoiceModeElement>(null)`. Its methods exist once the element is defined. */
+export interface VgVoiceModeElement extends HTMLElement {
+  /** Play the transcript word by word, marking key words and raising chips as they are heard. */
+  play(): Promise<void>;
+}
 
 const spec = {
   tag: "vg-voice-mode",

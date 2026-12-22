@@ -855,3 +855,9 @@ test('audit log marks do not read a radius token, so a brand cannot change their
   for (const line of lines) assert.doesNotMatch(line, /radius-|var\(--vg-radius/, line.trim());
   assert.match(lines.find((l) => /^\s*\.node \{/.test(l)), /border-radius: 50%/);
 });
+
+test('the run table’s scroller holds its hidden status words: they never stretch the page', () => {
+  const src = readFileSync(new URL('../observe/run-table.js', import.meta.url), 'utf8');
+  assert.match(src, /\.st-l \{ position: absolute/);
+  assert.match(src, /\.scroll \{ position: relative;[^}]*overflow: auto/);
+});

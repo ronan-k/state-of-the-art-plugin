@@ -142,6 +142,7 @@
   "chat/scroll-logic.js",
   "chat/thread.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

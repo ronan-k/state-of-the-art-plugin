@@ -12,7 +12,15 @@ export interface VgStreamTextOwn {
   /** Event `vg-settled`. Fired when settled becomes true. */
   onSettled?: VgEventHandler<{ text: string }>;
 }
-export type VgStreamTextProps = VgHostProps<VgStreamTextOwn>;
+export type VgStreamTextProps = VgHostProps<VgStreamTextOwn, VgStreamTextElement>;
+
+/** The `<vg-stream-text>` element, for a ref: `useRef<VgStreamTextElement>(null)`. Its methods exist once the element is defined. */
+export interface VgStreamTextElement extends HTMLElement {
+  /** Add a chunk (a token, a few words). Batched: many calls in one frame make one DOM write. */
+  append(chunk: string): void;
+  /** Empty the text and start a new stream. */
+  reset(): void;
+}
 
 const spec = {
   tag: "vg-stream-text",

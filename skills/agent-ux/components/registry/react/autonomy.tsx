@@ -23,7 +23,10 @@ export interface VgAutonomyOwn {
   /** Event `vg-autonomy-change`. Cancelable: preventDefault() refuses it. */
   onChange?: VgEventHandler<{ taskId: string; level: "watch" | "propose" | "approve" | "alone"; previous: "watch" | "propose" | "approve" | "alone" }>;
 }
-export type VgAutonomyProps = VgHostProps<VgAutonomyOwn>;
+export type VgAutonomyProps = VgHostProps<VgAutonomyOwn, VgAutonomyElement>;
+
+/** The `<vg-autonomy>` element, for a ref: `useRef<VgAutonomyElement>(null)`. It has no methods of its own. */
+export type VgAutonomyElement = HTMLElement;
 
 const spec = {
   tag: "vg-autonomy",

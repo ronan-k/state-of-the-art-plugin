@@ -20,7 +20,10 @@ export interface VgRunInspectorOwn {
   /** Event `vg-inspect`. */
   onInspect?: VgEventHandler<{ state: unknown; index: number; live: boolean }>;
 }
-export type VgRunInspectorProps = VgHostProps<VgRunInspectorOwn>;
+export type VgRunInspectorProps = VgHostProps<VgRunInspectorOwn, VgRunInspectorElement>;
+
+/** The `<vg-run-inspector>` element, for a ref: `useRef<VgRunInspectorElement>(null)`. It has no methods of its own. */
+export type VgRunInspectorElement = HTMLElement;
 
 const spec = {
   tag: "vg-run-inspector",

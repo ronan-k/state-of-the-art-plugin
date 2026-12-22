@@ -40,7 +40,10 @@ export interface VgMessageOwn {
   /** Event `vg-message-edit`. */
   onEdit?: VgEventHandler<{ text: string; previous: string }>;
 }
-export type VgMessageProps = VgHostProps<VgMessageOwn>;
+export type VgMessageProps = VgHostProps<VgMessageOwn, VgMessageElement>;
+
+/** The `<vg-message>` element, for a ref: `useRef<VgMessageElement>(null)`. It has no methods of its own. */
+export type VgMessageElement = HTMLElement;
 
 const spec = {
   tag: "vg-message",

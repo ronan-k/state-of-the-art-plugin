@@ -18,7 +18,15 @@ export interface VgMarkdownOwn {
   /** Event `vg-copy`. Bubbles up from a part inside this one. From a nested code block (cancelable). */
   onCopy?: VgEventHandler<{ text: string; language: string }>;
 }
-export type VgMarkdownProps = VgHostProps<VgMarkdownOwn>;
+export type VgMarkdownProps = VgHostProps<VgMarkdownOwn, VgMarkdownElement>;
+
+/** The `<vg-markdown>` element, for a ref: `useRef<VgMarkdownElement>(null)`. Its methods exist once the element is defined. */
+export interface VgMarkdownElement extends HTMLElement {
+  /** Add text to the end. Many calls in one frame cost one render. */
+  append(delta: string): void;
+  /** Render now instead of on the next frame. */
+  flush(): void;
+}
 
 const spec = {
   tag: "vg-markdown",

@@ -8,6 +8,7 @@
 <script type="module" src="../themes/docs-page.js"></script>
 <style>
   /* Page furniture only. Tokens, no brand names. */
+  .docs-main { min-width: 0; } /* the token tables scroll in their own box; they must not widen the page on a phone */
   .th-top { margin: var(--vg-s-7) 0 0; }
   .th-toc { display: flex; flex-wrap: wrap; gap: var(--vg-s-2) var(--vg-s-3); margin-top: var(--vg-s-6); }
   .th-toc a { font-size: var(--vg-text-xs); color: var(--vg-fg-2); text-decoration: none; padding: 2px var(--vg-s-4); border: var(--vg-border); border-radius: var(--vg-radius-pill); background: var(--vg-surface); }
@@ -35,19 +36,19 @@
 <main class="docs-main">
 <header>
   <p class="docs-kicker">Library</p>
-  <h1>One kit, six brands</h1>
+  <h1>One kit, eight brands</h1>
   <p class="docs-lede">A brand is a stylesheet of tokens. Pick one and every component on every page of these docs changes colour, type, shape, density and the way it moves. No component knows which brand it is wearing.</p>
   <div class="th-top">
     <vg-brand-switcher label="Brand worn by the docs"></vg-brand-switcher>
     <p class="th-now" id="th-now" aria-live="off"></p>
   </div>
   <nav class="th-toc" aria-label="On this page">
-    <a href="#wall">Same screen, six brands</a><a href="#motion">Motion</a><a href="#diff">Token diff</a>
+    <a href="#wall">Same screen, eight brands</a><a href="#motion">Motion</a><a href="#diff">Token diff</a>
     <a href="#contrast">Contrast</a><a href="#make">Make your own</a><a href="#switcher">Switcher</a><a href="#how">How it works</a>
   </nav>
 </header>
 
-<h2 id="wall">Same screen, six brands</h2>
+<h2 id="wall">Same screen, eight brands</h2>
 <p>One refund case, built from the same components in the same order: agent badge, run track, activity, approval, receipts, budget, a reply form and the tier tags. Only the brand pack differs between the frames.</p>
 <th-wall></th-wall>
 

@@ -23,7 +23,10 @@ export interface VgPresenceOwn {
   /** The label is already written next to the mark: hide it from assistive tech. */
   decorative?: boolean;
 }
-export type VgPresenceProps = VgHostProps<VgPresenceOwn>;
+export type VgPresenceProps = VgHostProps<VgPresenceOwn, VgPresenceElement>;
+
+/** The `<vg-presence>` element, for a ref: `useRef<VgPresenceElement>(null)`. It has no methods of its own. */
+export type VgPresenceElement = HTMLElement;
 
 const spec = {
   tag: "vg-presence",

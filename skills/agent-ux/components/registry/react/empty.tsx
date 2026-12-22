@@ -30,7 +30,10 @@ export interface VgEmptyOwn {
   /** Event `vg-remove-filter`. */
   onRemoveFilter?: VgEventHandler<{ filter: unknown }>;
 }
-export type VgEmptyProps = VgHostProps<VgEmptyOwn>;
+export type VgEmptyProps = VgHostProps<VgEmptyOwn, VgEmptyElement>;
+
+/** The `<vg-empty>` element, for a ref: `useRef<VgEmptyElement>(null)`. It has no methods of its own. */
+export type VgEmptyElement = HTMLElement;
 
 const spec = {
   tag: "vg-empty",

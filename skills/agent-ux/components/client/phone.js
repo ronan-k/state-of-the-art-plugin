@@ -9,7 +9,7 @@ const BEZEL = 10;
 
 export class VgPhone extends VgElement {
   static props = {
-    /** Brand id from themes/brand.js: base | bonk | fern | orvelle | overprint | segfault */
+    /** Brand id from themes/brand.js: base | bonk | fern | orvelle | overprint | segfault | wobble | atlas */
     brand: { type: String, default: 'base' },
     /** light | dark */
     theme: { type: String, default: 'light' },

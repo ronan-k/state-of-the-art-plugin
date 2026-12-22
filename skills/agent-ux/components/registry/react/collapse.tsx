@@ -12,7 +12,13 @@ export interface VgCollapseOwn {
   /** Event `vg-toggle`. Cancelable: preventDefault() refuses it. Fired by toggle() and by controller clicks, before the change. */
   onToggle?: VgEventHandler<{ open: boolean }>;
 }
-export type VgCollapseProps = VgHostProps<VgCollapseOwn>;
+export type VgCollapseProps = VgHostProps<VgCollapseOwn, VgCollapseElement>;
+
+/** The `<vg-collapse>` element, for a ref: `useRef<VgCollapseElement>(null)`. Its methods exist once the element is defined. */
+export interface VgCollapseElement extends HTMLElement {
+  /** Open or close. Fires a cancelable `vg-toggle`; nothing changes if a listener prevents it. */
+  toggle(open?: boolean): boolean;
+}
 
 const spec = {
   tag: "vg-collapse",

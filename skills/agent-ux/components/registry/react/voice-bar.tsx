@@ -35,7 +35,10 @@ export interface VgVoiceBarOwn {
   /** Event `vg-voice-retry`. "Try again" in a problem state. */
   onRetry?: VgEventHandler<{ problem: string }>;
 }
-export type VgVoiceBarProps = VgHostProps<VgVoiceBarOwn>;
+export type VgVoiceBarProps = VgHostProps<VgVoiceBarOwn, VgVoiceBarElement>;
+
+/** The `<vg-voice-bar>` element, for a ref: `useRef<VgVoiceBarElement>(null)`. It has no methods of its own. */
+export type VgVoiceBarElement = HTMLElement;
 
 const spec = {
   tag: "vg-voice-bar",

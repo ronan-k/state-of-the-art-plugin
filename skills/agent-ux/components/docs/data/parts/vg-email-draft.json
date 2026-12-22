@@ -173,6 +173,7 @@
   "canvas/suggest-doc.js",
   "canvas/suggestions.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

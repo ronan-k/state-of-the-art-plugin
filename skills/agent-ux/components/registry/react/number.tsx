@@ -21,7 +21,10 @@ export interface VgNumberOwn {
   /** roll (default): changed digits roll, up when the number grows. count: the number runs through intermediate values. */
   mode?: "roll" | "count";
 }
-export type VgNumberProps = VgHostProps<VgNumberOwn>;
+export type VgNumberProps = VgHostProps<VgNumberOwn, VgNumberElement>;
+
+/** The `<vg-number>` element, for a ref: `useRef<VgNumberElement>(null)`. It has no methods of its own. */
+export type VgNumberElement = HTMLElement;
 
 const spec = {
   tag: "vg-number",

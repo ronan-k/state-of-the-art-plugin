@@ -107,6 +107,7 @@
  },
  "files": [
   "core/element.js",
+  "core/format.js",
   "motion/_util.js",
   "motion/swap.js"
  ],

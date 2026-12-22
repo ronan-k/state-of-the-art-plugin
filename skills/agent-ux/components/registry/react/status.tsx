@@ -13,7 +13,10 @@ export interface VgStatusOwn {
   /** Pulse the mark while working. Stops under reduced motion. */
   pulse?: boolean;
 }
-export type VgStatusProps = VgHostProps<VgStatusOwn>;
+export type VgStatusProps = VgHostProps<VgStatusOwn, VgStatusElement>;
+
+/** The `<vg-status>` element, for a ref: `useRef<VgStatusElement>(null)`. It has no methods of its own. */
+export type VgStatusElement = HTMLElement;
 
 const spec = {
   tag: "vg-status",

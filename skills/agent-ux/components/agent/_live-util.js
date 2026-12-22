@@ -1,5 +1,6 @@
 // Pure helpers for the "before it acts" and "while it works" components.
-// No DOM (its one import, _tiers.js, is pure too), so tests/agent-live.test.mjs can load this file in node.
+// No DOM (its imports are pure too), so tests/agent-live.test.mjs can load this file in node.
+import { safeLocale, numberFormat } from '../core/format.js';
 import { TIER_NAMES, TIER_TEXT, APPROVED_TEXT, RUNNING_TEXT, tierLabel, stepTierLabel, approvalOf, hasRun, WAITING_ON, WAITING_SHORT } from './_tiers.js';
 export { TIER_NAMES, TIER_TEXT, APPROVED_TEXT, RUNNING_TEXT, tierLabel, stepTierLabel, approvalOf, hasRun, WAITING_ON, WAITING_SHORT };
 
@@ -80,11 +81,11 @@ export function formatWhen(t, now = Date.now(), locale) {
   if (d < 14) return d === 1 ? 'yesterday' : `${d} days ago`;
   const date = new Date(then);
   const sameYear = date.getFullYear() === new Date(now).getFullYear();
-  return date.toLocaleDateString(locale, { day: 'numeric', month: 'short', ...(sameYear ? {} : { year: 'numeric' }) });
+  return date.toLocaleDateString(safeLocale(locale), { day: 'numeric', month: 'short', ...(sameYear ? {} : { year: 'numeric' }) });
 }
 
 export function formatCost(amount, currency = 'EUR', locale) {
-  return new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(amount) || 0);
+  return numberFormat(locale, { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(amount) || 0);
 }
 
 /* ---------- words ---------- */

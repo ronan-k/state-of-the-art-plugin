@@ -147,6 +147,7 @@
   "client/_styles.js",
   "client/case-tracker.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

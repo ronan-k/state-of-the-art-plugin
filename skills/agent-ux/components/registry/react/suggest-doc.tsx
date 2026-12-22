@@ -29,7 +29,15 @@ export interface VgSuggestDocOwn {
   /** Event `vg-suggestion-resolve`. Cancelable: preventDefault() refuses it. */
   onSuggestionResolve?: VgEventHandler<{ id?: string; ids: string[]; status: "accepted" | "rejected"; replacement?: string; edited?: boolean; suggestion?: VgSuggestDocSuggestion; all?: boolean }>;
 }
-export type VgSuggestDocProps = VgHostProps<VgSuggestDocOwn>;
+export type VgSuggestDocProps = VgHostProps<VgSuggestDocOwn, VgSuggestDocElement>;
+
+/** The `<vg-suggest-doc>` element, for a ref: `useRef<VgSuggestDocElement>(null)`. Its methods exist once the element is defined. */
+export interface VgSuggestDocElement extends HTMLElement {
+  /** Move focus to the next (+1) or previous (-1) pending suggestion. Returns false at the end. */
+  go(by: 1 | -1, fromId?: string): boolean;
+  /** Accept or reject one suggestion. `replacement` is the user's own wording ("Edit instead"). */
+  resolve(id: string, status: "accepted" | "rejected", replacement?: string): boolean;
+}
 
 const spec = {
   tag: "vg-suggest-doc",

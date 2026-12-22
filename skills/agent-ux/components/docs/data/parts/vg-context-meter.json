@@ -125,6 +125,7 @@
   "agent/_tiers.js",
   "agent/context-meter.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

@@ -40,7 +40,13 @@ export interface VgBannerOwn {
   /** Event `vg-dismiss`. Cancelable: preventDefault() refuses it. */
   onDismiss?: VgEventHandler<{ kind: string }>;
 }
-export type VgBannerProps = VgHostProps<VgBannerOwn>;
+export type VgBannerProps = VgHostProps<VgBannerOwn, VgBannerElement>;
+
+/** The `<vg-banner>` element, for a ref: `useRef<VgBannerElement>(null)`. Its methods exist once the element is defined. */
+export interface VgBannerElement extends HTMLElement {
+  /** The host extends the session and sets a new expires-at. */
+  stay(): void;
+}
 
 const spec = {
   tag: "vg-banner",

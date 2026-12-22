@@ -122,6 +122,7 @@
   "client/_icons.js",
   "client/app-bar.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js",
   "themes/brand.js"
  ],

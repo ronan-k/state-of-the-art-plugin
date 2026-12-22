@@ -1,6 +1,7 @@
 // Pure logic of the chat library. No DOM: run with `node --test tests/chat.test.mjs`.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 import {
   parseMarkdown, parseInline, renderBlocks, renderBlock, renderInline, markdownToHtml, createIncremental, safeUrl, escapeHtml,
@@ -1103,4 +1104,10 @@ test('a link placed straight in a slot takes the kit link colour, not the browse
     // Same element, so a later or stronger ::slotted(*) colour would win over it.
     assert.doesNotMatch(src.slice(at + 12), /::slotted\(\*\) \{[^}]*[ ;]color:/, f);
   }
+});
+
+test('the prompt’s command list is as wide as its row at most, so it stays inside a phone', () => {
+  const src = readFileSync(new URL('../chat/prompt-input.js', import.meta.url), 'utf8');
+  assert.match(src, /\.row \{ position: relative;/);
+  assert.match(src, /\.pop \{[^}]*width: min\(100%, 380px\)/);
 });

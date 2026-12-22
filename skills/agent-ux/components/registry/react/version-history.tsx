@@ -29,7 +29,10 @@ export interface VgVersionHistoryOwn {
   /** Event `vg-version-change`. */
   onChange?: VgEventHandler<{ versions: VgVersionHistoryVersion[]; current: string; text: string; restoredFrom: string }>;
 }
-export type VgVersionHistoryProps = VgHostProps<VgVersionHistoryOwn>;
+export type VgVersionHistoryProps = VgHostProps<VgVersionHistoryOwn, VgVersionHistoryElement>;
+
+/** The `<vg-version-history>` element, for a ref: `useRef<VgVersionHistoryElement>(null)`. It has no methods of its own. */
+export type VgVersionHistoryElement = HTMLElement;
 
 const spec = {
   tag: "vg-version-history",

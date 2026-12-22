@@ -27,7 +27,10 @@ export interface VgProgressOwn {
   /** A line under the bar: what is happening now, or why it stopped */
   note?: string;
 }
-export type VgProgressProps = VgHostProps<VgProgressOwn>;
+export type VgProgressProps = VgHostProps<VgProgressOwn, VgProgressElement>;
+
+/** The `<vg-progress>` element, for a ref: `useRef<VgProgressElement>(null)`. It has no methods of its own. */
+export type VgProgressElement = HTMLElement;
 
 const spec = {
   tag: "vg-progress",

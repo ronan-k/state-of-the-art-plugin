@@ -21,7 +21,10 @@ export interface VgEvidenceOwn {
   /** Event `vg-evidence-rerun`. Cancelable: preventDefault() refuses it. */
   onRerun?: VgEventHandler<{ claim: string }>;
 }
-export type VgEvidenceProps = VgHostProps<VgEvidenceOwn>;
+export type VgEvidenceProps = VgHostProps<VgEvidenceOwn, VgEvidenceElement>;
+
+/** The `<vg-evidence>` element, for a ref: `useRef<VgEvidenceElement>(null)`. It has no methods of its own. */
+export type VgEvidenceElement = HTMLElement;
 
 const spec = {
   tag: "vg-evidence",

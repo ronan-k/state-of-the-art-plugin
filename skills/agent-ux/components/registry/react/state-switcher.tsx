@@ -16,7 +16,10 @@ export interface VgStateSwitcherOwn {
   /** Event `vg-force-state`. */
   onForceState?: VgEventHandler<{ state: string; target: HTMLElement | null }>;
 }
-export type VgStateSwitcherProps = VgHostProps<VgStateSwitcherOwn>;
+export type VgStateSwitcherProps = VgHostProps<VgStateSwitcherOwn, VgStateSwitcherElement>;
+
+/** The `<vg-state-switcher>` element, for a ref: `useRef<VgStateSwitcherElement>(null)`. It has no methods of its own. */
+export type VgStateSwitcherElement = HTMLElement;
 
 const spec = {
   tag: "vg-state-switcher",

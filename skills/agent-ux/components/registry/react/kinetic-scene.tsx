@@ -5,10 +5,10 @@
 import { VgHost, type VgHostProps, type VgBrand } from "./ux-react";
 
 export type VgKineticMood = "relaxed" | "hurried" | "letdown" | "annoyed";
-export type VgKineticUsecase = "reorder" | "party" | "pause" | "swap" | "fitting" | "engrave" | "clone" | "nightly" | "gift" | "tickets" | "train" | "table";
+export type VgKineticUsecase = "reorder" | "party" | "pause" | "swap" | "fitting" | "engrave" | "clone" | "nightly" | "gift" | "tickets" | "train" | "table" | "birthday" | "rebook" | "upgrade";
 
 export interface VgKineticSceneOwn {
-  /** Start without playing; the Play button starts it. */
+  /** Hold on the first frame until the Play button, or until it is false again. */
   paused?: boolean;
   /** Play once instead of looping. */
   once?: boolean;
@@ -19,7 +19,13 @@ export interface VgKineticSceneOwn {
   /** A use case other than the refund. */
   usecase?: VgKineticUsecase;
 }
-export type VgKineticSceneProps = VgHostProps<VgKineticSceneOwn>;
+export type VgKineticSceneProps = VgHostProps<VgKineticSceneOwn, VgKineticSceneElement>;
+
+/** The `<vg-kinetic-scene>` element, for a ref: `useRef<VgKineticSceneElement>(null)`. Its methods exist once the element is defined. */
+export interface VgKineticSceneElement extends HTMLElement {
+  /** Back to the first frame, then play; a paused scene stays on the first frame. */
+  restart(): Promise<void>;
+}
 
 const spec = {
   tag: "vg-kinetic-scene",

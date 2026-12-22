@@ -207,6 +207,7 @@
   "agent/receipt.js",
   "agent/timeline.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js"
  ],
  "install": {

@@ -1,6 +1,7 @@
 // Pure logic of the presence library. No DOM.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   STATES, STATE_LABELS, TRANSITIONS, MIN_DWELL, canTransition, createPresence, reducePresence, requestPresence,
   tickPresence, nextDeadline, describeEvent, progressive, createPresenceStore,
@@ -419,4 +420,11 @@ test('lerpPose interpolates and snapping lands strokes on the pixel grid', () =>
     const px24 = snapUnit(u, 24, 0);
     assert.ok(Math.abs(px24 - Math.round(px24)) < 1e-9);
   }
+});
+
+/* ---------- styles that hold a layout ---------- */
+
+test('vg-status can be narrower than its detail, so it truncates instead of widening a grid', () => {
+  const src = readFileSync(new URL('../presence/status.js', import.meta.url), 'utf8');
+  assert.match(src, /:host \{[^}]*min-width: 0;[^}]*max-width: 100%/);
 });

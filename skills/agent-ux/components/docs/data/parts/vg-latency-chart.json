@@ -138,6 +138,7 @@
  "files": [
   "agent/_tiers.js",
   "core/element.js",
+  "core/format.js",
   "core/icons.js",
   "observe/_base.js",
   "observe/_palette.js",

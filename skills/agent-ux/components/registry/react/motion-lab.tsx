@@ -9,7 +9,13 @@ export interface VgMotionLabOwn {
   /** Event `vg-curve-change`. A curve was picked. */
   onCurveChange?: VgEventHandler<{ curve: string }>;
 }
-export type VgMotionLabProps = VgHostProps<VgMotionLabOwn>;
+export type VgMotionLabProps = VgHostProps<VgMotionLabOwn, VgMotionLabElement>;
+
+/** The `<vg-motion-lab>` element, for a ref: `useRef<VgMotionLabElement>(null)`. Its methods exist once the element is defined. */
+export interface VgMotionLabElement extends HTMLElement {
+  /** Play the selected curve once. The ball goes to the other end and stays: a change of state, not a loop. */
+  play(): void;
+}
 
 const spec = {
   tag: "vg-motion-lab",

@@ -36,7 +36,17 @@ export interface VgInlineAskOwn {
   /** Event `vg-inline-cancel`. */
   onCancel?: VgEventHandler<{ text?: string; action?: string }>;
 }
-export type VgInlineAskProps = VgHostProps<VgInlineAskOwn>;
+export type VgInlineAskProps = VgHostProps<VgInlineAskOwn, VgInlineAskElement>;
+
+/** The `<vg-inline-ask>` element, for a ref: `useRef<VgInlineAskElement>(null)`. Its methods exist once the element is defined. */
+export interface VgInlineAskElement extends HTMLElement {
+  readSelection(): void;
+  ask(request: { action: { id: string; label: string }; question?: string }): void;
+  /** Show the agent's reply to the last ask: { replacement } for a diff to accept, { answer } or { error } for text. */
+  propose(reply: string | { replacement?: string; answer?: string; error?: string }): boolean;
+  /** Close the bar or the proposal. The content and its selection are left alone. */
+  dismiss(refocus?: boolean): void;
+}
 
 const spec = {
   tag: "vg-inline-ask",

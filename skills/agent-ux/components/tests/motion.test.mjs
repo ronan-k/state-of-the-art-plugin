@@ -275,7 +275,7 @@ test('formatNumber: values that are not numbers, bad options', () => {
   assert.equal(formatNumber(null), '—');
   assert.equal(formatNumber(''), '—');
   assert.equal(formatNumber('12', { locale: 'en-US' }), '12');
-  assert.equal(formatNumber(5, { format: 'currency', currency: 'not-a-code', locale: 'en-US' }), '5'); // falls back, does not throw
+  assert.equal(formatNumber(5, { format: 'currency', currency: 'not-a-code', locale: 'en-US' }).replace(/\s/g, ' '), '5.00 not-a-code'); // falls back, does not throw
   assert.deepEqual(numberFormatOptions({ format: 'decimal', minDigits: 3, digits: 1 }), { maximumFractionDigits: 3, minimumFractionDigits: 3 });
   assert.deepEqual(numberFormatOptions({ format: 'percent', digits: '' }), { style: 'percent' });
 });

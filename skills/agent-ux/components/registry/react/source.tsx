@@ -14,7 +14,10 @@ export interface VgSourceOwn {
   /** Event `vg-source-open`. Cancelable: preventDefault() refuses it. Prevent it to route the link yourself. */
   onOpen?: VgEventHandler<{ source: VgSource }>;
 }
-export type VgSourceProps = VgHostProps<VgSourceOwn>;
+export type VgSourceProps = VgHostProps<VgSourceOwn, VgSourceElement>;
+
+/** The `<vg-source>` element, for a ref: `useRef<VgSourceElement>(null)`. It has no methods of its own. */
+export type VgSourceElement = HTMLElement;
 
 const spec = {
   tag: "vg-source",

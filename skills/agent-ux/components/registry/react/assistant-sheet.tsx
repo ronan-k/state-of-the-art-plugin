@@ -25,7 +25,13 @@ export interface VgAssistantSheetOwn {
   /** Event `vg-mic`. Cancelable. Start or stop your speech recognition here. */
   onMic?: VgEventHandler<{ listening: boolean }>;
 }
-export type VgAssistantSheetProps = VgHostProps<VgAssistantSheetOwn>;
+export type VgAssistantSheetProps = VgHostProps<VgAssistantSheetOwn, VgAssistantSheetElement>;
+
+/** The `<vg-assistant-sheet>` element, for a ref: `useRef<VgAssistantSheetElement>(null)`. Its methods exist once the element is defined. */
+export interface VgAssistantSheetElement extends HTMLElement {
+  /** Add a message (as the customer or the assistant). */
+  say(role: "user" | "agent", text: string): void;
+}
 
 const spec = {
   tag: "vg-assistant-sheet",
