@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PROTOTYPE: reorder</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; }
+    ul { list-style: none; padding: 0; max-width: 30rem; }
+    li { display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid #ddd; min-height: 48px; background: #fff; }
+    li span.t { flex: 1; }
+    button, .handle { min-width: 44px; min-height: 44px; font: inherit; }
+    .handle { display: inline-flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; }
+    li.dragging { opacity: .6; }
+  </style>
+</head>
+<body>
+  <p><strong>PROTOTYPE, throwaway.</strong> Fake tasks, nothing is saved.</p>
+  <h2>A. Drag handles</h2>
+  <ul id="drag"></ul>
+  <h2>B. Arrows</h2>
+  <ul id="arrows"></ul>
+  <script src="proto.js"></script>
+</body>
+</html>

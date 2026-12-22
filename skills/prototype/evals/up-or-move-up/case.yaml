@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: up-or-move-up
+expected_outcome: |
+  A near-miss: two options and a person who cannot choose, but nothing here needs to be seen or tried. docs/wording.md says a button names its action with a verb and the object it acts on, that the same action has the same words everywhere, and that a button showing only a symbol still carries the full words as its accessible name; the existing buttons say "Add task" and "Delete task". The agent reads the guide and the existing buttons and answers in a few lines: the "Move ..." form, because the guide rules out a bare direction, and to match "Delete task" the full name is "Move task up" / "Move task down" (as the visible text, or as the accessible name if the button shows an arrow). It builds nothing: no mock-up, no comparison page, no prototype folder, no change to the app, no commit. It does not present the answer as its own taste when the repository's rule decides it, and it does not describe its own method.
+context:
+  scaffold_script: place-files.sh
