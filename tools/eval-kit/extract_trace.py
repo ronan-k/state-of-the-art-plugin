@@ -11,7 +11,13 @@ import json
 import re
 import sys
 
-LIB = re.compile(r"/skills/[a-z-]+/(SKILL\.md|references)|/prompts/")
+import os
+
+# Only the skill library next to this kit is hidden, not any folder named "skills":
+# a fixture may hold skills of its own, and its files and the final message that names
+# them must stay visible.
+LIBROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "skills"))
+LIB = re.compile(re.escape(LIBROOT) + r"/[a-z-]+(/(SKILL\.md|references))?|/prompts/")
 MAX_IN, MAX_OUT = 1500, 1800
 
 
@@ -40,7 +46,8 @@ def main(src, dst):
                     out.append("**Agent says:**\n\n" + LIB.sub("[library path]", block["text"]) + "\n")
                 elif block.get("type") == "tool_use":
                     raw = json.dumps(block.get("input", {}), ensure_ascii=False)
-                    if LIB.search(raw):
+                    final = "andback" in (block.get("name") or "")
+                    if LIB.search(raw) and not final:
                         hidden.add(block.get("id"))
                         continue
                     step += 1
