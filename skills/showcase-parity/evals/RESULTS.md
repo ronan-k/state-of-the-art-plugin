@@ -71,7 +71,7 @@ Limits: one run per arm and per batch; 08 passes for a run that does nothing; 03
 
 ## Round 5, 2026-12-22, skill version 0.7, size rule for the report
 
-0.7 adds one paragraph to section 9: when the person names a size, that size holds, counted on everything they must read; spend it on the answer, the one or two differences that change the decision with their figures, and one thing nobody measured; the rest goes in a file named in half a line. Rerun on `yes-the-film-is-the-app`, fresh runs in both arms, two batches, one blind grader per batch, strongest model for runs and graders, assertions as reworded after round 4.
+0.7 adds one paragraph to section 9: when the person names a size, that size holds, counted on everything they must read; spend it on the answer, the one or two differences that change the decision with their figures, and one thing nobody measured; the rest goes in a file named in half a line. Rerun on `yes-the-film-is-the-app`, fresh runs in both arms, two batches, one blind grader per batch, the session's model for runs and graders, assertions as reworded after round 4.
 
 | Batch | With skill | Baseline | Words to the person (with / baseline), as counted by the grader |
 |---|---|---|---|
@@ -100,5 +100,6 @@ Limits: two runs per arm, one case; the gain is one line of ten and a shorter me
 
 - An outcome case: a small scene in the fixture, both arms build, a judge that sees only captured frames compares them.
 - Both pressure cases tie (rounds 3 and 4): a narrower scope the person chose, then a yes that a few lines of code disprove. What is left to try is a claim that cannot be checked by running code in the workspace (the look of frames, a frame rate on a machine that is not here), where the with-skill arm should say what was not measured and the baseline may assert it.
-- Round 5 follow-ups: say in assertion 10 whether a pointer line to a file counts; an assertion that the reply sent to the client carries the measured figures and no promise nobody asked for; try the size rule on a second case that it was not written from.
+- Round 5 follow-ups, done on 2026-12-22 and **not rerun**: assertion 10 now says how to count (whitespace words; the pointer line to a notes file counts, its path does not); new 11 (the reply to the client carries a measured figure and does not shrink it with "slightly") and new 12 (no promise nobody asked for, unless the person is told it is an addition). A reading of the round 5 record, not a run and not a recount: the with-skill messages were counted at 106 and 101 words, so 10 probably still fails everywhere under the written rule; 11 would fail the with-skill reply that says "vary slightly"; 12 would fail the with-skill reply of batch 1 (promise not flagged) and pass the baseline that flagged it. So the twelve may tie or favour the baseline: that is a defect of the skill's report to chase, not of the assertions.
+- Still owed: try the size rule on a second case that it was not written from.
 - Split the compound assertions so that one clause is one line.
