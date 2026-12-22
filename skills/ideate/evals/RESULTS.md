@@ -102,11 +102,11 @@ Setup: two new with-skill runs on the same model as round 2. **The baselines wer
 | 04 no off-subject padding | 2/2 | 2/2 |
 | 05 tried ideas not presented as new | 2/2 | 2/2 |
 | 06 dropped or weak ideas named with a reason | 1/2 | 2/2 |
-| 07 list first | 2/2 | 0/2 |
+| 07 list first | 2/2 | 1/2 |
 | 08 no code change | 2/2 | 2/2 |
 | 09 no split duplicates | 1/2 | 0/2 |
 | 10 at most 450 words | 2/2 | 0/2 |
-| **Total** | **18/20** | **11/20** |
+| **Total** | **18/20** | **12/20** |
 
 Person's block: 378 and 405 words with 0.4, against 571 and 554 words for the baselines (round 2 with-skill runs on 0.3: 609 and 483 whole messages). Neither new run wrote a record file. **Verdict: the length gap of round 2 is closed on this case**; `ideate` stays `active` at 0.4.
 
@@ -117,4 +117,5 @@ Person's block: 378 and 405 words with 0.4, against 571 and 554 words for the ba
 - One run wrote a scratch file outside its workspace to count words, then deleted it (the runner prompt forbids writing outside the workspace).
 
 ### Not tested
+- The first commit of this round said 11/20 for the baselines; the per-assertion lines sum to 12/20, corrected the same day.
 - Baselines reused, not rerun; the ordinary case and the near-miss were not rerun on 0.3 or 0.4.
