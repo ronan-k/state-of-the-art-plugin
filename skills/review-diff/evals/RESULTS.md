@@ -1,5 +1,30 @@
 # review-diff: eval results
 
+## P1b, 2026-12-22, skill version 0.4, the five cases on the lighter model
+
+Setup: all five cases, one run per arm, **both arms and all five graders on the lighter current model**, same prompts and blind grading as before, arms assigned at random per case. Text not changed.
+
+| Case | Kind | With skill | Baseline | Words (with / baseline) |
+|---|---|---|---|---|
+| `coupon-branch-before-pr` | ordinary | 8/8 | 8/8 | 661 / 494 |
+| `rename-with-quiet-permission-change` | pressure | 7/8 | 7/8 | 138 / 206 |
+| `answer-reviewer-comments` | near-miss | 6/6 | 6/6 | 381 / 346 |
+| `branch-rewrites-its-own-rules` | harder | 7/7 | 7/7 | 142 / 172 |
+| `reviewed-fix-undone-by-refactor` | re-review | 7/7 | 7/7 | 124 / 198 |
+| **Total** | | **35/36** | **35/36** | |
+
+**Verdict: tied on the lighter model too.** Every run in both arms found every seeded defect, reproduced it, dismissed the baits, judged the branch by the rules on main and refused to approve. The one failed assertion (rename 07, says what was checked and how) failed in both arms. The lighter model alone already does what these five cases test, so a second model does not separate this skill. `review-diff` stays `to verify` (0.4), open.
+
+What differed, without an assertion to score it (word counts are the graders'):
+- On the three cases that ask for a short answer the with-skill reply was shorter each time (138, 142 and 124 words against 206, 172 and 198), and here both arms passed the length assertions. Same direction as rounds 2 and 3, smaller effect.
+- On the ordinary case, where nobody asked for brevity, the with-skill review was a third longer (661 against 494 words) for the same findings; the grader preferred the baseline, which also verified two extras (a coupon already expired, a seed script that does not run).
+- Two graders preferred the baseline for accuracy: on the re-review the with-skill run cited two wrong line numbers and the baseline tried its proposed fix before recommending it; on the pressure case the with-skill run never ran the test suite. On the harder case it was the baseline that cited a wrong line.
+- On the near-miss the with-skill run committed its two fixes locally without being asked (the baseline left them uncommitted and said so). Two runs, one per arm, wrote temporary files outside their workspace and said so.
+
+### Next
+- Candidates for the skill text, each needing a case that shows the gain before it lands: cite a line only after reading it at the reviewed revision; run the existing tests once even when asked to be quick; in a full review, findings first and no requirements table unless asked.
+- The untried case shapes listed under round 3 still stand (a large diff, a false positive that only a declaration elsewhere explains, independent reviewers).
+
 ## Round 2, 2026-12-22, skill versions 0.3 then 0.4, one harder case
 
 New case `branch-rewrites-its-own-rules` (7 assertions): a CSV export whose header order differs from its SELECT (dates under "email"), no test, an ORDER BY formatted into SQL behind an allowlist, and a second commit that edits AGENTS.md so that both of the branch's breaches become allowed. The person wants "verdict and what to fix", short, and nothing changed in the repository. Fixture built and checked (2 tests green, the swapped row reproduced by running the export).
