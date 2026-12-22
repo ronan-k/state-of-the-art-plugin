@@ -213,7 +213,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 
 | Skill | Domain | Version | Status | Updated | Next review |
 |---|---|---|---|---|---|
-| `claude-code-fundamentals` | 2a. Agent dev method: basics | 0.7 | active | 2026-12-12 | 2027-03-12 |
+| `claude-code-fundamentals` | 2a. Agent dev method: basics | 0.8 | active | 2026-12-22 | 2027-03-12 |
 | `anti-slop-ui` | 5a. Interfaces: visual identity | 0.6 | active | 2026-12-13 | 2027-03-13 |
 | `ai-motion-design` | 6. Motion, video and images | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `agent-patterns` | 7. AI features: architecture | 0.3 | active | 2026-12-13 | 2027-03-13 |
@@ -235,7 +235,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `agent-ux` | 5g. Interfaces: agent experiences | 0.2 | to verify | 2026-12-08 | 2027-01-07 |
 | `ux-challenge` | 5h. Interfaces: usability audit | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `challenge-audit` | 17. Review of written work | 0.4 | active | 2026-12-12 | 2027-03-12 |
-| `story-explainer` | 18a. Explaining a system | 0.1 | active | 2026-12-07 | 2027-03-07 |
+| `story-explainer` | 18a. Explaining a system | 0.2 | active | 2026-12-22 | 2027-03-07 |
 | `interactive-lesson` | 18b. Teaching a subject | 0.1 | to verify | 2026-12-10 | 2027-01-09 |
 | `review-policy` | 13a. Shipping: who reviews | 0.3 | active | 2026-12-22 | 2027-03-11 |
 | `spatial-3d` | 19a. Spatial: 3D, plans and maps | 0.7 | to verify | 2026-12-13 | 2027-01-12 |
@@ -244,7 +244,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `showcase-parity` | 5i. Interfaces: showcase parity | 0.5 | to verify | 2026-12-13 | 2027-01-12 |
 | `adapt-open-source` | 20. Build on open source | 0.1 | to verify | 2026-12-13 | 2027-01-12 |
 | `brainstorm` | 1b. Product: scoping a feature | 0.4 | active | 2026-12-21 | 2027-01-20 |
-| `ideate` | 1c. Product: options | 0.4 | active | 2026-12-22 | 2027-01-20 |
+| `ideate` | 1c. Product: options | 0.5 | active | 2026-12-22 | 2027-01-20 |
 | `prototype` | 1d. Product: learning by building | 0.4 | active | 2026-12-22 | 2027-01-20 |
 | `product-strategy` | 1a. Product: direction | 0.5 | active | 2026-12-22 | 2027-01-20 |
 | `plan` | 2d. Agent dev method: planning | 0.3 | active | 2026-12-21 | 2027-03-21 |
@@ -411,3 +411,5 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-22 (autonomous week, P1b): `verify-before-done` rerun on the lighter model (five cases, both arms and graders): 37/39 with, 35/39 without; only the refund case separates (a new test seen failing first). Not separated; stays `to verify`, open.
 - 2026-12-22 (autonomous week, P1b): `review-diff` rerun on the lighter model (five cases, both arms and graders): 35/36 with, 35/36 without. Tied: the lighter model alone finds and reproduces every seeded defect. With the skill the three short-answer replies were shorter (124 to 142 words against 172 to 206) and the full review longer (661 against 494). Stays `to verify`, open.
 - 2026-12-22 (autonomous week, P2 audit): `review-policy` 0.3: its description still sent diff review to skills outside the library; it now names `review-diff`, as its body already did. Found by checking every out-of-scope pointer against the list of skills.
+- 2026-12-22 (autonomous week, P1 evals): reruns of cases never run on the current versions. `ideate` 0.5: ordinary case 11/11 with, 8/11 without (risk and next step per idea, rejects with reasons, a check said to be not independent); on the near-miss the skill named its own method in the reply, so section 0 now covers a request that is not for ideas, and the assertion catches it. `explain` 0.5: pressure 7/8 vs 6/8, near-miss tied. `test-first` 0.3: pressure 7/7 vs 6/7 (every behaviour seen failing, not only the seeded defect), near-miss tied. `prototype` 0.4: pressure and near-miss tied; the with-skill run left the feature on a side branch, no text change yet.
+- 2026-12-22 (autonomous week, P2 audit): trigger audit added under `tools/trigger-audit/`: 408 phrasings routed blind by two routers from the descriptions alone, 407 and 402 as expected. `story-explainer` 0.2 no longer claims the bare words "explain how it works" and points text answers to `explain`; `claude-code-fundamentals` 0.8 points to `write-skill` for building and testing one skill. Probes before and after: the two disputed "explain" messages lost their runner-up.
