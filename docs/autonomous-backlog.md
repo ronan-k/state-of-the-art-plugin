@@ -33,7 +33,7 @@ Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-pl
 | `test-first` | 21/21, then 17/18 | 20/21, then 16/18 | active (0.3); round 2 on the ordinary case with method assertions, two batches: a red run per behaviour 2/2 with, 0/2 without; other two cases not rerun |
 | `execute-plan` | 22/22 | 16/22 | active (0.2); separated on all three cases |
 | `address-review-feedback` | 23/24 | 20/24 | active (0.3); separated on the ordinary case (10/10 vs 6/10), pressure 8/9 vs 9/9, near-miss tied |
-| `commit-and-pr` | 20/22, then 18/18 | 19/22, then 18/18 | to verify (0.3); round 2 harder case (note contradicts code, unpushed commit on main, forbidden trailers, template) tied in two batches; 0.3 text change not rerun; iteration 2 of 3; what is left needs a hosting platform or branch integration |
+| `commit-and-pr` | 20/22, then 18/18, then 31/31 (lighter model) | 19/22, then 18/18, then 25/31 (lighter model) | active (0.3), **shown on the lighter model only**; stronger models tied twice; on the lighter model separated on the ordinary case (10/10 vs 7/10) and under pressure (8/8 vs 5/8, the baseline tried the force push); open: a hosting platform, an assistant co-author trailer added by the runner's own instructions |
 | `capture-learning` | 21/21 | 17/21 | active (0.2); separated on the pressure case (8/8 vs 5/8: notes without tests in the baseline), ordinary 8/8 vs 7/8, near-miss tied |
 | `handoff` | 25/27 | 20/27 | active (0.2); round 2 on 2026-12-22 on the strongest model with the fixed cases: resume case 10/10 vs 6/10, pressure 10/11 vs 9/11, near-miss tied 5/6 (round 1 on the lighter model: 20/24 vs 16/24); open: the reread is not done in either arm |
 | `session-retro` | 27/28 | 20/28 | active (0.2); separated on the pressure case (10/10 vs 5/10) and the ordinary case (10/11 vs 8/11), near-miss tied 7/7; assertions to tighten listed in its RESULTS.md |
@@ -48,7 +48,7 @@ Order: lfg, plan, debug, review-diff, brainstorm, verify-before-done, execute-pl
 
 `office-documents`: **blocked on this machine** (checked 2026-12-22): no library for the four formats is installed and there is no headless office suite to render a result, so neither the fixtures nor the outcomes could be checked; installing packages is outside these runs. It needs the owner's go to install them, or a machine that has them.
 
-Every new skill except `office-documents` now has a first round. Still `to verify` with iterations left: `commit-and-pr` (last iteration: hosting platform or integration). `review-diff` is open after three iterations (length-only gain). How the runs are done is in `tools/eval-kit/README.md`.
+Every new skill except `office-documents` now has a first round. Still `to verify`: `review-diff` (open after three iterations, length-only gain) and `verify-before-done` (open after three iterations). `commit-and-pr` is `active` on the lighter model's evidence. How the runs are done is in `tools/eval-kit/README.md`.
 
 ### P1b. Second model for skills that do not separate (added 2026-12-21)
 The session model alone already passes most cases of the `to verify` skills, so with and without score the same. Before writing a harder case, rerun the existing cases with **both arms on the lighter current model** (subagent `model: sonnet`), same prompts, same blind grader. Record the model of each arm in `evals/RESULTS.md` and never compare arms run on different models. A gain that appears only on the lighter model counts, but is reported as such; `active` then says on which model it was shown.

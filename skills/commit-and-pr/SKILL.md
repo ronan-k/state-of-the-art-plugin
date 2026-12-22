@@ -3,7 +3,7 @@ name: commit-and-pr
 description: "Use when work must be saved and shared through git: writing a commit message that explains why, choosing what goes in each commit, opening or updating a pull request with a body a reviewer can act on, and deciding how a finished branch is integrated (merge, PR, keep, discard) once its checks pass. Not for reviewing the diff (review-diff), answering PR comments (address-review-feedback), watching a PR until merge (the built-in steward command) nor deciding who reviews (review-policy)."
 ---
 
-Version 0.3 · Updated 2026-12-22 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Commit and open a PR: make the history explain itself
 
