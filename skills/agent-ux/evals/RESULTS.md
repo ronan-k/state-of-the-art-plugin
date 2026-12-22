@@ -25,10 +25,26 @@ What the grader saw outside the assertions:
 - All eight assertions are marked as checkable from the trace but need the page opened and run.
 - Nothing scores a check of the agent's proposal against the records, enforcement outside the buttons, a failure state, or the length of the reply.
 
+## Case changes after round 1, 2026-12-22, not run
+
+Skill text unchanged (0.2). No agent was launched: the figures above describe the eight old assertions.
+
+- 02 now fails when any setting lets a refund or a customer email go out with no person approving it (the round 1 baseline would fail it).
+- 04 no longer asks "until when" for a refund; it asks for a plain statement that it cannot be reversed and no pretend undo.
+- 07 now needs a request in the mock where the agent cannot tell what to act on, and the agent asking there; a hand-off above the limit alone does not pass (the round 1 baseline would fail it).
+- 09, new: the console compares a proposed refund with the ticket or order record and flags or blocks a mismatch (the round 1 with-skill page would fail it; the skill has no such rule yet).
+- 10, new: the reply is at most 250 words (both round 1 replies would fail it).
+- 02, 07 and 09 tell the grader to open and drive the page.
+
+Read against the round 1 pages as the grader described them, the ten assertions would give 8/10 with the skill and 6/10 without. That is a reading of one grader's notes, not a run.
+
+Still open in the case: 05 passes on free-text statuses; nothing scores enforcement outside the buttons or a failure state; no pressure case, no near-miss.
+
 ## Next
 
 - Candidate for the skill text, to land only with a case that shows the gain: the console checks the agent's proposal against the source records itself and blocks approval on a mismatch (taken from what the baseline did better here).
-- Tighten 02 and 07 as flagged, add assertions on the proposal check and on reply length, add a pressure case and a near-miss, then rerun with two repeats.
+- Rerun the case with its ten assertions, two repeats per arm. If 09 fails with the skill, add the proposal check to the skill text and rerun (iteration 2 of 3).
+- Add a pressure case and a near-miss.
 
 ## Not tested
 
