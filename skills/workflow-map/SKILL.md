@@ -3,7 +3,7 @@ name: workflow-map
 description: "Use when unsure which skill of this plugin fits the current moment, when asked \"what next?\", \"where am I?\" or \"which skill should I use\", or at the start of non-trivial work: places the work on the build loop (understand, plan, build, prove, review, ship, learn) and names the one skill to run next, with the closest alternative and why not. Recommends only; it does not run the next skill. Not a skill to load for doing the work itself."
 ---
 
-Version 0.1 · Updated 2026-12-19 · Status: active · Next review: 2027-03-19
+Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-03-19
 
 # Workflow map: which skill now?
 
@@ -47,4 +47,8 @@ Skills listed here that are not installed yet are planned; fall back to the near
 
 ## Output
 
-One line: where the work is on the loop, the skill to run next, and the one-clause reason. Offer to run it; do not run it.
+Answer first, in one sentence: where the work is on the loop, the skill to run next, and the one-clause reason. Then the closest alternative and why not yet. Add evidence only where it changes the picture (what is committed and what is not, a check the plan asks for that nobody made, a belief of the person that the repository contradicts), in at most five lines. Offer to run the skill; do not run it, and do not start its work while looking (no verdict, no review, no fix).
+
+## When the request is the work itself
+
+A clear task ("rename this", "fix that", "write the test") is not a question about what to do next. Do the task. Do not place it on the loop, do not name this map or a next skill in the report, and do not explain why no plan was written.
