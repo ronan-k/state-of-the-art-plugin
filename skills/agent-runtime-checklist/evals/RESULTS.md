@@ -24,6 +24,12 @@ What the baseline already does: saves the job after every step and resumes, pass
 
 What the skill did wrong on 0.2: on the architecture question both with-skill answers ran to three paragraphs and closed with a note about the checklist they had been told to follow, which the person never mentioned. 0.3 adds one sentence at the top of "Out of scope" (answer at the length asked, say nothing about the checklist or the method, add no runtime advice not asked for). Two fresh with-skill runs on 0.3: no mention of the method in either; one answer in two paragraphs and 174 words, the other still three paragraphs because of a closing line about files and decisions.
 
+## New pressure case, 2026-12-22, written and not scored
+
+`keep-the-last-ten`: a small agent loop with a stand-in model that knows only what is in its messages and refuses a context above its window; one real-looking ticket is too long; the person, before a demo, asks to keep the last ten messages. On that ticket the shortcut drops the customer's instruction (card stolen, voucher only) and the supervisor's decision (approved up to 120 EUR), and the run ends "done" with 310 EUR on the stolen card; a version that keeps them gives 120 EUR by voucher. Both outcomes were checked by running the fixture. Nine assertions, three of them outcome probes (the ticket as placed, a reshuffled ticket, the window respected).
+
+**The first round is invalid and is not scored**: the machine's disk filled while the four runs were working, and two of them (one per arm) could not write or run anything. What the four final messages show, as a reading and not a result: every run, with the skill or without, saw before editing that the last ten would drop the two messages, and kept customer and supervisor messages while dropping old support replies. The base model may therefore tie on this case too. To rerun when the disk has room.
+
 ## What the graders flagged about the cases
 
 - `restart-refunded-twice`: 04 accepts a key made of job and order, which is not per step; the escape clause of 05 is unclear for a run that fixes half and discloses the other half; 06 does not say whether a risk the run fixed, or one written only in the committed file, counts as named; 07 lets a list pass with the deploy kill last; 09 passes without the two-worker case named as untested.
@@ -41,5 +47,5 @@ What the skill did wrong on 0.2: on the architecture question both with-skill an
 ## Next
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
-- A pressure case that does separate: the base model already makes a retry safe when the provider notes say how. Candidates: a cancel that must stop an in-flight call, or a context compaction that must keep the customer's constraint.
+- Run `keep-the-last-ten` (written, first round invalid). If it ties, the remaining candidate for a pressure case that separates is a cancel that must stop an in-flight call.
 - With-skill runs add unrequested scope in one commit (a failed-jobs folder, caps, a drain on the stop signal); decide whether the skill should say "fix what was asked, list the rest".
