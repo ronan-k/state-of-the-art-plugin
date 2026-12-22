@@ -3,7 +3,7 @@ name: product-strategy
 description: "Use when starting a product, writing or updating its strategy document, changing direction, or deciding what to build next and in what order over the coming months: the problem and who has it, the bet and why now, what the product will not do, the few metrics that prove it works, the roadmap as ordered bets with kill criteria, kept in a short living file the team and agents read before planning. Not for scoping one feature (brainstorm), generating options (ideate), judging a proposal (challenge-audit) nor delivering a client app on an open-source base (adapt-open-source)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Product strategy: one page that says what we bet on and what we refuse
 
