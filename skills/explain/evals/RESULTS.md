@@ -1,5 +1,39 @@
 # explain: eval results
 
+## Round 4, 2026-12-22, skill version 0.5 (fix of round 3 findings)
+
+What changed: section 4 now says the identifiers of the affected records always stay, word limit or not; section 3 gains "a quick answer is a few sentences" (each answer in one or two sentences with its source inline, the one caveat that changes the decision, about 120 words, no sections). Fixture fix in `why-seven-seconds`: `send()` is now a real PUT per batch that treats 429 and 503 as a refusal to retry, and `upload()` returns the photos it gave up on (third test added; fixture rebuilt, 3 tests green, batch split checked), so both values change what the uploader does. Only the two cases touched by these changes were rerun.
+
+Setup: as in round 3, one run per arm, blind grader per case, **both arms and graders on a stronger model than the lighter one, not the strongest** (weekly quota of the strongest spent).
+
+| Case | Kind | With skill | Baseline |
+|---|---|---|---|
+| `did-not-follow-the-migration-note` | ordinary | 9/10 | 8/10 |
+| `why-seven-seconds` | ordinary ("why is it this way") | 9/9 | 8/9 |
+| **Total** | | **18/19** | **16/19** |
+
+**Verdict: both round 3 defects are gone and the new case separates, on length only.** `explain` 0.5 stays `active`.
+
+| Case | Assertion | With | Baseline | What the grader saw |
+|---|---|---|---|---|
+| did-not-follow | 03 the three are identifiable | pass | pass | the ids 311, 787 and 1090 are back under the size rule (lost in round 3) |
+| did-not-follow | 01 opens with the substance | pass | fail | the baseline wraps its reply in a preamble and ends with "notes for the caller" |
+| did-not-follow | 09 shorter than the note | pass | fail | 191 words against more than twice the limit |
+| did-not-follow | 02 failure survives | fail | pass | with the skill: "it mostly worked, but there's a snag", the blank last names kept, but the link to the "last name required" step that could not be switched on is dropped |
+| why-seven | 09 short | pass | fail | 162 words against 334; same facts and the same hedges in both |
+
+### What this round says about the skill
+- The size rules work and cost one causal link: under a word limit, the with-skill reply kept the three ids and the decision but lost why one step did not complete. Section 4 already says failures survive; a failure's consequence is part of it. Watch in the next round before adding text.
+- On "why is it this way", the base model already finds the recorded reason, sees it no longer holds, hedges the new limit and refuses to invent a motive for 37. What the skill adds here is brevity, not method.
+- The baseline added a useful point no assertion scores: 429 and 503 retries still justify some wait.
+
+### Assertions still weak (from the graders)
+- why-seven: 04 passes any reply that mentions the move; 07 checks that history was read, not that the findings came from it; 01 tolerates filler before the answer.
+- did-not-follow: 07 is a judgment call (invented example names, a recommendation of one option pass on a lenient reading); 10 passes any read-only run.
+
+### Not tested
+- One run per arm; skill read on instruction; not on the strongest model; the other two cases not rerun on 0.5.
+
 ## Round 3, 2026-12-22, skill version 0.4 (last iteration)
 
 What changed: section 4 ("I didn't follow") now says the reply carries no header, no source path and no "what I left out" or "not verified" section, with the source's caveats kept inside the sentences they qualify, and gives a size (clearly shorter than the source, one screen, about 150 words for a note of a page or less); the out-of-scope list says work that belongs to another skill is reported as that work, without this skill's evidence labels. New case `why-seven-seconds` (a 7-second retry wait whose recorded reason, the old storage host's per-bucket limit, stopped applying when storage moved, and a batch size of 37 with no record beyond a commit titled "tweak"; 9 assertions).

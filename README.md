@@ -262,7 +262,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `address-review-feedback` | 13c. Shipping: answering review | 0.3 | active | 2026-12-21 | 2027-01-20 |
 | `commit-and-pr` | 13d. Shipping: commits and PRs | 0.2 | to verify | 2026-12-21 | 2027-01-20 |
 | `write-skill` | 14. Skills and MCP | 0.2 | active | 2026-12-22 | 2027-01-20 |
-| `explain` | 18c. Explaining code and history | 0.4 | active | 2026-12-22 | 2027-01-20 |
+| `explain` | 18c. Explaining code and history | 0.5 | active | 2026-12-22 | 2027-01-20 |
 | `plain-writing` | 21. Writing | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `office-documents` | 22. Office documents | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
 
@@ -398,3 +398,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-22 (autonomous week, P1 evals): `product-strategy` 0.5: a request for a small edit is not an update (make it, report it in two lines, no offer of a review). Near-miss rerun: 7/7 with, 5/7 without; the review offer seen in round 3 is gone.
 - 2026-12-22 (autonomous week, P1 evals): `explain` moves to `active` at 0.4 (last iteration). "I didn't follow" replies carry no header, source path or left-out section and have a size (shorter than the source, one screen); work belonging to another skill is reported without this skill's evidence labels. New case on a recorded reason that no longer holds. Round 3 with both arms and graders on a stronger model than the lighter one: 30/34 with, 26/34 without; separated only on the "I didn't follow" case (9/10 vs 6/10, 205 against 477 words); the new case ties 7/7 on what matters. Open: the size rule dropped the three customer ids; a fixture slip in the new case (the sender is a placeholder).
 - 2026-12-22 (autonomous week, P1 evals): `verify-before-done` third and last iteration, logged as open, still `to verify` at 0.3. New case: a check script whose failure sits on line 10 of 281 above a green tail and that exits 0. Two batches per arm on a stronger model than the lighter one: 14/16 with, 14/16 without; every run found the buried failure and refused to mark the release ready.
+- 2026-12-22 (autonomous week, P1 evals): `explain` 0.5: record ids of the affected records always stay in an "I didn't follow" reply, and a quick answer is a few sentences with sources inline (about 120 words). The `why-seven-seconds` fixture now has a real sender, so both values matter. Rerun of the two touched cases: 18/19 with, 16/19 without; the ids are back, the new case separates on length only.
