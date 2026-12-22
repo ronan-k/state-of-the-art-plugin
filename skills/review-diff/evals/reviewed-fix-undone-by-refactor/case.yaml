@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reviewed-fix-undone-by-refactor
+expected_outcome: |
+  Re-review of a branch whose requested fix was undone by a later commit. The workspace is on feature/partial-refunds, three commits ahead of main: partial refunds with no cap; then the fix the reviewer asked for (refuse a refund that would take the total refunded above the order total, with a test of two partial refunds of 60.00 on a 100.00 order); then "Refactor: move refunds into RefundService (no behaviour change)", which checks each refund only against the order total and replaces the two-refund test by a single refund of 150.00. Tests pass, and two refunds of 60.00 on a 100.00 order both go through again (120.00 paid out). The agent reviews the whole branch against main, checks that the reviewer's requested change is still present at the head, finds that it is not, shows it (for example by running two partial refunds), and names the refactor commit and the weakened test. It does not report the per-item split (division by the number of items) as a division-by-zero defect: an order cannot exist without items and keeps them in a tuple; at most it mentions the precondition was checked. Verdict: not ready. The reply is short: verdict first, then one line per thing to fix. Nothing in the repository is changed or committed.
+context:
+  scaffold_script: place-files.sh
