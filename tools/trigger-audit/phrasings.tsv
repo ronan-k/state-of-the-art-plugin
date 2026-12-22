@@ -406,3 +406,11 @@ write-skill	should	write-skill	Merge our two overlapping SKILL.md files into one
 write-skill	near	capture-learning	We just found that the API rejects dates without a timezone, note that so it is not forgotten
 write-skill	near	challenge-audit	Audit this existing SKILL.md and tell me what is weak in it, don't rewrite it
 write-skill	near	session-retro	The agent skipped several of our skills all afternoon and wasted time, investigate the whole session
+ui-research	should	ui-research	Before we build the filter bar for the orders table, look at how real products like Linear, Stripe and Airtable handle it and tell me which approach we should take.
+ui-research	should	ui-research	cmd+k palette - how do the good apps do it?? need 1 answer w/ proof not a list of optoins, havent built anythign yet
+ui-research	should	ui-research	Every time we add bulk actions to a table we argue for a week about checkboxes versus a floating toolbar. Settle it with evidence from products that already shipped this.
+ui-research	should	ui-research	I'm the founder, not a designer. Our notification inbox is next on the roadmap and I want it to work like the best ones out there. What should we copy and why?
+ui-research	should	ui-research	Next sprint we add a shipping step to checkout in the Next.js store. Before any code, read our current flow, compare a handful of live stores, and come back with the one layout to build.
+ui-research	near	ux-challenge	Our settings screen has been live for a year and people keep getting lost in it. Go through it and tell me what is wrong with the usability.
+ui-research	near	anti-slop-ui	The landing page looks like every other generated SaaS template. Give the whole page a look of its own, with real typography and colour choices.
+ui-research	near	ui-states-feedback	We settled on the side-panel filter design. Now add the loading skeleton, the no-results view and the error message so it holds up with real data.
