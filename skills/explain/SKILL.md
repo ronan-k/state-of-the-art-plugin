@@ -3,7 +3,7 @@ name: explain
 description: "Use when someone asks why or how something is the way it is (why this code has this shape, how a flow works end to end, what happened over a week of commits, what a confusing message, file, log or passage means), or says they did not follow the last answer: build the explanation from evidence (code, history, docs, runs), pitch it at the reader's level, lead with the answer, and mark what is inferred versus shown. Not for an interactive animated walkthrough of a system for an audience (story-explainer), a lesson app (interactive-lesson), rewriting prose plainly (plain-writing) nor judging whether a design is good (challenge-audit)."
 ---
 
-Version 0.4 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
+Version 0.5 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Explain: answer the question, show the evidence, at their level
 
@@ -37,6 +37,7 @@ A good explanation answers the question actually asked, in words the reader alre
 - **Say what you do not know** and how it could be found out.
 - **Say what you left out.** When the evidence is larger than the answer, name the selection; a partial account must not read as the whole week or the whole flow.
 - **Check every claim against its source before sending**, including labels in diagrams and the answers to any exercise. Remove what is unsupported, or mark the doubt where the claim appears.
+- **A quick answer is a few sentences.** When the person asks for a quick answer or is about to decide something, give each answer in one or two sentences with its source named inline, then the one caveat that changes the decision; about 120 words, no sections, no closing list of sources.
 - Stop when the question is answered; offer depth rather than dumping it. Say nothing about your own method: which skill or procedure you followed, or handed over to, is of no use to the reader. When the answer goes to another workflow or document owner, return the content with its caveats attached to the passages they qualify, and leave placement and next steps to them.
 
 ## 4. When the request is "I didn't follow"
@@ -46,7 +47,7 @@ Here the source is a text, often your own last message, and the job is to make i
 - **Find the target**: nothing specified means your most recent message; a file or link means read it first; "the migration part" means only that part. If still unclear, one short question.
 - **Simpler and shorter, not the same thing again louder.** Open with what it says and why it matters to them, then what state things are in and what they must decide or do. No apology for the earlier wording, no preamble.
 - **Explain it, do not rewrite it.** Leave out what they do not need in order to understand or act; do not walk the source section by section.
-- **Keep what this reader will have to type or recognise**, and only that. For someone who will run it: exact file names, commands, values. For someone who will not (a manager, an office user), leave field names, switches and commands out and say what they stand for; keep the names, numbers and dates they will see or be asked about. Keep a technical term that matters and gloss it once in passing.
+- **Keep what this reader will have to type or recognise**, and only that. For someone who will run it: exact file names, commands, values. For someone who will not (a manager, an office user), leave field names, switches and commands out and say what they stand for; keep the names, numbers and dates they will see or be asked about. The identifiers of the affected records (customer numbers, order numbers, invoice ids) always stay, word limit or not: they are what the reader will be asked about and what they will look up. Keep a technical term that matters and gloss it once in passing.
 - **Never sound more positive or more certain than the source.** Failures, caveats, open questions and requests survive the simplification. Add no claim the source does not make; if the source is vague or contradicts itself, say that. If re-reading your own message shows it was wrong, say so and correct it.
 - Plain is not childish: no forced analogies, no cheerleading, no talking down.
 - **No apparatus, and a size.** This reply has no header, no source path, no "what I left out" or "not verified" section: the source's own caveats travel inside the sentences they qualify. Keep it clearly shorter than the source and within one screen (about 150 words for a note of a page or less).

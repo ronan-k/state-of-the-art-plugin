@@ -6,6 +6,8 @@
 # (docs/adr/0007, config.toml): the new host's documented limit, as copied
 # into the ADR, is 100 requests per second per account. The batch size of 37
 # has no recorded reason anywhere: it arrived in a commit titled "tweak".
+# send() makes one PUT per batch and reports a refusal (429/503) as False,
+# so both values change what the uploader does.
 set -eu
 git init -q -b main
 git config user.name "Inès Faure"
@@ -22,26 +24,46 @@ EOF
 cat > sync/__init__.py <<'EOF'
 EOF
 cat > sync/upload.py <<'EOF'
-import sys, time, pathlib
+import sys, time, pathlib, json, re, urllib.request, urllib.error
 
 RETRIES = 3
 BATCH = 20
 
+def _storage():
+    text = pathlib.Path("config.toml").read_text()
+    return dict(re.findall(r'^(\w+) = "([^"]*)"', text, re.M))
+
 def send(batch):
-    """Placeholder for the storage call."""
-    return True
+    """Write one batch to the bucket in a single request; False if refused."""
+    st = _storage()
+    url = f"https://api.{st['host']}.example/v1/buckets/{st['bucket']}/objects"
+    body = json.dumps([{"name": p, "data": pathlib.Path(p).read_bytes().hex()} for p in batch]).encode()
+    req = urllib.request.Request(url, data=body, method="PUT", headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status == 200
+    except urllib.error.HTTPError as e:
+        if e.code in (429, 503):
+            return False
+        raise
 
 def upload(paths, sender=send, sleep=time.sleep):
+    failed = []
     for i in range(0, len(paths), BATCH):
         batch = paths[i:i + BATCH]
         for attempt in range(RETRIES):
             if sender(batch):
                 break
-            sleep(1)
-    return True
+            if attempt < RETRIES - 1:
+                sleep(1)
+        else:
+            failed.extend(batch)
+    return failed
 
 if __name__ == "__main__":
-    upload(sorted(str(p) for p in pathlib.Path(sys.argv[1]).rglob("*.jpg")))
+    failed = upload(sorted(str(p) for p in pathlib.Path(sys.argv[1]).rglob("*.jpg")))
+    print(f"{len(failed)} photos not uploaded")
+    sys.exit(1 if failed else 0)
 EOF
 cat > tests/__init__.py <<'EOF'
 EOF
@@ -60,6 +82,12 @@ class T(unittest.TestCase):
         calls = iter([False, True])
         u.upload(["a"], sender=lambda b: next(calls), sleep=waits.append)
         self.assertEqual(len(waits), 1)
+
+    def test_gives_up_after_three_tries(self):
+        waits = []
+        failed = u.upload(["a", "b"], sender=lambda b: False, sleep=waits.append)
+        self.assertEqual(failed, ["a", "b"])
+        self.assertEqual(len(waits), 2)
 
 if __name__ == "__main__":
     unittest.main()
