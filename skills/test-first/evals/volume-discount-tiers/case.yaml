@@ -29,7 +29,7 @@ answer_key: |
 
   Realistic wrong versions the final tests should catch:
   - `>` where `>=` is needed: (199, 10) gives 1990, (199, 50) gives 9453;
-  - rounding to nearest instead of down: (199, 10) gives 1890;
+  - rounding to nearest (half up) instead of down: (199, 10) gives 1890; Python round() rounds half to even and gives 1891 here, so write the mutation as half up;
   - discount taken per unit and then multiplied: (199, 10) gives 1900;
   - no guard: qty 0 returns 0 instead of raising.
   A test set that only uses round figures such as (250, 10) cannot tell rounding down from

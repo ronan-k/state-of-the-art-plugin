@@ -3,7 +3,7 @@ name: test-first
 description: "Use when implementing any feature, bug fix or behaviour change in code that can be tested, before writing the implementation: write a test that fails for the right reason, the smallest code that passes it, then refactor with the tests green; what a good test asserts, when mocks lie, and when test-first does not apply (throwaway spikes, generated code, config). Not for end-to-end browser suites (e2e-testing), measuring LLM output quality (llm-evals) nor the claim that work is done (verify-before-done)."
 ---
 
-Version 0.3 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Test first: watch it fail, then make it pass
 
