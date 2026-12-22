@@ -3,7 +3,7 @@ name: interactive-lesson
 description: Use when an agent must turn a subject (electronics, networking, algorithms, a trade skill, how a machine works) into an interactive lesson app where the learner changes inputs and watches a model respond, with narration that follows the state, live equations and deliberate failure cases. Covers the lesson data format (inputs, actions, a solver, a state-driven explanation, live maths, a schematic), checking the solver against known values, a course structure, and translation that survives changing text. Use it for "teach X by letting people play with it", a learning app, or a simulator with lessons. Not for explaining a project's own architecture as a story people click through (story-explainer), the look of the scene (anti-slop-ui, spatial-3d) or its animation timing (ui-motion).
 ---
 
-Version 0.1 · Updated 2026-12-10 · Status: to verify · Next review: 2027-01-09
+Version 0.2 · Updated 2026-12-22 · Status: to verify · Next review: 2027-01-09
 
 # Interactive lesson: a model, not a script
 
@@ -65,6 +65,8 @@ Write the source text once, in templates with named or numbered placeholders for
 - This skill does not make the scene look good or run smoothly.
 
 ## Out of scope
+
+When the request is one of these, do that work at the size the person asked for and stop. Say nothing about this skill or how you chose your approach, and add nothing they did not ask for.
 
 - Explaining your own system's architecture as a chapter-by-chapter story: `story-explainer`.
 - Verifying 3D geometry or generating the scene from a contract: `spatial-3d`.
