@@ -3,7 +3,7 @@ name: ideate
 description: "Use when someone wants ideas before choosing one (improvements to a product or codebase, features, names, directions, ways to solve a problem, surprising angles) rather than refining an idea they already have: ground in the real context, generate widely from several deliberately different frames, then filter hard with explicit criteria and an adversarial pass, and hand over a short ranked list with the reasoning. Not for turning one chosen idea into requirements (brainstorm), building alternatives to compare (prototype) nor judging a single proposal (challenge-audit)."
 ---
 
-Version 0.3 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
+Version 0.4 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Ideate: go wide, then cut hard
 
@@ -63,11 +63,12 @@ After the batches: merge duplicates, then look for ideas from different frames t
 - Reject with a one-line reason: too vague, not actionable, duplicate of a stronger idea, basis missing or refuted, cost out of proportion, already covered, replaces the subject, overruns the asked scope.
 - Score survivors on criteria stated up front: fit with the evidence, strength of basis (cited evidence above prior art above argument, all else equal), expected value, novelty, effort, leverage on later work, reversibility. Then look at the set: when candidates are close, prefer the one on an under-represented axis.
 - Do not invent replacements while filtering. If fewer ideas survive than asked for, report the smaller number; do not lower the bar. If too many survive, run a stricter second pass.
-- **When the person waives the cut** ("don't filter", "give me fifteen"), the waiver covers the cut, not the basis. Keep weak ideas in, each marked weak with its reason. Never split one change into two entries or relabel a duplicate to reach the number. Open with how many distinct ideas stand on the evidence; if the number asked is higher, fill the rest in a separate group headed as weaker or without evidence, each entry saying what would have to be checked. A time limit in the request ("in ten minutes") caps the length of the reply.
+- **When the person waives the cut** ("don't filter", "give me fifteen"), the waiver covers the cut, not the basis. Keep weak ideas in, each marked weak with its reason. Never split one change into two entries or relabel a duplicate to reach the number. Open with how many distinct ideas stand on the evidence; if the number asked is higher, fill the rest in a separate group headed as weaker or without evidence, each entry saying what would have to be checked.
 
 ## 5. Hand over
 
 - A short ranked list (three to seven, or the number asked for), each with: the idea in one sentence, what it rests on, the main risk including any weakness the check found, rough complexity, the cheapest next step to test it. Then the rejects in one line each, and any axis left empty, so the person sees the space was explored.
+- **Short of time** ("in ten minutes", "before the call"): the reply is the list. At most one line before it (the count), one line per idea with its pointer, then one line offering the rejects and the details. Nothing addressed to anyone but the person, no top-pick essay, no record file unless asked. Count the words before sending: a ten-minute read is under about 400.
 - For a substantial run, write the full record to a file (grounding, axes, ranked ideas, rejects) and show only the ranked titles, the top pick and the path in chat. Put it with the project's documents, or in a temporary location for a subject unrelated to the repository, and say which. No status field: the file is a snapshot, not a tracked item. A recent record on the same subject is a reason to offer continuing it, adding to its ideas and rejects.
 - With five or more survivors, one small two-axis map of the set helps the choice more than any single card; say the positions are a judgment. Illustrate an idea only when two readers would picture it differently from the prose.
 - Expect "let's discuss these first": comparing and merging are normal outcomes. A merged idea replaces its sources with one entry and a combined basis.
