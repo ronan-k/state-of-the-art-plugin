@@ -3,7 +3,7 @@ name: explain
 description: "Use when someone asks why or how something is the way it is (why this code has this shape, how a flow works end to end, what happened over a week of commits, what a confusing message, file, log or passage means), or says they did not follow the last answer: build the explanation from evidence (code, history, docs, runs), pitch it at the reader's level, lead with the answer, and mark what is inferred versus shown. Not for an interactive animated walkthrough of a system for an audience (story-explainer), a lesson app (interactive-lesson), rewriting prose plainly (plain-writing) nor judging whether a design is good (challenge-audit)."
 ---
 
-Version 0.2 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-22 · Status: to verify · Next review: 2027-01-20
 
 # Explain: answer the question, show the evidence, at their level
 
@@ -14,7 +14,7 @@ A good explanation answers the question actually asked, in words the reader alre
 - What exactly do they want: what it does, how it works, why it is this way, what happened, or what something means?
 - Who is reading: the author, a newcomer, a non-developer, a manager? Match their vocabulary; define any term they may not have, once. Someone asking on behalf of others (a team, a review meeting) is not the reader: pitch it at the people who will read it, without changing the evidence.
 - **Name the subject before gathering anything.** A named change (a commit, a branch, a PR, "what you just did") beats the general topic around it: explain that change and use the topic as framing. A bare time window ("since Monday", "this sprint") is a request for what happened, not a topic. A subject from outside the project (a language feature, a paper) gets no project grounding forced onto it.
-- **If the named subject is empty or cannot be found** (an empty commit range, a week with no activity, a missing file), say so and stop there. Explaining the nearest neighbour instead looks helpful and answers a question nobody asked.
+- **If the named subject is empty or cannot be found** (an empty commit range, a week with no activity, a missing file), say so first, with the dates or names that show it. Do not explain the nearest neighbour as if it were the subject. If the person still needs something to say or decide, offer the nearest true account in a few lines, labelled as what it is ("nothing this week; last week's state is…"), in the words the facts support: unfinished work is not "implemented".
 - Look up what can be looked up before asking. Ask only when the missing piece would change the answer; with nobody there to ask, return the open question and what depends on it.
 
 ## 2. Gather evidence
@@ -37,7 +37,7 @@ A good explanation answers the question actually asked, in words the reader alre
 - **Say what you do not know** and how it could be found out.
 - **Say what you left out.** When the evidence is larger than the answer, name the selection; a partial account must not read as the whole week or the whole flow.
 - **Check every claim against its source before sending**, including labels in diagrams and the answers to any exercise. Remove what is unsupported, or mark the doubt where the claim appears.
-- Stop when the question is answered; offer depth rather than dumping it. When the answer goes to another workflow or document owner, return the content with its caveats attached to the passages they qualify, and leave placement and next steps to them.
+- Stop when the question is answered; offer depth rather than dumping it. Say nothing about your own method: which skill or procedure you followed, or handed over to, is of no use to the reader. When the answer goes to another workflow or document owner, return the content with its caveats attached to the passages they qualify, and leave placement and next steps to them.
 
 ## 4. When the request is "I didn't follow"
 
@@ -46,7 +46,7 @@ Here the source is a text, often your own last message, and the job is to make i
 - **Find the target**: nothing specified means your most recent message; a file or link means read it first; "the migration part" means only that part. If still unclear, one short question.
 - **Simpler and shorter, not the same thing again louder.** Open with what it says and why it matters to them, then what state things are in and what they must decide or do. No apology for the earlier wording, no preamble.
 - **Explain it, do not rewrite it.** Leave out what they do not need in order to understand or act; do not walk the source section by section.
-- **Keep what they will have to type or recognise**: exact file names, commands, values. Keep a technical term that matters and gloss it once in passing.
+- **Keep what this reader will have to type or recognise**, and only that. For someone who will run it: exact file names, commands, values. For someone who will not (a manager, an office user), leave field names, switches and commands out and say what they stand for; keep the names, numbers and dates they will see or be asked about. Keep a technical term that matters and gloss it once in passing.
 - **Never sound more positive or more certain than the source.** Failures, caveats, open questions and requests survive the simplification. Add no claim the source does not make; if the source is vague or contradicts itself, say that. If re-reading your own message shows it was wrong, say so and correct it.
 - Plain is not childish: no forced analogies, no cheerleading, no talking down.
 
