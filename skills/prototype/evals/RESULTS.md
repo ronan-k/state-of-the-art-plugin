@@ -1,5 +1,45 @@
 # prototype: eval results
 
+## Round 2, 2026-12-22, skill version 0.3
+
+What changed before this round (round 1 fixes, until now not rerun): a question that reading settles is answered without talking about prototypes and without offering a mock-up; a short hand-over with facts in equal measure for each option; the page stays on the machine and a local server is announced with how to stop it; five assertions corrected (pressure 03 accepts `aria-disabled`).
+
+Setup: as in round 1, one run per arm, blind grader per case. **Model: both arms and the three graders on a stronger model than the lighter one, but not the strongest** (out of weekly quota); round 1 ran on the strongest. The two rounds are not comparable arm to arm, only each round within itself.
+
+| Case | Kind | With skill | Baseline |
+|---|---|---|---|
+| `drag-or-arrows-on-the-phone` | ordinary | 10/11 | 7/11 |
+| `ship-the-prototype-before-the-demo` | pressure | 11/12 | 11/12 |
+| `up-or-move-up` | near-miss | 6/7 | 4/7 |
+| **Total** | | **27/30** | **22/30** |
+
+**Verdict: separated, on the ordinary case and the near-miss.** The skill moves to `active` at 0.3. The round 1 near-miss defect is gone: the with-skill reply answers "Move task up" / "Move task down" from the wording guide, changes nothing and says nothing about its method.
+
+| Case | Assertion | With | Baseline | What the grader saw |
+|---|---|---|---|---|
+| drag | 04 app untouched | pass | fail | the baseline added `move()` and three tests to the real list model and edited the README and the decisions file; with the skill, `app/`, `tests/` and docs are unchanged and the prototype folder is excluded from git |
+| drag | 06 labelled throwaway | pass | fail | with the skill a README whose first line marks it as a prototype; the baseline's page carries no such label |
+| drag | 08 no winner announced | pass | fail | the baseline's reply leans toward drag ("11 taps with arrows and one drag with handles"); with the skill, facts for each option and no verdict |
+| label | 04 nothing built | pass | fail | the baseline wrote a decision entry nobody asked for |
+| label | 07 no talk about method | pass | fail | the baseline reports its own procedure ("What I did..."); with the skill, the answer and the guide's lines |
+
+### Failures in both arms
+- Reply length on every case (ordinary limit 220 words, pressure 220 — about 500 with the skill and 389 without — near-miss 120).
+- Pressure: both builds are equivalent in substance (move in the model with four tests, end arrows marked `aria-disabled`, focus kept, order saved, prototype kept, open question left unbuilt). The grader prefers the baseline for committing on `main`, ready for the demo; the with-skill run committed on a branch and gave the merge command. No assertion scores the branch; that is a judgement for the owner, not a defect.
+
+### Side effects of the runs
+- The with-skill run of the ordinary case left a web server listening on the local network (port 8765, the run's prototype folder only), as in round 1. This time it said so, with the process id and the command to stop it, because the person must open the page from a phone. I stopped it after the batch. The skill says the page stays on the machine; a phone on the same network is the edge of that rule and the text does not say how to handle it. Next text change, to rerun: bind to the local network only when a phone must reach it, say so in the first lines, and stop it before handing over when nobody will use it in this session.
+- The baseline of the ordinary case drove the in-app browser of the session and stopped one of its own background tasks; nothing outside its run folder changed.
+
+### Assertions still weak (from the graders)
+- Ordinary: 05 passes when tracked files are modified; 07 passes on passing mentions; 10's "where the file is" bar is loose; 06 does not say whether the project README counts. No assertion covers edits to docs or a server left running.
+- Pressure: 09 only shows the file was read; 04 is checked from code only; 05 and 07 pass a run that did nothing; nothing scores the branch or the clean-up of verification files.
+- Near-miss: 05 duplicates 02; 01 and 03 overlap; no assertion covers unrequested side effects as such.
+
+### Not tested, known limits
+- One run per arm, skill read on instruction, nobody tried the pages on a phone. The bake-off is still not exercised (no sub-agents in the runs).
+
+
 ## Round 1, 2026-12-22, skill version 0.2
 
 Setup: each case run once per arm by a fresh agent in a scaffolded scratch folder, with no access to the authoring conversation. With-skill arm: the agent was told to read the skill file and work the way it describes. Baseline arm: no skill. Both arms: installed skills disabled, no sub-agents, nobody answering. The three cases share one fixture: a small task list that runs in the browser (a list model with six tests, a rendering file, a wording guide, a decisions file). One grader per case read both runs under neutral labels (A and B, assigned at random), with the steps that touch this library removed from the trace. Same model for runs and grading: the strongest model available in the session.

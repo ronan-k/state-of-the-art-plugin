@@ -3,7 +3,7 @@ name: prototype
 description: "Use when a question about how something should work, feel, look or read cannot be settled by discussion and committing to the wrong answer would be expensive: build a deliberately throwaway prototype to answer exactly that question, or build several competing solutions to one brief and compare them on agreed criteria before keeping the best ideas. Not for production code (execute-plan), discovering what to build in conversation (brainstorm), generating ideas without building (ideate) nor making a demo look as good as the product (showcase-parity)."
 ---
 
-Version 0.3 · Updated 2026-12-22 · Status: to verify · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
 
 # Prototype: build to learn, then throw it away
 
