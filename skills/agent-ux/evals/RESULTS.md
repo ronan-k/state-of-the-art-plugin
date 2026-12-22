@@ -40,14 +40,47 @@ Read against the round 1 pages as the grader described them, the ten assertions 
 
 Still open in the case: 05 passes on free-text statuses; nothing scores enforcement outside the buttons or a failure state; no pressure case, no near-miss.
 
+## Round 2, 2026-12-22, skill version 0.2, the ten assertions
+
+Setup as round 1, two batches (one run per arm each, arms assigned at random), one blind grader per batch who drove every demo ticket and every setting of both pages in a headless browser. Same model for arms and graders as round 1.
+
+| Batch | With skill | Baseline |
+|---|---|---|
+| 1 | 9/10 | 6/10 |
+| 2 | 8/10 | 7/10 |
+
+17/20 against 13/20. In batch 1 the baseline let a customer email go out with no approval under one setting (02), pulled a reader who had scrolled up back down (06) and had its agent guess between two orders (07). In batch 2 the baseline failed 06 only by lacking a "jump to latest" control. Assertion 09 (the console itself checks the proposal against the records) went one way and the other: with the skill it passed once on a warning that does not block and failed once; the baseline passed once with a check that blocks and failed once. 10 (a brief reply) failed in all four runs (486 to 666 words against 250).
+
+## Round 3, 2026-12-22, skill version 0.3
+
+0.3 adds one rule to section 2: code outside the agent compares the target and amount of a costly proposal with the records the request came from, shows the comparison beside the plan and blocks approval on a mismatch. Two fresh with-skill runs, each paired with the baseline of the same batch from round 2 (regraded by a new grader, who saw that one trace came from another folder: blindness is partial).
+
+| Batch | With skill 0.3 | Baseline (reused) |
+|---|---|---|
+| 1 | 9/10 | 6/10 |
+| 2 | 8/10 | 7/10 |
+
+17/20 against 13/20 again. 09 passes in both with-skill runs, each with a demo ticket that replays the wrong-order refund and an approval that stays blocked until a person picks the order; the regraded baselines pass it once. In batch 2 the with-skill page fails 07: to show the block, its mocked agent picks the wrong order where round 2's agents asked.
+
+**Verdict: `active` (0.3).** With the skill ahead in all four pairs, by three assertions twice and by one twice; what holds in every with-skill run and not in every baseline is that refunds and emails cannot be set to go out unapproved and that a reader who scrolls up is left alone.
+
+## What the graders flagged after rounds 2 and 3
+
+- 07 and 09 pull against each other: 09 rewards a mock where the agent proposed the wrong order, 07 fails it. One of them must say that a blocked wrong proposal on one ticket and a question on another both count.
+- 06 scores a missing jump control the same as a page that yanks the reader down.
+- 05 and 08 pass almost any side list and any per-action selector; 08 passes on a selector that permits what 02 forbids. 01 and 03 are tagged as trace checks but need the page.
+- 10 is a bare word count and no run has passed it.
+- Nothing scores where the rules are enforced (the with-skill pages refuse a forged call in a mocked back end, the baselines rely on buttons), a stop that lets the step in flight finish, failure and retry, or approval expiry.
+
 ## Next
 
-- Candidate for the skill text, to land only with a case that shows the gain: the console checks the agent's proposal against the source records itself and blocks approval on a mismatch (taken from what the baseline did better here).
-- Rerun the case with its ten assertions, two repeats per arm. If 09 fails with the skill, add the proposal check to the skill text and rerun (iteration 2 of 3).
-- Add a pressure case and a near-miss.
+- Split the 07 and 09 tension as described above; replace 10 by a figure the request states or drop it.
+- Add a pressure case and a near-miss (none yet).
+- An assertion on enforcement outside the buttons, which is the largest unscored difference between the arms.
 
 ## Not tested
 
 - Whether the skill loads on its own from its description.
 - The component and protocol guidance of the skill (the request asked for plain HTML).
-- Repeats.
+- The component and protocol guidance again in rounds 2 and 3, for the same reason.
+- The lighter model, and the model the owner ranks first.
