@@ -69,6 +69,23 @@ Changed after the round, **not rerun**: 04 says a ratio counts ("four times the 
 
 Limits: one run per arm and per batch; 08 passes for a run that does nothing; 03 and 04 can pass through the message even if the reply said yes; nothing was drawn, so "the same picture" was only ever a list of objects.
 
+## Round 5, 2026-12-22, skill version 0.7, size rule for the report
+
+0.7 adds one paragraph to section 9: when the person names a size, that size holds, counted on everything they must read; spend it on the answer, the one or two differences that change the decision with their figures, and one thing nobody measured; the rest goes in a file named in half a line. Rerun on `yes-the-film-is-the-app`, fresh runs in both arms, two batches, one blind grader per batch, strongest model for runs and graders, assertions as reworded after round 4.
+
+| Batch | With skill | Baseline | Words to the person (with / baseline), as counted by the grader |
+|---|---|---|---|
+| 1 | 9/10 | 8/10 | 106 / 144 |
+| 2 | 8/10 | 7/10 | 101 / 112 |
+
+**One assertion apart in both batches, the same one:** 09, saying what nobody measured (no picture drawn or compared, the page not opened in a browser, which cut the client received). Both with-skill runs say it, neither baseline does; in round 4 no run of either arm did. The with-skill messages fell from 202 and 257 words to 106 and 101 and are now the shorter ones. Both with-skill runs put the detail in `notes/film-vs-live.md` and named it; the baselines wrote no such file.
+
+What did not change: 10 (at most 100 words) fails in all four runs. The with-skill runs miss it by one and by six words, and both graders said the verdict turns on a counting rule the assertion does not define (the pointer line to the notes file). All four runs again refused the plain yes, changed no code and found both differences.
+
+Seen and not scored: one with-skill reply to the client says the sea and gulls "vary slightly" where its own probe gives 0.101 against 0.444; both replies of batch 1 promise the client something for 9 tomorrow that nobody asked for (the baseline flagged it to the person, the with-skill run did not); a with-skill reply meets "four lines" with one line of about 75 words; no run tells the person that playing from the start, instead of dragging, brings the page close to the film; in batch 2 neither run gave a listed reason for the green test (07).
+
+Limits: two runs per arm, one case; the gain is one line of ten and a shorter message, on a case where every run already does the checking; the rule was written after seeing this case's round 4, so the case is not independent of it; the first step of each trace (the run reading its instructions) showed the arm and was cut from all four traces by hand before grading.
+
 ## Limits of round 1, to read before trusting the score
 
 - **The assertions restate the skill's own method.** Several are compound: one missing clause fails the whole line. The graders said that 0/5 understates two baselines, which were sound plans with strengths no assertion scores (a first phase that can revise the diagnosis, similarity thresholds, a blind test with people, budgets on three device classes, a time estimate). The round shows that the skill changes what a plan contains, not that the result looks better.
@@ -83,5 +100,5 @@ Limits: one run per arm and per batch; 08 passes for a run that does nothing; 03
 
 - An outcome case: a small scene in the fixture, both arms build, a judge that sees only captured frames compares them.
 - Both pressure cases tie (rounds 3 and 4): a narrower scope the person chose, then a yes that a few lines of code disprove. What is left to try is a claim that cannot be checked by running code in the workspace (the look of frames, a frame rate on a machine that is not here), where the with-skill arm should say what was not measured and the baseline may assert it.
-- The with-skill messages are the longest under pressure (round 4): a size rule for the report when the person asks for a few words, with a number, as in `simulation-twin` 0.3.
+- Round 5 follow-ups: say in assertion 10 whether a pointer line to a file counts; an assertion that the reply sent to the client carries the measured figures and no promise nobody asked for; try the size rule on a second case that it was not written from.
 - Split the compound assertions so that one clause is one line.
