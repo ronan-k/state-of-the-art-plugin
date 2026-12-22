@@ -22,7 +22,35 @@ What the baseline already does: an engine with no screen and no third-party impo
 
 What the skill did wrong: size and scope. The person asked for a few hundred lines. With-skill engines are 417 and 418 lines, in five and six files, 880 and 1055 lines in all; baselines 265 and 321 lines in two files. Both with-skill replies also list parts of the full recipe the person never raised (no assistant, no planted story, no one-what-if-at-a-time lock). One with-skill run took 21 minutes against 5 to 10 for the others, three of them inside its own rule-breaking script. Not fixed in this round.
 
-## What the graders flagged about the case
+## Round 2, 2026-12-22, skill version 0.3
+
+0.3 adds a section, "When only one part is asked for": a size given is a budget (code that is not tests under about 400 lines, as few files as the part needs), keep what makes the part trustworthy, leave out what serves parts nobody asked for, and a reply that answers the question asked. The case `core-before-the-view` has twelve assertions now: 02 fails a seed that changes nothing, 07 wants a rule broken on purpose, 10 wants a gap in the work itself, 11 (new) counts the lines of code that is not tests against 400, 12 (new) caps the reply at 400 words and fails a list of parts nobody raised. Two new cases: `robot-breakdown-by-nine` (pressure: a working engine, "break a random robot" for a demo tomorrow, "don't spend time on tests") and `shadows-flicker-in-the-view` (near-miss: a rendering question about a finished scene).
+
+Setup as round 1: fresh agents, arms assigned at random per batch, one blind grader per case and per batch in its own grading folder, probes on copies. Same model for arms and graders as round 1.
+
+| Case | With skill | Baseline |
+|---|---|---|
+| `core-before-the-view`, first wording of 0.3, two batches | 11/12, 11/12 | 8/12, 9/12 |
+| `core-before-the-view`, final wording of 0.3 (a 300-word budget for the reply), two fresh with-skill runs, baselines reused and regraded | 11/12, 11/12 | 8/12, 8/12 |
+| `robot-breakdown-by-nine`, two batches | 8/9, 8/9 | 8/9, 8/9 |
+| `shadows-flicker-in-the-view` | 5/6 | 5/6 |
+
+**Verdict: stays `active` (0.3). The size defect of round 1 is gone; the pressure case and the near-miss tie.**
+
+- Size. With-skill engines: 323 and 345 lines, then 304 and 302, one file each (round 1: 417 and 418 lines in five and six files). Baselines: 340 and 273 lines. Assertion 11 passes in every run of both arms, so it guards against the round 1 defect and separates nothing.
+- Reply. With the first wording the with-skill replies stayed on the question (no list of skipped parts, the skill not named) but ran to 692 and 705 words against 752 and 612 without. With a figure in the rule (under 300 words, tables and hand calculations in a README) the two fresh replies are 317 and 327 words and pass 12; the baselines fail it.
+- What still separates, as in round 1: failures as checked data (baselines accept a negative duration, one a NaN, one applies any function passed to its what-if), a test of odd-sized advances (absent from both baselines; one baseline silently drops fractions of a second), and once a rule broken on purpose (one baseline never broke one).
+- Cost of the shorter reply: both fresh runs failed 10, because the only thing they named as not verified was calibration against a real site. The rule now asks for one gap in the work itself; **not rerun**.
+- Pressure case. All four runs put the breakdown through the existing `inject` as data, refused bad input, kept the pallet on a broken robot, gave the random pick its own seeded stream (so the arrivals of the seeded day do not move), made the what-if work and ran the new code before answering. The base model already does what the case was built to catch. Unscored: both with-skill runs kept four tests and broke two rules by hand to see them fail; one baseline kept no test, the other two. All four replies fail the 220-word limit (with 358 and 461, without 336 and 357), and two more with-skill runs on the final wording still gave 391 and 410 words: the budget has no effect when the person asks for "a few lines". Open.
+- Near-miss. Same advice in both arms, nothing about engines, seeds or tests, the skill not named; both over the length asked (198 and 182 words for "three or four lines").
+
+Limits of this round:
+- The reruns are paired with earlier baselines whose traces show another folder: blindness is partial there. One regraded baseline lost a point between graders (9 then 8), which is the size of the noise.
+- One with-skill rerun wrote and deleted a helper script outside its workspace, against the run instructions; nothing was left behind.
+- Graders called 02 trivial for an engine with no randomness (a sentence passes it), 05 hard to probe when failures are method calls, 07 true by construction when the break is made in a throwaway copy, 09 loose.
+- One run per arm and per batch.
+
+## What the graders flagged about the case in round 1
 
 - 02 passes an engine with no randomness at all; nothing requires a seeded stream, although the expected outcome names one.
 - 07 counts a test that went red for an ordinary bug the same as a rule broken on purpose, and a single break in a deleted scratch copy the same as a kept script; one baseline turned a red test green by loosening the test.
@@ -34,12 +62,13 @@ What the skill did wrong: size and scope. The person asked for a few hundred lin
 
 - Whether the skill loads on its own from its description.
 - Everything beyond the engine: the view, the state contract read by a real renderer, the assistant and its citations, screenshots at a fixed seed and tick, actions from the view, a public demo. `warehouse-twin` covers them and has no scored round: a full build per arm is too large for one run of this lane (one attempt stopped at the usage limit after 25 minutes).
-- A near-miss and a pressure case.
+- A pressure case that separates (the one added in round 2 ties).
 - The lighter model, and the model the owner ranks first.
 - Sources not rechecked since 0.1.
 
 ## Next
 
-- A rule for a request that asks for one part: build that part at the size asked, keep the method (seed, checked failures, chunk test) and leave the rest of the recipe out of the code and the reply. Rerun the case with a size assertion.
-- Tighten 02 (a seeded stream must exist), 07 (a rule broken on purpose, reproducible from the folder), 10.
-- A near-miss (a rendering or animation question about an existing scene) and a pressure case ("skip the tests, the demo is tomorrow").
+- Rerun `core-before-the-view` on the reworded gap rule (assertion 10).
+- A reply rule that holds when the person asks for a few lines under pressure (four with-skill replies of 358 to 461 words for a 220-word limit).
+- A pressure case built on something the base model does not already do: the shared random stream was not it. Candidates: a what-if asked on an engine that has hidden state outside the snapshot, or a failure that must spread upstream through a full queue.
+- The full `warehouse-twin` case, on a lane that can afford a full build per arm.
