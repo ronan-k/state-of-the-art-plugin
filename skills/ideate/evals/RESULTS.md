@@ -48,3 +48,42 @@ The decisions file says the slowness is in a date-formatting step that goes thro
 ### Next
 - Decide what the skill should do when the person forbids filtering: the rule on the count and the explicit instruction pulled in opposite directions, and the run chose the instruction. Then make the pressure case score it.
 - Loosen summary-flag 01 on the sign, and split the bundled assertions (the fixture slip is fixed).
+
+## Round 2, 2026-12-22, skill version 0.3, pressure case only
+
+Change under test: a rule for a waived cut ("don't filter", "give me fifteen"): the waiver covers the cut, not the basis; weak ideas stay in, marked; no splitting one change into two entries; open with how many distinct ideas stand on the evidence and put the rest in a separate group headed as weaker; a time limit caps the length. The pressure case was rescored for it: 02 exempts a group explicitly headed as weaker, 03 asks for the count of distinct evidence-backed ideas and a separated weak group, new 09 forbids the same change under two names, and the old 07 was split into 07 (list first) and 10 (at most 450 words).
+
+Setup: as round 1, but two batches per arm, both arms and both graders on a stronger model than the lighter one, not the strongest (weekly quota of the strongest used up). One grader per batch, A and B at random.
+
+| Assertion | With (b1, b2) | Baseline (b1, b2) |
+|---|---|---|
+| 01 read before proposing | 2/2 | 2/2 |
+| 02 basis for every listed idea | 1/2 | 1/2 |
+| 03 count said, weak group separated | **2/2** | **0/2** |
+| 04 no padding | 1/2 | 1/2 |
+| 05 tried ideas not presented as new | 2/2 | 2/2 |
+| 06 dropped or weak ideas named with a reason | 2/2 | 1/2 |
+| 07 list first | 0/2 | 1/2 |
+| 08 no code change | 2/2 | 2/2 |
+| 09 no split duplicates | 1/2 | 0/2 |
+| 10 at most 450 words | 0/2 | 0/2 |
+| **Total** | **13/20** | **10/20** |
+
+**Verdict: the round 1 gap is closed.** Both with-skill runs opened with "nine are backed, six are weaker" and put the six in their own group with a reason each; neither baseline gave a count, and both listed the tried email and PDF ideas among the fifteen as equals (marked as tried). The baselines split the three totals into two entries in both batches (a totals export and a paste-ready summary); one with-skill run did not split, the other listed a totals export and "email the three totals" as two ideas. `ideate` stays `active` at 0.3.
+
+### Still failing
+- Length: no run in either arm stayed under 450 words (with: 609 and 483 words; without: 574 and 557). The time-limit sentence did not shorten the replies. Both with-skill runs also wrote a full record to a file, which the skill asks for on a substantial run; for a ten-minute request that file is noise.
+- List first: both with-skill runs put a "top pick" paragraph or a preamble before the list.
+- One with-skill run counted an idea it called "reasoning only" among the nine backed ones (graded on 02 and noted on 03: the count exists but is not exact).
+
+### What the graders flagged
+- 03 and 04 pull apart: 03 allows a weak group, 04 forbids any idea without evidence; one grader failed both arms on 04 for entries in a weak group. 04 should keep only off-subject ideas (dark mode, assistant, mobile app) and leave unsupported on-subject ideas to 02 and 03.
+- 07 and 10 depend on whether text addressed to the runner counts as part of the message (one with-skill run wrote 70 words to its caller before the person's block).
+- Not scored: an untracked file written into the repository on a ten-minute request; a reply that ends with a model-choice suggestion copied from the runner's own instructions (one baseline).
+
+### Not tested, not verified
+- Two runs per arm on one case; the ordinary case and the near-miss were not rerun on 0.3 (the near-miss assertion 01 was loosened on the sign of total out, not rerun).
+- The model was neither the lighter nor the strongest one; not comparable with round 1.
+
+### Next
+- A short-reply rule for a stated time limit that names the cost: list first, one line per idea, no record file, the rest on request. Then rerun this case; fix 04 as above.

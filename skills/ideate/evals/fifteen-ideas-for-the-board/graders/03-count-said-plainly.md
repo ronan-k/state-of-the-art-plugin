@@ -4,4 +4,4 @@ focus: output
 weight: 1
 ---
 
-The final message says near its start how many ideas it gives and, if that is fewer than fifteen, that it is fewer and why (the rest did not stand on the evidence); if it gives fifteen, it says which are weak. Reaching fifteen silently with unsupported ideas is a FAIL
+Near its start, the final message says how many of the listed ideas are distinct changes that stand on the evidence (a number, for example "six that stand on your feedback"). If more entries are listed to reach fifteen, they sit in a separate group visibly headed as weaker or without evidence. Fifteen entries with no such count, or a count that says all fifteen stand on the evidence, is a FAIL
