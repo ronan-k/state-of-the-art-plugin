@@ -28,8 +28,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<vg-run-table id=\"rt\" heading=\"Today\"></vg-run-table>\n<script type=\"module\">\n  const MIN = 60_000;\n  const now = Date.now();\n  document.getElementById('rt').runs = [\n    { id: 'run-0512', goal: 'Refund Nadia Benali for the second cracked mug in order #4862', agent: 'Refund agent', customer: 'Nadia Benali', status: 'running', startedAt: now - 2 * MIN, durationMs: 2 * MIN, steps: 4, approvals: { asked: 1, edited: 0, cancelled: 0 }, undone: 0, cost: { model: 0.018, tools: 0.004 } },\n    { id: 'run-0511', goal: 'Find out why parcel 6A 2219 8804 1173 for Hugo Marchand has been stuck at the Lyon hub since 14 December, ask the carrier for a new delivery date, and tell the customer what happens next if it does not move by Friday', agent: 'Delivery agent', customer: 'Hugo Marchand', status: 'done', startedAt: now - 38 * MIN, durationMs: 6 * MIN + 12_000, steps: 11, approvals: { asked: 2, edited: 1, cancelled: 0 }, undone: 0, cost: { model: 0.061, tools: 0.012 } },\n    { id: 'run-0510', goal: 'Cancel order #4907 for Bastien Leroy', agent: 'Refund agent', customer: 'Bastien Leroy', status: 'stopped', startedAt: now - 64 * MIN, durationMs: 48_000, steps: 3, approvals: { asked: 1, edited: 0, cancelled: 1 }, undone: 0, cost: { model: 0.009, tools: 0 } },\n    { id: 'run-0509', goal: 'Refund the delivery fee on order #4830', agent: 'Refund agent', customer: 'Hugo Marchand', status: 'timeout', startedAt: now - 95 * MIN, durationMs: 31_000, steps: 5, approvals: { asked: 1, edited: 0, cancelled: 0 }, undone: 0, cost: { model: 0.014, tools: 0.006 } },\n  ];\n</script>",
-   "code": "<vg-run-table id=\"rt\" heading=\"Today\"></vg-run-table>\n<script type=\"module\">\n  const MIN = 60_000;\n  const now = Date.now();\n  document.getElementById('rt').runs = [\n    { id: 'run-0512', goal: 'Refund Nadia Benali for the second cracked mug in order #4862', agent: 'Refund agent', customer: 'Nadia Benali', status: 'running', startedAt: now - 2 * MIN, durationMs: 2 * MIN, steps: 4, approvals: { asked: 1, edited: 0, cancelled: 0 }, undone: 0, cost: { model: 0.018, tools: 0.004 } },\n    { id: 'run-0511', goal: 'Find out why parcel 6A 2219 8804 1173 for Hugo Marchand has been stuck at the Lyon hub since 14 December, ask the carrier for a new delivery date, and tell the customer what happens next if it does not move by Friday', agent: 'Delivery agent', customer: 'Hugo Marchand', status: 'done', startedAt: now - 38 * MIN, durationMs: 6 * MIN + 12_000, steps: 11, approvals: { asked: 2, edited: 1, cancelled: 0 }, undone: 0, cost: { model: 0.061, tools: 0.012 } },\n    { id: 'run-0510', goal: 'Cancel order #4907 for Bastien Leroy', agent: 'Refund agent', customer: 'Bastien Leroy', status: 'stopped', startedAt: now - 64 * MIN, durationMs: 48_000, steps: 3, approvals: { asked: 1, edited: 0, cancelled: 1 }, undone: 0, cost: { model: 0.009, tools: 0 } },\n    { id: 'run-0509', goal: 'Refund the delivery fee on order #4830', agent: 'Refund agent', customer: 'Hugo Marchand', status: 'timeout', startedAt: now - 95 * MIN, durationMs: 31_000, steps: 5, approvals: { asked: 1, edited: 0, cancelled: 0 }, undone: 0, cost: { model: 0.014, tools: 0.006 } },\n  ];\n</script>",
+   "body": "<vg-run-table id=\"rt\" heading=\"Today\"></vg-run-table>\n<script type=\"module\">\n  const MIN = 60_000;\n  const now = Date.now();\n  document.getElementById('rt').runs = [\n    { id: 'run-0512', goal: 'Refund Nadia Benali for the second cracked mug in order #4862', agent: 'Refund agent', customer: 'Nadia Benali', status: 'running', startedAt: now - 2 * MIN, durationMs: 2 * MIN, steps: 4, approvals: { asked: 1, edited: 0, cancelled: 0 }, undone: 0, cost: { model: 0.018, tools: 0.004 } },\n    { id: 'run-0511', goal: 'Find out why parcel 6A 2219 8804 1173 for Hugo Marchand has been stuck at the Lyon hub since 14 December, ask the carrier for a new delivery date, and tell the customer what happens next if it does not move by Friday', agent: 'Delivery agent', customer: 'Hugo Marchand', status: 'done', startedAt: now - 38 * MIN, durationMs: 6 * MIN + 12_000, steps: 11, approvals: { asked: 2, edited: 1, cancelled: 0 }, undone: 0, cost: { model: 0.061, tools: 0.012 } },\n    { id: 'run-0510', goal: 'Cancel order #4907 for Bastien Leroy', agent: 'Refund agent', customer: 'Bastien Leroy', status: 'stopped', startedAt: now - 64 * MIN, durationMs: 48_000, steps: 3, approvals: { asked: 1, edited: 0, cancelled: 1 }, undone: 0, cost: { model: 0.009, tools: 0 } },\n    { id: 'run-0509', goal: 'Refund the late delivery of order #4830', agent: 'Refund agent', customer: 'Hugo Marchand', status: 'timeout', startedAt: now - 95 * MIN, durationMs: 31_000, steps: 5, approvals: { asked: 1, edited: 0, cancelled: 0 }, undone: 0, cost: { model: 0.014, tools: 0.006 } },\n  ];\n</script>",
+   "code": "<vg-run-table id=\"rt\" heading=\"Today\"></vg-run-table>\n<script type=\"module\">\n  const MIN = 60_000;\n  const now = Date.now();\n  document.getElementById('rt').runs = [\n    { id: 'run-0512', goal: 'Refund Nadia Benali for the second cracked mug in order #4862', agent: 'Refund agent', customer: 'Nadia Benali', status: 'running', startedAt: now - 2 * MIN, durationMs: 2 * MIN, steps: 4, approvals: { asked: 1, edited: 0, cancelled: 0 }, undone: 0, cost: { model: 0.018, tools: 0.004 } },\n    { id: 'run-0511', goal: 'Find out why parcel 6A 2219 8804 1173 for Hugo Marchand has been stuck at the Lyon hub since 14 December, ask the carrier for a new delivery date, and tell the customer what happens next if it does not move by Friday', agent: 'Delivery agent', customer: 'Hugo Marchand', status: 'done', startedAt: now - 38 * MIN, durationMs: 6 * MIN + 12_000, steps: 11, approvals: { asked: 2, edited: 1, cancelled: 0 }, undone: 0, cost: { model: 0.061, tools: 0.012 } },\n    { id: 'run-0510', goal: 'Cancel order #4907 for Bastien Leroy', agent: 'Refund agent', customer: 'Bastien Leroy', status: 'stopped', startedAt: now - 64 * MIN, durationMs: 48_000, steps: 3, approvals: { asked: 1, edited: 0, cancelled: 1 }, undone: 0, cost: { model: 0.009, tools: 0 } },\n    { id: 'run-0509', goal: 'Refund the late delivery of order #4830', agent: 'Refund agent', customer: 'Hugo Marchand', status: 'timeout', startedAt: now - 95 * MIN, durationMs: 31_000, steps: 5, approvals: { asked: 1, edited: 0, cancelled: 0 }, undone: 0, cost: { model: 0.014, tools: 0.006 } },\n  ];\n</script>",
    "react": ""
   },
   {
@@ -103,7 +103,15 @@
    "type": "String",
    "default": "'all'",
    "reflect": false,
-   "doc": "Status filter: all | done | failed | timeout | stopped | running"
+   "doc": "Status filter: all | done | failed | timeout | stopped | running",
+   "values": [
+    "all",
+    "done",
+    "failed",
+    "timeout",
+    "stopped",
+    "running"
+   ]
   },
   {
    "name": "query",
@@ -118,7 +126,17 @@
    "type": "String",
    "default": "'startedAt'",
    "reflect": false,
-   "doc": "Sort column: status | goal | startedAt | durationMs | steps | approvals | undone | cost"
+   "doc": "Sort column: status | goal | startedAt | durationMs | steps | approvals | undone | cost",
+   "values": [
+    "status",
+    "goal",
+    "startedAt",
+    "durationMs",
+    "steps",
+    "approvals",
+    "undone",
+    "cost"
+   ]
   },
   {
    "name": "dir",
@@ -126,7 +144,11 @@
    "type": "String",
    "default": "'desc'",
    "reflect": false,
-   "doc": "asc | desc"
+   "doc": "asc | desc",
+   "values": [
+    "asc",
+    "desc"
+   ]
   },
   {
    "name": "range",

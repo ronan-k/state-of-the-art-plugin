@@ -89,7 +89,13 @@
    "type": "String",
    "default": "'first-use'",
    "reflect": true,
-   "doc": "first-use | no-results | cleared | no-access"
+   "doc": "first-use | no-results | cleared | no-access",
+   "values": [
+    "first-use",
+    "no-results",
+    "cleared",
+    "no-access"
+   ]
   },
   {
    "name": "heading",

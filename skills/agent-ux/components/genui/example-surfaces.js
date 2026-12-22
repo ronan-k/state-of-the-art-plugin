@@ -73,9 +73,9 @@ export const exampleSurfaces = {
     data: {
       orders: [
         { id: '4821', item: 'Desk lamp, brass', delivered: '2026-12-09', total: 84 },
-        { id: '4790', item: 'Replacement bulb, warm white (pack of 2)', delivered: '2026-12-02', total: 12.5 },
+        { id: '4792', item: 'Replacement bulb, warm white (pack of 2)', delivered: '2026-12-02', total: 12.5 },
         { id: '4655', item: 'Linen lampshade, large', delivered: '2026-11-14', total: 39 },
-        { id: '4410', item: 'Extension cable, 3 m', delivered: '2026-09-30', total: 9.9 },
+        { id: '4412', item: 'Extension cable, 3 m', delivered: '2026-09-30', total: 9.9 },
       ],
     },
   },

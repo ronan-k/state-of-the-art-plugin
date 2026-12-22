@@ -55,6 +55,7 @@ export class VgHostCard extends VgElement {
     dl.facts { display: grid; grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); gap: var(--vg-s-3) var(--vg-s-6); font-size: var(--vg-text-sm); }
     dl.facts dt { color: var(--vg-fg-2); }
     dl.facts dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    ::slotted(a) { color: var(--vg-ink); text-underline-offset: 2px; }
     dl.facts + slot::slotted(*) { margin-top: var(--vg-s-4); }
     .weight { display: flex; gap: var(--vg-s-3); margin-top: var(--vg-s-4); font-size: var(--vg-text-sm); color: var(--vg-costly); }
     .weight svg { margin-top: 2px; flex: none; }

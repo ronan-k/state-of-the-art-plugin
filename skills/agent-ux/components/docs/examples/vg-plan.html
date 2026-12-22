@@ -120,8 +120,8 @@ import { VgPlan } from "@/components/agent-ux/plan";
   </div>
   <script type="module">
     document.getElementById('plan').plan = {
-      id: 'plan-4790',
-      goal: 'Check why order #4790 was refunded twice',
+      id: 'plan-6103',
+      goal: 'Check why order #6103 was refunded twice',
       steps: [],
     };
   </script>
@@ -130,7 +130,7 @@ import { VgPlan } from "@/components/agent-ux/plan";
 <vg-example id="long" title="Long plan" note="Twelve steps, a long goal and long targets: labels wrap, targets past four are counted, and the tier column stays aligned.">
   <vg-plan id="plan" run-label="Run the batch"></vg-plan>
   <script type="module">
-    const orders = ['#4790', '#4795', '#4802', '#4807', '#4811', '#4816'];
+    const orders = ['#6111', '#6112', '#6113', '#6114', '#6115', '#6116'];
     document.getElementById('plan').plan = {
       id: 'plan-week-51',
       goal: 'Process the weekly batch of approved refunds for damaged or late deliveries, then tell each customer and close their tickets',
@@ -140,8 +140,8 @@ import { VgPlan } from "@/components/agent-ux/plan";
         { id: 'w2', label: 'Match each request to its order and payment', tool: 'orders.search', tier: 'read', targets: ['14 orders'] },
         { id: 'w3', label: 'Check each amount against refund policy version 7', tool: 'policy.lookup', tier: 'read' },
         { id: 'w4', label: 'Label the tickets', tool: 'tickets.label', tier: 'write', targets: ['“Refund approved”'] },
-        ...orders.map((o, i) => ({ id: `r${i}`, label: `Refund order ${o}`, tool: 'refunds.create', tier: 'costly', targets: [['Camille Durand', 'Hugo Marchand', 'Nadia Benali', 'Sofia Lindqvist', 'Tomás Reyes', 'Yuki Tanaka'][i]] })),
-        { id: 'w5', label: 'Email each customer their refund confirmation', tool: 'mail.send', tier: 'costly', targets: ['Camille Durand', 'Hugo Marchand', 'Nadia Benali', 'Sofia Lindqvist', 'Tomás Reyes', 'Yuki Tanaka'] },
+        ...orders.map((o, i) => ({ id: `r${i}`, label: `Refund order ${o}`, tool: 'refunds.create', tier: 'costly', targets: [['Louise Garnier', 'Mathis Roux', 'Nadia Benali', 'Sofia Lindqvist', 'Tomás Reyes', 'Yuki Tanaka'][i]] })),
+        { id: 'w5', label: 'Email each customer their refund confirmation', tool: 'mail.send', tier: 'costly', targets: ['Louise Garnier', 'Mathis Roux', 'Nadia Benali', 'Sofia Lindqvist', 'Tomás Reyes', 'Yuki Tanaka'] },
         { id: 'w6', label: 'Close the tickets', tool: 'tickets.close', tier: 'write', targets: ['14 tickets'] },
       ],
     };

@@ -115,7 +115,17 @@
    "attr": "brand",
    "type": "String",
    "reflect": false,
-   "doc": "Force a brand world instead of reading it from the page (base, bonk, fern, orvelle, overprint, segfault, wobble, atlas)."
+   "doc": "Force a brand world instead of reading it from the page (base, bonk, fern, orvelle, overprint, segfault, wobble, atlas).",
+   "values": [
+    "base",
+    "bonk",
+    "orvelle",
+    "segfault",
+    "fern",
+    "overprint",
+    "wobble",
+    "atlas"
+   ]
   },
   {
    "name": "mood",

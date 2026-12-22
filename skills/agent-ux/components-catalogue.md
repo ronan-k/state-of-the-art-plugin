@@ -1,6 +1,6 @@
-# Catalogue: the 96 parts by library
+# Catalogue: the 97 parts by library
 
-Listed from the kit in `components/` on 2026-12-19 (96 parts, 11 libraries). Folder under `components/` = library id; each part has a live page under `docs/` (client parts: `client/gallery.html`; the scene: `kinetic/stage.html`). Regenerate rather than edit by hand if the kit changes.
+Listed from the kit in `components/` on 2026-12-19, updated 2026-12-22 (97 parts, 11 libraries). Folder under `components/` = library id; each part has a live page under `docs/` (client parts: `client/gallery.html`; the scene: `kinetic/stage.html`). Regenerate rather than edit by hand if the kit changes.
 
 ## Agent (`agent/`, 25)
 
@@ -49,11 +49,12 @@ Listed from the kit in `components/` on 2026-12-19 (96 parts, 11 libraries). Fol
 | `vg-voice-mode` | Full-screen voice: the live transcript, key words turning into actions |
 | `vg-waiting` | A friendly wait with steps the customer understands, never a bare spinner |
 
-## Kinetic (`kinetic/`, 1)
+## Kinetic (`kinetic/`, 2)
 
 | Part | What it is |
 |---|---|
 | `vg-kinetic-scene` | Your words become actions you can watch, stop and take back |
+| `vg-kinetic-voice` | A spoken request on a phone: the transcript is the screen, key words become actions |
 
 ## Chat (`chat/`, 8)
 

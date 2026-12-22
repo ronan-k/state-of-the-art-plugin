@@ -83,7 +83,15 @@
    "type": "String",
    "default": "'all'",
    "reflect": false,
-   "doc": "Decision filter: all | approved | edited | refused | expired | auto"
+   "doc": "Decision filter: all | approved | edited | refused | expired | auto",
+   "values": [
+    "all",
+    "approved",
+    "edited",
+    "refused",
+    "expired",
+    "auto"
+   ]
   },
   {
    "name": "tool",

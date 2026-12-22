@@ -111,7 +111,13 @@
    "type": "String",
    "default": "'listening'",
    "reflect": true,
-   "doc": "listening | thinking | speaking | idle"
+   "doc": "listening | thinking | speaking | idle",
+   "values": [
+    "listening",
+    "thinking",
+    "speaking",
+    "idle"
+   ]
   },
   {
    "name": "heading",

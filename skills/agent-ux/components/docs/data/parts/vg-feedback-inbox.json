@@ -70,7 +70,12 @@
    "type": "String",
    "default": "'all'",
    "reflect": false,
-   "doc": "all | open (not yet an eval case) | done"
+   "doc": "all | open (not yet an eval case) | done",
+   "values": [
+    "all",
+    "open",
+    "done"
+   ]
   },
   {
    "name": "heading",

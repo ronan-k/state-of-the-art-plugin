@@ -40,7 +40,7 @@ The control surface of a run: plan, approval, steps, stop, then receipts, eviden
 - [vg-clarify](c.html?c=vg-clarify): The agent is unsure and asks instead of guessing. `agent/clarify.js`; events `vg-clarify-answer` `vg-handoff`; React `VgClarify` (item `agent-ux-clarify`)
 - [vg-context-meter](c.html?c=vg-context-meter): How full the context window is and with what. `agent/context-meter.js`; events `vg-context-compact`; React `VgContextMeter` (item `agent-ux-context-meter`)
 - [vg-evidence](c.html?c=vg-evidence): What a result rests on, laid out like a lab notebook. `agent/evidence.js`; events `vg-evidence-challenge` `vg-evidence-rerun`; React `VgEvidence` (item `agent-ux-evidence`)
-- [vg-failure](c.html?c=vg-failure): A failed run shown as a state, not an apology. `agent/failure.js`; React `VgFailure` (item `agent-ux-failure`)
+- [vg-failure](c.html?c=vg-failure): A failed run shown as a state, not an apology. `agent/failure.js`; events `vg-run-resume` `vg-run-retry` `vg-handoff`; React `VgFailure` (item `agent-ux-failure`)
 - [vg-handoff](c.html?c=vg-handoff): Passing a task to a person. `agent/handoff.js`; events `vg-handoff-context` `vg-handoff-request` `vg-handoff-cancel`; React `VgHandoff` (item `agent-ux-handoff`)
 - [vg-plan](c.html?c=vg-plan): What the agent intends to do, shown before it does anything. `agent/plan.js`; events `vg-plan-decide`; React `VgPlan` (item `agent-ux-plan`)
 - [vg-queue](c.html?c=vg-queue): Messages the user sent while the agent was busy. `agent/queue.js`; events `vg-queue-change` `vg-queue-send-now`; React `VgQueue` (item `agent-ux-queue`)
@@ -56,7 +56,7 @@ The control surface of a run: plan, approval, steps, stop, then receipts, eviden
 - [vg-taskboard](c.html?c=vg-taskboard): Who is doing what, outside the transcript. `agent/taskboard.js`; events `vg-task-select`; React `VgTaskboard` (item `agent-ux-taskboard`)
 - [vg-timeline](c.html?c=vg-timeline): Every receipt in order, outside the chat. `agent/timeline.js`; events `vg-timeline-filter`; React `VgTimeline` (item `agent-ux-timeline`)
 - [vg-tool-call](c.html?c=vg-tool-call): One tool call, named in the user's words. `agent/tool-call.js`; events `vg-tool-call-toggle` `vg-copy`; React `VgToolCall` (item `agent-ux-tool-call`)
-- [vg-trust-metrics](c.html?c=vg-trust-metrics): Is the agent earning its autonomy? Five measures as one instrument panel. `agent/trust-metrics.js`; React `VgTrustMetrics` (item `agent-ux-trust-metrics`)
+- [vg-trust-metrics](c.html?c=vg-trust-metrics): Is the agent earning its autonomy? Five measures as one instrument panel. `agent/trust-metrics.js`; events `vg-autonomy-review`; React `VgTrustMetrics` (item `agent-ux-trust-metrics`)
 
 ## Client (`client/`, 12 parts)
 
@@ -70,7 +70,7 @@ The customer on the other side, on a phone: permission in plain words, a form fi
 - [vg-did-for-you](c.html?c=vg-did-for-you): What your assistant did on your account, by day, with Undo while it lasts. `client/did-for-you.js`; events `vg-undo`; React `VgDidForYou` (item `agent-ux-did-for-you`)
 - [vg-human-handoff](c.html?c=vg-human-handoff): Handing over to a person who already knows the story. `client/human-handoff.js`; events `vg-stay` `vg-callback`; React `VgHumanHandoff` (item `agent-ux-human-handoff`)
 - [vg-not-sure](c.html?c=vg-not-sure): The assistant is not sure: what it understood, two or three choices, a person. `client/not-sure.js`; events `vg-choose` `vg-person`; React `VgNotSure` (item `agent-ux-not-sure`)
-- [vg-permission-ask](c.html?c=vg-permission-ask): A plain question before anything that costs or cannot be taken back. `client/permission-ask.js`; events `vg-change`; React `VgPermissionAsk` (item `agent-ux-permission-ask`)
+- [vg-permission-ask](c.html?c=vg-permission-ask): A plain question before anything that costs or cannot be taken back. `client/permission-ask.js`; events `vg-change` `vg-approve` `vg-decline`; React `VgPermissionAsk` (item `agent-ux-permission-ask`)
 - [vg-phone](c.html?c=vg-phone): A device frame for client screens, with island, status bar and home bar. `client/phone.js`; React `VgPhone` (item `agent-ux-phone`)
 - [vg-voice-mode](c.html?c=vg-voice-mode): Full-screen voice: the live transcript, key words turning into actions. `client/voice-mode.js`; events `vg-mute` `vg-type` `vg-end`; React `VgVoiceMode` (item `agent-ux-voice-mode`)
 - [vg-waiting](c.html?c=vg-waiting): A friendly wait with steps the customer understands, never a bare spinner. `client/waiting.js`; React `VgWaiting` (item `agent-ux-waiting`)
@@ -115,7 +115,7 @@ The work surface beside the conversation: artifacts, diffs, tracked suggestions,
 - [vg-canvas-layout](c.html?c=vg-canvas-layout): The two-pane shell. `canvas/canvas-layout.js`; events `vg-split-change` `vg-pane-change`; React `VgCanvasLayout` (item `agent-ux-canvas-layout`)
 - [vg-checklist-artifact](c.html?c=vg-checklist-artifact): A task list the agent keeps up to date and the person can correct. `canvas/checklist-artifact.js`; events `vg-checklist-change` `vg-checklist-seen`; React `VgChecklistArtifact` (item `agent-ux-checklist-artifact`)
 - [vg-diff](c.html?c=vg-diff): Two texts, what changed between them, and a decision per change. `canvas/diff-view.js`; events `vg-diff-accept` `vg-diff-reject` `vg-diff-change`; React `VgDiff` (item `agent-ux-diff`)
-- [vg-email-draft](c.html?c=vg-email-draft): An email to approve before it goes: the classic costly artifact. `canvas/email-draft.js`; React `VgEmailDraft` (item `agent-ux-email-draft`)
+- [vg-email-draft](c.html?c=vg-email-draft): An email to approve before it goes: the classic costly artifact. `canvas/email-draft.js`; events `vg-email-change` `vg-email-send`; React `VgEmailDraft` (item `agent-ux-email-draft`)
 - [vg-inline-ask](c.html?c=vg-inline-ask): Select text inside the slotted content and ask the agent about exactly that. `canvas/inline-ask.js`; events `vg-inline-ask` `vg-inline-accept` `vg-inline-reject` `vg-inline-cancel`; React `VgInlineAsk` (item `agent-ux-inline-ask`)
 - [vg-record-diff](c.html?c=vg-record-diff): Before and after of a structured record (a CRM contact, an order, a ticket). `canvas/record-diff.js`; events `vg-record-accept` `vg-record-revert` `vg-record-change`; React `VgRecordDiff` (item `agent-ux-record-diff`)
 - [vg-suggest-doc](c.html?c=vg-suggest-doc): A document with the agent's proposed edits shown in place, like tracked changes. `canvas/suggest-doc.js`; events `vg-doc-change` `vg-suggestion-resolve`; React `VgSuggestDoc` (item `agent-ux-suggest-doc`)
@@ -129,7 +129,7 @@ After the fact and across runs: traces, cost, latency, evals, feedback, an audit
 - [vg-autonomy-ledger](c.html?c=vg-autonomy-ledger): The audit trail of trust. `observe/autonomy-ledger.js`; events `vg-ledger-select`; React `VgAutonomyLedger` (item `agent-ux-autonomy-ledger`)
 - [vg-compare](c.html?c=vg-compare): Two outputs for the same case, side by side, differences marked. `observe/compare.js`; events `vg-compare-verdict`; React `VgCompare` (item `agent-ux-compare`)
 - [vg-cost-chart](c.html?c=vg-cost-chart): Spend over time as stacked bars, against a budget. `observe/cost-chart.js`; events `vg-cost-view` `vg-cost-bucket`; React `VgCostChart` (item `agent-ux-cost-chart`)
-- [vg-eval-scorecard](c.html?c=vg-eval-scorecard): The result of an eval suite for one agent version. `observe/eval-scorecard.js`; React `VgEvalScorecard` (item `agent-ux-eval-scorecard`)
+- [vg-eval-scorecard](c.html?c=vg-eval-scorecard): The result of an eval suite for one agent version. `observe/eval-scorecard.js`; events `vg-eval-cell` `vg-eval-compare`; React `VgEvalScorecard` (item `agent-ux-eval-scorecard`)
 - [vg-feedback-inbox](c.html?c=vg-feedback-inbox): What people said about the agent's work, as a triage list. `observe/feedback-inbox.js`; events `vg-feedback-open` `vg-feedback-to-eval`; React `VgFeedbackInbox` (item `agent-ux-feedback-inbox`)
 - [vg-latency-chart](c.html?c=vg-latency-chart): How long things take. `observe/latency-chart.js`; React `VgLatencyChart` (item `agent-ux-latency-chart`)
 - [vg-run-table](c.html?c=vg-run-table): The past runs of an agent as a dense, sortable list. `observe/run-table.js`; events `vg-run-filter` `vg-run-select`; React `VgRunTable` (item `agent-ux-run-table`)
@@ -178,7 +178,7 @@ Small primitives where motion only ever marks a state change.
 
 One kit, several characters: a brand pack changes colour, type, shape and how things move.
 
-- [vg-brand-switcher](c.html?c=vg-brand-switcher): Choose the brand the page wears. `themes/brand-switcher.js`; React `VgBrandSwitcher` (item `agent-ux-brand-switcher`)
+- [vg-brand-switcher](c.html?c=vg-brand-switcher): Choose the brand the page wears. `themes/brand-switcher.js`; events `vg-brand-change`; React `VgBrandSwitcher` (item `agent-ux-brand-switcher`)
 
 ## Blocks (whole screens)
 

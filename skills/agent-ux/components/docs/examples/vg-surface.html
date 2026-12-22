@@ -130,15 +130,15 @@
       ],
       data: { orders: [
         { id: '4821', item: 'Desk lamp, brass', delivered: '2026-12-09', total: 84 },
-        { id: '4790', item: 'Replacement bulb, warm white (pack of 2)', delivered: '2026-12-02', total: 12.5 },
+        { id: '4792', item: 'Replacement bulb, warm white (pack of 2)', delivered: '2026-12-02', total: 12.5 },
         { id: '4655', item: 'Linen lampshade, large', delivered: '2026-11-14', total: 39 },
-        { id: '4410', item: 'Extension cable, 3 m', delivered: '2026-09-30', total: 9.9 },
+        { id: '4412', item: 'Extension cable, 3 m', delivered: '2026-09-30', total: 9.9 },
       ] },
     };
     sf.spec = structuredClone(spec);
     sf.addEventListener('vg-surface-submit', (e) => { ev.textContent = `vg-surface-submit ${JSON.stringify(e.detail)}`; });
     document.getElementById('sf-table-patch').addEventListener('click', () => {
-      const res = sf.patchData({ op: 'append', path: '/orders', value: { id: '4902', item: 'Brass lamp base (replacement part)', delivered: '2026-12-16', total: 27 } });
+      const res = sf.patchData({ op: 'append', path: '/orders', value: { id: '4904', item: 'Brass lamp base (replacement part)', delivered: '2026-12-16', total: 27 } });
       ev.textContent = `patchData(append /orders) → ${JSON.stringify({ ok: res.ok })}`;
     });
     document.getElementById('sf-table-reset').addEventListener('click', () => { sf.spec = structuredClone(spec); ev.textContent = 'Tick orders, then press “Refund selected orders”.'; });

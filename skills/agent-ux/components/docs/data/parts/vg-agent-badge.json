@@ -90,7 +90,14 @@
    "attr": "autonomy",
    "type": "String",
    "reflect": false,
-   "doc": "observe | suggest | ask | auto, or your own sentence"
+   "doc": "observe | suggest | ask | auto, or your own sentence",
+   "values": [
+    "observe",
+    "suggest",
+    "ask",
+    "auto"
+   ],
+   "open": true
   },
   {
    "name": "state",
@@ -113,7 +120,11 @@
    "type": "String",
    "default": "'full'",
    "reflect": true,
-   "doc": "full | compact"
+   "doc": "full | compact",
+   "values": [
+    "full",
+    "compact"
+   ]
   },
   {
    "name": "reach",

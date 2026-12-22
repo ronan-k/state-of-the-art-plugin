@@ -77,6 +77,7 @@ export class VgReceipt extends VgElement {
     .left { font-size: var(--vg-text-2xs); color: var(--vg-fg-3); }
     .why { max-width: 22ch; font-size: var(--vg-text-2xs); color: var(--vg-fg-3); text-align: right; line-height: var(--vg-leading-tight); }
     ::slotted(*) { margin-top: var(--vg-s-4); }
+    ::slotted(a) { color: var(--vg-ink); text-underline-offset: 2px; }
     @container (max-width: 420px) {
       /* Narrow: still a strip. The time column and the tier edge stay; the side (Undo or the reason
          there is none) drops under the text instead of squeezing the target away. */

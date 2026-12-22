@@ -9,7 +9,7 @@ export class VgCaseTracker extends VgElement {
   static props = {
     /** What is being tracked: "Your cardholder repair" */
     heading: String,
-    /** Reference the customer can quote: "Commission 4821" */
+    /** Reference the customer can quote: "Commission 1188" */
     reference: String,
     /** The expected date in plain words, shown big: "Thursday 7 January" */
     eta: String,

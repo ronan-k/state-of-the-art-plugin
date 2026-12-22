@@ -10,13 +10,15 @@
 //   <lib>/README*.md, the part's own section   reference tables, keyboard and accessibility notes
 //   docs/examples/<tag>.html                   live examples (<vg-example> blocks)
 //   docs/parts.meta.json                       display names, one-line descriptions, flagships, search words (k),
-//                                              how the gallery card crops the part (crop)
+//                                              how the gallery card crops the part (crop), the values of a
+//                                              text prop whose comment gives them in prose (values)
 //   docs/site.config.json                      kit name, folder name, and the registry address: `registryBase` overrides the
 //                                              one in registry/build.mjs; `registryIsPlaceholder` makes every page say so
 //   registry/registry.json                     the one-line install, when the part has a React wrapper
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { skip, closing } from './code.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = join(ROOT, 'docs');
@@ -62,29 +64,14 @@ function scanParts() {
 
 /* ---------- props and events from the source ---------- */
 
-function block(src, from) {
-  // Text between the brace at `from` and its match, skipping strings, templates and comments.
-  let depth = 0;
-  for (let i = from; i < src.length; i++) {
-    const c = src[i];
-    if (c === '/' && src[i + 1] === '*') { i = src.indexOf('*/', i + 2) + 1; continue; }
-    if (c === '/' && src[i + 1] === '/') { i = src.indexOf('\n', i); if (i < 0) break; continue; }
-    if (c === "'" || c === '"' || c === '`') {
-      for (i++; i < src.length && src[i] !== c; i++) if (src[i] === '\\') i++;
-      continue;
-    }
-    if (c === '{') depth++;
-    else if (c === '}' && --depth === 0) return src.slice(from + 1, i);
-  }
-  return '';
-}
+/** Text between the bracket at `from` and its match. */
+const block = (src, from) => src.slice(from + 1, closing(src, from));
 
 /** The class body that `define(tag, Class)` registers, so two parts in one file keep their own props. */
 function classBody(src, tag) {
   const d = src.match(new RegExp(`define\\(\\s*'${tag}'\\s*,\\s*(\\w+)`));
-  if (!d) return src;
-  const c = src.match(new RegExp(`class\\s+${d[1]}\\b[^{]*\\{`));
-  if (!c) return src;
+  const c = d && src.match(new RegExp(`class\\s+${d[1]}\\b[^{]*\\{`));
+  if (!c) throw new Error(`docs/build.mjs: no class found for ${tag}`);
   return block(src, c.index + c[0].length - 1);
 }
 
@@ -107,19 +94,24 @@ export function parseProps(body) {
       let type = 'String';
       let def;
       let reflect = false;
+      let attr = kebab(name);
       if (text[i] === '{') {
         const inner = block(text, i);
         i += inner.length + 2;
         type = (inner.match(/type\s*:\s*(\w+)/) || [])[1] || 'String';
-        const dm = inner.match(/default\s*:\s*([\s\S]*?)\s*(?:,\s*(?:reflect|attribute|type)\b|$)/);
+        const dm = inner.match(/default\s*:\s*([\s\S]*?)\s*(?:,\s*(?:reflect|attr|type)\b|$)/);
         if (dm) def = dm[1].trim().replace(/,$/, '');
+        if (def === 'undefined') def = undefined;
         reflect = /reflect\s*:\s*true/.test(inner);
+        // attr: false keeps a prop off the attributes; attr: 'name' renames it.
+        const am = inner.match(/\battr\s*:\s*(?:(false)|'([^']+)')/);
+        if (am) attr = am[2] || '';
       } else {
         const t = text.slice(i).match(/^\w+/);
         type = t ? t[0] : 'String';
         i += t ? t[0].length : 1;
       }
-      props.push({ name, attr: kebab(name), type, default: def, reflect, doc });
+      props.push({ name, attr, type, default: def, reflect, doc });
       doc = '';
       const c = text.slice(i).match(/^\s*,/);
       if (c) i += c[0].length;
@@ -130,15 +122,42 @@ export function parseProps(body) {
   return props;
 }
 
+/** Split call arguments at their top-level commas. */
+function callArgs(text) {
+  const out = [];
+  let from = 0;
+  for (let i = 0; i <= text.length; i++) {
+    if (i === text.length || text[i] === ',') { out.push(text.slice(from, i).trim()); from = i + 1; continue; }
+    const to = skip(text, i);
+    if (to > i) i = to - 1;
+    else if ('{(['.includes(text[i])) i = closing(text, i);
+  }
+  return out;
+}
+
+/**
+ * Events a class fires: this.emit('vg-…'), and dispatchEvent(new CustomEvent('vg-…')) for the few that must not bubble.
+ * The name may be a choice between two (cond ? 'vg-a' : 'vg-b'), or a parameter of the method that emits:
+ * then it is read where that method is called, as in act('vg-run-retry', …).
+ */
 export function parseEvents(body) {
   const out = new Map();
-  // The name is the first argument; it may be a choice between two names (cond ? 'vg-a' : 'vg-b').
-  for (const m of body.matchAll(/\bemit\(([^,)]*)([^;]*)/g)) {
-    for (const n of m[1].matchAll(/'(vg-[a-z0-9-]+)'/g)) {
-      const prev = out.get(n[1]) || { name: n[1], cancelable: false };
-      if (/cancelable\s*:\s*true/.test(m[2])) prev.cancelable = true;
-      out.set(n[1], prev);
+  const add = (text, rest, silent) => {
+    for (const n of text.matchAll(/'(vg-[a-z0-9-]+)'/g)) {
+      const e = out.get(n[1]) || { name: n[1], cancelable: false };
+      if (/cancelable\s*:\s*true/.test(rest)) e.cancelable = true;
+      if (silent) e.bubbles = false;
+      out.set(n[1], e);
     }
+  };
+  for (const m of body.matchAll(/\bemit(\()|\bdispatchEvent\(\s*new CustomEvent(\()/g)) {
+    const [name, ...rest] = callArgs(block(body, m.index + m[0].length - 1));
+    const options = rest.join(',');
+    if (!/^\w+$/.test(name)) { add(name, options, m[2] && !/bubbles\s*:\s*true/.test(options)); continue; }
+    const method = [...body.slice(0, m.index).matchAll(/^ {2,4}(?:async\s+)?(?!if\b|for\b|while\b|switch\b)(\w+)\(([^)]*)\)\s*\{/gm)].pop();
+    const at = method ? callArgs(method[2]).findIndex((p) => p.split('=')[0].trim() === name) : -1;
+    if (at < 0) continue;
+    for (const call of body.matchAll(new RegExp(`\\bthis\\.${method[1]}\\(`, 'g'))) add(callArgs(block(body, call.index + call[0].length - 1))[at] || '', options);
   }
   return [...out.values()];
 }
@@ -243,24 +262,44 @@ function dedent(s) {
 
 const attrsOf = (s) => Object.fromEntries([...s.matchAll(/([a-z-]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] === undefined ? true : m[2].replace(/&quot;/g, '"').replace(/&amp;/g, '&')]));
 
-/** Remove elements carrying data-nocode (helpers the reader does not need to copy). */
+/** Index just past the element whose opening tag matches `m`. */
+function elementEnd(html, m) {
+  const re = new RegExp(`<${m[1]}\\b[^>]*>|</${m[1]}>`, 'g');
+  re.lastIndex = m.index + m[0].length;
+  let depth = 1;
+  for (let x; (x = re.exec(html)); ) {
+    if (x[0].startsWith('</')) depth--; else if (!x[0].endsWith('/>')) depth++;
+    if (depth === 0) return re.lastIndex;
+  }
+  return html.length;
+}
+
+/**
+ * Remove elements carrying data-nocode (helpers the reader does not need to copy). What the remaining script reaches by id
+ * (a Reset button, the line that prints the event) stays, bare: without it the pasted code would stop at the first null.
+ */
 function stripNoCode(html) {
   let out = html;
-  for (let guard = 0; guard < 200; guard++) {
-    const m = out.match(/<([a-z][a-z0-9-]*)\b[^>]*\bdata-nocode\b[^>]*>/);
-    if (!m) break;
-    const tag = m[1];
-    let depth = 1;
-    const re = new RegExp(`<${tag}\\b[^>]*>|</${tag}>`, 'g');
-    re.lastIndex = m.index + m[0].length;
-    let end = out.length;
-    for (let x; (x = re.exec(out)); ) {
-      if (x[0].startsWith('</')) depth--; else if (!x[0].endsWith('/>')) depth++;
-      if (depth === 0) { end = re.lastIndex; break; }
-    }
-    out = out.slice(0, m.index) + out.slice(end);
+  const gone = [];
+  for (let m; (m = out.match(/<([a-z][a-z0-9-]*)\b[^>]*\bdata-nocode\b[^>]*>/)); ) {
+    const end = elementEnd(out, m);
+    gone.push(out.slice(m.index, end));
+    out = `${out.slice(0, m.index)}\u0000${gone.length - 1}\u0000${out.slice(end)}`;
   }
-  return out.replace(/\n\s*\n\s*\n/g, '\n\n');
+  const code = [...out.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+  const reached = (id) => new RegExp(`['"\`]#?${id}['"\`]`).test(code);
+  out = out.replace(/\u0000(\d+)\u0000/g, (_, n) => {
+    if (/^<(script|style)\b/.test(gone[n])) return '';
+    const kept = [];
+    let from = 0;
+    for (const m of gone[n].matchAll(/<([a-z][a-z0-9-]*)\b[^>]*\bid="([^"]+)"[^>]*>/g)) {
+      if (m.index < from || !reached(m[2])) continue;
+      from = elementEnd(gone[n], m);
+      kept.push(gone[n].slice(m.index, from).replace(/ (?:class="(?:ex-[a-z-]+ ?)+"|data-nocode|data-nocard)(?=[ >])/g, ''));
+    }
+    return kept.join('\n  ');
+  });
+  return out.replace(/[ \t]+$/gm, '').replace(/\n\s*\n\s*\n/g, '\n\n');
 }
 
 export function parseExamples(html) {
@@ -325,6 +364,29 @@ function wrapperInfo(path) {
   const name = (src.match(/export\s+(?:const|function)\s+(Vg\w+)/) || [])[1];
   const handlers = [...new Set([...src.matchAll(/\b(on[A-Z]\w+)\??:/g)].map((m) => m[1]))];
   return name ? { component: name, handlers } : null;
+}
+
+/* ---------- the values a text prop accepts ---------- */
+
+/**
+ * `idle | working | done` in a prop's comment: its values, and whether it also takes other words ("or your own sentence").
+ * Null when the comment lists none. (registry/generate.mjs reads the same convention into TypeScript unions.)
+ */
+export function choices(doc) {
+  const word = String.raw`(?:'[^']*'|""|[a-zA-Z][\w-]*)(?:\s*\([^)]*\))?`;
+  const m = doc.match(new RegExp(`(?:^|[\\s:])(${word}(?:\\s*\\|\\s*${word})+)`));
+  if (!m) return null;
+  const values = m[1].replace(/\([^)]*\)/g, '').split('|').map((v) => v.trim().replace(/^['"]|['"]$/g, ''));
+  return { values: [...new Set(values)], open: /^,? or (?:your own|a )/.test(doc.slice(m.index + m[0].length)) };
+}
+
+/** Text props with their values: every brand for `brand`, the list in the comment, or `values` in parts.meta.json where it is prose. */
+function withValues(props, m, brands) {
+  return props.map((p) => {
+    if (p.type !== 'String') return p;
+    const c = p.name === 'brand' ? { values: brands } : m.values?.[p.name] ? { values: m.values[p.name] } : choices(p.doc);
+    return c ? { ...p, values: c.values, ...(c.open ? { open: true } : {}) } : p;
+  });
 }
 
 /* ---------- brands ---------- */
@@ -419,7 +481,7 @@ export function build() {
       ...index.parts[p.tag],
       file: p.file,
       module: has(`${p.lib}/index.js`) ? `${p.lib}/index.js` : p.file,
-      props: parseProps(body),
+      props: withValues(parseProps(body), m, index.kit.brands.map((b) => b.id)),
       events: parseEvents(body),
       slots: parseSlots(body),
       reference: { from: sections[p.tag]?.from || '', blocks },

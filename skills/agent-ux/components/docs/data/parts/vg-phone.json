@@ -64,7 +64,17 @@
    "type": "String",
    "default": "'base'",
    "reflect": false,
-   "doc": "Brand id from themes/brand.js: base | bonk | fern | orvelle | overprint | segfault"
+   "doc": "Brand id from themes/brand.js: base | bonk | fern | orvelle | overprint | segfault",
+   "values": [
+    "base",
+    "bonk",
+    "orvelle",
+    "segfault",
+    "fern",
+    "overprint",
+    "wobble",
+    "atlas"
+   ]
   },
   {
    "name": "theme",
@@ -72,7 +82,11 @@
    "type": "String",
    "default": "'light'",
    "reflect": false,
-   "doc": "light | dark"
+   "doc": "light | dark",
+   "values": [
+    "light",
+    "dark"
+   ]
   },
   {
    "name": "scale",

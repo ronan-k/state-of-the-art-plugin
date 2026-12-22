@@ -16,7 +16,7 @@
    "card": true,
    "imports": [],
    "body": "<vg-run-track id=\"track\" label=\"the refund for order #4821\"></vg-run-track>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"track-replay\">Replay</button>\n  <p class=\"ex-ev\" id=\"track-ev\">Select a station to see the event.</p>\n</div>\n<script type=\"module\">\n  const SCRIPT = [\n    { id: 's1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', targets: ['Ticket #9912'], ms: 800 },\n    { id: 's2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', ms: 700 },\n    { id: 's3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', targets: ['“Damaged item”'], ms: 600 },\n    { id: 's4', label: 'Refund 84,00 €', tool: 'refunds.create', tier: 'costly', targets: ['order #4821'], ms: 2400, wait: 1400 },\n    { id: 's5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['Camille Durand'], ms: 900, wait: 1400 },\n    { id: 's6', label: 'Close the ticket', tool: 'tickets.close', tier: 'write', ms: 500 },\n  ];\n  const el = document.getElementById('track');\n  const ev = document.getElementById('track-ev');\n  const TICK = 100;\n  let steps, i, phase, left, timer;\n\n  const publish = () => { el.steps = steps.map((s) => ({ ...s })); };\n  const enter = () => {\n    const def = SCRIPT[i];\n    if (!def) { clearInterval(timer); publish(); return; }\n    const s = steps[i];\n    if (def.wait && phase !== 'run') { phase = 'wait'; left = def.wait; s.status = 'waiting'; }\n    else {\n      if (def.wait) s.approval = 'approved';\n      phase = 'run'; left = def.ms; s.status = 'running'; s.startedAt = Date.now();\n    }\n    publish();\n  };\n  const start = () => {\n    clearInterval(timer);\n    steps = SCRIPT.map(({ ms, wait, ...s }) => ({ ...s, status: 'pending' }));\n    i = 0; phase = '';\n    el.selected = '';\n    enter();\n    timer = setInterval(() => {\n      left -= TICK;\n      if (left > 0) return;\n      if (phase === 'wait') { enter(); return; }\n      steps[i].status = 'done';\n      steps[i].durationMs = SCRIPT[i].ms;\n      i++; phase = '';\n      enter();\n    }, TICK);\n  };\n  el.addEventListener('vg-step-select', (e) => { ev.textContent = `vg-step-select { stepId: ${JSON.stringify(e.detail.stepId)} }`; });\n  document.getElementById('track-replay').addEventListener('click', start);\n  start();\n</script>",
-   "code": "<vg-run-track id=\"track\" label=\"the refund for order #4821\"></vg-run-track>\n\n<script type=\"module\">\n  const SCRIPT = [\n    { id: 's1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', targets: ['Ticket #9912'], ms: 800 },\n    { id: 's2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', ms: 700 },\n    { id: 's3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', targets: ['“Damaged item”'], ms: 600 },\n    { id: 's4', label: 'Refund 84,00 €', tool: 'refunds.create', tier: 'costly', targets: ['order #4821'], ms: 2400, wait: 1400 },\n    { id: 's5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['Camille Durand'], ms: 900, wait: 1400 },\n    { id: 's6', label: 'Close the ticket', tool: 'tickets.close', tier: 'write', ms: 500 },\n  ];\n  const el = document.getElementById('track');\n  const ev = document.getElementById('track-ev');\n  const TICK = 100;\n  let steps, i, phase, left, timer;\n\n  const publish = () => { el.steps = steps.map((s) => ({ ...s })); };\n  const enter = () => {\n    const def = SCRIPT[i];\n    if (!def) { clearInterval(timer); publish(); return; }\n    const s = steps[i];\n    if (def.wait && phase !== 'run') { phase = 'wait'; left = def.wait; s.status = 'waiting'; }\n    else {\n      if (def.wait) s.approval = 'approved';\n      phase = 'run'; left = def.ms; s.status = 'running'; s.startedAt = Date.now();\n    }\n    publish();\n  };\n  const start = () => {\n    clearInterval(timer);\n    steps = SCRIPT.map(({ ms, wait, ...s }) => ({ ...s, status: 'pending' }));\n    i = 0; phase = '';\n    el.selected = '';\n    enter();\n    timer = setInterval(() => {\n      left -= TICK;\n      if (left > 0) return;\n      if (phase === 'wait') { enter(); return; }\n      steps[i].status = 'done';\n      steps[i].durationMs = SCRIPT[i].ms;\n      i++; phase = '';\n      enter();\n    }, TICK);\n  };\n  el.addEventListener('vg-step-select', (e) => { ev.textContent = `vg-step-select { stepId: ${JSON.stringify(e.detail.stepId)} }`; });\n  document.getElementById('track-replay').addEventListener('click', start);\n  start();\n</script>",
+   "code": "<vg-run-track id=\"track\" label=\"the refund for order #4821\"></vg-run-track>\n<button type=\"button\" id=\"track-replay\">Replay</button>\n<p id=\"track-ev\">Select a station to see the event.</p>\n<script type=\"module\">\n  const SCRIPT = [\n    { id: 's1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', targets: ['Ticket #9912'], ms: 800 },\n    { id: 's2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', ms: 700 },\n    { id: 's3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', targets: ['“Damaged item”'], ms: 600 },\n    { id: 's4', label: 'Refund 84,00 €', tool: 'refunds.create', tier: 'costly', targets: ['order #4821'], ms: 2400, wait: 1400 },\n    { id: 's5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['Camille Durand'], ms: 900, wait: 1400 },\n    { id: 's6', label: 'Close the ticket', tool: 'tickets.close', tier: 'write', ms: 500 },\n  ];\n  const el = document.getElementById('track');\n  const ev = document.getElementById('track-ev');\n  const TICK = 100;\n  let steps, i, phase, left, timer;\n\n  const publish = () => { el.steps = steps.map((s) => ({ ...s })); };\n  const enter = () => {\n    const def = SCRIPT[i];\n    if (!def) { clearInterval(timer); publish(); return; }\n    const s = steps[i];\n    if (def.wait && phase !== 'run') { phase = 'wait'; left = def.wait; s.status = 'waiting'; }\n    else {\n      if (def.wait) s.approval = 'approved';\n      phase = 'run'; left = def.ms; s.status = 'running'; s.startedAt = Date.now();\n    }\n    publish();\n  };\n  const start = () => {\n    clearInterval(timer);\n    steps = SCRIPT.map(({ ms, wait, ...s }) => ({ ...s, status: 'pending' }));\n    i = 0; phase = '';\n    el.selected = '';\n    enter();\n    timer = setInterval(() => {\n      left -= TICK;\n      if (left > 0) return;\n      if (phase === 'wait') { enter(); return; }\n      steps[i].status = 'done';\n      steps[i].durationMs = SCRIPT[i].ms;\n      i++; phase = '';\n      enter();\n    }, TICK);\n  };\n  el.addEventListener('vg-step-select', (e) => { ev.textContent = `vg-step-select { stepId: ${JSON.stringify(e.detail.stepId)} }`; });\n  document.getElementById('track-replay').addEventListener('click', start);\n  start();\n</script>",
    "react": ""
   },
   {
@@ -41,8 +41,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<vg-run-track id=\"track\" label=\"the weekly refund batch\"></vg-run-track>\n<script type=\"module\">\n  const rows = [\n    ['Read this week’s refund requests', 'read', 'done', 2300], ['Match each request to its order', 'read', 'done', 4100],\n    ['Check the policy for 14 orders', 'read', 'done', 1900], ['Label 14 tickets', 'write', 'done', 2600],\n    ['Refund order #4790', 'costly', 'done', 1200], ['Refund order #4795', 'costly', 'done', 1100],\n    ['Refund order #4802', 'costly', 'done', 1300], ['Refund order #4807', 'costly', 'failed', 600],\n    ['Refund order #4811', 'costly', 'pending'], ['Refund order #4816', 'costly', 'pending'],\n    ['Refund order #4821', 'costly', 'pending'], ['Draft 14 confirmation emails', 'write', 'pending'],\n    ['Send 14 emails', 'costly', 'pending'], ['Close 14 tickets', 'write', 'pending'],\n  ];\n  document.getElementById('track').steps = rows.map(([label, tier, status, durationMs], n) => ({\n    id: `b${n + 1}`, label, tier, status, durationMs,\n    ...(status === 'failed' ? { error: 'Finance API refused the request: the card for order #4807 was closed by the bank.' } : {}),\n  }));\n</script>",
-   "code": "<vg-run-track id=\"track\" label=\"the weekly refund batch\"></vg-run-track>\n<script type=\"module\">\n  const rows = [\n    ['Read this week’s refund requests', 'read', 'done', 2300], ['Match each request to its order', 'read', 'done', 4100],\n    ['Check the policy for 14 orders', 'read', 'done', 1900], ['Label 14 tickets', 'write', 'done', 2600],\n    ['Refund order #4790', 'costly', 'done', 1200], ['Refund order #4795', 'costly', 'done', 1100],\n    ['Refund order #4802', 'costly', 'done', 1300], ['Refund order #4807', 'costly', 'failed', 600],\n    ['Refund order #4811', 'costly', 'pending'], ['Refund order #4816', 'costly', 'pending'],\n    ['Refund order #4821', 'costly', 'pending'], ['Draft 14 confirmation emails', 'write', 'pending'],\n    ['Send 14 emails', 'costly', 'pending'], ['Close 14 tickets', 'write', 'pending'],\n  ];\n  document.getElementById('track').steps = rows.map(([label, tier, status, durationMs], n) => ({\n    id: `b${n + 1}`, label, tier, status, durationMs,\n    ...(status === 'failed' ? { error: 'Finance API refused the request: the card for order #4807 was closed by the bank.' } : {}),\n  }));\n</script>",
+   "body": "<vg-run-track id=\"track\" label=\"the weekly refund batch\"></vg-run-track>\n<script type=\"module\">\n  const rows = [\n    ['Read this week’s refund requests', 'read', 'done', 2300], ['Match each request to its order', 'read', 'done', 4100],\n    ['Check the policy for 14 orders', 'read', 'done', 1900], ['Label 14 tickets', 'write', 'done', 2600],\n    ['Refund order #6111', 'costly', 'done', 1200], ['Refund order #6112', 'costly', 'done', 1100],\n    ['Refund order #6113', 'costly', 'done', 1300], ['Refund order #6114', 'costly', 'failed', 600],\n    ['Refund order #6115', 'costly', 'pending'], ['Refund order #6116', 'costly', 'pending'],\n    ['Refund order #4821', 'costly', 'pending'], ['Draft 14 confirmation emails', 'write', 'pending'],\n    ['Send 14 emails', 'costly', 'pending'], ['Close 14 tickets', 'write', 'pending'],\n  ];\n  document.getElementById('track').steps = rows.map(([label, tier, status, durationMs], n) => ({\n    id: `b${n + 1}`, label, tier, status, durationMs,\n    ...(status === 'failed' ? { error: 'Finance API refused the request: the card for order #6114 was closed by the bank.' } : {}),\n  }));\n</script>",
+   "code": "<vg-run-track id=\"track\" label=\"the weekly refund batch\"></vg-run-track>\n<script type=\"module\">\n  const rows = [\n    ['Read this week’s refund requests', 'read', 'done', 2300], ['Match each request to its order', 'read', 'done', 4100],\n    ['Check the policy for 14 orders', 'read', 'done', 1900], ['Label 14 tickets', 'write', 'done', 2600],\n    ['Refund order #6111', 'costly', 'done', 1200], ['Refund order #6112', 'costly', 'done', 1100],\n    ['Refund order #6113', 'costly', 'done', 1300], ['Refund order #6114', 'costly', 'failed', 600],\n    ['Refund order #6115', 'costly', 'pending'], ['Refund order #6116', 'costly', 'pending'],\n    ['Refund order #4821', 'costly', 'pending'], ['Draft 14 confirmation emails', 'write', 'pending'],\n    ['Send 14 emails', 'costly', 'pending'], ['Close 14 tickets', 'write', 'pending'],\n  ];\n  document.getElementById('track').steps = rows.map(([label, tier, status, durationMs], n) => ({\n    id: `b${n + 1}`, label, tier, status, durationMs,\n    ...(status === 'failed' ? { error: 'Finance API refused the request: the card for order #6114 was closed by the bank.' } : {}),\n  }));\n</script>",
    "react": ""
   },
   {
@@ -55,7 +55,7 @@
    "card": false,
    "imports": [],
    "body": "<vg-run-track id=\"track\" label=\"the reply to ticket #9871\"></vg-run-track>\n<div class=\"ex-bar\" data-nocode>\n  <p class=\"ex-ev\" id=\"track-ev\">Select a station to see the event.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('track');\n  el.steps = [\n    { id: 'c1', label: 'Read ticket #9871', tier: 'read', status: 'done', durationMs: 900 },\n    { id: 'c2', label: 'Draft a reply', tier: 'write', status: 'done', durationMs: 3200 },\n    { id: 'c3', label: 'Send the reply', tier: 'costly', status: 'done', durationMs: 700, approval: 'approved' },\n  ];\n  el.selected = 'c2';\n  el.addEventListener('vg-step-select', (e) => { document.getElementById('track-ev').textContent = `vg-step-select { stepId: ${JSON.stringify(e.detail.stepId)} }`; });\n</script>",
-   "code": "<vg-run-track id=\"track\" label=\"the reply to ticket #9871\"></vg-run-track>\n\n<script type=\"module\">\n  const el = document.getElementById('track');\n  el.steps = [\n    { id: 'c1', label: 'Read ticket #9871', tier: 'read', status: 'done', durationMs: 900 },\n    { id: 'c2', label: 'Draft a reply', tier: 'write', status: 'done', durationMs: 3200 },\n    { id: 'c3', label: 'Send the reply', tier: 'costly', status: 'done', durationMs: 700, approval: 'approved' },\n  ];\n  el.selected = 'c2';\n  el.addEventListener('vg-step-select', (e) => { document.getElementById('track-ev').textContent = `vg-step-select { stepId: ${JSON.stringify(e.detail.stepId)} }`; });\n</script>",
+   "code": "<vg-run-track id=\"track\" label=\"the reply to ticket #9871\"></vg-run-track>\n<p id=\"track-ev\">Select a station to see the event.</p>\n<script type=\"module\">\n  const el = document.getElementById('track');\n  el.steps = [\n    { id: 'c1', label: 'Read ticket #9871', tier: 'read', status: 'done', durationMs: 900 },\n    { id: 'c2', label: 'Draft a reply', tier: 'write', status: 'done', durationMs: 3200 },\n    { id: 'c3', label: 'Send the reply', tier: 'costly', status: 'done', durationMs: 700, approval: 'approved' },\n  ];\n  el.selected = 'c2';\n  el.addEventListener('vg-step-select', (e) => { document.getElementById('track-ev').textContent = `vg-step-select { stepId: ${JSON.stringify(e.detail.stepId)} }`; });\n</script>",
    "react": ""
   }
  ],
@@ -90,7 +90,14 @@
    "type": "String",
    "default": "'auto'",
    "reflect": false,
-   "doc": "auto | full | mid | lean | dense. Auto gives up the tier, then the names, then the times as the room shrinks."
+   "doc": "auto | full | mid | lean | dense. Auto gives up the tier, then the names, then the times as the room shrinks.",
+   "values": [
+    "auto",
+    "full",
+    "mid",
+    "lean",
+    "dense"
+   ]
   },
   {
    "name": "label",
@@ -104,7 +111,14 @@
    "attr": "blocked",
    "type": "String",
    "reflect": false,
-   "doc": "The run is held for the user and no step says so: question | plan | budget | approval, or your own words"
+   "doc": "The run is held for the user and no step says so: question | plan | budget | approval, or your own words",
+   "values": [
+    "question",
+    "plan",
+    "budget",
+    "approval"
+   ],
+   "open": true
   },
   {
    "name": "names",
@@ -112,7 +126,11 @@
    "type": "String",
    "default": "'current'",
    "reflect": false,
-   "doc": "Captions in the compact densities: current (only the current station, the default) | all (every station keeps a short name, under its own station)"
+   "doc": "Captions in the compact densities: current (only the current station, the default) | all (every station keeps a short name, under its own station)",
+   "values": [
+    "current",
+    "all"
+   ]
   },
   {
    "name": "legend",
@@ -120,7 +138,11 @@
    "type": "String",
    "default": "'auto'",
    "reflect": false,
-   "doc": "Key of the shapes under the line: auto (only the tiers this run uses) | off"
+   "doc": "Key of the shapes under the line: auto (only the tiers this run uses) | off",
+   "values": [
+    "auto",
+    "off"
+   ]
   },
   {
    "name": "approvals",

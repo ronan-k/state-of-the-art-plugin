@@ -846,3 +846,12 @@ test('series colours stay apart from each other and from the surface, in light a
     }
   }
 });
+
+test('audit log marks do not read a radius token, so a brand cannot change their shape', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../observe/audit-log.js', import.meta.url), 'utf8');
+  const lines = src.split('\n').filter((l) => /^\s*\..*\.(node|rail)\b.*\{|^\s*\.(node|rail)\b.*\{/.test(l));
+  assert.ok(lines.length >= 5);
+  for (const line of lines) assert.doesNotMatch(line, /radius-|var\(--vg-radius/, line.trim());
+  assert.match(lines.find((l) => /^\s*\.node \{/.test(l)), /border-radius: 50%/);
+});

@@ -1093,3 +1093,14 @@ describe('stream', () => {
     assert.equal(batches.length, 2, 'flush with nothing pending does nothing');
   });
 });
+
+test('a link placed straight in a slot takes the kit link colour, not the browser blue', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const f of ['chat/message.js', 'chat/reasoning.js', 'agent/rationale.js', 'agent/receipt.js', 'genui/host-card.js']) {
+    const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+    const at = src.search(/::slotted\(a\) \{ color: var\(--vg-ink\);/);
+    assert.ok(at > 0, f);
+    // Same element, so a later or stronger ::slotted(*) colour would win over it.
+    assert.doesNotMatch(src.slice(at + 12), /::slotted\(\*\) \{[^}]*[ ;]color:/, f);
+  }
+});

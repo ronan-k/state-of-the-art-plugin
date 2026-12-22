@@ -45,6 +45,12 @@
   .h-live-ph b + b { width: 72px; }
   .h-live figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
   .h-live figcaption .dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--l-signal); vertical-align: 1px; }
+  .h-live figcaption .l-label { margin-right: auto; }
+  .h-live-controls { display: inline-flex; gap: 6px; }
+  .h-live-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); font-size: 13px; font-weight: 550; cursor: pointer; }
+  .h-live-controls [data-hero="toggle"] { min-width: 80px; }
+  .h-live-controls button:hover { border-color: var(--l-fg); }
+  .h-live-controls svg { width: 14px; height: 14px; }
   .h-live figcaption a { font-size: 14px; font-weight: 600; color: var(--l-signal-text); white-space: nowrap; }
   .h-live figcaption a::after { content: " →"; }
 
@@ -177,9 +183,15 @@
     .h-filter[data-q-open] .h-q { display: block; flex: 1; width: auto; min-width: 0; }
     .h-filter[data-q-open] .h-chips { display: none; }
     .h-install .l-code pre { padding: 42px 16px 12px; }
+    .h-install .l-pm .l-line { padding-left: 14px; }
     .h-install .l-line code { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); padding-right: 16px; }
     .h-live-well { min-height: 240px; }
     .h-live { margin-top: 22px; }
+    /* What is playing on one line, its controls and the way in on the next, at a thumb's size */
+    .h-live figcaption { flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    .h-live figcaption .l-label { flex: 1 0 100%; }
+    .h-live-controls button { height: 40px; padding: 0 14px; font-size: 14px; }
+    .h-live-controls [data-hero="toggle"] { min-width: 92px; }
     .h-install { margin-top: 20px; }
     .h-lib-head { grid-template-columns: auto minmax(0, 1fr); }
     .h-lib-head { align-items: center; }
@@ -203,7 +215,7 @@
       <div class="h-live-well" id="h-live-well">
         <div class="h-live-ph" aria-hidden="true"><span class="chip"></span><i class="t"></i><i></i><i class="s"></i><hr><i class="s"></i><i class="s"></i><i class="s"></i><span class="btns"><b></b><b></b></span></div>
       </div>
-      <figcaption><span class="l-label"><span class="dot" aria-hidden="true"></span><span id="h-live-code"></span> · running</span><a id="h-live-link" href="c.html">Open the part</a></figcaption>
+      <figcaption><span class="l-label"><span class="dot" aria-hidden="true"></span><span id="h-live-code"></span> · <span id="h-live-state">running</span></span><span class="h-live-controls" id="h-live-controls" role="group" aria-label="Playback of the live part" hidden><button type="button" data-hero="toggle">Pause</button><button type="button" data-hero="replay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8a5.500 5.500 0 1 0 1.700-4"/><path d="M2.300 2.300v2.900h2.900"/></svg>Replay</button></span><a id="h-live-link" href="c.html">Open the part</a></figcaption>
     </figure>
     <div class="h-act">
       <div class="h-install" id="h-install"></div>

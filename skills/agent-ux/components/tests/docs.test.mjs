@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { build, parseProps, parseEvents, parseExamples, mdBlocks } from '../docs/build.mjs';
+import { build, choices, parseProps, parseEvents, parseExamples, mdBlocks } from '../docs/build.mjs';
+import { searchParts, brief, htmlSnippet, htmlWithProps, jsxWithProps, reactCode, literal, addCommand, MANAGERS } from '../docs/code.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const files = build();
@@ -82,4 +83,166 @@ test('mdBlocks sorts tables by topic and escapes markup', () => {
   const b = mdBlocks('| Prop | Type |\n|---|---|\n| `a` | <b> |\n\nKeyboard: Tab moves on.\n\n| Event | Detail |\n|---|---|\n| `vg-x` | none |');
   assert.deepEqual(b.map((x) => x.topic), ['props', 'keyboard', 'events']);
   assert.match(b[0].html, /&lt;b&gt;/);
+});
+
+test('every prop and event in a part’s source is in its data', () => {
+  // Read line by line, on purpose not with the scanner of docs/build.mjs: the two have to agree.
+  for (const tag of Object.keys(index.parts)) {
+    const part = files[`parts/${tag}.json`];
+    const src = readFileSync(join(ROOT, part.file), 'utf8');
+    const cls = src.match(new RegExp(`define\\(\\s*'${tag}'\\s*,\\s*(\\w+)`))[1];
+    // One class is declared inside a function: its lines start two spaces in.
+    const pad = src.match(new RegExp(`^( *)(?:export )?class ${cls}\\b`, 'm'))?.[1] ?? '';
+    const flat = pad ? src.replace(new RegExp(`^${pad}`, 'gm'), '') : src;
+    const own = flat.split(/^(?=(?:export )?class )/m).find((t) => new RegExp(`^(?:export )?class ${cls}\\b`).test(t));
+    assert.ok(own, `${tag}: class ${cls} not found in ${part.file}`);
+    const code = own.replace(/^\s*(?:\/\/|\/?\*).*$/gm, '');
+    const declared = [];
+    const props = code.match(/^ {2}static props = \{(.*)\};$|^ {2}static props = \{\n([\s\S]*?)^ {2}\};/m);
+    if (props) for (const m of (props[1] ?? props[2]).matchAll(props[1] ? /(\w+): (?=\{|[A-Z])/g : /^ {4}(\w+):/gm)) declared.push(m[1]);
+    assert.deepEqual(part.props.map((p) => p.name), declared, `${tag}: props`);
+    const names = new Set(part.events.map((e) => e.name));
+    const fired = code.split('\n').filter((l) => /\bemit\(|new CustomEvent\(/.test(l)).flatMap((l) => [...l.matchAll(/(?:emit|CustomEvent)\([^,]*?'(vg-[a-z0-9-]+)'/g)].map((m) => m[1]));
+    for (const name of fired) assert.ok(names.has(name), `${tag} fires ${name}, its data does not say so`);
+    // A name handed to a method that emits it: every vg- name the part writes as a call's argument is an event.
+    if (/\bemit\([a-z]\w*,/.test(code)) assert.ok(names.size > 0, `${tag} emits through a variable and has no event in its data`);
+  }
+  const count = (tag) => [files[`parts/${tag}.json`].props.length, files[`parts/${tag}.json`].events.map((e) => e.name)];
+  assert.deepEqual(count('vg-email-draft'), [8, ['vg-email-change', 'vg-email-send']]);
+  assert.deepEqual(count('vg-eval-scorecard'), [4, ['vg-eval-cell', 'vg-eval-compare']]);
+  assert.deepEqual(count('vg-trust-metrics'), [2, ['vg-autonomy-review']]);
+  assert.deepEqual(count('vg-failure')[1], ['vg-run-resume', 'vg-run-retry', 'vg-handoff']);
+});
+
+test('the scanner reads past nested templates, apostrophes and regular expressions', () => {
+  const src = "x: html`${a ? html`the agent's draft {` : ''}`, y: 4 / 2, z: /[/'\"}]/g, ";
+  const props = parseProps(`static props = { ${src} last: { type: Number, attr: false } };`);
+  assert.equal(props.at(-1).name, 'last');
+  assert.equal(props.at(-1).attr, '');
+});
+
+test('parseEvents follows a name passed to the method that emits, and sees events that do not bubble', () => {
+  const ev = parseEvents(`
+  act(event, detail) {
+    if (this.emit(event, detail, { cancelable: true })) this.done = true;
+  }
+  retry() { this.act('vg-retry', { from: [1, 2] }); }
+  pick(id) { return this.dispatchEvent(new CustomEvent('vg-pick', { detail: { id }, cancelable: true })); }
+`);
+  assert.deepEqual(ev, [{ name: 'vg-retry', cancelable: true }, { name: 'vg-pick', cancelable: true, bubbles: false }]);
+});
+
+/* ---------- search ---------- */
+
+test('every part has search words, and they find it', () => {
+  for (const p of Object.values(index.parts)) {
+    assert.ok(p.k.trim().split(/\s+/).length >= 2, `${p.tag} has no search words (k) in docs/parts.meta.json`);
+    assert.ok(searchParts(index, p.k.split(' ')[0]).includes(p), `${p.tag} is not found by its own word “${p.k.split(' ')[0]}”`);
+  }
+});
+
+test('searchParts: a word for the job finds the part, a tag finds itself first', () => {
+  const tags = (q) => searchParts(index, q).map((p) => p.tag);
+  assert.ok(tags('undo').includes('vg-receipt'));
+  assert.equal(tags('<vg-plan>')[0], 'vg-plan');
+  assert.equal(tags('AG01')[0], index.libs[0].parts[0]);
+  assert.equal(tags('').length, Object.keys(index.parts).length);
+  assert.deepEqual(tags('zzzz'), []);
+});
+
+/* ---------- what the pages copy ---------- */
+
+test('the brief for an agent names the tag, what it is, its props, its events and an example', () => {
+  for (const tag of Object.keys(index.parts)) {
+    const part = files[`parts/${tag}.json`];
+    const text = brief(index, part);
+    assert.ok(text.startsWith(`# <${tag}> (${part.name})`), tag);
+    assert.ok(text.includes(part.d), `${tag}: description`);
+    const section = (name) => text.split(`\n## ${name}`)[1].split('\n## ')[0];
+    for (const p of part.props) assert.ok(section('Props').includes(`\`${p.name}\` (${p.type}`), `${tag}: prop ${p.name}`);
+    if (part.events.length) assert.match(section('Events'), /`vg-[a-z-]+`/, `${tag}: events`);
+    else assert.ok(section('Events').trim(), `${tag}: says it has no events`);
+    assert.match(section('Example'), /```html\n[\s\S]+```/, `${tag}: example`);
+    assert.ok(!/`undefined`|\[object/.test(section('Props') + section('Events')), tag);
+  }
+  const failure = brief(index, files['parts/vg-failure.json']);
+  assert.match(failure, /vg-run-resume/);
+});
+
+test('every part installs from the registry with a React component', () => {
+  for (const tag of Object.keys(index.parts)) {
+    const { install } = files[`parts/${tag}.json`];
+    assert.ok(install?.item && install.component && install.target, `${tag} has no registry item with a wrapper`);
+  }
+});
+
+test('addCommand writes the shadcn line of each package manager', () => {
+  assert.deepEqual(MANAGERS.map((m) => addCommand(m, 'https://x.test/a.json')), [
+    'npx shadcn@latest add https://x.test/a.json', 'pnpm dlx shadcn@latest add https://x.test/a.json',
+    'yarn dlx shadcn@latest add https://x.test/a.json', 'bunx --bun shadcn@latest add https://x.test/a.json',
+  ]);
+});
+
+test('copied code keeps what its script reaches by id, and its imports start at the kit’s root', () => {
+  for (const tag of Object.keys(index.parts)) {
+    const part = files[`parts/${tag}.json`];
+    for (const ex of part.examples) {
+      const code = htmlSnippet(part, ex);
+      assert.doesNotMatch(code, /['"]\.\.\/[a-z]+\//, `${tag}#${ex.id} imports from outside the kit`);
+      for (const m of code.matchAll(/getElementById\('([\w-]+)'\)/g)) {
+        assert.ok(new RegExp(`id="${m[1]}"|id = ['"\`]${m[1]}|id: '${m[1]}'`).test(code), `${tag}#${ex.id}: the script reaches #${m[1]}, the copied markup has none`);
+      }
+    }
+  }
+});
+
+/* ---------- the props playground ---------- */
+
+const PART = {
+  tag: 'vg-x', file: 'agent/x.js', events: [], slots: [],
+  props: [
+    { name: 'label', attr: 'label', type: 'String' }, { name: 'maxRows', attr: 'max-rows', type: 'Number', default: '3' },
+    { name: 'open', attr: 'open', type: 'Boolean' }, { name: 'wrap', attr: 'wrap', type: 'Boolean', default: 'true' },
+    { name: 'plan', attr: 'plan', type: 'Object' }, { name: 'tone', attr: 'tone', type: 'String', default: "'calm'" },
+  ],
+  install: { component: 'VgX', target: 'components/agent-ux/x.tsx', handlers: ['onOpen'] },
+};
+
+test('htmlWithProps writes plain props as attributes of the first element only', () => {
+  const code = '<!-- <vg-x label="no"> -->\n<vg-x id="a" label="One > two" open></vg-x>\n<vg-x label="b"></vg-x>';
+  assert.equal(htmlWithProps(PART, code, {}), code);
+  assert.equal(htmlWithProps(PART, code, { label: 'A "b" & c', maxRows: 5, open: false, wrap: false }),
+    '<!-- <vg-x label="no"> -->\n<vg-x id="a" label="A &quot;b&quot; &amp; c" max-rows="5" wrap="false"></vg-x>\n<vg-x label="b"></vg-x>');
+  assert.equal(htmlWithProps(PART, '<vg-x\n  id="a"></vg-x>', { open: true }), '<vg-x\n  id="a"\n  open></vg-x>');
+  assert.equal(htmlWithProps(PART, '<vg-x tone="loud"></vg-x>', { tone: '' }), '<vg-x tone=""></vg-x>');
+});
+
+test('htmlWithProps sets rich props, and what the example’s script sets, after that script', () => {
+  const out = htmlWithProps(PART, "<vg-x id=\"a\"></vg-x>\n<script type=\"module\">\n  a.label = 'x';\n</script>", { label: 'y', plan: { id: 1, note: '</script>' } });
+  assert.match(out, /<vg-x id="a"><\/vg-x>/);
+  assert.ok(out.endsWith('<script type="module">\n  const el = document.querySelector("vg-x");\n  el.label = "y";\n  el.plan = { id: 1, note: "<\\/script>" };\n</script>'), out);
+});
+
+test('jsxWithProps replaces, adds and removes props of the first component', () => {
+  const code = '<VgXList />\n<VgX\n  plan={{ a: "}" }}\n  open\n  onOpen={(e) => go(e)}\n/>';
+  assert.equal(jsxWithProps(PART, code, { plan: { b: 2 }, open: false, label: 'Hi "you"', maxRows: 4 }),
+    '<VgXList />\n<VgX\n  plan={{ b: 2 }}\n  onOpen={(e) => go(e)}\n  label={"Hi \\"you\\""}\n  maxRows={4}\n/>');
+  assert.equal(jsxWithProps(PART, '<VgX label="a">b</VgX>', { label: 'c', wrap: false }), '<VgX label="c" wrap={false}>b</VgX>');
+});
+
+test('reactCode prints the props an example holds and leaves out defaults', () => {
+  const out = reactCode(PART, { label: 'Hi', maxRows: 3, open: true, wrap: true, plan: { a: 1 }, tone: 'calm' });
+  assert.ok(out.endsWith('<VgX label="Hi" open plan={plan} onOpen={(e) => console.log(e.detail)} />'), out);
+});
+
+test('literal prints data that reads back the same', () => {
+  const v = { id: 'a', 'kebab-key': [1, null, true, { deep: 'x'.repeat(90) }], none: [], text: 'line\n"q"' };
+  assert.deepEqual(new Function(`return ${literal(v)}`)(), v);
+});
+
+test('choices reads the values a comment lists', () => {
+  assert.deepEqual(choices('Force a state: loading | ready'), { values: ['loading', 'ready'], open: false });
+  assert.deepEqual(choices("'' | 'resuming' | 'failed'. Set by the part"), { values: ['', 'resuming', 'failed'], open: false });
+  assert.deepEqual(choices('observe | ask, or your own sentence'), { values: ['observe', 'ask'], open: true });
+  assert.equal(choices('A sentence, no list'), null);
 });

@@ -76,7 +76,17 @@
    "type": "String",
    "default": "'listening'",
    "reflect": true,
-   "doc": "Presence state of the agent: listening | thinking | speaking | acting | waiting | error | offline | idle"
+   "doc": "Presence state of the agent: listening | thinking | speaking | acting | waiting | error | offline | idle",
+   "values": [
+    "listening",
+    "thinking",
+    "speaking",
+    "acting",
+    "waiting",
+    "error",
+    "offline",
+    "idle"
+   ]
   },
   {
    "name": "label",
@@ -143,7 +153,13 @@
    "type": "String",
    "default": "''",
    "reflect": true,
-   "doc": "'' | denied | no-microphone | unsupported : shows the explanation instead of the session"
+   "doc": "'' | denied | no-microphone | unsupported : shows the explanation instead of the session",
+   "values": [
+    "",
+    "denied",
+    "no-microphone",
+    "unsupported"
+   ]
   },
   {
    "name": "agent",

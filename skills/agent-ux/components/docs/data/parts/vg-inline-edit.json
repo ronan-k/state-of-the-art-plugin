@@ -28,8 +28,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit label=\"Internal note\" value=\"Carrier accepted the claim; replacement ships Monday\" state=\"saving\"></vg-inline-edit>\n</div>",
-   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit label=\"Internal note\" value=\"Carrier accepted the claim; replacement ships Monday\" state=\"saving\"></vg-inline-edit>\n</div>",
+   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit label=\"Internal note\" value=\"Carrier accepted the claim; refund of 84,00 € sent to the Visa ending 4410\" state=\"saving\"></vg-inline-edit>\n</div>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit label=\"Internal note\" value=\"Carrier accepted the claim; refund of 84,00 € sent to the Visa ending 4410\" state=\"saving\"></vg-inline-edit>\n</div>",
    "react": ""
   },
   {
@@ -54,8 +54,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit label=\"Internal note\" value=\"Customer says the parcel was left outside in the rain at 8 quai Rambaud, Lyon, and the lamp shade is warped as well as the base being cracked. She would prefer a replacement to a refund if one can ship before Christmas.\"></vg-inline-edit>\n</div>",
-   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit label=\"Internal note\" value=\"Customer says the parcel was left outside in the rain at 8 quai Rambaud, Lyon, and the lamp shade is warped as well as the base being cracked. She would prefer a replacement to a refund if one can ship before Christmas.\"></vg-inline-edit>\n</div>",
+   "body": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit label=\"Internal note\" value=\"Customer says the box looked fine but the lamp base has a crack right across it, and she cannot use the lamp. She prefers a refund to a replacement, on the Visa ending 4410, and does not want to send the lamp back.\"></vg-inline-edit>\n</div>",
+   "code": "<div class=\"ex-panel ex-medium\">\n  <vg-inline-edit label=\"Internal note\" value=\"Customer says the box looked fine but the lamp base has a crack right across it, and she cannot use the lamp. She prefers a refund to a replacement, on the Visa ending 4410, and does not want to send the lamp back.\"></vg-inline-edit>\n</div>",
    "react": ""
   }
  ],
@@ -98,7 +98,14 @@
    "type": "String",
    "default": "'idle'",
    "reflect": true,
-   "doc": "idle | editing | saving | saved | failed"
+   "doc": "idle | editing | saving | saved | failed",
+   "values": [
+    "idle",
+    "editing",
+    "saving",
+    "saved",
+    "failed"
+   ]
   },
   {
    "name": "error",

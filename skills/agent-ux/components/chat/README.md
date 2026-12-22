@@ -122,7 +122,12 @@ CSS custom properties: `--vg-thread-measure` (760px), `--vg-thread-pad`, `--vg-t
 | Slot | |
 |---|---|
 | default | The content, typically `<vg-reasoning>` then `<vg-markdown>`. Plain text for a user message. |
-| `sources` | Sources under the content. |
+| `sources` | Sources under the content. Links put here directly sit side by side; anything else takes its own line. |
+
+Links: an `<a>` placed directly in a slot takes the kit's link colour (`--vg-ink`), so it follows the brand; the same
+holds for `<vg-reasoning>`, `<vg-rationale>`, `<vg-receipt>` and `<vg-host-card>`. A part cannot style a link wrapped in
+another element (`<p slot="sources"><a>…</a></p>`): that one belongs to the page and keeps the browser's blue until the
+page says `vg-message a { color: var(--vg-ink); }`. Your own `a` rules always win over the kit's.
 
 | Event | Detail | Cancelable |
 |---|---|---|

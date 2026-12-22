@@ -76,7 +76,17 @@
    "type": "String",
    "default": "'idle'",
    "reflect": true,
-   "doc": "idle | listening | thinking | speaking | acting | waiting | error | offline"
+   "doc": "idle | listening | thinking | speaking | acting | waiting | error | offline",
+   "values": [
+    "idle",
+    "listening",
+    "thinking",
+    "speaking",
+    "acting",
+    "waiting",
+    "error",
+    "offline"
+   ]
   },
   {
    "name": "level",

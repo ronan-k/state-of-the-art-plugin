@@ -1,6 +1,10 @@
 // Shared by every page of the library site: the top bar, the command palette (⌘K), the page theme,
 // live preview frames, code blocks with copy. No dependency, no kit import: previews live in frames.
 
+import { searchParts, addCommand, MANAGERS } from './code.js';
+
+export { searchParts, htmlSnippet } from './code.js';
+
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -100,29 +104,7 @@ export async function mountShell(active) {
   return index;
 }
 
-/* ---------- search ---------- */
-
-/** Rank parts against a query: tag, name, search words (parts.meta.json), library, description. Empty query keeps catalogue order. */
-export function searchParts(index, query) {
-  const all = index.libs.flatMap((l) => l.parts.map((t) => index.parts[t]));
-  const q = query.trim().toLowerCase().replace(/^<|>$/g, '');
-  if (!q) return all;
-  const words = q.split(/\s+/);
-  const scored = [];
-  for (const p of all) {
-    const lib = index.libs.find((l) => l.id === p.lib);
-    const hay = { tag: p.tag, name: p.name.toLowerCase(), code: p.code.toLowerCase().replace('·', ''), lib: lib.name.toLowerCase(), d: p.d.toLowerCase(), k: (p.k || '').split(' ') };
-    let score = 0;
-    for (const w of words) {
-      const s = hay.tag === w || hay.tag === 'vg-' + w ? 100 : hay.tag.startsWith('vg-' + w) || hay.name.startsWith(w) ? 60
-        : hay.tag.includes(w) || hay.name.includes(w) ? 40 : hay.code === w.replace(/[·\s-]/g, '') ? 50 : hay.k.includes(w) ? 35 : hay.lib === w ? 25 : w.length > 2 && hay.k.some((k) => k.startsWith(w)) ? 20 : hay.d.includes(w) ? 10 : -1;
-      if (s < 0) { score = -1; break; }
-      score += s;
-    }
-    if (score >= 0) scored.push([score, p]);
-  }
-  return scored.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
-}
+/* ---------- search palette ---------- */
 
 function buildPalette(index) {
   const dlg = document.createElement('dialog');
@@ -130,7 +112,7 @@ function buildPalette(index) {
   dlg.setAttribute('aria-label', 'Search parts');
   dlg.innerHTML = `
     <input type="text" role="combobox" aria-expanded="true" aria-controls="l-pal-list" aria-autocomplete="list" placeholder="Search parts: plan, receipt, voice…" autocomplete="off" spellcheck="false">
-    <ul id="l-pal-list" role="listbox" aria-label="Parts"></ul>
+    <ul id="l-pal-list" role="listbox" tabindex="-1" aria-label="Parts"></ul>
     <footer><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></footer>`;
   document.body.append(dlg);
   const input = $('input', dlg);
@@ -172,9 +154,10 @@ const frames = new Map();
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || e.data?.source !== 'vg-frame') return;
   const f = frames.get(e.data.fid);
-  if (!f) return;
+  if (!f || e.source !== f.el.contentWindow) return;
   if (e.data.type === 'ready' || e.data.type === 'failed') { f.el.setAttribute('data-ready', ''); f.settled?.(); if (e.data.type === 'ready') f.onReady?.(); }
   if (e.data.type === 'size') f.onSize?.(e.data.height);
+  if (e.data.type === 'props') f.onProps?.(e.data);
   if (e.data.type === 'error') { f.el.setAttribute('data-ready', ''); f.settled?.(); f.onError?.(e.data.text); }
 });
 
@@ -208,8 +191,8 @@ function pump() {
   }
 }
 
-/** An <iframe> for one example. `lazy` waits until it is near the viewport (`margin` says how near). Returns { el, set(options), replay() }. */
-export function liveFrame(id, options = {}, { lazy = false, margin = '1500px 0px', inert = false, title = 'Live preview', onSize, onError, onReady } = {}) {
+/** An <iframe> for one example. `lazy` waits until it is near the viewport (`margin` says how near). Returns { el, set(options), replay(), send(message) }. */
+export function liveFrame(id, options = {}, { lazy = false, margin = '1500px 0px', inert = false, title = 'Live preview', onSize, onError, onReady, onProps } = {}) {
   const fid = 'f' + ++frameSeq;
   const el = document.createElement('iframe');
   el.className = 'l-frame';
@@ -233,9 +216,10 @@ export function liveFrame(id, options = {}, { lazy = false, margin = '1500px 0px
     watch = setTimeout(() => { if (!el.hasAttribute('data-ready') && el.isConnected && tries++ < 2) load(); }, 7000);
   };
   const api = {
-    el, onSize, onError, onReady,
+    el, onSize, onError, onReady, onProps,
     settled() { clearTimeout(watch); tries = 0; release(); },
     set(next) { opts = { ...opts, ...next }; if (loaded) load(); },
+    send(message) { if (loaded) el.contentWindow?.postMessage(message, location.origin); },
     replay() { if (!loaded) return; el.removeAttribute('data-ready'); el.contentWindow?.postMessage({ type: 'vg-replay' }, location.origin); },
   };
   frames.set(fid, api);
@@ -271,7 +255,8 @@ export function highlight(code) {
 }
 
 let sayBox;
-function say(text) {
+/** Say something to a screen reader without moving anything on screen. */
+export function say(text) {
   if (!sayBox) { sayBox = document.createElement('p'); sayBox.className = 'l-sr'; sayBox.setAttribute('role', 'status'); document.body.append(sayBox); }
   sayBox.textContent = '';
   setTimeout(() => { sayBox.textContent = text; }, 30);
@@ -294,7 +279,7 @@ export async function copyText(text, btn) {
 export function codeBlock(code, label = 'Copy', { fold = 0 } = {}) {
   const box = document.createElement('div');
   box.className = 'l-code';
-  box.innerHTML = `<pre tabindex="0"><code>${highlight(code)}</code></pre><button class="l-copy" type="button">${esc(label)}</button>`;
+  box.innerHTML = `<pre tabindex="0" role="group" aria-label="Code"><code>${highlight(code)}</code></pre><button class="l-copy" type="button">${esc(label)}</button>`;
   $('button', box).addEventListener('click', (e) => copyText(code, e.currentTarget));
   const lines = code.split('\n').length;
   if (fold && lines > fold + 3) {
@@ -320,7 +305,7 @@ export function codeBlock(code, label = 'Copy', { fold = 0 } = {}) {
 export function commandLine(cmd, { mark = '' } = {}) {
   const box = document.createElement('div');
   box.className = 'l-line';
-  box.innerHTML = `<span class="p" aria-hidden="true">$</span><code tabindex="0">${mark ? esc(cmd).replace(esc(mark), `<mark>${esc(mark)}</mark>`) : esc(cmd)}</code><button class="l-copy" type="button">Copy</button>`;
+  box.innerHTML = `<span class="p" aria-hidden="true">$</span><code tabindex="0" role="group" aria-label="Command">${mark ? esc(cmd).replace(esc(mark), `<mark>${esc(mark)}</mark>`) : esc(cmd)}</code><button class="l-copy" type="button">Copy</button>`;
   $('button', box).addEventListener('click', (e) => copyText(cmd, e.currentTarget));
   return box;
 }
@@ -330,17 +315,45 @@ export function commandLine(cmd, { mark = '' } = {}) {
 /** The host in the registry's address, when that address is only a placeholder; '' once it is real. */
 export const placeholderHost = (index) => (index.kit.registryIsPlaceholder && index.kit.registryBase ? new URL(index.kit.registryBase).host : '');
 
-/** The shadcn line for one registry item, its placeholder host marked. */
-export const registryLine = (index, item) => commandLine(`npx shadcn@latest add ${index.kit.registryBase}/${item}.json`, { mark: placeholderHost(index) });
+let manager = 'npm';
+try { const m = localStorage.getItem('l-pm'); if (MANAGERS.includes(m)) manager = m; } catch {}
+let lineSeq = 0;
+
+/** The shadcn line for one registry item (or several), under a tab per package manager. The choice holds for every such block and is remembered. */
+export function registryLine(index, items) {
+  const id = `l-pm-${++lineSeq}`;
+  const box = document.createElement('div');
+  box.className = 'l-pm';
+  box.innerHTML = `<div class="l-pm-tabs" role="tablist" aria-label="Package manager">${MANAGERS.map((m) => `<button type="button" role="tab" id="${id}-${m}" data-pm="${m}" aria-controls="${id}">${m}</button>`).join('')}</div><div class="l-pm-lines" role="tabpanel" id="${id}"></div>`;
+  const tabs = $$('[data-pm]', box);
+  const paint = () => {
+    for (const t of tabs) { const on = t.dataset.pm === manager; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; }
+    const panel = $('.l-pm-lines', box);
+    panel.setAttribute('aria-labelledby', `${id}-${manager}`);
+    panel.replaceChildren(...[items].flat().map((item) => commandLine(addCommand(manager, `${index.kit.registryBase}/${item}.json`), { mark: placeholderHost(index) })));
+  };
+  const choose = (m) => {
+    manager = m;
+    try { localStorage.setItem('l-pm', m); } catch {}
+    document.dispatchEvent(new CustomEvent('l-pm'));
+  };
+  box.addEventListener('click', (e) => { const t = e.target.closest('[data-pm]'); if (t) choose(t.dataset.pm); });
+  $('.l-pm-tabs', box).addEventListener('keydown', (e) => {
+    const at = tabs.indexOf(document.activeElement);
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (to === undefined || at < 0) return;
+    e.preventDefault();
+    const next = tabs[(to + tabs.length) % tabs.length];
+    choose(next.dataset.pm);
+    next.focus();
+  });
+  document.addEventListener('l-pm', paint);
+  paint();
+  return box;
+}
 
 /** What to say under such a line (HTML), or '' once the address is real. */
 export function registryNote(index) {
   const host = placeholderHost(index);
   return host ? `<b class="l-swap">${esc(host)} is a placeholder.</b> Replace it with the address where you serve <code>registry/</code>: <a href="start.html#react">how to serve it</a>.` : '';
-}
-
-/** The HTML to paste for one example of a part: what it loads, then the markup (paths from the kit's root). */
-export function htmlSnippet(part, ex) {
-  const extra = ex.imports.map((src) => `<script type="module" src="${src.replace(/^\.\.\//, '')}"></script>`);
-  return [`<link rel="stylesheet" href="tokens/tokens.css">`, `<script type="module" src="${part.file}"></script>`, ...extra, '', ex.code].join('\n');
 }

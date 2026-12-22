@@ -76,7 +76,15 @@
    "type": "String",
    "default": "'line'",
    "reflect": true,
-   "doc": "line | text | row | table | box | circle. Ignored when the `shape` slot is filled."
+   "doc": "line | text | row | table | box | circle. Ignored when the `shape` slot is filled.",
+   "values": [
+    "line",
+    "text",
+    "row",
+    "table",
+    "box",
+    "circle"
+   ]
   },
   {
    "name": "lines",

@@ -83,7 +83,11 @@
    "type": "String",
    "default": "'bars'",
    "reflect": true,
-   "doc": "bars | trace"
+   "doc": "bars | trace",
+   "values": [
+    "bars",
+    "trace"
+   ]
   },
   {
    "name": "height",

@@ -55,7 +55,7 @@ export const brands = [
     swatches: ['#f4f5f2', '#2438e0'],
     desk: {
       desk: 'Refund desk', caseId: 'Ticket #9912', title: 'Order #4821 arrived damaged', customer: 'Camille Durand',
-      item: 'Ceramic lamp, sand', amount: 84, currency: 'EUR', order: 'order #4821',
+      item: 'Brass desk lamp', amount: 84, currency: 'EUR', order: 'order #4821',
       lede: 'The carrier marked the parcel as dropped. The agent has checked the order and the photos, and is asking before it sends money back.',
     },
   },
@@ -83,7 +83,7 @@ export const brands = [
     swatches: ['#ffdd1f', '#5a16e0'],
     desk: {
       desk: 'Squash desk', caseId: 'Ticket #9912', title: 'Two bags of Chili Puffs arrived flat', customer: 'Camille Durand',
-      item: '2 × Chili Puffs, family bag', amount: 8, currency: 'EUR', order: 'order #4821',
+      item: '2 × Chili Puffs, family bag', amount: 8, currency: 'EUR', order: 'order #5307',
       lede: 'The rider’s photo shows the bag under a crate of soda. The agent wants to send the money back and add a free bag to the next order.',
     },
   },
@@ -111,7 +111,7 @@ export const brands = [
     swatches: ['#f7f3ea', '#1a1613'],
     desk: {
       desk: 'Client care', caseId: 'File 9912', title: 'A cardholder returned for its stitching', customer: 'Camille Durand',
-      item: 'Cardholder, cognac calf', amount: 420, currency: 'EUR', order: 'commission 4821',
+      item: 'Cardholder, cognac calf', amount: 420, currency: 'EUR', order: 'commission 1188',
       lede: 'The saddle stitch has opened along one edge after three weeks. The workshop confirms a fault; the agent proposes a full refund and a remake.',
     },
   },
@@ -140,7 +140,7 @@ export const brands = [
     swatches: ['#0a0f0a', '#39ff14'],
     desk: {
       desk: 'billing-ops', caseId: 'case/9912', title: 'credit request: 37 h downtime on fra-2', customer: 'camille@durand.dev',
-      item: 'node bm-xl-17, fra-2', amount: 84, currency: 'EUR', order: 'invoice INV-4821',
+      item: 'node bm-xl-17, fra-2', amount: 84, currency: 'EUR', order: 'invoice INV-7740',
       lede: 'status page confirms the outage window. agent matched it against the invoice and wants to issue an SLA credit.',
     },
   },
@@ -168,7 +168,7 @@ export const brands = [
     swatches: ['#f3eee6', '#3f6b57'],
     desk: {
       desk: 'Care desk', caseId: 'Request 9912', title: 'A night balm jar arrived cracked', customer: 'Camille Durand',
-      item: 'Night balm, lavender, 60 ml', amount: 24, currency: 'EUR', order: 'box #4821',
+      item: 'Night balm, lavender, 50 ml', amount: 24, currency: 'EUR', order: 'box #2614',
       lede: 'The lid split in transit and the balm leaked onto the teas. The agent would like to refund the box and send a new one this week.',
     },
   },
@@ -196,7 +196,7 @@ export const brands = [
     swatches: ['#f4ede0', '#c2127b'],
     desk: {
       desk: 'Reprint desk', caseId: 'Slip 9912', title: 'Issue 14 never reached its reader', customer: 'Camille Durand',
-      item: 'Issue 14, “Night buses”', amount: 12, currency: 'EUR', order: 'subscription #4821',
+      item: 'Issue 14, “Night buses”', amount: 12, currency: 'EUR', order: 'subscription #3092',
       lede: 'The post office returned the envelope as undeliverable. The agent has a corrected address and wants to refund the month and reprint the issue.',
     },
   },
@@ -224,7 +224,7 @@ export const brands = [
     swatches: ['#2a0c46', '#ff9dd3'],
     desk: {
       desk: 'Jelly desk', caseId: 'Ticket #9912', title: 'The gummy bears arrived as one big blob', customer: 'Camille Durand',
-      item: 'Gummy Bears, jumbo jar', amount: 9, currency: 'EUR', order: 'box #4821',
+      item: 'Gummy Bears, jumbo jar', amount: 9, currency: 'EUR', order: 'box #4410',
       lede: 'The box sat in a hot van all afternoon and the bears melted together. The agent wants to send the money back and pop a fresh jar in next month’s box.',
     },
   },

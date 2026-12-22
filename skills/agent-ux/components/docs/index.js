@@ -14,6 +14,11 @@ const live = [];
 
 /* ---------- the hero's running part ---------- */
 
+const ICON = {
+  pause: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="0.800"/><rect x="9" y="3" width="3" height="10" rx="0.800"/></svg>',
+  play: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.200v9.600a.6.6 0 0 0 .92.500l7.300-4.800a.6.6 0 0 0 0-1L5.920 2.700A.6.6 0 0 0 5 3.200z"/></svg>',
+};
+
 // The signature piece, playing in the first screen. It is a whole scene (sentence left, phone right), drawn at
 // HERO_W and scaled to its column, so every flight can be followed at any width.
 const HERO_W = 880;
@@ -25,6 +30,7 @@ if (hero) {
   const frame = liveFrame(hero.tag, { ex: hero.card.ex, fit: 'card', brand: HERO_BRAND, theme: pageTheme() }, {
     title: `${hero.name}, live example`,
     onSize: (h) => { height = h; size(); },
+    onReady: () => wire(),
   });
   well.prepend(frame.el);
   const size = () => {
@@ -39,6 +45,39 @@ if (hero) {
   $('#h-live-link').setAttribute('aria-label', `Open the part: ${hero.name}`);
   $('#h-live').hidden = false;
   live.push(frame);
+
+  // The scene is drawn smaller than it is made, and its own Pause with it: too small to press. Its buttons give way to these,
+  // at full size in the caption. Under reduced motion the scene stands finished and still: nothing plays, so nothing to pause.
+  const controls = $('#h-live-controls');
+  const toggle = $('[data-hero="toggle"]', controls);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let scene = null;
+  let watch = null;
+  const paint = () => {
+    const paused = Boolean(scene?.paused);
+    controls.hidden = still.matches || !scene?.onToggle;
+    toggle.innerHTML = `${paused ? ICON.play : ICON.pause}${paused ? 'Play' : 'Pause'}`;
+    $('#h-live-state').textContent = still.matches ? 'still, motion reduced' : paused ? 'paused' : 'running';
+  };
+  function wire() {
+    watch?.disconnect();
+    const win = frame.el.contentWindow;
+    scene = frame.el.contentDocument.querySelector(hero.tag);
+    if (scene?.onToggle) {
+      const sheet = new win.CSSStyleSheet();
+      sheet.replaceSync('.controls { display: none !important; }');
+      frame.el.tabIndex = -1; // nothing left to press in there: Tab goes to the controls in the caption
+      scene.shadowRoot.adoptedStyleSheets = [...scene.shadowRoot.adoptedStyleSheets, sheet];
+      watch = new MutationObserver(paint);
+      watch.observe(scene, { attributes: true, attributeFilter: ['paused'] });
+    }
+    paint();
+  }
+  controls.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b && scene) { if (b === toggle) scene.onToggle(); else scene.restart(); }
+  });
+  still.addEventListener('change', () => { paint(); frame.replay(); });
 
   // The two ways to have it: the folder first, because it works as pasted.
   const folder = index.kit.folder;

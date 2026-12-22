@@ -76,7 +76,14 @@
    "type": "String",
    "default": "'info'",
    "reflect": true,
-   "doc": "offline | degraded | read-only | session | info"
+   "doc": "offline | degraded | read-only | session | info",
+   "values": [
+    "offline",
+    "degraded",
+    "read-only",
+    "session",
+    "info"
+   ]
   },
   {
    "name": "lead",

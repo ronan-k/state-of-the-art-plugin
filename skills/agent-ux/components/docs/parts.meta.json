@@ -54,7 +54,14 @@
   "name": "Plan preview",
   "d": "What the agent intends to do, shown before it does anything",
   "flagship": true,
-  "k": "approve steps preview review edit todo intent"
+  "k": "approve steps preview review edit todo intent",
+  "values": {
+   "decided": [
+    "",
+    "go",
+    "manual"
+   ]
+  }
  },
  "vg-queue": {
   "name": "Message queue",
@@ -329,7 +336,13 @@
  "vg-record-diff": {
   "name": "Record diff",
   "d": "Before and after of a structured record (a CRM contact, an order, a ticket)",
-  "k": "crm changes before after revert accept fields"
+  "k": "crm changes before after revert accept fields",
+  "values": {
+   "mode": [
+    "applied",
+    "proposed"
+   ]
+  }
  },
  "vg-suggest-doc": {
   "name": "Suggested edits",
@@ -389,7 +402,14 @@
  "vg-trace": {
   "name": "Trace",
   "d": "One run, dissected",
-  "k": "spans waterfall observability debug timeline"
+  "k": "spans waterfall observability debug timeline",
+  "values": {
+   "waits": [
+    "auto",
+    "compress",
+    "scale"
+   ]
+  }
  },
  "vg-activity": {
   "name": "Activity",

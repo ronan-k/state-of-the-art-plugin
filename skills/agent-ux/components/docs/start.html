@@ -199,8 +199,8 @@
     </section>
 
     <section class="s-panel" role="tabpanel" id="react" aria-labelledby="t-react" tabindex="0" hidden>
-      <p class="s-intro"><span id="s-react-n">24</span> parts and two blocks have a typed wrapper, distributed as a registry in the shadcn format. A wrapper turns props into attributes or properties, <code>vg-*</code> events into <code>onXxx</code> handlers, and loads the kit in an effect so a server render never touches <code>HTMLElement</code>.</p>
-      <p class="s-callout"><b>Tested once, in one stack.</b> On 2026-12-21 the 28 registry items of that day (24 parts, two blocks, the core and the themes) were installed with <code>npx shadcn add</code> into a fresh Next.js 16.5.3 app (React 19.3.1, TypeScript 5, Tailwind 4.3, App Router). A page rendering those 24 wrappers and both blocks passed <code>tsc --noEmit</code> and <code>next build</code>, and rendered under <code>next dev</code> and <code>next start</code> with no console, hydration or network errors. Not tested: wrappers added since, React 18, Remix, Vite, a <code>src/</code> layout, a published host.</p>
+      <p class="s-intro">All <span id="s-react-n">97</span> parts and two blocks have a typed wrapper, distributed as a registry in the shadcn format. A wrapper turns props into attributes or properties, <code>vg-*</code> events into <code>onXxx</code> handlers, and loads the kit in an effect so a server render never touches <code>HTMLElement</code>.</p>
+      <p class="s-callout"><b>Tested in one stack.</b> On 2026-12-22 all 101 registry items (97 parts, two blocks, the core and the themes) were installed, type-checked, built and rendered in Next.js 16 with React 19. That run came before the items took their <code>agent-ux-</code> prefix; it was not repeated since.</p>
       <div class="s-with">
       <ol class="s-steps">
         <li class="s-step">
@@ -259,7 +259,7 @@ export function RefundRun({ run }) {
                 <tr><td>children</td><td>Slotted content: a message in a thread, a screen in a phone</td></tr>
               </tbody>
             </table></div>
-            <p class="c-small">Parts without a wrapper work as elements in React 19; pass objects through a <code>ref</code>. To wrap one, copy a wrapper and change the tag, the module path and the typed props: <code>registry/README.md</code>.</p>
+            <p class="c-small">To wrap a part of your own, copy a wrapper and change the tag, the module path and the typed props: <code>registry/README.md</code>.</p>
           </details>
         </li>
       </ol>

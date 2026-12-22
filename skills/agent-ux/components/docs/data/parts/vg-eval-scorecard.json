@@ -56,8 +56,46 @@
  "registry": "agent-ux-eval-scorecard",
  "file": "observe/eval-scorecard.js",
  "module": "observe/index.js",
- "props": [],
- "events": [],
+ "props": [
+  {
+   "name": "suite",
+   "attr": "suite",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ name, graders: [{ id, label, short? }], cases: [{ id, title, input }], results: { [version]: { [caseId]: { output, grades: { [graderId]: { pass, reason } } } } } }"
+  },
+  {
+   "name": "version",
+   "attr": "version",
+   "type": "String",
+   "reflect": false,
+   "doc": "The version being judged"
+  },
+  {
+   "name": "baseline",
+   "attr": "baseline",
+   "type": "String",
+   "reflect": false,
+   "doc": "The version it is compared with, on the same cases"
+  },
+  {
+   "name": "cell",
+   "attr": "cell",
+   "type": "String",
+   "reflect": false,
+   "doc": "Selected cell as \"caseId:graderId\""
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-eval-cell",
+   "cancelable": false
+  },
+  {
+   "name": "vg-eval-compare",
+   "cancelable": false
+  }
+ ],
  "slots": [],
  "reference": {
   "from": "observe/README.md",

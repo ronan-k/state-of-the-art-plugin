@@ -123,7 +123,13 @@
    "attr": "verdict",
    "type": "String",
    "reflect": false,
-   "doc": "a | b | same | ''"
+   "doc": "a | b | same | ''",
+   "values": [
+    "a",
+    "b",
+    "same",
+    ""
+   ]
   },
   {
    "name": "blind",

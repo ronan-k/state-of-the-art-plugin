@@ -201,7 +201,7 @@ if (opened.has('brands')) buildBrands();
 
 /* ---------- react ---------- */
 $('#s-react-n').textContent = Object.values(index.parts).filter((p) => p.registry).length;
-if (base) for (const item of ['agent-ux-kinetic-scene', 'agent-ux-agent-run-panel', 'agent-ux-client-refund-screen']) $('#s-react-lines').append(registryLine(index, item));
+if (base) $('#s-react-lines').append(registryLine(index, ['agent-ux-kinetic-scene', 'agent-ux-agent-run-panel', 'agent-ux-client-refund-screen']));
 
 /* ---------- agents ---------- */
 $('#s-next-parts').textContent = `All ${total} parts`;

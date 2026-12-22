@@ -1,6 +1,8 @@
 // Part page: c.html?c=vg-plan[&ex=waiting&brand=bonk&theme=dark&vp=phone&view=html]
 // One template for every part, driven by docs/data/parts/<tag>.json.
-import { mountShell, loadPart, liveFrame, pageTheme, codeBlock, copyText, registryLine, registryNote, htmlSnippet, plural, reveal, esc, $, $$ } from './lib.js';
+import { mountShell, loadPart, liveFrame, pageTheme, codeBlock, copyText, registryLine, registryNote, plural, reveal, esc, $, $$ } from './lib.js';
+import { htmlSnippet, reactCode, jsxWithProps, brief, tableRows, sentence, isRich } from './code.js';
+import { playground } from './playground.js';
 
 const params = new URLSearchParams(location.search);
 const tag = params.get('c') || '';
@@ -59,41 +61,17 @@ function head(lib) {
   $('#head').innerHTML = `
     <p class="l-label">${esc(part.code)} · ${esc(lib.name)}${part.flagship ? ' · Flagship' : ''}</p>
     <h1>${esc(part.name)}</h1>
-    <p class="c-lede">${esc(part.d)}${/[.?!”"]$/.test(part.d) ? '' : '.'}</p>
+    <p class="c-lede">${esc(sentence(part.d))}</p>
     <div class="c-tagline">
       <span class="c-tag"><code>&lt;${esc(part.tag)}&gt;</code><button type="button" data-copy="${esc(part.tag)}">Copy</button></span>
       <button class="c-btn c-agent" type="button" data-brief>Copy for your agent</button>
       <span class="c-jump"><a href="#install">Install</a><a href="#api">Reference</a>${part.examples.length > 1 ? '<a href="#states">States</a>' : ''}<a href="../${esc(part.file)}" target="_blank" rel="noopener">Source</a></span>
     </div>`;
   $('[data-copy]', $('#head')).addEventListener('click', (e) => copyText(part.tag, e.currentTarget));
-  $('[data-brief]', $('#head')).addEventListener('click', (e) => copyText(brief(), e.currentTarget));
+  $('[data-brief]', $('#head')).addEventListener('click', (e) => copyText(brief(index, part), e.currentTarget));
 }
 
-/** Rows a reference table shows, as text cells. The README's events and slots tables say more than the source scan. */
-function rowsOf(blocks) {
-  const box = document.createElement('template');
-  box.innerHTML = blocks.map((b) => b.html).join('');
-  return [...box.content.querySelectorAll('tbody tr')].map((tr) => [...tr.cells].map((c) => c.textContent.trim()));
-}
 const refBlocks = (topic) => part.reference.blocks.filter((b) => b.topic === topic);
-
-/** The part in one short Markdown brief, for a coding agent's prompt. */
-function brief() {
-  const ex = part.examples.find((e) => e.card) || part.examples[0];
-  const documented = rowsOf(refBlocks('events'));
-  const events = documented.length ? documented.map(([n, ...rest]) => `- \`${n}\`: ${rest.filter(Boolean).join('. ')}`)
-    : part.events.map((e) => `- \`${e.name}\`${e.cancelable ? ' (cancelable)' : ''}`);
-  const props = part.props.map((p) => `- \`${p.name}\` (${p.type}${p.type === 'Object' || p.type === 'Array' ? ', set as a property' : `, attribute \`${p.attr}\``}${p.default ? `, default \`${p.default}\`` : ''})${p.doc ? `: ${p.doc}` : ''}`);
-  const out = [`# <${part.tag}> (${part.name})`, '', part.d + (/[.?!”"]$/.test(part.d) ? '' : '.'), '',
-    `Web Component from the ${index.kit.name} kit, no dependencies. Paths are relative to the kit's root folder. Theme it with \`--vg-*\` tokens only.`, '',
-    '## Files', ...[...part.files, 'tokens/tokens.css'].map((f) => `- ${f}`), '',
-    '## Props', ...(props.length ? props : ['None.']), '',
-    '## Events', ...(events.length ? [...events, '', 'They bubble and cross shadow roots; the payload is in `event.detail`.'] : ['None.'])];
-  if (part.slots.length) out.push('', '## Slots', ...part.slots.map((s) => `- ${s.name ? `\`${s.name}\`` : 'default'}`));
-  if (part.install?.component) out.push('', '## React', `\`${part.install.component}\` from \`@/${part.install.target.replace(/\.tsx$/, '')}\`: same props, events as ${part.install.handlers.map((h) => `\`${h}\``).join(', ') || 'none'}.`);
-  if (ex) out.push('', `## Example: ${ex.title}`, '```html', htmlSnippet(part, ex), '```');
-  return out.join('\n') + '\n';
-}
 
 /* ---------- bench ---------- */
 
@@ -144,8 +122,16 @@ function bench() {
         </div>
       </div>
     </div>
-    <div class="c-stage" role="tabpanel"><div class="c-sheet"></div><span class="c-vp" aria-hidden="true"></span></div>
-    <div class="c-codepane" hidden></div>
+    <div class="c-work">
+      <div class="c-view">
+        <div class="c-stage" role="tabpanel"><div class="c-sheet"></div><span class="c-vp" aria-hidden="true"></span></div>
+        <div class="c-codepane" hidden></div>
+      </div>
+      ${part.props.length ? `<section class="c-play" aria-label="Props">
+        <div class="c-play-head"><button class="c-play-toggle" type="button" data-play aria-expanded="false" aria-controls="c-play-body">Props<span>${part.props.length}</span></button><button class="c-btn" type="button" data-play-reset aria-disabled="true">Reset</button></div>
+        <div class="c-play-body" id="c-play-body" hidden></div>
+      </section>` : ''}
+    </div>
     <p class="c-err" hidden role="status"></p>
     <p class="c-note"></p>`;
 
@@ -162,10 +148,85 @@ function bench() {
 
   frame = liveFrame(part.tag, opts(), {
     title: `${part.name}, live preview`,
-    onSize: (h) => { frame.el.style.height = Math.max(120, Math.min(h, 1100)) + 'px'; },
+    onSize: (h) => { drawn = h; fitFrame(); },
+    onReady: () => {
+      if (!play) return;
+      // First run of this example: ask what its props hold. After a reload (brand, theme, replay): put the reader's changes back.
+      if (loadedFor !== state.ex) frame.send({ type: 'vg-props-read', n: state.ex });
+      else if (Object.keys(play.edits).length) frame.send({ type: 'vg-props-set', props: Object.entries(play.edits) });
+    },
+    onProps: ({ values, count, n }) => {
+      if (n !== state.ex || loadedFor === n) return;
+      loadedFor = n;
+      held = values;
+      play.load(values, count);
+      paintReset();
+      fitFrame();
+      if (state.view === 'react') code();
+    },
     onError: (text) => { err.hidden = false; err.textContent = text; },
   });
   sheet.append(frame.el);
+
+  /* Props: what the reader changes goes to the running part and into the code, so what is copied is what is seen. */
+  let drawn = 0; // the example's own height
+  let loadedFor = ''; // the example whose props the panel shows
+  let held = null; // what they hold there: { name: { value } }
+  const work = $('.c-work', el);
+  const panel = $('.c-play', el);
+  const resetBtn = $('[data-play-reset]', el);
+  const play = panel && playground($('.c-play-body', el), {
+    props: part.props,
+    onEdit: (name, value) => { err.hidden = true; frame.send({ type: 'vg-props-set', props: [[name, value]] }); paintReset(); if (state.view !== 'preview') code(); },
+    onReset: () => { paintReset(); err.hidden = true; frame.replay(); if (state.view !== 'preview') code(); },
+  });
+  const paintReset = () => resetBtn.setAttribute('aria-disabled', String(!Object.keys(play.edits).length));
+  // Wide, the panel stands beside the preview and is open; narrower, or at tablet width, it is a row under it that opens.
+  const wide = matchMedia('(min-width: 1180px)');
+  let open = wide.matches && safeGet('l-props') !== 'closed';
+  function placePanel() {
+    if (!panel) return;
+    work.toggleAttribute('data-side', open && wide.matches && !(state.view === 'preview' && state.vp === 'tablet'));
+    $('[data-play]', el).setAttribute('aria-expanded', String(open));
+    $('.c-play-body', el).hidden = !open;
+    fitFrame();
+  }
+  wide.addEventListener('change', () => { open = wide.matches && safeGet('l-props') !== 'closed'; placePanel(); });
+  /** The frame is as tall as its example; beside the panel, at least as tall as a readable part of the panel. */
+  function fitFrame() {
+    const side = work.hasAttribute('data-side');
+    const room = side ? Math.min(440, Math.max(200, $('.c-play-list', el).offsetHeight + 90)) : 0;
+    work.style.minHeight = room ? `${room}px` : '';
+    if (!drawn) return;
+    const floor = side && state.vp === 'desktop' ? room : 120;
+    frame.el.style.height = Math.max(floor, Math.min(drawn, 1100)) + 'px';
+  }
+
+  /** The code of the example, with the changed props written in. */
+  function code() {
+    const ex = example();
+    const edits = play && loadedFor === state.ex ? play.edits : {};
+    const changed = Object.keys(edits).length;
+    const before = $('pre', pane);
+    const at = before && pane.dataset.of === `${state.view} ${state.ex}` ? [before.scrollLeft, before.scrollTop] : null;
+    pane.dataset.of = `${state.view} ${state.ex}`;
+    const notes = [];
+    let text;
+    if (state.view === 'html') text = htmlSnippet(part, ex, edits);
+    else if (ex.react) text = jsxWithProps(part, ex.react, edits);
+    else {
+      const plain = held && loadedFor === state.ex ? Object.fromEntries(Object.entries(held).filter(([, v]) => !v.opaque).map(([k, v]) => [k, v.value])) : null;
+      text = jsxWithProps(part, reactCode(part, plain), edits);
+      notes.push('Generated from the props this example holds: objects and lists are named, pass your own.');
+    }
+    if (changed) notes.push(`${plural(changed, 'prop')} changed in the panel, written in below.`);
+    pane.replaceChildren();
+    if (notes.length) { const p = document.createElement('p'); p.textContent = notes.join(' '); pane.append(p); }
+    const block = codeBlock(text);
+    pane.append(block);
+    edgeFade(block, state.view === 'html' ? 'HTML code' : 'React code');
+    if (at) { const pre = $('pre', block); [pre.scrollLeft, pre.scrollTop] = at; }
+  }
 
   function paint({ reload = false } = {}) {
     const ex = example();
@@ -189,17 +250,8 @@ function bench() {
     $('.c-note', el).innerHTML = `<b>${esc(ex.title)}</b>${esc(ex.note)}`;
     stage.hidden = state.view !== 'preview';
     pane.hidden = state.view === 'preview';
-    if (state.view !== 'preview') {
-      pane.replaceChildren();
-      if (state.view === 'react' && !ex.react) {
-        const p = document.createElement('p');
-        p.textContent = part.install?.component ? 'Generated from the wrapper’s props: adapt the values.' : 'No wrapper for this part yet. React 19 renders the element as is; objects and arrays go through a ref.';
-        pane.append(p);
-      }
-      const block = codeBlock(state.view === 'html' ? htmlSnippet(part, ex) : ex.react || reactCode());
-      pane.append(block);
-      edgeFade(block, state.view === 'html' ? 'HTML code' : 'React code');
-    }
+    if (state.view !== 'preview') code();
+    placePanel();
     if (reload) { err.hidden = true; frame.set(opts()); }
     const q = new URLSearchParams({ c: part.tag });
     if (state.ex !== (part.examples.find((e) => e.card) || part.examples[0]).id) q.set('ex', state.ex);
@@ -252,6 +304,8 @@ function bench() {
     else if (b.dataset.vp) { state.vp = b.dataset.vp; paint(); }
     else if ('rm' in b.dataset) { state.rm = !state.rm; paint({ reload: true }); }
     else if ('replay' in b.dataset) { err.hidden = true; frame.replay(); }
+    else if ('play' in b.dataset) { open = !open; if (wide.matches) { try { localStorage.setItem('l-props', open ? 'open' : 'closed'); } catch {} } placePanel(); }
+    else if ('playReset' in b.dataset) { if (b.getAttribute('aria-disabled') !== 'true') play.reset(); }
   });
   // Tabs and the brand radio group move with the arrow keys.
   for (const group of [$('.c-states', el), $('.c-brands', el)]) {
@@ -281,44 +335,6 @@ function edgeFade(block, name) {
   pre.addEventListener('scroll', check, { passive: true });
   new ResizeObserver(check).observe(pre);
   check();
-}
-
-const classOf = (t) => t.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());
-
-function sample(p) {
-  if (p.type === 'Boolean') return '';
-  if (p.type === 'Number') return '{0}';
-  if (p.type === 'Object' || p.type === 'Array') return `{${p.name}}`;
-  return `"${(p.default || '').replace(/^['"]|['"]$/g, '') || '…'}"`;
-}
-
-function reactCode() {
-  const data = part.props.filter((p) => p.type === 'Object' || p.type === 'Array');
-  const main = part.props.filter((p) => !p.name.startsWith('_')).slice(0, 4);
-  if (part.install?.component) {
-    const c = part.install.component;
-    const file = part.install.target.replace(/\.tsx$/, '');
-    const attrs = [...main.map((p) => (p.type === 'Boolean' ? p.name : `${p.name}=${sample(p)}`)), ...part.install.handlers.slice(0, 2).map((h) => `${h}={(e) => console.log(e.detail)}`)];
-    return `import { ${c} } from "@/${file}";\n\n<${c}${attrs.length ? ' ' + attrs.join(' ') : ''} />`;
-  }
-  const name = classOf(part.tag.slice(3));
-  const args = data.map((p) => p.name).join(', ');
-  const strings = main.filter((p) => !data.includes(p) && p.type !== 'Boolean').slice(0, 2).map((p) => ` ${p.attr}=${sample(p)}`).join('');
-  return `"use client";
-import { useEffect, useRef } from "react";
-
-export function ${name}(${args ? `{ ${args} }` : ''}) {
-  const ref = useRef<HTMLElement>(null);
-  // The kit touches HTMLElement when it loads: import it in the browser only.
-  useEffect(() => { import("@/components/kit/${part.file}"); }, []);
-${data.map((p) => `  useEffect(() => { if (ref.current) (ref.current as any).${p.name} = ${p.name}; }, [${p.name}]);`).join('\n')}${data.length ? '\n' : ''}${part.events[0] ? `  useEffect(() => {
-    const el = ref.current;
-    const on = (e: Event) => console.log((e as CustomEvent).detail);
-    el?.addEventListener("${part.events[0].name}", on);
-    return () => el?.removeEventListener("${part.events[0].name}", on);
-  }, []);
-` : ''}  return <${part.tag} ref={ref}${strings} />;
-}`;
 }
 
 /* ---------- states, side by side ---------- */
@@ -358,20 +374,15 @@ function states() {
 function install() {
   const sec = $('#install');
   const i = part.install;
-  sec.innerHTML = `<h2>Install</h2><p>${i ? 'One line with the shadcn CLI for a React project, or the files themselves for anything else.' : 'Copy the files and import one module. No build step, no package.'}</p><div class="c-two"><div data-a></div><div data-b></div></div>`;
+  sec.innerHTML = '<h2>Install</h2><p>One line with the shadcn CLI for a React project, or the files themselves for anything else.</p><div class="c-two"><div data-a></div><div data-b></div></div>';
   const a = $('[data-a]', sec);
   const b = $('[data-b]', sec);
-  if (i) {
-    a.innerHTML = '<h3>React, with the shadcn CLI</h3>';
-    a.append(registryLine(index, i.item));
-    const p = document.createElement('p');
-    p.className = 'c-small';
-    p.innerHTML = `Adds <code>${esc(i.target)}</code> and the kit files it needs. ${registryNote(index)}`;
-    a.append(p, codeBlock(part.examples.find((e) => e.react)?.react || reactCode()));
-  } else {
-    a.innerHTML = '<h3>React</h3><p class="c-small">No wrapper in the registry for this part yet. React 19 renders custom elements; pass objects and arrays through a ref.</p>';
-    a.append(codeBlock(reactCode()));
-  }
+  a.innerHTML = '<h3>React, with the shadcn CLI</h3>';
+  a.append(registryLine(index, i.item));
+  const p = document.createElement('p');
+  p.className = 'c-small';
+  p.innerHTML = `Adds <code>${esc(i.target)}</code> and the kit files it needs. ${registryNote(index)}`;
+  a.append(p, codeBlock(part.examples.find((e) => e.react)?.react || reactCode(part)));
   b.innerHTML = `<h3>Plain files <small>${plural(part.files.length + 1, 'file')}</small></h3>`;
   b.append(codeBlock(`<link rel="stylesheet" href="tokens/tokens.css">\n<script type="module" src="${part.file}"></script>\n\n<${part.tag}></${part.tag}>`));
   const ul = document.createElement('ul');
@@ -388,24 +399,25 @@ function api() {
   const of = refBlocks;
   const out = ['<h2>Reference</h2>'];
 
-  out.push(`<h3>Props <small>${part.props.length || rowsOf(of('props')).length}</small></h3>`);
+  out.push(`<h3>Props <small>${part.props.length || tableRows(part, 'props').length}</small></h3>`);
   if (part.props.length) {
     out.push(`<div class="c-table-wrap"><table class="c-table c-props"><thead><tr><th scope="col">Property</th><th scope="col">Attribute</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is</th></tr></thead><tbody>${part.props.map((p) => `
-      <tr><td><code>${esc(p.name)}</code></td><td>${p.type === 'Object' || p.type === 'Array' ? `<code>${esc(p.attr)}</code> <span class="dim">as JSON</span>` : `<code>${esc(p.attr)}</code>`}</td><td data-l="Type">${esc(p.type)}</td><td data-l="Default">${p.default ? `<code>${esc(p.default)}</code>` : '<span class="dim">none</span>'}</td><td>${esc(p.doc)}</td></tr>`).join('')}</tbody></table></div>`);
+      <tr><td><code>${esc(p.name)}</code></td><td>${!p.attr ? '<span class="dim">property only</span>' : isRich(p) ? `<code>${esc(p.attr)}</code> <span class="dim">as JSON</span>` : `<code>${esc(p.attr)}</code>`}</td><td data-l="Type">${esc(p.type)}</td><td data-l="Default">${p.default ? `<code>${esc(p.default)}</code>` : '<span class="dim">none</span>'}</td><td>${esc(p.doc)}</td></tr>`).join('')}</tbody></table></div>`);
   } else if (of('props').length) out.push(`<div class="c-prose">${of('props').map((b) => b.html).join('')}</div>`);
   else out.push('<p class="c-small">This part takes no props.</p>');
 
   // The count is of the rows shown: the documented table also lists events that bubble up from parts inside this one.
-  const eventRows = rowsOf(of('events')).length || part.events.length;
+  const eventRows = tableRows(part, 'events').length || part.events.length;
   out.push(`<h3>Events <small>${eventRows}</small></h3>`);
   if (of('events').length) out.push(`<div class="c-prose">${of('events').map((b) => b.html).join('')}</div>`);
   else if (part.events.length) out.push(`<div class="c-table-wrap"><table class="c-table"><thead><tr><th scope="col">Event</th><th scope="col">Cancelable</th></tr></thead><tbody>${part.events.map((e) => `<tr><td><code>${esc(e.name)}</code></td><td>${e.cancelable ? 'Yes: call <code>preventDefault()</code> and the part stays as it was' : 'No'}</td></tr>`).join('')}</tbody></table></div>`);
   else out.push('<p class="c-small">This part fires no events.</p>');
-  if (eventRows) out.push('<p class="c-small">Every event bubbles and crosses shadow roots; the payload is in <code>event.detail</code>.</p>');
+  const silent = part.events.filter((e) => e.bubbles === false).map((e) => `<code>${esc(e.name)}</code>`);
+  if (eventRows) out.push(`<p class="c-small">${silent.length ? `${silent.join(', ')} does not bubble: listen on the element itself. The payload is` : 'Every event bubbles and crosses shadow roots; the payload is'} in <code>event.detail</code>.</p>`);
 
   const slots = part.slots;
   if (slots.length || of('slots').length) {
-    out.push(`<h3>Slots <small>${rowsOf(of('slots')).length || slots.length}</small></h3>`);
+    out.push(`<h3>Slots <small>${tableRows(part, 'slots').length || slots.length}</small></h3>`);
     out.push(of('slots').length ? `<div class="c-prose">${of('slots').map((b) => b.html).join('')}</div>`
       : `<div class="c-table-wrap"><table class="c-table"><thead><tr><th scope="col">Slot</th><th scope="col">How to fill it</th></tr></thead><tbody>${slots.map((s) => `<tr><td><code>${s.name || 'default'}</code></td><td>${s.name ? `<code>&lt;div slot="${esc(s.name)}"&gt;</code>` : 'Children of the element'}</td></tr>`).join('')}</tbody></table></div>`);
   }

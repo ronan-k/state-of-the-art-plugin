@@ -15,8 +15,8 @@
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<div class=\"ex-medium\">\n  <vg-progress id=\"pg\" label=\"Sending refunds\" value=\"7\" max=\"12\" unit=\"refund\" note=\"Now: 60,00 € to Hugo Marchand\"></vg-progress>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"pg-run\">Run again</button>\n</div>\n<script type=\"module\" data-nocode>\n  const bar = document.getElementById('pg');\n  const names = ['Camille Durand', 'Hugo Marchand', 'Nadia Benali', 'Bastien Leroy', 'Inès Roche', 'Julien Roche', 'Mei Chen', 'Léa Garnier', 'Tom Bertin', 'Sofia Alves', 'Yanis Haddad', 'Chloé Martin'];\n  let t;\n  document.getElementById('pg-run').addEventListener('click', () => {\n    clearInterval(t);\n    Object.assign(bar, { value: 0, state: 'running', label: 'Sending refunds', note: `Now: ${names[0]}` });\n    t = setInterval(() => {\n      bar.value++;\n      if (bar.value >= bar.max) { clearInterval(t); Object.assign(bar, { state: 'done', label: 'Sent refunds', note: '' }); }\n      else bar.note = `Now: ${names[bar.value]}`;\n    }, 450);\n  });\n</script>",
-   "code": "<div class=\"ex-medium\">\n  <vg-progress id=\"pg\" label=\"Sending refunds\" value=\"7\" max=\"12\" unit=\"refund\" note=\"Now: 60,00 € to Hugo Marchand\"></vg-progress>\n</div>",
+   "body": "<div class=\"ex-medium\">\n  <vg-progress id=\"pg\" label=\"Sending refunds\" value=\"7\" max=\"12\" unit=\"refund\" note=\"Now: 46,00 € to Hugo Marchand\"></vg-progress>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"pg-run\">Run again</button>\n</div>\n<script type=\"module\" data-nocode>\n  const bar = document.getElementById('pg');\n  const names = ['Camille Durand', 'Hugo Marchand', 'Nadia Benali', 'Bastien Leroy', 'Inès Roche', 'Julien Roche', 'Mei Chen', 'Léa Garnier', 'Tom Bertin', 'Sofia Alves', 'Yanis Haddad', 'Chloé Martin'];\n  let t;\n  document.getElementById('pg-run').addEventListener('click', () => {\n    clearInterval(t);\n    Object.assign(bar, { value: 0, state: 'running', label: 'Sending refunds', note: `Now: ${names[0]}` });\n    t = setInterval(() => {\n      bar.value++;\n      if (bar.value >= bar.max) { clearInterval(t); Object.assign(bar, { state: 'done', label: 'Sent refunds', note: '' }); }\n      else bar.note = `Now: ${names[bar.value]}`;\n    }, 450);\n  });\n</script>",
+   "code": "<div class=\"ex-medium\">\n  <vg-progress id=\"pg\" label=\"Sending refunds\" value=\"7\" max=\"12\" unit=\"refund\" note=\"Now: 46,00 € to Hugo Marchand\"></vg-progress>\n</div>",
    "react": ""
   },
   {
@@ -89,7 +89,12 @@
    "type": "String",
    "default": "'bar'",
    "reflect": true,
-   "doc": "bar | indeterminate | steps"
+   "doc": "bar | indeterminate | steps",
+   "values": [
+    "bar",
+    "indeterminate",
+    "steps"
+   ]
   },
   {
    "name": "label",
@@ -149,7 +154,12 @@
    "type": "String",
    "default": "'running'",
    "reflect": true,
-   "doc": "running | done | failed"
+   "doc": "running | done | failed",
+   "values": [
+    "running",
+    "done",
+    "failed"
+   ]
   },
   {
    "name": "startedAt",

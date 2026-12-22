@@ -478,6 +478,72 @@ describe('mock agent: approvals are enforced on the server side', () => {
     assert.equal(h.state().status, 'finished', 'onCancel defaults to continue');
   });
 
+  // Approve in time, pause before the action starts, resume a minute after the approval ran out.
+  const resumedLate = (extra, decision = 'approve', args) => {
+    const h = harness(simple(extra));
+    h.agent.start('Refund order #4821');
+    h.clock.advance(500);
+    const first = selectPendingApproval(h.state());
+    h.agent.pause();
+    assert.deepEqual(h.agent.approve(first.id, decision, args), { ok: true });
+    h.clock.advance(first.expiresAt - h.clock.now() + 60000);
+    h.agent.resume();
+    h.clock.advance(1);
+    const starts = () => h.events.filter((e) => e.type === 'step.started' && e.stepId === 'pay').length;
+    return { ...h, first, starts };
+  };
+
+  test('by default an approval given in time stands, even when the action starts after its expiry', () => {
+    for (const extra of [{}, { recheckExpiryAtStart: false }]) {
+      const h = resumedLate(extra);
+      assert.equal(h.starts(), 1);
+      assert.equal(h.state().approvals.byId[h.first.id].status, 'approved');
+      h.clock.advance(300);
+      assert.equal(h.state().status, 'finished');
+      assert.equal(h.state().steps[2].status, 'done');
+      assert.equal(h.state().approvals.order.length, 1);
+    }
+  });
+
+  test('recheckExpiryAtStart: an approval that ran out before the start is expired and the action asks again', () => {
+    const h = resumedLate({ recheckExpiryAtStart: true }, 'edit', { amount: 40 });
+    assert.equal(h.starts(), 0, 'nothing ran');
+    assert.equal(h.state().approvals.byId[h.first.id].status, 'expired');
+    assert.deepEqual(h.agent.approve(h.first.id), { ok: false, reason: 'token-used' });
+    assert.equal(h.state().status, 'awaiting-approval');
+    assert.equal(h.state().steps[2].status, 'waiting');
+    const second = selectPendingApproval(h.state());
+    assert.notEqual(second.id, h.first.id);
+    assert.ok(second.expiresAt > h.clock.now());
+    assert.equal(second.title, 'Refund 40 €');
+    assert.deepEqual(second.args, { amount: 40, order: 4821 }, 'the edit is kept');
+    assert.deepEqual(h.agent.approve(second.id), { ok: true });
+    h.clock.advance(300);
+    assert.equal(h.starts(), 1, 'ran once, on the fresh approval');
+    assert.equal(h.state().receipts.at(-1).target, '40 €');
+    assert.equal(h.state().status, 'finished');
+  });
+
+  test('recheckExpiryAtStart: nothing changes while the approval is still valid, and the fresh request can expire too', () => {
+    const now = harness(simple({ recheckExpiryAtStart: true }));
+    now.agent.start('x');
+    now.clock.advance(500);
+    now.agent.pause();
+    now.agent.approve(selectPendingApproval(now.state()).id);
+    now.clock.advance(1000);
+    now.agent.resume();
+    now.clock.advance(400);
+    assert.equal(now.state().status, 'finished');
+    assert.equal(now.state().steps[2].status, 'done');
+    assert.equal(now.state().approvals.order.length, 1);
+
+    const h = resumedLate({ recheckExpiryAtStart: true });
+    h.clock.advance(30000);
+    assert.equal(h.starts(), 0);
+    assert.deepEqual(h.state().approvals.order.map((id) => h.state().approvals.byId[id].status), ['expired', 'expired']);
+    assert.equal(h.state().steps[2].status, 'skipped');
+  });
+
   test('cancel skips the step and the run continues or stops, as the script says', () => {
     const cont = toApproval();
     assert.deepEqual(cont.agent.approve(cont.approval.id, 'cancel'), { ok: true });

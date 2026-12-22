@@ -94,7 +94,10 @@ Nothing was copied from those libraries; the parts are written from scratch on t
   the refund-desk demo) and Claude Opus 5.5 (client screens, kinetic scene and voice mode, eight brands with their
   own choreography, moods, use cases, the React registry). Looks were checked by fresh agents playing non-technical
   judges scoring screenshots, not by real people.
-- The React registry in `registry/` was tested in one stack only (Next.js 16, React 19; see `registry/README.md`), and its host URL is a placeholder.
+- The React registry (`registry/`, shadcn format) covers all 97 parts: 101 items with the core, the themes and two blocks.
+  On 2026-12-22 the kit's items were installed, type-checked, built and rendered in one stack only, Next.js 16 with
+  React 19. That run came before the items took their `agent-ux-` prefix and was not repeated since; the host URL is a
+  placeholder. Details: `registry/README.md`.
 - Headless and pane captures come out black or frozen when the app window is hidden; check a capture before trusting it.
 
 - Two fresh design reviews were run. The items left open by the second one were each reproduced again on 2026-12-22:
@@ -102,9 +105,14 @@ Nothing was copied from those libraries; the parts are written from scratch on t
   the send bar so it cannot cover them, the record diff counts exactly the fields it lists, and a running step says
   "With your approval". Bonk's approval colour and the run track's shapes were already right and now have tests.
 - The reported blue in Orvelle's composer could not be reproduced (light, dark, scoped, brand switched live, focused, busy,
-  command list open), nor in the reviewed revision. A test now refuses literal colours there. Links a page puts inside a
-  part's slot (`vg-message` sources, for example) keep the browser's blue unless the page styles them.
-- `vg-audit-log` draws its rail marks with the brand's small radius, so they are square in some brands and round in others.
+  command list open), nor in the reviewed revision. A test now refuses literal colours there.
+- A link placed directly in a slot of `vg-message`, `vg-reasoning`, `vg-rationale`, `vg-receipt` or `vg-host-card` takes the
+  brand's link colour. A link wrapped in another element there, or slotted in a `states/` or `canvas/` part, keeps the
+  browser's blue unless the page styles it.
+- An order number means one order in the kit and the docs (`tests/story.test.mjs` holds the list).
+  Segfault's outage credit is still 37 € in the kinetic scene and 84 € in the customer screen and the docs.
+- An approval given in time stands even if a pause delays its action past the expiry. The mock can ask again instead
+  (`recheckExpiryAtStart`, off by default): which one a real server should do is an open product decision.
 - No real-browser interaction test pass: keyboard, drag and focus behaviour were checked by script in a few places only.
 
 - Verified in Chrome only. No screen-reader pass was run; ARIA and keyboard behaviour are tested by script.

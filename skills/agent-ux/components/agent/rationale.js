@@ -42,6 +42,7 @@ export class VgRationale extends VgElement {
     .conf[data-c="low"] .seg i[data-on] { background: var(--vg-warn); }
     .check { display: inline-flex; align-items: center; gap: var(--vg-s-2); padding: 1px var(--vg-s-3); border-radius: var(--vg-radius-sm); background: var(--vg-warn-soft); color: var(--vg-warn); font-weight: 600; }
     ::slotted(*) { margin-top: var(--vg-s-2); }
+    ::slotted(a) { color: var(--vg-ink); text-underline-offset: 2px; }
   `];
 
   render() {

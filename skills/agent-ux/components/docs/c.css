@@ -30,7 +30,7 @@
 .c-head .c-lede { margin: 18px 0 0; max-width: 36em; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; color: var(--l-fg-2); text-wrap: pretty; }
 .c-tagline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
 .c-tag { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px 0 12px; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); font: 13.5px var(--l-mono); }
-.c-tag button { height: 22px; padding: 0 7px; border: 0; border-radius: 4px; background: var(--l-well); font: 500 11.5px var(--l-body); color: var(--l-fg-2); cursor: pointer; }
+.c-tag button { height: 24px; padding: 0 7px; border: 0; border-radius: 4px; background: var(--l-well); font: 500 11.5px var(--l-body); color: var(--l-fg-2); cursor: pointer; }
 .c-tag button:hover { background: var(--l-fg); color: var(--l-page); }
 .c-agent[data-done] { border-color: var(--l-signal); color: var(--l-signal-text); }
 .c-jump { display: flex; gap: 14px; font-size: 14px; }
@@ -107,6 +107,50 @@
 .c-codepane p { margin: 0 0 10px; font-size: 14px; color: var(--l-fg-2); }
 .c-note { margin: 0; padding: 13px 18px 15px; border-top: 1px solid var(--l-rule); font-size: 15px; color: var(--l-fg-2); }
 .c-note b { color: var(--l-fg); font-weight: 650; margin-right: 8px; }
+
+/* ---------- props panel ---------- */
+/* Beside the preview when there is room (and the panel fills that height, scrolling inside), else a row under it that opens. */
+.c-work { position: relative; }
+.c-view { min-width: 0; }
+.c-play { border-top: 1px solid var(--l-rule); background: var(--l-card); }
+.c-play-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 48px; padding: 0 14px 0 6px; }
+.c-play-toggle { display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; font: 700 16px/1 var(--l-head); letter-spacing: -0.015em; cursor: pointer; }
+.c-play-toggle span { font: 500 11.5px var(--l-mono); letter-spacing: 0; color: var(--l-fg-3); }
+.c-play-toggle::after { content: ""; width: 7px; height: 7px; margin: -4px 0 0 2px; border: solid var(--l-signal); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.c-play-toggle[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+.c-play-toggle:hover { background: var(--l-well); }
+.c-play-head [aria-disabled="true"] { border-color: transparent; color: var(--l-fg-3); cursor: default; }
+.c-play-body { border-top: 1px solid var(--l-rule); padding: 4px 16px 18px; overflow: auto; max-height: min(460px, 56vh); scrollbar-width: thin; }
+.c-play-list { columns: 320px 3; column-gap: 32px; }
+.c-field { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 5px 10px; padding: 12px 0 13px; border-bottom: 1px solid var(--l-rule); break-inside: avoid; }
+.c-field label { font: 600 13px/1.4 var(--l-mono); overflow-wrap: anywhere; }
+.c-kind { font: 500 11px/1.4 var(--l-mono); color: var(--l-fg-3); }
+.c-field :is(input:not([type="checkbox"]), select, textarea) { grid-column: 1 / -1; width: 100%; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-page); color: var(--l-fg); font-size: 14px; }
+.c-field :is(input, select, textarea):hover:not(:disabled) { border-color: var(--l-fg-2); }
+.c-field textarea { display: block; height: auto; padding: 10px 12px; border-color: transparent; background: var(--l-code-bg); color: var(--l-code-fg); font: 12.5px/1.55 var(--l-mono); resize: vertical; tab-size: 2; }
+.c-field textarea:hover:not(:disabled) { border-color: var(--l-code-dim); }
+.c-field[data-opaque] textarea { color: var(--l-code-dim); white-space: normal; resize: none; }
+.c-field :is(input, select, textarea)[aria-invalid] { border-color: var(--l-signal); box-shadow: 0 0 0 1px var(--l-signal); }
+/* The switch sits on the name's line, in place of the type */
+.c-field[data-kind="switch"] { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
+.c-field input[type="checkbox"] { appearance: none; position: relative; width: 40px; height: 24px; margin: 0; border: 1px solid var(--l-rule-strong); border-radius: 12px; background: var(--l-well); cursor: pointer; }
+.c-field input[type="checkbox"]::before { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--l-fg-2); transition: transform 140ms var(--l-ease); }
+.c-field input[type="checkbox"]:checked { border-color: var(--l-fg); background: var(--l-fg); }
+.c-field input[type="checkbox"]:checked::before { background: var(--l-page); transform: translateX(16px); }
+.c-field input:disabled { opacity: 0.5; cursor: default; }
+.c-doc { grid-column: 1 / -1; margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--l-fg-3); overflow-wrap: anywhere; }
+.c-bad { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.4; font-weight: 550; color: var(--l-signal-text); }
+.c-bad:empty { display: none; }
+.c-play-none { margin: 12px 0 4px; font-size: 13.5px; line-height: 1.45; color: var(--l-fg-2); }
+/* Changed: a station on the line, and the word */
+.c-field[data-edited]::before { content: ""; position: absolute; left: -16px; top: 0; bottom: 0; width: 3px; background: var(--l-signal); }
+.c-field[data-edited] .c-kind::after { content: " · changed"; color: var(--l-signal-text); }
+.c-work[data-side] { display: grid; grid-template-columns: minmax(0, 1fr) 316px; }
+.c-work[data-side] .c-play { position: relative; border-top: 0; border-left: 1px solid var(--l-rule); }
+.c-work[data-side] .c-play-body { position: absolute; inset: 48px 0 0; max-height: none; }
+.c-work[data-side] .c-play-list { columns: auto; }
+.c-work[data-side] .c-stage { min-height: 100%; }
+@media (prefers-reduced-motion: reduce) { .c-field input[type="checkbox"]::before { transition: none; } }
 
 /* ---------- sections ---------- */
 .c-sec { margin-top: clamp(56px, 6vw, 96px); }
@@ -203,6 +247,9 @@
   .c-brands button::after { display: none; }
   .c-stage:not([data-vp="desktop"]) { padding: 10px; }
   [data-width-row] { display: none; }
+  /* 16 px in a field, or iOS zooms the page when it takes focus */
+  .c-field :is(input:not([type="checkbox"]), select, textarea) { font-size: 16px; }
+  .c-field :is(input:not([type="checkbox"]), select) { height: 40px; }
   .c-files { columns: 1; }
   .c-pn a strong { font-size: 18px; }
 }

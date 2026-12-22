@@ -17,6 +17,9 @@ as a registry in the shadcn format.
 > - **Behaviour**, on the second page only: 16 event props of 15 parts received their event with its detail (all flagships
 >   but the kinetic scene, which has none), and props changed after upgrade, booleans that default to true included.
 >
+> This run was made on the kit's items before the registry prefix was renamed to `agent-ux-` (item names, install paths
+> and imports changed; the parts did not). It was not run again on the `agent-ux-` items.
+>
 > **Not tested**: React 18, Remix, Vite, a `src/` layout, a published host, other browsers, the remaining event props
 > (their names are checked against the source, their `detail` types come from the kit's documentation), and slots beyond
 > plain children in `vg-async`, `vg-canvas-layout`, `vg-swap`, `vg-presence-list` and `vg-phone`. The two blocks
@@ -118,7 +121,7 @@ cancelable ones accept `event.preventDefault()`.
 <!-- items:start, written by registry/build.mjs -->
 | Item | What it is | Events |
 |---|---|---|
-| `agent-ux-core` | Base class and icons of the kit Web Components kit, the design tokens and motion CSS, and the React helper every wrapper uses. Install first; every other item depends on it. |  |
+| `agent-ux-core` | Base class and icons of the Web Components kit, the design tokens and motion CSS, and the React helper every wrapper uses. Install first; every other item depends on it. |  |
 | `agent-ux-themes` | The seven brand packs (bonk, fern, orvelle, overprint, segfault, wobble, atlas) as token stylesheets, the scoped.css that themes one element through data-vg-brand and data-vg-theme, and brand.js to switch the whole page. |  |
 | `agent-ux-kinetic-scene` | Signature piece: a sentence is said, its key words fly to the parts of the app they act on, costly steps halt at a gate, money visibly leaves, a receipt lands, and Undo plays it backward. Reads its brand from the page or from the brand prop. | none |
 | `agent-ux-plan` | What the agent intends to do, shown before it does anything: steps with targets and a risk tier each, editable, with three exits (run, do it by hand, edit). | `onDecide` |

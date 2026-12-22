@@ -29,7 +29,7 @@
    "card": false,
    "imports": [],
    "body": "<div class=\"ex-stack\">\n  <vg-receipt id=\"r-run\" action=\"Matching 14 bank refunds to orders\" target=\"Stripe payout of 17 December\" tier=\"read\" status=\"running\" agent=\"Refund agent\"></vg-receipt>\n  <vg-receipt id=\"r-send\" action=\"Sending refund confirmation\" target=\"camille.durand@example.com\" tier=\"costly\" status=\"running\" agent=\"Refund agent\"></vg-receipt>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"r-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"r-ev\">The email finishes in 6 seconds.</p>\n</div>\n<script type=\"module\">\n  const run = document.getElementById('r-run');\n  const send = document.getElementById('r-send');\n  const ev = document.getElementById('r-ev');\n  let t;\n  const reset = () => {\n    clearTimeout(t);\n    run.at = Date.now() - 40_000;\n    send.at = Date.now();\n    send.action = 'Sending refund confirmation';\n    send.status = 'running';\n    send.noUndoReason = '';\n    ev.textContent = 'The email finishes in 6 seconds.';\n    t = setTimeout(() => {\n      send.action = 'Emailed refund confirmation';\n      send.status = 'done';\n      send.noUndoReason = 'Sent emails cannot be recalled';\n      ev.textContent = 'status: \"done\", the reason replaces Undo.';\n    }, 6000);\n  };\n  reset();\n  document.getElementById('r-reset').addEventListener('click', reset);\n</script>",
-   "code": "<div class=\"ex-stack\">\n  <vg-receipt id=\"r-run\" action=\"Matching 14 bank refunds to orders\" target=\"Stripe payout of 17 December\" tier=\"read\" status=\"running\" agent=\"Refund agent\"></vg-receipt>\n  <vg-receipt id=\"r-send\" action=\"Sending refund confirmation\" target=\"camille.durand@example.com\" tier=\"costly\" status=\"running\" agent=\"Refund agent\"></vg-receipt>\n</div>\n\n<script type=\"module\">\n  const run = document.getElementById('r-run');\n  const send = document.getElementById('r-send');\n  const ev = document.getElementById('r-ev');\n  let t;\n  const reset = () => {\n    clearTimeout(t);\n    run.at = Date.now() - 40_000;\n    send.at = Date.now();\n    send.action = 'Sending refund confirmation';\n    send.status = 'running';\n    send.noUndoReason = '';\n    ev.textContent = 'The email finishes in 6 seconds.';\n    t = setTimeout(() => {\n      send.action = 'Emailed refund confirmation';\n      send.status = 'done';\n      send.noUndoReason = 'Sent emails cannot be recalled';\n      ev.textContent = 'status: \"done\", the reason replaces Undo.';\n    }, 6000);\n  };\n  reset();\n  document.getElementById('r-reset').addEventListener('click', reset);\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <vg-receipt id=\"r-run\" action=\"Matching 14 bank refunds to orders\" target=\"Stripe payout of 17 December\" tier=\"read\" status=\"running\" agent=\"Refund agent\"></vg-receipt>\n  <vg-receipt id=\"r-send\" action=\"Sending refund confirmation\" target=\"camille.durand@example.com\" tier=\"costly\" status=\"running\" agent=\"Refund agent\"></vg-receipt>\n</div>\n<button type=\"button\" id=\"r-reset\">Reset</button>\n<p id=\"r-ev\">The email finishes in 6 seconds.</p>\n<script type=\"module\">\n  const run = document.getElementById('r-run');\n  const send = document.getElementById('r-send');\n  const ev = document.getElementById('r-ev');\n  let t;\n  const reset = () => {\n    clearTimeout(t);\n    run.at = Date.now() - 40_000;\n    send.at = Date.now();\n    send.action = 'Sending refund confirmation';\n    send.status = 'running';\n    send.noUndoReason = '';\n    ev.textContent = 'The email finishes in 6 seconds.';\n    t = setTimeout(() => {\n      send.action = 'Emailed refund confirmation';\n      send.status = 'done';\n      send.noUndoReason = 'Sent emails cannot be recalled';\n      ev.textContent = 'status: \"done\", the reason replaces Undo.';\n    }, 6000);\n  };\n  reset();\n  document.getElementById('r-reset').addEventListener('click', reset);\n</script>",
    "react": ""
   },
   {
@@ -55,7 +55,7 @@
    "card": false,
    "imports": [],
    "body": "<vg-receipt id=\"r\" action=\"Closed 3 duplicate tickets\" target=\"#9940, #9941, #9944\" tier=\"write\" agent=\"Triage agent\" href=\"#tickets\"></vg-receipt>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"r-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"r-ev\">Undo before the time runs out, or watch it go.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('r');\n  const ev = document.getElementById('r-ev');\n  const reset = () => {\n    el.status = 'done';\n    el.at = Date.now();\n    el.undoUntil = Date.now() + 12_000;\n    ev.textContent = 'Undo before the time runs out, or watch it go.';\n  };\n  reset();\n  el.addEventListener('vg-undo', (e) => { ev.textContent = `vg-undo ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-open', (e) => { e.preventDefault(); ev.textContent = `vg-open { href: \"${e.detail.href}\" }`; });\n  document.getElementById('r-reset').addEventListener('click', reset);\n</script>",
-   "code": "<vg-receipt id=\"r\" action=\"Closed 3 duplicate tickets\" target=\"#9940, #9941, #9944\" tier=\"write\" agent=\"Triage agent\" href=\"#tickets\"></vg-receipt>\n\n<script type=\"module\">\n  const el = document.getElementById('r');\n  const ev = document.getElementById('r-ev');\n  const reset = () => {\n    el.status = 'done';\n    el.at = Date.now();\n    el.undoUntil = Date.now() + 12_000;\n    ev.textContent = 'Undo before the time runs out, or watch it go.';\n  };\n  reset();\n  el.addEventListener('vg-undo', (e) => { ev.textContent = `vg-undo ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-open', (e) => { e.preventDefault(); ev.textContent = `vg-open { href: \"${e.detail.href}\" }`; });\n  document.getElementById('r-reset').addEventListener('click', reset);\n</script>",
+   "code": "<vg-receipt id=\"r\" action=\"Closed 3 duplicate tickets\" target=\"#9940, #9941, #9944\" tier=\"write\" agent=\"Triage agent\" href=\"#tickets\"></vg-receipt>\n<button type=\"button\" id=\"r-reset\">Reset</button>\n<p id=\"r-ev\">Undo before the time runs out, or watch it go.</p>\n<script type=\"module\">\n  const el = document.getElementById('r');\n  const ev = document.getElementById('r-ev');\n  const reset = () => {\n    el.status = 'done';\n    el.at = Date.now();\n    el.undoUntil = Date.now() + 12_000;\n    ev.textContent = 'Undo before the time runs out, or watch it go.';\n  };\n  reset();\n  el.addEventListener('vg-undo', (e) => { ev.textContent = `vg-undo ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-open', (e) => { e.preventDefault(); ev.textContent = `vg-open { href: \"${e.detail.href}\" }`; });\n  document.getElementById('r-reset').addEventListener('click', reset);\n</script>",
    "react": ""
   },
   {
@@ -103,7 +103,12 @@
    "type": "String",
    "default": "'write'",
    "reflect": true,
-   "doc": "read | write | costly"
+   "doc": "read | write | costly",
+   "values": [
+    "read",
+    "write",
+    "costly"
+   ]
   },
   {
    "name": "status",
@@ -111,7 +116,13 @@
    "type": "String",
    "default": "'done'",
    "reflect": true,
-   "doc": "done | running | undone | failed"
+   "doc": "done | running | undone | failed",
+   "values": [
+    "done",
+    "running",
+    "undone",
+    "failed"
+   ]
   },
   {
    "name": "at",

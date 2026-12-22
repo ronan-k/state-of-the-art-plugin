@@ -10,7 +10,7 @@ receipt, undo where possible, the assistant says when it is not sure.
 <link rel="stylesheet" href="themes/scoped.css">
 <script type="module" src="client/index.js"></script>
 <vg-phone brand="bonk" theme="light" time="02:15">
-  <vg-permission-ask heading="Refund your Chili Puffs?" amount="9.8" what="…" to="…" undo="…"></vg-permission-ask>
+  <vg-permission-ask heading="Refund your Chili Puffs?" amount="8" what="…" to="…" undo="…"></vg-permission-ask>
 </vg-phone>
 ```
 

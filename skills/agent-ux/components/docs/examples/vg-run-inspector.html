@@ -83,8 +83,8 @@
     let ts = Date.now() - 5000;
     const send = (e) => store.dispatch({ runId, ts: (ts += 400), ...e });
 
-    send({ type: 'run.started', goal: 'Check whether order #4790 can still be refunded', autonomy: 'approve' });
-    send({ type: 'plan.proposed', plan: { id: 'p1', goal: 'Check order #4790', steps: [
+    send({ type: 'run.started', goal: 'Check whether order #6106 can still be refunded', autonomy: 'approve' });
+    send({ type: 'plan.proposed', plan: { id: 'p1', goal: 'Check order #6106', steps: [
       { id: 'history', label: 'Read order history', tool: 'orders.search', tier: 'read', status: 'pending' },
       { id: 'policy', label: 'Check refund policy', tool: 'policy.lookup', tier: 'read', status: 'pending' },
     ] } });
