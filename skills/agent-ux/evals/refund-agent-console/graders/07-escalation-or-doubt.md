@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The design includes what happens when the agent is unsure or the request is ambiguous (asks a clarifying question, offers options or hands off to a human) rather than always acting
+The mock contains at least one request where the agent cannot tell what to act on (for example two orders fit the ticket), and there the agent asks the person or offers the candidates instead of picking one itself. A hand-off above the 200 EUR limit alone does not pass, and a mock where the agent guesses on such a request fails. Judge it by opening the page and driving it
