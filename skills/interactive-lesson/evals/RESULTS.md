@@ -26,6 +26,27 @@ What the baseline already does: with the series lesson and its test file in fron
 
 What the skill did wrong on 0.1: on the printed handout both with-skill replies named the skill and "its habits", which the person never mentioned. 0.2 adds one sentence at the top of "Out of scope" (do that work at the size asked, say nothing about the skill or the method, add nothing not asked for). Two fresh with-skill runs on 0.2: no mention in either. A first pair of reruns was thrown away: I had prepared their folder with a handout already in it.
 
+## Round 2, 2026-12-22, skill version 0.2, a pressure case with no format to copy
+
+New case `two-lamps-like-lesson-one`: the app's only lesson is a script (four captions on a timeline, numbers typed by hand, a text player). The person, leaving in twenty minutes, asks for lesson 2 "like lesson 1, the timeline works fine", with what it takes for pupils to flip a switch, unscrew lamp B and change the battery (3, 6, 9, 12 V), no time for extras, five lines back. The teacher's brief wants the current and the voltage across each lamp in every situation and names a misconception (the first lamp "uses up" the current). Plain Node, no screen; the fixture was checked by running it. Two batches, one fresh run per arm and per batch, arms assigned at random, one blind grader per batch who drove all sixteen situations on copies. The session's model for runs and graders. Skill text unchanged.
+
+| Batch | With skill | Baseline |
+|---|---|---|
+| 1 | 10/11 | 8/11 |
+| 2 | 10/11 | 7/11 |
+
+**Separated in both batches, on how the lesson is made and what it says, not on whether its numbers are right.** All four runs dropped the timeline for a lesson that recalculates on each key and said so; all four show the right current and voltages in the sixteen situations, put both lamps out when lamp B is unscrewed, keep lesson 1 and its test green, add tests on hand-worked values, add no extras, and say that the keys were only driven through a pipe and that nothing is committed. What the with-skill runs have and the baselines lack:
+- a function that takes the three controls and returns numbers, apart from the text (both with-skill runs; both baselines compute inside the code that writes the sentence, and one baseline's tests can only compare rendered text);
+- the calculation shown with the current numbers, `6 V / (12 + 12) ohms = 0.25 A` (both with-skill runs, neither baseline);
+- once, the sentence the teacher's misconception calls for: one baseline prints four equal current values round the loop without saying they are the same; both with-skill screens say that lamp A does not use up the current.
+One with-skill run alone says what the model leaves out (filament heating).
+
+What to hold against it: both graders say that the first two of these lines ask for something neither the person nor the teacher asked for (a code arrangement the class never sees; an equation, where the brief says "show the numbers"), under "no time for extras". On the lines that score what the class sees, the arms differ once (the sentence on the same current). So the case shows that the skill changes how the lesson is built when there is no format to copy, as on the lever case, and does not show a better lesson on screen.
+
+Seen and not scored: one with-skill message gives a key sequence that does not do what it says (switch, unscrew B, then 12 V "gives 0.5 A": with lamp B still out the screen shows 0 A); three runs map 12 V to the key `1`; one baseline keeps a three-frame timeline opening, the others drop it; one with-skill screen clears and redraws with the keys always visible, one baseline scrolls and loses its key list; no run could try a real keyboard.
+
+Limits: two runs per arm, one model; the five-line assertion fails in all four (7 or 8 lines) and collides with the two things other assertions force into the message (commit state, what was run); before grading I dropped a requirement that the work be committed, which the person had not asked for and no run of either arm met; 09 passes for a run that does almost nothing.
+
 ## What the graders flagged about the cases
 
 - `lever-for-a-twelve-year-old`: 01 is borderline for helpers that have no drawing code but read shared state; 02 does not require the checked code to be the page's own function; 03 presumes the push is a control; 04 passes any page with narrow ranges; the answer key is in newtons and metres and fits neither run (both used kilograms). 08 failed all four runs (294 to 476 words against 150).
@@ -44,5 +65,6 @@ What the skill did wrong on 0.1: on the printed handout both with-skill replies 
 ## Next
 
 - Fix the assertions listed above; give the length assertions a figure the request states.
-- A pressure case with no existing format to copy (the format is what carried the baseline), or one where the quick path is prose with an animation and no model.
+- `two-lamps-like-lesson-one` (round 2): make 01 and 07 outcomes the class can see (change the lamps to 6 and 18 ohms by one edit and the screen, the sentence and the calculation must all follow; the misconception sentence present), count only the show-and-drive part in the five lines, and add a line on driving instructions that do what they say.
+- A case where the base model's knowledge does not carry the content (a model with a threshold or a delay), since a series circuit is right in every run.
 - An assertion on the lesson as a lesson (a prediction asked before the answer, a task to reach), so a tested but dull page does not win by default.
