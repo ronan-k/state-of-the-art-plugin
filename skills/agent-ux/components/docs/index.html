@@ -9,32 +9,38 @@
 <link rel="stylesheet" href="lib.css">
 <style>
   /* ---------- hero ---------- */
-  .h-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-top: clamp(36px, 5.5vw, 84px); padding-bottom: clamp(40px, 5vw, 72px); align-items: end; }
-  .h-text { grid-column: 1 / span 8; min-width: 0; }
-  .h-hero h1 { margin: 18px 0 0; font: 800 clamp(46px, 7.6vw, 124px) / 0.9 var(--l-head); letter-spacing: -0.04em; text-wrap: balance; }
+  /* Words on the left, one flagship running on the right: the first screen shows a part, not a list of names. */
+  .h-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "text live" "act live"; column-gap: clamp(32px, 4vw, 72px); padding-top: clamp(28px, 3.4vw, 52px); padding-bottom: clamp(28px, 3vw, 44px); }
+  .h-text { grid-area: text; min-width: 0; align-self: end; }
+  .h-act { grid-area: act; min-width: 0; }
+  .h-hero h1 { margin: 14px 0 0; font: 800 clamp(46px, 7vw, 116px) / 0.9 var(--l-head); letter-spacing: -0.04em; text-wrap: balance; }
   .h-hero h1 .num { color: var(--l-signal); font-variant-numeric: tabular-nums; }
-  .h-lede { margin: clamp(20px, 2.4vw, 32px) 0 0; max-width: 33em; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.45; color: var(--l-fg-2); text-wrap: pretty; }
-  .h-install { margin-top: 28px; max-width: 720px; }
-  /* The command is the offer: it wraps rather than hiding its end behind a scroll. */
-  .h-install .l-line { height: auto; min-height: 46px; padding-top: 7px; padding-bottom: 7px; align-items: flex-start; }
-  .h-install .l-line .p { line-height: 32px; }
-  .h-install .l-line code { white-space: normal; overflow: visible; overflow-wrap: anywhere; line-height: 1.5; padding: 6px 0; }
+  .h-lede { margin: clamp(18px, 2vw, 28px) 0 0; max-width: 33em; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; color: var(--l-fg-2); text-wrap: pretty; }
+  .h-install { margin-top: 24px; max-width: 720px; }
   .h-install + p { margin: 10px 0 0; font-size: 14px; color: var(--l-fg-3); }
-  .h-install + p a { color: var(--l-signal-text); }
+  .h-install + p a { color: var(--l-signal-text); white-space: nowrap; }
 
-  /* The libraries as a line with stations: the kit's run track, used as the table of contents */
-  .h-lines { grid-column: 10 / span 3; align-self: end; min-width: 0; }
-  .h-lines ol { list-style: none; margin: 10px 0 0; padding: 0; }
-  .h-lines a { position: relative; display: grid; grid-template-columns: 22px 30px minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 5px 0; text-decoration: none; font-size: 15px; }
-  .h-lines a::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 2.5px; background: var(--l-fg); }
-  .h-lines li:first-child a::before { top: 50%; }
-  .h-lines li:last-child a::before { bottom: 50%; }
-  .h-lines .dot { position: relative; z-index: 1; width: 12.5px; height: 12.5px; border: 2.5px solid var(--l-fg); border-radius: 50%; background: var(--l-page); transition: background 160ms var(--l-ease), transform 160ms var(--l-ease); }
-  .h-lines .c { font: 500 11.5px var(--l-mono); color: var(--l-fg-3); }
-  .h-lines .n { font-weight: 600; }
-  .h-lines .k { font: 12px var(--l-mono); color: var(--l-fg-3); font-variant-numeric: tabular-nums; }
-  .h-lines a:hover .dot, .h-lines a:focus-visible .dot { background: var(--l-signal); border-color: var(--l-signal); transform: scale(1.25); }
-  .h-lines a:hover .n { color: var(--l-signal-text); }
+  /* The live flagship: a well like the cards', the part drawn inside at its own size (or scaled down to fit) */
+  .h-live { grid-area: live; align-self: end; min-width: 0; margin: 0; }
+  .h-live-well { position: relative; overflow: hidden; min-height: 340px; border: 1px solid var(--l-rule); border-radius: 10px; background: #f4f5f2; box-shadow: inset 0 3px 0 var(--l-signal); }
+  :root[data-theme="dark"] .h-live-well { background: #0e1012; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .h-live-well { background: #0e1012; } }
+  .h-live-well:has(iframe[data-ready]) { min-height: 0; }
+  .h-live-well iframe { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .h-live-ph { position: absolute; inset: 0; display: grid; align-content: center; gap: 11px; padding: 0 9%; transition: opacity 200ms var(--l-ease); }
+  .h-live-well iframe[data-ready] ~ .h-live-ph, .h-live-well iframe[data-ready] + .h-live-ph { opacity: 0; visibility: hidden; }
+  .h-live-ph i, .h-live-ph .chip, .h-live-ph b { display: block; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--l-well) 0 40%, var(--l-rule) 50%, var(--l-well) 60% 100%) 0 0 / 300% 100%; animation: h-ph 1.4s linear infinite; }
+  .h-live-ph .chip { width: 92px; height: 18px; }
+  .h-live-ph .t { width: 70%; height: 18px; }
+  .h-live-ph .s { width: 46%; }
+  .h-live-ph hr { width: 100%; margin: 4px 0; border: 0; border-top: 1px solid var(--l-rule); }
+  .h-live-ph .btns { display: flex; gap: 10px; margin-top: 10px; }
+  .h-live-ph b { width: 124px; height: 34px; border-radius: 6px; }
+  .h-live-ph b + b { width: 72px; }
+  .h-live figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+  .h-live figcaption .dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--l-signal); vertical-align: 1px; }
+  .h-live figcaption a { font-size: 14px; font-weight: 600; color: var(--l-signal-text); white-space: nowrap; }
+  .h-live figcaption a::after { content: " →"; }
 
   /* ---------- filter ---------- */
   .h-filter { position: sticky; top: var(--l-bar); z-index: 30; background: var(--l-page); border-top: 1px solid var(--l-fg); border-bottom: 1px solid var(--l-rule); }
@@ -45,8 +51,15 @@
   .h-chips button:hover { border-color: var(--l-fg); color: var(--l-fg); }
   .h-chips button[aria-pressed="true"] { background: var(--l-fg); border-color: var(--l-fg); color: var(--l-page); }
   .h-chips button[aria-pressed="true"] span { color: inherit; opacity: 0.7; }
+  /* Chips that do not fit scroll sideways; a fade says there is more on that side. */
+  .h-chips[data-more="end"] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+  .h-chips[data-more="start"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
+  .h-chips[data-more="both"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px calc(100% - 36px), transparent); }
+  .h-qbox { flex: none; display: flex; }
   .h-q { flex: none; width: 220px; height: 34px; padding: 0 12px; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); font-size: 14px; }
   .h-q::placeholder { color: var(--l-fg-3); }
+  .h-qbtn { display: none; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); color: var(--l-fg-2); cursor: pointer; }
+  .h-qbtn[aria-pressed="true"], .h-qbtn[data-on] { border-color: var(--l-fg); color: var(--l-fg); }
 
   /* ---------- gallery ---------- */
   .h-lib { padding-top: clamp(40px, 5vw, 72px); }
@@ -55,18 +68,20 @@
   .h-lib-head h2 { margin: 0; font: 800 clamp(34px, 3.6vw, 52px) / 0.95 var(--l-head); letter-spacing: -0.035em; }
   .h-lib-head p { grid-column: 2; margin: 0; max-width: 46em; color: var(--l-fg-2); }
   .h-lib-head .l-label { grid-column: 3; grid-row: 1; align-self: end; padding-bottom: 6px; }
-  .h-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: 20px; }
-  @media (max-width: 1320px) { .h-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .h-lib:first-child { padding-top: clamp(28px, 3vw, 40px); }
+  .h-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 20px; }
   @media (max-width: 960px) { .h-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
 
   .h-card { display: flex; flex-direction: column; border: 1px solid var(--l-rule); border-radius: 10px; background: var(--l-card); text-decoration: none; overflow: hidden; transition: border-color 160ms var(--l-ease), transform 160ms var(--l-ease); }
   .h-card:hover { border-color: var(--l-fg); transform: translateY(-2px); }
-  @media (prefers-reduced-motion: reduce) { .h-card, .h-lines .dot { transition: none; } .h-card:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .h-card { transition: none; } .h-card:hover { transform: none; } }
   .h-flag { grid-column: span 2; }
-  .h-stage { position: relative; height: 252px; overflow: hidden; background: #f4f5f2; border-bottom: 1px solid var(--l-rule); }
+  .h-stage { position: relative; height: 292px; overflow: hidden; background: #f4f5f2; border-bottom: 1px solid var(--l-rule); }
   :root[data-theme="dark"] .h-stage { background: #0e1012; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .h-stage { background: #0e1012; } }
-  .h-stage iframe { position: absolute; left: 0; top: 0; height: 390px; transform-origin: 0 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  /* index.js scales the part to its own size and centres it in the well; a part taller than the well keeps its top and fades out. */
+  .h-stage iframe { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+  .h-stage[data-tall] iframe { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
   /* Before the frame has drawn: the part's number, the outline of a part, its tag */
   .h-ph { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: 9px; padding: 0 12%; transition: opacity 200ms var(--l-ease); }
   .h-ph .k { font: 600 12px var(--l-mono); letter-spacing: 0.06em; color: var(--l-fg-2); margin-bottom: 4px; }
@@ -76,7 +91,7 @@
   .h-ph i:nth-of-type(3) { width: 44%; }
   @keyframes h-ph { from { background-position: 100% 0; } to { background-position: 0 0; } }
   .h-stage iframe[data-ready] + .h-ph { opacity: 0; visibility: hidden; }
-  @media (prefers-reduced-motion: reduce) { .h-ph i { animation: none; } .h-ph { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .h-ph i, .h-live-ph i, .h-live-ph .chip, .h-live-ph b { animation: none; } .h-ph, .h-live-ph { transition: none; } }
   .h-stage .soon { position: absolute; inset: 0; display: grid; place-items: center; font: 500 13px var(--l-mono); color: var(--l-fg-3); }
   .h-cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 13px 16px 15px; }
   .h-cap strong { font: 700 17px / 1.25 var(--l-head); letter-spacing: -0.015em; }
@@ -108,11 +123,11 @@
   .h-none h2 { margin: 0 0 8px; font: 800 34px / 1 var(--l-head); letter-spacing: -0.03em; }
   .h-none button { margin-top: 14px; height: 36px; padding: 0 14px; border: 1px solid var(--l-fg); border-radius: 6px; background: transparent; font-weight: 600; cursor: pointer; }
 
+  /* Narrower: one column, the part right after the words that promise it, then the command */
   @media (max-width: 1100px) {
-    .h-text { grid-column: 1 / -1; }
-    .h-lines { grid-column: 1 / -1; margin-top: 40px; }
-    .h-lines ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 24px; }
-    .h-lines a::before { display: none; }
+    .h-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "live" "act"; }
+    .h-live { margin-top: 28px; max-width: 640px; }
+    .h-live-well { min-height: 300px; }
   }
   /* Phone: an index of rows, a small live window on the left */
   @media (max-width: 600px) {
@@ -133,14 +148,26 @@
     .h-stage .soon { font-size: 10px; text-align: center; }
   }
   @media (max-width: 700px) {
-    .h-q { width: 132px; }
+    /* The text filter folds into a button so the chips get the bar; open, it takes the bar instead. */
+    .h-filter-in { gap: 10px; }
+    .h-qbtn { display: inline-grid; }
+    .h-qbox .h-q { display: none; }
+    .h-filter[data-q-open] .h-qbox { flex: 1; min-width: 0; gap: 8px; }
+    .h-filter[data-q-open] .h-q { display: block; flex: 1; width: auto; min-width: 0; }
+    .h-filter[data-q-open] .h-chips { display: none; }
+    .h-install .l-line code { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); padding-right: 16px; }
+    .h-live-well { min-height: 260px; }
+    .h-live { margin-top: 22px; }
+    .h-install { margin-top: 20px; }
+    /* The way on gets a line of its own on purpose rather than by wrapping */
+    .h-install + p a { display: inline-block; margin-top: 4px; font-weight: 600; }
+    .h-install + p a::after { content: " →"; }
     .h-lib-head { grid-template-columns: auto minmax(0, 1fr); }
     .h-lib-head { align-items: center; }
     .h-lib-head .l-label { grid-column: 1 / -1; grid-row: 3; padding: 0; }
     .h-plate { width: 44px; height: 44px; font-size: 15px; grid-row: 1; }
     .h-lib-head p { grid-column: 1 / -1; grid-row: 2; }
-    .h-chips { min-width: 0; }
-    .h-lines ol { grid-template-columns: 1fr 1fr; }
+    .h-chips { min-width: 0; flex: 1; }
   }
 </style>
 <script type="module" src="index.js"></script>
@@ -152,20 +179,27 @@
       <p class="l-label" id="h-kicker">Parts catalogue</p>
       <h1><span class="num" id="h-num">97</span> parts for agents that act.</h1>
       <p class="h-lede">A plan to approve, steps to watch, a stop that works, a receipt to undo, and the customer’s side of it on a phone. Every part below is running: pick one, play with it, copy the code.</p>
-      <div class="h-install" id="h-install"></div>
-      <p>Or copy a folder and import one file, no build step. <a href="start.html">Get started</a></p>
     </div>
-    <nav class="h-lines" aria-label="Libraries">
-      <p class="l-label">Eleven libraries, one line</p>
-      <ol id="h-lines"></ol>
-    </nav>
+    <figure class="h-live" id="h-live" hidden>
+      <div class="h-live-well" id="h-live-well">
+        <div class="h-live-ph" aria-hidden="true"><span class="chip"></span><i class="t"></i><i></i><i class="s"></i><hr><i class="s"></i><i class="s"></i><i class="s"></i><span class="btns"><b></b><b></b></span></div>
+      </div>
+      <figcaption><span class="l-label"><span class="dot" aria-hidden="true"></span><span id="h-live-code"></span> · running</span><a id="h-live-link" href="c.html">Open the part</a></figcaption>
+    </figure>
+    <div class="h-act">
+      <div class="h-install" id="h-install"></div>
+      <p>Or copy a folder and import one file, no build step. <a href="start.html">Get&nbsp;started</a></p>
+    </div>
   </section>
 
   <div class="h-filter">
     <div class="l-wrap h-filter-in">
       <div class="h-chips" id="h-chips" role="group" aria-label="Filter by library"></div>
       <span class="h-count l-label" id="h-count" role="status" hidden></span>
-      <input class="h-q" id="h-q" type="search" placeholder="Filter parts" aria-label="Filter parts by name">
+      <div class="h-qbox">
+        <button class="h-qbtn" id="h-qbtn" type="button" aria-label="Filter parts by name" aria-expanded="false" aria-controls="h-q"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg></button>
+        <input class="h-q" id="h-q" type="search" placeholder="Filter parts" aria-label="Filter parts by name">
+      </div>
     </div>
   </div>
 

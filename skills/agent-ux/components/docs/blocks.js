@@ -11,14 +11,15 @@ const PHONES = [
   ['agent-fill', 'fern', 'light'], ['credit-wait', 'segfault', 'dark'], ['receipt', 'bonk', 'light'], ['account-feed', 'overprint', 'light'],
   ['repair-tracker', 'orvelle', 'light'], ['delivery-tracker', 'base', 'light'], ['handoff', 'orvelle', 'light'],
 ].filter(([id]) => index.blocks.some((b) => b.id === id));
-const brandName = (id) => index.kit.brands.find((b) => b.id === id)?.name || id;
+const brandOf = (id) => index.kit.brands.find((b) => b.id === id);
+const brandName = (id) => brandOf(id)?.name || id;
 
 $('#b-num').textContent = index.blocks.length;
 $('#b-kicker').textContent = `Blocks · ${index.blocks.length} screens · ${index.kit.brands.length} brands · light and dark`;
 $('#b-phones-n').textContent = `${PHONES.length} screens`;
 $('#b-lines').innerHTML = [
-  ['customer', 'CL', 'The customer’s phone', PHONES.length],
-  ['operator', 'AG', 'The operator’s desk', 1],
+  ['customer', 'CL', 'Customer’s phone', PHONES.length],
+  ['operator', 'AG', 'Operator’s desk', 1],
   ['kinetic', 'KI', 'Words become action', 2],
 ].map(([id, c, n, k]) => `<li><a href="#${id}"><span class="dot"></span><span class="c">${c}</span><span class="n">${n}</span><span class="k">${k}</span></a></li>`).join('');
 document.title = `Blocks: ${index.blocks.length} screens built from the parts · ${index.kit.name}`;
@@ -47,14 +48,24 @@ PHONES.forEach(([id, brand, theme], i) => {
   tile.type = 'button';
   tile.className = 'b-tile';
   tile.dataset.id = id;
-  tile.innerHTML = `<span class="win" data-theme="${theme}"></span><span class="cap"><span class="n">${String(i + 1).padStart(2, '0')} · ${esc(brandName(brand))}</span><strong>${esc(b.title)}</strong></span>`;
+  const n = `${String(i + 1).padStart(2, '0')} · ${esc(brandName(brand))}`;
+  tile.innerHTML = `<span class="win" data-theme="${theme}"></span><span class="cap"><span class="n" title="${n}">${n}</span><strong>${esc(b.title)}</strong></span>`;
   const win = $('.win', tile);
+  // The poster shown until the frame has painted: the brand's page colour (light screens) and its accent.
+  const [pg, ac] = brandOf(brand)?.swatches || [];
+  if (pg && theme !== 'dark') win.style.setProperty('--pg', pg);
+  if (ac) win.style.setProperty('--ac', ac);
   const frame = liveFrame(id, { block: true, fit: 'card', brand, theme, scope: 'phone' }, { lazy: true, inert: true, title: `${b.title}, live` });
   win.append(frame.el);
   new ResizeObserver(() => { frame.el.style.transform = `scale(${win.clientWidth / 300})`; }).observe(win);
   strip.append(tile);
   tiles.set(id, tile);
 });
+
+// The strip fades at its right edge while more tiles wait off screen.
+const more = () => strip.toggleAttribute('data-more', strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4);
+strip.addEventListener('scroll', more, { passive: true });
+new ResizeObserver(more).observe(strip);
 
 async function showPhone(id, { scroll = false } = {}) {
   const row = PHONES.find((p) => p[0] === id) || PHONES[0];

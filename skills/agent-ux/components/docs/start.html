@@ -46,12 +46,12 @@
 
   <div class="s-topics" id="s-topics">
     <div class="s-tabs" role="tablist" aria-label="Getting started topics">
-      <button role="tab" type="button" id="t-install" aria-controls="install" aria-selected="true"><small>01</small>Install</button>
-      <button role="tab" type="button" id="t-tokens" aria-controls="tokens" aria-selected="false" tabindex="-1"><small>02</small>Tokens</button>
-      <button role="tab" type="button" id="t-theming" aria-controls="theming" aria-selected="false" tabindex="-1"><small>03</small>Theming</button>
-      <button role="tab" type="button" id="t-brands" aria-controls="brands" aria-selected="false" tabindex="-1"><small>04</small>Brands</button>
-      <button role="tab" type="button" id="t-react" aria-controls="react" aria-selected="false" tabindex="-1"><small>05</small>React</button>
-      <button role="tab" type="button" id="t-agents" aria-controls="agents" aria-selected="false" tabindex="-1"><small>06</small>For agents</button>
+      <button role="tab" type="button" id="t-install" aria-controls="install" aria-selected="true">Install</button>
+      <button role="tab" type="button" id="t-tokens" aria-controls="tokens" aria-selected="false" tabindex="-1">Tokens</button>
+      <button role="tab" type="button" id="t-theming" aria-controls="theming" aria-selected="false" tabindex="-1">Theming</button>
+      <button role="tab" type="button" id="t-brands" aria-controls="brands" aria-selected="false" tabindex="-1">Brands</button>
+      <button role="tab" type="button" id="t-react" aria-controls="react" aria-selected="false" tabindex="-1">React</button>
+      <button role="tab" type="button" id="t-agents" aria-controls="agents" aria-selected="false" tabindex="-1">For agents</button>
     </div>
 
     <section class="s-panel" role="tabpanel" id="install" aria-labelledby="t-install" tabindex="0">
@@ -159,9 +159,13 @@
     </section>
 
     <section class="s-panel" role="tabpanel" id="brands" aria-labelledby="t-brands" tabindex="0" hidden>
-      <p class="s-intro">A brand is a stylesheet that gives the tokens other values: colour, type, shape, density and how things move. Parts never branch on the brand, so any part works in all eight. The kit ships <span id="s-brand-names"></span>; all companies are invented.</p>
-      <h3>The whole page</h3>
-      <p>Link one pack and name it on <code>&lt;html&gt;</code>. Try the swatches: the code follows. <code>setBrand('bonk')</code> from <code>themes/brand.js</code> does both steps, remembers the choice and fires <code>vg-brand-change</code>; <code>initBrand()</code> restores it on load.</p>
+      <div class="s-two s-lead">
+        <p class="s-intro">A brand is a stylesheet that gives the tokens other values: colour, type, shape, density and how things move. Parts never branch on the brand, so any part works in all eight. The kit ships <span id="s-brand-names"></span>; all companies are invented.</p>
+        <div>
+          <h3>The whole page</h3>
+          <p>Link one pack and name it on <code>&lt;html&gt;</code>. Try the swatches: the code follows. <code>setBrand('bonk')</code> from <code>themes/brand.js</code> does both steps, remembers the choice and fires <code>vg-brand-change</code>; <code>initBrand()</code> restores it on load.</p>
+        </div>
+      </div>
       <div id="s-brand-bench"></div>
       <h3>One element</h3>
       <p>Link <code>themes/scoped.css</code> and put <code>data-vg-brand</code> (and <code>data-vg-theme</code>) on any element: everything inside wears that brand, whatever the page around it does. That is how two companies sit side by side below, and how <code>&lt;vg-phone brand="…"&gt;</code> and <code>&lt;vg-kinetic-scene brand="…"&gt;</code> work.</p>
@@ -182,7 +186,7 @@
 
     <section class="s-panel" role="tabpanel" id="react" aria-labelledby="t-react" tabindex="0" hidden>
       <p class="s-intro"><span id="s-react-n">24</span> parts and two blocks have a typed wrapper, distributed as a registry in the shadcn format. A wrapper turns props into attributes or properties, <code>vg-*</code> events into <code>onXxx</code> handlers, and loads the kit in an effect so a server render never touches <code>HTMLElement</code>.</p>
-      <p class="s-callout"><b>Not yet run in a real React app.</b> The registry is checked statically (every file exists, every wrapper names a real element, prop and event, every item ships its whole import closure) and the Web Components are tested. Type-checking, mounting and <code>shadcn add</code> in a Next.js project are next: expect small fixes on first contact. <code>agent-ux.example</code> is a placeholder host until the registry is published.</p>
+      <p class="s-callout"><b>Tested once, in one stack.</b> On 2026-12-21 all 28 registry items were installed with <code>npx shadcn add</code> into a fresh Next.js 16.5.3 app (React 19.3.1, TypeScript 5, Tailwind 4.3, App Router). A page rendering all 24 wrappers and both blocks passed <code>tsc --noEmit</code> and <code>next build</code>, and rendered under <code>next dev</code> and <code>next start</code> with no console, hydration or network errors. Not tested: React 18, Remix, Vite, a <code>src/</code> layout, a published host. <code>agent-ux.example</code> is a placeholder host until the registry is published.</p>
       <ol class="s-steps">
         <li class="s-step">
           <h3>Add a part</h3>

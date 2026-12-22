@@ -92,7 +92,7 @@ board.innerHTML = ORDER.map((id, i) => {
 const sceneItem = () => ({
   id: 'vg-kinetic-scene', block: false, ex: exOf('refund'), stage: 'flush', brand: page.brand,
   title: `${CHOREO_NAMES[page.brand]}, worn by ${brandOf(page.brand).name}`,
-  note: 'The scene loops by itself. Replay starts it again from the sentence; Reduced motion shows what a customer who asked for less motion gets.',
+  note: `${CHOREO[page.brand].line} The scene loops by itself; Replay starts it again from the sentence, Reduced motion shows what a customer who asked for less motion gets.`,
   html: (s) => `<link rel="stylesheet" href="tokens/tokens.css">\n<link rel="stylesheet" href="motion/motion.css">\n<link rel="stylesheet" href="themes/scoped.css">\n<script type="module" src="kinetic/index.js"></script>\n\n<!-- The brand picks the world and the choreography: ${CHOREO_NAMES[s.brand || 'base']} -->\n<vg-kinetic-scene brand="${s.brand || 'base'}"></vg-kinetic-scene>`,
   react: `import { VgKineticScene } from "@/components/agent-ux/kinetic-scene";\n\n<VgKineticScene brand="${page.brand}" className="block w-full" />`,
 });
@@ -113,8 +113,31 @@ function setBrand(id, from) {
   if (moodBench && from !== moodBench) { moodBench.state.brand = id === 'base' ? '' : id; moodBench.show(moodItem(), { keep: true }); }
   sync();
 }
+/* The scene is drawn for about 1000 px (sentence left, phone right) and is about 860 px tall at any width.
+   In a narrower column it is scaled down whole rather than restacked, so the first screen shows it playing.
+   Under 640 px it keeps its own one-column phone layout at full size. The bench sets the frame's height;
+   this only adds width, scale and a negative margin, and writes only what changed. */
+const BASE = 1000;
+function fit(host) {
+  const sheet = $('.c-sheet', host);
+  if (!sheet) return;
+  const apply = () => {
+    const f = $('iframe', sheet);
+    if (!f) return;
+    const w = sheet.clientWidth;
+    const s = w >= 640 && w < BASE ? Math.round((w / BASE) * 1000) / 1000 : 1;
+    const h = parseFloat(f.style.height) || 0;
+    const want = s < 1 ? { width: `${BASE}px`, transform: `scale(${s})`, marginBottom: `${-Math.round(h * (1 - s))}px` } : { width: '', transform: '', marginBottom: '' };
+    for (const [k, v] of Object.entries(want)) if (f.style[k] !== v) f.style[k] = v;
+  };
+  new MutationObserver(apply).observe(sheet, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+  new ResizeObserver(apply).observe(sheet);
+  apply();
+}
+
 const stage = bench($('#m-stage'), { index, widths: false, label: 'Choreography, live', onChange: (s) => setBrand(s.brand || 'base', stage) });
 stage.show(sceneItem());
+fit($('#m-stage'));
 paintChoreo();
 
 function radios(group, pick) {
@@ -187,6 +210,7 @@ const moodHost = $('#m-mood-stage');
 const startMoods = () => {
   moodBench = bench(moodHost, { index, widths: false, label: 'Mood, live', onChange: (s) => setBrand(s.brand || 'base', moodBench) });
   moodBench.show(moodItem());
+  fit(moodHost);
 };
 if ('IntersectionObserver' in window) {
   moodHost.style.minHeight = '480px';

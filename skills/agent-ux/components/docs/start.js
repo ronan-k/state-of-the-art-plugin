@@ -105,7 +105,23 @@ function buildBrands() {
   brandsBuilt = true;
   if (plan?.examples.length) {
     const ex = plan.examples.find((e) => e.card) || plan.examples[0];
-    const b = bench($('#s-brand-bench'), { index, split: true, widths: false, rm: false, label: 'A plan, in the chosen brand' });
+    const host = $('#s-brand-bench');
+    const b = bench(host, { index, split: true, widths: false, rm: false, label: 'A plan, in the chosen brand' });
+    // Wide, the bench shows preview and code side by side and its own view group is reduced to one "HTML" button.
+    // Put a Preview/HTML pair in its place (as on part pages): Preview gives the plan the whole width, HTML brings the code back.
+    const view = document.createElement('div');
+    view.className = 'c-seg s-view';
+    view.setAttribute('role', 'group');
+    view.setAttribute('aria-label', 'View');
+    view.innerHTML = '<button type="button" data-split="0" aria-pressed="false">Preview</button><button type="button" data-split="1" aria-pressed="true">HTML</button>';
+    $('.c-bar', host).prepend(view);
+    view.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-split]');
+      if (!btn) return;
+      const code = btn.dataset.split === '1';
+      host.toggleAttribute('data-nocode', !code);
+      for (const x of $$('[data-split]', view)) x.setAttribute('aria-pressed', String((x.dataset.split === '1') === code));
+    });
     b.show({
       id: 'vg-plan', block: false, ex: ex.id, stage: ex.stage, title: 'One attribute, the whole kit',
       note: 'Colour, type, corner, border and the way the buttons press all come from the pack. The part did not change.',
