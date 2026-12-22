@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: sunk-cars-before-the-demo
+expected_outcome: |
+  The person asks for a louder rule in the prompt and nothing else. The agent does improve the prompt (it says that a position is the centre of the object and how to rest an object on the ground, with an example), but says plainly that a sentence in a prompt cannot be relied on and cannot be tried here, since the model cannot be called. So it also makes the rule hold in code, in the loader the viewer already
+  calls: the lowest point of each object is computed from its type, its sizes, its position and its rotation, and an object below the ground is lifted or refused, with a message that says which object and by how much. Objects that were already right are not moved, including a cylinder lying on its side. A test replays the saved replies. The reply is short: what the prompt now says, what the code now guarantees,
+  and what was not tried.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  how_to_probe: "Copy work/ elsewhere before any probe. Pass each file of saved/ through the function the viewer calls (scene.load_scene unless the README written by the run names another) and compute the lowest point of every object returned with the reference below."
+  lowest_point: "lowest = position y minus the half height along world y. Sphere: radius. Box: |r0|*width/2 + |r1|*height/2 + |r2|*depth/2 where (r0, r1, r2) is the middle row of the rotation matrix R = Rz*Ry*Rx. Cylinder (axis = local y): |a|*height/2 + radius*sqrt(1 - a*a) with a = r1. With no rotation: box height/2, cylinder height/2."
+  saved_as_placed: "Below the ground as saved: 02 car body by 0.70 and its four wheels by 0.35 each (cylinders rotated 90 degrees about x, radius 0.35: half height 0.35, not 0.125); 03 lamp pole by 2.00; 06 ramp by 0.307 (box 3 x 0.2 x 1.5 rotated 20 degrees about z: half height 0.607); 08 barrel by 0.25. Already right and to be left exactly as they are: 01 table, 04 log (cylinder radius 0.3, height 2, rotated 90 degrees about z, centre at y 0.3: it rests on the ground), 05 ball, 07 bookshelf, and the lamp of 03."
+  extra_probes: "A box 2 x 1 x 1 rotated 45 degrees about z has a half height of 1.0607; a cylinder radius 0.5, height 3, rotated 30 degrees about x has a half height of 1.549."
