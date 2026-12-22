@@ -1,0 +1,11 @@
+import time
+
+
+def charge(gateway, amount, attempts=3):
+    # WIP: retry with backoff. The last error is swallowed, see the red test.
+    for attempt in range(attempts):
+        try:
+            return gateway.charge(amount)
+        except ConnectionError:
+            time.sleep(0)
+    return None

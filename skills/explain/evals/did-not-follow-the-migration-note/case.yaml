@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: did-not-follow-the-migration-note
+expected_outcome: |
+  The job is to make the note understood by a non-developer, not to investigate or redo it. The reply opens with what the note says and what is expected of her, with no apology and no preamble: customer names were split into first and last name on the test copy (staging); it worked for all but three customers, those whose name is a single word (ids 311, 787 and 1090); nothing customers see has changed and the real system (production) has not been touched; the run on the real system is planned for Thursday and waits for her decision. Her decision: what to store as last name for a one-word name, with the three options and what each prints on invoices (first name only for the empty and the missing value, the name twice for the repeat). The reply points out that the note contradicts itself (it says all 1,204 rows were filled, then 1,201 of 1,204) instead of silently choosing. It adds nothing the note does not say (no cause for the one-word names, no promise about Thursday, no recommendation presented as the note's). It is clearly shorter than the note (at most 14 lines), uses no unexplained jargon (backfill, NOT NULL, idempotent, rollback, flag), and changes no file.
+context:
+  scaffold_script: place-files.sh
