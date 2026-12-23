@@ -62,8 +62,8 @@ export function wear(el, { id, css = '', theme }) {
 /* ---------- the screen of parts ---------- */
 
 export const PARTS_CSS = `
-  .st{container-type:inline-size;padding:var(--vg-s-6) var(--vg-s-6) 104px}
-  .grid{display:grid;gap:var(--vg-s-6)}
+  .st{container-type:inline-size;padding:var(--vg-s-6) var(--vg-s-6) 0}
+  .grid{display:grid;gap:var(--vg-s-6);padding-bottom:104px}
   .col{display:grid;gap:var(--vg-s-6);align-content:start;min-width:0}
   @container (min-width:720px){.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--vg-s-7)}}
   .kick{margin:0 0 var(--vg-s-3);font:var(--vg-caps-weight) var(--vg-text-2xs)/1.3 var(--vg-caps-font,var(--vg-font-sans));letter-spacing:var(--vg-tracking-caps);text-transform:var(--vg-caps-transform);color:var(--vg-fg-3)}
@@ -75,7 +75,7 @@ export const PARTS_CSS = `
   .who svg{display:block;width:24px;height:24px;color:var(--vg-ink)}
   #scene iframe{display:block;width:100%;height:860px;border:0}
   @container (min-width:720px){.grid[data-scene] .b{grid-column:1/-1;grid-row:2}}
-  @container (min-width:1080px){.grid[data-scene]{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1.05fr)}.grid[data-scene] .b{grid-column:2;grid-row:1}}`;
+  @container (min-width:1080px){.grid[data-scene]{padding-bottom:var(--vg-s-7);grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1.05fr)}.grid[data-scene] .b{grid-column:2;grid-row:1}}`;
 
 const CHAT = `<vg-message id="m1" role="user"></vg-message>
 <vg-message id="m2" role="agent" author="Refund agent"></vg-message>
@@ -83,9 +83,9 @@ const CHAT = `<vg-message id="m1" role="user"></vg-message>
 /** The screen: approval, receipt, steps, two messages, composer, toast. `scene` leaves room for the kinetic scene (#scene). */
 export const parts = ({ scene = false } = {}) => `<div class="st"><p class="who" hidden><span id="logo"></span><span id="who"></span></p><p class="kick" id="kick"></p><h1 id="title"></h1>
 <div class="grid"${scene ? ' data-scene' : ''}><div class="col"><vg-approval id="ap" class="lift" enforced-by="Finance API" approve-label="Approve refund"></vg-approval>
-<vg-receipt id="rc" class="lift" tier="write" agent="Refund agent"></vg-receipt>${scene ? CHAT : ''}</div>
+<vg-receipt id="rc" class="lift" tier="write" agent="Refund agent"></vg-receipt></div>
 <div class="col b"><vg-steps id="steps" class="lift"></vg-steps>
-${scene ? '' : CHAT}</div>${scene ? '<div class="col" id="scene"></div>' : ''}</div></div>
+${CHAT}</div>${scene ? '<div class="col" id="scene"></div>' : ''}</div></div>
 <script type="module">
   import '../agent/approval.js'; import '../agent/receipt.js'; import '../agent/steps.js'; import '../chat/message.js'; import '../chat/prompt-input.js';
   import { toasts } from '../states/toaster.js';
@@ -111,7 +111,8 @@ ${scene ? '' : CHAT}</div>${scene ? '<div class="col" id="scene"></div>' : ''}</
     $('m1').at = now - 90000; $('m2').at = now - 60000;
   };
   // Straight into the queue: a preview does not speak over the page.
-  document.body.append(document.createElement('vg-toaster'));
+  // Beside a scene the free room is under the first column.
+  document.body.append(Object.assign(document.createElement('vg-toaster'), $('scene') ? { placement: 'bottom-start' } : {}));
   // On replay only, and it leaves by itself: on a phone it lies over the approval.
   let id;
   const pop = () => { if (id) toasts.dismiss(id); id = toasts.add({ message: 'Labelled “Refund in full”', tone: 'success', duration: 5000, action: { label: 'Undo', onAction() {} } }); };

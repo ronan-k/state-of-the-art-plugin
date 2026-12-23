@@ -1,12 +1,21 @@
-<vg-example id="overview" title="A label through three states" note="Save, Saving…, Saved: all three share one grid cell, so the button is as wide as its widest label from the start and never changes size. The old label leaves in 120 ms, the new one arrives on the snappy spring." card>
-  <div class="ex-row-center">
-    <button type="button" class="ex-btn vg-pressable" id="save">
-      <vg-swap id="sw" value="idle" style="--vg-swap-justify: center">
-        <span data-value="idle">Save reply</span>
-        <span data-value="busy">Saving…</span>
-        <span data-value="done">Reply saved</span>
+<vg-example id="overview" title="A label through three states" note="Save, Saving…, Saved: all three share one grid cell, so the button is as wide as its widest label from the start and never changes size. The old label leaves in 120 ms, the new one arrives on the snappy spring. The line beside it changes with it, by fading only." card>
+  <div class="ex-panel ex-medium ex-stack">
+    <p class="ex-label">Reply to Camille Durand</p>
+    <p style="margin: 0">Your refund of 84,00 € is on its way to the card you paid with.</p>
+    <div class="ex-row-center">
+      <button type="button" class="ex-btn vg-pressable" id="save">
+        <vg-swap id="sw" value="idle" style="--vg-swap-justify: center">
+          <span data-value="idle">Save reply</span>
+          <span data-value="busy">Saving…</span>
+          <span data-value="done">Reply saved</span>
+        </vg-swap>
+      </button>
+      <vg-swap id="state" value="idle" effect="fade">
+        <span data-value="idle">Not saved</span>
+        <span data-value="busy">Saving</span>
+        <span data-value="done">Saved just now</span>
       </vg-swap>
-    </button>
+    </div>
   </div>
   <div class="ex-bar" data-nocode data-nocard>
     <button type="button" id="sw-replay">Replay</button>
@@ -14,13 +23,15 @@
   <script type="module">
     import { announce } from '../core/element.js';
     const sw = document.getElementById('sw');
+    const state = document.getElementById('state');
+    const show = (value) => { sw.value = value; state.value = value; };
     let timers = [];
     const save = () => {
       timers.forEach(clearTimeout);
-      sw.value = 'busy';
+      show('busy');
       timers = [
-        setTimeout(() => { sw.value = 'done'; announce('Reply saved'); }, 700),
-        setTimeout(() => { sw.value = 'idle'; }, 2600),
+        setTimeout(() => { show('done'); announce('Reply saved'); }, 700),
+        setTimeout(() => show('idle'), 2600),
       ];
     };
     document.getElementById('save').addEventListener('click', save);

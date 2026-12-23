@@ -55,7 +55,7 @@ export class VgKineticScene extends VgElement {
     .left { display: grid; gap: var(--vg-s-7); align-content: center; min-width: 0; }
 
     /* Listening mark */
-    .listen { display: flex; align-items: center; gap: var(--vg-s-4); color: var(--vg-fg-2); }
+    .listen { display: flex; align-items: center; gap: var(--vg-s-6); color: var(--vg-fg-2); }
     .listen .mood { margin-left: var(--vg-s-2); padding: 5px 10px; border-radius: 999px; font: 600 var(--vg-text-xs) / 1 var(--vg-font-sans);
       color: var(--vg-fg); background: color-mix(in srgb, var(--vg-fg) 8%, transparent); border: 1px solid color-mix(in srgb, var(--vg-fg) 18%, transparent); }
     .orb { position: relative; width: 40px; height: 40px; flex: none; display: grid; place-items: center;
@@ -100,7 +100,8 @@ export class VgKineticScene extends VgElement {
     .status .sig { display: flex; gap: 5px; align-items: center; }
     .home { position: absolute; bottom: 7px; left: 50%; width: 112px; height: 4px; margin-left: -56px; border-radius: 4px; background: var(--vg-fg); opacity: 0.85; z-index: 5; }
 
-    .app { flex: 1; display: flex; flex-direction: column; gap: var(--vg-s-3); padding: var(--vg-s-4) var(--vg-s-5) var(--vg-s-5); min-height: 0; }
+    .app { flex: 1; display: flex; flex-direction: column; gap: var(--vg-s-3); padding: var(--vg-s-4) var(--vg-s-5) 20px; min-height: 0; }
+    .hints [hidden] { display: none; }
     .brandbar { display: flex; align-items: center; gap: var(--vg-s-3); color: var(--vg-ink); }
     .brandbar svg { width: 22px; height: 22px; }
     .brandbar b { font: var(--vg-heading-weight, 650) var(--vg-text-md) / 1 var(--vg-font-display); text-transform: var(--vg-heading-transform, none); color: var(--vg-fg); letter-spacing: var(--vg-heading-tracking, 0); }
@@ -208,7 +209,7 @@ export class VgKineticScene extends VgElement {
     [data-world="wobble"] .screen { background: color-mix(in srgb, var(--vg-candy-1) 14%, var(--vg-bg)); }
     [data-world="wobble"] .brandbar svg { width: 26px; height: 26px; color: var(--vg-candy-1); filter: drop-shadow(0 2px 0 var(--vg-line-strong)); }
     [data-world="wobble"] .app h3 { text-shadow: 0 3px 0 var(--vg-ink-soft); }
-    [data-world="wobble"] .items { gap: var(--vg-s-4); }
+    [data-world="wobble"] .items { gap: var(--vg-s-3); }
     [data-world="wobble"] .item { --cc: var(--vg-candy-1); border: 3px solid var(--vg-line-strong); border-radius: 26px; box-shadow: 0 5px 0 var(--vg-line-strong);
       background: color-mix(in srgb, var(--cc) 20%, var(--vg-surface)); }
     [data-world="wobble"] .item:nth-child(2) { --cc: var(--vg-candy-2); }
@@ -608,6 +609,26 @@ export class VgKineticScene extends VgElement {
     });
   }
 
+  /** The phone does not scroll: when its content is taller than the screen, the last suggestions go, never the field. */
+  _fit() {
+    const app = this.$('.app');
+    const ask = this.$('.ask');
+    if (!app?.clientHeight) return;
+    const floor = app.offsetTop + app.offsetHeight - parseFloat(getComputedStyle(app).paddingBottom);
+    const fits = () => ask.offsetTop + ask.offsetHeight <= floor + 1;
+    const chips = this.$$('.hints .chip').slice(1);
+    for (const el of [...chips.slice().reverse(), this.$('.hint-l')]) {
+      if (fits()) break;
+      el.hidden = true;
+    }
+    // A shorter one may still sit beside those that stayed.
+    for (const el of chips) {
+      if (!el.hidden) continue;
+      el.hidden = false;
+      if (!fits()) el.hidden = true;
+    }
+  }
+
   /** Back to the first frame, then play; a paused scene stays on the first frame. */
   async restart() {
     const run = {};
@@ -615,6 +636,7 @@ export class VgKineticScene extends VgElement {
     this._held = null;
     this.shadowRoot.getAnimations?.().forEach((a) => a.cancel());
     this.update();
+    this._fit();
     this._setPlayButton();
     const stage = this.$('.stage');
     if (prefersReducedMotion() || document.documentElement.classList.contains('still')) {
