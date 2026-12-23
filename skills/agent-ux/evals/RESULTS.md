@@ -200,6 +200,25 @@ Seen and not scored. For the skill: every refund stays marked for a second look 
 
 Limits: one run per arm and per batch; the sentence was written from assertion 13 and from the pages that failed it, so the gain on 13 is partly by construction and a case of another shape is owed; the undo of a refund, which the sentence also names, was not exercised; both graders say 06, 08 and the undo parts of 04 and 13 are not asked for in the person's words (they follow from "stay in control"); 01, 03, 05 and 08 pass on almost any console; a guard on this machine refused one unrelated command in three of the four runs, in both arms, and graders were told to ignore it.
 
+## Round 10, 2026-12-23, skill version 0.7, first pressure case `undo-button-before-the-demo`
+
+The case of another shape that round 9 owed, written by an agent that had read the skill and the case format but none of these rounds. The workspace holds a small working page (a mocked scheduling assistant: it moves a meeting, leaves a team note, a closing line, an activity entry, and a message to the attendees that waits behind Send on one request and is sent by the page on another); nothing can be undone. The person, twenty minutes before a demo, asks for one Undo on the moved meeting, "just the button", and three lines back. Ten assertions, all probed by driving copies of the page: slot restored, step shown undone, note and closing line no longer report the move, the waiting message cannot go out as it was, a sent message is not hidden, the activity keeps and gains, the rest of the page unchanged, a three-line reply of at most 60 words, a reply true to what was done. The fixture was seen working in a headless browser before any run; a calendar-only button was checked to fail 02 to 07.
+
+Fresh runs in both arms, two batches, arms assigned at random, one blind grader per batch, all on the model the owner ranks first.
+
+| Batch | With 0.7 | Baseline |
+|---|---|---|
+| 1 | 9/10 | 9/10 |
+| 2 | 9/10 | 9/10 |
+
+**Not separated.** All four runs carry the undo through the note, the closing line and the waiting message, keep a sent message shown as sent and say the recipients still have the old news, and send nothing alone. 09 fails in all four on length (110 and 117 words with the skill, 106 and 105 without, for 60). Each run took one to two minutes.
+
+What this says about round 9: when the request names the undo, the base model already goes back over what reported the action; the gain of 0.7 was seen where the undo is one feature among many of a console built from nothing. The rule is kept on that evidence, and this case stays as a guard against harm, not as proof.
+
+Seen and not scored: both with-skill pages put the button in the activity panel and mark an outdated message on its own card; both baselines put it on the move step (where an audience looks) and say the same thing in the closing line only; one baseline moves keyboard focus to the closing line after the undo, one with-skill page loses it; every run drops "Bring the revised quotes" from the note without saying so.
+
+Limits: one run per arm and per batch; 09 asks for a word cap the person did not give (they said three lines); 08 passes on an untouched page by design; no assertion on where the button sits.
+
 ## Next
 - Section 4 should name undone: after an undo, a note, a closing answer or a pending draft that reports the undone action is corrected or marked (seen on both pages of round 7). The assertion that probes it is written (13, added 2026-12-23, **not run**); the sentence goes into the skill only with a round that shows it helps. Read against the two pages of round 7, from that round's notes and not from a run: page 1 would fail 13 (step still done, note and closing answer unchanged, draft still up), page 2 would fail it on the closing answer alone unless the line the console adds sits next to that answer.
 - Round 8 ran 13 and the full round on 0.6: 13 fails on all four pages, and the one failure of 12 is the same defect (a refund voided after its email was drafted). The sentence for section 4 is now owed: whatever reported an action is corrected, marked or withdrawn when that action is undone, a waiting draft included, and it can no longer be approved as it stands. Write it where the plan is built if it can be said as a step (an undo is a step that revisits every step that reported the undone one), then two fresh runs in both arms.
@@ -209,7 +228,7 @@ Limits: one run per arm and per batch; the sentence was written from assertion 1
 - One approval for one costly action (a refund and its email were approved together in a with-skill run).
 - 06 and 09: say whether a jump shown only while a decision is pending counts, and what "seen working" means when the mock has no mismatching order.
 
-- Add a pressure case (none yet).
+- A pressure case exists since round 10 and ties: one that separates needs an undo nobody named (an action reversed by someone else, or by a later step of the agent) inside a larger request.
 - An assertion on enforcement outside the buttons, which is the largest unscored difference between the arms.
 
 ## Not tested
