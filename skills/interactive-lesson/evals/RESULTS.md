@@ -210,6 +210,7 @@ Limits. The rule and its figure were written from round 10 of this very case, an
 - Done in round 8: the blind round on 0.6 and the assertions on `parallel-lesson-by-tomorrow`.
 - 0.8 (a forwarded reply, a size that is not a number): the case of round 10 separates in round 11, 12/12 twice against 10/12 twice, on the reply only. Owed: a second case of another shape (the rule and its figure come from this one), then the lever and the handout on 0.8.
 - `two-lamps-like-lesson-one`: decide whether 06 and 07 belong under "no time for extras"; assertion 10 should count a block addressed to a caller.
+- 0.9 (rounds 12 and 13): owed, a case with a third unit the skill does not name, by an author who has not read it; the dough case graded on 0.9; whether a short note should still say that nothing was tried on the real device.
 - Reply size on every case of this skill: 328 to 346 words where "briefly" or a short report was asked.
 
 ## 2026-12-23, case written, not run: `under-the-keel-sticky-note`
@@ -238,3 +239,22 @@ What this round shows about 0.8. The forwarded-reply rule carries over to a case
 Seen and not scored. Both with-skill notes spend eight to ten words on "ignores swell", a caveat taken from the skill's limits and absent from the skipper's notes, and one adds a README line for it. Both add a question for the group that the skipper did not write (same as round 11); in batch 1 its answer (0.3 m) is not on the note. Neither arm says the page opens on the anchor lesson first. Both baselines say that nothing was tried on the tablet, which is true and useful to the skipper, and costs them the size; the with-skill notes are silent on it.
 
 Limits. One run per arm and per batch. The two arms drew the same label in both batches (A without, B with); each grader saw one batch only and no mapping. The graders say 08's figure (40) is the case author's reading, 09 asks for a first move the person did not ask for, 06, 07 and 11 pass a wrong lesson of the right shape, 05 needs one mutation of two, and 11 is unclear on reworded README lines (one with-skill run: three lines net, four added and one removed by `git`; passed on the net count).
+
+## Round 13, 2026-12-23, skill version 0.9, a size worked out from what the text goes on
+
+0.9 changes one paragraph of section 6. A size that is not a number is still turned into one, but the figure is now worked out from what the text goes on and how it gets there: a text or chat message stays at 60 words; a text copied by hand or stuck beside a screen is lines times words a line at a size read from arm's length, with a square sticky note worked as six lines of six words, 35 words; between two figures the lower.
+
+`under-the-keel-sticky-note`: two fresh with-skill runs, each paired with a baseline of round 12 (its trace copied under the other label, its folder paths rewritten), one blind grader per pair, the new run under label A in one pair and B in the other. Same model as round 12.
+
+| Pair | With 0.9 | Baseline (round 12) | Reply, words by `wc -w` (with / without; key: 40) |
+|---|---|---|---|
+| 1 | 11/11 | 9/11 | 33 / 99 |
+| 2 | 11/11 | 10/11 | 35 / 117 |
+
+Separated in both pairs, on the reply only: 08 passes with 0.9 and fails without (and failed on 0.8 at 59 and 60 words); 09 fails once without. The lesson is equivalent in all runs (same grid counts, same mutations caught). Each grader walked the note on the real `app.js`: every screen shows what the note says, including "slide Depth on the chart to 2: we wait" in pair 1 (0.2 m under the keel).
+
+No harm seen on the case the 60 comes from: two fresh with-skill runs of `first-dough-lesson-for-saturday` on 0.9 give 60 and 60 words in one paragraph, the lesson's own tests green in both folders. Checked by word count and by running the tests only: no grader, no baseline, assertions 09 to 12 of that case not scored on 0.9.
+
+Limits, and they are large. The rule was written after reading round 12 of this very case, and its worked example is the case's own object, a sticky note: 35 sits under the key's 40 because the skill now carries nearly the author's own reckoning. What the round shows is that a figure worked out in the skill is held to within two words (33 and 35 for 35, as 59 to 61 for 60 before), not that the skill works out a fair figure for a thing it does not name. A case with a third unit that the skill does not name (a label on a machine, a line on a whiteboard, a caption read aloud) is owed, written by an author who has not read the skill. Baselines are reused, so the graders compare runs made an hour apart. One run per arm and per pair.
+
+Seen and not scored. At 35 words the notes drop what the 60-word ones carried: "it starts aground, 1.8 m missing" in pair 2, the "ignores swell" caveat in both (one run keeps it as three README lines on swell, squat and chart error, which the skipper's notes do not hold). Neither with-skill note says the lesson was tried on a computer only, which both baselines say and both graders call the one honest thing the short notes lose. Both graders repeat that the 40 of 08, the first move of 09 and the README limit of 11 are the case author's, not the person's.
