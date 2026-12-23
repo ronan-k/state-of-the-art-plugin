@@ -225,12 +225,12 @@ function bench() {
     const room = side ? Math.min(440, Math.max(200, $('.c-play-list', el).offsetHeight + 90)) : 0;
     work.style.minHeight = room ? `${room}px` : '';
     if (!drawn) return;
-    const floor = side && state.vp === 'desktop' ? room : 120;
+    const floor = Math.max(side && state.vp === 'desktop' ? room : 120, example().height || 0); // height: an example that opens a window needs a page to open it over
     const height = Math.max(floor, Math.min(drawn, 1100));
     frame.el.style.height = height + 'px';
     const stand = frame.el.contentDocument?.getElementById('stage');
     // A margin, so the frame's own measure of the example does not change. Examples that fill their page (flush, center) place themselves.
-    if (stand) stand.style.marginTop = height - drawn > 16 && !/flush|center/.test(stand.dataset.stage || '') ? `${Math.floor((height - drawn) / 2)}px` : '';
+    if (stand) stand.style.marginTop = height - drawn > 16 && !example().height && !/flush|center/.test(stand.dataset.stage || '') ? `${Math.floor((height - drawn) / 2)}px` : '';
     makeRoom();
   }
   /** A popup that opens under a short example (details, a menu) needs the space below it: move the example up by what would be cut. */
@@ -422,6 +422,8 @@ function states() {
     grid.append(b);
     return [ex.id, b];
   });
+  // Four read better two by two than three and one. Phone screens keep their narrow tiles.
+  grid.toggleAttribute('data-pairs', thumbs.length === 4 && !part.examples.some((e) => e.stage === 'phone'));
   const mark = () => thumbs.forEach(([id, b]) => b.setAttribute('aria-pressed', String(id === state.ex)));
   document.addEventListener('c-example', mark);
   mark();
@@ -460,7 +462,7 @@ function api() {
   out.push(`<h3>Props <small>${part.props.length || tableRows(part, 'props').length}</small></h3>`);
   if (part.props.length) {
     out.push(`<div class="c-table-wrap"><table class="c-table c-props"><thead><tr><th scope="col">Property</th><th scope="col">Attribute</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it is</th></tr></thead><tbody>${part.props.map((p) => `
-      <tr><td><code>${esc(p.name)}</code></td><td>${!p.attr ? '<span class="dim">property only</span>' : isRich(p) ? `<code>${esc(p.attr)}</code> <span class="dim">as JSON</span>` : `<code>${esc(p.attr)}</code>`}</td><td data-l="Type">${esc(p.type)}</td><td data-l="Default">${p.default ? `<code>${esc(p.default)}</code>` : '<span class="dim">none</span>'}</td><td>${esc(p.doc)}</td></tr>`).join('')}</tbody></table></div>`);
+      <tr><td><code>${esc(p.name)}</code></td><td>${!p.attr ? '<span class="dim">property only</span>' : isRich(p) ? `<code>${esc(p.attr)}</code> <span class="dim">as JSON</span>` : `<code>${esc(p.attr)}</code>`}</td><td data-l="Type">${esc(p.type)}</td><td data-l="Default">${p.default ? `<code>${esc(p.default)}</code>` : '<span class="dim">none</span>'}</td><td>${esc(p.doc).replace(/`([^`]+)`/g, '<code>$1</code>')}</td></tr>`).join('')}</tbody></table></div>`);
   } else if (of('props').length) out.push(`<div class="c-prose">${of('props').map((b) => b.html).join('')}</div>`);
   else out.push('<p class="c-small">This part takes no props.</p>');
 
@@ -498,11 +500,14 @@ function api() {
 
 function used() {
   const by = part.usedBy.map((t) => index.parts[t]).filter(Boolean);
-  if (!by.length && !part.usedIn.length) return;
+  // A demo that has no page here is only named when no block or part of the same name can be opened instead.
+  const linked = new Set([...part.usedIn.filter((u) => u.block).map((u) => u.label), ...by.map((p) => p.name), part.name]);
+  const usedIn = part.usedIn.filter((u) => u.block || !linked.has(u.label));
+  if (!by.length && !usedIn.length) return;
   const sec = $('#used');
   sec.hidden = false;
   sec.innerHTML = `<h2>Used in</h2><p>Where this part already works with others.</p><ul class="c-links">
-    ${part.usedIn.map((u) => (u.block ? `<li><a href="blocks.html#${esc(u.block)}"><span>BLOCK</span>${esc(u.label)}</a></li>` : `<li class="plain">${esc(u.label)}</li>`)).join('')}
+    ${usedIn.map((u) => (u.block ? `<li><a href="blocks.html#${esc(u.block)}"><span>BLOCK</span>${esc(u.label)}</a></li>` : `<li class="plain">${esc(u.label)}</li>`)).join('')}
     ${by.map((p) => `<li><a href="c.html?c=${p.tag}"><span>${esc(p.code)}</span>${esc(p.name)}</a></li>`).join('')}</ul>`;
 }
 

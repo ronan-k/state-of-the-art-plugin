@@ -150,7 +150,7 @@ export class VgVoiceMode extends VgElement {
           <span class="disc"><vg-presence size="96" state="${this.state}" level="0.55" label="${STATE_TEXT[this.state] || this.state}"></vg-presence></span>
           <span class="st" aria-hidden="true">${STATE_TEXT[this.state] || ''}</span>
         </div>
-        <p class="${words.length > 24 ? 'said long' : 'said'}" aria-live="off">
+        <p class="${words.length > ((this.actions || []).length > 2 ? 16 : 24) ? 'said long' : 'said'}" aria-live="off">
           ${shown ? html`<span class="q">“</span>` : ''}${parts.map((p, i) => {
             const text = p.words.map((w) => w.word).join(' ');
             const sep = i ? ' ' : '';

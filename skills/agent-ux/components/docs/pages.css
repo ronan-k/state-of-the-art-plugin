@@ -49,7 +49,7 @@
 .b-bench .c-bar { gap: 8px; }
 .b-bench .c-optwrap { margin-left: 0; }
 .c-more a.c-btn { text-decoration: none; }
-@container (max-width: 740px) { .b-bench .c-btn[data-replay] { width: 32px; padding: 0; justify-content: center; } .b-bench .c-btn[data-replay] span { display: none; } .b-bench .c-brands { gap: 2px; } .b-bench .c-bar { gap: 6px; padding-inline: 10px; } }
+@container (max-width: 790px) { .b-bench .c-btn[data-replay] { width: 32px; padding: 0; justify-content: center; } .b-bench .c-btn[data-replay] span { display: none; } .b-bench .c-brands { gap: 2px; } .b-bench .c-bar { gap: 6px; padding-inline: 10px; } }
 @container (max-width: 680px) { .b-bench .c-optwrap { margin-left: auto; } }
 .b-note p { margin: 0; }
 .b-note .b-parts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
@@ -68,7 +68,7 @@
 
 /* ---------- the strip: every phone screen, live, as the way to pick one ---------- */
 /* Fixed-width tiles that scroll sideways; the far edge fades while there is more to the right (data-more, set by blocks.js). */
-.b-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 150px; gap: 12px; margin: 0 0 18px; padding: 2px 2px 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.b-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 150px; gap: 12px; margin: -2px -4px 18px; padding: 4px 4px 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; }
 .b-strip[data-more] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent); }
 .b-tile { display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; scroll-snap-align: start; }
 /* Until its frame says it has painted, a tile shows a poster in its brand: page colour, a header bar and three rows in the accent. */
@@ -194,6 +194,8 @@
 .s-panel :is(p, li, td) code { font-size: 13px; background: var(--l-well); padding: 1.5px 5px; border-radius: 4px; color: var(--l-fg); }
 .s-panel p a, .s-panel li a { color: var(--l-signal-text); text-underline-offset: 3px; }
 .s-panel .l-code, .s-panel .l-line, .s-panel .l-pm { margin: 12px 0; }
+.s-panel .l-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (min-width: 601px) { .s-panel .l-code:not(:has(.l-fold)) pre { padding-right: 82px; } }
 .s-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px clamp(24px, 3vw, 44px); align-items: start; margin-top: 18px; }
 .s-two > div > h3:first-child { margin-top: 0; }
 /* Brands: the intro and the how-to side by side, then a bench where the live plan gets three fifths and the code only its own height */
@@ -272,6 +274,7 @@
 .cl-days ul { list-style: none; margin: 0; padding: 0; max-width: 760px; }
 .cl-days ul li { position: relative; padding: 0 0 12px 74px; line-height: 1.5; color: var(--l-fg-2); text-wrap: pretty; }
 .cl-days ul b { position: absolute; left: 0; top: 0; font: 500 11.5px / 24px var(--l-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--l-fg-3); }
+.cl-days ul b.new { font-weight: 700; color: var(--l-fg); }
 .cl-days a { color: var(--l-signal-text); text-underline-offset: 3px; }
 
 @media (min-width: 761px) { .s-tabs { position: sticky; top: var(--l-bar); z-index: 5; } }
@@ -346,4 +349,6 @@
 }
 
 @media (min-width: 1101px) { .m-duo > .m-board { position: sticky; top: calc(var(--l-bar) + 16px); } }
-.s-panel .l-code code, .s-panel .l-line code { background: transparent; padding: 0; color: inherit; font-size: 13px; }
+.s-panel .l-line code { padding: 0 0 0 1.7em; }
+.s-panel .l-code code { padding: 0; }
+.s-panel .l-code code, .s-panel .l-line code { background: transparent; color: inherit; font-size: 13px; }

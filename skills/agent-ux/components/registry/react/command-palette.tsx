@@ -50,7 +50,7 @@ export interface VgCommandPaletteOwn {
   onMore?: VgEventHandler<{ query: string }>;
   /** Event `vg-select`. Cancelable: preventDefault() refuses it. */
   onSelect?: VgEventHandler<{ id: string; item: { id: string; label: string; hint?: string; group?: string; icon?: string; keywords?: string; href?: string }; query: string }>;
-  /** Event `vg-close`. */
+  /** Event `vg-close`. Cancelable: preventDefault() refuses it. */
   onClose?: VgEventHandler<{ reason: "escape" | "scrim" | "button" | "drag" }>;
   /** Event `vg-open`. */
   onOpen?: VgEventHandler<Record<string, never>>;

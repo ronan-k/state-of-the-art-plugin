@@ -8,7 +8,7 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PROFILE="$(mktemp -d)"
 DARK=""; [ "$THEME" = "dark" ] && DARK="--force-dark-mode --blink-settings=preferredColorScheme=0"
 [ "$THEME" = "light" ] && DARK="--blink-settings=preferredColorScheme=1"
-"$CHROME" --headless=new --disable-gpu --hide-scrollbars --no-first-run --user-data-dir="$PROFILE" \
+TMPDIR="$PROFILE" "$CHROME" --headless=new --disable-extensions --disable-component-update --disable-gpu --hide-scrollbars --no-first-run --user-data-dir="$PROFILE" \
   --window-size="$W,$H" --virtual-time-budget=4000 --run-all-compositor-stages-before-draw --enable-logging=stderr --v=0 $DARK \
   --screenshot="$OUT" "$URL" 2>&1 | grep -E 'CONSOLE|Uncaught|SyntaxError|TypeError|ReferenceError|404' | grep -v 'favicon' | sed 's/^.*CONSOLE/CONSOLE/' | head -40
 rm -rf "$PROFILE"

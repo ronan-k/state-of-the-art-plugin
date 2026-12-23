@@ -47,7 +47,7 @@ export function playground(el, { props, onEdit, onReset }) {
   list.innerHTML = order.map((p, i) => `<div class="c-field" data-kind="${p.type === 'Boolean' ? 'switch' : isRich(p) ? 'json' : 'line'}">
       <label for="pl-${i}">${esc(p.name)}</label><span class="c-kind">${isRich(p) ? `${esc(p.type)}, JSON` : esc(p.type)}</span>
       ${control(p, i)}
-      ${docOf(p) ? `<p class="c-doc" id="pl-${i}-d">${esc(docOf(p))}</p>` : ''}
+      ${docOf(p) ? `<p class="c-doc" id="pl-${i}-d">${esc(docOf(p)).replace(/`([^`]+)`/g, '<code>$1</code>')}</p>` : ''}
       <p class="c-bad" id="pl-${i}-e" aria-live="polite"></p>
     </div>`).join('');
   const fieldOf = (i) => $(`#pl-${i}`, el);

@@ -25,6 +25,7 @@ turns them into `docs/data/parts/<tag>.json`, and `docs/frame.html?c=<tag>&ex=<i
 | `card` | On exactly one example per part: the one shown on the gallery card (a 520 × 390 window, top left of the example). |
 | `stage` | `pad` (default, 24 px padding), `flush` (no padding), `center` (small part centred), `phone` (the content is slotted into a phone frame that wears the chosen brand), `dark`. |
 | `width` | Maximum width of the example in px, for parts that should not stretch (a card, a strip). |
+| `height` | Minimum height of the preview on the part's page, in px, for an example that opens something over the page (a drawer, a menu). It then starts at the top. |
 | `imports` | Extra modules to load before the example, space separated, relative to `docs/` (`../genui/index.js`). The part's own library index is always loaded. |
 
 Check an example with `node tools/cap.mjs "docs/frame.html?c=<tag>&ex=<id>" out.png --w 900 --h 700` (true viewport, phone widths included; prints console errors and import failures).

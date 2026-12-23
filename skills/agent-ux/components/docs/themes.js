@@ -122,6 +122,9 @@ $('#th-rows').innerHTML = brands.map((b) => {
     <td><b data-vg-brand="${b.id}">${esc(b.fonts.display)}</b><small>${esc(b.fonts.body)}</small></td><td class="k">${t.radius}</td><td class="k">${t['border-w']} ${t['border-style']}</td><td>${SHADOWS[shown(built[b.id]).shadow]}</td>
     <td class="k">${[1, 2, 3].map((i) => parseFloat(t[`dur-${i}`])).join(' / ')} ms</td><td class="k">${esc(b.motion.overshoot)}</td><td>${esc(b.motion.press)}</td><td>${esc(CHOREO_NAMES[b.id])}</td><td class="k">${low[0]} light<br>${low[1]} dark</td></tr>`;
 }).join('');
+// On a phone each brand is read as a card, its values under the column's name (themes.css).
+const heads = $$('.th-table thead th').map((th) => th.textContent.trim());
+for (const tr of $$('#th-rows tr')) [...tr.cells].forEach((c, i) => { if (i > 1) c.dataset.l = heads[i]; });
 
 /* ---------- everything at once ---------- */
 

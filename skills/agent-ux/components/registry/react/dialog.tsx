@@ -17,7 +17,7 @@ export interface VgDialogOwn {
   sticky?: boolean;
   /** Label of the close button. Default "Close". */
   closeLabel?: string;
-  /** Event `vg-close`. */
+  /** Event `vg-close`. Cancelable: preventDefault() refuses it. */
   onClose?: VgEventHandler<{ reason: "escape" | "scrim" | "button" | "drag" }>;
   /** Event `vg-open`. */
   onOpen?: VgEventHandler<Record<string, never>>;

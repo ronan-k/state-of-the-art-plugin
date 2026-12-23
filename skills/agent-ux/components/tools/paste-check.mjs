@@ -22,6 +22,7 @@ import { MOODS } from '../kinetic/moods.js';
 
 /** Cases that may differ, and why. Key: "<tag or block>#<example>", or "<tag>" for all of its examples. */
 export const EXCEPTIONS = {
+  'vg-act-layer': 'the layer lies over the whole page, outside the brand, and is there only while something flies: each drawing carries the brand itself',
   'vg-recognised-chips#overview': 'the site presses the button for the visitor; pasted, the page waits for a press',
   'vg-touched#overview': 'the site presses the button for the visitor; pasted, the page waits for a press',
   'vg-act-layer#overview': 'the site presses the button for the visitor; pasted, the page waits for a press and has no layer yet',
@@ -95,14 +96,22 @@ rmSync(PROJECT, { recursive: true, force: true });
 mkdirSync(PROJECT, { recursive: true });
 symlinkSync(ROOT, join(PROJECT, folder), 'dir');
 if (reactOut) mkdirSync(reactOut, { recursive: true });
+// A server on this port may be showing another copy of the kit: every case would then differ, slowly.
+writeFileSync(join(PROJECT, 'here.txt'), ROOT);
+if (await fetch(`${BASE}/docs/.paste/here.txt`).then((r) => (r.ok ? r.text() : ''), () => '') !== ROOT) {
+  rmSync(PROJECT, { recursive: true, force: true });
+  console.error(`${BASE} does not serve ${ROOT}. Start one there (python3 tools/serve.py 4188 .) and run again with BASE=http://127.0.0.1:4188`);
+  process.exit(2);
+}
 
 /* ---------- Chrome ---------- */
 
 const profile = mkdtempSync(join(tmpdir(), 'paste-'));
 const chrome = spawn(process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [
-  '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+  '--headless=new', '--disable-extensions', '--disable-component-update', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
   '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', 'about:blank',
-], { stdio: ['ignore', 'ignore', 'pipe'] });
+], { stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, TMPDIR: profile } }); // Chrome's own temp files go when the profile goes
+process.on('exit', () => chrome.kill());
 function finish(code) {
   try { chrome.kill(); } catch {}
   try { rmSync(profile, { recursive: true, force: true }); } catch {}

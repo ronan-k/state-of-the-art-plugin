@@ -143,11 +143,14 @@ kbd { font: 500 11px / 1 var(--l-mono); padding: 4px 5px; border: 1px solid var(
 }
 .l-copy:hover { background: color-mix(in srgb, #fff 16%, var(--l-code-bg)); }
 .l-copy[data-done] { border-color: var(--l-code-str); color: var(--l-code-str); }
-.l-line { display: flex; align-items: center; gap: 12px; padding: 0 6px 0 16px; height: 46px; border-radius: 8px; background: var(--l-code-bg); color: var(--l-code-fg); font: 13px var(--l-mono); }
-.l-line code { flex: 1; min-width: 0; overflow: auto; white-space: nowrap; scrollbar-width: none; font-size: 13px; }
+.l-line { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; min-height: 46px; border-radius: 8px; background: var(--l-code-bg); color: var(--l-code-fg); font: 13px var(--l-mono); }
+/* The end of the command is the part's name: it folds rather than hide it */
+.l-line code { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.5; font-size: 13px; }
 .l-line mark { background: transparent; color: var(--l-code-tag); text-decoration: underline dashed; text-underline-offset: 4px; }
 .l-swap { font-weight: 650; color: var(--l-fg); }
-.l-line .p { color: var(--l-code-dim); user-select: none; }
+.l-line .p { display: none; }
+.l-line code { padding-left: 1.7em; text-indent: -1.7em; }
+.l-line code::before { content: "$"; display: inline-block; width: 1.7em; text-indent: 0; color: var(--l-code-dim); }
 .l-line .l-copy { position: static; flex: none; }
 /* The shadcn line: a tab per package manager on the plate, one or more lines under them */
 .l-pm { border-radius: 8px; background: var(--l-code-bg); color: var(--l-code-fg); }

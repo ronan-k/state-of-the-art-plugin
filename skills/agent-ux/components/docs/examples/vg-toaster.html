@@ -1,4 +1,4 @@
-<vg-example id="overview" title="Feedback that does not block" note="toast() for an acknowledgement, undoable() for act-then-Undo. Three show at most and the rest wait; timers pause on hover, on focus and while the tab is hidden. F6 moves focus to the newest toast and back." card>
+<vg-example id="overview" title="Feedback that does not block" note="toast() for an acknowledgement, undoable() for act-then-Undo. Three show at most and the rest wait; timers pause on hover, on focus and while the tab is hidden. F6 moves focus to the newest toast and back." imports="../data/nav-list.js" card>
   <!-- Room under the buttons for the toasts, which sit at the bottom of the page. -->
   <div class="ex-stack" style="align-content: start; min-height: 400px">
     <div class="ex-row">
@@ -7,17 +7,22 @@
       <button type="button" class="ex-btn" id="to-fail">Send an email that fails</button>
       <button type="button" class="ex-btn" id="to-many">Approve 5 at once</button>
     </div>
-    <p class="ex-prose" id="to-count">14 refund requests in the queue.</p>
+    <vg-nav-list id="to-list" label="9 refund requests in the queue"></vg-nav-list>
   </div>
   <script type="module">
     import { toast, undoable } from '../states/toaster.js';
     const $ = (id) => document.getElementById(id);
-    let queue = 14;
-    const show = () => { $('to-count').textContent = `${queue} refund ${queue === 1 ? 'request' : 'requests'} in the queue.`; };
+    const all = [['Hugo Marchand', 'Arrived late', '46,00 €'], ['Nadia Benali', 'Arrived damaged', '19,90 €'], ['Bastien Leroy', 'Returned to sender', '212,50 €'], ['Inès Roche', 'Wrong size', '64,00 €'],
+      ['Julien Roche', 'Missing part', '38,00 €'], ['Ana Ruiz', 'Charged twice', '129,00 €'], ['Noé Petit', 'Arrived damaged', '84,00 €'], ['Bo Lindqvist', 'Changed his mind', '27,00 €'], ['Mina Haddad', 'Arrived late', '15,50 €']]
+      .map(([label, detail, meta], i) => ({ id: `q${i}`, label, detail, meta }));
+    let queue = all;
+    const show = () => { $('to-list').label = `${queue.length} refund requests in the queue`; $('to-list').items = queue.slice(0, 4); };
+    show();
     $('to-save').addEventListener('click', () => toast({ message: 'Note saved on order #4821', tone: 'success' }));
     $('to-decline').addEventListener('click', () => {
-      if (queue < 3) queue = 14;
-      undoable({ do: () => { queue -= 3; show(); }, undo: () => { queue += 3; show(); }, message: 'Declined 3 refund requests', window: 8000 });
+      if (queue.length < 6) queue = all;
+      const before = queue;
+      undoable({ do: () => { queue = before.slice(3); show(); }, undo: () => { queue = before; show(); }, message: 'Declined 3 refund requests', window: 8000 });
     });
     $('to-fail').addEventListener('click', () => toast({
       tone: 'error', message: 'Couldn’t email Camille Durand', detail: 'The refund went through. Only the confirmation email failed.',
@@ -50,6 +55,9 @@
       });
       document.getElementById('to-ev').textContent = `undoable() resolved ${JSON.stringify(result)}`;
     });
+  </script>
+  <script type="module" data-nocode>
+    if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('to-del').click();
   </script>
 </vg-example>
 

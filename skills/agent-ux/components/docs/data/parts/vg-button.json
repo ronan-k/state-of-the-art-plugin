@@ -11,7 +11,7 @@
    "title": "Five weights",
    "note": "Hover the first one: it rises 2 px onto a solid edge. Press any of them: each brand answers in its own way.",
    "stage": "pad",
-   "width": 0,
+   "width": 380,
    "height": 0,
    "card": true,
    "imports": [],
@@ -74,9 +74,10 @@
  ],
  "card": {
   "ex": "overview",
-  "width": 0,
+  "width": 330,
   "height": 0,
-  "stage": "pad"
+  "stage": "pad",
+  "zoom": 1.5
  },
  "k": "button primary secondary danger link cta submit loading busy disabled soon add",
  "registry": "agent-ux-button",

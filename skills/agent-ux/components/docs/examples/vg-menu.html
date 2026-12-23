@@ -1,4 +1,4 @@
-<vg-example id="overview" title="What a button can do" note="Arrows move, letters jump to a name, Escape gives focus back to the button." card>
+<vg-example id="overview" height="330" title="What a button can do" note="Arrows move, letters jump to a name, Escape gives focus back to the button." card>
   <vg-menu id="mu" label="New" icon="plus"></vg-menu>
   <p class="ex-ev" id="mu-ev" data-nocode data-nocard>Choose something to see the event.</p>
   <script type="module">
@@ -18,7 +18,7 @@
   </script>
 </vg-example>
 
-<vg-example id="slotted" title="Behind your own button" note="Any button can be the trigger: put it in the trigger slot. align end keeps the list on the page.">
+<vg-example id="slotted" height="330" title="Behind your own button" note="Any button can be the trigger: put it in the trigger slot. align end keeps the list on the page.">
   <div class="ex-row-center">
     <p>Saddle bag, cognac, No. 212</p>
     <vg-menu id="ms" align="end" label="Actions for No. 212"><button slot="trigger" type="button" class="ex-btn" aria-label="More for No. 212">…</button></vg-menu>
@@ -31,7 +31,7 @@
   </script>
 </vg-example>
 
-<vg-example id="long" title="Long names, many of them" note="Long labels wrap, and a long list scrolls inside the window.">
+<vg-example id="long" height="330" title="Long names, many of them" note="Long labels wrap, and a long list scrolls inside the window.">
   <vg-menu id="ml" label="Move to a race"></vg-menu>
   <script type="module">
     document.getElementById('ml').items = Array.from({ length: 24 }, (_, i) => ({ id: `r${i}`, label: i === 2 ? 'Corporate relay of the greater Annecy basin, evening edition' : `Race ${i + 1}, ${['road', 'trail', 'track'][i % 3]}`, icon: 'flag' }));

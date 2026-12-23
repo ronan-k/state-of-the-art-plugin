@@ -1,11 +1,11 @@
-<vg-example id="overview" title="Share with someone" note="A window for work that needs the page to wait. The title is read first, Tab stays inside, Escape leaves." card>
-  <button type="button" class="ex-btn" id="dg-open">Share the results</button>
+<vg-example id="overview" height="480" imports="../controls/button.js ../inputs/text-field.js" title="Share with someone" note="A window for work that needs the page to wait. The title is read first, Tab stays inside, Escape leaves." card>
+  <vg-button id="dg-open">Share the results</vg-button>
   <vg-dialog id="dg" heading="Share the results" lead="Annecy half marathon, 1 204 runners." open>
     <p><label><input type="radio" name="dg-who" checked> Only me</label></p>
     <p><label><input type="radio" name="dg-who"> The race committee</label></p>
     <p><label><input type="radio" name="dg-who"> Anyone with the link</label></p>
-    <button slot="footer" type="button" class="ex-btn" id="dg-ok">Copy the link</button>
-    <button slot="footer" type="button" class="ex-btn" id="dg-no">Not now</button>
+    <vg-button slot="footer" id="dg-ok" variant="primary">Copy the link</vg-button>
+    <vg-button slot="footer" id="dg-no">Not now</vg-button>
   </vg-dialog>
   <script type="module">
     const dialog = document.getElementById('dg');
@@ -14,11 +14,11 @@
   </script>
 </vg-example>
 
-<vg-example id="long" title="Long content" note="The title and the buttons stay; only the middle scrolls.">
-  <button type="button" class="ex-btn" id="lg-open">Read the care guide</button>
+<vg-example id="long" height="480" imports="../controls/button.js ../inputs/text-field.js" title="Long content" note="The title and the buttons stay; only the middle scrolls.">
+  <vg-button id="lg-open">Read the care guide</vg-button>
   <vg-dialog id="lg" size="large" heading="Caring for vegetable-tanned leather, season after season">
     <div id="lg-text" class="ex-stack"></div>
-    <button slot="footer" type="button" class="ex-btn" id="lg-ok">I have read it</button>
+    <vg-button slot="footer" id="lg-ok" variant="primary">I have read it</vg-button>
   </vg-dialog>
   <script type="module">
     const dialog = document.getElementById('lg');
@@ -33,13 +33,16 @@
     document.getElementById('lg-open').addEventListener('click', () => dialog.show());
     document.getElementById('lg-ok').addEventListener('click', () => dialog.close());
   </script>
+  <script type="module" data-nocode>
+    if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('lg').show();
+  </script>
 </vg-example>
 
-<vg-example id="form" title="One field, right away" note="Mark a field with autofocus and typing starts there. sticky keeps a stray click from losing it.">
-  <button type="button" class="ex-btn" id="fm-open">Rename the server</button>
+<vg-example id="form" height="480" imports="../controls/button.js ../inputs/text-field.js" title="One field, right away" note="Mark a field with autofocus and typing starts there. sticky keeps a stray click from losing it.">
+  <vg-button id="fm-open">Rename the server</vg-button>
   <vg-dialog id="fm" size="small" heading="Rename the server" sticky>
-    <p><label>Name<br><input class="ex-btn" id="fm-name" value="par-3-metal-07" autofocus></label></p>
-    <button slot="footer" type="button" class="ex-btn" id="fm-ok">Rename</button>
+    <vg-text-field id="fm-name" label="Name" value="par-3-metal-07" autofocus></vg-text-field>
+    <vg-button slot="footer" id="fm-ok" variant="primary">Rename</vg-button>
   </vg-dialog>
   <p class="ex-ev" id="fm-ev" data-nocode>Nothing renamed yet.</p>
   <script type="module">
@@ -49,5 +52,8 @@
       document.getElementById('fm-ev').textContent = `Renamed to ${document.getElementById('fm-name').value}`;
       dialog.close();
     });
+  </script>
+  <script type="module" data-nocode>
+    if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('fm').show();
   </script>
 </vg-example>

@@ -10,7 +10,7 @@
 //   --w 768,1024      pages at these widths instead of 1440 and 390
 //   --pages           pages only                 --frames    examples in every brand only
 //   --dark            part pages in the dark theme
-//   --contrast        also list text under 4.5:1 (3:1 when large) in part pages and their previews (advice, never a failure)
+//   --contrast        also list text under 4.5:1 (3:1 when large) in part pages, their previews and every example in every brand (advice, never a failure)
 //   --jobs 6          how many pages at once     --base URL  use a running server instead of the built-in one
 //
 // Needs Google Chrome (or CHROME=/path) and docs/data (node docs/build.mjs). Exit code 1 when a page has a problem, 0 when
@@ -74,7 +74,8 @@ if (!base) {
 /* ---------- Chrome ---------- */
 
 const profile = mkdtempSync(join(tmpdir(), 'sweep-'));
-const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+const chrome = spawn(CHROME, ['--headless=new', '--disable-extensions', '--disable-component-update', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, TMPDIR: profile } }); // Chrome's own temp files go when the profile goes
+process.on('exit', () => chrome.kill());
 const stop = (code) => {
   try { chrome.kill(); } catch {}
   server?.close();
@@ -153,6 +154,8 @@ function probe() {
       const filledIn = !clear(cs.backgroundColor);
       if (filledIn && ground) ground = over(rgba(cs.backgroundColor), ground);
       if (cs.backgroundImage !== 'none') ground = null; // a picture or gradient: not judged
+      // Nor is a ground laid by a pseudo-element: a chevron, the pill of what is chosen.
+      if (want.contrast && ground && ['::before', '::after'].some((x) => { const v = getComputedStyle(n, x); return v.content !== 'none' && v.position === 'absolute' && !clear(v.backgroundColor) && parseFloat(v.width) > q.width * 0.8 && parseFloat(v.height) > q.height * 0.6; })) ground = null;
       if (cs.visibility === 'visible' && q.width > 0.5 && q.height > 0.5) {
         if (DRAWN.has(n.localName) || filledIn || cs.backgroundImage !== 'none' || (parseFloat(cs.borderTopWidth) > 0 && !clear(cs.borderTopColor))) { out.shapes++; grow(); }
         const text = nodes(n).filter((x) => x.nodeType === 3 && x.data.trim()).map((x) => x.data.trim()).join(' ');
@@ -451,6 +454,7 @@ async function exampleFrame(tab, { part, ex, brand, theme }) {
   })();
   if (!f?.ok) row.problems.push({ kind: 'blank', text: f?.why || 'the example’s scripts did not finish' });
   await sleep(40);
+  if (on('contrast') && f?.ok) { await sleep(260); row.faint = await tab.eval(`${here} && __sweep.frame(${JSON.stringify(part.tag)}, ${WANT}).paint.faint`) || []; }
   row.problems.push(...uniq(tab.found, part.tag, ex.id));
   if (row.problems.length) { row.shot = `${part.tag}-${ex.id}-${brand}-${theme}.png`; await tab.shot(join(OUT, row.shot), { scale: 1 }); }
   report.frames.push(row);
@@ -486,6 +490,9 @@ if (broken.length) text.push('', 'PAGES', ...broken.flatMap((r) => [`${r.tag} @$
 const groups = new Map();
 for (const r of report.frames) for (const p of r.problems) { const k = `${r.tag}#${r.ex}  ${p.kind}: ${first(p.text)}`; groups.set(k, [...(groups.get(k) || []), `${r.brand}/${r.theme}`]); }
 if (groups.size) text.push('', 'EXAMPLES', ...[...groups].map(([k, v]) => `${k}  [${v.length > 6 ? `${v.length} of 16` : v.join(' ')}]`));
+const faint = new Map();
+for (const r of report.frames) for (const t of r.faint || []) { const k = `${r.tag}  ${t.replace(/^[\d.]+ /, '')}`; faint.set(k, [...(faint.get(k) || []), `${r.brand}/${r.theme} ${t.split(' ')[0]}`]); }
+if (faint.size) text.push('', 'CONTRAST IN EXAMPLES (to look at, not failures)', ...[...faint].map(([k, v]) => `${k}  [${v.length > 5 ? `${v.slice(0, 5).join(', ')} +${v.length - 5}` : v.join(', ')}]`));
 const advised = report.pages.filter((r) => r.advice.length);
 if (advised.length) text.push('', 'ADVICE (to look at, not failures)', ...advised.flatMap((r) => [`${r.tag} @${r.w}`, ...r.advice.map((t) => `  ${t}`)]));
 writeFileSync(join(OUT, 'report.json'), JSON.stringify(report, null, 1));

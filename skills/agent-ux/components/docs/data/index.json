@@ -1035,7 +1035,7 @@
     "width": 0,
     "height": 0,
     "stage": "phone",
-    "top": 250
+    "top": 100
    },
    "k": "speech microphone mic talk listen audio transcript mute call money refund approve approval confirm consent permission yes voice speak mobile phone app customer",
    "registry": "agent-ux-voice-mode",
@@ -1938,9 +1938,10 @@
    "examples": 5,
    "card": {
     "ex": "overview",
-    "width": 0,
+    "width": 330,
     "height": 0,
-    "stage": "pad"
+    "stage": "pad",
+    "zoom": 1.5
    },
    "k": "button primary secondary danger link cta submit loading busy disabled soon add",
    "registry": "agent-ux-button",
@@ -2677,7 +2678,7 @@
    "card": {
     "ex": "overview",
     "width": 0,
-    "height": 0,
+    "height": 480,
     "stage": "pad"
    },
    "k": "search command palette spotlight quick jump keyboard shortcut slash",
@@ -2695,7 +2696,7 @@
    "card": {
     "ex": "overview",
     "width": 0,
-    "height": 0,
+    "height": 480,
     "stage": "pad"
    },
    "k": "modal window popup dialog overlay share form",
@@ -2713,7 +2714,7 @@
    "card": {
     "ex": "overview",
     "width": 0,
-    "height": 0,
+    "height": 520,
     "stage": "pad"
    },
    "k": "drawer sheet side panel slide over modal bottom sheet drag",
@@ -2785,7 +2786,7 @@
    "card": {
     "ex": "overview",
     "width": 0,
-    "height": 0,
+    "height": 330,
     "stage": "pad"
    },
    "k": "dropdown menu actions context more options list",
@@ -2839,7 +2840,7 @@
    "card": {
     "ex": "overview",
     "width": 0,
-    "height": 0,
+    "height": 300,
     "stage": "pad"
    },
    "k": "popover floating panel tooltip detail info",
