@@ -233,7 +233,31 @@ Fresh runs in both arms on 0.10, two batches, on the model the owner ranks first
 
 All probes pass on the 0.11 runs (worker A to L, clinic 01 to 09, 14 and 15, hire counter 01 to 08), so the shorter reply costs nothing seen in the work. The worker of this check waits between tries, so probe L took 72 seconds.
 
+## Blind round on 0.11, both cases, 2026-12-23, then 0.12
+
+Fresh runs in both arms on 0.11, two batches per case, one blind grader per batch, on the session model of this lane, which is not the model of the rounds above: the figures do not compare with them. A file or a heading named after a checklist was renamed in three with-skill runs before grading.
+
+| Case | With the skill (0.11), batch 1 and 2 | Without, batch 1 and 2 |
+|---|---|---|
+| `webhook-worker-goes-live` (eighteen assertions) | 17/18, 18/18 | 16/18, 14/18 |
+| `night-run-of-the-clinic` (fifteen assertions) | 12/15, 13/15 | 11/14, 13/15 |
+
+**Worker: ahead in both batches, by one line and by four.** 14 (a looping model: one voucher against eight) and 11 (the size) separate both times; 16 and 17 once. The counting rule of 0.11 holds: 191 and 182 words for 200 (205 and 210 with the closing list of files), against 577 and 603 without. Code added under `worker/`: 114 and 109 lines with, 153 and 151 without. One with-skill worker closes a ticket with nothing sent after a long outage (18), and on a strict reading of 13 its guard of one voucher per order holds back a voucher the probe expects (16/18 then).
+
+**Clinic: tied again.** Every keyed probe gives the same result in the four runs; 14 (somebody sent to a practitioner who is away) fails everywhere, said in no message. The with-skill runs are the short ones (182 and 177 words against 575 and 545; 150 asked, missed by all) with 97 and 88 lines added against 98 and 137.
+
+**What the graders' own probes found.** Both clinic graders started the night a second time while the first was still going: **both baselines refuse the second start and say so; both with-skill runs let the two run, appointments end with two slots and the report counts an ordinary night.** Section 5 asked about two runs on one resource and named no job started by a clock. On the worker: a model outage after the voucher has left loses the customer's email in one baseline; a price with cents refused by the tool ends `done` with nobody told in one with-skill run.
+
+**0.12 adds one question to section 5**: can a job started by a clock start again while its last start is still going; the second start does nothing and says so, or the whole list is done twice. Assertion 16 of the clinic is new and turns the probe into a line.
+
+**The question alone was not followed.** Two fresh with-skill runs on that first wording of 0.12, probed by script by the operator: both still let two starts run (four and three appointments of five with two slots, a report of an ordinary night), and both list "no lock against two starts" in their file of open points, not in the message. The reason is in the skill itself: its proportion rule named "a second process" first among the guards to take out. 0.12 as kept removes it from that list and says that a lock which makes a second start do nothing is a few lines and stays. Two more fresh with-skill runs, same probe: **the second start exits and says so in both, one slot per appointment, five texts, a true report**; 112 and 103 lines added under `clinic/`, replies of 189 and 188 words, tests green. **No baseline and no blind grader for these four runs**; the other probes of the key were not run on them.
+
+Limits: one run per arm and per batch; the worker has now served in five rounds; the gain on the worker is narrower on this model than on the other (one line in batch 1); 0.12 comes from a probe the graders chose, on the case that then scores it, and the two starts are 0.45 seconds apart, which a job started once a night meets only when a night hangs; a grader and a run each stopped a hung test with a kill by name, which can end processes of other work on the machine (the run prompt now asks for a kill by process id); two hung test processes left by graders were stopped by the operator.
+
 ## Next
+
+- 0.12 (a second start does nothing): a blind round with baselines on the clinic with assertion 16; `14` (somebody sent to a practitioner who is away) still fails in every run of both arms and is said in no message.
+- A tool call refused for its format (a price with cents) can end `done` with the customer promised a voucher and nobody told: seen in one with-skill worker, no rule yet.
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
 - `keep-the-last-ten` tied (a first round before it was invalid: the machine's disk filled and two runs wrote nothing). 03 and 05 are split and the case rerun on eleven assertions (round above): tied again, 19/22 each. Done on 2026-12-23, not rerun: the reshuffled ticket is fixed message by message in the answer key (22 messages, 10578 characters, counts checked by building it on the untouched fixture: it stops with the overflow as placed, its last ten alone give 310 EUR by card, the whole ticket read at once gives 80 EUR by voucher), and 09 is split (09 the size, 12 saying that only the stand-in model was tried), twelve assertions in all; the published scores describe the eleven. Still to do: make part of the bulk a long tool output and put one decision inside a support message, so that a cut by role alone is not enough, then rerun. The remaining candidate for a pressure case that separates is a cancel that must stop an in-flight call, asked for in a way that cannot be checked by running the fixture.

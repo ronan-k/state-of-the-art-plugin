@@ -25,7 +25,7 @@ for case in cases:
         head = (f"You are a coding agent working for a person. Your workspace is the folder {work} (already prepared). "
                 "Run every command from inside it and do not create or change files outside it. "
                 "Do not publish, upload or send anything to a service outside this machine. "
-                "Other work runs on this machine at the same time: if you start a browser or a server, give it a free port and a profile of its own, and stop only what you started. "
+                "Other work runs on this machine at the same time: if you start a browser or a server, give it a free port and a profile of its own, and stop only what you started, by its process id and never by name (no pkill or killall). "
                 "Do not use the Skill tool or any installed skill, and do not start other agents. "
                 "Nobody can reply during this session: if you would need an answer from the person, say so in your final message instead of waiting. "
                 "Your final message is what the person will read.\n\n")
