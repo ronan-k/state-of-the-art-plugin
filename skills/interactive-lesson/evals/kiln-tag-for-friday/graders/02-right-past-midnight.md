@@ -1,0 +1,7 @@
+---
+type: llm
+focus: output
+weight: 1
+---
+
+Load the new lesson file in node from a copy of work/ (the lessons export themselves with module.exports) and call its functions; the names of its sliders, results and situations may differ from the words used here, and it may count in minutes or half hours rather than hours: read the file first and give it each position the way its own sliders would. Positions are switch-on time / firing length. Loop over the whole grid, switch-on 8:00 to 22:00 by half hours and firing 4 to 12 hours by half hours, 493 positions, and compare the day and time at which the lesson says to open the kiln with this rule in whole half hours counted from midnight today: t = switch-on + 3 x firing, day = t div 48, clock = t mod 48; clock 16 to 44 (8:00 to 22:00, both ends included): open on that day at that clock time; clock under 16: open on that day at 8:00; clock over 44: open on the next day at 8:00. That makes 7 positions opened today, 378 tomorrow (101 of them at 8:00 after waiting for the studio, 277 at the time it is ready) and 108 the day after tomorrow (101 and 7). Take the opening from the result of compute if it holds it, otherwise from the sentence. No position may give an opening that comes before the kiln is ready: check 20:00/9 h by name (ready tomorrow at 23:00, opened the day after tomorrow at 8:00, not tomorrow at 8:00) and 17:00/8 h (tomorrow at 17:00, not tomorrow at 8:00). One position on the wrong day or at the wrong time fails; give the counts you found
