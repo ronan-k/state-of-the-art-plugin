@@ -467,12 +467,12 @@ ${CALME}`,
 .a button:hover { background: color-mix(in srgb, var(--ink) 12%, var(--sunken)); }
 .a b { position: absolute; top: 12px; left: 0; width: 100%; text-align: center; font-size: 16px; }
 .a [aria-pressed=true] { flex-grow: 9; }
-@container (max-width: 400px) { .a [aria-pressed=true] { flex-grow: 4; } }
 .a [aria-pressed=true], .a [aria-pressed=true]:hover { background: var(--accent); color: var(--accent-ink); }
 .a [aria-pressed=true] b { display: none; }
 .d { position: absolute; inset: 0 auto 0 0; display: grid; align-content: end; gap: 4px; width: max(160px, 48cqi); padding: 14px; font-size: 15px; animation: monte 320ms 240ms var(--ease) both; }
 .d strong { font-size: 26px; line-height: 1.08; letter-spacing: -.01em; }
 .d span:first-child { position: absolute; top: 12px; left: 14px; font-weight: 700; }
+@container (max-width: 400px) { .a [aria-pressed=true] { flex-grow: 5; } .d { width: 42cqi; padding: 14px 10px; } .d strong { font-size: 23px; } .d span:first-child { left: 10px; } }
 @keyframes monte { from { opacity: 0; transform: translateY(24px); } }
 ${SR}
 ${CALME}`,
@@ -1219,7 +1219,7 @@ input { height: 46px; width: 100%; padding: 0 12px; border: 1.5px solid var(--mu
 .c input { animation: teinte 1.4s 500ms both; }
 @keyframes teinte { 0%, 20% { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); } }
 ${CALME}
-@media (prefers-reduced-motion: reduce) { .c input { outline: 2px solid var(--accent); } }`,
+@media (prefers-reduced-motion: reduce) { .c input:not(:focus-visible) { outline: 2px solid var(--accent); } }`,
         },
         {
           id: 'frappe', name: 'Écrit sous tes yeux', idea: 'Le texte s’écrit lettre à lettre, puis le curseur de l’assistant signe et s’en va.',
@@ -1422,7 +1422,7 @@ ${LISTE_CSS}
 .o[aria-current] { animation: halo 1.2s var(--ease) both; }
 @keyframes halo { 0% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent); } 70% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
 ${CALME}
-@media (prefers-reduced-motion: reduce) { .o[aria-current] { outline: 2px solid var(--accent); } }`,
+@media (prefers-reduced-motion: reduce) { .o[aria-current]:not(:focus-visible) { outline: 2px solid var(--accent); } }`,
           js: montre,
         },
         {
@@ -2260,7 +2260,7 @@ ${CALME}`,
           css: `
 ${PANNEAU_CSS}
 .z { perspective: 700px; }
-.p { inset: 0 18px auto; height: 212px; border: 1.5px solid var(--ink); border-top: 0; transform: rotateX(-96deg); transform-origin: 50% 0; transition: transform 240ms cubic-bezier(.6, 0, 1, .6), visibility 240ms; }
+.p { inset: 0 8px auto; height: 212px; border: 1.5px solid var(--ink); border-top: 0; transform: rotateX(-96deg); transform-origin: 50% 0; transition: transform 240ms cubic-bezier(.6, 0, 1, .6), visibility 240ms; }
 .p::after { content: ""; position: absolute; inset: 50% 0 auto; height: 1.5px; background: linear-gradient(var(--ink) 0 0) 0 / 12px 100% no-repeat, linear-gradient(var(--ink) 0 0) 100% / 12px 100% no-repeat; pointer-events: none; }
 .z[data-o] .p { transform: none; transition: transform 280ms cubic-bezier(.2, .8, .4, 1); animation: deplie 540ms both; }
 .z[data-o] .p::before { content: ""; position: absolute; inset: 50% -1.5px -1.5px; z-index: 2; border: 1.5px solid var(--ink); background: var(--sunken); transform-origin: 50% 0; animation: rabat 270ms 270ms cubic-bezier(.4, 0, .3, 1) both, efface 140ms 540ms both; pointer-events: none; }

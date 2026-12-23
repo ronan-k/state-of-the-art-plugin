@@ -1634,10 +1634,10 @@ h2 { padding: 0 20px; font-size: 30px; letter-spacing: -.02em; }
 .h { padding: 0 20px 14px; }
 h2 { font-size: 30px; line-height: 1.05; letter-spacing: -.02em; }
 .z { position: relative; flex: 1; overflow: hidden; border-block: 2px solid var(--ink); }
-.z > div { position: absolute; inset: 0; padding: 18px 20px; font-size: 21px; line-height: 1.2; }
+.z > div { position: absolute; inset: 0; padding: 18px 20px; font-size: 18px; line-height: 1.2; }
 .z b { display: block; font-size: 15px; }
 .z .n { text-align: right; }
-.z h3 { max-width: 150px; margin: 12px 0 10px; font-size: 24px; line-height: 1.08; letter-spacing: -.02em; }
+.z h3 { max-width: 150px; margin: 12px 0 10px; font-size: 21px; line-height: 1.08; letter-spacing: -.02em; }
 .n h3 { margin-left: auto; }
 .z p { padding: 11px 0; border-top: 1.5px solid currentColor; }
 .a { background: var(--surface); }

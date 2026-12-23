@@ -959,7 +959,7 @@ h2 { min-height: 56px; padding: 0 20px; font-size: 25px; line-height: 1.1; lette
 .r2 { width: 172px; height: 172px; border: 1.5px solid var(--ink); }
 .r3 { width: 268px; height: 268px; border: 1.5px dashed var(--muted); }
 .c span { position: absolute; left: 50%; translate: -50% -50%; padding: 0 5px; background: var(--surface); font-size: 13px; }
-.a1 { top: 74px; } .a2 { top: 26px; }
+.c .a1 { top: 246px; left: calc(50% + 5px); } .a2 { top: 26px; }
 .mi { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--ink); }
 .c button { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--ink) 13%, var(--surface)); transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a))) scale(1); transition: transform 520ms cubic-bezier(.3, 1.1, .4, 1), background-color 160ms, opacity 200ms; }
 .c .d { width: 34px; }
@@ -1064,7 +1064,7 @@ form input { flex: 1; min-width: 0; padding: 0 10px; border: 1px solid var(--lin
     },
     {
       id: 'sur-image', name: 'Sur la photo', idea: 'Les noms se posent sur les produits eux-mêmes. On touche une étiquette fausse, elle se raye : pas de liste à relire.',
-      html: fix(`<div class="z">${vue(VU)}<i class="ra"></i>${VU.map(([n, , s, , x, y, w], i) => `<button class="k k${s}" aria-pressed="${!!s}" style="left:${((x + w / 2 - (i === 2 ? 9 : i === 6 ? 2 : 0)) / 3).toFixed(1)}%;top:${((y + [-2, -8, -4, -2, 2, -4, -4][i]) / 2.5).toFixed(1)}%;--i:${i}">${s ? n : `${n} ?`}</button>`).join('')}</div><div class="b"><p role="status"></p><form novalidate><input name="n" aria-label="Ajouter ce qui manque" placeholder="Il manque quelque chose ?"><button aria-label="Ajouter">+</button></form><p class="aj"></p><button class="go"></button><div class="r"><button class="ch">Chercher un plat</button><button class="re">Recommencer</button></div></div>`),
+      html: fix(`<div class="z">${vue(VU)}<i class="ra"></i>${VU.map(([n, , s, , x, y, w], i) => `<button class="k k${s}" aria-pressed="${!!s}" style="left:${((x + w / 2 - (i === 2 ? 9 : i === 6 ? 6 : 0)) / 3).toFixed(1)}%;top:${((y + [-2, -8, -4, -2, 2, -4, -4][i]) / 2.5).toFixed(1)}%;--i:${i}">${s ? n : `${n} ?`}</button>`).join('')}</div><div class="b"><p role="status"></p><form novalidate><input name="n" aria-label="Ajouter ce qui manque" placeholder="Il manque quelque chose ?"><button aria-label="Ajouter">+</button></form><p class="aj"></p><button class="go"></button><div class="r"><button class="ch">Chercher un plat</button><button class="re">Recommencer</button></div></div>`),
       css: `${C}
 ${SC}
 .z { position: relative; flex: none; width: 100%; overflow: hidden; }
@@ -1074,7 +1074,7 @@ ${SC}
 .k { position: absolute; translate: -50% -50%; padding: 0; background: none; }
 .k { min-width: 44px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--surface); isolation: isolate; padding: 0 10px; text-align: center; transition: color 1ms 60ms; }
 .k::before { content: ""; position: absolute; z-index: -1; inset: 8px 0; border-radius: 14px; background: var(--ink); border: 1.5px solid var(--ink); transition: background-color 160ms; }
-.k0 { font-size: 13px; padding: 0 7px; }
+.k0 { font-size: 13px; padding: 0 4px; }
 .k[aria-pressed=false] { color: var(--ink); text-decoration: line-through; }
 .k[aria-pressed=false]::before { background: var(--surface); border-style: dashed; }
 .k0[aria-pressed=false] { text-decoration: none; }
@@ -1209,7 +1209,8 @@ ${SC}
 .g [aria-pressed=false] .im { transition: transform 420ms cubic-bezier(.5, 0, .2, 1), opacity 100ms 360ms; }
 .g [aria-pressed=false] { box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 12px; }
 .colle b { visibility: hidden; }
-.g input { width: 100%; height: 100%; min-height: 60px; border: 1.5px dashed var(--ink); border-radius: 12px; background: none; font-size: 14px; text-align: center; }
+.g form { place-self: center; margin-bottom: 17px; }
+.g input { width: 62px; height: 58px; padding: 0; border: 1.5px dashed var(--ink); border-radius: 14px; background: none; font-size: 13px; text-align: center; }
 .b { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 0 16px; }
 .b .re { font-weight: 600; }
 .pret .g, .pret .b { visibility: hidden; }
