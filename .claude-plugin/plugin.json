@@ -1,6 +1,6 @@
 {
   "name": "state-of-the-art-plugin",
-  "version": "0.33.33",
+  "version": "0.33.34",
   "description": "Curated Claude Code skills for building apps with AI coding agents at the state of the art (UX and interface craft, AI features, data, testing, security, mobile), including the full build method from scoping to shipping, maintained under MECE and hygiene rules.",
   "author": {
     "name": "state-of-the-art-plugin"

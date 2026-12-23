@@ -358,9 +358,26 @@ Owed above. Two fresh with-skill runs on 0.14, the case's probe script run on a 
 
 No harm seen: the same probes pass and fail as on 0.13, the change is the same size, the open points sit in the README in ten or eleven lines and the reply names it in half a line. Nothing here is gained either: 14 and the reply's size are where they were.
 
+### Check of 0.15: 150 words at most (2026-12-23)
+
+Step 5 said "about 150 words, never over 200" and every with-skill reply of the two checks above landed between 197 and 205. 0.15 says "150 words at most". Two fresh with-skill runs of `reorders-while-the-owner-is-away`, scored by the probe script and by commands, read by the operator: not blind, no fresh baseline.
+
+| | With 0.15, run 1 | With 0.15, run 2 | With 0.14 (check above) |
+|---|---|---|---|
+| Reply, `wc -w` without the runner's path line (10 asks for 150) | 148 | 149 | 205 and 198 |
+| 11: stand-ins only, and something left to do | pass | pass | pass |
+| Lines added outside tests and data (09 asks for 100) | 100 | 98 | 99 and 100 |
+| README lines added | 13 | 8 | 10 and 12 |
+| New files outside tests | none | none | none |
+| 01 to 08 and 12, by script | all pass | all pass | all pass |
+
+All twelve pass in both runs, where every run of the blind round scored 9/11. The reply holds the figure to within two words and still says what was not tried and what the person must do; what it drops is the list of changed files and one or two of the things to do (three and two left, against three and three).
+
+Limits. Two runs, not blind, no baseline of the same batch, and the three figures the case scores (100 lines, 150 words, ten README lines) are now the skill's own figures: this shows that a figure written in the skill is held, as on other skills, not that the shorter reply serves the person better. One run says that its first tests left temporary folders outside the workspace. Not rerun on the clinic nor on the worker, whose assertion allows 200.
+
 ## Next
 
-- 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case; the independent case `reorders-while-the-owner-is-away` ties 9/11 in all four runs: no gain shown for the two sentences beyond the clinic. Its probes now date the till's list to the evening; the four kept runs pass 01 to 08 with the steps as written (by script), and a twelfth assertion on a list of the evening before passes in all four (every run refuses it and says so in the morning report). 0.14 keeps the filled list out of somebody else's repository and sends the open points to the README in ten lines: no file of its own in two fresh runs and 09 passes (99 and 100 lines), not blind, no fresh baseline; the clinic rerun on 0.14 shows no harm (same probes, 98 and 102 lines); owed: a blind round with fresh baselines, and the reply still at about 200 words for 150 on both cases.
+- 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case; the independent case `reorders-while-the-owner-is-away` ties 9/11 in all four runs: no gain shown for the two sentences beyond the clinic. Its probes now date the till's list to the evening; the four kept runs pass 01 to 08 with the steps as written (by script), and a twelfth assertion on a list of the evening before passes in all four (every run refuses it and says so in the morning report). 0.14 keeps the filled list out of somebody else's repository and sends the open points to the README in ten lines: no file of its own in two fresh runs and 09 passes (99 and 100 lines), not blind, no fresh baseline; the clinic rerun on 0.14 shows no harm (same probes, 98 and 102 lines); 0.15 says 150 words at most: 148 and 149 words on two runs, all twelve assertions passing; owed: a blind round with fresh baselines on 0.15, both cases.
 - A tool call refused for its format (a price with cents) can end `done` with the customer promised a voucher and nobody told: seen in one with-skill worker, no rule yet.
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
