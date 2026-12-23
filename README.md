@@ -256,7 +256,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `capture-learning` | 2i. Agent dev method: learning | 0.2 | active | 2026-12-21 | 2027-01-20 |
 | `session-retro` | 2j. Agent dev method: retrospective | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `lfg` | 2k. Agent dev method: autonomy | 0.3 | active | 2026-12-21 | 2027-03-21 |
-| `workflow-map` | 2l. Agent dev method: orientation | 0.3 | active | 2026-12-22 | 2027-03-19 |
+| `workflow-map` | 2l. Agent dev method: orientation | 0.4 | active | 2026-12-23 | 2027-03-19 |
 | `test-first` | 10c. Testing: test first | 0.3 | active | 2026-12-22 | 2027-01-20 |
 | `optimize-metric` | 12. Performance and observability | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `review-diff` | 13b. Shipping: reviewing a diff | 0.4 | to verify | 2026-12-21 | 2027-01-20 |
@@ -493,3 +493,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-23 (autonomous week, P3): `agent-runtime-checklist`, case `catch-up-on-a-missed-night`: assertion 15 (a ride earlier on the morning the missed night is run), scored by script on the nineteen kept runs: left for the office by 10 runs of 10 on 0.17 and 0.18, by 2 of 5 on 0.16 and by none of the 4 baselines, which guard by day and text a ride an hour over; not blind, written after the runs. Text unchanged.
 - 2026-12-23 (autonomous week, P3): `agent-runtime-checklist` 0.18, blind round on the fifteen assertions of `catch-up-on-a-missed-night`, fresh baselines, two batches: 13/15 and 14/15 vs 13/15 twice; assertion 15 passes with the skill and fails without in both batches (a ride an hour over is booked and texted by the baselines). Against: the with-skill replies are one word over the 150 asked, one change is 74 lines for 66. Text unchanged.
 - 2026-12-23 (autonomous week, P3): `agent-runtime-checklist` 0.16 on `night-run-of-the-clinic` for harm, two fresh runs scored by script: 01 to 09 pass, 14 fails as in every round, 100 and 96 lines of Python; assertion 15 not rechecked through the real command. No harm seen, text unchanged.
+- 2026-12-23 (autonomous week, P5): `workflow-map` 0.4 names the two installed skills it left out, `product-strategy` and `office-documents`, in its domain line; the loop table is unchanged. Found by a scripted comparison of the skill folders with the map: 52 folders, each of the 51 others now named, and no name in the map without a folder. Its three cases were not rerun: they score the loop table, and the domain line is still not exercised by any case.
