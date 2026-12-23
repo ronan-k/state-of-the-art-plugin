@@ -5,7 +5,7 @@
 // - observeStyles(): panel, toolbar, segmented radio group, chips, tables, chart text, tooltip.
 // - valueTree(): a JSON value as a nested, collapsible definition list.
 import { VgElement, html, formatMoney, formatTime, kitLocale, numberFormat } from '../core/element.js';
-import { fmtCost as costIn } from './_util.js';
+import { fmtCost as costIn, fmtMs as msIn, fmtMsAxis as axisIn, fmtTokens as tokensIn } from './_util.js';
 import { icon } from '../core/icons.js';
 import { plural } from './_util.js';
 
@@ -250,6 +250,13 @@ export function fmtCost(n, currency = 'EUR') {
   const a = Math.abs(Number(n));
   return a > 0 && a < 0.0995 ? costIn(n, currency, kitLocale()) : formatMoney(Number(n), currency);
 }
+
+/** Durations and counts with the same decimal mark as the money beside them: "2,1 s" next to "0,051 €". */
+export const fmtMs = (ms) => msIn(ms, kitLocale());
+export const fmtMsAxis = (ms) => axisIn(ms, kitLocale());
+export const fmtTokens = (n) => tokensIn(n, kitLocale());
+/** A whole count, 12,400 or 12 400. */
+export const fmtCount = (n) => numberFormat(kitLocale()).format(Number(n) || 0);
 
 /** An amount written with its cents whatever its size: a price or a refund, "84,00 €". */
 export function fmtPrice(n, currency = 'EUR') {

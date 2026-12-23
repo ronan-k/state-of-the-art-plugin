@@ -6,6 +6,8 @@ import { numberFormat } from '../core/format.js';
 
 const pad2 = (n) => String(n).padStart(2, '0');
 const trim0 = (s) => String(s).replace(/\.0+$/, '');
+/** "1.2" with the decimal mark of the locale: "1,2" in fr-FR. No locale keeps the point. */
+const mark = (s, locale) => (locale ? s.replace('.', numberFormat(locale, { minimumFractionDigits: 1 }).format(1.5).replace(/\d/g, '')) : s);
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 export const DAY_MS = 86_400_000;
@@ -20,12 +22,12 @@ export function pct(a, b) {
   return b > 0 ? Math.round((a / b) * 100) : 0;
 }
 
-/** 840 ms, 1.2 s, 12 s, 1 min 20 s, 2 h 05. A dash when there is no value. */
-export function fmtMs(ms) {
+/** 840 ms, 1.2 s, 12 s, 1 min 20 s, 2 h 05. A dash when there is no value. Components use the wrapper in _base.js, which passes the kit locale. */
+export function fmtMs(ms, locale) {
   if (ms == null || !Number.isFinite(Number(ms))) return '–';
   const v = Math.max(0, Number(ms));
   if (v < 1000) return `${Math.round(v)} ms`;
-  if (v < 9950) return `${trim0((v / 1000).toFixed(1))} s`;
+  if (v < 9950) return `${mark(trim0((v / 1000).toFixed(1)), locale)} s`;
   const s = Math.round(v / 1000);
   if (s < 60) return `${s} s`;
   const m = Math.floor(s / 60);
@@ -34,13 +36,13 @@ export function fmtMs(ms) {
 }
 
 /** Axis form of a duration: 0, 500 ms, 2 s, 1.5 s, 2 min, 1 h. Shorter than fmtMs, for tick labels. */
-export function fmtMsAxis(ms) {
+export function fmtMsAxis(ms, locale) {
   const v = Math.max(0, Number(ms) || 0);
   if (v === 0) return '0';
   if (v < 1000) return `${Math.round(v)} ms`;
-  if (v < 60_000) return `${trim0((v / 1000).toFixed(v < 10_000 && v % 1000 ? 1 : 0))} s`;
-  if (v < 3_600_000) return `${trim0((v / 60_000).toFixed(v % 60_000 ? 1 : 0))} min`;
-  return `${trim0((v / 3_600_000).toFixed(v % 3_600_000 ? 1 : 0))} h`;
+  if (v < 60_000) return `${mark(trim0((v / 1000).toFixed(v < 10_000 && v % 1000 ? 1 : 0)), locale)} s`;
+  if (v < 3_600_000) return `${mark(trim0((v / 60_000).toFixed(v % 60_000 ? 1 : 0)), locale)} min`;
+  return `${mark(trim0((v / 3_600_000).toFixed(v % 3_600_000 ? 1 : 0)), locale)} h`;
 }
 
 /**
@@ -58,12 +60,12 @@ export function fmtCost(n, currency = 'EUR', locale = undefined) {
 }
 
 /** 842, 1.2k, 12.4k, 128k, 1.2M */
-export function fmtTokens(n) {
+export function fmtTokens(n, locale) {
   const v = Math.max(0, Math.round(Number(n) || 0));
   if (v < 1000) return String(v);
-  if (v < 100_000) return trim0((Math.floor(v / 100) / 10).toFixed(1)) + 'k';
+  if (v < 100_000) return mark(trim0((Math.floor(v / 100) / 10).toFixed(1)), locale) + 'k';
   if (v < 1_000_000) return Math.round(v / 1000) + 'k';
-  return trim0((Math.floor(v / 100_000) / 10).toFixed(1)) + 'M';
+  return mark(trim0((Math.floor(v / 100_000) / 10).toFixed(1)), locale) + 'M';
 }
 
 /** 14:02 (local, zero padded) */

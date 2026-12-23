@@ -5,8 +5,8 @@
 import { define, html, css, announce } from '../core/element.js';
 import { tierLabel, tierName } from '../agent/_tiers.js';
 import { icon } from '../core/icons.js';
-import { VgObserveElement, observeStyles, tipNode, valueTree, fmtCost, clock } from './_base.js';
-import { fmtMs, fmtMsAxis, fmtTokens, plural, pct, argChanges } from './_util.js';
+import { VgObserveElement, observeStyles, tipNode, valueTree, fmtCost, clock, fmtMs, fmtMsAxis, fmtTokens, fmtCount } from './_base.js';
+import { plural, pct, argChanges } from './_util.js';
 import { traceBounds, buildRows, spanBox, zoomWindow, panWindow, isFullWindow, clampWindow, timeTicks, timeToX, traceTotals, rollup, treeKey, waitGaps, waitsDominate, compressTime, gapLength, compressedTicks } from './trace-layout.js';
 
 const KIND = { run: 'Run', step: 'Step', model: 'Model call', tool: 'Tool call', wait: 'Waiting for you' };
@@ -56,10 +56,11 @@ export class VgTrace extends VgObserveElement {
     .goal { font: 600 var(--vg-text-lg) / var(--vg-leading-tight) var(--vg-font-display); overflow-wrap: anywhere; }
     .idline { font-size: var(--vg-text-xs); color: var(--vg-fg-3); }
     .layout { display: grid; grid-template-columns: minmax(0, 1fr); }
-    .grid { --name-w: 236px; min-width: 0; }
-    .row, .hrow { display: grid; grid-template-columns: var(--name-w) minmax(0, 1fr) 88px 60px 68px; align-items: center; }
+    .grid { --name-w: clamp(220px, 30%, 360px); min-width: 0; }
+    .row, .hrow { display: grid; grid-template-columns: var(--name-w) minmax(0, 1fr) 84px 78px 88px; align-items: center; }
     .hrow { border-bottom: var(--vg-border); background: var(--vg-surface); }
     .hrow > div { padding: var(--vg-s-3) var(--vg-s-4); }
+    .hrow > .c-num { padding: var(--vg-s-3) var(--vg-s-4) var(--vg-s-3) 0; letter-spacing: 0; }
     .hrow .c-name { padding-left: var(--vg-s-6); }
     .hrow .c-time { padding: var(--vg-s-3) 0 0; align-self: end; }
     .row { height: ${ROW_H}px; cursor: pointer; border-radius: 0; gap: 0; } /* gap: the shared .row utility sets one */
@@ -244,7 +245,10 @@ export class VgTrace extends VgObserveElement {
     const win = this.win;
     const bounds = this.bounds;
     const full = isFullWindow(win, bounds);
-    const trackPx = Math.max(120, this.hostWidth - (this.hostWidth >= 1180 && this.selected ? 320 : 0) - (this.hostWidth <= 460 ? 202 : this.hostWidth <= 700 ? 282 : 452));
+    // The time column in pixels: the same widths as .row in the styles above.
+    const paneW = this.hostWidth - (this.hostWidth >= 1180 && this.selected ? 320 : 0);
+    const others = this.hostWidth <= 460 ? 202 : this.hostWidth <= 700 ? 282 : Math.min(360, Math.max(220, paneW * 0.3)) + 250;
+    const trackPx = Math.max(120, paneW - others);
     const T = (this._map = this.timeMap);
     const vwin = (this._vwin = { start: T.v(win.start), end: T.v(win.end) });
     const vbounds = { start: T.v(bounds.start), end: T.v(bounds.end) };
@@ -259,6 +263,11 @@ export class VgTrace extends VgObserveElement {
       lastX = x;
       return true;
     });
+    // Too narrow for any of them: say at least where the axis starts, and where it ends if there is room.
+    if (!tickMs.length) {
+      const near = (g) => ((100 - timeToX(T.v((g.start + g.end) / 2), vwin, 100)) / 100) * trackPx < 70;
+      tickMs.push(win.start, ...(T.gaps.some(near) ? [] : [win.end]));
+    }
     const ticks = tickMs.map((t) => timeToX(T.v(t), vwin, 100));
     const breaks = (this._breaks = T.gaps
       .map((g) => ({ ...g, ...spanBox({ startMs: T.v(g.start), endMs: T.v(g.end) }, vwin, 100, 0) }))
@@ -403,7 +412,7 @@ export class VgTrace extends VgObserveElement {
         <dl class="facts">
           <dt>Started</dt><dd>${fmtMsAxis(s.startMs)} into the run${this.trace.startedAt ? html` <span class="faint">(${clock(this.trace.startedAt + s.startMs)})</span>` : ''}</dd>
           <dt>Took</dt><dd>${fmtMs(dur)}</dd>
-          ${r.in || r.out ? html`<dt>Tokens</dt><dd>${r.in.toLocaleString('en')} in, ${r.out.toLocaleString('en')} out</dd>` : ''}
+          ${r.in || r.out ? html`<dt>Tokens</dt><dd>${fmtCount(r.in)} in, ${fmtCount(r.out)} out</dd>` : ''}
           ${r.cost ? html`<dt>Cost</dt><dd>${fmtCost(r.cost, this.currency)}</dd>` : ''}
           ${a.reason && s.kind !== 'wait' ? html`<dt>Why</dt><dd>${a.reason}</dd>` : ''}
           ${a.receiptId ? html`<dt>Receipt</dt><dd class="mono">${a.receiptId}</dd>` : ''}

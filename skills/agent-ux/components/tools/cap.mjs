@@ -18,7 +18,7 @@ const flag = (name, d) => { const i = args.indexOf('--' + name); return i < 0 ? 
 const on = (name) => args.includes('--' + name);
 const [target, out] = args;
 if (!target || !out) { console.error('usage: node tools/cap.mjs <path-or-url> <out.png> [--w 390] [--h 844] [--full] [--dark] [--wait 2500] [--rm] [--eval js] [--click sel]'); process.exit(2); }
-const url = /^https?:/.test(target) ? target : `http://127.0.0.1:4173/${target.replace(/^\//, '')}`;
+const url = /^(https?|file):/.test(target) ? target : `http://127.0.0.1:4173/${target.replace(/^\//, '')}`;
 const W = Number(flag('w', 1280));
 const H = Number(flag('h', 900));
 const wait = Number(flag('wait', 2500));

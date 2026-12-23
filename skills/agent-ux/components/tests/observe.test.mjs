@@ -25,6 +25,11 @@ const at = (d, h = 12, m = 0) => new Date(2026, 11, d, h, m).getTime();
 test('durations read in the unit a person would use', () => {
   assert.equal(fmtMs(840), '840 ms');
   assert.equal(fmtMs(1200), '1.2 s');
+  assert.equal(fmtMs(1200, 'fr-FR'), '1,2 s');
+  assert.equal(fmtMs(2000, 'fr-FR'), '2 s');
+  assert.equal(fmtMsAxis(1500, 'fr-FR'), '1,5 s');
+  assert.equal(fmtTokens(12_400, 'fr-FR'), '12,4k');
+  assert.equal(fmtTokens(12_400, 'en-US'), '12.4k');
   assert.equal(fmtMs(2000), '2 s');
   assert.equal(fmtMs(12_400), '12 s');
   assert.equal(fmtMs(80_000), '1 min 20 s');

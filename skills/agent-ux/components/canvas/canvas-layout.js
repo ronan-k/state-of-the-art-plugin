@@ -6,6 +6,9 @@ import { VgElement, define, html, css, announce } from '../core/element.js';
 import { clampSplit, splitBounds, splitKey, isStacked } from './split.js';
 import { cicon } from './_util.js';
 
+/** A label inside a sentence. Only the two default words lose their capital: "Contrat Dupont" is a name. */
+const inText = (label) => (label === 'Conversation' || label === 'Artifact' ? label.toLowerCase() : label);
+
 export class VgCanvasLayout extends VgElement {
   static props = {
     /** The conversation's share of the width, 0 to 1 */
@@ -96,13 +99,13 @@ export class VgCanvasLayout extends VgElement {
       <div class="shell" style="--a: ${(f * 100).toFixed(2)}%" ${stacked ? html`data-stacked` : ''} ${this.open ? html`data-open` : ''} data-active="${showing}">
         <div class="switch">
           <span class="now grow truncate">${showing === 'artifact' ? this.artifactLabel : this.conversationLabel}</span>
-          <button class="btn btn-sm" data-click="onLayoutSwitch">${cicon(showing === 'artifact' ? 'chevron-left' : 'chevron-right', 14)} Show ${other.toLowerCase()}</button>
+          <button class="btn btn-sm" data-click="onLayoutSwitch">${cicon(showing === 'artifact' ? 'chevron-left' : 'chevron-right', 14)} Show ${inText(other)}</button>
         </div>
         <div class="pane conv" id="conv" role="region" aria-label="${this.conversationLabel}" tabindex="-1"><slot name="conversation"></slot></div>
         <div class="sep" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="conv"
           aria-valuenow="${Math.round(f * 100)}" aria-valuemin="${b.min}" aria-valuemax="${b.max}"
           aria-valuetext="${this.conversationLabel} ${Math.round(f * 100)} percent of the width"
-          aria-label="Resize ${this.conversationLabel.toLowerCase()} and ${this.artifactLabel.toLowerCase()}"
+          aria-label="Resize ${inText(this.conversationLabel)} and ${inText(this.artifactLabel)}"
           title="Drag to resize. Arrow keys move it, Enter or double-click resets."
           data-keydown="onLayoutSepKey"><span class="grip"></span></div>
         <div class="pane art" id="art" role="region" aria-label="${this.artifactLabel}" tabindex="-1"><slot name="artifact"></slot></div>
@@ -162,7 +165,7 @@ export class VgCanvasLayout extends VgElement {
     this.active = which === 'artifact' ? 'artifact' : 'conversation';
     this.update();
     this.emit('vg-pane-change', { active: this.active, stacked: this.stacked });
-    if (this.stacked) announce(`Showing ${(this.active === 'artifact' ? this.artifactLabel : this.conversationLabel).toLowerCase()}`);
+    if (this.stacked) announce(`Showing ${inText(this.active === 'artifact' ? this.artifactLabel : this.conversationLabel)}`);
     if (focus) this.$(this.active === 'artifact' ? '#art' : '#conv')?.focus({ preventScroll: true });
   }
 
@@ -170,7 +173,7 @@ export class VgCanvasLayout extends VgElement {
   focusArtifact() {
     if (!this.open) this.open = true;
     this.show('artifact', { focus: true });
-    announce(`${this.artifactLabel} opened${this.stacked ? '' : ` beside the ${this.conversationLabel.toLowerCase()}`}`);
+    announce(`${this.artifactLabel} opened${this.stacked ? '' : ` beside the ${inText(this.conversationLabel)}`}`);
   }
 
   /** Close the artifact pane and return focus to the conversation. */

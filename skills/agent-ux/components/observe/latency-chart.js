@@ -4,8 +4,8 @@
 import { define, html, css, announce, TIERS } from '../core/element.js';
 import { tierLabel, tierName } from '../agent/_tiers.js';
 import { icon } from '../core/icons.js';
-import { VgObserveElement, observeStyles, tipNode } from './_base.js';
-import { histogram, logHistogram, summarize, percentile, niceTicks, niceTimeStep, fmtMs, fmtMsAxis, plural, clamp } from './_util.js';
+import { VgObserveElement, observeStyles, tipNode, fmtMs, fmtMsAxis } from './_base.js';
+import { histogram, logHistogram, summarize, percentile, niceTicks, niceTimeStep, plural, clamp } from './_util.js';
 import { NEUTRAL } from './_palette.js';
 
 export class VgLatencyChart extends VgObserveElement {
