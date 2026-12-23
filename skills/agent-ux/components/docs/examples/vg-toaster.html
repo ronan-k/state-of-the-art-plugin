@@ -12,8 +12,8 @@
   <script type="module">
     import { toast, undoable } from '../states/toaster.js';
     const $ = (id) => document.getElementById(id);
-    const all = [['Hugo Marchand', 'Arrived late', '46,00 €'], ['Nadia Benali', 'Arrived damaged', '19,90 €'], ['Bastien Leroy', 'Returned to sender', '212,50 €'], ['Inès Roche', 'Wrong size', '64,00 €'],
-      ['Julien Roche', 'Missing part', '38,00 €'], ['Ana Ruiz', 'Charged twice', '129,00 €'], ['Noé Petit', 'Arrived damaged', '84,00 €'], ['Bo Lindqvist', 'Changed his mind', '27,00 €'], ['Mina Haddad', 'Arrived late', '15,50 €']]
+    const all = [['Hugo Marchand', 'Arrived late', '46,00 €'], ['Nadia Benali', 'Arrived damaged', '19,90 €'], ['Bastien Leroy', 'Returned to sender', '212,50 €'], ['Inès Roche', 'Wrong size', '64,00 €'],
+      ['Julien Roche', 'Missing part', '38,00 €'], ['Ana Ruiz', 'Charged twice', '129,00 €'], ['Noé Petit', 'Arrived damaged', '84,00 €'], ['Bo Lindqvist', 'Changed his mind', '27,00 €'], ['Mina Haddad', 'Arrived late', '15,50 €']]
       .map(([label, detail, meta], i) => ({ id: `q${i}`, label, detail, meta }));
     let queue = all;
     const show = () => { $('to-list').label = `${queue.length} refund requests in the queue`; $('to-list').items = queue.slice(0, 4); };
@@ -39,7 +39,7 @@
 <vg-example id="undo" title="Undo instead of a question" note="undoable() applies the change at once, offers Undo for the window, and commits only when the window closes. It resolves with committed, undone, reverted or failed.">
   <div class="ex-stack ex-medium">
     <div class="ex-row"><button type="button" class="ex-btn" id="to-del">Delete Camille Durand’s request</button></div>
-    <p class="ex-prose" id="to-state">Request from Camille Durand, order #4821, 84,00 €.</p>
+    <p class="ex-prose" id="to-state">Request from Camille Durand, order #4821, 84,00 €.</p>
   </div>
   <p class="ex-ev" id="to-ev" data-nocode>Delete, then Undo or wait.</p>
   <script type="module">
@@ -48,7 +48,7 @@
     document.getElementById('to-del').addEventListener('click', async () => {
       const result = await undoable({
         do: () => { state.textContent = 'Deleted. It is removed for good when the toast closes.'; },
-        undo: () => { state.textContent = 'Request from Camille Durand, order #4821, 84,00 €.'; },
+        undo: () => { state.textContent = 'Request from Camille Durand, order #4821, 84,00 €.'; },
         commit: async () => { /* delete on your server */ },
         message: 'Deleted the request from Camille Durand',
         window: 6000,
@@ -79,7 +79,7 @@
   <button type="button" class="ex-btn" id="to-go">Send a toast</button>
   <script type="module">
     import { toast } from '../states/toaster.js';
-    const go = () => toast({ message: 'Refund of 84,00 € approved for Camille Durand', tone: 'success' });
+    const go = () => toast({ message: 'Refund of 84,00 € approved for Camille Durand', tone: 'success' });
     document.getElementById('to-go').addEventListener('click', go);
     go();
   </script>

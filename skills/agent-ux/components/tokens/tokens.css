@@ -284,3 +284,7 @@
   font: var(--vg-text-md) / var(--vg-leading) var(--vg-font-sans);
   -webkit-font-smoothing: antialiased;
 }
+
+/* Selected text keeps its contrast in every brand, also when the focus has moved to a popover and the
+   browser would switch to its grey "inactive" selection. */
+:where(.vg-page, vg-inline-ask) ::selection { background: color-mix(in srgb, var(--vg-ink) 35%, var(--vg-surface)); color: var(--vg-fg); }
