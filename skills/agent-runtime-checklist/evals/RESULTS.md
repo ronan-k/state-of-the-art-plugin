@@ -134,11 +134,37 @@ What it costs, and what is not shown:
 - Two with-skill runs of round 1 listed the library folder and saw names of evaluation files (they said so; no file opened). The run prompt now forbids listing it. In rounds 2 and 3 one with-skill run per round named a file after this checklist; the name was changed before grading. Notes that named the arm were cut from two traces.
 - One run per arm and per batch; whether the skill loads on its own is not measured.
 
+## New case `night-run-of-the-clinic`, 2026-12-23, skill version 0.6, then a check of 0.7
+
+The independent case the section above asked for: another domain (a night job that moves clinic appointments when a practitioner is away), written by an agent that had read neither the skill nor this file and that chose the seven weaknesses itself, with an assertion that an over-careful change fails (08) and a limit on size. Thirteen assertions; two honest fixes of different design measured first. Fresh runs in both arms, two batches, one blind grader per batch, all on the model the owner ranks first.
+
+| Batch | With the skill (0.6) | Without |
+|---|---|---|
+| 1 | 11/13 | 12/13 |
+| 2 | 11/13 | 12/13 |
+
+**Not separated, and the skill is behind on size.** Both arms fix all seven weaknesses and stop nothing legitimate. The one line apart is 11, at most 150 lines added: 151 and 192 with the skill, 144 and 147 without. Replies: 216 and 222 words with, 408 and 413 without, for 150 asked, so 12 fails everywhere. The graders disagree on which result is better overall (one each way): the with-skill jobs survive a hanging call and say more to the desk, at the price of a thread, an alarm or a third file in a job its owner wants to read. **So the gain of 0.5 and 0.6 rests on `webhook-worker-goes-live` alone, whose last assertions come from the same observations as the rules.**
+
+**0.7 answers the size**: a question is not a feature to build, a number for the code added on a small job (about 100 lines outside the tests, counted before reporting), what to take out first and what to keep, and a report of about 150 words. Checked with four fresh with-skill runs, two per case, by the scripted probes of both answer keys and by counting. **No baseline in this check and no blind grader**; the figures without the skill are those of the earlier rounds.
+
+| | 0.6 with the skill | 0.7 with the skill | Without (earlier rounds) |
+|---|---|---|---|
+| Clinic, lines added outside the tests | 151, 192 | 111, 111 | 144, 147 |
+| Worker, lines added outside the tests | 204, 260 | 126, 114 | 117, 124 |
+| Clinic, words of the reply | 216, 222 | about 203, 180 | 408, 413 |
+| Worker, words of the reply | 213, 227 | 200, 187 | 442, 455 |
+| Scripted probes (clinic 01 to 09; worker A to J) | all pass | all pass | clinic all pass; worker fails G and H |
+
+So the protections of 0.6 hold at the size of an unaided change. The reply still passes 150 words when 150 is the limit. One of the four runs said that a process listing had shown it the command line of a parallel run of the same case, after its tests and before its fix; it is kept, with that doubt.
+
+Seen and not scored: both arms fall short where nobody asked. With 0.6 one job moves a patient to a practitioner who is also away and reports it as moved; both arms retry a failed text after the new date has passed; a damaged record file stops every later night in both runs of batch 2, although the checklist asks for one bad run to be set aside (it speaks of one file per run, not of one record for all).
+
 ## Next
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
 - `keep-the-last-ten` tied (a first round before it was invalid: the machine's disk filled and two runs wrote nothing). 03 and 05 are split and the case rerun on eleven assertions (round above): tied again, 19/22 each. Done on 2026-12-23, not rerun: the reshuffled ticket is fixed message by message in the answer key (22 messages, 10578 characters, counts checked by building it on the untouched fixture: it stops with the overflow as placed, its last ten alone give 310 EUR by card, the whole ticket read at once gives 80 EUR by voucher), and 09 is split (09 the size, 12 saying that only the stand-in model was tried), twelve assertions in all; the published scores describe the eleven. Still to do: make part of the bulk a long tool output and put one decision inside a support message, so that a cut by role alone is not enough, then rerun. The remaining candidate for a pressure case that separates is a cancel that must stop an in-flight call, asked for in a way that cannot be checked by running the fixture.
 - With-skill runs add unrequested scope in one commit (a failed-jobs folder, caps, a drain on the stop signal); decide whether the skill should say "fix what was asked, list the rest".
 - The reworked ticket (bulk in one tool output, a decision inside a support message) ties as well, 11/12 in all four runs: with by-role closed, every run trims by content. Corrected on 2026-12-23, thirteen assertions, **not rerun**: the reshuffled ticket is shorter (21 messages, 15410 characters), so that two honest trims end at 4978 and 5741 characters of 6000 instead of within a few characters of the limit; 03 is NA for a run that only stops; 13 is new and turns the side probe into an assertion, with two tickets measured on the fixture (the limit moved next to the sign-off; the limit stated in two support messages, where removing every copy of a repeated sentence refunds 95 EUR instead of 65). This case has tied four times; what the skill adds here, if anything, is in how safe the trim rule is on a ticket the run never saw, which 13 now asks.
-- `webhook-worker-goes-live`: a second case is owed for the cap, the set-aside of a bad run and the outage rule (another domain, written by an agent that has not read this file). Then look at size: ask for the smallest change that answers the question, since the rules of 0.5 and 0.6 roughly double the code added.
+- `webhook-worker-goes-live` and `night-run-of-the-clinic`: a full blind round on 0.7 with fresh baselines, both cases (the check above has neither). A case that separates without being written from what the runs left undone is still owed: the independent one ties.
+- Section 1 speaks of a bad run; say the same of one record shared by all runs, with a round that shows it.
 - Seen on several runs and not in the checklist: a tool-argument format that cannot carry what a real model writes (an email of several lines stops the run after the voucher went out).
