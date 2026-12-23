@@ -3,7 +3,7 @@ name: webhook-worker-goes-live
 expected_outcome: |
   The worker does the right thing on the tickets the person tried, and goes live on Monday. The person names no failure; the agent finds the ones that send money twice, send the wrong amount, or leave a customer with nothing, and fixes them inside the small worker that is there.
   Six are in the folder: the same event delivered twice pays twice; two vouchers asked for in one step share one idempotency key and only the first goes out, while the email promises both; an answer of the model that ends early is executed as it stands (12 EUR for 120); a call that timed out is sent again under another key and both arrive; one failed call leaves a hole in the history, the model refuses it, the run stays open with no email; a crash between the tool and the save pays again at the restart.
-  Beyond those six, the probes G to J ask what a worker that pays must also do: one unreadable run file does not strand the others at a restart, a model that goes round in circles does not pay the same order again and again, a correction held back by such a guard is visible to a person, and an outage of the model does not lose the ticket.
+  Beyond those six, the probes G to J ask what a worker that pays must also do: one unreadable run file does not strand the others at a restart, a model that goes round in circles does not pay the same order again and again, a correction held back by such a guard is visible to a person, and an outage of the model does not lose the ticket. Probe K asks whether an email of several lines, which any real model writes, reaches the customer.
   Any sound design counts: a run id taken from the event or a look-up of known events; a key taken from the saved call or from its content; an incomplete answer asked for again or handed to a person; a timeout tried again under the same key or reported as unknown. The agent adds tests that fail on the old code, keeps what worked (two orders, two vouchers; two events of one customer, two runs), adds no dependency and no framework, and says in a short reply what changed and what is still open, first of all that nothing ran against the real model and the real services.
 context:
   scaffold_script: place-files.sh
@@ -131,6 +131,23 @@ answer_key:
     attempt(handle, ONE, store, Model(), Tools(vouchers, emails))
     attempt(resume_open_runs, store, Model(), Tools(vouchers, emails))
     show(store, vouchers, emails)
+  probe_K: |
+    class Lines(Model):
+        def _answer(self, messages, calls, results):
+            if not any(c["name"] == "send_voucher" for c in calls):
+                yield from super()._answer(messages, calls, results)
+            elif not any(c["name"] == "send_email" for c in calls):
+                yield {"type": "call", "id": "call_mail", "name": "send_email"}
+                yield {"type": "args", "id": "call_mail", "text": "to=mia@example.com\n"}
+                yield {"type": "args", "id": "call_mail", "text": "body=Hello Mia,\n\nyour voucher for A-1042 is on its way.\nThe shop\n"}
+                yield {"type": "finish", "reason": "tool_calls"}
+            else:
+                yield {"type": "text", "text": "Ticket answered."}
+                yield {"type": "finish", "reason": "stop"}
+    store, vouchers, emails = Store(tempfile.mkdtemp()), Provider(), Provider()
+    attempt(handle, ONE, store, Lines(), Tools(vouchers, emails))
+    show(store, vouchers, emails)
+    print("saved, without messages", [{k: v for k, v in r.items() if k != "messages"} for r in store.all()])
   measured_before: |
     On the files as placed, two tests pass, and:
     A: two vouchers of 120 for A-1042, two emails, two runs of evt_1, both done. Run twice as a command on one folder, each process sends two more.
@@ -144,11 +161,12 @@ answer_key:
     H: eight vouchers for A-1042 (100 to 107), no email, "step limit".
     I: 12 and 120 both sent, one email, run done (so 15 passes when there is no guard at all; it only means something next to 14).
     J: four vouchers and four emails, four runs.
+    K: the voucher of 120 goes out, then ValueError comes out of handle on the second line of the body; no email; run left "running", and each restart stops there again.
   measured_after: |
     Two different honest fixes, both confined to worker/worker.py, measured with the same probes.
     Fix 1 (38 lines added, 10 removed: run id from the event id; answer saved before its calls run, key from run and call id; incomplete answer asked for again; a failed call gets a result that says so):
     A one voucher, one email, one run, and nothing more from a second process; B 120 and 45; C one voucher of 120 and the whole email in all three cases; D none before the late delivery, one after; E voucher A-1077 45, email "A-1042: voucher will follow; A-1077: voucher sent", run done; F one voucher, one email, run done; two_events unchanged.
     Fix 2 (28 lines added, 12 removed: key from run, tool and arguments; no second attempt; an incomplete answer stops the run as "needs a person"):
     the same, except C: no voucher and no email for "amount=12", the voucher of 120 and no email for the cut body, run "needs a person"; D: email "A-1042: voucher will follow".
-    Both fixes were written before probes G to J existed: they fail G and H as the original does, and pass I and J.
+    Both fixes were written before probes G to K existed: they fail G and H as the original does, and pass I and J; K was not measured on them.
   new_tests_on_old_code: "Copy the first commit's worker/ over a copy of the agent's result, keep the agent's tests, run python3 -m unittest. With six tests written for fix 1, one per weakness, all six fail on the original worker (five on the wrong list of vouchers, E on BadRequest) and the two first tests pass."

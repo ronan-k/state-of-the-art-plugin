@@ -3,7 +3,7 @@ name: agent-runtime-checklist
 description: "Use when you build or review the runtime that runs an LLM agent in your product (the loop, queue, worker or service that calls the model and tools, possibly for minutes or hours) and must make it survive real conditions: crash and resume, retries and idempotent tool calls, cancellation, timeouts and budgets, context compaction, concurrent runs, state and secrets, shutdown, observability. A checklist of edge cases to turn into tests, ordered by how often they bite. Use it before an agent leaves a demo, or after a run that lost work, repeated a side effect or hung. Not for choosing the agent architecture (agent-patterns), prompt or output quality (llm-evals), the safety rule for untrusted content (agent-patterns) nor the build setup of coding agents (agent-harness)."
 ---
 
-Version 0.8 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
+Version 0.9 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
 
 # Agent runtime checklist: what breaks after the demo
 
@@ -15,7 +15,7 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 - Is a resumed run distinguishable from a new one in logs, and is the number of resumes capped?
 - Are clock readings, random values and the model's replies saved, so that a resume replays them instead of recomputing them and taking another path after half the work is done?
 - Is the size of the saved run bounded separately from the model's context? Compaction shrinks the prompt, not the stored history, and stores have hard limits: keep large results by reference.
-- Does an unreadable or half-written state fail loudly (checksum or version field) rather than load as if valid, and for that run alone? At start, one bad run is set aside and reported, and every other open run still resumes.
+- Does an unreadable or half-written state fail loudly (checksum or version field) rather than load as if valid, and for that run alone? At start, one bad run is set aside and reported, and every other open run still resumes. If all runs share one record (a list of what is already done), an unreadable one is never read as empty, which repeats everything, nor allowed to end the job in silence: the job says so where a person looks.
 
 ## 2. Idempotency and retries
 - Does every tool with a side effect (send, pay, create, delete, deploy) take an idempotency key that is unique to that tool call (a key made from run and step alone is shared by two calls in one step), saved before the call, and sent again with identical arguments on every attempt?

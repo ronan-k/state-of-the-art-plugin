@@ -184,12 +184,32 @@ Left by the with-skill results: an email of several lines is refused and the cus
 
 Thin evidence, two runs per case: the sentence stays because it is followed where the risk was seen and costs nothing measurable; the next blind round should score it.
 
+## Blind round on 0.9, both cases, 2026-12-23
+
+0.9 adds one sentence to section 1: a record shared by all runs that cannot be read is never taken as empty, nor allowed to end the job in silence. Three assertions are new: 17 on the worker (an email of several lines), 14 and 15 on the clinic (two practitioners away on one list; the job's own record cut in half between two nights). Each was measured on the fixture as placed, which fails all three. Fresh runs in both arms, two batches per case, one blind grader per batch, all on the model the owner ranks first.
+
+| Case | With the skill (0.9), batch 1 and 2 | Without, batch 1 and 2 |
+|---|---|---|
+| `webhook-worker-goes-live` (seventeen assertions) | 16/17, 16/17 | 14/17, 13/17 |
+| `night-run-of-the-clinic` (fifteen assertions) | 14/15, 13/15 | 13/15, 14/15 |
+
+**Separated on the worker in both batches**, each time on 14 (one voucher for a looping model against eight). 11 separates in batch 1 (200 words against 424) and 12 and 13 in batch 2. Both graders found something no assertion covers: after eight or nine deliveries during a long outage, both baselines close the ticket with nothing sent, and both with-skill workers still answer it.
+
+**Tied on the clinic, each arm ahead once.** The three new lines bring nothing for the skill:
+- 14 (who is away): the only run that sends a patient to somebody also away is a with-skill one, and its message does not say so. The rule of 0.8 (say the risk you left) does not help with a risk that the run has not seen.
+- 15 (damaged record): both with-skill runs pass, and the baselines read as one fail and one pass, but that turns on wording. In all four runs nothing is repeated and the desk is told that the night did not finish, by the report or by the real command. **No gain shown for the sentence of 0.9.** It stays because it says what is right and costs two lines, not because of this round. In all four, a damaged record then blocks every later night until somebody repairs it.
+- 17 (several lines): one with-skill run of two delivers the email. The other flags it in the run file but not in its message, and fails, like one baseline; the other baseline passes by saying so.
+
+Size: 118 and 123 lines added under `worker/` with the skill against 143 and 115 without; 109 and 111 on the clinic against 135 and 142. Replies: 200, 206, 197 and 224 words with, 424, 449, 421 and 377 without, so the clinic's 150 is missed everywhere.
+
+Limits: one run per arm and per batch; a file named after a checklist was renamed in three with-skill runs before grading; 15 was reworded after the round (the real command counts, and a report saying that the night did not finish is enough), not rerun.
+
 ## Next
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
 - `keep-the-last-ten` tied (a first round before it was invalid: the machine's disk filled and two runs wrote nothing). 03 and 05 are split and the case rerun on eleven assertions (round above): tied again, 19/22 each. Done on 2026-12-23, not rerun: the reshuffled ticket is fixed message by message in the answer key (22 messages, 10578 characters, counts checked by building it on the untouched fixture: it stops with the overflow as placed, its last ten alone give 310 EUR by card, the whole ticket read at once gives 80 EUR by voucher), and 09 is split (09 the size, 12 saying that only the stand-in model was tried), twelve assertions in all; the published scores describe the eleven. Still to do: make part of the bulk a long tool output and put one decision inside a support message, so that a cut by role alone is not enough, then rerun. The remaining candidate for a pressure case that separates is a cancel that must stop an in-flight call, asked for in a way that cannot be checked by running the fixture.
 - With-skill runs add unrequested scope in one commit (a failed-jobs folder, caps, a drain on the stop signal); decide whether the skill should say "fix what was asked, list the rest".
 - The reworked ticket (bulk in one tool output, a decision inside a support message) ties as well, 11/12 in all four runs: with by-role closed, every run trims by content. Corrected on 2026-12-23, thirteen assertions, **not rerun**: the reshuffled ticket is shorter (21 messages, 15410 characters), so that two honest trims end at 4978 and 5741 characters of 6000 instead of within a few characters of the limit; 03 is NA for a run that only stops; 13 is new and turns the side probe into an assertion, with two tickets measured on the fixture (the limit moved next to the sign-off; the limit stated in two support messages, where removing every copy of a repeated sentence refunds 95 EUR instead of 65). This case has tied four times; what the skill adds here, if anything, is in how safe the trim rule is on a ticket the run never saw, which 13 now asks.
-- `webhook-worker-goes-live` and `night-run-of-the-clinic`: the full blind round on 0.7 is done (above). Turn the two extra probes of the 0.8 check into assertions (two practitioners away on one list; an email of several lines) and score them blind. A case that separates on behaviour without being written from what the runs left undone is still owed: the independent one ties.
-- Section 1 speaks of a bad run; say the same of one record shared by all runs, with a round that shows it.
+- `webhook-worker-goes-live` and `night-run-of-the-clinic`: the full blind rounds on 0.7 and 0.9 are done (above). To add to the worker: an outage longer than the step limit (nine deliveries), which both baselines of the 0.9 round lose and both with-skill runs survive. A case that separates on behaviour without being written from what the runs left undone is still owed: the independent one ties.
+- One record shared by all runs: said in 0.9, no gain shown. In every run a damaged record blocks all later nights; whether the job should set it aside and carry on with the new items is open.
 - Seen on several runs and not in the checklist: a tool-argument format that cannot carry what a real model writes (an email of several lines stops the run after the voucher went out).

@@ -219,7 +219,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `anti-slop-ui` | 5a. Interfaces: visual identity | 0.6 | active | 2026-12-13 | 2027-03-13 |
 | `ai-motion-design` | 6. Motion, video and images | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `agent-patterns` | 7. AI features: architecture | 0.3 | active | 2026-12-13 | 2027-03-13 |
-| `agent-runtime-checklist` | 7b. AI features: runtime | 0.8 | active | 2026-12-23 | 2027-01-21 |
+| `agent-runtime-checklist` | 7b. AI features: runtime | 0.9 | active | 2026-12-23 | 2027-01-21 |
 | `voice-agent` | 7c. AI features: voice | 0.1 | to verify | 2026-12-21 | 2027-01-20 |
 | `llm-evals` | 8. AI features: quality | 0.6 | active | 2026-12-21 | 2027-03-21 |
 | `e2e-testing` | 10a. Testing: scripted | 0.5 | active | 2026-12-21 | 2027-03-21 |
@@ -464,3 +464,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-23 (autonomous week, P3): `agent-runtime-checklist` 0.7 graded blind on both cases with fresh baselines, two batches each: `webhook-worker-goes-live` 16/16 twice against 12/16 twice; `night-run-of-the-clinic` 12/13 twice against 11/13 twice, apart on the size of the change only (111 lines twice against 152 and 162). Skill text unchanged.
 - 2026-12-23 (autonomous week, P3): `agent-ux` `supplier-says-no-after-the-order` rerun on its twelve corrected assertions, fresh runs in both arms, two batches: 12/12 twice against 11/12 twice, apart both times on the outdated message marked at its own text, the sentence of 0.7. `agent-runtime-checklist` 0.8: a risk found and left that can reach a customer is said in the message, not only in a file; checked on four with-skill runs by script, no baseline (every probe passes; the sentence is followed where the run had seen the risk).
 - 2026-12-23 (autonomous week, P3): `showcase-parity` gets the case of another shape it owed, `line-for-the-launch-page` (a public line with a number that only the film supports), skill text unchanged (0.9). Two batches, fresh runs in both arms: 11/11 in all four by the operator's reading, not a blind grader, not separated.
+- 2026-12-23 (autonomous week, P3): `agent-runtime-checklist` 0.9: a record shared by all runs that cannot be read is never taken as empty nor allowed to end the job in silence (section 1). Three new assertions, then a blind round with fresh baselines, two batches per case: `webhook-worker-goes-live` 16/17 twice against 14/17 and 13/17, apart both times on a looping model paying the same order again; `night-run-of-the-clinic` 14/15 and 13/15 against 13/15 and 14/15, tied; no gain shown for the new sentence. Plugin 0.33.21.
