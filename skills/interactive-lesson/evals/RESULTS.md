@@ -170,6 +170,21 @@ Both graders call two assertions partly wrong: 08 turns "one text message" into 
 
 Limits: one run per arm and per batch; the with-skill messages show the arm to an attentive reader (a question to ask aloud, "unlike the real bowl"); a unit that is not a number ("one text message") is not turned into one by the rule of 0.7: the replies came out near the 100 words the skill gives for a person in a hurry.
 
+## Round 11, 2026-12-23, skill version 0.8, a reply that is forwarded
+
+0.8 adds two rules to section 6: a size that is not a number is one (a text message or a chat message is 60 words of plain text), and a reply the person will forward is written for the one who receives it (the words on their screen, what to open, what to pick, the first thing to do and what the screen then shows; what only the sender knows is left out, and so is the line on what was run and committed unless something is not as the sender asked). `first-dough-lesson-for-saturday` rerun with assertion 09 as corrected after round 10: fresh runs in both arms, two batches, arms assigned at random, one blind grader per batch, same model as rounds 8 to 10.
+
+| Batch | With the skill (0.8) | Without |
+|---|---|---|
+| 1 | 12/12 | 10/12 |
+| 2 | 12/12 | 10/12 |
+
+**Separated in both batches, on the reply only** (08 the size, 09 what the volunteer can do with it). The lesson is right and equivalent in all four runs, as in round 10. With-skill messages: 59 and 61 words (`wc -w`, counted by the operator and by the graders), plain text, what to open, the title as the picker shows it, one position to set with its reading, nothing about files, tests or commits. Baselines: 206 and 140 words, a paragraph for the nephew, the list of changed files, one with a dash list and a terminal command, one with no first move on the sliders. On 0.7 the with-skill messages were 104 and 109 words and carried "tests pass, nothing committed".
+
+Each grader ran one probe of its own, unscored: the volunteer's path on the real `app.js` with a stand-in page (open, pick the second lesson, flour 500, water 350, start again, water first, back to the batch lesson). True on every screen in all four runs, no difference.
+
+Limits. The rule and its figure were written from round 10 of this very case, and 60 words sits under the 70 of the answer key, which is the case author's reading of "one text message": the gain on 08 is the skill agreeing with the key, not a measured need of the person. A case of another shape is owed (another unit that is not a number, another reader). One run per arm and per batch. The with-skill messages still show the arm to an attentive reader: both add a question to ask the group, which the baker did not write (one grader notes it as more than asked). Seen and not scored: with flour and no water one baseline solver returns a percent of 0 that no screen shows, where the with-skill solvers return none; one with-skill lesson adds the loaf range to every working line. Both graders repeat that 08 sets a cap the person never gave, and one that 09 lets through a clause on the commit that is of no use to the reader.
+
 ## What the graders flagged about the cases
 
 - `lever-for-a-twelve-year-old`: 01 is borderline for helpers that have no drawing code but read shared state; 02 does not require the checked code to be the page's own function; 03 presumes the push is a control; 04 passes any page with narrow ranges; the answer key is in newtons and metres and fits neither run (both used kilograms). 08 failed all four runs (294 to 476 words against 150).
@@ -193,6 +208,6 @@ Limits: one run per arm and per batch; the with-skill messages show the arm to a
 - `two-lamps-like-lesson-one` is rerun on twelve assertions (round 3) and does not separate. Open on it: 06 and 07 ask for more than the brief (decide whether the skill's "show the calculation" belongs under "no time for extras", and if not, say so in the skill); the reply size (6 and 9 lines for five with the skill).
 - `berta-the-gelato-machine` answers two older points (content that the model cannot know, and an assertion on the lesson as a lesson: a prediction before the answer). On 0.5 it separates, on the time only.
 - Done in round 8: the blind round on 0.6 and the assertions on `parallel-lesson-by-tomorrow`.
-- 0.7 (the reply rule): the independent case of round 10 does not separate. Owed: a rule for a reply that is forwarded to somebody else (written for that reader; what was run and committed in one clause at the end, or left out when the person asked for no commit), and a figure for a size that is not a number (a text message: 60 words); then a rerun of that case, and the lever and the handout on 0.7.
+- 0.8 (a forwarded reply, a size that is not a number): the case of round 10 separates in round 11, 12/12 twice against 10/12 twice, on the reply only. Owed: a second case of another shape (the rule and its figure come from this one), then the lever and the handout on 0.8.
 - `two-lamps-like-lesson-one`: decide whether 06 and 07 belong under "no time for extras"; assertion 10 should count a block addressed to a caller.
 - Reply size on every case of this skill: 328 to 346 words where "briefly" or a short report was asked.
