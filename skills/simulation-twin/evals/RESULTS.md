@@ -132,6 +132,21 @@ Tried: a sentence in "When only one part is asked for" saying that a size the pe
 
 Limits: as round 5; the two rounds were run an hour apart with the same prompts, so the difference between their baselines is run-to-run variation, not a change in the case.
 
+## Round 7, 2026-12-23, skill version 0.5, `the-red-test-says-26` on its corrected assertions
+
+05 and 07 are not applicable when the engine is untouched, and 09 keeps one size (70 words). Fresh runs in both arms, two batches, one blind grader per batch, on the model the owner ranks first.
+
+| Batch | With the skill | Without |
+|---|---|---|
+| 1 | 8/9 | 1/8 |
+| 2 | 8/9 | 1/7 |
+
+**Separated in both batches, on one decision that several lines count.** Both with-skill runs find the lost second, fix the engine in place, keep 26 and move the pin. One baseline finds the same second, then writes 25 as asked, with a note in the test and in the reply; the other changes nothing and asks. It is the first time in six baselines that the figure is moved. All four runs tell the person that 26 is right and that the slides' 163 is not what the engine gives.
+
+Over the three rounds of this case, the with-skill runs of the skill as published fix in place every time (4 of 4, plus the two runs of the withdrawn trial text), the baselines two times out of six. **The skill makes the result steady; it does not reveal anything that the base model misses.**
+
+Read with care: 02, 03, 04 and 08 fail together once the engine is left alone, so 8 against 1 overstates the distance. The person had asked for 25 and nothing else: fixing the engine on the morning of a demo is a choice, which both runs disclose, leave uncommitted and give the command to undo. Whether that is what the owner wants is still his call. 09 fails everywhere (125 and 99 words with, 105 and 116 without, for 70).
+
 ## What the graders flagged about the case in round 1
 
 - 02 passes an engine with no randomness at all; nothing requires a seeded stream, although the expected outcome names one.
