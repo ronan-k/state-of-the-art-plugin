@@ -151,6 +151,29 @@
   --vg-kv-weight: 700;
   --vg-foot-bg: radial-gradient(circle at 0 0, var(--vg-bg) 0 9px, transparent 9.6px), radial-gradient(circle at 100% 0, var(--vg-bg) 0 9px, transparent 9.6px);
   --vg-foot-rule: 2px dashed var(--vg-line-strong);
+
+  /* Voice mode: the departures board: white letters on navy, what is understood lights up yellow */
+  --vg-voice-mark-order: 3;
+  --vg-voice-mark-flow: column;
+  --vg-voice-mark-justify: start;
+  --vg-voice-mark-margin: 0;
+  --vg-voice-mark-scale: 0.55;
+  --vg-voice-disc-w: 60px;
+  --vg-voice-disc-h: 60px;
+  --vg-voice-disc-radius: 6px;
+  --vg-voice-said-size: 34px;
+  --vg-voice-said-bg: #0b2452;
+  --vg-voice-said-fg: #ffffff;
+  --vg-voice-said-pad: 20px 0 24px;
+  --vg-voice-said-bleed: 1;
+  --vg-voice-said-border: 0 solid transparent;
+  --vg-voice-key-bg: #ffd400;
+  --vg-voice-key-fg: #0b2452;
+  --vg-voice-key-radius: 2px;
+  --vg-voice-key-in: k-rise;
+  --vg-voice-btn-radius: 6px;
+  --vg-voice-btn-flex: 1 1 0;
+  --vg-voice-controls-gap: 10px;
 }
 
 /* Dark: night flight, yellow runway paint */

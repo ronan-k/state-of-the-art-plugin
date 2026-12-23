@@ -91,3 +91,17 @@ test('toMs accepts ms, numeric strings and ISO dates', () => {
   assert.equal(toMs('2026-12-19T00:00:00Z'), Date.UTC(2026, 11, 19));
   assert.ok(Number.isNaN(toMs('')));
 });
+
+test('voice mode: every token it reads has a default, and no two brands compose it alike', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  const kit = read('../tokens/tokens.css');
+  for (const [, name] of read('../client/voice-mode.js').matchAll(/var\((--vg-voice-[a-z-]+)/g)) assert.ok(kit.includes(`  ${name}: `), name);
+  const ids = ['bonk', 'orvelle', 'segfault', 'fern', 'overprint', 'wobble', 'atlas', 'lapcount'];
+  const of = (css) => new Map([...css.matchAll(/^  (--vg-voice-[a-z-]+): ([^;]+);/gm)].map((m) => [m[1], m[2]]));
+  const brands = ids.map((id) => [id, of(read(`../themes/${id}.css`))]);
+  brands.forEach(([a, x], i) => brands.slice(i + 1).forEach(([b, y]) => {
+    const apart = ['mark-order', 'mark-flow', 'disc-w', 'disc-radius', 'said-align', 'said-bg', 'key-h', 'key-in', 'btn-flex'].filter((k) => x.get(`--vg-voice-${k}`) !== y.get(`--vg-voice-${k}`));
+    assert.ok(apart.length >= 3, `${a} and ${b} differ only by ${apart}`);
+  }));
+});

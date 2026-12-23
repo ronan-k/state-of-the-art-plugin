@@ -30,29 +30,53 @@ export class VgVoiceMode extends VgElement {
 
   static styles = [clientStyles, css`
     :host { min-height: 100%; display: flex; flex-direction: column; }
-    .wrap { flex: 1 0 auto; }
-    .wrap { min-height: 100%; display: flex; flex-direction: column; padding: var(--vg-s-3) var(--c-pad) var(--vg-s-8); gap: var(--vg-s-5); }
+    /* The brand composes this screen with the --vg-voice-* tokens (tokens/tokens.css): where the mark sits, how the words are set. */
+    .wrap {
+      flex: 1 0 auto; min-height: 100%; display: flex; flex-direction: column; overflow: clip;
+      padding: var(--vg-s-3) var(--c-pad) var(--vg-s-8); gap: var(--vg-s-5);
+    }
     .top { display: flex; align-items: center; justify-content: space-between; }
     .x { width: 44px; height: 44px; border-radius: 50%; }
     .x:focus-visible { border-radius: 50%; }
-    .mark { display: grid; justify-items: center; gap: var(--vg-s-4); padding-top: var(--vg-s-4); }
+    .mark {
+      order: var(--vg-voice-mark-order, 1); display: grid; grid-auto-flow: var(--vg-voice-mark-flow, row); align-items: center; justify-items: center;
+      justify-content: var(--vg-voice-mark-justify, center); gap: var(--vg-s-4) var(--vg-s-5); margin: var(--vg-voice-mark-margin, var(--vg-s-4) 0 0);
+    }
     .disc {
-      display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%;
-      background: var(--vg-surface); border: var(--vg-border); box-shadow: var(--vg-shadow-raised);
+      display: grid; place-items: center; width: var(--vg-voice-disc-w, 120px); height: var(--vg-voice-disc-h, 120px); max-width: 100%;
+      background: var(--vg-voice-disc-bg, var(--vg-surface)); border: var(--vg-voice-disc-border, var(--vg-border));
+      border-radius: var(--vg-voice-disc-radius, 50%); box-shadow: var(--vg-voice-disc-shadow, var(--vg-shadow-raised));
     }
-    .st { font-size: var(--vg-text-md); color: var(--vg-fg-2); font-weight: 600; }
+    .disc vg-presence { color: var(--vg-voice-mark-fg, var(--vg-ink)); scale: var(--vg-voice-mark-scale, 1); margin: -48px; }
+    .st { order: var(--vg-voice-state-order, 0); font-size: var(--vg-text-md); color: var(--vg-fg-2); font-weight: 600; }
     .said {
-      font-family: var(--vg-font-display); font-size: var(--vg-text-xl); line-height: 1.3; font-weight: 500;
-      color: var(--vg-fg); text-wrap: pretty; min-height: 4em; overflow-wrap: anywhere;
+      --k: 1; --out: calc(var(--vg-voice-said-bleed, 0) * var(--c-pad));
+      order: 2; margin: var(--vg-voice-said-margin, 0); padding: var(--vg-voice-said-pad, 0);
+      margin-inline: calc(-1 * var(--out)); padding-inline: calc(var(--out) + var(--vg-voice-said-pad-x, 0px));
+      background: var(--vg-voice-said-bg, transparent); border: var(--vg-voice-said-border, 0 solid transparent);
+      border-radius: var(--vg-voice-said-radius, 0); box-shadow: var(--vg-voice-said-shadow, none);
+      font-family: var(--vg-font-display); font-size: calc(var(--vg-voice-said-size, var(--vg-text-2xl)) * var(--k)); line-height: 1.3;
+      font-weight: var(--vg-voice-said-weight, 500); text-align: var(--vg-voice-said-align, start);
+      color: var(--vg-voice-said-fg, var(--vg-fg)); text-wrap: pretty; min-height: 4em; overflow-wrap: anywhere;
     }
+    .said.long { --k: 0.78; }
+    .said::before { content: var(--vg-voice-said-before, none); }
     .said .w { animation: w-in var(--vg-dur-2) var(--vg-ease-out) both; }
     @keyframes w-in { from { opacity: 0; } }
-    mark {
-      background: var(--vg-ink-soft); color: var(--vg-ink); border-radius: var(--vg-radius-sm);
-      padding: 0 0.12em; margin: 0 -0.06em; font-weight: 650; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    /* A key word is drawn on a layer of its own, so the same rule makes a highlight, a half-height marker or a rule under the word */
+    .said mark {
+      background: linear-gradient(var(--vg-voice-key-bg, var(--vg-ink-soft)) 0 0) 0 100% / 100% var(--vg-voice-key-h, 100%) no-repeat;
+      color: var(--vg-voice-key-fg, var(--vg-ink)); border-radius: var(--vg-voice-key-radius, var(--vg-radius-sm));
+      padding: 0 0.12em; margin: 0 -0.06em; font-weight: var(--vg-voice-key-weight, 650); font-style: var(--vg-voice-key-style, normal);
+      position: relative; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+      animation: var(--vg-voice-key-in, k-wipe) var(--vg-dur-3) var(--vg-voice-key-ease, var(--vg-ease-out)) both;
     }
-    .q { color: var(--vg-fg-3); }
-    .found { display: grid; gap: var(--vg-s-3); margin-top: auto; }
+    @keyframes k-wipe { from { background-size: 0 var(--vg-voice-key-h, 100%); } }
+    @keyframes k-rise { from { background-size: 100% 0; } }
+    @keyframes k-jump { from { top: 0.5em; opacity: 0; } 30% { opacity: 1; } }
+    @keyframes k-blink { 0%, 50% { background-size: 0 0; color: inherit; } 25%, 75% { background-size: 100% var(--vg-voice-key-h, 100%); } }
+    .q { opacity: 0.7; }
+    .found { order: 3; display: grid; gap: var(--vg-s-3); margin-top: auto; }
     .acts { display: grid; gap: var(--vg-s-3); }
     .act {
       display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: var(--vg-s-4);
@@ -63,13 +87,17 @@ export class VgVoiceMode extends VgElement {
     .act b { display: block; font-size: var(--vg-text-md); font-weight: 650; line-height: var(--vg-leading-tight); }
     .act small { font-size: var(--vg-text-xs); color: var(--vg-fg-2); }
     .act.yes small { color: var(--vg-costly); font-weight: 600; }
-    .controls { display: flex; justify-content: center; gap: var(--vg-s-7); }
+    /* Hanging up stays in reach however much was said */
+    .controls {
+      position: sticky; bottom: 0; margin: 0 calc(-1 * var(--c-pad)) calc(-1 * var(--vg-s-8)); padding: var(--vg-s-4) var(--c-pad) var(--vg-s-8);
+      background: var(--vg-bg); order: 4; display: flex; justify-content: var(--vg-voice-controls-justify, center); gap: var(--vg-voice-controls-gap, var(--vg-s-7));
+    }
     .r {
-      display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; padding: 0; cursor: pointer;
+      display: grid; place-items: center; flex: var(--vg-voice-btn-flex, none); width: 60px; height: 60px; border-radius: var(--vg-voice-btn-radius, 50%); padding: 0; cursor: pointer;
       border: var(--vg-border-w) solid var(--vg-line-strong); background: var(--vg-surface); color: var(--vg-fg);
       box-shadow: var(--vg-btn-shadow, none);
     }
-    .r:focus-visible { border-radius: 50%; }
+    .r:focus-visible { border-radius: var(--vg-voice-btn-radius, 50%); }
     .r[aria-pressed="true"] { background: var(--vg-fg); color: var(--vg-bg); }
     .r.end { background: var(--vg-fail); border-color: var(--vg-fail); color: var(--vg-surface); }
   `];
@@ -122,7 +150,7 @@ export class VgVoiceMode extends VgElement {
           <span class="disc"><vg-presence size="96" state="${this.state}" level="0.55" label="${STATE_TEXT[this.state] || this.state}"></vg-presence></span>
           <span class="st" aria-hidden="true">${STATE_TEXT[this.state] || ''}</span>
         </div>
-        <p class="said" aria-live="off">
+        <p class="${words.length > 24 ? 'said long' : 'said'}" aria-live="off">
           ${shown ? html`<span class="q">“</span>` : ''}${parts.map((p, i) => {
             const text = p.words.map((w) => w.word).join(' ');
             const sep = i ? ' ' : '';

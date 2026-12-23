@@ -117,6 +117,48 @@
   --vg-btn-before: none;
   --vg-btn-after: none;
   --vg-title-before: none;
+  /* Voice mode (client/voice-mode.js): how the screen is composed. mark-order 1 puts the mark over the words, 3 under them;
+     mark-flow column puts its state beside it. key-h is the height of what is drawn behind a key word: 100% a highlight, 2px a rule.
+     said-bleed 1 carries the words to both edges of the screen.
+     key-in is k-wipe, k-rise, k-jump or k-blink */
+  --vg-voice-mark-order: 1;
+  --vg-voice-mark-flow: row;
+  --vg-voice-mark-justify: center;
+  --vg-voice-mark-margin: var(--vg-s-4) 0 0;
+  --vg-voice-mark-fg: var(--vg-ink);
+  --vg-voice-mark-scale: 1;
+  --vg-voice-state-order: 0;
+  --vg-voice-disc-w: 120px;
+  --vg-voice-disc-h: 120px;
+  --vg-voice-disc-bg: var(--vg-surface);
+  --vg-voice-disc-border: var(--vg-border);
+  --vg-voice-disc-radius: 50%;
+  --vg-voice-disc-shadow: var(--vg-shadow-raised);
+  --vg-voice-said-size: var(--vg-text-2xl);
+  --vg-voice-said-weight: 500;
+  --vg-voice-said-align: start;
+  --vg-voice-said-fg: var(--vg-fg);
+  --vg-voice-said-bg: transparent;
+  --vg-voice-said-border: 0 solid transparent;
+  --vg-voice-said-radius: 0;
+  --vg-voice-said-shadow: none;
+  --vg-voice-said-pad: 0;
+  --vg-voice-said-pad-x: 0px;
+  --vg-voice-said-margin: 0;
+  --vg-voice-said-bleed: 0;
+  --vg-voice-said-before: none;
+  --vg-voice-key-bg: var(--vg-ink-soft);
+  --vg-voice-key-fg: var(--vg-ink);
+  --vg-voice-key-h: 100%;
+  --vg-voice-key-radius: var(--vg-radius-sm);
+  --vg-voice-key-weight: 650;
+  --vg-voice-key-style: normal;
+  --vg-voice-key-in: k-wipe;
+  --vg-voice-key-ease: var(--vg-ease-out);
+  --vg-voice-controls-justify: center;
+  --vg-voice-controls-gap: var(--vg-s-7);
+  --vg-voice-btn-flex: none;
+  --vg-voice-btn-radius: 50%;
 
   /* Unset by default (headings inherit): --vg-heading-tracking, --vg-heading-transform, --vg-heading-shadow */
 

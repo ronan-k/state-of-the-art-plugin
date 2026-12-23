@@ -128,6 +128,26 @@
   --vg-foot-rule: 1px dashed var(--vg-line-strong);
   --vg-btn-before: "[" / "";
   --vg-btn-after: "]" / "";
+
+  /* Voice mode: a prompt: the mark is one more line of output, the words follow a > */
+  --vg-voice-mark-flow: column;
+  --vg-voice-mark-justify: start;
+  --vg-voice-mark-margin: 0;
+  --vg-voice-mark-scale: 0.42;
+  --vg-voice-disc-w: 44px;
+  --vg-voice-disc-h: 44px;
+  --vg-voice-disc-bg: transparent;
+  --vg-voice-disc-radius: 0px;
+  --vg-voice-disc-shadow: none;
+  --vg-voice-said-size: 24px;
+  --vg-voice-said-before: "> " / "";
+  --vg-voice-key-bg: var(--vg-ink);
+  --vg-voice-key-fg: var(--vg-on-ink);
+  --vg-voice-key-in: k-blink;
+  --vg-voice-key-ease: steps(1);
+  --vg-voice-controls-gap: 6px;
+  --vg-voice-btn-radius: 0px;
+  --vg-voice-btn-flex: 1 1 0;
 }
 
 /* Dark: phosphor on glass */

@@ -87,6 +87,26 @@
   --vg-foot-bg: var(--vg-surface-2);
   --vg-foot-rule: 1px solid var(--vg-line-strong);
 
+  /* Voice mode: a recording: the voice is a track across the screen, words are pinned to it */
+  --vg-voice-mark-flow: row;
+  --vg-voice-mark-justify: stretch;
+  --vg-voice-mark-margin: 0;
+  --vg-voice-mark-scale: 0.8;
+  --vg-voice-disc-w: 100%;
+  --vg-voice-disc-h: 92px;
+  --vg-voice-disc-bg: repeating-linear-gradient(90deg, var(--vg-line-strong) 0 1px, transparent 1px 12px) 0 100% / 100% 6px no-repeat, repeating-linear-gradient(90deg, var(--vg-line) 0 1px, transparent 1px 60px), var(--vg-surface);
+  --vg-voice-disc-border: 1px solid var(--vg-line-strong);
+  --vg-voice-disc-radius: 6px;
+  --vg-voice-disc-shadow: none;
+  --vg-voice-said-size: 25px;
+  --vg-voice-said-weight: 600;
+  --vg-voice-key-bg: var(--vg-read-soft);
+  --vg-voice-key-fg: var(--vg-read);
+  --vg-voice-key-radius: 0px;
+  --vg-voice-key-ease: linear;
+  --vg-voice-btn-radius: 6px;
+  --vg-voice-controls-gap: 8px;
+
   /* Motion: one speed, no ease, a hard stop */
   --vg-dur-1: 80ms;
   --vg-dur-2: 210ms;

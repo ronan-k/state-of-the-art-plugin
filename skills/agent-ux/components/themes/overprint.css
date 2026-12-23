@@ -127,6 +127,26 @@
   --vg-kv-pad: 2px;
   --vg-kv-rule: 1px dashed var(--vg-line-strong);
   --vg-foot-rule: 3px dotted var(--vg-fg);
+
+  /* Voice mode: a solid plate that runs off the sheet, a marker under the words */
+  --vg-voice-mark-flow: column;
+  --vg-voice-mark-justify: space-between;
+  --vg-voice-mark-margin: -4px -64px -6px 0;
+  --vg-voice-mark-fg: var(--vg-on-ink);
+  --vg-voice-mark-scale: 1;
+  --vg-voice-state-order: -1;
+  --vg-voice-disc-w: 196px;
+  --vg-voice-disc-h: 196px;
+  --vg-voice-disc-bg: var(--vg-ink);
+  --vg-voice-disc-border: 0 solid transparent;
+  --vg-voice-disc-shadow: -9px 6px 0 color-mix(in srgb, var(--vg-ink-2, var(--vg-ink)) 38%, transparent);
+  --vg-voice-said-size: 28px;
+  --vg-voice-key-bg: color-mix(in srgb, var(--vg-ink) 30%, transparent);
+  --vg-voice-key-h: 42%;
+  --vg-voice-key-fg: var(--vg-fg);
+  --vg-voice-key-radius: 0px;
+  --vg-voice-key-weight: 700;
+  --vg-voice-controls-justify: space-between;
 }
 
 /* Dark: the night edition, printed on navy stock */
