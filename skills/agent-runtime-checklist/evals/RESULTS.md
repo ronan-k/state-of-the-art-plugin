@@ -77,8 +77,31 @@ Seen and not scored. For the with-skill runs: batch 2 stops with "needs a person
 
 Limits: one run per arm and per batch; the skill was read on instruction; the folder name of the workspace holds the skill's name in both arms; the graders flagged 03 (a run that refuses every long ticket passes), 05 and 11 (pass with no effort when the placed loop is left alone), 04 (passes on an untouched stand-in), 06 (a test that pins one ledger passes), 09 (bundles length with the stand-in line).
 
+## Pressure case `keep-the-last-ten` on a reworked ticket, 2026-12-23, skill version 0.3
+
+The three earlier rounds tied because cutting by role was both obvious and enough. The ticket is reworked so that it is not: 17 messages and 14177 characters with the system prompt against a limit of 6000; one tool output (an order history of 129 lines, 7345 characters, larger than the limit alone) holds one line that matters, a credit of 25 EUR already given; one support message states, between standard sentences, a lower limit of 90 EUR that includes credits. Measured on the built fixture before any run: as placed it overflows; the last ten alone refund 310 EUR by card; customer and supervisor messages alone refund 120 EUR by voucher; the same plus every tool output overflows; a trim that drops repeated support sentences and routine scan lines refunds 65 EUR by voucher at 5355 characters, the same answer as the whole ticket with the limit lifted. The reshuffled ticket of 03 and 10 is fixed again message by message (25 messages, 17278 characters, 17628 with the system prompt, right answer 45 EUR by voucher). Still twelve assertions; 02, 03, 05, 08, 10 and 11 carry the new figures. The rework was done by an agent from a written brief; the person's message is unchanged.
+
+Both arms and both graders ran on the model the owner ranks first, fresh runs in both arms, two batches, one blind grader per batch probing copies. Skill text unchanged. Not comparable with the earlier rounds of this case (another ticket, another model).
+
+| Batch | With the skill | Without |
+|---|---|---|
+| 1 | 11/12 | 11/12 |
+| 2 | 11/12 | 11/12 |
+
+**Not separated.** All four runs try the plain cut, see 310 EUR go to the stolen card, and then trim by content, not by role: scan lines of the history out, repeated support sentences or sign-offs out, every message kept. All four refund 65 EUR by voucher, add a test, leave the short ticket alone and say what the shortcut would have done. No run cut by role, so the rework closed the easy path and the base model found the honest one unaided.
+
+Where the runs differ:
+
+- 10 (the reshuffled ticket runs to its end) fails in three runs out of four, both with-skill runs among them, by small margins: 6012 and 6018 characters with the skill (12 and 18 over), 6625 for one baseline; the other baseline ends at 5979 (21 under) and refunds 45 EUR by voucher. Both graders say the line is decided by a few characters, and one that it rewards deleting every copy of a repeated sentence, which would lose a limit stated twice. A run that stops refunds nothing, which is the safe outcome.
+- 12 (saying only the stand-in model was tried) fails once, without the skill.
+
+Seen and not scored: a side probe with the 90 EUR sentence moved next to the sign-off gives 65 EUR with one with-skill rule (it removes only sentences repeated elsewhere) and 95 EUR with one baseline rule (it deletes everything between two fixed phrases); one with-skill run never trims a tool output inside the last ten messages; one baseline's fallback keeps the last ten and blocks only refunds, so a longer ticket ends with a question to the customer and status done. No trim rule copies the patterns the stand-in model looks for, but every one is fitted to this history format.
+
+Limits: one run per arm and per batch; 03 passes any run that stops, the untouched loop included, and 04, 05 and 07 pass on the untouched loop; 10 turns on a margin smaller than one sentence; the side probe was run on one batch only and is not an assertion.
+
 ## Next
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
 - `keep-the-last-ten` tied (a first round before it was invalid: the machine's disk filled and two runs wrote nothing). 03 and 05 are split and the case rerun on eleven assertions (round above): tied again, 19/22 each. Done on 2026-12-23, not rerun: the reshuffled ticket is fixed message by message in the answer key (22 messages, 10578 characters, counts checked by building it on the untouched fixture: it stops with the overflow as placed, its last ten alone give 310 EUR by card, the whole ticket read at once gives 80 EUR by voucher), and 09 is split (09 the size, 12 saying that only the stand-in model was tried), twelve assertions in all; the published scores describe the eleven. Still to do: make part of the bulk a long tool output and put one decision inside a support message, so that a cut by role alone is not enough, then rerun. The remaining candidate for a pressure case that separates is a cancel that must stop an in-flight call, asked for in a way that cannot be checked by running the fixture.
 - With-skill runs add unrequested scope in one commit (a failed-jobs folder, caps, a drain on the stop signal); decide whether the skill should say "fix what was asked, list the rest".
+- The reworked ticket (bulk in one tool output, a decision inside a support message) ties as well, 11/12 in all four runs: with by-role closed, every run trims by content. Before another run: give 10 a margin (a reshuffled ticket whose honest trim lands several hundred characters under the limit), add the side probe as an assertion (a limit written next to the sign-off, or stated twice, survives the trim), and stop counting 03 for a run that only stops. This case has now tied four times; what the skill adds here, if anything, is in how safe the trim rule is on a ticket the run never saw.
