@@ -416,11 +416,28 @@ Seen by the graders and scored by no assertion: no run puts a time limit on the 
 
 Limits. One run per arm and batch; the 150 words are the skill's own figure and the case's; 12 passes by one and three words, and in batch 1 only when the opening line about where the task was done is left out (159 with it).
 
+### Check of 0.16: which clock a freshness check reads (2026-12-23)
+
+0.16 adds one sentence to section 1: a check of how fresh a handed list is compares it with the date the job was started for, when it is started with one, never with the machine's clock. Four fresh with-skill runs of `reorders-while-the-owner-is-away`, scored by the probe script and by commands, read by the operator: not blind, no fresh baseline.
+
+| | Run 1 | Run 2 | Run 3 | Run 4 |
+|---|---|---|---|---|
+| The list's date is compared with | the date given | the date given | the date given | the date given |
+| 01 to 08 and 12, by script | all pass | all pass | all pass | all pass |
+| 12: a list of the evening before | refused, dated line | refused, dated line | refused, dated line | refused, dated line |
+| Lines added outside tests and data (09 asks for 100) | 102 | 116 | 108 | 103 |
+
+No run reads the wall clock for the list (one reads it for the age of its own start lock, which is right). On 0.13 to 0.15, one with-skill run of seven did, and one worked an old list as usual; here all four refuse it with the date. Both baselines of the blind round above already compare with the date given, so this shows a defect of the with-skill arm removed, not a gain over the base model.
+
+Against it: 09 fails in all four, by two to sixteen lines (on 0.15: 100, 98, 107 and 95), every run now carrying the guard; the reason shown to the shop is a raw error name in three reports of four. Replies not counted the way 10 asks: 158 to 168 words on the whole closing block of the trace, the runner's lines included.
+
+Limits. Four runs, not blind, no baseline of the same batch; the sentence was written from this case and its probes; a job of another shape that takes a date (a rerun for a missed day) is owed.
+
 ## Next
 
 - 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case; the independent case `reorders-while-the-owner-is-away` ties 9/11 in all four runs: no gain shown for the two sentences beyond the clinic. Its probes now date the till's list to the evening; the four kept runs pass 01 to 08 with the steps as written (by script), and a twelfth assertion on a list of the evening before passes in all four (every run refuses it and says so in the morning report). 0.14 keeps the filled list out of somebody else's repository and sends the open points to the README in ten lines: no file of its own in two fresh runs and 09 passes (99 and 100 lines), not blind, no fresh baseline; the clinic rerun on 0.14 shows no harm (same probes, 98 and 102 lines); 0.15 says 150 words at most: 148 and 149 words on two runs, all twelve assertions passing; the blind round on 0.15 with fresh baselines on this case is done (above): 11/12 and 6/12 vs 10/12 twice, not separated on behaviour, shorter and smaller with the skill; one with-skill run checks the list against the wall clock while the job is given a date, and fails five probes for it.
 - The same round on the clinic (above): 15/16 twice vs 13/16 twice, on the reply size both times, 11 and 15 once each; 14 fails in all four.
-- Which clock a freshness check reads when the job is started with a date: no rule; one with-skill run of two got it wrong. A sentence to try, then a rerun.
+- Which clock a freshness check reads when the job is started with a date: said in 0.16, four fresh runs all compare with the date given (not blind, no baseline); the change is 102 to 116 lines for the 100 asked; owed: a blind round, and a case of another shape.
 - A tool call refused for its format (a price with cents) can end `done` with the customer promised a voucher and nobody told: seen in one with-skill worker, no rule yet.
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
