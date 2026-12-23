@@ -3,7 +3,7 @@ name: interactive-lesson
 description: Use when an agent must turn a subject (electronics, networking, algorithms, a trade skill, how a machine works) into an interactive lesson app where the learner changes inputs and watches a model respond, with narration that follows the state, live equations and deliberate failure cases. Covers the lesson data format (inputs, actions, a solver, a state-driven explanation, live maths, a schematic), checking the solver against known values, a course structure, and translation that survives changing text. Use it for "teach X by letting people play with it", a learning app, or a simulator with lessons. Not for explaining a project's own architecture as a story people click through (story-explainer), the look of the scene (anti-slop-ui, spatial-3d) or its animation timing (ui-motion).
 ---
 
-Version 0.9 · Updated 2026-12-23 · Status: active · Next review: 2027-01-09
+Version 0.10 · Updated 2026-12-23 · Status: active · Next review: 2027-01-09
 
 # Interactive lesson: a model, not a script
 
@@ -31,7 +31,7 @@ Keep the solver pure (inputs in, numbers out) and separate from drawing. That on
 2. Write the solver and its test cases before any scene: known inputs with answers you can verify by hand or from a reference table (a given power and voltage give a stated current).
 3. Add the explanation function. Enumerate states: normal, each plausible mistake, each fault. **Every state the solver can reach needs a sentence**; a state with no text is a hole in the lesson.
 4. Build the scene as a pure view of the solver's output. Nothing is animated that the model does not drive.
-5. Add live maths last, reading the same numbers, so text, picture and equation can never disagree.
+5. Add live maths last, reading the same numbers, so text, picture and equation can never disagree. A line of maths is true as it is written: when figures are rounded for the screen, the two sides still agree to the last digit shown (never `20 × 0.5 = 2.9 × 3.5`). Round the inputs first and compute the line from them, or keep the decimals that make it balance, and check it over the whole range of the controls.
 
 **Ask before you show.** The first thing the learner does is commit to an answer that can be wrong (a choice, a setting, a guess of the number), on the case people get wrong, with neither the answer nor the rule on the screen yet; one known case beside it is enough to guess from. Then the model runs and shows the result next to the guess, with the reason. A slider that shows the result and the rule while it moves takes the surprise away: open it after that first guess, with something to find. When an input changes, what was said about the previous try goes. A question on screen has its right answer among the choices in every state the learner can put the model in.
 
