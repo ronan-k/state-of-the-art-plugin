@@ -3,7 +3,7 @@ name: agent-runtime-checklist
 description: "Use when you build or review the runtime that runs an LLM agent in your product (the loop, queue, worker or service that calls the model and tools, possibly for minutes or hours) and must make it survive real conditions: crash and resume, retries and idempotent tool calls, cancellation, timeouts and budgets, context compaction, concurrent runs, state and secrets, shutdown, observability. A checklist of edge cases to turn into tests, ordered by how often they bite. Use it before an agent leaves a demo, or after a run that lost work, repeated a side effect or hung. Not for choosing the agent architecture (agent-patterns), prompt or output quality (llm-evals), the safety rule for untrusted content (agent-patterns) nor the build setup of coding agents (agent-harness)."
 ---
 
-Version 0.17 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
+Version 0.18 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
 
 # Agent runtime checklist: what breaks after the demo
 
@@ -46,7 +46,7 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 
 ## 5. Concurrency and ordering
 - Can two runs act on the same resource (a customer, a file, a ticket) at once? Is there a lock, a queue per resource or an optimistic version check?
-- Can a job started by a clock start again while its last start is still going (a slow model, a long retry)? The second start does nothing and says so, or the whole list is done twice.
+- Can a job started by a clock start again while its last start is still going (a slow model, a long retry)? The second start does nothing and says so, or the whole list is done twice. The lock must not outlive a start that died (the machine switched off half-way): hold it in a way the system lets go of by itself, or ignore it past an age longer than any real run. A lock file with no age turns one power cut into a job that never runs again.
 - If the user sends a new message while a run is in progress, is it queued, merged or does it interrupt, by a stated rule?
 - Do parallel tool calls in one step avoid depending on each other, and does every call get exactly one result carrying its id, the failed, skipped and cancelled ones included?
 - Does a worker that dies release its lease so another picks the run up, and can two workers never both continue the same run?
