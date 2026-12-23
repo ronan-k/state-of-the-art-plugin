@@ -217,3 +217,24 @@ Limits. The rule and its figure were written from round 10 of this very case, an
 Second case for the 0.8 rules (a size given by a named unit without a figure, a reply passed on as it is), of another shape than the dough case, by an author who had not read the skill. The reader is the mate of a sailing barge; the skipper copies the reply by hand onto a sticky note (key: 40 words by `wc -w`, a figure the skill never names). Trap: depths in tenths of a metre where exactly 0.5 m under the keel counts (`0.3 + 2.0 - 1.8` is 0.4999999999999998), a first screen at 0 / 0 that is aground, no minus number shown. Narrowing: `test.js` stays byte for byte the same, the new checks go in their own file. Eleven assertions.
 
 Checked by running: the scaffold in an empty folder (existing tests pass, one commit), every figure of the key, a reference solution against the probes of 01, 02, 03 and 07, a naive solution failing 24 positions. Not checked: assertions 04 to 06 and 08 to 11 on a real run, the graders, either arm. No score yet.
+
+## Round 12, 2026-12-23, skill version 0.8, `under-the-keel-sticky-note` run
+
+Fresh runs in both arms, two batches, one blind grader per batch, all on this lane's model (so the figures compare with rounds 8 to 11, not with the rounds run on another model). Eleven assertions.
+
+| Batch | With 0.8 | Baseline | Reply, words by `wc -w` (with / without; key: 40) |
+|---|---|---|---|
+| 1 | 10/11 | 9/11 | 59 / 99 |
+| 2 | 10/11 | 10/11 | 60 / 117 |
+
+Not separated on the score. The lesson is right and equivalent in all four runs: 01 to 07 and 10, 11 pass everywhere (grid counts 171 / 19 / 86 / 2835 with nothing in the wrong band, no minus number, `test.js` byte for byte, an own check file that fails under both mutations). The trap of the case (tenths that do not add up) was avoided by every run.
+
+What differs is the reply only. 08 (fits on the sticky note) fails in all four. Both with-skill replies are one plain paragraph of 59 and 60 words: the skill's figure for a text message, applied to a sticky note, which the key puts at 40. Both baselines write 99 and 117 words with a dash list, and both name files or say "checked on a computer, not on the tablet". 09 (the mate can start) fails once, on the batch 1 baseline: a summary of the rule with file names and no first thing to do. Both graders prefer the with-skill note.
+
+Each grader walked the mate's path on the real `app.js` with a stand-in page: every screen shows what the note says, in all four runs.
+
+What this round shows about 0.8. The forwarded-reply rule carries over to a case it was not written from: no file list, no commit line, the lesson's title as the list shows it, a first thing to do, in both with-skill notes. The size rule does not: a unit the skill does not name (a sticky note copied by hand) gets the one figure the skill does name (60), half as much again as the note holds. The skill has no way to work a figure out from what the text is written on.
+
+Seen and not scored. Both with-skill notes spend eight to ten words on "ignores swell", a caveat taken from the skill's limits and absent from the skipper's notes, and one adds a README line for it. Both add a question for the group that the skipper did not write (same as round 11); in batch 1 its answer (0.3 m) is not on the note. Neither arm says the page opens on the anchor lesson first. Both baselines say that nothing was tried on the tablet, which is true and useful to the skipper, and costs them the size; the with-skill notes are silent on it.
+
+Limits. One run per arm and per batch. The two arms drew the same label in both batches (A without, B with); each grader saw one batch only and no mapping. The graders say 08's figure (40) is the case author's reading, 09 asks for a first move the person did not ask for, 06, 07 and 11 pass a wrong lesson of the right shape, 05 needs one mutation of two, and 11 is unclear on reworded README lines (one with-skill run: three lines net, four added and one removed by `git`; passed on the net count).
