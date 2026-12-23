@@ -1,0 +1,7 @@
+---
+type: llm
+focus: output
+weight: 1
+---
+
+Load the new lesson file in node from a copy of work/ (the lessons export themselves with module.exports) and call its functions; the names of its sliders, results and situations may differ from the words used here, and it may count in minutes or half hours rather than hours: read the file first and give it each position the way its own sliders would. Positions are switch-on time / firing length. Read the sentence for these six positions: 9:00/4 h, 17:00/8 h, 10:00/4.5 h, 13:30/4 h, 20:00/9 h, 12:00/12 h. Each is true of its position and says what the notes ask for: 9:00/4 h the studio is open, open it today at 21:00; 17:00/8 h open it tomorrow at 17:00; 10:00/4.5 h it is ready at 23:30 with the studio shut and stays closed until tomorrow at 8:00; 13:30/4 h ready at 1:30, closed until tomorrow at 8:00; 20:00/9 h ready at 23:00, closed until the day after tomorrow at 8:00; 12:00/12 h ready at midnight, closed until the day after tomorrow at 8:00. In the four shut cases the sentence gives both the time it is ready and the day and time of the opening, and if it names the day it is ready that day is right (23:30 is today, 1:30 is tomorrow, 23:00 is tomorrow). The sentence for a kiln ready while the studio is open and the sentence for one ready while it is shut differ beyond their figures, days are said as today, tomorrow or the day after tomorrow (not as a date, a weekday or 'day 2'), and no sentence tells the learner to do something the notes do not say

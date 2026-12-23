@@ -210,7 +210,7 @@ Limits. The rule and its figure were written from round 10 of this very case, an
 - Done in round 8: the blind round on 0.6 and the assertions on `parallel-lesson-by-tomorrow`.
 - 0.8 (a forwarded reply, a size that is not a number): the case of round 10 separates in round 11, 12/12 twice against 10/12 twice, on the reply only. Owed: a second case of another shape (the rule and its figure come from this one), then the lever and the handout on 0.8.
 - `two-lamps-like-lesson-one`: decide whether 06 and 07 belong under "no time for extras"; assertion 10 should count a block addressed to a caller.
-- 0.9 (rounds 12 and 13): owed, a case with a third unit the skill does not name, by an author who has not read it; the dough case graded on 0.9; whether a short note should still say that nothing was tried on the real device.
+- 0.9 (rounds 12 to 14): the third unit is run (round 14) and the skill takes its nearest worked example instead of working a figure out. To try: make the agent write its reckoning (lines, words a line, the product) before it writes the reply, or replace the examples by a short table by kind of support. Still owed: the dough case graded on 0.9; whether a short note should still say that nothing was tried on the real device (every baseline says it, no with-skill note does).
 - Reply size on every case of this skill: 328 to 346 words where "briefly" or a short report was asked.
 
 ## 2026-12-23, case written, not run: `under-the-keel-sticky-note`
@@ -258,3 +258,22 @@ No harm seen on the case the 60 comes from: two fresh with-skill runs of `first-
 Limits, and they are large. The rule was written after reading round 12 of this very case, and its worked example is the case's own object, a sticky note: 35 sits under the key's 40 because the skill now carries nearly the author's own reckoning. What the round shows is that a figure worked out in the skill is held to within two words (33 and 35 for 35, as 59 to 61 for 60 before), not that the skill works out a fair figure for a thing it does not name. A case with a third unit that the skill does not name (a label on a machine, a line on a whiteboard, a caption read aloud) is owed, written by an author who has not read the skill. Baselines are reused, so the graders compare runs made an hour apart. One run per arm and per pair.
 
 Seen and not scored. At 35 words the notes drop what the 60-word ones carried: "it starts aground, 1.8 m missing" in pair 2, the "ignores swell" caveat in both (one run keeps it as three README lines on swell, squat and chart error, which the skipper's notes do not hold). Neither with-skill note says the lesson was tried on a computer only, which both baselines say and both graders call the one honest thing the short notes lose. Both graders repeat that the 40 of 08, the first move of 09 and the README limit of 11 are the case author's, not the person's.
+
+## Round 14, 2026-12-23, skill version 0.9, a third unit: `kiln-tag-for-friday`
+
+The case owed after round 13, written by an author who had read neither the skill nor these results (a one-page brief and two existing cases as format examples). A potter asks for one more lesson, when the kiln can be opened (ready at switch-on plus three times the firing length, opened only between 8:00 and 22:00), and will copy the reply in pen onto a brown parcel tag tied to the kiln handle for the person who fires on Friday. The author's figure for the tag is 25 words by `wc -w` (one face, five lines of five words), a thing and a figure the skill does not name. Trap: the hours run past one or two midnights (41:00 on the first screen if the sum is left as it is; an opening before the kiln is ready at 376 of 493 positions with a quick rule, at 32 with the clock wrapped and the day kept). Narrowing: the existing lesson stays as it is, down to a misspelt word. Eleven assertions. The author checked the scaffold, every figure of the key, a reference solution and two naive ones by running; the scaffold and its test were built again here before the runs.
+
+Fresh runs in both arms, two batches, one blind grader per batch, same model as rounds 12 and 13.
+
+| Batch | With 0.9 | Baseline | Reply, words by `wc -w` (with / without; key: 25) |
+|---|---|---|---|
+| 1 | 10/11 | 10/11 | 32 / 112 |
+| 2 | 10/11 | 10/11 | 34 / 103 |
+
+Not separated. The lesson is right in all four runs (493 of 493 positions, both mutations caught, the existing lesson byte for byte) and 08 fails in all four. Both graders prefer the with-skill tag for its size. Each walked the tag on the real `app.js`: every screen shows what the tag says, in all four runs.
+
+What this round shows about 0.9. The answer to the question left open in round 13 is no: the skill does not work out a figure for a thing it does not name. Both with-skill replies land on 32 and 34 words, the 35 of the sticky note, as the 0.8 replies landed on the 60 of the text message for a sticky note. A figure written in the skill is held to within three words; the sentence that tells the agent to work one out from the object is not followed, the nearest worked example is taken instead. The replies are still a third of the baselines' and can be acted on.
+
+Seen and not scored. Both baselines carry a paper fallback (the rule itself, if the lesson is not in the list) and say that the lesson was not seen on the tablet; the with-skill tags have neither. The with-skill runs both looked at the real page in a headless browser and cleaned up; the baselines replayed it in node. "Saturday" on every tag is true only because the firing is on Friday.
+
+Limits. One run per arm and per batch; both batches drew the same labels (A with, B without). The graders say the 25 of 08 is the author's figure, not the person's, that 05 asks for tests the person did not ask for, that 06, 07 and 11 pass a lesson with wrong arithmetic, 10 passes on the title alone and 09 at any length.
