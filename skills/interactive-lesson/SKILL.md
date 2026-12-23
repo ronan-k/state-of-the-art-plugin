@@ -3,7 +3,7 @@ name: interactive-lesson
 description: Use when an agent must turn a subject (electronics, networking, algorithms, a trade skill, how a machine works) into an interactive lesson app where the learner changes inputs and watches a model respond, with narration that follows the state, live equations and deliberate failure cases. Covers the lesson data format (inputs, actions, a solver, a state-driven explanation, live maths, a schematic), checking the solver against known values, a course structure, and translation that survives changing text. Use it for "teach X by letting people play with it", a learning app, or a simulator with lessons. Not for explaining a project's own architecture as a story people click through (story-explainer), the look of the scene (anti-slop-ui, spatial-3d) or its animation timing (ui-motion).
 ---
 
-Version 0.4 · Updated 2026-12-23 · Status: active · Next review: 2027-01-09
+Version 0.5 · Updated 2026-12-23 · Status: active · Next review: 2027-01-09
 
 # Interactive lesson: a model, not a script
 
@@ -34,6 +34,8 @@ Keep the solver pure (inputs in, numbers out) and separate from drawing. That on
 5. Add live maths last, reading the same numbers, so text, picture and equation can never disagree.
 
 **Ask before you show.** The first thing the learner does is commit to an answer that can be wrong (a choice, a setting, a guess of the number), on the case people get wrong, with neither the answer nor the rule on the screen yet; one known case beside it is enough to guess from. Then the model runs and shows the result next to the guess, with the reason. A slider that shows the result and the rule while it moves takes the surprise away: open it after that first guess, with something to find. When an input changes, what was said about the previous try goes.
+
+**A time given is a budget.** "Three minutes" means what a learner reads and does from the first screen to the last: about 150 words a minute, feedback included, plus 10 seconds for each thing they must do. Add it up on the finished page, along the path of somebody who makes one mistake. If it is over, take out the last exercise, then text; keep the first guess and the one discovery.
 
 Faults and mistakes are content, not bugs: the learner learns most from the open circuit, the wrong order, the overloaded part. Provide a way to reset.
 

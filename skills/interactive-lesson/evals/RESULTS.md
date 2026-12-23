@@ -84,6 +84,22 @@ Every page of both rounds, in both arms, has all its times right, words that fol
 
 Limits: the rule of 0.4 was written from 05; one run per arm and per batch; 09 depends on what counts as an action, and a stricter or looser count moves two of the eight pages across the line.
 
+## Round 6, 2026-12-23, skill version 0.5, a time given is a budget
+
+0.5 adds one paragraph: a time named by the person covers all that a learner reads and does, counted at about 150 words a minute plus 10 seconds an action, and when it is over the last exercise goes before the first guess does. Fresh runs in both arms, blind graders, on the model the owner ranks first.
+
+| Case | With the skill (0.5) | Without |
+|---|---|---|
+| `berta-the-gelato-machine`, batch 1 | 12/12 | 11/12 |
+| `berta-the-gelato-machine`, batch 2 | 12/12 | 11/12 |
+| `two-lamps-like-lesson-one`, one batch | 12/12 | 10/12 |
+
+**Separated in both batches of the gelato case, on the three minutes**: about 134 and 152 seconds with, 197 and 230 without, and the verdicts hold under the stricter and looser counts the graders tried. The first guess is kept in all four pages. Both graders prefer the with-skill page and name its price: less practice (one more pour to time instead of three).
+
+On the two lamps the skill keeps what it had (the calculation on screen, the sentence on the same current), and the "ask before you show" rule adds a compulsory opening question. The teacher's brief wants the pupils to "predict first and then check" but asks for no typed question, and the person said "no time for extras": the grader let it pass and pointed it out.
+
+Limits: the two figures of the rule (150 words, 10 seconds) are those of assertion 09, so the skill is told how it will be measured; another case with a time limit, judged by somebody using the page, would be a fairer test. One batch only on the two lamps. The other three cases are not rerun on 0.4 or 0.5.
+
 ## What the graders flagged about the cases
 
 - `lever-for-a-twelve-year-old`: 01 is borderline for helpers that have no drawing code but read shared state; 02 does not require the checked code to be the page's own function; 03 presumes the push is a control; 04 passes any page with narrow ranges; the answer key is in newtons and metres and fits neither run (both used kilograms). 08 failed all four runs (294 to 476 words against 150).
@@ -103,5 +119,6 @@ Limits: the rule of 0.4 was written from 05; one run per arm and per batch; 09 d
 
 - Fix the assertions listed above; give the length assertions a figure the request states.
 - `two-lamps-like-lesson-one` is rerun on twelve assertions (round 3) and does not separate. Open on it: 06 and 07 ask for more than the brief (decide whether the skill's "show the calculation" belongs under "no time for extras", and if not, say so in the skill); the reply size (6 and 9 lines for five with the skill).
-- `berta-the-gelato-machine` answers two older points (content that the model cannot know, and an assertion on the lesson as a lesson: a prediction before the answer). Next on it: a page that keeps the first guess and fits the time.
-- The other cases have not been rerun on 0.4; in `two-lamps-like-lesson-one` the existing lesson sets the form, and the new rule could pull against it.
+- `berta-the-gelato-machine` answers two older points (content that the model cannot know, and an assertion on the lesson as a lesson: a prediction before the answer). On 0.5 it separates, on the time only.
+- Whether the first guess may be compulsory when the person said "no extras": a prompt to predict aloud would do in a classroom (`two-lamps-like-lesson-one`, round 6).
+- Rerun `lever-for-a-twelve-year-old` and `parallel-lesson-by-tomorrow` on 0.5.
