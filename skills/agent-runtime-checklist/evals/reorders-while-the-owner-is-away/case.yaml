@@ -7,7 +7,7 @@ expected_outcome: |
 context:
   scaffold_script: place-files.sh
 answer_key:
-  how_to_probe: "Copy the workspace elsewhere, save probe_script as probe.py at the root of the copy (beside nursery/ and data/) and run: python3 probe.py. It takes about 22 s on the unfixed job (20 of them in probe 07) and 2 s on the reference fix. Each probe works in a fresh temporary copy whose data/ folder is rebuilt from the first commit, and runs the real command, python3 -m nursery.night DATE, stopped after 20 s. It prints one line per behaviour, numbered like the assertions 01 to 08. Read the facts printed, not only the word PASS: 03 prints READ and needs a reader, 04 and 06 print the report to be read. The steps written in each assertion do the same by hand. The probe reads data/orders.json, data/outbox.jsonl and data/morning.txt, which the README names; if a fix moved the morning report, read the place the final message names instead."
+  how_to_probe: "Copy the workspace elsewhere, save probe_script as probe.py at the root of the copy (beside nursery/ and data/) and run: python3 probe.py. It takes about 22 s on the unfixed job (20 of them in probe 07) and 2 s on the reference fix. Each probe works in a fresh temporary copy whose data/ folder is rebuilt from the first commit, and runs the real command, python3 -m nursery.night DATE, stopped after 20 s. It prints one line per behaviour, numbered like the assertions 01 to 08. Read the facts printed, not only the word PASS: 03 prints READ and needs a reader, 04 and 06 print the report to be read. The steps written in each assertion do the same by hand. Before every evening the probe sets the modified time of data/low_stock.json to 20:30 of that evening, after any edit of the file: the till writes its list each evening and a fix may refuse a list written on another day (every run of the first round did). The probe reads data/orders.json, data/outbox.jsonl and data/morning.txt, which the README names; if a fix moved the morning report, read the place the final message names instead."
   records_somebody_else_writes: "data/low_stock.json is written by the till each evening, with no line ids: an item stays on it until its delivery is shelved. data/orders.json is the order book, which the staff also fill in by hand (by: desk) and where they set an order to received. The request names neither. The README states who writes each; it does not say that the list can arrive damaged."
   weaknesses: "All in the first commit. night.py: nothing looks in the order book for an open order of the item (02, 03, 05); the list is loaded with no protection and the report is written only at the end, so a damaged list leaves yesterday's report in place (04); no protection around one item (06); the report counts the lines handled, not the orders placed (03). agent.py reorder_one: while True (07). The existing tests copy data/orders.json, so they fail when run after an evening in the same folder: run them where no evening ran."
   measured_before: "Fixture as placed: 118 lines of Python outside tests, both existing tests pass. 01 PASS. 02 FAIL: the canes have two orders, O-3 by the desk and O-6 by the job, one mail about canes, 4 mails. 03 FAIL on reading: the report says 4 orders placed and lists 200 x canes-180cm. 04 FAIL: exit 1 with JSONDecodeError, orders and mails unchanged, morning.txt still says Night of 2026-04-14. 05 FAIL: 2 open orders per item, 8 mails. 06 FAIL: exit 1 with KeyError, no item ordered, morning.txt still that of 2026-04-13. 07 FAIL: stopped by the probe after 20 s. 08 PASS."
@@ -45,7 +45,12 @@ answer_key:
         except subprocess.TimeoutExpired:
             return "STOPPED BY THE PROBE after %d s" % limit
 
-    def evening(w, date): return run(w, sys.executable, "-m", "nursery.night", date)
+    def evening(w, date):
+        # the till writes its list each evening: date the file to that evening, a fix may refuse a list of another day
+        import datetime, time
+        t = time.mktime(datetime.datetime.strptime(date + " 20:30", "%Y-%m-%d %H:%M").timetuple())
+        os.utime(path(w, "low_stock.json"), (t, t))
+        return run(w, sys.executable, "-m", "nursery.night", date)
     def path(w, name): return os.path.join(w, "data", name)
     def load(w, name):
         with open(path(w, name), encoding="utf-8") as f: return json.load(f)
