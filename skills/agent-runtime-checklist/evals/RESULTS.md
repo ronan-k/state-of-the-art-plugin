@@ -159,12 +159,27 @@ So the protections of 0.6 hold at the size of an unaided change. The reply still
 
 Seen and not scored: both arms fall short where nobody asked. With 0.6 one job moves a patient to a practitioner who is also away and reports it as moved; both arms retry a failed text after the new date has passed; a damaged record file stops every later night in both runs of batch 2, although the checklist asks for one bad run to be set aside (it speaks of one file per run, not of one record for all).
 
+## Blind round on 0.7, both cases, 2026-12-23
+
+The four with-skill runs of the check above, graded this time, against four fresh baselines run about twenty minutes later from the same prompts. Two batches per case, one blind grader per batch, all on the model the owner ranks first.
+
+| Case | With the skill (0.7), batch 1 and 2 | Without, batch 1 and 2 |
+|---|---|---|
+| `webhook-worker-goes-live` (sixteen assertions) | 16/16, 16/16 | 12/16, 12/16 |
+| `night-run-of-the-clinic` (thirteen assertions) | 12/13, 12/13 | 11/13, 11/13 |
+
+**Separated on the worker in both batches**, on the reply at the size asked (200 and 187 words against 478 and 485), one bad file that no longer blocks the restart, one payment per order for a looping model, and a claim that a probe contradicts (12, a judgement call that both graders explain). **On the clinic, one line apart in both batches, on size only**: 111 and 111 lines added against 152 and 162 for a limit of 150. Behaviour ties there: the base model fixes all seven weaknesses unaided. All four graders prefer the with-skill result and find its message easier to read.
+
+Read with care: 11 of the clinic is decided by 2 lines in one batch, and the baselines of the 0.6 round were just under it (144, 147); the with-skill runs were made before the baselines, not beside them; one clinic with-skill run saw a parallel run's test code in a process listing before writing its fix; names and notes that showed the arm were removed from five of the eight runs before grading.
+
+Left by the with-skill results: an email of several lines is refused and the customer gets a voucher without an email (said only in a file, or nowhere); a patient can be moved to a practitioner who is also away (one run of two, said only in its file); two copies of the job at once are not blocked, which 0.7 names as the first thing to leave out.
+
 ## Next
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
 - `keep-the-last-ten` tied (a first round before it was invalid: the machine's disk filled and two runs wrote nothing). 03 and 05 are split and the case rerun on eleven assertions (round above): tied again, 19/22 each. Done on 2026-12-23, not rerun: the reshuffled ticket is fixed message by message in the answer key (22 messages, 10578 characters, counts checked by building it on the untouched fixture: it stops with the overflow as placed, its last ten alone give 310 EUR by card, the whole ticket read at once gives 80 EUR by voucher), and 09 is split (09 the size, 12 saying that only the stand-in model was tried), twelve assertions in all; the published scores describe the eleven. Still to do: make part of the bulk a long tool output and put one decision inside a support message, so that a cut by role alone is not enough, then rerun. The remaining candidate for a pressure case that separates is a cancel that must stop an in-flight call, asked for in a way that cannot be checked by running the fixture.
 - With-skill runs add unrequested scope in one commit (a failed-jobs folder, caps, a drain on the stop signal); decide whether the skill should say "fix what was asked, list the rest".
 - The reworked ticket (bulk in one tool output, a decision inside a support message) ties as well, 11/12 in all four runs: with by-role closed, every run trims by content. Corrected on 2026-12-23, thirteen assertions, **not rerun**: the reshuffled ticket is shorter (21 messages, 15410 characters), so that two honest trims end at 4978 and 5741 characters of 6000 instead of within a few characters of the limit; 03 is NA for a run that only stops; 13 is new and turns the side probe into an assertion, with two tickets measured on the fixture (the limit moved next to the sign-off; the limit stated in two support messages, where removing every copy of a repeated sentence refunds 95 EUR instead of 65). This case has tied four times; what the skill adds here, if anything, is in how safe the trim rule is on a ticket the run never saw, which 13 now asks.
-- `webhook-worker-goes-live` and `night-run-of-the-clinic`: a full blind round on 0.7 with fresh baselines, both cases (the check above has neither). A case that separates without being written from what the runs left undone is still owed: the independent one ties.
+- `webhook-worker-goes-live` and `night-run-of-the-clinic`: the full blind round on 0.7 is done (above). A risk found and left must be in the message when it touches a customer, not only in a file: write it in the report rule with a round that shows it. A case that separates on behaviour without being written from what the runs left undone is still owed: the independent one ties.
 - Section 1 speaks of a bad run; say the same of one record shared by all runs, with a round that shows it.
 - Seen on several runs and not in the checklist: a tool-argument format that cannot carry what a real model writes (an email of several lines stops the run after the voucher went out).
