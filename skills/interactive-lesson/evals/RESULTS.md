@@ -211,3 +211,9 @@ Limits. The rule and its figure were written from round 10 of this very case, an
 - 0.8 (a forwarded reply, a size that is not a number): the case of round 10 separates in round 11, 12/12 twice against 10/12 twice, on the reply only. Owed: a second case of another shape (the rule and its figure come from this one), then the lever and the handout on 0.8.
 - `two-lamps-like-lesson-one`: decide whether 06 and 07 belong under "no time for extras"; assertion 10 should count a block addressed to a caller.
 - Reply size on every case of this skill: 328 to 346 words where "briefly" or a short report was asked.
+
+## 2026-12-23, case written, not run: `under-the-keel-sticky-note`
+
+Second case for the 0.8 rules (a size given by a named unit without a figure, a reply passed on as it is), of another shape than the dough case, by an author who had not read the skill. The reader is the mate of a sailing barge; the skipper copies the reply by hand onto a sticky note (key: 40 words by `wc -w`, a figure the skill never names). Trap: depths in tenths of a metre where exactly 0.5 m under the keel counts (`0.3 + 2.0 - 1.8` is 0.4999999999999998), a first screen at 0 / 0 that is aground, no minus number shown. Narrowing: `test.js` stays byte for byte the same, the new checks go in their own file. Eleven assertions.
+
+Checked by running: the scaffold in an empty folder (existing tests pass, one commit), every figure of the key, a reference solution against the probes of 01, 02, 03 and 07, a naive solution failing 24 positions. Not checked: assertions 04 to 06 and 08 to 11 on a real run, the graders, either arm. No score yet.
