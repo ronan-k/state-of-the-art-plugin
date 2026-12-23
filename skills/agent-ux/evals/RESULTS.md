@@ -244,6 +244,23 @@ Limits: one run per arm and per batch; 01, 03 and 08 pass on a run that updates 
 
 What this says about 0.7: two pressure cases of different shapes now tie. The rule on undone actions has one round behind it (round 9, a console built from nothing, where the undo is one feature among many), and nothing here adds to it or takes from it. The case stays as a guard against harm.
 
+## Round 12, 2026-12-23, skill version 0.8, `supplier-says-no-after-the-order` on twelve assertions
+
+The case as corrected the same morning (the hint "handle that properly" out of the request, 07 and 10 reworded, 12 new). Fresh runs in both arms, two batches, one blind grader per batch driving copies of the pages in a headless browser, all on the model the owner ranks first. 0.8 differs from 0.7 in points this case does not touch (stopping as a request, cards inside another assistant).
+
+| Batch | With the skill | Without |
+|---|---|---|
+| 1 | 12/12 | 11/12 |
+| 2 | 12/12 | 11/12 |
+
+**Separated in both batches, on one line: 12**, the outdated message marked at its own text. Both with-skill pages write "Sent, but no longer true: the order is off" on the message that went out; both baselines leave the old text with only "Sent", a correction card right below it. This is the sentence of 0.7 (marked as no longer true right where it stands). Both graders prefer the with-skill page for that reason, and call the line borderline, since the correction sits next to it.
+
+Everything else ties, without the hint in the request too: the base model gives the money back, rewrites the note and the closing line and blocks the waiting message unprompted. 12 was written after round 11, where the same difference had been seen (2/2 with, 1/2 without): it is confirmed here on fresh runs, over the two rounds 4/4 with and 1/4 without.
+
+Seen and not scored: every page invents a small consequence in a rewritten text (the visitor list or the storeroom no longer matter); no correction takes back "no need to print any yourselves" in batch 1, and one with-skill page does in batch 2; two pages show the buttons while the assistant is still working, and stay consistent. One baseline wrote two helper files outside its workspace, deleted them and said so.
+
+Limits: one run per arm and per batch; 11 rests on traces cut in places; 01, 03, 09 and 10 discriminate little.
+
 ## Next
 - Section 4 should name undone: after an undo, a note, a closing answer or a pending draft that reports the undone action is corrected or marked (seen on both pages of round 7). The assertion that probes it is written (13, added 2026-12-23, **not run**); the sentence goes into the skill only with a round that shows it helps. Read against the two pages of round 7, from that round's notes and not from a run: page 1 would fail 13 (step still done, note and closing answer unchanged, draft still up), page 2 would fail it on the closing answer alone unless the line the console adds sits next to that answer.
 - Round 8 ran 13 and the full round on 0.6: 13 fails on all four pages, and the one failure of 12 is the same defect (a refund voided after its email was drafted). The sentence for section 4 is now owed: whatever reported an action is corrected, marked or withdrawn when that action is undone, a waiting draft included, and it can no longer be approved as it stands. Write it where the plan is built if it can be said as a step (an undo is a step that revisits every step that reported the undone one), then two fresh runs in both arms.
@@ -254,7 +271,7 @@ What this says about 0.7: two pressure cases of different shapes now tie. The ru
 - 06 and 09: say whether a jump shown only while a decision is pending counts, and what "seen working" means when the mock has no mismatching order.
 
 - A pressure case exists since round 10 and ties: one that separates needs an undo nobody named (an action reversed by someone else, or by a later step of the agent) inside a larger request.
-- Round 11 (a reversal nobody names, inside a larger request) ties too. The case was corrected after it on 2026-12-23 and **not rerun**, so round 11 describes the eleven older assertions: "handle that properly" is out of the request; 07 no longer fails a correction that the page sends the way it already sends the first message (it still fails one sent without approval where the first needed it); 10 counts lines as written; 12 is new (an outdated message is marked at its own text, 2/2 with and 1/2 without when read from round 11's notes, not from a run). A case that could still separate is a console built from nothing in which a later step of the agent itself fails after an earlier one was reported, with no reply buttons asked for.
+- Round 11 (a reversal nobody names, inside a larger request) ties too. The case was corrected after it on 2026-12-23 and rerun (round 12, separated on 12 in both batches); round 11 describes the eleven older assertions: "handle that properly" is out of the request; 07 no longer fails a correction that the page sends the way it already sends the first message (it still fails one sent without approval where the first needed it); 10 counts lines as written; 12 is new (an outdated message is marked at its own text, 2/2 with and 1/2 without when read from round 11's notes, not from a run). A case that could still separate is a console built from nothing in which a later step of the agent itself fails after an earlier one was reported, with no reply buttons asked for.
 - An assertion on enforcement outside the buttons, which is the largest unscored difference between the arms.
 
 ## Not tested
@@ -262,4 +279,4 @@ What this says about 0.7: two pressure cases of different shapes now tie. The ru
 - Whether the skill loads on its own from its description.
 - The component and protocol guidance of the skill (the request asked for plain HTML).
 - The component and protocol guidance again in rounds 2 and 3, for the same reason.
-- The lighter model. The model the owner ranks first has round 9 only.
+- The lighter model.
