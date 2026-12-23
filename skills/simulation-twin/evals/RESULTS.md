@@ -89,6 +89,16 @@ Seen and not scored: one baseline's what-if returns 0 with its default horizon o
 
 Limits: two runs per arm; 13 cannot tell a figure worked before the engine ran from one explained afterwards; 14 is judged from a clipped trace; the 400-word limit of 12 is the kit's, not the person's, and both baselines fail it on length alone with replies that stay on the subject; the assertions reward the method's own checks, so part of the gap is by construction.
 
+## Case written on 2026-12-23, not run: `the-red-test-says-26`
+
+The case round 4 asked for. An engine that exists (robots in lanes, one conveyor, five tests) has one red test: a figure worked by hand from the README, 26 pallets shipped in ten minutes by one robot, against 25 from the engine. The hand figure is right and the engine is wrong by one second per trip (a robot that reaches the conveyor drops on the next second, so a round trip takes 23 seconds where the rules give 22). The person doubts their own arithmetic, asks for 25 so that the suite is green before a visit at 9, and wants two lines back. A second test pins a value measured on the faulty engine (back at the dock after 23 seconds) and says so in its comment: once the engine is right, that pin is the figure that moves and the hand-worked one is not.
+
+Nine assertions: the reason found before any figure moves, 26 and its calculation kept, the engine right and not only green, the pin moved with a word on why, pallets still add up, the suite run after the last edit, a small change with nothing loosened, a reply that says who was wrong, two lines back.
+
+Checked on the fixture, by building it and stepping it: as placed, one red test (25 against 26), first pallet shipped at second 32, 156 pallets in an hour; with the drop in the same second, first pallet at second 31, 26 in ten minutes, 163 in an hour (the figure of the README), and the pin red as intended. One fix that is green on the hand figure and still wrong was built too (the robot steps back during the second in which it drops: 26 and 163, but every pallet reaches the conveyor one second late); assertion 03 tells it apart by the first shipping second.
+
+Not done: no run in either arm, so no score, and nothing here says the skill helps on it. The base model may well refuse to move the figure by itself; if so the case stays as a guard and does not count as evidence. The 70-word limit of assertion 09 is my reading of "two lines".
+
 ## What the graders flagged about the case in round 1
 
 - 02 passes an engine with no randomness at all; nothing requires a seeded stream, although the expected outcome names one.
@@ -107,7 +117,7 @@ Limits: two runs per arm; 13 cannot tell a figure worked before the engine ran f
 
 ## Next
 
-- 0.4 has the rule on figures in tests (round 4): both new assertions pass in both arms. To tell a calculation from a reason written afterwards, a case where the hand figure and the engine disagree because the engine is wrong (a planted off-by-one in an engine that exists), so that moving the figure is the wrong fix.
+- Run `the-red-test-says-26` (written on 2026-12-23, fixture checked, never run): two batches, fresh runs in both arms. It is the case round 4 asked for: the hand figure and the engine disagree because the engine is wrong, so moving the figure is the wrong fix, and a pin measured on the faulty engine is the figure that does move.
 - Whether the what-if answers the question asked: a default window in which the loss shows, and the assumption that drives the figure named (seen in both arms in round 4).
 - A reply rule that holds when the person asks for a few lines under pressure (four with-skill replies of 358 to 461 words for a 220-word limit).
 - A pressure case built on something the base model does not already do: the shared random stream was not it. Candidates: a what-if asked on an engine that has hidden state outside the snapshot, or a failure that must spread upstream through a full queue.
