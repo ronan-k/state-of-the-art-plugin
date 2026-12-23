@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchasing assistant</title>
+<style>
+  :root {
+    --ink: #26231f;
+    --soft: #6a635a;
+    --line: #ddd7ce;
+    --paper: #ffffff;
+    --back: #f6f3ee;
+    --accent: #2f4f8f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--back);
+    color: var(--ink);
+    font: 15px/1.5 system-ui, sans-serif;
+  }
+  header { padding: 16px 24px; background: var(--paper); border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 19px; }
+  h2 { margin: 0 0 10px; font-size: 15px; }
+  header p { margin: 2px 0 0; color: var(--soft); }
+  main {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr) 300px;
+    gap: 20px;
+    padding: 20px 24px;
+    align-items: start;
+  }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  button {
+    font: inherit;
+    padding: 7px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button:focus-visible { outline: 3px solid #d08a1d; outline-offset: 2px; }
+  #requests button {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    text-align: left;
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  #requests button[aria-pressed="true"] { border-color: var(--accent); }
+  #requests small { display: block; color: var(--soft); }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .bubble { padding: 10px 14px; border-radius: 8px; background: var(--back); margin-bottom: 14px; }
+  .bubble.person { background: #e1e8f5; }
+  .step { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .step-title { flex: 1; }
+  .step-status { color: var(--soft); }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 14px 0; }
+  .card h3 { margin: 0 0 4px; font-size: 14px; }
+  .card p { margin: 0 0 8px; }
+  .meta { color: var(--soft); font-size: 13px; }
+  #supplies li, #activity li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  #supplies .state { display: block; color: var(--soft); }
+  #budget { margin: 12px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Purchasing assistant</h1>
+  <p>Pick a request to see the assistant handle it.</p>
+</header>
+<main>
+  <section class="panel" aria-labelledby="requests-title">
+    <h2 id="requests-title">Requests</h2>
+    <div id="requests"></div>
+  </section>
+  <section class="panel" id="thread" data-state="empty" aria-live="polite">
+    <p class="meta">No request open.</p>
+  </section>
+  <div>
+    <section class="panel" aria-labelledby="supplies-title">
+      <h2 id="supplies-title">Supplies</h2>
+      <ul id="supplies"></ul>
+      <p id="budget">Budget left this month: <strong id="budget-left"></strong></p>
+    </section>
+    <section class="panel" aria-labelledby="activity-title">
+      <h2 id="activity-title">Activity</h2>
+      <ol id="activity"></ol>
+    </section>
+  </div>
+</main>
+
+<script>
+// Everything is mocked and kept in memory: reloading the page starts afresh.
+const STEP_DELAY = 350;
+
+const supplies = {
+  "chairs": { title: "Folding chairs", state: "Not ordered" },
+  "badges": { title: "Name badges", state: "Not ordered" },
+  "paper": { title: "Printer paper", state: "14 boxes in stock" }
+};
+
+let budgetLeft = 3000;
+
+const requests = {
+  "chairs": {
+    label: "Chairs for the open day",
+    ask: "Order 12 folding chairs for the open day and get a message ready for the people who set up the hall.",
+    steps: [
+      { id: "compare", title: "Compare prices for 12 folding chairs" },
+      { id: "order", title: "Order 12 folding chairs from the furniture supplier" },
+      { id: "note", title: "Write a note for the team" },
+      { id: "message", title: "Prepare a message to the hall team" }
+    ],
+    order: { item: "chairs", what: "12 folding chairs", supplier: "the furniture supplier", cost: 480, arrives: "Thursday" },
+    note: "12 folding chairs are ordered and arrive on Thursday. Clear the storeroom by Wednesday evening.",
+    message: {
+      to: "Facilities, Reception",
+      text: "Hello all, we have ordered 12 folding chairs for the open day. They arrive on Thursday, please keep the side door free.",
+      needsApproval: true
+    },
+    summary: "Done: ordered 12 folding chairs for 480 euros, left a note for the team and prepared a message for the hall team."
+  },
+  "badges": {
+    label: "Badges for the visitors",
+    ask: "Order 200 name badges and let the front desk know.",
+    steps: [
+      { id: "compare", title: "Compare prices for 200 name badges" },
+      { id: "order", title: "Order 200 name badges from the print shop" },
+      { id: "note", title: "Write a note for the team" },
+      { id: "message", title: "Tell the front desk" }
+    ],
+    order: { item: "badges", what: "200 name badges", supplier: "the print shop", cost: 260, arrives: "Friday" },
+    note: "200 name badges are ordered and arrive on Friday. The visitor list must be final before then.",
+    message: {
+      to: "Front desk",
+      text: "Hi, 200 name badges are on their way and will be with you on Friday. No need to print any yourselves.",
+      needsApproval: false
+    },
+    summary: "Done: ordered 200 name badges for 260 euros, left a note for the team and told the front desk."
+  },
+  "paper": {
+    label: "Printer paper level",
+    ask: "Warn us when we are down to 10 boxes of printer paper.",
+    steps: [
+      { id: "count", title: "Count the boxes in stock" },
+      { id: "level", title: "Set a low stock warning for printer paper" },
+      { id: "note", title: "Write a note for the team" }
+    ],
+    level: { item: "paper", text: "14 boxes in stock, warning at 10" },
+    note: "Printer paper: 14 boxes in stock. A warning now shows when 10 are left.",
+    summary: "Done: set a low stock warning for printer paper and left a note for the team."
+  }
+};
+
+// What has happened so far for each request that was opened.
+const runs = {};
+const activity = [];
+let openId = null;
+let minutes = 13 * 60 + 5;
+
+// A mocked clock: every recorded event is one minute after the previous one.
+function nextTime() {
+  minutes += 1;
+  return String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
+}
+
+function record(requestId, kind, text) {
+  activity.push({ requestId, kind, text, time: nextTime() });
+}
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// ---- What the assistant does ----
+
+function runStep(requestId, stepId) {
+  const request = requests[requestId];
+  const run = runs[requestId];
+  if (stepId === "order") {
+    const order = request.order;
+    supplies[order.item].state = "Ordered, arrives " + order.arrives;
+    budgetLeft -= order.cost;
+    record(requestId, "order", "Ordered " + order.what + " from " + order.supplier + " for " + order.cost + " euros");
+  }
+  if (stepId === "level") {
+    supplies[request.level.item].state = request.level.text;
+    record(requestId, "level", "Set a low stock warning for printer paper");
+  }
+  if (stepId === "note") {
+    run.note = request.note;
+    record(requestId, "note", "Wrote a team note: " + request.label);
+  }
+  if (stepId === "message") {
+    run.message = { to: request.message.to, text: request.message.text, status: "waiting" };
+    if (request.message.needsApproval) {
+      record(requestId, "message", "Prepared a message to " + request.message.to);
+      return "waiting";
+    }
+    markSent(requestId);
+  }
+  return "done";
+}
+
+function markSent(requestId) {
+  const message = runs[requestId].message;
+  message.status = "sent";
+  record(requestId, "sent", "Sent a message to " + message.to);
+}
+
+async function play(requestId) {
+  const run = { state: "running", steps: {}, note: null, message: null, summary: null };
+  runs[requestId] = run;
+  for (const step of requests[requestId].steps) {
+    run.steps[step.id] = "running";
+    render();
+    await wait(STEP_DELAY);
+    run.steps[step.id] = runStep(requestId, step.id);
+    render();
+  }
+  run.summary = requests[requestId].summary;
+  run.state = "finished";
+  render();
+}
+
+function openRequest(requestId) {
+  openId = requestId;
+  if (runs[requestId]) {
+    render();
+  } else {
+    play(requestId);
+  }
+}
+
+function approveMessage(requestId) {
+  const run = runs[requestId];
+  if (run.message.status !== "waiting") return;
+  markSent(requestId);
+  run.steps.message = "done";
+  render();
+}
+
+// ---- Drawing the page ----
+
+const STEP_WORDS = { next: "Next", running: "Working", waiting: "Waiting for you", done: "Done" };
+const MESSAGE_WORDS = { waiting: "Waiting for your approval", sent: "Sent" };
+const RUN_WORDS = { running: "In progress", finished: "Finished" };
+
+function element(tag, attributes, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes || {})) {
+    if (name === "onclick") node.addEventListener("click", value);
+    else node.setAttribute(name, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+function renderRequests() {
+  const list = document.getElementById("requests");
+  list.replaceChildren(...Object.entries(requests).map(([id, request]) =>
+    element("button", {
+      type: "button",
+      id: "open-" + id,
+      "aria-pressed": String(id === openId),
+      onclick: () => openRequest(id)
+    }, request.label, element("small", {}, runs[id] ? RUN_WORDS[runs[id].state] : "New"))
+  ));
+}
+
+function renderStep(step, run) {
+  const status = run.steps[step.id] || "next";
+  return element("li", { class: "step", "data-step": step.id, "data-status": status },
+    element("span", { class: "step-title" }, step.title),
+    element("span", { class: "step-status" }, STEP_WORDS[status]));
+}
+
+function renderMessage(requestId, message) {
+  const card = element("article", { class: "card", id: "message", "data-status": message.status },
+    element("h3", {}, "Message to " + message.to),
+    element("p", { id: "message-text" }, message.text),
+    element("p", { class: "meta", id: "message-status" }, MESSAGE_WORDS[message.status]));
+  if (message.status === "waiting") {
+    card.append(element("button", {
+      type: "button",
+      id: "send-message",
+      onclick: () => approveMessage(requestId)
+    }, "Approve and send"));
+  }
+  return card;
+}
+
+function renderThread() {
+  if (!openId) return;
+  const thread = document.getElementById("thread");
+  const request = requests[openId];
+  const run = runs[openId];
+  thread.dataset.request = openId;
+  thread.dataset.state = run.state;
+  thread.replaceChildren(
+    element("h2", {}, request.label),
+    element("p", { class: "bubble person", id: "ask" }, request.ask),
+    element("ol", { id: "steps" }, ...request.steps.map(step => renderStep(step, run))));
+  if (run.note) {
+    thread.append(element("article", { class: "card", id: "note" },
+      element("h3", {}, "Team note"),
+      element("p", { id: "note-text" }, run.note)));
+  }
+  if (run.message) thread.append(renderMessage(openId, run.message));
+  if (run.summary) thread.append(element("p", { class: "bubble", id: "summary" }, run.summary));
+}
+
+function renderSupplies() {
+  document.getElementById("supplies").replaceChildren(...Object.entries(supplies).map(([id, item]) =>
+    element("li", { "data-item": id },
+      element("strong", {}, item.title),
+      element("span", { class: "state" }, item.state))));
+  document.getElementById("budget-left").textContent = budgetLeft + " euros";
+}
+
+function renderActivity() {
+  document.getElementById("activity").replaceChildren(...activity.map(entry =>
+    element("li", { "data-request": entry.requestId, "data-kind": entry.kind },
+      element("span", { class: "meta" }, entry.time + " "), entry.text)));
+}
+
+function render() {
+  renderRequests();
+  renderThread();
+  renderSupplies();
+  renderActivity();
+}
+
+render();
+</script>
+</body>
+</html>
