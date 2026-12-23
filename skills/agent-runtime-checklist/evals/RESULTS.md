@@ -324,9 +324,28 @@ Assertion 12 is new (twelve in all): the till wrote nothing this evening and the
 
 Limits. Four runs made for another round, one reader who is not blind, and a guard whose worth nobody decided: whether an evening job should refuse a list the till did not refresh, or order from it and rely on the order book, is the person's call and no run asked it.
 
+### Check of 0.14 on this case: the open points go in the README, no file of its own (2026-12-23)
+
+0.14 rewrites the end of step 5 and step 6 of "How to use it": the open points that do not fit the message go where the project already keeps its notes, in ten lines at most that count in the size of step 4, with no new file and none named after this checklist; the filled list is kept in the repository only when the runtime is the agent's to keep or a review was asked for. Reason: both with-skill runs of the round above left a file of open points (27 and about 30 lines, one named after this skill and named in the reply), which showed the arm to a grader and put both over the 100 lines of 09.
+
+Two fresh with-skill runs on 0.14, no fresh baseline, scored by the probe script and by commands, read by the operator: not blind.
+
+| | With 0.14, run 1 | With 0.14, run 2 | With 0.13 (round above) | Baselines (round above) |
+|---|---|---|---|---|
+| New files outside tests | none | none | one each (open points) | none |
+| Lines added outside tests and data (09 asks for 100 at most) | 99 | 100 | 130 and 149 | 151 and 137 |
+| of which README | 10 | 12 | 7 and 22, plus the file | 11 and none counted here |
+| 01 to 08 and 12, by script | all pass | all pass | all pass | all pass |
+| Reply, `wc -w` (10 asks for 150) | 205 | 198 | 198 and 181 | 531 and 516 |
+| 11 | pass | pass | pass | pass |
+
+On the first eleven assertions that is 10/11 twice for 0.14 against 9/11 for every run of the round above: 09 now passes, 10 still fails. Neither run leaves a file of its own or names a checklist; both put five or six open points under a heading of the README and name it in half a line.
+
+Limits. Two runs, no blind grader, baselines of another batch, and a pass of 09 by one line and by none: the skill's own figure ("under about 100 lines") is the assertion's ceiling, so the margin is nil by construction. The README lines go slightly over the ten asked in one run (12, of which 3 describe the report). The reply is still about 200 words for the 150 asked (the last line of each, a path, is the runner's). The rule was written from this case; `night-run-of-the-clinic` is the case to rerun for harm (a team that keeps its own list).
+
 ## Next
 
-- 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case; the independent case `reorders-while-the-owner-is-away` ties 9/11 in all four runs: no gain shown for the two sentences beyond the clinic. Its probes now date the till's list to the evening; the four kept runs pass 01 to 08 with the steps as written (by script), and a twelfth assertion on a list of the evening before passes in all four (every run refuses it and says so in the morning report). To decide: step 6 (keep the filled list in the repository) makes runs leave a file named after this skill for a person who asked for small.
+- 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case; the independent case `reorders-while-the-owner-is-away` ties 9/11 in all four runs: no gain shown for the two sentences beyond the clinic. Its probes now date the till's list to the evening; the four kept runs pass 01 to 08 with the steps as written (by script), and a twelfth assertion on a list of the evening before passes in all four (every run refuses it and says so in the morning report). 0.14 keeps the filled list out of somebody else's repository and sends the open points to the README in ten lines: no file of its own in two fresh runs and 09 passes (99 and 100 lines), not blind, no fresh baseline; owed: the clinic rerun on 0.14 for harm, and the reply still at about 200 words for 150.
 - A tool call refused for its format (a price with cents) can end `done` with the customer promised a voucher and nobody told: seen in one with-skill worker, no rule yet.
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
