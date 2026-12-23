@@ -210,7 +210,7 @@ Limits. The rule and its figure were written from round 10 of this very case, an
 - Done in round 8: the blind round on 0.6 and the assertions on `parallel-lesson-by-tomorrow`.
 - 0.8 (a forwarded reply, a size that is not a number): the case of round 10 separates in round 11, 12/12 twice against 10/12 twice, on the reply only. Owed: a second case of another shape (the rule and its figure come from this one), then the lever and the handout on 0.8.
 - `two-lamps-like-lesson-one`: decide whether 06 and 07 belong under "no time for extras"; assertion 10 should count a block addressed to a caller.
-- Round 15: the lever and the handout are rerun on 0.9. The equation that does not balance is addressed by 0.10 (check above): the case's assertions are graded on 0.10 (7/8 twice against 2/8); owed, a page with another kind of line. Still to try: a handout checked by printing it.
+- Round 15: the lever and the handout are rerun on 0.9. The equation that does not balance is addressed by 0.10 (check above): the case's assertions are graded on 0.10 (7/8 twice against 2/8) and a percentage line is checked on the dough case (0 false lines in two lessons, 197 of 861 in one 0.9 lesson of two). Owed: the dough case's assertions on 0.10. Still to try: a handout checked by printing it.
 - 0.9 (rounds 12 to 14): the third unit is run (round 14) and the skill takes its nearest worked example instead of working a figure out. To try: make the agent write its reckoning (lines, words a line, the product) before it writes the reply, or replace the examples by a short table by kind of support. Still owed: the dough case graded on 0.9; whether a short note should still say that nothing was tried on the real device (every baseline says it, no with-skill note does).
 - Reply size on every case of this skill: 328 to 346 words where "briefly" or a short report was asked.
 
@@ -318,3 +318,20 @@ Two fresh with-skill runs of `lever-for-a-twelve-year-old` on 0.10. One checker,
 Both 0.10 pages show the arms exactly, to two decimals; one writes "≈" before a rounded result and "=" only when it is exact, the other keeps "=" before a result rounded to one decimal, which is within the tolerance. Replies 113 and 103 words by `wc -w`, one file each, check files removed.
 
 Limits. One case, two runs, one checker, and a single baseline page: this shows that the sentence is followed where the fault was seen and that the base model has the fault too (a third of its positions), not how often either happens. The sweep sizes differ because the pages have different controls (the 0.9 page has a third control, the weight). The eight assertions of the case were then graded on the two new pages, each paired with the baseline page of round 15 (the same baseline in both pairs, its trace copied and its paths rewritten; the new page under A in one pair and B in the other; one blind grader per pair, pages driven in a headless browser): 7/8 and 7/8 with 0.10 against 2/8, as in round 15 (7/8 against 2/8), only 03 failing (no sentence of its own at exact balance). One grader wrote a total of 6/8 above seven PASS lines; the lines are what is recorded. Replies 103 and 113 words against 361. So 0.10 leaves the rest of the lesson as it was on this case. The sentence comes from this case and from the parallel circuit of round 8; a page with another kind of line (a ratio, a percentage) is owed.
+
+### The same check on another kind of line: a percentage (`first-dough-lesson-for-saturday`)
+
+Owed above. Five lessons under neutral names in mixed order, one checker told nothing of how they were made: two fresh with-skill runs on 0.10, the two with-skill lessons made on 0.9 earlier the same day (round 13), one fresh baseline. All five have the same sliders, so every lesson was stepped through the same 861 positions and each figure recomputed from the quantities displayed.
+
+| Lesson | Line false as written, of 861 | How an inexact percent is shown |
+|---|---|---|
+| With 0.10, run 1 | 0 | rounded to one decimal, "about" before it wherever it is not exact (450 positions), never on an exact figure |
+| With 0.10, run 2 | 0 | the same |
+| With 0.9, run 1 | 0 | rounded to one decimal after a plain "=" |
+| With 0.9, run 2 | 197 | cut down to one decimal instead of rounded ("75 g water / 950 g flour x 100 = 7.8 %" for 7.89) |
+| Baseline | 0 | rounded to one decimal after a plain "=" |
+
+On this line the fault of the lever is rarer: one 0.9 lesson of two has it, the baseline does not, and neither 0.10 lesson does. What 0.10 changes in both runs is that a rounded figure is marked as rounded. Replies 60 and 59 words by `wc -w` for the 60 of a text message. No text of any lesson shows a broken number, and the band named (stiff, loaf, tin) agrees with the percent shown at every position in all five.
+
+Limits. Two runs on 0.10, two on 0.9, one baseline, one checker; the 0.9 lessons were made two hours earlier. The assertions of the dough case were not graded on the 0.10 lessons. With the lever above, the sentence of 0.10 is followed in four runs of four on two kinds of line; how often the fault occurs without it is one page of one on the lever and one lesson of two here.
+
