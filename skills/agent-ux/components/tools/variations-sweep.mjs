@@ -159,6 +159,8 @@ ws.addEventListener('message', (e) => {
 const send = (method, params = {}) => new Promise((r) => { const id = ++seq; wait.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
 const run = async (x) => { const r = await send('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(`${at}: ${r.exceptionDetails.exception?.description}`); return r.result?.value; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// A movement caught half way is not a defect: wait for the ones that end (loops never do), quiet twice in a row, 6 s at most.
+const fini = () => run(`(async () => { let calme = 0; for (let n = 0; n < 60 && calme < 2; n++) { const court = [...document.querySelectorAll('.carte .scene')].some((s) => s.firstElementChild?.shadowRoot?.getAnimations().some((a) => a.playState === 'running' && Number.isFinite(a.effect.getComputedTiming().endTime))); calme = court ? 0 : calme + 1; await new Promise((r) => setTimeout(r, 100)); } })()`);
 await send('Runtime.enable');
 await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: W, height: 7000, deviceScaleFactor: 1, mobile: W < 600 });
@@ -168,7 +170,7 @@ await sleep(2500);
 for (const [key, ids] of mine) {
   at = key;
   await run(`location.hash = ${JSON.stringify(key)}`);
-  await sleep(1500);
+  await sleep(1500); await fini();
   const take = async (pressed) => found.push(...(await run(`(${measure})(${JSON.stringify(ids)}, ${pressed})`)).map((x) => ({ key, ...x })));
   if (shots) {
     const h = Math.min(7000, await run(`Math.ceil(Math.max(...[...document.querySelectorAll('.carte')].map((c) => c.getBoundingClientRect().bottom)) + 20)`));
@@ -177,7 +179,7 @@ for (const [key, ids] of mine) {
   }
   await take(false);
   await run(`(${press})()`);
-  await sleep(700);
+  await sleep(700); await fini();
   await take(true);
 }
 // The same defect in both states is said once.

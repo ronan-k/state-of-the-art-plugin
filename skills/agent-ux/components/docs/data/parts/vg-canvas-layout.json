@@ -1,7 +1,7 @@
 {
  "tag": "vg-canvas-layout",
- "name": "One reply, start to send",
- "d": "The two-pane shell",
+ "name": "Canvas layout",
+ "d": "Conversation on one side, the work on the other, a separator you can move",
  "lib": "canvas",
  "code": "CA·02",
  "flagship": false,

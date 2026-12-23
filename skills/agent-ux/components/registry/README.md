@@ -198,10 +198,10 @@ cancelable ones accept `event.preventDefault()`.
 | `agent-ux-form` | A short form an agent asked for, built from a list of fields. | `onInvalid` `onSubmit` |
 | `agent-ux-host-card` | The frame for a card shown inside someone else’s assistant. | `onViolation` `onAction` |
 | `agent-ux-run-debug` | A plain, complete view of a run state, for docs pages and debugging. | `onCommand` |
-| `agent-ux-run-inspector` | A developer view of a run store. | `onInspect` |
+| `agent-ux-run-inspector` | A run event by event, with time travel: a developer view of the run store. | `onInspect` |
 | `agent-ux-surface` | Draws UI an agent describes, with this kit’s own parts. | `onInvalid` `onSubmit` |
 | `agent-ux-artifact` | The frame around one thing the agent produced, beside the conversation. | `onFlush` `onEdited` `onAction` `onVersion` `onExpand` |
-| `agent-ux-canvas-layout` | The two-pane shell. | `onSplitChange` `onPaneChange` |
+| `agent-ux-canvas-layout` | Conversation on one side, the work on the other, a separator you can move. | `onSplitChange` `onPaneChange` |
 | `agent-ux-checklist-artifact` | A task list the agent keeps up to date and the person can correct. | `onChange` `onSeen` |
 | `agent-ux-diff` | Two texts, what changed between them, and a decision per change. | `onAccept` `onReject` `onChange` |
 | `agent-ux-email-draft` | An email to approve before it goes: the classic costly artifact. | `onChange` `onSend` |

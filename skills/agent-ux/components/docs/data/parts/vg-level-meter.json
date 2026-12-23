@@ -8,15 +8,15 @@
  "examples": [
   {
    "id": "overview",
-   "title": "I hear you",
+   "title": "Who is speaking",
    "note": "Five bars follow the voice, 90 ms at a time. Here the level is simulated; give it the one of your microphone.",
    "stage": "pad",
-   "width": 0,
+   "width": 440,
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<div class=\"ex-stack-lg\">\n  <vg-level-meter id=\"lm\" size=\"56\" show-label></vg-level-meter>\n  <div class=\"ex-row-center\">\n    <vg-level-meter state=\"working\" show-label></vg-level-meter>\n    <vg-level-meter state=\"speaking\" show-label></vg-level-meter>\n    <vg-level-meter state=\"off\" show-label></vg-level-meter>\n  </div>\n</div>\n<script type=\"module\">\n  const meter = document.getElementById('lm');\n  let t = 0;\n  setInterval(() => { t += 0.4; meter.level = Math.abs(Math.sin(t) * Math.sin(t * 0.37)); }, 90); // your analyser here\n</script>",
-   "code": "<div class=\"ex-stack-lg\">\n  <vg-level-meter id=\"lm\" size=\"56\" show-label></vg-level-meter>\n  <div class=\"ex-row-center\">\n    <vg-level-meter state=\"working\" show-label></vg-level-meter>\n    <vg-level-meter state=\"speaking\" show-label></vg-level-meter>\n    <vg-level-meter state=\"off\" show-label></vg-level-meter>\n  </div>\n</div>\n<script type=\"module\">\n  const meter = document.getElementById('lm');\n  let t = 0;\n  setInterval(() => { t += 0.4; meter.level = Math.abs(Math.sin(t) * Math.sin(t * 0.37)); }, 90); // your analyser here\n</script>",
+   "body": "<div class=\"ex-panel\">\n  <p class=\"ex-title\">Call about order 4821</p>\n  <div class=\"ex-rows\">\n    <div><span><strong>You</strong><small>The microphone is open</small></span><vg-level-meter id=\"lm\" size=\"40\" show-label></vg-level-meter></div>\n    <div><span><strong>Refund assistant</strong><small>Reads the policy out loud</small></span><vg-level-meter state=\"speaking\" size=\"32\" show-label></vg-level-meter></div>\n    <div><span><strong>Order history</strong><small>Looking for the first charge</small></span><vg-level-meter state=\"working\" size=\"32\" show-label></vg-level-meter></div>\n    <div><span><strong>Inès Morel</strong><small>Listens in</small></span><vg-level-meter state=\"off\" size=\"32\" show-label></vg-level-meter></div>\n  </div>\n</div>\n<script type=\"module\">\n  const meter = document.getElementById('lm');\n  let t = 0;\n  setInterval(() => { t += 0.4; meter.level = Math.abs(Math.sin(t) * Math.sin(t * 0.37)); }, 90); // your analyser here\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <p class=\"ex-title\">Call about order 4821</p>\n  <div class=\"ex-rows\">\n    <div><span><strong>You</strong><small>The microphone is open</small></span><vg-level-meter id=\"lm\" size=\"40\" show-label></vg-level-meter></div>\n    <div><span><strong>Refund assistant</strong><small>Reads the policy out loud</small></span><vg-level-meter state=\"speaking\" size=\"32\" show-label></vg-level-meter></div>\n    <div><span><strong>Order history</strong><small>Looking for the first charge</small></span><vg-level-meter state=\"working\" size=\"32\" show-label></vg-level-meter></div>\n    <div><span><strong>Inès Morel</strong><small>Listens in</small></span><vg-level-meter state=\"off\" size=\"32\" show-label></vg-level-meter></div>\n  </div>\n</div>\n<script type=\"module\">\n  const meter = document.getElementById('lm');\n  let t = 0;\n  setInterval(() => { t += 0.4; meter.level = Math.abs(Math.sin(t) * Math.sin(t * 0.37)); }, 90); // your analyser here\n</script>",
    "react": ""
   },
   {
@@ -35,7 +35,7 @@
  ],
  "card": {
   "ex": "overview",
-  "width": 0,
+  "width": 440,
   "height": 0,
   "stage": "pad"
  },

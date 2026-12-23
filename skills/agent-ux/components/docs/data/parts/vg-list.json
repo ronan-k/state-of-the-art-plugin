@@ -9,14 +9,14 @@
   {
    "id": "overview",
    "title": "Steps",
-   "note": "Numbers in the accent colour, set in the brand’s display face.",
+   "note": "Numbers in the accent colour, set in the brand’s display face. A step can carry a quieter line under it.",
    "stage": "pad",
-   "width": 0,
+   "width": 440,
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<vg-list id=\"ls\" kind=\"steps\"></vg-list>\n<script type=\"module\">\n  document.getElementById('ls').items = ['Lay the bag flat on a table', { text: 'Photograph the seam', detail: 'In daylight, without flash.' }, 'Put it back in its cotton cover'];\n</script>",
-   "code": "<vg-list id=\"ls\" kind=\"steps\"></vg-list>\n<script type=\"module\">\n  document.getElementById('ls').items = ['Lay the bag flat on a table', { text: 'Photograph the seam', detail: 'In daylight, without flash.' }, 'Put it back in its cotton cover'];\n</script>",
+   "body": "<div class=\"ex-panel ex-stack\">\n  <p class=\"ex-title\">Send your bag in for repair</p>\n  <vg-list id=\"ls\" kind=\"steps\"></vg-list>\n</div>\n<script type=\"module\">\n  document.getElementById('ls').items = [\n    { text: 'Photograph the seam', detail: 'In daylight, without flash.' },\n    { text: 'Empty the bag, pockets included', detail: 'We cannot post back what we find.' },\n    'Put it in its cotton cover',\n    { text: 'Drop it at any post office', detail: 'The label is paid. Keep the slip until we write.' },\n  ];\n</script>",
+   "code": "<div class=\"ex-panel ex-stack\">\n  <p class=\"ex-title\">Send your bag in for repair</p>\n  <vg-list id=\"ls\" kind=\"steps\"></vg-list>\n</div>\n<script type=\"module\">\n  document.getElementById('ls').items = [\n    { text: 'Photograph the seam', detail: 'In daylight, without flash.' },\n    { text: 'Empty the bag, pockets included', detail: 'We cannot post back what we find.' },\n    'Put it in its cotton cover',\n    { text: 'Drop it at any post office', detail: 'The label is paid. Keep the slip until we write.' },\n  ];\n</script>",
    "react": ""
   },
   {
@@ -35,7 +35,7 @@
  ],
  "card": {
   "ex": "overview",
-  "width": 0,
+  "width": 440,
   "height": 0,
   "stage": "pad"
  },

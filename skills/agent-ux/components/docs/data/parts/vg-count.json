@@ -8,15 +8,15 @@
  "examples": [
   {
    "id": "overview",
-   "title": "A number that changes",
-   "note": "Digits roll the way the number goes. At zero the badge leaves.",
+   "title": "An inbox that fills",
+   "note": "Digits roll the way the number goes. The filled badge waits for you, the others only count; at zero the badge leaves.",
    "stage": "pad",
-   "width": 0,
+   "width": 420,
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<div class=\"ex-row-center\"><span>Messages <vg-count id=\"c1\" value=\"9\" label=\"messages\"></vg-count></span><span>To answer <vg-count id=\"c2\" tone=\"alert\" value=\"2\" label=\"to answer\"></vg-count></span><span>Archive <vg-count value=\"340\" label=\"archived\"></vg-count></span></div>\n<div class=\"ex-bar\" data-nocode><button type=\"button\" id=\"up\">One more</button><button type=\"button\" id=\"down\">One less</button></div>\n<script type=\"module\">\n  const both = ['c1', 'c2'].map((id) => document.getElementById(id));\n  document.getElementById('up').addEventListener('click', () => both.forEach((c) => { c.value += 1; }));\n  document.getElementById('down').addEventListener('click', () => both.forEach((c) => { c.value = Math.max(0, c.value - 1); }));\n</script>",
-   "code": "<div class=\"ex-row-center\"><span>Messages <vg-count id=\"c1\" value=\"9\" label=\"messages\"></vg-count></span><span>To answer <vg-count id=\"c2\" tone=\"alert\" value=\"2\" label=\"to answer\"></vg-count></span><span>Archive <vg-count value=\"340\" label=\"archived\"></vg-count></span></div>\n<button type=\"button\" id=\"up\">One more</button>\n<button type=\"button\" id=\"down\">One less</button>\n<script type=\"module\">\n  const both = ['c1', 'c2'].map((id) => document.getElementById(id));\n  document.getElementById('up').addEventListener('click', () => both.forEach((c) => { c.value += 1; }));\n  document.getElementById('down').addEventListener('click', () => both.forEach((c) => { c.value = Math.max(0, c.value - 1); }));\n</script>",
+   "body": "<div class=\"ex-panel\">\n  <p class=\"ex-title\">Refund desk</p>\n  <div class=\"ex-rows\">\n    <div><span>To answer</span><vg-count id=\"c1\" tone=\"alert\" value=\"2\" label=\"to answer\"></vg-count></div>\n    <div><span>Waiting for your approval</span><vg-count tone=\"alert\" value=\"1\" label=\"waiting for your approval\"></vg-count></div>\n    <div><span>Messages</span><vg-count id=\"c2\" value=\"9\" label=\"messages\"></vg-count></div>\n    <div><span>Refunds this month</span><vg-count value=\"87\" label=\"refunds this month\"></vg-count></div>\n    <div><span>Archive</span><vg-count value=\"340\" label=\"archived\"></vg-count></div>\n  </div>\n</div>\n<div class=\"ex-bar\" data-nocode><button type=\"button\" id=\"up\">One more</button><button type=\"button\" id=\"down\">One less</button></div>\n<script type=\"module\">\n  const both = ['c1', 'c2'].map((id) => document.getElementById(id));\n  document.getElementById('up').addEventListener('click', () => both.forEach((c) => { c.value += 1; }));\n  document.getElementById('down').addEventListener('click', () => both.forEach((c) => { c.value = Math.max(0, c.value - 1); }));\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <p class=\"ex-title\">Refund desk</p>\n  <div class=\"ex-rows\">\n    <div><span>To answer</span><vg-count id=\"c1\" tone=\"alert\" value=\"2\" label=\"to answer\"></vg-count></div>\n    <div><span>Waiting for your approval</span><vg-count tone=\"alert\" value=\"1\" label=\"waiting for your approval\"></vg-count></div>\n    <div><span>Messages</span><vg-count id=\"c2\" value=\"9\" label=\"messages\"></vg-count></div>\n    <div><span>Refunds this month</span><vg-count value=\"87\" label=\"refunds this month\"></vg-count></div>\n    <div><span>Archive</span><vg-count value=\"340\" label=\"archived\"></vg-count></div>\n  </div>\n</div>\n<button type=\"button\" id=\"up\">One more</button>\n<button type=\"button\" id=\"down\">One less</button>\n<script type=\"module\">\n  const both = ['c1', 'c2'].map((id) => document.getElementById(id));\n  document.getElementById('up').addEventListener('click', () => both.forEach((c) => { c.value += 1; }));\n  document.getElementById('down').addEventListener('click', () => both.forEach((c) => { c.value = Math.max(0, c.value - 1); }));\n</script>",
    "react": ""
   },
   {
@@ -35,7 +35,7 @@
  ],
  "card": {
   "ex": "overview",
-  "width": 0,
+  "width": 420,
   "height": 0,
   "stage": "pad"
  },

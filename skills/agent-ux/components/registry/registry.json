@@ -2446,8 +2446,8 @@
     {
       "name": "agent-ux-run-inspector",
       "type": "registry:ui",
-      "title": "Run store, mock agent and inspector",
-      "description": "A developer view of a run store.",
+      "title": "Run inspector",
+      "description": "A run event by event, with time travel: a developer view of the run store.",
       "dependencies": [],
       "registryDependencies": [
         "agent-ux-core"
@@ -2552,8 +2552,8 @@
     {
       "name": "agent-ux-canvas-layout",
       "type": "registry:ui",
-      "title": "One reply, start to send",
-      "description": "The two-pane shell.",
+      "title": "Canvas layout",
+      "description": "Conversation on one side, the work on the other, a separator you can move.",
       "dependencies": [],
       "registryDependencies": [
         "agent-ux-core"

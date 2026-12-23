@@ -1,8 +1,8 @@
 <vg-example id="variants" title="Back, title, action" note="The top of a client screen: an optional back button, a page title, and one action on the right. Each button emits its own event; the host navigates." width="390" card>
   <div class="ex-stack">
-    <vg-app-bar id="ab-1" heading="Order #4821" back></vg-app-bar>
-    <vg-app-bar id="ab-2" heading="Your refunds" action="Help"></vg-app-bar>
-    <vg-app-bar id="ab-3" heading="Replacement" back action="Cancel"></vg-app-bar>
+    <div class="ex-panel" style="padding: 0"><vg-app-bar id="ab-1" heading="Order #4821" back></vg-app-bar><p style="margin: 0; padding: var(--vg-s-5) var(--vg-s-6) var(--vg-s-6)">Desk lamp, brass. Delivered on 9 December.</p></div>
+    <div class="ex-panel" style="padding: 0"><vg-app-bar id="ab-2" heading="Your refunds" action="Help"></vg-app-bar><p style="margin: 0; padding: var(--vg-s-5) var(--vg-s-6) var(--vg-s-6)">84,00 € on its way to your Visa ending 4410.</p></div>
+    <div class="ex-panel" style="padding: 0"><vg-app-bar id="ab-3" heading="Replacement" back action="Cancel"></vg-app-bar><p style="margin: 0; padding: var(--vg-s-5) var(--vg-s-6) var(--vg-s-6)">A new lamp leaves the warehouse tomorrow.</p></div>
   </div>
   <div class="ex-bar" data-nocode data-nocard>
     <button type="button" id="ab-reset">Reset</button>

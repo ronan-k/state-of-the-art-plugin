@@ -1,7 +1,15 @@
-<vg-example id="overview" title="Steps" note="Numbers in the accent colour, set in the brand’s display face." card>
-  <vg-list id="ls" kind="steps"></vg-list>
+<vg-example id="overview" title="Steps" note="Numbers in the accent colour, set in the brand’s display face. A step can carry a quieter line under it." width="440" card>
+  <div class="ex-panel ex-stack">
+    <p class="ex-title">Send your bag in for repair</p>
+    <vg-list id="ls" kind="steps"></vg-list>
+  </div>
   <script type="module">
-    document.getElementById('ls').items = ['Lay the bag flat on a table', { text: 'Photograph the seam', detail: 'In daylight, without flash.' }, 'Put it back in its cotton cover'];
+    document.getElementById('ls').items = [
+      { text: 'Photograph the seam', detail: 'In daylight, without flash.' },
+      { text: 'Empty the bag, pockets included', detail: 'We cannot post back what we find.' },
+      'Put it in its cotton cover',
+      { text: 'Drop it at any post office', detail: 'The label is paid. Keep the slip until we write.' },
+    ];
   </script>
 </vg-example>
 

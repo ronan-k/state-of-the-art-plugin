@@ -134,6 +134,11 @@
 .bb-sheet iframe { width: 100%; height: var(--h, 1100px); border-radius: 6px; box-shadow: 0 0 0 1px var(--l-rule-strong); }
 .bb-stage[data-width="phone"] .bb-sheet { max-width: 390px; }
 .bb-stage[data-width="desktop"] .bb-sheet { flex-basis: 100%; }
+/* Two phones side by side at their own width: where they do not both fit, the row scrolls and the second one shows its edge. */
+@media (min-width: 901px) {
+  .bb-stage[data-width="phone"][data-theme="both"] .bb-sheets { flex-wrap: nowrap; margin: 0 calc(var(--l-pad) * -1) 0 -1px; padding: 0 var(--l-pad) 6px 1px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .bb-stage[data-width="phone"][data-theme="both"] .bb-sheet { flex: 0 0 390px; }
+}
 .bb-stage[data-theme="light"] [data-mode="dark"], .bb-stage[data-theme="dark"] [data-mode="light"] { display: none; }
 
 .bb-scene { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(200px, 1fr); gap: 28px; align-items: start; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--l-fg); }

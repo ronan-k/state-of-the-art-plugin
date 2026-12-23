@@ -9,14 +9,14 @@
   {
    "id": "overview",
    "title": "Search from anywhere",
-   "note": "Press / anywhere on the page: the caret lands in the box. Escape empties it, then leaves.",
+   "note": "Press / anywhere on the page: the caret lands in the box. Escape empties it, then leaves. The answers are yours to draw; the field says how many.",
    "stage": "pad",
-   "width": 560,
+   "width": 520,
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<vg-search-field id=\"sf\" placeholder=\"A customer, an order, a parcel\"></vg-search-field>\n<div class=\"ex-bar\" data-nocode>\n  <p class=\"ex-ev\" id=\"sf-ev\">Try “dur” or “48”.</p>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('sf');\n  const ev = document.getElementById('sf-ev');\n  const things = ['Camille Durand', 'Durand & fils', 'Order 4821', 'Order 4812', 'Parcel 7B-4830', 'Inès Martin'];\n  let t;\n  field.addEventListener('vg-field-input', (e) => {\n    const q = e.detail.value.trim().toLowerCase();\n    clearTimeout(t);\n    field.busy = !!q;\n    field.result = '';\n    if (!q) { ev.textContent = 'Try “dur” or “48”.'; return; }\n    t = setTimeout(() => {\n      const found = things.filter((x) => x.toLowerCase().includes(q));\n      field.busy = false;\n      field.result = found.length === 1 ? '1 found' : `${found.length} found`;\n      ev.textContent = found.join(', ') || 'Nothing by that name.';\n    }, 700);\n  });\n</script>",
-   "code": "<vg-search-field id=\"sf\" placeholder=\"A customer, an order, a parcel\"></vg-search-field>\n<p id=\"sf-ev\">Try “dur” or “48”.</p>\n<script type=\"module\">\n  const field = document.getElementById('sf');\n  const ev = document.getElementById('sf-ev');\n  const things = ['Camille Durand', 'Durand & fils', 'Order 4821', 'Order 4812', 'Parcel 7B-4830', 'Inès Martin'];\n  let t;\n  field.addEventListener('vg-field-input', (e) => {\n    const q = e.detail.value.trim().toLowerCase();\n    clearTimeout(t);\n    field.busy = !!q;\n    field.result = '';\n    if (!q) { ev.textContent = 'Try “dur” or “48”.'; return; }\n    t = setTimeout(() => {\n      const found = things.filter((x) => x.toLowerCase().includes(q));\n      field.busy = false;\n      field.result = found.length === 1 ? '1 found' : `${found.length} found`;\n      ev.textContent = found.join(', ') || 'Nothing by that name.';\n    }, 700);\n  });\n</script>",
+   "body": "<div class=\"ex-stack\">\n  <vg-search-field id=\"sf\" value=\"48\" placeholder=\"A customer, an order, a parcel\"></vg-search-field>\n  <div class=\"ex-panel ex-rows\" id=\"sf-list\" style=\"min-height: 240px; align-content: start\"></div>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('sf');\n  const list = document.getElementById('sf-list');\n  const things = [\n    ['Order 4821', 'Camille Durand, desk lamp', 'Refunded'], ['Order 4812', 'Durand & fils, twelve mugs', 'Delivered'],\n    ['Parcel 7B-4830', 'Hugo Marchand, held in Lyon', 'Late'], ['Camille Durand', 'Customer, 14 orders', 'Lyon'], ['Inès Martin', 'Customer, 2 orders', 'Nantes'],\n  ];\n  const find = (q) => {\n    const found = things.filter((t) => t.join(' ').toLowerCase().includes(q.trim().toLowerCase()));\n    field.busy = false;\n    field.result = q.trim() ? `${found.length} found` : '';\n    list.innerHTML = found.map(([a, b, c]) => `<div><span><strong>${a}</strong><small>${b}</small></span><span>${c}</span></div>`).join('') || '<div>Nothing by that name.</div>';\n  };\n  find('48');\n  let t;\n  field.addEventListener('vg-field-input', (e) => {\n    clearTimeout(t);\n    field.busy = true;\n    t = setTimeout(() => find(e.detail.value), 500); // your request\n  });\n</script>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\">Try “dur”, “late” or “nantes”.</p></div>",
+   "code": "<div class=\"ex-stack\">\n  <vg-search-field id=\"sf\" value=\"48\" placeholder=\"A customer, an order, a parcel\"></vg-search-field>\n  <div class=\"ex-panel ex-rows\" id=\"sf-list\" style=\"min-height: 240px; align-content: start\"></div>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('sf');\n  const list = document.getElementById('sf-list');\n  const things = [\n    ['Order 4821', 'Camille Durand, desk lamp', 'Refunded'], ['Order 4812', 'Durand & fils, twelve mugs', 'Delivered'],\n    ['Parcel 7B-4830', 'Hugo Marchand, held in Lyon', 'Late'], ['Camille Durand', 'Customer, 14 orders', 'Lyon'], ['Inès Martin', 'Customer, 2 orders', 'Nantes'],\n  ];\n  const find = (q) => {\n    const found = things.filter((t) => t.join(' ').toLowerCase().includes(q.trim().toLowerCase()));\n    field.busy = false;\n    field.result = q.trim() ? `${found.length} found` : '';\n    list.innerHTML = found.map(([a, b, c]) => `<div><span><strong>${a}</strong><small>${b}</small></span><span>${c}</span></div>`).join('') || '<div>Nothing by that name.</div>';\n  };\n  find('48');\n  let t;\n  field.addEventListener('vg-field-input', (e) => {\n    clearTimeout(t);\n    field.busy = true;\n    t = setTimeout(() => find(e.detail.value), 500); // your request\n  });\n</script>",
    "react": ""
   },
   {
@@ -48,7 +48,7 @@
  ],
  "card": {
   "ex": "overview",
-  "width": 560,
+  "width": 520,
   "height": 0,
   "stage": "pad"
  },

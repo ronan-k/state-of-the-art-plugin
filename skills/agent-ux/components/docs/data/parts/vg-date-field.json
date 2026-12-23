@@ -48,9 +48,10 @@
  ],
  "card": {
   "ex": "overview",
-  "width": 400,
+  "width": 448,
   "height": 0,
-  "stage": "pad"
+  "stage": "pad",
+  "zoom": 1.1
  },
  "k": "date day calendar month picker datepicker schedule delivery booking input",
  "registry": "agent-ux-date-field",

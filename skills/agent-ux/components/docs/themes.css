@@ -1,9 +1,10 @@
 /* The eight. The picker hangs on the site's line, one station per brand; brand colours stay inside the screen and the samples. */
 
 .th-show { display: flex; flex-direction: column; }
+.th-show::before { content: ""; border-top: 1px solid var(--l-fg); }
 
 /* ---------- picker ---------- */
-.th-pick { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); min-width: 0; margin: 0; padding: 16px 0 14px; border: 0; border-top: 1px solid var(--l-fg); }
+.th-pick { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); min-width: 0; margin: 0 -14px 0 0; padding: 16px 0 14px; border: 0; }
 .th-pick label { position: relative; display: grid; align-content: start; padding-right: 14px; cursor: pointer; }
 .th-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .th-pick i { height: 46px; border-radius: 4px; background: linear-gradient(135deg, var(--a) 0 50%, var(--b) 50% 100%); box-shadow: 0 0 0 1px var(--l-rule-strong); }
@@ -98,7 +99,8 @@ a.bb-btn { display: inline-flex; align-items: center; text-decoration: none; }
 @media (max-width: 900px) {
   .bb-hero h1 { font-size: 34px; }
   .th-show .th-stage { order: -1; height: 54vh; min-height: 340px; }
-  .th-pick { border-top: 0; padding-top: 14px; padding-bottom: 6px; }
+  .th-show::before { content: none; }
+  .th-pick { padding-top: 14px; padding-bottom: 6px; }
   .th-now { grid-template-columns: minmax(0, 1fr) auto; }
   .th-name { grid-column: 1 / -1; min-height: 0; }
   .th-move { padding-top: 0; }

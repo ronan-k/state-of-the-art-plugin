@@ -1,5 +1,11 @@
-<vg-example id="overview" title="Ask, confirm, done" note="The question opens where the button was, with the focus on the safe answer. Escape goes back." card>
-  <div class="ex-medium"><vg-danger-button id="dg" label="Cancel the subscription" heading="Cancel Noa’s monthly box?" consequence="The January box is packed and will not be sent." confirm-label="Cancel the box" cancel-label="Keep it" done-label="Subscription cancelled"></vg-danger-button></div>
+<vg-example id="overview" title="Ask, confirm, done" note="The question opens where the button was, with the focus on the safe answer. Escape goes back." width="560">
+  <div class="ex-panel ex-stack">
+    <div class="ex-rows">
+      <div><span><strong>Noa’s monthly box</strong><small>24,90 € a month, since March</small></span></div>
+      <div><span>Next box</span><span>5 January</span></div>
+    </div>
+    <vg-danger-button id="dg" label="Cancel the subscription" heading="Cancel Noa’s monthly box?" consequence="The January box is packed and will not be sent." confirm-label="Cancel the box" cancel-label="Keep it" done-label="Subscription cancelled"></vg-danger-button>
+  </div>
   <div class="ex-bar" data-nocode><p class="ex-ev" id="dg-ev">Confirm or keep to see the event.</p></div>
   <script type="module" data-nocode>
     document.getElementById('dg').addEventListener('vg-confirm', (e) => { document.getElementById('dg-ev').textContent = `vg-confirm ${JSON.stringify(e.detail)}`; });
@@ -7,7 +13,7 @@
   </script>
 </vg-example>
 
-<vg-example id="asking" title="The question" note="Move over the solid button: two rings close round it before you press.">
+<vg-example id="asking" title="The question" note="Move over the solid button: two rings close round it before you press." card>
   <div class="ex-medium"><vg-danger-button step="asking" label="Delete the server" heading="Delete par1-web-03?" consequence="Its disk and 14 snapshots are erased. The address 10.0.4.12 is released." confirm-label="Delete par1-web-03" cancel-label="Keep the server" done-label="par1-web-03 deleted"></vg-danger-button></div>
 </vg-example>
 

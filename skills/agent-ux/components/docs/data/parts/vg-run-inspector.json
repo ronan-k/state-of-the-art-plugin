@@ -1,7 +1,7 @@
 {
  "tag": "vg-run-inspector",
- "name": "Run store, mock agent and inspector",
- "d": "A developer view of a run store",
+ "name": "Run inspector",
+ "d": "A run event by event, with time travel: a developer view of the run store",
  "lib": "genui",
  "code": "GU·06",
  "flagship": false,

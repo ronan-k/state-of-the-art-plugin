@@ -68,7 +68,7 @@
 
 /* ---------- the strip: every phone screen, live, as the way to pick one ---------- */
 /* Fixed-width tiles that scroll sideways; the far edge fades while there is more to the right (data-more, set by blocks.js). */
-.b-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 150px; gap: 12px; margin: -2px -4px 18px; padding: 4px 4px 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.b-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 150px; gap: 12px; margin: -2px -4px 18px; padding: 4px 4px 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 4px; scrollbar-width: thin; }
 .b-strip[data-more] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent); }
 .b-tile { display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; scroll-snap-align: start; }
 /* Until its frame says it has painted, a tile shows a poster in its brand: page colour, a header bar and three rows in the accent. */
@@ -165,14 +165,14 @@
 .s-head .p-lede { margin-top: 18px; max-width: 40em; }
 /* The short path: three stations on one rule, the rail's dots laid flat */
 .s-path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 2.6vw, 40px); list-style: none; margin: clamp(28px, 3.4vw, 44px) 0 0; padding: 0; border-top: 2.5px solid var(--l-fg); }
-.s-path li { position: relative; display: flex; flex-direction: column; min-width: 0; padding-top: 20px; }
+.s-path li { position: relative; display: grid; grid-row: span 5; grid-template-rows: subgrid; min-width: 0; padding-top: 20px; }
 .s-path li::before { content: ""; position: absolute; left: 0; top: -8px; width: 12.5px; height: 12.5px; border: 2.5px solid var(--l-fg); border-radius: 50%; background: var(--l-page); }
 .s-path li:first-child::before { background: var(--l-signal); border-color: var(--l-signal); }
 .s-path-n { font: 500 11.5px var(--l-mono); letter-spacing: 0.08em; color: var(--l-signal-text); }
 .s-path h2 { margin: 4px 0 6px; font: 750 24px / 1.1 var(--l-head); letter-spacing: -0.025em; }
 .s-path p { margin: 0 0 12px; font-size: 15px; color: var(--l-fg-2); }
-.s-path-code { display: block; margin-top: auto; padding: 10px 12px; border-radius: 6px; background: var(--l-code-bg); color: var(--l-code-fg); font: 12.5px / 1.55 var(--l-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-.s-path a { margin-top: 10px; align-self: flex-start; font-size: 14.5px; font-weight: 600; color: var(--l-signal-text); text-underline-offset: 3px; }
+.s-path-code { display: block; padding: 10px 12px; border-radius: 6px; background: var(--l-code-bg); color: var(--l-code-fg); font: 12.5px / 1.55 var(--l-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.s-path a { margin-top: 10px; justify-self: start; font-size: 14.5px; font-weight: 600; color: var(--l-signal-text); text-underline-offset: 3px; }
 .s-path a::after { content: " →"; }
 /* The topics: one tab strip, one open panel */
 .s-topics { margin-top: clamp(44px, 5vw, 72px); }

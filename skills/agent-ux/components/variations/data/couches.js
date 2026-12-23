@@ -715,7 +715,7 @@ const fenetre = {
     },
     {
       id: 'entrouverte', name: 'Entrouverte', idea: 'La page s’ouvre en deux et la question est au milieu : rien ne recouvre rien.',
-      html: `<div class="box">${dlg(`<div class="t"><h4>Qui peut la voir ?</h4><button class="f" aria-label="Fermer">×</button></div>${radios}`)}<div class="m haut">${fiche()}</div><div class="m bas" aria-hidden="true" inert>${fiche('<span class="k">Partager</span>')}</div></div>`,
+      html: `<div class="box">${dlg(`<div class="t"><h4>Qui peut la voir ?</h4><button class="f" aria-label="Fermer">×</button></div>${radios}`)}<div class="m haut">${fiche()}</div><div class="m bas" aria-hidden="true" inert>${fiche('<span class="k">Partager</span>')}</div></div>`,
       css: `${BASE}${FFCSS}${FCSS}
 .fond h4 { margin-top: 2px; }
 .fond .x + .x { position: absolute; inset: 190px 16px auto; margin: 0; }
@@ -734,7 +734,7 @@ const fenetre = {
     },
     {
       id: 'question', name: 'Une seule question', idea: 'Pas de bouton à valider : une bande traverse l’écran et chaque réponse suffit.',
-      html: `<div class="box">${fiche()}<div class="voile"></div>${dlg(`<h4>Qui peut voir cette recette ?</h4><div class="rep"><button data-pose="Visible par moi seul">Moi</button><button data-pose="Visible par mes contacts">Mes contacts</button><button data-pose="Visible par tout le monde">Tous</button></div>`)}</div>`,
+      html: `<div class="box">${fiche()}<div class="voile"></div>${dlg(`<h4>Qui peut voir cette recette ?</h4><div class="rep"><button data-pose="Visible par moi seul">Moi</button><button data-pose="Visible par mes contacts">Mes contacts</button><button data-pose="Visible par tout le monde">Tous</button></div>`)}</div>`,
       css: `${BASE}${FFCSS}${VOILE}
 .p { position: absolute; inset: 84px 0 auto; padding: 24px 16px 18px; background: var(--ink); color: var(--surface); clip-path: inset(50% 0 50% 0); transition: clip-path 180ms ease-in; }
 .p h4 { font-size: 26px; letter-spacing: -.01em; margin-bottom: 18px; }
@@ -748,7 +748,7 @@ const fenetre = {
     },
     {
       id: 'deux-temps', name: 'En deux temps', idea: 'La question d’abord, seule ; les réponses se déroulent dessous, puis l’envoi : la fenêtre change de taille.',
-      html: `<div class="box">${fiche()}<div class="voile"></div>${dlg(`<div class="rang"><div class="pas"><h4>Avec qui ?</h4><button class="ch" data-q="Léa et Karim">Léa et Karim</button><button class="ch" data-q="La coloc">La coloc</button><button class="ch" data-q="Mes contacts">Mes contacts</button></div><div class="pas"><button class="ret">← Avec qui</button><h4 class="qui">La coloc</h4><button class="k plein env">Envoyer</button></div></div>`)}</div>`,
+      html: `<div class="box">${fiche()}<div class="voile"></div>${dlg(`<div class="rang"><div class="pas"><h4>Avec qui ?</h4><button class="ch" data-q="Léa et Karim">Léa et Karim</button><button class="ch" data-q="La coloc">La coloc</button><button class="ch" data-q="Mes contacts">Mes contacts</button></div><div class="pas"><button class="ret">← Avec qui</button><h4 class="qui">La coloc</h4><button class="k plein env">Envoyer</button></div></div>`)}</div>`,
       css: `${BASE}${FFCSS}${VOILE}
 .p { position: absolute; left: 50%; top: 50%; width: 270px; height: 236px; margin-left: -135px; border-radius: calc(var(--r) * 2); background: var(--surface); translate: 0 -50%; overflow: hidden; opacity: 0; transition: opacity 60ms 160ms, height 200ms cubic-bezier(.5, 0, .3, 1); }
 .box:not([data-on]) .p { height: 60px; }
@@ -1385,7 +1385,7 @@ const bandeau = {
 .fond { inset: 130px 0 auto; }
 .p { position: absolute; inset: 0 0 auto; transform: translateY(-104px); transition: transform 340ms cubic-bezier(.5, -.5, .3, 1); }
 .box[data-on] .p { transform: none; transition: transform 700ms cubic-bezier(.3, .1, .2, 1); }
-.to { height: 104px; padding: 22px 16px 0; background: repeating-linear-gradient(var(--sunken) 0 24px, color-mix(in srgb, var(--ink) 16%, var(--sunken)) 24px 26px); border-bottom: 8px solid var(--ink); }
+.to { height: 104px; padding: 26px 16px 0; background: repeating-linear-gradient(var(--sunken) 0 24px, color-mix(in srgb, var(--ink) 16%, var(--sunken)) 24px 26px); border-bottom: 8px solid var(--ink); }
 .to p { font-size: 22px; line-height: 26px; font-weight: 700; }
 .to small { font-size: 15px; line-height: 26px; }
 .p .f { position: absolute; right: 22px; top: 100%; height: 56px; transition: transform 120ms; }
@@ -1395,18 +1395,20 @@ const bandeau = {
       js: couche,
     },
     {
-      id: 'coin', name: 'Coin corné', idea: 'Le coin de la page se corne et le message est dessous ; il se referme comme une page.',
-      html: `<div class="box"><div class="fond"><button class="k ouvre">Revoir</button><h4>Ce soir, gratin de courge</h4><p>40 min, pour 4 personnes.</p></div>${ban('<i class="biais"></i><button class="f" aria-label="Fermer">×</button><b>Bienvenue, Léa</b><p>Choisis trois repas</p>')}</div>`,
+      id: 'en-bas', name: 'Sous le pouce', idea: 'Il monte du bas, avec deux grands boutons : la page reste entière et la réponse est à portée de main.',
+      html: `<div class="box">${accueil}${ban('<b>Bienvenue, Léa</b><p>Choisis trois repas, la liste suit.</p><div class="r"><button class="f">Plus tard</button><button class="f oui">Choisir</button></div>')}</div>`,
       css: `${BASE}${BCSS}
-.fond { inset: 0; }
-.fond h4 { max-width: 150px; margin-top: 82px; font-size: 22px; }
-.p { position: absolute; right: 0; top: 0; width: 230px; height: 230px; padding: 46px 12px 0 0; background: var(--accent); color: var(--accent-ink); text-align: right; clip-path: polygon(100% 0, 100% 0, 100% 0); transition: clip-path 280ms cubic-bezier(.5, 0, .8, .4); }
-.box[data-on] .p { clip-path: polygon(0 0, 100% 0, 100% 100%); transition: clip-path 620ms cubic-bezier(.3, 1.2, .4, 1); }
-.biais { float: left; width: 218px; height: 184px; shape-outside: polygon(20% 0, 100% 100%, 0 100%, 0 0); shape-margin: 12px; }
-.p b { display: block; font-size: 18px; line-height: 1.2; }
-.p .f { position: absolute; right: 4px; top: 2px; }
-.p p { font-size: 15px; }
-.p :focus-visible { outline-color: var(--accent-ink); outline-offset: -4px; }${RM}`,
+.fond { inset: 0 0 auto; }
+.fond p { margin-bottom: 14px; }
+.p { position: absolute; inset: auto 0 0; padding: 16px; background: var(--ink); color: var(--surface); transform: translateY(101%); transition: transform 260ms cubic-bezier(.5, 0, .9, .5); }
+.box[data-on] .p { transform: none; transition: transform 520ms ${SPR}; }
+.p::after { content: ""; position: absolute; inset: 100% 0 auto; height: 40px; background: var(--ink); }
+.p b { font-size: 20px; line-height: 1.2; }
+.r { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.r .f { width: 100%; height: 48px; border: 1.5px solid var(--surface); font-size: 16px; font-weight: 600; }
+.r .f:hover { background: color-mix(in srgb, var(--surface) 16%, transparent); }
+.r .oui, .r .oui:hover { background: var(--surface); color: var(--ink); }
+.p :focus-visible { outline-color: var(--surface); }${RM}`,
       js: couche,
     },
     {
@@ -1527,7 +1529,7 @@ section + section { border-top: 1px solid var(--line); }
     },
     {
       id: 'et-apres', name: 'Et après ?', idea: 'Le bas de page propose la suite avant les règles : on repart au lieu de s’arrêter.',
-      html: `<div class="box"><div class="pi"><button class="su"><small>Et après ?</small><b>Semaine du 28 décembre</b><i aria-hidden="true"></i></button><div class="ls">${LEG.slice(0, 3).map(lien).join('')}</div></div>${fin}</div>`,
+      html: `<div class="box"><div class="pi"><button class="su"><small>Et après ?</small><b>Semaine du 28 décembre</b><i aria-hidden="true"></i></button><div class="ls">${LEG.slice(0, 3).map(lien).join('')}</div></div>${fin}</div>`,
       css: `${BASE}${FINCSS}${LK}
 .pi { position: absolute; inset: auto 0 0; }
 .su { position: relative; display: block; width: 100%; padding: 20px 74px 22px 16px; border: 0; background: color-mix(in srgb, var(--accent) 15%, var(--surface)); text-align: left; cursor: pointer; overflow: hidden; }

@@ -212,9 +212,10 @@ const sections = index.libs.map((l, i, all) => {
   const tail = document.createElement('a');
   tail.className = 'h-tail';
   tail.href = next ? `#lib-${next.id}` : 'blocks.html';
-  tail.innerHTML = next
+  const names = next ? next.parts.map((t) => index.parts[t].name) : index.blocks.map((b) => b.title);
+  tail.innerHTML = `<ul aria-hidden="true">${names.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` + (next
     ? `<span class="l-label">Next library</span><strong><span class="c">${next.code}</span>${esc(next.name)}</strong><small>${plural(next.parts.length, 'part')}</small>`
-    : `<span class="l-label">Then</span><strong>Blocks</strong><small>whole screens built from these parts</small>`;
+    : `<span class="l-label">Then</span><strong>Blocks</strong><small>whole screens built from these parts</small>`);
   const grid = $('.h-grid', s);
   grid.append(...Object.values(cards), tail);
   gallery.append(s);

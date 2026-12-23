@@ -1,7 +1,7 @@
 {
  "tag": "vg-presence",
- "name": "State gallery",
- "d": "The agent's mark",
+ "name": "Presence mark",
+ "d": "The agent's mark: one trace, eight states",
  "lib": "presence",
  "code": "PR·03",
  "flagship": false,
@@ -11,12 +11,12 @@
    "title": "Eight states, one trace",
    "note": "Each state is a different geometry of the same seven strokes, so states are told apart without motion and without colour. Offline is the only one that leaves the agent colour.",
    "stage": "pad",
-   "width": 0,
+   "width": 620,
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<div class=\"ex-row-center\">\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"idle\"></vg-presence><p class=\"ex-label\">Idle</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"listening\" level=\"0.5\"></vg-presence><p class=\"ex-label\">Listening</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"thinking\"></vg-presence><p class=\"ex-label\">Thinking</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"speaking\" level=\"0.6\"></vg-presence><p class=\"ex-label\">Speaking</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"acting\"></vg-presence><p class=\"ex-label\">Acting</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"waiting\"></vg-presence><p class=\"ex-label\">Waiting</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"error\"></vg-presence><p class=\"ex-label\">Error</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"offline\"></vg-presence><p class=\"ex-label\">Offline</p></div>\n</div>",
-   "code": "<div class=\"ex-row-center\">\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"idle\"></vg-presence><p class=\"ex-label\">Idle</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"listening\" level=\"0.5\"></vg-presence><p class=\"ex-label\">Listening</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"thinking\"></vg-presence><p class=\"ex-label\">Thinking</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"speaking\" level=\"0.6\"></vg-presence><p class=\"ex-label\">Speaking</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"acting\"></vg-presence><p class=\"ex-label\">Acting</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"waiting\"></vg-presence><p class=\"ex-label\">Waiting</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"error\"></vg-presence><p class=\"ex-label\">Error</p></div>\n  <div class=\"ex-stack\"><vg-presence size=\"40\" state=\"offline\"></vg-presence><p class=\"ex-label\">Offline</p></div>\n</div>",
+   "body": "<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--vg-s-8) var(--vg-s-5); justify-items: center; text-align: center\">\n  <div><vg-presence size=\"96\" state=\"idle\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Idle</p></div>\n  <div><vg-presence size=\"96\" state=\"listening\" level=\"0.5\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Listening</p></div>\n  <div><vg-presence size=\"96\" state=\"thinking\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Thinking</p></div>\n  <div><vg-presence size=\"96\" state=\"speaking\" level=\"0.6\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Speaking</p></div>\n  <div><vg-presence size=\"96\" state=\"acting\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Acting</p></div>\n  <div><vg-presence size=\"96\" state=\"waiting\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Waiting</p></div>\n  <div><vg-presence size=\"96\" state=\"error\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Error</p></div>\n  <div><vg-presence size=\"96\" state=\"offline\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Offline</p></div>\n</div>",
+   "code": "<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--vg-s-8) var(--vg-s-5); justify-items: center; text-align: center\">\n  <div><vg-presence size=\"96\" state=\"idle\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Idle</p></div>\n  <div><vg-presence size=\"96\" state=\"listening\" level=\"0.5\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Listening</p></div>\n  <div><vg-presence size=\"96\" state=\"thinking\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Thinking</p></div>\n  <div><vg-presence size=\"96\" state=\"speaking\" level=\"0.6\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Speaking</p></div>\n  <div><vg-presence size=\"96\" state=\"acting\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Acting</p></div>\n  <div><vg-presence size=\"96\" state=\"waiting\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Waiting</p></div>\n  <div><vg-presence size=\"96\" state=\"error\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Error</p></div>\n  <div><vg-presence size=\"96\" state=\"offline\"></vg-presence><p class=\"ex-label\" style=\"margin: 0\">Offline</p></div>\n</div>",
    "react": ""
   },
   {
@@ -61,7 +61,7 @@
  ],
  "card": {
   "ex": "states",
-  "width": 0,
+  "width": 620,
   "height": 0,
   "stage": "pad"
  },

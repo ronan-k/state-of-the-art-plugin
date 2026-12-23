@@ -1,5 +1,8 @@
-<vg-example id="live" title="Live bars" note="The recent level history as bars, fed with push() about 20 times a second. Pause the source: it freezes, greys out and says Paused instead of decaying into a fake silence." card>
-  <vg-waveform id="wf" mode="bars" label="Customer’s voice"></vg-waveform>
+<vg-example id="live" title="Live bars" note="The recent level history as bars, fed with push() about 20 times a second. Pause the source: it freezes, greys out and says Paused instead of decaying into a fake silence." width="520" card>
+  <div class="ex-panel ex-stack">
+    <div class="ex-rows"><div><span><strong>Camille Durand</strong><small>Phone call about order 4821</small></span><span>Live</span></div></div>
+    <vg-waveform id="wf" mode="bars" height="96" label="Customer’s voice"></vg-waveform>
+  </div>
   <div class="ex-bar" data-nocode data-nocard>
     <button type="button" id="wf-pause" aria-pressed="false">Pause the source</button>
     <button type="button" id="wf-reset">Reset</button>

@@ -1,5 +1,9 @@
-<vg-example id="overview" title="Where it stands" note="Move on: the colour leaves one chevron by its point and enters the next. On a phone only the step it is at keeps its words." width="640" card>
-  <vg-chevron-steps id="cs" label="Your bag" current="stitch" pickable></vg-chevron-steps>
+<vg-example id="overview" title="Where each one stands" note="Move the first on: the colour leaves one chevron by its point and enters the next. On a phone only the step it is at keeps its words." width="640" card>
+  <div class="ex-panel ex-stack-lg">
+    <div><p class="ex-label">Weekend bag, cognac</p><vg-chevron-steps id="cs" label="Weekend bag" current="stitch" pickable></vg-chevron-steps></div>
+    <div><p class="ex-label">Belt, two buckles</p><vg-chevron-steps label="Belt" current="3" steps='["Cut","Stitched","Waxed","Sent"]'></vg-chevron-steps></div>
+    <div><p class="ex-label">Card holder, green</p><vg-chevron-steps label="Card holder" current="0" steps='["Cut","Stitched","Waxed","Sent"]'></vg-chevron-steps></div>
+  </div>
   <div class="ex-bar" data-nocode>
     <button type="button" id="cs-back">Back</button>
     <button type="button" id="cs-next">Move on</button>
