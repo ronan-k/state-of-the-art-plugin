@@ -5,8 +5,8 @@
 import { define, html, css, TIERS } from '../core/element.js';
 import { tierLabel, tierName } from '../agent/_tiers.js';
 import { icon } from '../core/icons.js';
-import { VgObserveElement, observeStyles, tipNode } from './_base.js';
-import { toolHealth, sparkPoints, fmtMs, pct, countOf, plural, dayShort } from './_util.js';
+import { VgObserveElement, observeStyles, tipNode, fmtMs, fmtCount } from './_base.js';
+import { toolHealth, sparkPoints, pct, countOf, plural, dayShort } from './_util.js';
 import { NEUTRAL } from './_palette.js';
 
 const HEADS = ['Tool', 'Calls', 'Errors', 'p95 latency', 'Needs approval', 'Approvals changed'];
@@ -108,7 +108,7 @@ export class VgToolHealth extends VgObserveElement {
       <section class="panel" aria-label="${this.heading}">
         <header class="head">
           <h3 class="title">${this.heading}</h3>
-          <p class="sub">${plural(rows.length, 'tool')} · ${total.toLocaleString('en')} calls${flagged ? html` · <span class="state" data-s="warn">${icon('alert', 12)} ${plural(flagged, 'tool')} to look at</span>` : ''}</p>
+          <p class="sub">${plural(rows.length, 'tool')} · ${fmtCount(total)} calls${flagged ? html` · <span class="state" data-s="warn">${icon('alert', 12)} ${plural(flagged, 'tool')} to look at</span>` : ''}</p>
         </header>
         <div class="t" role="table" aria-label="Health of each tool" aria-rowcount="${rows.length + 1}">
           <div class="hr" role="row">
@@ -118,7 +118,7 @@ export class VgToolHealth extends VgObserveElement {
             <div class="rowgroup ${r.flag ? 'flagged' : ''}" data-key="${r.tool}">
               <div class="tr" role="row">
                 <div class="c-name" role="cell"><div class="name"><span class="mono">${r.tool}</span>${r.tier ? html`<span class="tier" data-tier="${tierName(r.tier)}">${tierLabel(r.tier)}</span>` : ''}</div></div>
-                <div class="num" role="cell"><span class="lbl" aria-hidden="true">Calls</span><span class="big">${r.calls.toLocaleString('en')}</span></div>
+                <div class="num" role="cell"><span class="lbl" aria-hidden="true">Calls</span><span class="big">${fmtCount(r.calls)}</span></div>
                 <div role="cell"><span class="lbl" aria-hidden="true">Errors</span>
                   <span class="big">${(r.errorRate * 100).toFixed(r.errorRate < 0.1 ? 1 : 0)}%</span>
                   <span class="ebar" aria-hidden="true"><i style="width:${r.errors ? ((r.errorRate / scale) * 100).toFixed(1) : 0}%;${r.errors ? '' : 'display:none'}"></i></span>

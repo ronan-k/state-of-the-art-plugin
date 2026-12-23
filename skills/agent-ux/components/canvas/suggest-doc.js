@@ -180,10 +180,10 @@ export class VgSuggestDoc extends VgElement {
           ${c.pending ? html`
             <span class="bulk">
               <button class="btn btn-sm" data-click="onSuggestRejectAll" ${this.busy ? html`disabled` : ''}>Reject all</button>
-              <button class="btn btn-sm btn-primary" data-click="onSuggestAcceptAll" ${this.busy || !bulkIds.length ? html`disabled` : ''}
+              ${bulkIds.length ? html`<button class="btn btn-sm btn-primary" data-click="onSuggestAcceptAll" ${this.busy ? html`disabled` : ''}
                 title="${bulkIds.length < c.pending ? 'Suggestions that change a fact or that conflict are left for you to read' : ''}">
                 ${cicon('check', 14)} Accept ${bulkIds.length === c.pending ? 'all' : bulkIds.length}${bulkIds.length === c.pending ? '' : ` of ${c.pending}`}
-              </button>
+              </button>` : ''}
             </span>` : ''}
         </header>
         ${this._note ? html`

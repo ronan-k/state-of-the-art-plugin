@@ -3,8 +3,8 @@
 // and what it cost. Five hundred rows are rendered in chunks so the first screen is instant.
 import { define, html, css, announce } from '../core/element.js';
 import { icon } from '../core/icons.js';
-import { VgObserveElement, observeStyles, fmtCost } from './_base.js';
-import { RUN_STATUS, sortRows, filterRuns, statusCounts, nextSort, fmtMs, dateTime, plural } from './_util.js';
+import { VgObserveElement, observeStyles, fmtCost, fmtMs } from './_base.js';
+import { RUN_STATUS, sortRows, filterRuns, statusCounts, nextSort, dateTime, plural } from './_util.js';
 
 const COLS = [
   { key: 'status', label: 'Status', cls: 'c-st' },
