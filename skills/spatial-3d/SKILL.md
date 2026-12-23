@@ -3,7 +3,7 @@ name: spatial-3d
 description: "Use when an agent must build or generate 3D or spatial content it can check itself: a 3D model or assembly from code (CAD parts, product shapes, scenes), a floor plan or photos turned into a 3D building, or a map or address turned into a 3D neighbourhood from open data, or a scene a language model generates inside an app from the user's words. Chooses a headless tool the agent drives by command line or MCP, builds in a loop where the tool's own geometry checks (floating parts, parts passing through each other, thin walls, non-watertight meshes) feed the next edit, writes a verification contract before building from a reference (the traced result must overlap the source within a stated tolerance), and keeps a count of what was measured, inferred and guessed when data is open or incomplete, and, when the model itself emits the scene, constrains it to a typed scene contract that code validates (ground rule, bounds, defaults) instead of a prose rule. Use it when 3D output \"looks plausible\" but walls cross, objects float, scale is wrong or invented details are passed off as fact. Not for the look of a web 3D scene (anti-slop-ui), its animation (ai-motion-design or ui-motion), the general builder/judge setup (agent-harness) a running operations simulation (simulation-twin) nor video or image generation models."
 ---
 
-Version 0.8 · Updated 2026-12-22 · Status: active · Next review: 2027-01-11
+Version 0.9 · Updated 2026-12-23 · Status: active · Next review: 2027-01-11
 
 # Spatial 3D: build what the agent can measure
 

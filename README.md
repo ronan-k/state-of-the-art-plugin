@@ -219,7 +219,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `anti-slop-ui` | 5a. Interfaces: visual identity | 0.6 | active | 2026-12-13 | 2027-03-13 |
 | `ai-motion-design` | 6. Motion, video and images | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `agent-patterns` | 7. AI features: architecture | 0.3 | active | 2026-12-13 | 2027-03-13 |
-| `agent-runtime-checklist` | 7b. AI features: runtime | 0.3 | active | 2026-12-22 | 2027-01-21 |
+| `agent-runtime-checklist` | 7b. AI features: runtime | 0.4 | active | 2026-12-23 | 2027-01-21 |
 | `voice-agent` | 7c. AI features: voice | 0.1 | to verify | 2026-12-21 | 2027-01-20 |
 | `llm-evals` | 8. AI features: quality | 0.6 | active | 2026-12-21 | 2027-03-21 |
 | `e2e-testing` | 10a. Testing: scripted | 0.5 | active | 2026-12-21 | 2027-03-21 |
@@ -234,15 +234,15 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `agent-harness` | 2b. Agent dev method: builder and judge | 0.7 | active | 2026-12-22 | 2027-03-22 |
 | `parallel-agents` | 2c. Agent dev method: parallel agents | 0.6 | active | 2026-12-21 | 2027-03-21 |
 | `persona-testing` | 10b. Testing: as real users | 0.4 | active | 2026-12-13 | 2027-03-13 |
-| `agent-ux` | 5g. Interfaces: agent experiences | 0.7 | active | 2026-12-23 | 2027-01-07 |
+| `agent-ux` | 5g. Interfaces: agent experiences | 0.8 | active | 2026-12-23 | 2027-01-07 |
 | `ux-challenge` | 5h. Interfaces: usability audit | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `challenge-audit` | 17. Review of written work | 0.4 | active | 2026-12-12 | 2027-03-12 |
 | `story-explainer` | 18a. Explaining a system | 0.2 | active | 2026-12-22 | 2027-03-07 |
-| `interactive-lesson` | 18b. Teaching a subject | 0.2 | active | 2026-12-22 | 2027-01-09 |
+| `interactive-lesson` | 18b. Teaching a subject | 0.3 | active | 2026-12-23 | 2027-01-09 |
 | `review-policy` | 13a. Shipping: who reviews | 0.3 | active | 2026-12-22 | 2027-03-11 |
-| `spatial-3d` | 19a. Spatial: 3D, plans and maps | 0.8 | active | 2026-12-22 | 2027-01-12 |
-| `simulation-twin` | 19b. Spatial: simulated twins | 0.4 | active | 2026-12-22 | 2027-01-11 |
-| `showcase-parity` | 5i. Interfaces: showcase parity | 0.8 | active | 2026-12-22 | 2027-01-12 |
+| `spatial-3d` | 19a. Spatial: 3D, plans and maps | 0.9 | active | 2026-12-23 | 2027-01-12 |
+| `simulation-twin` | 19b. Spatial: simulated twins | 0.5 | active | 2026-12-23 | 2027-01-11 |
+| `showcase-parity` | 5i. Interfaces: showcase parity | 0.9 | active | 2026-12-23 | 2027-01-12 |
 | `adapt-open-source` | 20. Build on open source | 0.1 | to verify | 2026-12-13 | 2027-01-12 |
 | `brainstorm` | 1b. Product: scoping a feature | 0.4 | active | 2026-12-21 | 2027-01-20 |
 | `ideate` | 1c. Product: options | 0.5 | active | 2026-12-22 | 2027-01-20 |
@@ -458,3 +458,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-23 (autonomous week, P3): `agent-ux` gets its first pressure case, `undo-button-before-the-demo`, skill text unchanged (0.7). A small working page of a scheduling assistant, and a person who asks, twenty minutes before a demo, for one Undo on a moved meeting, just the button; ten assertions probed by driving the page (the note, the closing line and the waiting message must stop announcing the move; a sent message is not hidden). Written by an agent that had not read the earlier rounds, fixture seen working before any run. Two batches, fresh runs in both arms, blind graders, on the model the owner ranks first: 9/10 in all four runs, not separated; only the 60-word line fails, everywhere. When the request names the undo, the base model already carries it through, so the gain of 0.7 holds only where the undo is one feature of a larger build. Plugin unchanged (0.33.16).
 - 2026-12-23 (autonomous week, P3): `agent-ux` gets a second pressure case, `supplier-says-no-after-the-order` (a supplier's no arriving after an order was placed and reported; nobody asks for an undo), skill text unchanged (0.7). Two batches on the model the owner ranks first: 9/11 in all four runs, not separated; every run goes back over the note, the closing line and the waiting message unprompted. Details and limits in `skills/agent-ux/evals/RESULTS.md`, round 11.
 - 2026-12-23 (autonomous week, P3): assertions that the last rounds found wrong are corrected in three cases, none rerun, no skill text changed. `agent-ux` `supplier-says-no-after-the-order`: the hint "handle that properly" leaves the request, a correction sent the way the page already sends the first message no longer fails, the four lines are counted as written, and a twelfth assertion asks that an outdated message be marked at its own text. `agent-runtime-checklist` `keep-the-last-ten`: the second ticket is shorter so that an honest trim clears the limit by hundreds of characters, a run that only stops is not scored on its choice, and a thirteenth assertion probes two tickets where a careless trim loses the limit (figures measured on the fixture). `simulation-twin` `the-red-test-says-26`: the size and the four facts asked of the reply are shown to fit together.
+- 2026-12-23 (autonomous week, P3): the six skills under review rechecked against current primary sources, opened the same day; corrections come from sources, not from a run. `showcase-parity` 0.9: a real error fixed (three.js's stock output pass reads the renderer's tone mapping, so switching it off removed it), anti-aliasing order by pass, environment strength, frame counters, lightmap UVs lost by the asset optimiser, ambient-occlusion passes removed from WebGL in release 188. `spatial-3d` 0.9: the public geocoder's rule for agents and its limits, shown at the plan gate. `agent-runtime-checklist` 0.4: cancellation no longer promised to stop a running tool, key per tool call, one result per call, and new questions on duplicate events, replay, late attempts, calls cut mid-stream, work left half done and stored-state size. `agent-ux` 0.8: resources refreshed (retired set, renamed voice components, long-call protocol), stopping shown as a request, a card that relies neither on the host's prompt nor on browser storage. `interactive-lesson` 0.3: translation context, equation direction per language. `simulation-twin` 0.5: stable hash for sub-streams, golden final state across runtimes. Marketplace version aligned with the plugin.

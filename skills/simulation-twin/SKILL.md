@@ -3,7 +3,7 @@ name: simulation-twin
 description: "Use when an agent must build a digital twin or operations simulator with a 3D or 2D view (warehouse with robots, factory, supply chain, delivery network, traffic, any \"simulate it, inject a failure, compare what-if\" app): a deterministic seeded simulation core that runs and is tested without a screen, one typed state contract shared by engine, renderer and AI copilot, injected failures as data, what-if runs on cloned engines against a same-seed baseline, a copilot grounded in the live state that can also raise attention flags and request typed, approval-gated actions in connected systems, and visual checks on fixed-seed screenshots. Use it when a simulation \"looks alive\" but nobody can say if its numbers are right, when robots clip through each other, or when the demo cannot be reproduced. Not for checking static 3D geometry (spatial-3d), the look of the scene (anti-slop-ui), its animation (ui-motion), or a lesson with one small solver (interactive-lesson)."
 ---
 
-Version 0.4 · Updated 2026-12-22 · Status: active · Next review: 2027-01-11
+Version 0.5 · Updated 2026-12-23 · Status: active · Next review: 2027-01-11
 
 # Simulation twin: the engine is the product, the 3D view is a window on it
 
@@ -23,11 +23,11 @@ If the product has a server, the same core can run in two places: on the server 
 
 ## 2. Determinism is the property everything else stands on
 
-- **One seeded random stream**, a small known algorithm. No wall clock, no unseeded random call, no iteration over unordered collections in the core. Sub-streams are derived by hashing the seed with a label, so adding a feature does not shift every other random draw.
+- **One seeded random stream**, a small known algorithm. No wall clock, no unseeded random call, no iteration over unordered collections in the core. Sub-streams are derived by hashing the seed with a label (a stable hash: Python's built-in `hash()` of a string changes at every start), so adding a feature does not shift every other random draw.
 - **Fixed time step.** The core advances in ticks (for example 100 ms of simulated time, or 15 s for a day-scale model). The renderer interpolates between snapshots; it never decides how far time moves.
 - **Frame rate must not change the story.** Test that advancing in many odd-sized chunks gives the same state as advancing once. This catches the classic bug where rules depend on the render delta.
 - **Same seed, same state**: run two engines for a few thousand ticks and compare their whole state as sorted JSON.
-- **Two runtimes, one stream**: if the core exists twice (server and browser), keep golden values for the random generator's first outputs and run the same expectations in both test suites.
+- **Two runtimes, one stream**: if the core exists twice (server and browser), keep golden values for the random generator's first outputs and for the state after a long run, and run the same expectations in both test suites. The generator alone is not enough: functions such as sine or exponential may differ in the last digits between runtimes.
 - A seeded demo is a feature: the same seed gives the same day, so the chart, the copilot's answer and the 3D scene tell the same story, and a bug report is "seed 7, tick 3000".
 
 ## 3. What makes a twin credible rather than decorative
