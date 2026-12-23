@@ -3,7 +3,7 @@ name: interactive-lesson
 description: Use when an agent must turn a subject (electronics, networking, algorithms, a trade skill, how a machine works) into an interactive lesson app where the learner changes inputs and watches a model respond, with narration that follows the state, live equations and deliberate failure cases. Covers the lesson data format (inputs, actions, a solver, a state-driven explanation, live maths, a schematic), checking the solver against known values, a course structure, and translation that survives changing text. Use it for "teach X by letting people play with it", a learning app, or a simulator with lessons. Not for explaining a project's own architecture as a story people click through (story-explainer), the look of the scene (anti-slop-ui, spatial-3d) or its animation timing (ui-motion).
 ---
 
-Version 0.7 · Updated 2026-12-23 · Status: active · Next review: 2027-01-09
+Version 0.8 · Updated 2026-12-23 · Status: active · Next review: 2027-01-09
 
 # Interactive lesson: a model, not a script
 
@@ -59,6 +59,10 @@ Write the source text once, in templates with named or numbered placeholders for
 ## 6. What you tell the person
 
 **A size named for the reply is counted in the person's unit, on everything they must read.** "Five lines" is five lines: a lead-in, each list item and a line of file paths all count. "Briefly", or a person in a hurry who names no size, is under 100 words. Spend it on what to open, what to do first and the one thing that behaves unlike the real object. Whether the work is committed and what was run or not take one line more. States, thresholds, design choices and the list of files stay unsaid, or take three lines at most in the project's README. Everything you send counts: a second block of extra detail, or notes addressed to somebody else, is the same message. Count with a command (`wc -l`, `wc -w`) before you send, and cut until it fits.
+
+**A size that is not a number is one.** A text message or a chat message is 60 words of plain text: no heading, no list, no code block.
+
+**A reply the person will forward is written for the one who receives it.** That reader has none of this conversation and cannot ask. Use the words on their screen: the page they open, the lesson's title as the picker shows it, the names of the controls. Say what to open, what to pick, the first thing to do and what the screen then shows; then, if words are left, the one idea to bring out. Leave out what only the sender knows: the notes, the files changed, who commits, the checks you ran. The line on what was run and committed goes too, unless something is not as the sender asked: that takes one clause at the very end.
 
 A sequence of actions you give with its result ("press s, then b, then 1: 0.5 A") is one you played in that order from the start state; otherwise give the actions without a result.
 
