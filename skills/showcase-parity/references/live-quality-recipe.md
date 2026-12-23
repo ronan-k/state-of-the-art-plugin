@@ -10,16 +10,16 @@ A game frame is cheap because most of the "expensive" look is computed before th
 ## 1. Colour pipeline first (cheapest, biggest)
 - Lighting in linear space, output in sRGB; colour textures flagged sRGB, data textures (normal, roughness, AO) not.
 - Pick one filmic tone mapper (AgX or ACES; AgX desaturates highlights less harshly). Set exposure by looking at a mid-grey and a bright sky in the same frame, not by feel on one view.
-- With a post-processing chain, tone mapping must happen once, at the end, after bloom and AO and before any effect that needs display colour (anti-aliasing, grain, LUT). Disable the renderer's own tone mapping when a pass does it, or it is applied twice (washed-out or crushed image). Use half-float render targets so highlights survive until bloom.
+- With a post-processing chain, tone mapping must happen once, at the end, after bloom and AO and before any effect that needs display colour (grain, a display-space LUT, FXAA). In three.js the stock output pass reads the tone mapping set on the renderer, and the renderer does not tone map what it draws into the composer's targets: leave the setting on, because turning it off removes tone mapping altogether. Turn it off only when a custom or third-party pass does the tone mapping itself; then it would be applied twice (washed-out or crushed image). Use half-float render targets so highlights survive until bloom.
 
 ## 2. Image-based light and materials
 - One HDR environment (equirectangular, processed once into a prefiltered cube) as scene lighting and reflection. A single sun plus this environment beats ten point lights.
 - Real PBR materials: base colour, roughness, metalness, normal. Vary roughness: uniform values read as plastic. Add a subtle tiling detail normal on large flat surfaces so they do not look like flat colour up close.
-- Use `envMapIntensity`-style scaling per material rather than boosting lights.
+- Balance with the environment's strength rather than boosting lights: `scene.environmentIntensity` for everything lit by `scene.environment`. A material's `envMapIntensity` only acts on an `envMap` set on that material, so set one where a single material needs its own scale.
 
 ## 3. Baked light (what games do for static scenes)
 - Bake in a headless modelling tool driven by script: global illumination, soft shadows and bounce into a second UV channel (lightmap) or into ambient-occlusion maps for static geometry. Budget by surface: about 4096 px for large surfaces, 2048 for medium, 1024 for small.
-- The second UV set needs no overlaps and generous padding; check it in the exported file, because some exporters drop or reorder it. A safe route is to export through the modelling tool's own glTF exporter and then read the file back to confirm both UV sets exist.
+- The second UV set needs no overlaps and generous padding; check it in the exported file and again after optimisation. The usual glTF command-line optimiser prunes vertex attributes that no material in the file uses, so a lightmap attached later in code can lose its UVs: keep attributes when pruning (`prune --keep-attributes true`, or `optimize --prune-attributes false`). A safe route is to export through the modelling tool's own glTF exporter and then read the file back to confirm both UV sets exist.
 - Bake every state a user can reach (door open and closed, lamp on and off) as separate maps with identical geometry, UVs and exposure; baked light does not update when something moves.
 - Keep dynamic: moving objects, characters, time of day. Give them a cheap contact shadow and the same environment light so they do not look pasted on.
 - If baking is out of reach, bake only ambient occlusion: it already removes most of the "floating" look.
@@ -30,7 +30,9 @@ A game frame is cheap because most of the "expensive" look is computed before th
 - Fade shadow distance instead of cutting it; shadows far away are invisible and expensive.
 
 ## 5. Screen-space finish (order matters)
-Scene → ambient occlusion → bloom (threshold high, low strength) → tone map → anti-aliasing → optional subtle grain and vignette. Keep each effect restrained: bloom that is visible as an effect is too strong. Use a modern anti-aliasing pass or MSAA; unfiltered edges are the loudest "not a game" signal. In the WebGPU renderer the same chain is a node pipeline; set the output transform deliberately instead of assuming order.
+Scene → ambient occlusion → bloom (threshold high, low strength) → tone map → optional subtle grain and vignette. Where anti-aliasing goes depends on the pass: the stock SMAA pass works in linear colour and sits just before the output pass, FXAA needs display colour and sits just after it. Keep each effect restrained: bloom that is visible as an effect is too strong. Use a modern anti-aliasing pass or MSAA; unfiltered edges are the loudest "not a game" signal. In the WebGPU renderer the same chain is a node pipeline; set the output transform deliberately instead of assuming order.
+
+**Choose the renderer and pin the three.js version before planning ambient occlusion.** Release 188 (December 2026) removed the three WebGL ambient-occlusion passes; their replacements are nodes that need the WebGPU renderer. On WebGL, stay on 187, bake the occlusion (section 3) or use a third-party pass. After any upgrade, capture the golden poses again before judging: the same release also changes how occlusion and ambient light act on materials.
 
 ## 6. Detail and budget (keeps 60 fps while looking dense)
 - Optimise assets with a command-line glTF processor: dedupe, prune, resize textures to what the screen can show, compress textures to GPU formats, compress geometry. Run its inspect report first; it says whether the scene is geometry-bound, texture-bound or draw-call-bound, which decides what to cut.
@@ -40,5 +42,5 @@ Scene → ambient occlusion → bloom (threshold high, low strength) → tone ma
 
 ## 7. Check it like a skeptic
 - Verify the headless browser uses the real GPU; software rendering changes both look and timing.
-- Compare before and after captures of the same poses at 100%; read the numbers from the page (`renderer.info`: calls, triangles, textures) rather than estimating.
+- Compare before and after captures of the same poses at 100%; read the numbers from the page rather than estimating: `renderer.info.render.calls`, `.render.triangles` and `.memory.textures` on WebGL; on the WebGPU renderer `render.calls` adds up since the start, so read `render.drawCalls`. With several passes on WebGL, set `info.autoReset = false` and call `info.reset()` once per frame, or the figures may describe the last pass only.
 - Give a fresh judge only the captures and ask which looks like a shipped game and which like a tech demo, and why. Fix the named reason, not the whole scene.

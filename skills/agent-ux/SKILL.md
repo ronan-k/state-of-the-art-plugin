@@ -3,13 +3,13 @@ name: agent-ux
 description: "Use whenever you design or build the screen of a product where an AI agent acts for the user (copilot panel, agent console, chat with tool calls, background agent, a card inside another assistant): what to show before it acts (plan, autonomy level, approvals), while it works (steps, tool calls, stop and pause, streaming that stays stable), and after (receipts, undo, evidence, escalation), which trust signals to measure, plus which ready-made components and generative-UI protocols to build it from. Use it when someone asks for \"a chat UI for our agent\", \"show what the agent is doing\", \"human approval\", \"agent activity log\" or says users don't trust the agent. Not for choosing the agent's architecture or where checkpoints go in the workflow (agent-patterns), general loading, empty and error states (ui-states-feedback), animation timing (ui-motion) nor the visual identity (anti-slop-ui)."
 ---
 
-Version 0.7 · Updated 2026-12-23 · Status: active · Next review: 2027-01-07
+Version 0.8 · Updated 2026-12-23 · Status: active · Next review: 2027-01-07
 
 # Agent UX: the control surface, not the chat box
 
 An agent that answers can be wrong and you ask again. An agent that **acts** changes things: it sends, books, pays, deletes. A chat transcript is the wrong shape for that. The user has to rebuild from scrolling text what was done, cannot stop it, and gets "Done" with no way to see or undo the change. Asked for an agent UI, a coding agent builds the transcript by default. Build the control surface instead: what lets a person set the goal, supervise, and recover.
 
-Status: reported (built from published pattern work and vendor guidelines opened on 2026-12-07, some through a fetch tool's extraction; not yet proven in one of the owner's projects). Sections 4 and 7 rest on practitioner articles only.
+Status: reported (built from published pattern work and vendor guidelines opened on 2026-12-07 and again on 2026-12-23, some through a fetch tool's extraction; not yet proven in one of the owner's projects). Sections 4 and 7 rest on practitioner articles only.
 
 ## 1. Sort the agent's actions by risk first
 List every tool the agent can call and put each in one row. The row decides the UI; don't design one treatment for all.
@@ -37,7 +37,7 @@ If every tool is in the first row (the agent only reads and answers), a good cha
 
 ## 3. While it works
 - **Live steps**: what it is doing now, what is done, what is next, each tool call named in the user's words ("Searching your calendar") with details one click away. A bare spinner or "Thinking…" for more than a few seconds reads as stuck.
-- **Stop is always reachable** and says what happens to partial work. Long runs also get pause and resume.
+- **Stop is always reachable** and says what happens to partial work. Stopping is a request that a running tool may not honour: show "stopping" until the server confirms, then what finished anyway. Long runs also get pause and resume.
 - **Reasons, short**: "because you asked for X, I did Y", tied to something the user said. Not a raw log, not the model's full reasoning.
 - **Doubt is shown**: when the agent is unsure or the request is ambiguous, it asks, offers two or three options, or hands off to a person. It does not guess silently, and a later block by the interface is no reason to guess: when two records fit, the question comes before the proposal. Flag low-confidence results so they get read more carefully.
 - **Budgets** for long runs: time and cost so far against the limit the user set; ask before crossing it.
@@ -54,7 +54,7 @@ If every tool is in the first row (the agent only reads and answers), a good cha
 ## 5. Layout: get the work out of the transcript
 Chat is the input, not the whole product. Keep the conversation for intent and questions; put tasks, results and receipts in their own surfaces (a task list with owner and status, an artifact or canvas beside the chat, a timeline). When the answer is a choice or a form, render the control (generative UI) instead of asking the user to type it; nothing is sent until they confirm.
 
-When your interface is a card **inside someone else's assistant** (an MCP App in a host chat), the host's rules apply, and the vendors' guidelines agree on them: one job per card with at most two actions, no nested scrolling or tabs, no second chat input, and the current state shown in the card itself, not only in the model's text.
+When your interface is a card **inside someone else's assistant** (an MCP App in a host chat), the host's rules apply, and the vendors' guidelines agree on them: one job per card with at most two actions, no nested scrolling or tabs, no second chat input. Show the current state in the card itself too, not only in the model's text (one vendor asks for it; it is sound everywhere). Two things the card cannot count on: that the host asks the person before an action (some hosts let people choose when they are asked, so your server still enforces the approval), and browser storage, which a host can empty when it changes the card's origin. Reload state and receipts from your backend.
 
 ## 6. Build from existing parts
 Don't hand-draw a chat. Start from component sets made for this, then restyle them with the project's tokens (`design-md`): plan, task, tool call, confirmation, reasoning, sources, checkpoint and prompt-input patterns exist ready-made. Names, protocols for agent-driven UI (MCP Apps, A2UI, AG-UI, which combine rather than compete) and pattern catalogs to study are in [`resources.md`](resources.md). This field moves monthly: check the current docs before choosing.

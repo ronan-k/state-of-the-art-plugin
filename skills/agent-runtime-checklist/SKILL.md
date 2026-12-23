@@ -3,26 +3,32 @@ name: agent-runtime-checklist
 description: "Use when you build or review the runtime that runs an LLM agent in your product (the loop, queue, worker or service that calls the model and tools, possibly for minutes or hours) and must make it survive real conditions: crash and resume, retries and idempotent tool calls, cancellation, timeouts and budgets, context compaction, concurrent runs, state and secrets, shutdown, observability. A checklist of edge cases to turn into tests, ordered by how often they bite. Use it before an agent leaves a demo, or after a run that lost work, repeated a side effect or hung. Not for choosing the agent architecture (agent-patterns), prompt or output quality (llm-evals), the safety rule for untrusted content (agent-patterns) nor the build setup of coding agents (agent-harness)."
 ---
 
-Version 0.3 · Updated 2026-12-22 · Status: active · Next review: 2027-01-21
+Version 0.4 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
 
 # Agent runtime checklist: what breaks after the demo
 
-A demo agent runs once, on a good network, to the end. A production agent is a long-running process that calls slow, failing, side-effecting tools. Most incidents come from the runtime around the model, not the model. Walk each section, and turn every "no" into a test that kills, delays or duplicates something on purpose. The list is assembled from standard practice for durable job systems applied to agent loops; it is a starting set, not a complete one.
+A demo agent runs once, on a good network, to the end. A production agent is a long-running process that calls slow, failing, side-effecting tools. Most incidents come from the runtime around the model, not the model. Walk each section, and turn every "no" into a test that kills, delays or duplicates something on purpose. The list applies the practice of durable job systems to agent loops; sections 1 to 6, 8 and 9 were checked on 2026-12-23 against the current documentation of five durable-execution and agent runtimes, two model providers, a payment API and the MCP specification of 2026-07-28. It is a starting set, not a complete one.
 
 ## 1. Crash and resume
 - Is the run state (messages, tool results, step counter, pending calls) written to durable storage after every step, before the next model call?
 - After a kill at a random moment (also in the middle of a tool call), does a restart resume from the last saved step with no human help?
 - Is a resumed run distinguishable from a new one in logs, and is the number of resumes capped?
+- Are clock readings, random values and the model's replies saved, so that a resume replays them instead of recomputing them and taking another path after half the work is done?
+- Is the size of the saved run bounded separately from the model's context? Compaction shrinks the prompt, not the stored history, and stores have hard limits: keep large results by reference.
 - Does a half-written state fail loudly (checksum or version field) rather than load as if valid?
 
 ## 2. Idempotency and retries
-- Does every tool with a side effect (send, pay, create, delete, deploy) take an idempotency key made from the run and step, so a retry or a resume cannot do it twice?
-- Are retries limited to errors that can succeed later (timeouts, 429, 5xx), with backoff and jitter, and never applied to a model's "invalid arguments" error without changing the input?
+- Does every tool with a side effect (send, pay, create, delete, deploy) take an idempotency key that is unique to that tool call (a key made from run and step alone is shared by two calls in one step), saved before the call, and sent again with identical arguments on every attempt?
+- Does the same incoming event (a webhook, a queue message, a double click), delivered twice, start only one run? Two runs have different keys, so the keys above do not protect against it.
+- When a run resumes after the provider has forgotten the key (24 hours for some), does it look up the outcome instead of sending again?
+- Are retries limited to errors that can succeed later (timeouts, most 429, 5xx), with backoff and jitter, obeying the wait or do-not-retry signal the provider sends, treating an exhausted quota as final, and never applied to a model's "invalid arguments" error without changing the input?
 - After a crash between "tool executed" and "result saved", does the runtime check the outside world before repeating?
-- Is a tool's result saved exactly as the model saw it, so a resume does not feed it a different answer?
+- When an attempt that timed out finishes late, is its result ignored and its side effect not doubled by the retry already running?
+- Are tool results saved exactly as the model saw them, and the model's own outputs (opaque reasoning or compaction blocks included) resent unchanged, so a resume does not feed it a different history?
 
 ## 3. Cancellation, timeouts and budgets
-- Can a user or operator cancel a run, and does cancellation stop in-flight tool calls and model streams within seconds, leaving state marked cancelled?
+- Can a user or operator cancel a run, and after a cancel does no new step start, is every running call asked to stop, and is the state marked cancelled within seconds? A tool may ignore the request: record the real outcome of a call that finishes anyway, never report it as not done.
+- When a run stops for good (cancel, final failure, budget), are the steps already done undone or listed for a person, and do child runs stop by a stated rule?
 - Does every call have a timeout (model, tool, whole run), and does a timeout produce a clear result the model can reason about?
 - Are there hard caps on steps, tokens, tool calls and money per run, with a stop that reports what was done and what was not? A loop with no cap is an incident waiting.
 - Does the runtime detect a loop (the same tool called with the same arguments several times) and break out?
@@ -41,12 +47,12 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 ## 5. Concurrency and ordering
 - Can two runs act on the same resource (a customer, a file, a ticket) at once? Is there a lock, a queue per resource or an optimistic version check?
 - If the user sends a new message while a run is in progress, is it queued, merged or does it interrupt, by a stated rule?
-- Do parallel tool calls in one step avoid depending on each other, and are results returned in the order the model expects?
+- Do parallel tool calls in one step avoid depending on each other, and does every call get exactly one result carrying its id, the failed, skipped and cancelled ones included?
 - Does a worker that dies release its lease so another picks the run up, and can two workers never both continue the same run?
 
 ## 6. Human approvals and external waits
 - Does a run waiting for a person or a webhook release its worker and resume later, with a timeout and a defined default (usually refuse)?
-- Is an approval bound to the exact action and arguments shown, so changed arguments need a new approval?
+- Is an approval bound to the exact action and arguments shown, so changed arguments need a new approval, and is it used once only?
 - Is the approval request still valid after a resume, or does it expire by design?
 
 ## 7. State, secrets and isolation
@@ -57,6 +63,7 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 
 ## 8. Model and provider failures
 - Is a model error (overload, rate limit, refusal, truncated output, malformed tool call) handled as its own case with a bounded retry and a fallback model or a clean stop?
+- Is a tool call executed only after the model's response has ended normally? A stream cut in the middle or an output limit leaves partial arguments that can still look valid.
 - Are structured outputs validated by code, and is a failed validation retried once with the error shown to the model, then escalated?
 - Does a model or prompt version change leave in-flight runs on the old version, or is the mixing deliberate?
 

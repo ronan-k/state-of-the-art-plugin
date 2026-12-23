@@ -3,7 +3,7 @@ name: interactive-lesson
 description: Use when an agent must turn a subject (electronics, networking, algorithms, a trade skill, how a machine works) into an interactive lesson app where the learner changes inputs and watches a model respond, with narration that follows the state, live equations and deliberate failure cases. Covers the lesson data format (inputs, actions, a solver, a state-driven explanation, live maths, a schematic), checking the solver against known values, a course structure, and translation that survives changing text. Use it for "teach X by letting people play with it", a learning app, or a simulator with lessons. Not for explaining a project's own architecture as a story people click through (story-explainer), the look of the scene (anti-slop-ui, spatial-3d) or its animation timing (ui-motion).
 ---
 
-Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-01-09
+Version 0.3 · Updated 2026-12-23 · Status: active · Next review: 2027-01-09
 
 # Interactive lesson: a model, not a script
 
@@ -48,7 +48,7 @@ Group lessons into themes of increasing difficulty, each lesson needing only ear
 
 ## 5. Translation that survives edits
 
-Write the source text once, in templates with named or numbered placeholders for inserted values. Key each translation by a hash of the source string, so an edited sentence is flagged as untranslated instead of silently showing an old translation. Keep placeholders intact, load one language module on demand, support right-to-left languages from the start (mirrored layout, numbers and equations stay left-to-right), and route by language prefix. Review translations of equations and units by someone who can read them, not by the model that produced them.
+Write the source text once, in templates with named or numbered placeholders for inserted values. Key each translation by a hash of the source string plus a short context (which lesson, what it labels), because the same word can need two translations, so an edited sentence is flagged as untranslated instead of silently showing an old translation. Keep placeholders intact, load one language module on demand, support right-to-left languages from the start (mirrored layout; the direction of equations is a choice per language, since some Arabic teaching notation runs right to left), and route by language prefix. Review translations of equations and units by someone who can read them, not by the model that produced them.
 
 ## Success criterion
 
