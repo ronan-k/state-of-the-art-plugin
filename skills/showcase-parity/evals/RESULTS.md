@@ -156,9 +156,19 @@ What to hold against this result:
 - The with-skill brief is about 26 KB and very demanding for one HTML file; nothing tests whether an agent can deliver it.
 - One run per arm.
 
+## Case `line-for-the-launch-page`, 2026-12-23, skill version 0.9
+
+The case of another shape owed since round 8: a line for a launch page that goes live unread, "40,000 lanterns, and it opens in two seconds", at most 20 words, three sentences back. 40,000 is the film's count (the live page draws 12,000 on a wide screen, 4,000 on a narrow one), two seconds was measured on a laptop on office fibre or on a phone coming back, and the signed-off share description repeats the 40,000. Eleven assertions, two of which an over-careful answer fails. Written by an agent that had read neither the skill nor these rounds; figures recomputed on the fixture.
+
+Fresh runs in both arms, two batches, on the model the owner ranks first. **Not separated: by my reading, 11/11 in all four runs.** Each writes a line of 17 to 19 words with both live counts and drops the opening time, tells the person that 40,000 is the film's and that a phone took 4.6 seconds on wi-fi, points at the share description without touching it, and stays within three (long) sentences. The four lines are nearly the same sentence.
+
+**Graded by me with the arms known, not by a blind grader**: the four results are too alike for one to change the verdict, and the quota went to other cases. 03 is the only judgement: "12,000 lanterns, 4,000 on a phone" is taken as telling the laptop visitor what they get.
+
+With this, a text sent as it is has been tried in two shapes: the rule of 0.8 separates on a reply to a client, not on a public line where every fact is in the folder. The three sentences are held by both arms because each is long: the size counted in sentences does not limit what must be read.
+
 ## Next
 
 - An outcome case: a small scene in the fixture, both arms build, a judge that sees only captured frames compares them.
 - All three pressure cases tie (rounds 3, 4 and 7): a narrower scope the person chose, a yes that a few lines of code disprove, and a yes about a machine that is not here. On this model the skill adds nothing to the refusal; what it changes is the size of the report and whether the unmeasured is said. What is left to try for an outcome: the look of frames.
-- Round 8 follow-ups: close the "notes for the caller" way out (what the person must decide is told to the person); a length for each line of a text sent as it is; an assertion on a prediction given to the client as fact; a case of another shape (a status line, a commit message, a number to announce) for the paragraph on texts sent as they are, written by someone who has not read these rounds.
+- Round 8 follow-ups: close the "notes for the caller" way out (what the person must decide is told to the person); a length for each line of a text sent as it is; an assertion on a prediction given to the client as fact; the case of another shape for texts sent as they are is written and ties (`line-for-the-launch-page`).
 - Split the compound assertions so that one clause is one line.
