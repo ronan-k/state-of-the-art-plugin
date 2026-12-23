@@ -223,16 +223,14 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 .b:active { box-shadow: inset 0 0 0 5px var(--ink); transition-duration: 60ms; }${CALME('.b')}`,
         },
         {
-          id: 'traits', name: 'Entre deux traits', idea: 'Un trait dessus, un trait dessous, qui pincent le mot à l’appui. Va bien sous un grand titre.',
+          id: 'point', name: 'Point d’encre', idea: 'Un point devant le mot, et rien autour ; à l’appui il s’étale comme une goutte et remplit tout le bouton.',
           html: `<button class="b">Modifier</button>`,
           css: `
-.b { position: relative; min-height: 48px; padding: 0 26px; border: 0; background: none; font-weight: 600; cursor: pointer; }
-.b::before, .b::after { content: ""; position: absolute; left: 0; width: 72%; height: 2px; background: currentColor; transition: transform 340ms var(--ease), width 340ms var(--ease); }
-.b::before { top: 3px; } .b::after { bottom: 3px; transform: translateX(38.9%); }
-@media (hover: hover) { .b:hover::before { transform: translateX(38.9%); } .b:hover::after { transform: none; } }
-.b:focus-visible::before, .b:focus-visible::after { width: 100%; transform: none; }
-.b:active::before { width: 100%; transform: translateY(8px); transition-duration: 80ms; }
-.b:active::after { width: 100%; transform: translateY(-8px); transition-duration: 80ms; }${CALME('.b')}`,
+.b { position: relative; isolation: isolate; min-height: 48px; padding: 0 22px 0 38px; overflow: hidden; border: 0; border-radius: 24px; background: none; font-weight: 600; cursor: pointer; transition: color 160ms; }
+.b::before { content: ""; position: absolute; z-index: -1; left: 16px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--ink); transition: transform 460ms cubic-bezier(.3, 0, .2, 1); }
+.b:hover::before { transform: scale(1.7); }
+.b:focus-visible { outline-offset: -3px; }
+.b:active { color: var(--surface); transition: color 60ms 60ms; } .b:active::before { transform: scale(26); transition-duration: 260ms; }${CALME('.b')}`,
         },
         {
           id: 'crayon', name: 'Crayon', idea: 'Un crayon court sous le mot et trace son trait : le geste dit l’action.',
@@ -543,22 +541,15 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 .b:active::before, .b:active::after { inset-block: 15px 8px; }${CALME('.b')}`,
         },
         {
-          id: 'gras', name: 'Prend du poids', idea: 'Aucun trait qui bouge : les lettres épaississent l’une après l’autre, sans pousser le texte voisin.',
-          html: `<button class="b" aria-label="Voir les recettes"></button>`,
+          id: 'assiettes', name: 'Avec un avant-goût', idea: 'Trois petites assiettes devant le mot s’écartent à l’approche : on voit déjà ce qu’il y a derrière.',
+          html: `<button class="b"><i></i><i></i><i></i><span>Voir les recettes</span></button>`,
           css: `
-.b { min-height: 44px; padding: 0 4px; border: 0; background: none; font-size: 17px; font-weight: 400; cursor: pointer; }
-.b span { display: inline-grid; justify-items: center; white-space: pre; transition: font-weight 200ms calc(var(--i) * 16ms); border-bottom: 1.5px dotted currentColor; }
-.b span::after { content: attr(data-l); height: 0; overflow: hidden; visibility: hidden; font-weight: 800; }
-.b:hover span, .b:focus-visible span { font-weight: 800; }
-.b:active span { border-bottom-style: solid; }${CALME('.b')}`,
-          js(root) {
-            const b = root.querySelector('.b');
-            [...b.getAttribute('aria-label')].forEach((l, i) => {
-              const s = document.createElement('span');
-              s.textContent = l === ' ' ? '\u00a0' : l; s.dataset.l = s.textContent; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true');
-              b.append(s);
-            });
-          },
+.b { display: flex; align-items: center; min-height: 48px; padding: 0 6px 0 0; border: 0; border-radius: var(--r); background: none; font-weight: 600; cursor: pointer; }
+.b i { flex: none; width: 28px; height: 28px; margin-right: -4px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 4px var(--surface); transition: transform 320ms cubic-bezier(.3, 1.5, .5, 1); }
+.b i { position: relative; z-index: 1; } .b i:nth-child(1) { z-index: 3; transform: translateX(26px); } .b i:nth-child(2) { z-index: 2; background: var(--warn); transform: translateX(13px); transition-delay: 30ms; } .b i:nth-child(3) { background: var(--ok); }
+.b span { margin-left: 16px; text-decoration: underline 1.5px; text-underline-offset: 6px; }
+.b:hover i, .b:focus-visible i { transform: none; } .b:hover span { text-decoration-thickness: 3px; }
+.b:active i { transform: translateY(3px); transition-duration: 80ms; }${CALME('.b')}`,
         },
       ],
     },
@@ -619,7 +610,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'retourne', name: 'Deux faces', idea: 'Le bouton se retourne comme une carte : au dos, l’état est écrit en toutes lettres.',
-          html: `<button class="b" aria-pressed="false" aria-label="Favori"><span class="c"><span>Favori ?</span><span>Dans mes favoris</span></span></button>`,
+          html: `<button class="b" aria-pressed="false" aria-label="Favori"><span class="c"><span>Favori ?</span><span>Dans mes favoris</span></span></button>`,
           css: `
 .b { width: 184px; height: 48px; padding: 0; border: 0; background: none; perspective: 600px; cursor: pointer; font-weight: 600; border-radius: var(--r); }
 .c { display: block; position: relative; height: 100%; transform-style: preserve-3d; transition: transform 480ms cubic-bezier(.4, 0, .2, 1); }
@@ -1979,16 +1970,16 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           },
         },
         {
-          id: 'fil', name: 'Fil tendu', idea: 'Une ligne plate, qui vibre dès que tu parles. Presque rien à l’écran quand il se tait.',
-          html: `<button class="b" aria-pressed="false"><svg viewBox="0 0 280 50" aria-hidden="true"><path d="M0 25H280"/></svg><span>Dicter</span></button>`,
+          id: 'remplit', name: 'Se remplit de ta voix', idea: 'La couleur monte dans le bouton quand tu parles et redescend quand tu te tais : on voit qu’il t’entend.',
+          html: `<button class="b" aria-pressed="false"><svg viewBox="0 0 290 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64H290"/></svg><span>Dicter</span></button>`,
           css: `
-.b { width: 100%; max-width: 290px; padding: 6px 4px 10px; border: 0; background: none; font-weight: 600; cursor: pointer; border-radius: var(--r); } .b svg { display: block; width: 100%; } .b path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; } .b[aria-pressed=true] path { stroke: var(--accent); stroke-width: 3.5; } .b:hover span { text-decoration: underline; text-underline-offset: 4px; }`,
+.b { position: relative; width: 100%; max-width: 290px; height: 68px; padding: 0; overflow: hidden; border: 2px solid var(--ink); border-radius: 34px; background: var(--surface); font-size: 18px; font-weight: 700; cursor: pointer; } .b svg { position: absolute; inset: 0; width: 100%; height: 100%; } .b path { fill: color-mix(in srgb, var(--accent) 36%, var(--surface)); stroke: var(--accent); stroke-width: 2; } .b span { position: relative; } .b[aria-pressed=false] path { stroke: none; } .b:hover { border-width: 3px; }`,
           js(root) {
             const b = root.querySelector('.b'), p = root.querySelector('path'), t = b.querySelector('span'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let raf = 0, amp = 0, k = 0;
-            const draw = () => { let d = 'M0 25'; for (let x = 5; x <= 280; x += 5) { const e = Math.sin(Math.PI * x / 280) ** 2; d += `L${x} ${(25 + amp * e * (Math.sin(x * .16 + k * .21) * 13 + Math.sin(x * .37 - k * .33) * 8)).toFixed(1)}`; } p.setAttribute('d', d); };
-            const step = () => { const on = b.getAttribute('aria-pressed') === 'true'; k += 1; const to = on ? .45 + .55 * Math.abs(Math.sin(k / 26)) : 0; amp += (to - amp) * .1; if (!on && amp < .01) { amp = 0; draw(); raf = 0; return; } draw(); raf = requestAnimationFrame(step); };
-            b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); t.textContent = on ? 'J’écoute, touche pour finir' : 'Dicter'; if (calm) { amp = on ? .7 : 0; draw(); } else if (!raf) step(); });
+            let raf = 0, h = 0, k = 0;
+            const draw = () => { let d = 'M-4 70'; for (let x = -4; x <= 294; x += 6) d += `L${x} ${(66 - h * 58 + Math.min(1, h * 4) * (Math.sin(x * .035 + k * .09) * 4 + Math.sin(x * .08 - k * .13) * 2)).toFixed(1)}`; p.setAttribute('d', `${d}L294 70Z`); };
+            const step = () => { const on = b.getAttribute('aria-pressed') === 'true'; k += 1; const to = on ? .2 + .7 * Math.abs(Math.sin(k / 34) * Math.cos(k / 13)) : 0; h += (to - h) * (to > h ? .12 : .045); if (!on && h < .01) { h = 0; draw(); raf = 0; return; } draw(); raf = requestAnimationFrame(step); };
+            b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); t.textContent = on ? 'J’écoute, touche pour finir' : 'Dicter'; if (calm) { h = on ? .5 : 0; draw(); } else if (!raf) step(); });
             return () => cancelAnimationFrame(raf);
           },
         },
@@ -2352,7 +2343,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'prevenir', name: 'Préviens-moi', idea: '« Bientôt » devient utile : on demande à être prévenu. Un bouton mort devient une promesse.',
-          html: `<div class="k"><section><b>Imprimer</b><button class="so" aria-pressed="false">Me prévenir</button><p role="status">Arrive en janvier</p></section><section><b>Ajouter à la semaine</b><button class="go">Mardi ?</button><p role="status">Il manque le jour</p></section></div>`,
+          html: `<div class="k"><section><b>Imprimer</b><button class="so" aria-pressed="false">Me prévenir</button><p role="status">Arrive en janvier</p></section><section><b>Ajouter à la semaine</b><button class="go">Mardi ?</button><p role="status">Il manque le jour</p></section></div>`,
           css: `
 .k { width: 100%; max-width: 310px; } .k section { display: grid; grid-template-columns: 1fr 132px; align-items: center; column-gap: 10px; padding: 12px 0; border-top: 1.5px solid var(--ink); } .k b { grid-row: 1; } .k p { grid-row: 2; margin: 0; font-size: 14px; color: var(--muted); } .k button { grid-row: 1 / 3; grid-column: 2; min-height: 48px; padding: 0; border: 1.5px dashed var(--ink); border-radius: 24px; background: none; font-weight: 600; cursor: pointer; transition: border-radius 300ms var(--ease), background-color 200ms; } .k button:active { scale: .95; }
 .so[aria-pressed=true] { border-style: solid; background: color-mix(in srgb, var(--accent) 26%, transparent); animation: cloche 600ms ease-out; } .go[data-e] { border-style: solid; border-radius: var(--r); background: var(--ink); color: var(--surface); } .go[data-e=fait] { background: none; color: var(--ink); } .go[data-e=va] { cursor: progress; animation: souffle 700ms ease-in-out infinite alternate; }
@@ -2389,17 +2380,38 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           },
         },
         {
-          id: 'creux', name: 'En creux', idea: 'Bloqué, le bouton est un trou ; prêt, il en sort. Pendant le travail il redescend doucement.',
-          html: `<div class="k"><button class="j" aria-pressed="false">Mardi</button><div class="t"><button class="go" disabled>Ajouter</button></div><div class="t"><button class="so" disabled>Imprimer, bientôt</button></div></div><span class="lu" role="status"></span>`,
+          id: 'trou', name: 'Le mot manquant', idea: 'Le bouton montre la place de ce qui manque ; tu choisis le jour, il y tombe, et le bouton devient plein.',
+          html: `<div class="k"><div class="j"><button aria-pressed="false">Mardi</button><button aria-pressed="false">Jeudi</button></div><button class="go" disabled><span class="m">Ajouter à</span><span class="h">quel jour ?</span></button><button class="so" disabled><span class="m">Imprimer</span><span class="h">en janvier</span></button></div><span class="lu" role="status"></span>`,
           css: `
-.k { display: grid; gap: 14px; width: 220px; } .k button { width: 100%; min-height: 48px; border: 1.5px solid var(--ink); border-radius: var(--r); font-weight: 600; background: var(--surface); cursor: pointer; } .k .j { width: auto; justify-self: start; min-height: 44px; padding: 0 18px; border-color: transparent; text-decoration: underline; text-underline-offset: 5px; } .k .j[aria-pressed=true] { text-decoration-thickness: 4px; font-weight: 800; }
-.t { border-radius: var(--r); background: color-mix(in srgb, var(--ink) 40%, var(--surface)); } .k .t button { display: block; } .k .t button:disabled { background: var(--sunken); border-color: transparent; color: var(--muted); box-shadow: inset 0 4px 0 color-mix(in srgb, var(--ink) 18%, transparent); cursor: not-allowed; }
-.k .go { transition: transform 260ms cubic-bezier(.3, 1.9, .5, 1); } .k .go:enabled { transform: translateY(-8px); background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } .k .go:enabled:active { transform: none; transition-duration: 60ms; } .k .t .go[data-t] { background: var(--accent); color: var(--accent-ink); box-shadow: none; animation: descend 1900ms linear; cursor: progress; } @keyframes descend { from { transform: translateY(-8px); } to { transform: none; } }${LU}${CALME('.k')}`,
+.k { display: grid; gap: 10px; width: min(100%, 270px); } .k button { min-height: 44px; border-radius: var(--r); font-weight: 600; color: var(--ink); cursor: pointer; }
+.j { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .j button { border: 1.5px solid var(--line); background: none; } .j button:hover, .j [aria-pressed=true] { border-color: var(--ink); } .j [aria-pressed=true] { box-shadow: inset 0 -4px 0 var(--ink); }
+.k .go, .k .so { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 9px 0 18px; border: 1.5px solid var(--line); background: none; cursor: not-allowed; }
+.h { display: grid; place-items: center; min-width: 104px; height: 38px; padding: 0 10px; border: 1.5px dashed var(--muted); border-radius: calc(var(--r) * .7); color: var(--muted); font-weight: 500; }
+.k .go:enabled, .k .go[data-t] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; } .k .go[data-t=va] { cursor: progress; }
+.go:enabled .h, .go[data-t] .h { border: 0; background: var(--accent-ink); color: var(--accent); font-weight: 700; } .go:enabled .h { animation: tombe 340ms cubic-bezier(.4, 0, .4, 1.5); } .go:enabled:active { transform: scale(.98); }
+.go[data-t=va] .h { background: linear-gradient(color-mix(in srgb, var(--accent) 26%, var(--accent-ink)) 0 0) no-repeat 0 / 100% 100% var(--accent-ink); animation: plein 1600ms linear; }
+@keyframes tombe { from { transform: translateY(-46px); } } @keyframes plein { from { background-size: 0 100%; } }${LU}${CALME('.k')}`,
           js(root) {
-            const j = root.querySelector('.j'), b = root.querySelector('.go'), s = root.querySelector('.lu');
+            const j = [...root.querySelectorAll('.j button')], b = root.querySelector('.go'), m = b.querySelector('.m'), h = b.querySelector('.h'), s = root.querySelector('.lu');
             let timer;
-            j.addEventListener('click', () => { if ('t' in b.dataset) return; const on = j.getAttribute('aria-pressed') !== 'true'; j.setAttribute('aria-pressed', on); b.disabled = !on; b.textContent = 'Ajouter'; });
-            b.addEventListener('click', () => { b.disabled = true; b.dataset.t = ''; b.textContent = 'J’ajoute…'; s.textContent = 'Ajout en cours'; timer = setTimeout(() => { delete b.dataset.t; b.textContent = 'Ajouté à mardi'; s.textContent = 'Ajouté'; j.setAttribute('aria-pressed', false); }, 1900); });
+            j.forEach((x) => x.addEventListener('click', () => {
+              if (b.dataset.t === 'va') return;
+              const on = x.getAttribute('aria-pressed') !== 'true';
+              j.forEach((y) => y.setAttribute('aria-pressed', y === x && on));
+              delete b.dataset.t;
+              b.disabled = true;
+              h.textContent = on ? x.textContent.toLowerCase() : 'quel jour ?';
+              m.textContent = 'Ajouter à';
+              void h.offsetWidth;
+              b.disabled = !on;
+            }));
+            b.addEventListener('click', () => {
+              b.disabled = true;
+              b.dataset.t = 'va';
+              m.textContent = 'J’ajoute à';
+              s.textContent = 'Ajout en cours';
+              timer = setTimeout(() => { b.dataset.t = 'ok'; m.textContent = 'Ajouté à'; s.textContent = `Ajouté à ${h.textContent}`; }, 1600);
+            });
             return () => clearTimeout(timer);
           },
         },

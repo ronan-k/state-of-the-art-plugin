@@ -1,10 +1,11 @@
-<vg-example id="overview" title="I hear you" note="Five bars follow the voice, 90 ms at a time. Here the level is simulated; give it the one of your microphone." card>
-  <div class="ex-stack-lg">
-    <vg-level-meter id="lm" size="56" show-label></vg-level-meter>
-    <div class="ex-row-center">
-      <vg-level-meter state="working" show-label></vg-level-meter>
-      <vg-level-meter state="speaking" show-label></vg-level-meter>
-      <vg-level-meter state="off" show-label></vg-level-meter>
+<vg-example id="overview" title="Who is speaking" note="Five bars follow the voice, 90 ms at a time. Here the level is simulated; give it the one of your microphone." width="440" card>
+  <div class="ex-panel">
+    <p class="ex-title">Call about order 4821</p>
+    <div class="ex-rows">
+      <div><span><strong>You</strong><small>The microphone is open</small></span><vg-level-meter id="lm" size="40" show-label></vg-level-meter></div>
+      <div><span><strong>Refund assistant</strong><small>Reads the policy out loud</small></span><vg-level-meter state="speaking" size="32" show-label></vg-level-meter></div>
+      <div><span><strong>Order history</strong><small>Looking for the first charge</small></span><vg-level-meter state="working" size="32" show-label></vg-level-meter></div>
+      <div><span><strong>Inès Morel</strong><small>Listens in</small></span><vg-level-meter state="off" size="32" show-label></vg-level-meter></div>
     </div>
   </div>
   <script type="module">

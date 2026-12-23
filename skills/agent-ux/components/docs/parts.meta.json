@@ -294,8 +294,8 @@
   "k": "state json developer inspect"
  },
  "vg-run-inspector": {
-  "name": "Run store, mock agent and inspector",
-  "d": "A developer view of a run store",
+  "name": "Run inspector",
+  "d": "A run event by event, with time travel: a developer view of the run store",
   "k": "devtools events store mock debug"
  },
  "vg-surface": {
@@ -309,8 +309,8 @@
   "k": "document panel preview output file"
  },
  "vg-canvas-layout": {
-  "name": "One reply, start to send",
-  "d": "The two-pane shell",
+  "name": "Canvas layout",
+  "d": "Conversation on one side, the work on the other, a separator you can move",
   "k": "split pane shell workspace side by side resize chat",
   "crop": {
    "min": 520
@@ -430,8 +430,8 @@
   }
  },
  "vg-presence": {
-  "name": "State gallery",
-  "d": "The agent's mark",
+  "name": "Presence mark",
+  "d": "The agent's mark: one trace, eight states",
   "k": "avatar orb thinking listening speaking face logo state voice speech"
  },
  "vg-status": {
@@ -617,8 +617,8 @@
   "k": "button primary secondary danger link cta submit loading busy disabled soon add",
   "flagship": true,
   "crop": {
-   "width": 330,
-   "zoom": 1.5
+   "width": 640,
+   "zoom": 1.3
   },
   "values": {
    "variant": [
@@ -1083,6 +1083,10 @@
   "name": "Date field",
   "d": "Type a day the way you say it, or pick it in the month",
   "flagship": true,
+  "crop": {
+   "width": 448,
+   "zoom": 1.1
+  },
   "k": "date day calendar month picker datepicker schedule delivery booking input"
  },
  "vg-file-field": {

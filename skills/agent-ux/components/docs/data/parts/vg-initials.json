@@ -8,15 +8,15 @@
  "examples": [
   {
    "id": "overview",
-   "title": "An account in two letters",
+   "title": "The people on a case",
    "note": "Three sizes. With an action it is a button; hover for the full name.",
    "stage": "pad",
-   "width": 0,
+   "width": 440,
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<div class=\"ex-row-center\"><vg-initials size=\"lg\" name=\"Inès Martin\"></vg-initials><vg-initials name=\"Camille Durand\" action=\"Open your account\"></vg-initials><vg-initials size=\"sm\" name=\"Hugo Marchand\"></vg-initials></div>",
-   "code": "<div class=\"ex-row-center\"><vg-initials size=\"lg\" name=\"Inès Martin\"></vg-initials><vg-initials name=\"Camille Durand\" action=\"Open your account\"></vg-initials><vg-initials size=\"sm\" name=\"Hugo Marchand\"></vg-initials></div>",
+   "body": "<div class=\"ex-panel ex-stack-lg\">\n  <div style=\"display: flex; align-items: center; gap: var(--vg-s-6)\">\n    <vg-initials size=\"lg\" name=\"Camille Durand\" action=\"Open Camille Durand’s account\"></vg-initials>\n    <span><strong>Camille Durand</strong><br>Customer since 2021, 14 orders</span>\n  </div>\n  <div class=\"ex-rows\">\n    <div><vg-initials name=\"Inès Morel\"></vg-initials><span style=\"flex: 1\">Inès Morel</span><small>Approves refunds</small></div>\n    <div><vg-initials name=\"Hugo Marchand\"></vg-initials><span style=\"flex: 1\">Hugo Marchand</span><small>Answers the ticket</small></div>\n    <div><span style=\"flex: 1\">Also reading</span><vg-initials size=\"sm\" name=\"Léa Martin\"></vg-initials><vg-initials size=\"sm\" name=\"Bo Lindqvist\"></vg-initials><vg-initials size=\"sm\" name=\"Ana Ruiz\"></vg-initials></div>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel ex-stack-lg\">\n  <div style=\"display: flex; align-items: center; gap: var(--vg-s-6)\">\n    <vg-initials size=\"lg\" name=\"Camille Durand\" action=\"Open Camille Durand’s account\"></vg-initials>\n    <span><strong>Camille Durand</strong><br>Customer since 2021, 14 orders</span>\n  </div>\n  <div class=\"ex-rows\">\n    <div><vg-initials name=\"Inès Morel\"></vg-initials><span style=\"flex: 1\">Inès Morel</span><small>Approves refunds</small></div>\n    <div><vg-initials name=\"Hugo Marchand\"></vg-initials><span style=\"flex: 1\">Hugo Marchand</span><small>Answers the ticket</small></div>\n    <div><span style=\"flex: 1\">Also reading</span><vg-initials size=\"sm\" name=\"Léa Martin\"></vg-initials><vg-initials size=\"sm\" name=\"Bo Lindqvist\"></vg-initials><vg-initials size=\"sm\" name=\"Ana Ruiz\"></vg-initials></div>\n  </div>\n</div>",
    "react": ""
   },
   {
@@ -35,7 +35,7 @@
  ],
  "card": {
   "ex": "overview",
-  "width": 0,
+  "width": 440,
   "height": 0,
   "stage": "pad"
  },

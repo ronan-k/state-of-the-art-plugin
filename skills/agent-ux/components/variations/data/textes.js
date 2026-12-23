@@ -360,16 +360,18 @@ export default {
 @keyframes ferme { from { transform: scaleX(0); } }${calme('.f')}`,
         },
         {
-          id: 'couture', name: 'Couture', idea: 'De vrais points de fil, posés un à un : un séparateur chaleureux qui reste discret.',
-          html: `<dl class="f"><div><dt>Poireaux</dt><dd>2,10 €</dd></div><div><dt>Gruyère</dt><dd>3,40 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
+          id: 'colonne', name: 'Un trait debout', idea: 'Un seul trait, vertical, entre les noms et les prix : la colonne des prix se lit d’une traite jusqu’au total.',
+          html: `<dl class="f"><div><dt>Poireaux</dt><dd>2,10 €</dd></div><div><dt>Gruyère</dt><dd>3,40 €</dd></div><div class="p"><dt>Sel, déjà là</dt><dd>0 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
           css: `
-.f { width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
-.f div { position: relative; display: flex; justify-content: space-between; padding: 14px 0; }
-.f dd { margin: 0; }
-.f div + div::before { content: ""; position: absolute; inset: -1.5px 0 auto; height: 3px; background: repeating-linear-gradient(90deg, var(--accent) 0 12px, transparent 12px 20px); animation: coud 900ms steps(14) both; }
-.f .t { font-weight: 700; }
-.f div + .t::before { top: -5px; height: 9px; background: repeating-linear-gradient(115deg, var(--accent) 0 4px, transparent 4px 11px); animation-delay: 500ms; }
-@keyframes coud { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }${calme('.f')}`,
+.f { position: relative; width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
+.f::before { content: ""; position: absolute; left: 58%; top: 0; bottom: 0; width: 2.5px; background: var(--ink); transform-origin: 50% 0; animation: pousse 620ms cubic-bezier(.5, 0, .1, 1) both; }
+.f div { display: grid; grid-template-columns: 58% 1fr; align-items: baseline; padding: 6px 0; }
+.f dd { margin: 0; padding-left: 18px; overflow: hidden; }
+.f .p { color: var(--muted); }
+.f .t { padding-top: 14px; font-size: 23px; font-weight: 750; letter-spacing: -.01em; }
+.f dd { animation: sort 420ms cubic-bezier(.2, .9, .3, 1) both; } .f div:nth-child(1) dd { animation-delay: 140ms; } .f div:nth-child(2) dd { animation-delay: 230ms; } .f div:nth-child(3) dd { animation-delay: 320ms; } .f div:nth-child(4) dd { animation-delay: 440ms; }
+@keyframes pousse { from { transform: scaleY(0); } }
+@keyframes sort { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }${calme('.f')}`,
         },
         {
           id: 'mesure', name: 'Trait qui mesure', idea: 'La longueur du trait dit la part de chaque article dans le total.',
@@ -420,13 +422,13 @@ export default {
 .l :checked + span path { stroke-dashoffset: 0; }${calme('.l')}`,
         },
         {
-          id: 'rature', name: 'Raturé', idea: 'Un gribouillis recouvre le mot : de loin, on ne voit plus que ce qui reste à prendre.',
-          html: mots((t) => `${t}<svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 16L8 6l5 13 7-14 6 14 7-13 6 14 7-15 6 14 7-13 6 13 7-14 6 14 7-13 6 12 7-12"/></svg>`),
+          id: 'rive', name: 'Passe à droite', idea: 'Rien n’est rayé : ce qui est pris traverse et va s’aligner à droite, ce qui manque reste à gauche.',
+          html: mots(),
           css: `${MOTS}
-.l svg { position: absolute; left: -4px; top: 0; width: calc(100% + 8px); height: 100%; overflow: visible; }
-.l path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1.02; stroke-dashoffset: 1.02; transition: stroke-dashoffset 520ms linear; }
-.l :checked + span { color: var(--muted); }
-.l :checked + span path { stroke-dashoffset: 0; }${calme('.l')}`,
+.l { width: min(100%, 260px); }
+.l li { border-bottom: 1px solid var(--line); } .l label { min-height: 50px; }
+.l span { left: 0; font-weight: 600; transition: left 520ms cubic-bezier(.5, 0, .1, 1), transform 520ms cubic-bezier(.5, 0, .1, 1), color 300ms; }
+.l :checked + span { left: 100%; transform: translateX(-100%); color: var(--muted); font-weight: 400; }${calme('.l')}`,
         },
         {
           id: 'tasse', name: 'Tassé', idea: 'Le mot rétrécit derrière sa coche : la liste s’allège au fur et à mesure, sans rien rayer.',
@@ -448,15 +450,16 @@ export default {
 @keyframes passe { 0% { left: -14px; opacity: 1; } 25% { translate: 0 5px; } 50% { translate: 0 -5px; } 75% { translate: 0 5px; } 90% { opacity: 1; } 100% { left: calc(100% - 6px); opacity: 0; } }${calme('.l')}`,
         },
         {
-          id: 'tranche', name: 'Tranché', idea: 'Un coup de couteau : le mot se coupe en deux et les moitiés se décalent. Très sec.',
-          html: mots((t) => `<b>${t}</b>`),
+          id: 'plaque', name: 'Plaque retournée', idea: 'Chaque article est une plaque : pris, elle bascule d’un coup et devient pleine. Le mot reste lisible.',
+          html: mots(),
           css: `${MOTS}
-.l b { display: inline-block; font-weight: 600; clip-path: inset(-4px -9px 48% -9px); }
-.l span::after { content: attr(data-t) / ""; position: absolute; inset: 0; font-weight: 600; clip-path: inset(52% -9px -4px -9px); }
-.l b, .l span::after { transition: transform 110ms cubic-bezier(.2, 0, 0, 1), color 200ms 80ms; }
-.l :checked + span { color: var(--muted); }
-.l :checked + span b { transform: translateX(-3px); }
-.l :checked + span::after { transform: translate(3px, 1px); }${calme('.l')}`,
+.l { width: min(100%, 250px); }
+.l li + li { margin-top: 6px; }
+.l span { flex: 1; padding: 10px 14px; border-radius: var(--r); background: var(--sunken); font-weight: 600; }
+.l span::after { content: ""; position: absolute; right: 16px; top: 14px; width: 7px; height: 13px; border: solid var(--surface); border-width: 0 3px 3px 0; rotate: 42deg; visibility: hidden; }
+.l :checked + span { background: var(--ink); color: var(--surface); animation: bascule 240ms linear; }
+.l :checked + span::after { visibility: visible; }
+@keyframes bascule { 0% { transform: perspective(500px); background: var(--sunken); color: var(--ink); } 45% { transform: perspective(500px) rotateX(-88deg); background: var(--sunken); color: var(--ink); } 46% { transform: perspective(500px) rotateX(88deg); background: var(--ink); color: var(--surface); } 100% { transform: perspective(500px); } }${calme('.l')}`,
         },
         {
           id: 'pris', name: 'Tamponné', idea: 'Le texte reste entier et lisible ; un tampon « pris » s’abat à côté.',
@@ -648,25 +651,15 @@ export default {
 @keyframes glisse { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }${calme('.e')}`,
         },
         {
-          id: 'pastilles', name: 'Repliées', idea: 'Une rangée de petits ronds ; on touche celui qu’on veut lire. Six informations dans la place de deux.',
-          html: `<div class="e">${[['P', 'Plat', 'cat'], ['4', 'personnes', 'n'], ['!', 'Contient des noix', 'av'], ['?', 'Peut-être du lait', 'inc'], ['½', 'Brouillon', 'n'], ['M', 'Carnet de Mamie', 'n']].map(([s, t, c], i) => `<button class="${c}" aria-label="${s === '4' ? '4 personnes' : t}" aria-expanded="${i === 2}"><b>${s}</b><span><i>${t}</i></span></button>`).join('')}</div>`,
-          css: `
-.e { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; font-size: 14px; }
-.e button { display: flex; align-items: center; height: 44px; min-width: 44px; padding: 4px; border: 0; background: none; cursor: pointer; }
-.e b { display: grid; place-items: center; width: 36px; height: 36px; border: 1.5px solid var(--ink); border-radius: 18px; }
-.e span { display: grid; grid-template-columns: 0fr; height: 36px; transition: grid-template-columns 300ms var(--ease); }
-.e i { min-width: 0; overflow: hidden; visibility: hidden; font-style: normal; line-height: 36px; white-space: nowrap; transition: visibility 300ms; }
-.e i::before { content: ""; display: inline-block; width: 8px; }
-.e [aria-expanded=true] span { grid-template-columns: 1fr; }
-.e [aria-expanded=true] i { visibility: visible; }
-.e button:hover b { outline: 1.5px solid currentColor; }
-.e .cat b { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.e .av b { background: var(--warn); border-color: var(--warn); color: var(--surface); }
-.e .inc b { border-style: dashed; }${calme('.e')}`,
-          js(root) {
-            const all = [...root.querySelectorAll('button')];
-            all.forEach((b) => b.addEventListener('click', () => { const on = b.getAttribute('aria-expanded') !== 'true'; all.forEach((x) => x.setAttribute('aria-expanded', x === b && on)); }));
-          },
+          id: 'tailles', name: 'L’important en grand', idea: 'Une seule règle : plus c’est important, plus c’est gros. Aucune boîte, et le danger se lit en premier.',
+          html: six(),
+          css: `${E}
+.e { justify-content: flex-start; align-items: baseline; gap: 3px 16px; width: 100%; max-width: 330px; color: var(--muted); }
+.e li { transform-origin: 0 100%; animation: grossit 460ms cubic-bezier(.2, 1.2, .4, 1) both; }
+.e .av { order: -1; flex-basis: 100%; color: var(--warn); font-size: 31px; line-height: 1.15; font-weight: 800; letter-spacing: -.03em; }
+.e .cat, .e .info { color: var(--ink); font-size: 20px; font-weight: 700; animation-delay: 60ms; } .e .info { flex: 1 0 50%; }
+.e .inc { font-style: italic; } .e .src { text-decoration: underline; text-underline-offset: 3px; }
+@keyframes grossit { from { transform: scale(.45); } }${calme('.e')}`,
         },
         {
           id: 'tampons', name: 'Tampons', idea: 'Frappés à l’encre, chacun un peu de travers : la fiche garde la trace de qui l’a relue.',
@@ -921,13 +914,14 @@ export default {
 @keyframes oscille { 0% { transform: rotate(0); } 18% { transform: rotate(16deg); } 40% { transform: rotate(-11deg); } 62% { transform: rotate(6deg); } 82% { transform: rotate(-2deg); } 100% { transform: none; } }${calme('.a')}`,
         },
         {
-          id: 'chantier', name: 'Bande rayée', idea: 'Une bande de chantier défile puis se fige au-dessus du texte : on ne la rate pas.',
-          html: `<div class="a"><i></i><p><strong>Contient des noix.</strong> Vérifie aussi l’étiquette du pesto.</p></div>`,
+          id: 'geant', name: 'Le mot en énorme', idea: 'Un seul mot, en très grand sur un bloc plein : compris d’un coup d’œil, même le téléphone posé loin.',
+          html: `<div class="a"><strong>Noix</strong><p>dans le pesto. Vérifie aussi son étiquette.</p></div>`,
           css: `
-.a { width: 100%; border: 2px solid var(--ink); overflow: hidden; }
-.a i { display: block; height: 16px; margin-left: -125px; border-bottom: 2px solid var(--ink); background: repeating-linear-gradient(135deg, var(--ink) 0 11px, ${m('warn', 55)} 11px 22px); animation: defile 1.1s cubic-bezier(.1, .7, .3, 1) both; }
-.a p { margin: 0; padding: 14px 16px; line-height: 1.5; }
-@keyframes defile { to { transform: translateX(124.5px); } }${calme('.a')}`,
+.a { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 14px; width: 100%; padding: 12px 16px 14px; overflow: hidden; background: var(--warn); color: var(--surface); animation: tombe 160ms steps(3, end) both; }
+.a strong { font-size: 68px; line-height: .86; font-weight: 800; letter-spacing: -.05em; animation: cran 200ms 160ms steps(4, end) both; }
+.a p { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 600; }
+@keyframes tombe { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes cran { from { transform: translateX(-110%); } }${calme('.a')}`,
         },
         {
           id: 'source', name: 'Sur l’ingrédient', idea: 'L’avertissement va se poser sur la ligne coupable : on sait quoi remplacer.',
@@ -976,16 +970,18 @@ export default {
 @keyframes lit { from { opacity: 0; transform: translateY(-8px); } }${calme('.a')}`,
         },
         {
-          id: 'corne', name: 'Coin corné', idea: 'Le coin de la fiche se plie et montre la couleur : l’alerte fait partie du papier.',
-          html: `<div class="a"><i></i><h3>Pâtes au pesto</h3><p>Pour 4, 20 min</p><p class="n"><strong>Contient des noix.</strong> Vérifie aussi l’étiquette du pesto.</p></div>`,
+          id: 'table', name: 'Tour de table', idea: 'Tout le monde est autour de la table, et l’assiette de Léa se met à part : on voit qui, avant de lire quoi.',
+          html: `<div class="a"><ul>${['Camille', 'Léa', 'Paul', 'Zoé'].map((n, i) => `<li style="--i:${i}"${i === 1 ? ' class="non"' : ''}><i aria-hidden="true">${n[0]}</i>${n}</li>`).join('')}</ul><p><strong>Pas pour Léa.</strong> Le pesto contient des noix.</p></div>`,
           css: `
-.a { position: relative; width: 100%; padding: 18px 70px 18px 18px; background: var(--sunken); clip-path: polygon(0 0, calc(100% - 54px) 0, 100% 54px, 100% 100%, 0 100%); animation: coupe 420ms 200ms cubic-bezier(.3, 1.3, .5, 1) both; }
-.a i { position: absolute; top: 0; right: 0; width: 54px; height: 54px; background: var(--warn); clip-path: polygon(0 0, 100% 100%, 0 100%); transform-origin: 100% 0; animation: plie 420ms 200ms cubic-bezier(.3, 1.3, .5, 1) both; }
-.a h3 { margin: 0; font-size: 21px; }
-.a p { margin: 2px 0 0; color: var(--muted); }
-.a .n { margin-top: 14px; color: var(--ink); line-height: 1.45; }
-@keyframes plie { from { transform: scale(0); } }
-@keyframes coupe { from { clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%); } }${calme('.a')}`,
+.a { width: 100%; max-width: 330px; }
+.a ul { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 12px 0 0; list-style: none; border-bottom: 2.5px solid var(--ink); }
+.a li { display: grid; justify-items: center; gap: 4px; padding-bottom: 12px; font-size: 14px; animation: pose 380ms cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * 70ms) both; }
+.a i { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border: 2px solid var(--ink); border-radius: 50%; font-size: 18px; font-style: normal; font-weight: 700; }
+.a .non { font-weight: 700; } .a .non i { border-color: var(--warn); background: var(--warn); color: var(--surface); animation: ecarte 460ms 520ms cubic-bezier(.3, 1.4, .5, 1) both; transform: translateY(-12px); }
+.a p { margin: 12px 0 0; line-height: 1.45; }
+@keyframes pose { from { transform: translateY(-20px); opacity: 0; } }
+@keyframes ecarte { from { transform: none; } }
+${calme('.a')}`,
         },
         {
           id: 'pour-qui', name: 'Pour qui, et quoi faire', idea: 'Il nomme la personne concernée et propose la solution : un geste, et l’alerte est réglée.',

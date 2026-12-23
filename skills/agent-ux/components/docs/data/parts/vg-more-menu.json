@@ -11,12 +11,12 @@
    "title": "The rest of the actions",
    "note": "Arrows, first letters, Escape. The menu opens towards the side that has room and nothing can cut it.",
    "stage": "pad",
-   "width": 0,
-   "height": 0,
+   "width": 460,
+   "height": 400,
    "card": true,
    "imports": [],
-   "body": "<div class=\"ex-panel ex-narrow\" style=\"display: flex; align-items: center; justify-content: space-between\"><span>Weekend bag, cognac</span><vg-more-menu id=\"mm\" label=\"More actions for the weekend bag\"></vg-more-menu></div>\n<script type=\"module\">\n  document.getElementById('mm').items = [\n    { id: 'edit', label: 'Change the initials', icon: 'edit' },\n    { id: 'link', label: 'Copy the link', icon: 'link' },\n    { id: 'gift', label: 'Send as a gift', icon: 'gift', soon: true },\n    { separator: true },\n    { id: 'cancel', label: 'Cancel the order…', icon: 'trash', danger: true },\n  ];\n</script>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"mm-ev\">Choose an action to see the event.</p></div>\n<script type=\"module\" data-nocode>\n  document.getElementById('mm').addEventListener('vg-menu-select', (e) => { document.getElementById('mm-ev').textContent = `vg-menu-select ${JSON.stringify(e.detail)}`; });\n</script>",
-   "code": "<div class=\"ex-panel ex-narrow\" style=\"display: flex; align-items: center; justify-content: space-between\"><span>Weekend bag, cognac</span><vg-more-menu id=\"mm\" label=\"More actions for the weekend bag\"></vg-more-menu></div>\n<script type=\"module\">\n  document.getElementById('mm').items = [\n    { id: 'edit', label: 'Change the initials', icon: 'edit' },\n    { id: 'link', label: 'Copy the link', icon: 'link' },\n    { id: 'gift', label: 'Send as a gift', icon: 'gift', soon: true },\n    { separator: true },\n    { id: 'cancel', label: 'Cancel the order…', icon: 'trash', danger: true },\n  ];\n</script>",
+   "body": "<div class=\"ex-panel ex-rows\">\n  <div><span><strong>Weekend bag, cognac</strong><small>Being stitched, ready on Friday</small></span><vg-more-menu id=\"mm\" label=\"More actions for the weekend bag\"></vg-more-menu></div>\n  <div><span><strong>Belt, two buckles</strong><small>Sent on Tuesday</small></span><vg-more-menu class=\"mm-more\" label=\"More actions for the belt\"></vg-more-menu></div>\n  <div><span><strong>Card holder</strong><small>To be cut</small></span><vg-more-menu class=\"mm-more\" label=\"More actions for the card holder\"></vg-more-menu></div>\n</div>\n<script type=\"module\">\n  const items = [\n    { id: 'edit', label: 'Change the initials', icon: 'edit' },\n    { id: 'link', label: 'Copy the link', icon: 'link' },\n    { id: 'gift', label: 'Send as a gift', icon: 'gift', soon: true },\n    { separator: true },\n    { id: 'cancel', label: 'Cancel the order…', icon: 'trash', danger: true },\n  ];\n  document.getElementById('mm').items = items;\n  document.querySelectorAll('.mm-more').forEach((m) => { m.items = items; });\n</script>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"mm-ev\">Choose an action to see the event.</p></div>\n<script type=\"module\" data-nocode>\n  document.querySelectorAll('vg-more-menu').forEach((m) => m.addEventListener('vg-menu-select', (e) => { document.getElementById('mm-ev').textContent = `vg-menu-select ${JSON.stringify(e.detail)}, ${m.label}`; }));\n  if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('mm').show();\n</script>",
+   "code": "<div class=\"ex-panel ex-rows\">\n  <div><span><strong>Weekend bag, cognac</strong><small>Being stitched, ready on Friday</small></span><vg-more-menu id=\"mm\" label=\"More actions for the weekend bag\"></vg-more-menu></div>\n  <div><span><strong>Belt, two buckles</strong><small>Sent on Tuesday</small></span><vg-more-menu class=\"mm-more\" label=\"More actions for the belt\"></vg-more-menu></div>\n  <div><span><strong>Card holder</strong><small>To be cut</small></span><vg-more-menu class=\"mm-more\" label=\"More actions for the card holder\"></vg-more-menu></div>\n</div>\n<script type=\"module\">\n  const items = [\n    { id: 'edit', label: 'Change the initials', icon: 'edit' },\n    { id: 'link', label: 'Copy the link', icon: 'link' },\n    { id: 'gift', label: 'Send as a gift', icon: 'gift', soon: true },\n    { separator: true },\n    { id: 'cancel', label: 'Cancel the order…', icon: 'trash', danger: true },\n  ];\n  document.getElementById('mm').items = items;\n  document.querySelectorAll('.mm-more').forEach((m) => { m.items = items; });\n</script>",
    "react": ""
   },
   {
@@ -35,8 +35,8 @@
  ],
  "card": {
   "ex": "overview",
-  "width": 0,
-  "height": 0,
+  "width": 460,
+  "height": 400,
   "stage": "pad"
  },
  "k": "menu dropdown kebab overflow more actions context popover",

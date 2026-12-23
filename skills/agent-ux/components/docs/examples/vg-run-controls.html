@@ -1,5 +1,9 @@
 <vg-example id="running" title="Running" note="Stop and Pause stay within reach while the agent works. Stop is drawn heavier, and asks once, in place, saying what happens to the work already done." card>
-  <vg-run-controls id="rc" label="Refund for order #4821" partial-note="3 finished steps are kept. The refund has not been sent."></vg-run-controls>
+  <div class="ex-stack">
+    <vg-run-controls id="rc" label="Refund for order #4821" partial-note="3 finished steps are kept. The refund has not been sent."></vg-run-controls>
+    <vg-run-controls status="waiting" waiting-on="approval" label="Refund for order #4907" elapsed="74000"></vg-run-controls>
+    <vg-run-controls status="paused" label="Matching 14 bank refunds" elapsed="128000"></vg-run-controls>
+  </div>
   <div class="ex-bar" data-nocode data-nocard>
     <button type="button" id="rc-reset">Reset</button>
     <p class="ex-ev" id="rc-ev">Pause, resume or stop to see the event.</p>

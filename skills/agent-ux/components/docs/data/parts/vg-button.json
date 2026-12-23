@@ -11,12 +11,12 @@
    "title": "Five weights",
    "note": "Hover the first one: it rises 2 px onto a solid edge. Press any of them: each brand answers in its own way.",
    "stage": "pad",
-   "width": 380,
+   "width": 620,
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<div class=\"ex-stack\">\n  <div class=\"ex-row-center\"><vg-button variant=\"primary\">Book the table</vg-button><vg-button>Change the date</vg-button></div>\n  <div class=\"ex-row-center\"><vg-button variant=\"danger\">Cancel the booking</vg-button><vg-button variant=\"confirm\">Cancel for good</vg-button></div>\n  <div class=\"ex-row-center\"><vg-button variant=\"link\">Read the house rules</vg-button><vg-button icon=\"plus\" size=\"sm\">Add a guest</vg-button></div>\n</div>",
-   "code": "<div class=\"ex-stack\">\n  <div class=\"ex-row-center\"><vg-button variant=\"primary\">Book the table</vg-button><vg-button>Change the date</vg-button></div>\n  <div class=\"ex-row-center\"><vg-button variant=\"danger\">Cancel the booking</vg-button><vg-button variant=\"confirm\">Cancel for good</vg-button></div>\n  <div class=\"ex-row-center\"><vg-button variant=\"link\">Read the house rules</vg-button><vg-button icon=\"plus\" size=\"sm\">Add a guest</vg-button></div>\n</div>",
+   "body": "<div class=\"ex-panel ex-stack-lg\">\n  <div class=\"ex-stack\">\n    <p class=\"ex-title\" style=\"margin: 0\">Friday, 20:00, table for nine</p>\n    <span>Chez Mina keeps the back room for you until 18:00.</span>\n    <div class=\"ex-row-center\"><vg-button variant=\"primary\">Book the table</vg-button><vg-button>Change the date</vg-button><vg-button icon=\"plus\" size=\"sm\">Add a guest</vg-button></div>\n  </div>\n  <div class=\"ex-stack\" style=\"border-top: 1px solid var(--vg-line); padding-top: var(--vg-s-6)\">\n    <span>Plans changed? It is free until noon on Thursday.</span>\n    <div class=\"ex-row-center\"><vg-button variant=\"danger\">Cancel the booking</vg-button><vg-button variant=\"confirm\">Cancel for good</vg-button><vg-button variant=\"link\">Read the house rules</vg-button></div>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel ex-stack-lg\">\n  <div class=\"ex-stack\">\n    <p class=\"ex-title\" style=\"margin: 0\">Friday, 20:00, table for nine</p>\n    <span>Chez Mina keeps the back room for you until 18:00.</span>\n    <div class=\"ex-row-center\"><vg-button variant=\"primary\">Book the table</vg-button><vg-button>Change the date</vg-button><vg-button icon=\"plus\" size=\"sm\">Add a guest</vg-button></div>\n  </div>\n  <div class=\"ex-stack\" style=\"border-top: 1px solid var(--vg-line); padding-top: var(--vg-s-6)\">\n    <span>Plans changed? It is free until noon on Thursday.</span>\n    <div class=\"ex-row-center\"><vg-button variant=\"danger\">Cancel the booking</vg-button><vg-button variant=\"confirm\">Cancel for good</vg-button><vg-button variant=\"link\">Read the house rules</vg-button></div>\n  </div>\n</div>",
    "react": ""
   },
   {
@@ -74,10 +74,10 @@
  ],
  "card": {
   "ex": "overview",
-  "width": 330,
+  "width": 640,
   "height": 0,
   "stage": "pad",
-  "zoom": 1.5
+  "zoom": 1.3
  },
  "k": "button primary secondary danger link cta submit loading busy disabled soon add",
  "registry": "agent-ux-button",

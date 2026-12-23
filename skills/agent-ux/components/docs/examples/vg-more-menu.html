@@ -1,17 +1,24 @@
-<vg-example id="overview" title="The rest of the actions" note="Arrows, first letters, Escape. The menu opens towards the side that has room and nothing can cut it." card>
-  <div class="ex-panel ex-narrow" style="display: flex; align-items: center; justify-content: space-between"><span>Weekend bag, cognac</span><vg-more-menu id="mm" label="More actions for the weekend bag"></vg-more-menu></div>
+<vg-example id="overview" height="400" title="The rest of the actions" note="Arrows, first letters, Escape. The menu opens towards the side that has room and nothing can cut it." width="460" card>
+  <div class="ex-panel ex-rows">
+    <div><span><strong>Weekend bag, cognac</strong><small>Being stitched, ready on Friday</small></span><vg-more-menu id="mm" label="More actions for the weekend bag"></vg-more-menu></div>
+    <div><span><strong>Belt, two buckles</strong><small>Sent on Tuesday</small></span><vg-more-menu class="mm-more" label="More actions for the belt"></vg-more-menu></div>
+    <div><span><strong>Card holder</strong><small>To be cut</small></span><vg-more-menu class="mm-more" label="More actions for the card holder"></vg-more-menu></div>
+  </div>
   <script type="module">
-    document.getElementById('mm').items = [
+    const items = [
       { id: 'edit', label: 'Change the initials', icon: 'edit' },
       { id: 'link', label: 'Copy the link', icon: 'link' },
       { id: 'gift', label: 'Send as a gift', icon: 'gift', soon: true },
       { separator: true },
       { id: 'cancel', label: 'Cancel the order…', icon: 'trash', danger: true },
     ];
+    document.getElementById('mm').items = items;
+    document.querySelectorAll('.mm-more').forEach((m) => { m.items = items; });
   </script>
   <div class="ex-bar" data-nocode><p class="ex-ev" id="mm-ev">Choose an action to see the event.</p></div>
   <script type="module" data-nocode>
-    document.getElementById('mm').addEventListener('vg-menu-select', (e) => { document.getElementById('mm-ev').textContent = `vg-menu-select ${JSON.stringify(e.detail)}`; });
+    document.querySelectorAll('vg-more-menu').forEach((m) => m.addEventListener('vg-menu-select', (e) => { document.getElementById('mm-ev').textContent = `vg-menu-select ${JSON.stringify(e.detail)}, ${m.label}`; }));
+    if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('mm').show();
   </script>
 </vg-example>
 

@@ -469,7 +469,7 @@ export default {
         },
         {
           id: 'deuxtemps', name: 'En deux temps', idea: 'Une simple poubelle ; le premier appui l’élargit en question, le second répond. Pas de fenêtre, pas d’erreur.',
-          html: stock((n, q) => `<span>${n}<small>${q}</small></span><button aria-label="Retirer ${n}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></i><i aria-hidden="true">Retirer ?</i></button>`),
+          html: stock((n, q) => `<span>${n}<small>${q}</small></span><button aria-label="Retirer ${n}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></i><i aria-hidden="true">Retirer ?</i></button>`),
           css: `${S}
 .a li { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
 .a li + li { border-top: 1px solid var(--line); }
@@ -927,8 +927,8 @@ export default {
 .r i { height: calc(var(--v) * 3px); background: var(--accent); transform-origin: 50% 100%; animation: leve 520ms calc(var(--i) * 80ms) cubic-bezier(.3, 1.45, .5, 1) both; }
 .r div:nth-child(2) i { background: ${m('accent', 35)}; }
 .r span { padding-top: 6px; border-top: 2px solid var(--ink); }
-.r p { margin: 0; text-align: right; font-size: 14px; color: var(--muted); }
-.r p b { display: block; font-size: 22px; color: var(--ink); }
+.r p { margin: 0; text-align: right; font-size: 14px; line-height: 1.25; color: var(--muted); }
+.r p b { display: block; font-size: 19px; white-space: nowrap; color: var(--ink); }
 @keyframes leve { from { transform: scaleY(0); } }
 @keyframes porte { from { transform: translateY(calc(var(--v) * 3px)); } }${calme('.r')}`,
         },

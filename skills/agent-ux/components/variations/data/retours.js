@@ -575,7 +575,7 @@ button { min-height: 44px; padding: 0 12px; border: 0; background: none; text-de
     },
     {
       id: 'verso', name: 'Au verso', idea: 'La fiche se retourne et pose la question au dos : on ne perd jamais de vue ce qu’on supprime.',
-      html: `<div class="c"><div class="k"><div class="r"><b>Soupe de potiron</b><button class="s">Supprimer</button></div><div class="q"><b>On la jette ?</b><div><button class="non">Non</button> <button class="oui">Oui</button></div></div></div><span class="d" role="status"></span></div>`,
+      html: `<div class="c"><div class="k"><div class="r"><b>Soupe de potiron</b><button class="s">Supprimer</button></div><div class="q"><b>On la jette ?</b><div><button class="non">Non</button> <button class="oui">Oui</button></div></div></div><span class="d" role="status"></span></div>`,
       js: confirmeJs,
       css: `
 .c { position: relative; width: 100%; max-width: 360px; height: 104px; perspective: 900px; }${BOUTONS}

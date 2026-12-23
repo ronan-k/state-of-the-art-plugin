@@ -118,7 +118,7 @@ UI the agent describes, drawn with the kit’s own parts, over a run store and a
 - [vg-form](c.html?c=vg-form): A short form an agent asked for, built from a list of fields. `genui/form.js`; events `vg-form-invalid` `vg-form-submit`; React `VgForm` (item `agent-ux-form`)
 - [vg-host-card](c.html?c=vg-host-card): The frame for a card shown inside someone else’s assistant. `genui/host-card.js`; events `vg-card-violation` `vg-card-action`; React `VgHostCard` (item `agent-ux-host-card`)
 - [vg-run-debug](c.html?c=vg-run-debug): A plain, complete view of a run state, for docs pages and debugging. `genui/run-debug.js`; events `vg-debug-command`; React `VgRunDebug` (item `agent-ux-run-debug`)
-- [vg-run-inspector](c.html?c=vg-run-inspector): A developer view of a run store. `genui/run-inspector.js`; events `vg-inspect`; React `VgRunInspector` (item `agent-ux-run-inspector`)
+- [vg-run-inspector](c.html?c=vg-run-inspector): A run event by event, with time travel: a developer view of the run store. `genui/run-inspector.js`; events `vg-inspect`; React `VgRunInspector` (item `agent-ux-run-inspector`)
 - [vg-surface](c.html?c=vg-surface): Draws UI an agent describes, with this kit’s own parts. `genui/surface.js`; events `vg-surface-invalid` `vg-surface-submit`; React `VgSurface` (item `agent-ux-surface`)
 
 ## Canvas (`canvas/`, 9 parts)
@@ -126,7 +126,7 @@ UI the agent describes, drawn with the kit’s own parts, over a run store and a
 The work surface beside the conversation: artifacts, diffs, tracked suggestions, a draft to approve.
 
 - [vg-artifact](c.html?c=vg-artifact): The frame around one thing the agent produced, beside the conversation. `canvas/artifact.js`; events `vg-artifact-flush` `vg-artifact-edited` `vg-artifact-action` `vg-artifact-version` `vg-artifact-expand`; React `VgArtifact` (item `agent-ux-artifact`)
-- [vg-canvas-layout](c.html?c=vg-canvas-layout): The two-pane shell. `canvas/canvas-layout.js`; events `vg-split-change` `vg-pane-change`; React `VgCanvasLayout` (item `agent-ux-canvas-layout`)
+- [vg-canvas-layout](c.html?c=vg-canvas-layout): Conversation on one side, the work on the other, a separator you can move. `canvas/canvas-layout.js`; events `vg-split-change` `vg-pane-change`; React `VgCanvasLayout` (item `agent-ux-canvas-layout`)
 - [vg-checklist-artifact](c.html?c=vg-checklist-artifact): A task list the agent keeps up to date and the person can correct. `canvas/checklist-artifact.js`; events `vg-checklist-change` `vg-checklist-seen`; React `VgChecklistArtifact` (item `agent-ux-checklist-artifact`)
 - [vg-diff](c.html?c=vg-diff): Two texts, what changed between them, and a decision per change. `canvas/diff-view.js`; events `vg-diff-accept` `vg-diff-reject` `vg-diff-change`; React `VgDiff` (item `agent-ux-diff`)
 - [vg-email-draft](c.html?c=vg-email-draft): An email to approve before it goes: the classic costly artifact. `canvas/email-draft.js`; events `vg-email-change` `vg-email-send`; React `VgEmailDraft` (item `agent-ux-email-draft`)
@@ -156,7 +156,7 @@ How an agent with a face or a voice shows its state, driven by real events.
 
 - [vg-activity](c.html?c=vg-activity): What the agent is doing right now, in the user's words, instead of "Thinking…". `presence/activity.js`; events `vg-stop`; React `VgActivity` (item `agent-ux-activity`)
 - [vg-agent-badge](c.html?c=vg-agent-badge): The agent's identity wherever it works. `presence/agent-badge.js`; events `vg-badge-toggle`; React `VgAgentBadge` (item `agent-ux-agent-badge`)
-- [vg-presence](c.html?c=vg-presence): The agent's mark. `presence/presence.js`; React `VgPresence` (item `agent-ux-presence`)
+- [vg-presence](c.html?c=vg-presence): The agent's mark: one trace, eight states. `presence/presence.js`; React `VgPresence` (item `agent-ux-presence`)
 - [vg-status](c.html?c=vg-status): A small status indicator for an agent or a connection. `presence/status.js`; React `VgStatus` (item `agent-ux-status`)
 - [vg-voice-bar](c.html?c=vg-voice-bar): The control strip of a voice session. `presence/voice-bar.js`; events `vg-voice-mute` `vg-voice-end` `vg-voice-type` `vg-voice-retry`; React `VgVoiceBar` (item `agent-ux-voice-bar`)
 - [vg-waveform](c.html?c=vg-waveform): The recent history of a voice level, as bars or as a trace. `presence/waveform.js`; events `vg-level`; React `VgWaveform` (item `agent-ux-waveform`)

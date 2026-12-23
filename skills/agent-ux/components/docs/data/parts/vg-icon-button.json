@@ -9,14 +9,14 @@
   {
    "id": "overview",
    "title": "Icons alone",
-   "note": "Every one has a name: it is spoken, and shown as a tooltip.",
+   "note": "Every one has a name: it is spoken, and shown as a tooltip. Plain in a bar or a row, a disc for the one thing to do.",
    "stage": "pad",
-   "width": 0,
+   "width": 460,
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<div class=\"ex-row-center\"><vg-icon-button icon=\"arrow-left\" label=\"Back to the shelf\"></vg-icon-button><vg-icon-button icon=\"search\" label=\"Search\"></vg-icon-button><vg-icon-button icon=\"bell\" label=\"Alerts\" count=\"3\" count-label=\"unread\"></vg-icon-button><vg-icon-button icon=\"x\" label=\"Close\"></vg-icon-button><vg-icon-button look=\"disc\" icon=\"plus\" label=\"Add a book\"></vg-icon-button></div>",
-   "code": "<div class=\"ex-row-center\"><vg-icon-button icon=\"arrow-left\" label=\"Back to the shelf\"></vg-icon-button><vg-icon-button icon=\"search\" label=\"Search\"></vg-icon-button><vg-icon-button icon=\"bell\" label=\"Alerts\" count=\"3\" count-label=\"unread\"></vg-icon-button><vg-icon-button icon=\"x\" label=\"Close\"></vg-icon-button><vg-icon-button look=\"disc\" icon=\"plus\" label=\"Add a book\"></vg-icon-button></div>",
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-rows\">\n    <div>\n      <vg-icon-button icon=\"arrow-left\" label=\"Back to the shelves\"></vg-icon-button>\n      <strong style=\"flex: 1\">To read this winter</strong>\n      <vg-icon-button icon=\"search\" label=\"Search\"></vg-icon-button>\n      <vg-icon-button icon=\"bell\" label=\"Alerts\" count=\"3\" count-label=\"unread\"></vg-icon-button>\n    </div>\n    <div><span style=\"flex: 1\"><strong>The Summer Book</strong><small>Tove Jansson, 172 pages</small></span><vg-icon-button icon=\"edit\" label=\"Edit The Summer Book\"></vg-icon-button><vg-icon-button icon=\"x\" label=\"Remove The Summer Book\"></vg-icon-button></div>\n    <div><span style=\"flex: 1\"><strong>Invisible Cities</strong><small>Italo Calvino, 165 pages</small></span><vg-icon-button icon=\"edit\" label=\"Edit Invisible Cities\"></vg-icon-button><vg-icon-button icon=\"x\" label=\"Remove Invisible Cities\"></vg-icon-button></div>\n    <div><span style=\"flex: 1\">Add a book</span><vg-icon-button look=\"disc\" icon=\"plus\" label=\"Add a book\"></vg-icon-button></div>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-rows\">\n    <div>\n      <vg-icon-button icon=\"arrow-left\" label=\"Back to the shelves\"></vg-icon-button>\n      <strong style=\"flex: 1\">To read this winter</strong>\n      <vg-icon-button icon=\"search\" label=\"Search\"></vg-icon-button>\n      <vg-icon-button icon=\"bell\" label=\"Alerts\" count=\"3\" count-label=\"unread\"></vg-icon-button>\n    </div>\n    <div><span style=\"flex: 1\"><strong>The Summer Book</strong><small>Tove Jansson, 172 pages</small></span><vg-icon-button icon=\"edit\" label=\"Edit The Summer Book\"></vg-icon-button><vg-icon-button icon=\"x\" label=\"Remove The Summer Book\"></vg-icon-button></div>\n    <div><span style=\"flex: 1\"><strong>Invisible Cities</strong><small>Italo Calvino, 165 pages</small></span><vg-icon-button icon=\"edit\" label=\"Edit Invisible Cities\"></vg-icon-button><vg-icon-button icon=\"x\" label=\"Remove Invisible Cities\"></vg-icon-button></div>\n    <div><span style=\"flex: 1\">Add a book</span><vg-icon-button look=\"disc\" icon=\"plus\" label=\"Add a book\"></vg-icon-button></div>\n  </div>\n</div>",
    "react": ""
   },
   {
@@ -35,7 +35,7 @@
  ],
  "card": {
   "ex": "overview",
-  "width": 0,
+  "width": 460,
   "height": 0,
   "stage": "pad"
  },

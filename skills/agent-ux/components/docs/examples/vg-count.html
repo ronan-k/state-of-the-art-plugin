@@ -1,5 +1,14 @@
-<vg-example id="overview" title="A number that changes" note="Digits roll the way the number goes. At zero the badge leaves." card>
-  <div class="ex-row-center"><span>Messages <vg-count id="c1" value="9" label="messages"></vg-count></span><span>To answer <vg-count id="c2" tone="alert" value="2" label="to answer"></vg-count></span><span>Archive <vg-count value="340" label="archived"></vg-count></span></div>
+<vg-example id="overview" title="An inbox that fills" note="Digits roll the way the number goes. The filled badge waits for you, the others only count; at zero the badge leaves." width="420" card>
+  <div class="ex-panel">
+    <p class="ex-title">Refund desk</p>
+    <div class="ex-rows">
+      <div><span>To answer</span><vg-count id="c1" tone="alert" value="2" label="to answer"></vg-count></div>
+      <div><span>Waiting for your approval</span><vg-count tone="alert" value="1" label="waiting for your approval"></vg-count></div>
+      <div><span>Messages</span><vg-count id="c2" value="9" label="messages"></vg-count></div>
+      <div><span>Refunds this month</span><vg-count value="87" label="refunds this month"></vg-count></div>
+      <div><span>Archive</span><vg-count value="340" label="archived"></vg-count></div>
+    </div>
+  </div>
   <div class="ex-bar" data-nocode><button type="button" id="up">One more</button><button type="button" id="down">One less</button></div>
   <script type="module">
     const both = ['c1', 'c2'].map((id) => document.getElementById(id));

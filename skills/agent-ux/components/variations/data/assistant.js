@@ -136,7 +136,7 @@ const panneauHtml = (haut = '') => `<div class="z">
 <div class="g"><h4>Ta semaine</h4><p>Mercredi <b>Riz sauté</b></p><p>Jeudi <b>Rien</b></p><p>Vendredi <b>Tarte</b></p><p>Samedi <b>Crêpes</b></p></div>
 <button class="ouvre" aria-label="Ouvrir l’assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg></button>
 <section class="p" aria-label="Assistant">${haut}<header><b>Assistant</b><button class="fermer" aria-label="Fermer l’assistant">×</button></header>
-<div class="h" aria-live="polite"><p class="moi">Une idée pour jeudi ?</p><p>Une soupe de courge ? Tout est chez toi.</p></div>
+<div class="h" aria-live="polite"><p class="moi">Une idée pour jeudi ?</p><p>Une soupe de courge ? Tout est chez toi.</p></div>
 <form class="i"><input aria-label="Ta demande" placeholder="Dis ou écris…"></form></section>
 </div>`;
 const PANNEAU_CSS = `.z { position: relative; width: 100%; max-width: 380px; height: 300px; border: 1.5px solid var(--line); border-radius: var(--r); overflow: hidden; }
@@ -515,13 +515,13 @@ ${CALME}`,
           html: `<div class="z">
 <p class="p"><span class="sr">Tu as dit : </span><span>Mets la</span> <span>soupe</span> <span>jeudi,</span> <span>pour quatre</span></p>
 <ol class="s">
-  <li><b>Lun</b><span class="h" aria-hidden="true">soupe ?</span></li>
+  <li><b>Lun</b><span class="h" aria-hidden="true">soupe ?</span></li>
   <li><b>Mar</b><span>Omelette</span></li>
   <li><b>Mer</b><span>Riz sauté</span></li>
-  <li class="c"><b>Jeu</b><span class="h" aria-hidden="true">soupe ?</span><strong>Soupe de courge <span class="n"><i></i><i></i><i></i><i></i> <span>4</span></span></strong></li>
+  <li class="c"><b>Jeu</b><span class="h" aria-hidden="true">soupe ?</span><strong>Soupe de courge <span class="n"><i></i><i></i><i></i><i></i> <span>4</span></span></strong></li>
   <li><b>Ven</b><span>Tarte</span></li>
-  <li><b>Sam</b><span class="h" aria-hidden="true">soupe ?</span></li>
-  <li><b>Dim</b><span class="h" aria-hidden="true">soupe ?</span></li>
+  <li><b>Sam</b><span class="h" aria-hidden="true">soupe ?</span></li>
+  <li><b>Dim</b><span class="h" aria-hidden="true">soupe ?</span></li>
 </ol>
 </div>`,
           css: `
@@ -909,38 +909,33 @@ ${CALME}`,
           },
         },
         {
-          id: 'corde', name: 'Sur la corde', idea: 'Des étiquettes accrochées qui se balancent ; touche-en une, elle se décroche.',
-          html: `<div class="z">
-<p class="p">J’ai six œufs, du riz et trois courgettes</p>
-<ul class="c">
-  <li><button aria-label="Décrocher 6 œufs"><b>6</b>œufs</button></li>
-  <li><button aria-label="Décrocher riz"><b>·</b>riz</button></li>
-  <li><button aria-label="Décrocher 3 courgettes"><b>3</b>courgettes</button></li>
-</ul>
-<p class="n" role="status"></p>
-</div>`,
+          id: 'idee', name: 'Et déjà un plat', idea: 'Les mots compris donnent tout de suite un plat ; retire un ingrédient, l’idée change avec.',
+          html: `<div class="z"><p class="p">J’ai six œufs, du riz et trois courgettes</p><div class="c" role="group" aria-label="Ce que j’ai compris"><button aria-pressed="true" data-k="o">6 œufs</button><button aria-pressed="true" data-k="r">riz</button><button aria-pressed="true" data-k="c">3 courgettes</button></div><div class="r" role="status"><small>Tu peux faire</small><strong>Riz sauté aux courgettes</strong></div></div>`,
           css: `
 .z { width: 100%; max-width: 380px; }
-.p { margin: 0 0 20px; font-size: 17px; }
-.c { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; height: 118px; margin: 0; padding: 0; border-top: 2.5px solid var(--ink); }
-.c li { transform-origin: 50% 0; animation: balance 1.9s 400ms ease-in-out both; }
-.c li:nth-child(2) { animation-delay: 520ms; } .c li:nth-child(3) { animation-delay: 640ms; }
-.c li::before { content: ""; display: block; width: 2px; height: 20px; margin: 0 auto; background: var(--ink); }
-.c li:nth-child(2)::before { height: 34px; }
-.c button { display: grid; width: 100%; padding: 6px 2px 8px; border: 1.5px solid var(--ink); background: var(--surface); clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px); font-size: 14px; line-height: 1.2; cursor: pointer; background: var(--ink); color: var(--surface); }
-.c button:focus-visible { clip-path: none; }
-.c b { font-size: 22px; }
-.c li.bas.bas { animation: decroche 520ms cubic-bezier(.5, 0, 1, .8) both; pointer-events: none; }
-.n { margin: 8px 0 0; min-height: 22px; font-size: 15px; }
-@keyframes balance { 0% { opacity: 0; transform: rotate(-20deg); } 12% { opacity: 1; } 30% { transform: rotate(9deg); } 50% { transform: rotate(-6deg); } 68% { transform: rotate(3deg); } 84% { transform: rotate(-2deg); } 100% { transform: none; } }
-@keyframes decroche { 0% { transform: none; } 25% { transform: rotate(9deg); } 100% { opacity: 0; visibility: hidden; transform: translateY(90px) rotate(24deg); } }
+.p { margin: 0 0 14px; font-size: 17px; }
+.c { display: flex; flex-wrap: wrap; gap: 8px; }
+.c button { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 22px; background: var(--surface); font-weight: 600; cursor: pointer; transition: background-color 160ms, color 160ms; animation: monte 360ms cubic-bezier(.3, 1.4, .5, 1) both; }
+.c button:nth-child(2) { animation-delay: 160ms; } .c button:nth-child(3) { animation-delay: 320ms; }
+.c [aria-pressed=false] { border: 1.5px dashed var(--muted); color: var(--muted); text-decoration: line-through; }
+.r { display: grid; align-content: end; min-height: 112px; margin-top: 14px; padding: 14px 16px 16px; overflow: hidden; border-radius: var(--r); background: var(--accent); color: var(--accent-ink); animation: ouvre 520ms 560ms cubic-bezier(.4, 0, .1, 1) both; }
+.r small { display: block; font-size: 15px; } .r strong { display: block; margin-top: 2px; font-size: 26px; line-height: 1.1; letter-spacing: -.02em; }
+.r[data-neuf] strong { animation: releve 340ms cubic-bezier(.2, 1, .3, 1); }
+@keyframes monte { from { transform: translateY(-34px); opacity: 0; } }
+@keyframes ouvre { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes releve { from { transform: translateY(70px); } }
 ${CALME}`,
           js(root) {
-            root.querySelectorAll('.c button').forEach((b) => b.addEventListener('click', () => {
-              b.parentElement.classList.add('bas');
-              b.disabled = true;
-              root.querySelector('.n').textContent = `Décroché : ${b.lastChild.textContent}`;
-              root.querySelector('.c button:not(:disabled)')?.focus({ preventScroll: true });
+            const plats = { orc: 'Riz sauté aux courgettes', rc: 'Risotto de courgettes', oc: 'Omelette aux courgettes', or: 'Riz sauté aux œufs', o: 'Œufs mollets', r: 'Riz au lait', c: 'Soupe de courgettes' };
+            const b = [...root.querySelectorAll('.c button')], r = root.querySelector('.r'), t = root.querySelector('strong'), s = root.querySelector('small');
+            b.forEach((x) => x.addEventListener('click', () => {
+              x.setAttribute('aria-pressed', x.getAttribute('aria-pressed') !== 'true');
+              const k = b.filter((y) => y.getAttribute('aria-pressed') === 'true').map((y) => y.dataset.k).join('');
+              s.textContent = k ? 'Tu peux faire' : 'Plus rien';
+              t.textContent = plats[k] || 'Dis-moi ce que tu as';
+              r.removeAttribute('data-neuf');
+              void r.offsetWidth;
+              r.setAttribute('data-neuf', '');
             }));
           },
         },
@@ -1843,16 +1838,36 @@ path { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-sca
           },
         },
         {
-          id: 'chevalet', name: 'Chevalets', idea: 'Des cartons couchés sur la table : celui qu’on lit se redresse, les autres s’allongent.',
-          html: TROIS,
+          id: 'pages', name: 'Une à l’écran', idea: 'Une seule proposition, en grand ; la barre du haut se remplit au rythme de la voix, puis la suivante glisse.',
+          html: `<div class="z"><div class="g" role="group" aria-label="Propositions">${['Soupe de courge', 'Omelette aux herbes', 'Riz sauté'].map((n, i) => `<button class="o" aria-label="${i + 1}, ${n}"><i></i></button>`).join('')}</div><div class="s">${[['Soupe de courge', '35 min, tout est chez toi'], ['Omelette aux herbes', '15 min, ciboulette à acheter'], ['Riz sauté', '20 min, avec les restes']].map(([n, d]) => `<article><strong>${n}</strong><span>${d}</span></article>`).join('')}</div></div>`,
           css: `
-.z { display: grid; gap: 6px; width: 100%; max-width: 320px; perspective: 520px; }
-.o { display: grid; align-content: center; height: 100px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--surface); text-align: left; cursor: pointer; transform: rotateX(52deg); transform-origin: 50% 100%; transition: transform 460ms cubic-bezier(.3, 1.6, .5, 1), background-color 200ms, color 200ms; }
-.o strong { font-size: 18px; } .o span { font-size: 15px; }
-.o[aria-current] { transform: none; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-@media (prefers-reduced-motion: reduce) { .o { transform: rotateX(30deg); } }
+.z { width: 100%; max-width: 340px; overflow: hidden; border-radius: var(--r); background: var(--sunken); }
+.g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 16px; }
+.o { height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.o:focus-visible { outline-offset: -6px; }
+.o i { display: block; height: 5px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, var(--ink) 22%, transparent); transition: height 160ms; }
+.o:hover i { height: 9px; }
+.o i::after { content: ""; display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+.o[data-lu] i::after { transform: none; }
+.o[aria-current] i::after { transform: none; animation: dit 1900ms linear; }
+.s { display: grid; }
+.s article { grid-area: 1 / 1; display: grid; align-content: end; gap: 6px; min-height: 124px; padding: 6px 16px 18px; visibility: hidden; transform: translateX(100%); transition: transform 440ms cubic-bezier(.4, 0, .1, 1), visibility 0s 440ms; }
+.s [data-lu] { transform: translateX(-100%); } .s [data-ici] { visibility: visible; transform: none; transition-delay: 0s; }
+.s strong { font-size: 30px; line-height: 1.08; letter-spacing: -.025em; } .s span { font-size: 16px; }
+@keyframes dit { from { transform: scaleX(0); } }
 ${CALME}`,
-          js: lit,
+          js(root) {
+            const o = [...root.querySelectorAll('.o')], s = [...root.querySelectorAll('article')], calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let t;
+            const va = (i, seul) => {
+              clearTimeout(t);
+              o.forEach((x, k) => { if (k === i) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); x.toggleAttribute('data-lu', k < i); s[k].toggleAttribute('data-lu', k < i); s[k].toggleAttribute('data-ici', k === i); });
+              if (!seul && !calme && i < 2) t = setTimeout(() => va(i + 1), 1900);
+            };
+            o.forEach((x, i) => x.addEventListener('click', () => va(i, true)));
+            va(0);
+            return () => clearTimeout(t);
+          },
         },
         {
           id: 'numero', name: 'Grand numéro', idea: 'Le chiffre lu tourne en très grand à gauche : on répond « la deux » sans hésiter.',
@@ -2616,19 +2631,23 @@ ${CALME}`,
           js: postures,
         },
         {
-          id: 'persienne', name: 'Persienne', idea: 'Cinq lames : fermées au repos, ouvertes pour écouter, en vague pour réfléchir ou parler.',
-          html: `<div class="z"><div class="a"><div class="l"><i></i><i></i><i></i><i></i><i></i></div></div>${POSTURES}</div>`,
+          id: 'four', name: 'Bouton de four', idea: 'Éteint, il pointe en bas ; il tourne d’un cran pour écouter, fait le tour pour chercher, oscille pour parler.',
+          html: `<div class="z"><div class="a"><div class="q"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>${POSTURES}</div>`,
           css: `
 ${POSTURES_CSS}
-.l { display: grid; grid-template-rows: repeat(5, 1fr); width: 104px; height: 104px; border: 3px solid var(--ink); }
-.l i { background: var(--ink); transform: scaleY(1.02); transition: transform 260ms cubic-bezier(.6, 0, .2, 1); }
-.l i:nth-child(2) { transition-delay: 40ms; } .l i:nth-child(3) { transition-delay: 80ms; } .l i:nth-child(4) { transition-delay: 120ms; } .l i:nth-child(5) { transition-delay: 160ms; }
-[data-p=ecoute] .l i { transform: scaleY(.14); }
-[data-p=reflexion] .l i { transform: scaleY(.3); animation: lame 1.5s ease-in-out infinite; }
-[data-p=parole] .l i { transform: scale(.7, .5); transform-origin: 0 50%; animation: voix 420ms ease-in-out infinite alternate; }
-.l i:nth-child(2) { animation-delay: .15s !important; } .l i:nth-child(3) { animation-delay: .3s !important; } .l i:nth-child(4) { animation-delay: .45s !important; } .l i:nth-child(5) { animation-delay: .6s !important; }
-@keyframes lame { 0%, 100% { transform: scaleY(.14); } 50% { transform: scaleY(.95); } }
-@keyframes voix { from { transform: scale(.25, .5); } to { transform: scale(1, .5); } }
+.q { position: relative; width: 132px; height: 132px; }
+.q i { --k: calc((var(--n) - 5) * 30deg); position: absolute; left: 63px; top: 55px; width: 6px; height: 16px; border-radius: 1px; background: color-mix(in srgb, var(--ink) 24%, var(--surface)); transform: rotate(var(--k)) translateY(-58px); }
+.q i:nth-child(1) { --n: 1; } .q i:nth-child(2) { --n: 2; } .q i:nth-child(3) { --n: 3; } .q i:nth-child(4) { --n: 4; } .q i:nth-child(5) { --n: 5; } .q i:nth-child(6) { --n: 6; } .q i:nth-child(7) { --n: 7; } .q i:nth-child(8) { --n: 8; } .q i:nth-child(9) { --n: 9; }
+.q b { position: absolute; inset: 24px; border-radius: 50%; background: var(--ink); transition: rotate 200ms cubic-bezier(.3, 1.8, .5, 1); }
+.q b::after { content: ""; position: absolute; left: calc(50% - 5px); top: 7px; width: 10px; height: 30px; border-radius: 2px; background: var(--surface); }
+[data-p=repos] .q b { rotate: -180deg; }
+[data-p=ecoute] .q b { rotate: 0deg; } [data-p=ecoute] .q i:nth-child(-n + 5) { background: var(--accent); }
+[data-p=reflexion] .q b { animation: tour 1.8s steps(12, end) infinite; }
+[data-p=parole] .q b { background: var(--accent); animation: dit 300ms ease-in-out infinite alternate; } [data-p=parole] .q b::after { background: var(--accent-ink); }
+[data-p=parole] .q i { background: var(--accent); animation: bat 300ms calc(var(--n) * -70ms) ease-in-out infinite alternate; }
+@keyframes tour { to { rotate: 1turn; } }
+@keyframes dit { from { rotate: -26deg; } to { rotate: 26deg; } }
+@keyframes bat { from { height: 8px; } to { height: 16px; } }
 ${CALME}`,
           js: postures,
         },

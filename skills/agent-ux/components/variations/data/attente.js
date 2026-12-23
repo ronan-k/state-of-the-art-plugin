@@ -827,21 +827,19 @@ const chargement = {
       js: charge,
     },
     {
-      id: 'eclair', name: 'Fermeture éclair', idea: 'Noms à gauche, durées à droite : les deux côtés se rejoignent dent par dent.',
-      html: liste(undefined, '<i></i>'),
+      id: 'assiettes', name: 'Les assiettes d’abord', idea: 'Des assiettes vides tournent en attendant ; elles se remplissent, puis chaque nom sort de la sienne.',
+      html: liste(),
       css: `${V}
-.o { overflow: hidden; }
-.o i { position: absolute; z-index: 1; left: calc(50% - 7px); top: 0; width: 14px; height: 26px; border-radius: 4px 4px 7px 7px; background: var(--accent); opacity: 0; }
-.v li b { transition: transform 420ms cubic-bezier(.2, 1.2, .4, 1) calc(var(--i) * 130ms); }
-.v li span { transition: transform 420ms cubic-bezier(.2, 1.2, .4, 1) calc(var(--i) * 130ms); }
-[data-e=charge] li { border-color: transparent; }
-[data-e=charge] li b { transform: translateX(-110%); transition: none; }
-[data-e=charge] li span { transform: translateX(150px); transition: none; }
-[data-e=charge] .o::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(var(--ink) 0 6px, transparent 6px 11px); }
-[data-e=charge] i { opacity: 1; animation: tire 1.1s ease-in-out infinite alternate; }
-[data-e=pret] i { animation: ferme 640ms cubic-bezier(.5, 0, .6, 1); }
-@keyframes tire { from { transform: none; } to { transform: translateY(20px); } }
-@keyframes ferme { 0% { opacity: 1; transform: none; } 90% { opacity: 1; } 100% { opacity: 0; transform: translateY(170px); } }${rm('.v')}`,
+.v li { height: 58px; justify-content: flex-start; gap: 14px; border: 0; overflow: hidden; }
+.v li::before { content: ""; position: relative; z-index: 1; flex: none; width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 6px var(--surface); animation: sert 420ms cubic-bezier(.3, 1.6, .5, 1) calc(var(--i) * 90ms) backwards; }
+.v li:nth-child(2)::before { background: var(--warn); } .v li:nth-child(3)::before { background: color-mix(in srgb, var(--warn) 45%, var(--surface)); } .v li:nth-child(4)::before { background: var(--ok); }
+.v li b { animation: sort 420ms cubic-bezier(.2, .9, .3, 1) calc(160ms + var(--i) * 90ms) backwards; }
+.v li span { margin-left: auto; animation: sort 420ms cubic-bezier(.2, .9, .3, 1) calc(220ms + var(--i) * 90ms) backwards; }
+[data-e=charge] li b, [data-e=charge] li span { visibility: hidden; animation: none; }
+[data-e=charge] li::before { border: 2px dashed var(--muted); background: none; box-shadow: none; animation: tourne 5s linear infinite; }
+@keyframes tourne { to { rotate: 1turn; } }
+@keyframes sert { from { transform: scale(.7); } }
+@keyframes sort { from { transform: translateX(-120%); clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }${rm('.v')}`,
       js: charge,
     },
   ],
@@ -870,22 +868,80 @@ const etatVide = {
 @keyframes respire { 50% { transform: scale(1.03, .95); } }${rm('.v')}`,
     },
     {
-      id: 'cabas', name: 'Cabas', idea: 'Le cabas se gonfle d’air puis retombe, ses anses suivent : il attend d’être rempli.',
-      html: vide('<svg viewBox="0 0 180 140" aria-hidden="true"><path class="h" d="M66 52V34a24 24 0 0 1 48 0v18"/><path class="a k" d="M46 50h88l10 80H36z"/><path class="k" d="M66 62v6M114 62v6"/></svg>'),
-      css: `${E}
-.k { transform-origin: 90px 130px; animation: gonfle 3.2s cubic-bezier(.4, 0, .4, 1); }
-.h { transform-origin: 90px 52px; animation: anse 3.2s cubic-bezier(.4, 0, .4, 1); }
-@keyframes gonfle { 40% { transform: scale(1.1, 1.05); } 65% { transform: scale(.97, .96); } 82% { transform: scale(1.02, 1); } }
-@keyframes anse { 40% { transform: translateY(-4px) scaleY(1.14); } 65% { transform: translateY(4px) scaleY(.78); } 82% { transform: scaleY(1.05); } }${rm('.v')}`,
+      id: 'lignes', name: 'Première ligne', idea: 'Pas de dessin : la liste est déjà tracée, et sa première ligne attend que tu écrives.',
+      html: `<form class="v"><h4>À acheter</h4><ul><li class="e"><input aria-label="Premier article" placeholder="Un premier article" autocomplete="off"><button aria-label="Ajouter">+</button></li><li></li><li></li><li></li></ul><p role="status">Écris, la suite se remplit.</p></form>`,
+      css: `
+.v { width: min(100%, 300px); }
+.v h4 { margin: 0 0 6px; font-size: 22px; line-height: 1.2; }
+.v ul { margin: 0; padding: 0; list-style: none; }
+.v li { position: relative; display: flex; align-items: center; height: 48px; font-size: 17px; }
+.v li::after { content: ""; position: absolute; inset: auto 0 0; height: 1.5px; background: var(--line); transform-origin: 0 50%; animation: tire 460ms cubic-bezier(.3, 0, .1, 1) backwards; }
+.v li:nth-child(2)::after { animation-delay: 110ms; } .v li:nth-child(3)::after { animation-delay: 220ms; } .v li:nth-child(4)::after { animation-delay: 330ms; }
+.v .e::after { height: 2.5px; background: var(--ink); }
+.v .e:focus-within::after { background: var(--accent); }
+.v input { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; background: none; }
+.v input:focus-visible { outline: 0; } .v input::placeholder { color: var(--muted); opacity: 1; }
+.v button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r); background: none; font-size: 26px; line-height: 1; cursor: pointer; }
+.v button:hover { background: var(--sunken); }
+.v [data-mis] { font-weight: 600; } .v [data-mis] span { animation: pose 300ms cubic-bezier(.2, 1.3, .4, 1); }
+.v p { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+@keyframes tire { from { transform: scaleX(0); } }
+@keyframes pose { from { transform: translateY(40px); } }${rm('.v')}`,
+      js(root) {
+        const f = root.querySelector('.v'), e = root.querySelector('.e'), i = root.querySelector('input'), p = root.querySelector('p');
+        f.addEventListener('submit', (x) => {
+          x.preventDefault();
+          const t = i.value.trim();
+          i.value = '';
+          i.focus({ preventScroll: true });
+          if (!t) return;
+          const li = document.createElement('li'), s = document.createElement('span');
+          li.dataset.mis = '';
+          s.textContent = t;
+          li.append(s);
+          e.before(li);
+          if (e.nextElementSibling) f.querySelector('ul').lastElementChild.remove();
+          const n = f.querySelectorAll('[data-mis]').length;
+          i.placeholder = 'Le suivant';
+          p.textContent = n > 1 ? `${n} articles` : '1 article';
+        });
+      },
     },
     {
-      id: 'frigo', name: 'Frigo entrouvert', idea: 'La porte s’ouvre sur des étagères vides, et s’ouvre plus grand quand on approche du bouton.',
-      html: vide('<svg viewBox="0 0 180 140" aria-hidden="true"><path class="c" d="M56 6h68v124H56z"/><path d="M56 40h68M56 74h68M56 104h68"/><path class="l n" d="M92 8h20a10 10 0 0 1-20 0z"/><g class="p"><path class="a" d="M56 6h68v124H56z"/><path class="s" d="M112 46v28"/></g><path d="M64 130v6M116 130v6"/></svg>', 'Le frigo est vide', 'Note ce que tu as, on cuisine avec.', 'Ajouter un ingrédient'),
-      css: `${E}
-.v .l { fill: var(--muted); }
-.p { transform-origin: 56px 70px; transform: scaleX(.24) skewY(-9deg); transition: transform 700ms cubic-bezier(.3, 1.2, .4, 1); animation: ouvre 3.2s cubic-bezier(.4, 0, .2, 1); }
-.v:has(button:hover) .p, .v:has(button:focus-visible) .p { transform: scaleX(-.62) skewY(9deg); }
-@keyframes ouvre { 0%, 18% { transform: none; } 58% { transform: scaleX(.06) skewY(-11deg); } 80% { transform: scaleX(.3) skewY(-8deg); } }${rm('.v')}`,
+      id: 'places', name: 'Sept places libres', idea: 'Le vide a la forme de ta semaine : tu touches un jour libre et une assiette s’y pose.',
+      html: `<div class="v"><h4>Semaine libre</h4><div class="w">${['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'].map((j, i) => `<button class="d" style="--i:${i}" aria-pressed="false" aria-label="${j}"><i></i>${j[0]}</button>`).join('')}</div><p role="status">Touche un jour pour le remplir.</p><button class="q">Remplir les sept</button></div>`,
+      css: `
+.v { width: min(100%, 322px); }
+.v h4 { margin: 0 0 14px; font-size: 24px; line-height: 1.2; letter-spacing: -.01em; }
+.w { display: grid; grid-template-columns: repeat(7, 1fr); }
+.d { display: grid; justify-items: center; gap: 8px; min-height: 76px; padding: 4px 0; border: 0; border-radius: var(--r); background: none; font-size: 14px; font-weight: 600; cursor: pointer; }
+.d i { position: relative; width: 36px; height: 36px; border: 2px dashed var(--muted); border-radius: 50%; animation: vient 360ms cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * 45ms) backwards; }
+.d:hover i { border-color: var(--ink); }
+.d i::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--ink); border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 5px var(--surface); visibility: hidden; transform: translateY(-34px) scale(1.25); }
+.d[aria-pressed=true] i { border-color: transparent; }
+.d[aria-pressed=true] i::after { visibility: visible; transform: none; transition: transform 340ms cubic-bezier(.5, 0, .6, 1.5) calc(var(--r, 0) * 60ms), visibility 0s calc(var(--r, 0) * 60ms); }
+.v p { min-height: 24px; margin: 10px 0 14px; }
+.q { width: 100%; min-height: 48px; border: 1.5px solid var(--ink); border-radius: var(--r); background: none; font-weight: 600; cursor: pointer; }
+.q:hover { background: var(--sunken); }
+@keyframes vient { from { transform: scale(0); } }${rm('.v')}`,
+      js(root) {
+        const plats = ['soupe de courge', 'omelette aux herbes', 'dahl de lentilles', 'gratin de poireaux', 'pâtes au citron', 'poisson au four', 'poulet rôti'];
+        const d = [...root.querySelectorAll('.d')], p = root.querySelector('p'), q = root.querySelector('.q'), h = root.querySelector('h4');
+        const noms = d.map((b) => b.getAttribute('aria-label'));
+        const met = (i, on, rang = 0) => { d[i].style.setProperty('--r', rang); d[i].setAttribute('aria-pressed', on); d[i].setAttribute('aria-label', on ? `${noms[i]}, ${plats[i]}` : noms[i]); };
+        const dit = (t) => {
+          const n = d.filter((b) => b.getAttribute('aria-pressed') === 'true').length;
+          h.textContent = ['Semaine libre', '1 dîner prévu'][n] || `${n} dîners prévus`;
+          q.textContent = n === 7 ? 'Tout vider' : 'Remplir les sept';
+          p.textContent = t;
+        };
+        d.forEach((b, i) => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; met(i, on); dit(on ? `${noms[i]} : ${plats[i]}` : `${noms[i]} est libre.`); }));
+        q.addEventListener('click', () => {
+          const vides = d.map((_, i) => i).filter((i) => d[i].getAttribute('aria-pressed') !== 'true');
+          if (vides.length) vides.forEach((i, r) => met(i, true, r)); else d.forEach((_, i) => met(i, false));
+          dit(vides.length ? 'Touche un jour pour le libérer.' : 'Touche un jour pour le remplir.');
+        });
+      },
     },
     {
       id: 'couvert', name: 'Couvert mis', idea: 'Fourchette et couteau s’écartent de l’assiette puis reviennent, comme une inspiration.',
@@ -922,13 +978,34 @@ const etatVide = {
 @keyframes ronfle { 0%, 45% { opacity: 0; transform: translate(-6px, 14px); } 65% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -26px); } }${rm('.v')}`,
     },
     {
-      id: 'marmite', name: 'Marmite', idea: 'Le couvercle se soulève, laisse passer une bouffée de vapeur, et retombe avec un petit rebond.',
-      html: vide('<svg viewBox="0 0 180 140" aria-hidden="true"><path class="f" d="M62 34c-8-8 8-12 0-22M90 30c-8-8 8-12 0-22M118 34c-8-8 8-12 0-22"/><path class="a" d="M40 66h100v46a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16z"/><path d="M40 82H24v10h16M140 82h16v10h-16"/><g class="k"><path class="s" d="M34 64c4-16 28-22 56-22s52 6 56 22z"/><path class="s" d="M80 34h20v8H80z"/></g></svg>', 'Rien au feu', 'Lance une recette, on garde les minuteurs ici.', 'Choisir une recette'),
-      css: `${E}
-.k { transform-origin: 146px 64px; animation: souleve 3.2s cubic-bezier(.4, 0, .4, 1); }
-.v .f { stroke: var(--muted); opacity: 0; animation: vapeur 3.2s ease-out; }
-@keyframes souleve { 20% { transform: rotate(9deg) translateY(-6px); } 55% { transform: rotate(11deg) translateY(-8px); } 68% { transform: none; } 74% { transform: translateY(-5px); } 80% { transform: none; } }
-@keyframes vapeur { 0%, 18% { opacity: 0; transform: translateY(24px); } 40% { opacity: 1; } 75%, 100% { opacity: 0; transform: translateY(-16px); } }${rm('.v')}`,
+      id: 'idees', name: 'Trois plats prêts', idea: 'Au lieu d’un dessin, trois plats à toucher : un appui, et la liste n’est plus vide.',
+      html: `<div class="v"><h4>Rien à acheter</h4><p role="status">Pars d’un de ces plats.</p>${[['Soupe de courge', '25 min', 6], ['Omelette aux herbes', '15 min', 4], ['Dahl de lentilles', '35 min', 8]].map(([t, d, n], i) => `<button aria-pressed="false" data-n="${n}" style="--i:${i}"><span><b>${t}</b><small>${d}, ${n} articles</small></span><i></i></button>`).join('')}</div>`,
+      css: `
+.v { width: min(100%, 300px); }
+.v h4 { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -.01em; }
+.v p { margin: 2px 0 14px; color: var(--muted); }
+.v button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 64px; padding: 8px 14px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; cursor: pointer; animation: vient 420ms cubic-bezier(.2, 1, .3, 1) calc(120ms + var(--i) * 80ms) backwards; }
+.v button:last-child { border-bottom: 1px solid var(--line); }
+.v button::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--accent) 16%, transparent); transform: scaleX(0); transform-origin: 100% 50%; transition: transform 320ms cubic-bezier(.3, 0, .1, 1); }
+.v [aria-pressed=true]::before { transform: none; }
+.v span { position: relative; } .v b { display: block; font-size: 17px; } .v small { font-size: 14px; color: var(--muted); } .v [aria-pressed=true] small { color: var(--ink); }
+.v i { position: relative; flex: none; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 50%; transition: background-color 160ms, border-color 160ms; }
+.v i::before, .v i::after { content: ""; position: absolute; left: 14px; top: 8px; width: 2.5px; height: 14px; border-radius: 1px; background: var(--ink); transition: transform 280ms cubic-bezier(.3, 1.5, .5, 1), background-color 160ms; }
+.v i::after { transform: rotate(90deg); }
+.v button:hover i { background: var(--sunken); }
+.v [aria-pressed=true] i, .v [aria-pressed=true]:hover i { background: var(--accent); border-color: var(--accent); }
+.v [aria-pressed=true] i::before { background: var(--accent-ink); transform: translate(-5px, 2px) rotate(-45deg) scaleY(.6); }
+.v [aria-pressed=true] i::after { background: var(--accent-ink); transform: translate(2px, 0) rotate(40deg); }
+@keyframes vient { from { transform: translateY(26px); opacity: 0; } }${rm('.v')}`,
+      js(root) {
+        const h = root.querySelector('h4'), p = root.querySelector('p'), b = [...root.querySelectorAll('button')];
+        b.forEach((x) => x.addEventListener('click', () => {
+          x.setAttribute('aria-pressed', x.getAttribute('aria-pressed') !== 'true');
+          const n = b.filter((y) => y.getAttribute('aria-pressed') === 'true').reduce((s, y) => s + +y.dataset.n, 0);
+          h.textContent = n ? `${n} articles à acheter` : 'Rien à acheter';
+          p.textContent = n ? 'Ajoute un plat, ou retire-le.' : 'Pars d’un de ces plats.';
+        }));
+      },
     },
     {
       id: 'carnet', name: 'Carnet blanc', idea: 'Une page du carnet se tourne sur une page blanche : la première recette est à écrire.',

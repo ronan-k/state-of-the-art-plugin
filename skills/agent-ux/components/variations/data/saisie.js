@@ -1241,9 +1241,9 @@ li[aria-selected=true] { font-weight: 700; }${calme('.m')}`,
       html: `<div class="m"><div class="t" role="spinbutton" tabindex="0" aria-label="Rayon" aria-valuemin="1" aria-valuemax="6" aria-valuenow="3" aria-valuetext="Épicerie">${RAYONS.map((r) => `<span aria-hidden="true">${r}</span>`).join('')}</div><div class="k"><button aria-label="Rayon précédent"><i></i></button><button aria-label="Rayon suivant"><i></i></button></div></div>`,
       css: `
 .m { display: flex; width: 280px; max-width: 100%; height: 132px; border: 1.5px solid var(--ink); border-radius: calc(var(--r) * 2); overflow: hidden; }
-.t { position: relative; flex: 1; perspective: 300px; overflow: hidden; cursor: ns-resize; }
+.t { position: relative; flex: 1; perspective: 1200px; overflow: hidden; cursor: ns-resize; }
 .t:focus-visible { outline-offset: -5px; border-radius: calc(var(--r) * 2); }
-.t span { position: absolute; left: 20px; right: 0; top: 44px; line-height: 44px; font-size: 22px; font-weight: 700; transform-origin: 50% 50% -46px; transform: rotateX(calc(var(--d) * -48deg)); opacity: 0; transition: transform 340ms cubic-bezier(.25, 1.3, .5, 1), opacity 200ms; backface-visibility: hidden; }
+.t span { position: absolute; left: 20px; right: 0; top: 44px; line-height: 44px; font-size: 22px; font-weight: 700; transform-origin: 50% 50% -62px; transform: rotateX(calc(var(--d) * -34deg)); opacity: 0; transition: transform 340ms cubic-bezier(.25, 1.3, .5, 1), opacity 200ms; backface-visibility: hidden; }
 .t span[data-pres] { opacity: .55; font-weight: 500; }
 .t span[data-ici] { opacity: 1; }
 .k { display: grid; width: 56px; border-left: 1.5px solid var(--ink); }
@@ -1284,7 +1284,7 @@ input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2
     },
     {
       id: 'plan', name: 'Plan du magasin', idea: 'La liste a la forme du magasin : on retrouve un rayon par sa place, pas en lisant.',
-      html: `<div class="m"><fieldset class="p"><legend>Où ça se trouve ?</legend>${RAYONS.map((r, i) => `<label class="z${i}"><input type="radio" name="li5"${i === 2 ? ' checked' : ''}><span>${r}</span></label>`).join('')}<i aria-hidden="true">Entrée</i></fieldset></div>`,
+      html: `<div class="m"><fieldset class="p"><legend>Où ça se trouve ?</legend>${RAYONS.map((r, i) => `<label class="z${i}"><input type="radio" name="li5"${i === 2 ? ' checked' : ''}><span>${r}</span></label>`).join('')}<i aria-hidden="true">Entrée</i></fieldset></div>`,
       css: `
 .m { width: 100%; }
 .p { display: grid; grid-template: 58px 58px 58px 24px / 1fr 1.15fr 1fr; gap: 6px; margin: 0; padding: 0; border: 0; }

@@ -1,6 +1,6 @@
 <vg-example id="overview" title="Chips that land" note="Type a word and press Enter, or paste a list. The buttons show the assistant hearing them: each chip leaves from the word that was said." width="520" card>
   <div class="ex-panel">
-    <p class="ex-prose" id="ti-said" data-nocard style="margin-top: 0">“We are four, no <span data-w="Peanuts">peanuts</span>, and Jo can’t stand <span data-w="Coriander">coriander</span> or <span data-w="Raw onion">raw onion</span>.”</p>
+    <p class="ex-prose" id="ti-said" style="margin-top: 0">“We are four, no <span data-w="Peanuts">peanuts</span>, and Jo can’t stand <span data-w="Coriander">coriander</span> or <span data-w="Raw onion">raw onion</span>.”</p>
     <vg-tag-input id="ti" label="Things we avoid" name="avoid" values='["Shellfish","Aubergine","Blue cheese"]'></vg-tag-input>
   </div>
   <div class="ex-bar" data-nocode>
@@ -18,6 +18,7 @@
     });
     document.getElementById('ti-undo').addEventListener('click', () => field.drop(words.map((w) => w.dataset.w)));
     document.getElementById('ti-clear').addEventListener('click', () => field.clear());
+    if (document.documentElement.classList.contains('fr-fit-card')) setTimeout(() => document.getElementById('ti-hear').click(), 900);
     field.addEventListener('vg-tags-change', (e) => { ev.textContent = `vg-tags-change: ${JSON.stringify({ added: e.detail.added, removed: e.detail.removed })}`; });
   </script>
 </vg-example>

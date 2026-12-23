@@ -93,11 +93,11 @@ p { position: relative; margin: 10px 0 16px; }
       html: tel(`<div class="h"><p>À table à</p><div class="r"><button aria-label="15 minutes plus tôt">−</button><output data-d="0">19:30</output><button aria-label="15 minutes plus tard">+</button></div><p><strong>Curry de pois chiches</strong> pour 4</p></div>
 <ol>${[[-60, 'Achète la coriandre', 'En rentrant', 34], [-35, 'Rince et lance le riz', 'Puis émince les oignons', 34], [-25, 'Fais revenir les épices', 'Ajoute les pois chiches', 46], [-5, 'Goûte, sale, éteins', '', 12], [0, 'À table', '', 0]].map(([d, t, s, g]) => `<li style="padding-bottom:${g}px"><label><time data-d="${d}"></time><input type="checkbox"><span>${t}${s ? `<small>${s}</small>` : ''}</span></label></li>`).join('')}</ol>`),
       css: `${T}
-.h { padding: 18px 20px 16px; background: var(--ink); color: var(--surface); }
+.h { container-type: inline-size; padding: 18px 20px 16px; background: var(--ink); color: var(--surface); }
 .r { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 8px; }
-.r button { width: 48px; height: 48px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 24px; text-align: center; }
+.r button { flex: none; width: 48px; height: 48px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 24px; text-align: center; }
 .r button:active { transform: scale(.9); }
-output { font-size: 62px; font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+output { font-size: clamp(36px, 20cqi, 62px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
 output, time { display: block; font-variant-numeric: tabular-nums; }
 ol { padding: 20px 20px 24px; }
 li { position: relative; }
@@ -130,7 +130,7 @@ label:has(:checked) :is(span, time) { color: var(--muted); text-decoration: line
     },
     {
       id: 'paquet', name: 'Oui ou non', idea: 'Une idée à la fois : on jette la carte à gauche ou on la garde à droite. Fini d’hésiter devant une liste.',
-      html: fix(`<h2>On mange quoi ?</h2><div class="z"><div class="f"><p>Plus d’idées pour ce soir.</p><button class="go">Reprendre le paquet</button></div>${[['pates', 'Pâtes au citron', '18 min'], ['salade', 'Salade de betterave', '15 min'], ['gratin', 'Gratin de courge', '55 min'], ['curry', 'Curry de pois chiches', '35 min']].map(([d, t, m]) => `<article><div class="im">${plat(d)}</div><h3>${t}</h3><p>${m}</p></article>`).join('')}</div><div class="r"><button class="no">Pas ce soir</button><button class="ye">Ce soir</button></div><p class="sr" role="status"></p>`),
+      html: fix(`<h2>On mange quoi ?</h2><div class="z"><div class="f"><p>Plus d’idées pour ce soir.</p><button class="go">Reprendre le paquet</button></div>${[['pates', 'Pâtes au citron', '18 min'], ['salade', 'Salade de betterave', '15 min'], ['gratin', 'Gratin de courge', '55 min'], ['curry', 'Curry de pois chiches', '35 min']].map(([d, t, m]) => `<article><div class="im">${plat(d)}</div><h3>${t}</h3><p>${m}</p></article>`).join('')}</div><div class="r"><button class="no">Pas ce soir</button><button class="ye">Ce soir</button></div><p class="sr" role="status"></p>`),
       css: `${T}
 .fix { padding: 18px; background: var(--sunken); }
 h2 { font-size: 24px; letter-spacing: -.01em; }
@@ -414,7 +414,7 @@ article button { border: 1.5px solid var(--ink); border-radius: 24px; text-align
       html: fix(`<div class="s" tabindex="0" aria-label="Les jours de la semaine">${[['Lundi', 'soupe', 'Soupe de lentilles', '40 min'], ['Mardi', 'curry', 'Curry de pois chiches', '35 min'], ['Mercredi', 'omelette', 'Omelette aux herbes', '12 min'], ['Jeudi', '', 'Rien de prévu', 'Une place à prendre'], ['Vendredi', 'gratin', 'Gratin de courge', '55 min'], ['Samedi', 'pates', 'Pâtes au citron', '18 min'], ['Dimanche', 'tarte', 'Tarte aux poireaux', '50 min']].map(([j, d, t, m]) => `<article><h2>${j}</h2><div class="im">${d ? plat(d) : '<i></i>'}</div><div class="x"><b>${t}</b><p>${m}</p></div></article>`).join('')}</div><div class="r"><button aria-label="Veille">↑</button><button class="go">Changer ce repas</button><button aria-label="Lendemain">↓</button></div><div class="st" hidden>${['soupe', 'salade', 'poisson'].map((d) => `<div>${plat(d)}</div>`).join('')}</div>`),
       css: `${T}
 .s { flex: 1; overflow: hidden auto; padding: 155px 0; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: none; }
-article { display: grid; grid-template-columns: 1fr 150px; align-items: center; gap: 0 8px; height: 230px; padding: 0 20px; scroll-snap-align: center; scroll-snap-stop: always; }
+article { display: grid; grid-template-columns: 1fr 150px; align-items: center; gap: 0 8px; height: 230px; padding: 0 20px; scroll-snap-align: center; scroll-snap-stop: always; } article .x p { color: var(--ink); }
 h2 { font-size: 36px; letter-spacing: -.03em; line-height: 1; grid-column: 1 / -1; align-self: end; } .im { grid-column: 2; grid-row: 2; align-self: start; } .x { grid-area: 2 / 1; align-self: start; padding-top: 14px; } .x b { font-size: 19px; line-height: 1.15; display: block; } .x p { color: var(--muted); }
 .im i { display: block; width: 120px; height: 120px; border: 3px dashed var(--muted); border-radius: 50%; }
 .r { position: relative; display: grid; grid-template-columns: 52px 1fr 52px; gap: 8px; padding: 12px; border-top: 1px solid var(--line); background: var(--surface); } .r button { text-align: center; } .r button:not(.go) { border: 1.5px solid var(--ink); border-radius: 50%; font-size: 20px; height: 52px; }`,
@@ -423,7 +423,7 @@ h2 { font-size: 36px; letter-spacing: -.03em; line-height: 1; grid-column: 1 / -
         const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, autres = [['Velouté de courge', '25 min'], ['Salade de betterave', '15 min'], ['Poisson au four', '30 min']];
         let n = 1, k = 0;
         // Distance to the middle drives size, tilt and ink.
-        const paint = () => { const m = s.scrollTop + s.clientHeight / 2; c.forEach((a, i) => { const d = (a.offsetTop - s.offsetTop + a.offsetHeight / 2 - m) / a.offsetHeight, p = Math.min(1, Math.abs(d)); a.style.opacity = 1 - p * 0.62; a.style.transform = calme ? '' : `perspective(700px) rotateX(${d * -38}deg) scale(${1 - p * 0.22})`; if (p < 0.5) n = i; }); };
+        const paint = () => { const m = s.scrollTop + s.clientHeight / 2; c.forEach((a, i) => { const d = (a.offsetTop - s.offsetTop + a.offsetHeight / 2 - m) / a.offsetHeight, p = Math.min(1, Math.abs(d)); a.style.opacity = 1 - p * 0.3; a.style.transform = calme ? '' : `perspective(700px) rotateX(${d * -38}deg) scale(${1 - p * 0.22})`; if (p < 0.5) n = i; }); };
         const va = (i) => s.scrollTo({ top: Math.max(0, Math.min(6, i)) * c[0].offsetHeight });
         s.addEventListener('scroll', paint); haut.addEventListener('click', () => va(n - 1)); bas.addEventListener('click', () => va(n + 1));
         go.addEventListener('click', () => { const x = c[n].querySelector('.x'); const vieux = [x, c[n].querySelector('.im')].map((e) => { const g = e.cloneNode(true); g.setAttribute('aria-hidden', true); return g; }); const [t, m] = autres[k++ % 3]; x.innerHTML = `<b>${t}</b><p>${m}</p>`; const im = c[n].querySelector('.im'); im.innerHTML = root.querySelectorAll('.st > div')[(k - 1) % 3].innerHTML; if (!calme) vieux.forEach((g, i) => { c[n].append(g); g.animate([{ transform: 'none', opacity: 1 }, { transform: 'perspective(500px) translateY(-26px) rotateX(75deg)', opacity: 0 }], { duration: 140, easing: 'ease-in' }).onfinish = () => g.remove(); [x, im][i].animate([{ transform: 'perspective(500px) translateY(80px) rotateX(-75deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, delay: 110, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.3,1)' }); }); });
@@ -560,7 +560,7 @@ const achats = {
       id: 'actuel', name: 'Comme décrit', idea: 'Une liste par rayons, des cases à cocher, le ménage à la fin.',
       html: tel(`<div class="p"><h2>Achats</h2><form><input class="n" placeholder="Article" aria-label="Article" required><input placeholder="Qté" aria-label="Quantité" inputmode="decimal"><select aria-label="Unité"><option value="">unité</option><option>g</option><option>ml</option></select><button class="go">Ajouter</button></form>
 <div class="l">${RAYONS.map((r, k) => `<details open><summary>${r}</summary>${COURSES.filter((c) => c[4] === k).map(([n, q, o]) => `<label><input type="checkbox"><span>${n} <b>${q}</b><small>${o}</small></span></label>`).join('')}</details>`).join('')}</div>
-<div class="f"><button class="b re">Retirer les cochés</button><button class="b al vi">Tout vider</button></div><div class="f co" hidden><p>Vider toute la liste ?</p><button class="b al ou">Tout vider</button><button class="b an">Annuler</button></div></div>`),
+<div class="f"><button class="b re">Retirer les cochés</button><button class="b al vi">Tout vider</button></div><div class="f co" hidden><p>Vider toute la liste ?</p><button class="b al ou">Tout vider</button><button class="b an">Annuler</button></div></div>`),
       css: `${T}
 .p { padding: 18px; } h2 { font-size: 32px; letter-spacing: -.02em; }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px; } .n, form .go { grid-column: 1 / -1; } form input, select { min-width: 0; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--surface); }
@@ -918,7 +918,7 @@ const pasapas = {
       id: 'actuel', name: 'Comme décrit', idea: 'L’étape en très grand, la suivante en aperçu, tout le reste dans la barre du bas.',
       html: fix(`<div class="ti" hidden><div class="in"><h3>Éléments</h3><ul>${INGR.map(([n, b, u]) => `<li>${n} <b>${b} ${u}</b></li>`).join('')}</ul><button class="bo fe">Fermer</button></div></div>
 <div class="h"><span role="status"></span><button class="x" aria-label="Fermer le mode pas à pas">✕</button></div><button class="mi" hidden></button><div class="z"><p class="e"></p><p class="s"></p></div>
-<form hidden><h3>C’était comment ?</h3><div class="no">${[1, 2, 3, 4, 5].map((n) => `<button type="button" aria-pressed="false">${n}</button>`).join('')}</div><label>Date<input type="date" value="2027-01-12"></label><label>Pour combien<input type="number" value="4" min="1"></label><label>Note privée<textarea rows="2"></textarea></label></form>
+<form hidden><h3>C’était comment ?</h3><div class="no">${[1, 2, 3, 4, 5].map((n) => `<button type="button" aria-pressed="false">${n}</button>`).join('')}</div><label>Date<input type="date" value="2027-01-12"></label><label>Pour combien<input type="number" value="4" min="1"></label><label>Note privée<textarea rows="2"></textarea></label></form>
 <div class="b"><div class="p2"><button class="bo vo" aria-pressed="false"><i></i>Voix</button><button class="bo el">Éléments</button><button class="bo ec" aria-pressed="true">Écran allumé</button></div><button class="bo pr">Précédente</button><button class="go su">Suivante ›</button></div>`),
       css: `${T}
 .h { display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 0 20px; font-weight: 600; } .x { width: 44px; text-align: center; font-size: 18px; } .mi { margin: 0 20px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: var(--r); background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--accent) 30%, transparent)) no-repeat 0 0 / var(--p, 0%) 100%; font-variant-numeric: tabular-nums; } .mi[hidden], form[hidden], .ti[hidden] { display: none; }
@@ -1518,7 +1518,7 @@ h2 { padding: 0 18px 12px; font-size: 31px; line-height: 1; letter-spacing: -.03
     },
     {
       id: 'reponse', name: 'La question', idea: 'La question que tout le monde se pose, en énorme. On touche, la réponse tombe. On a compris le produit en deux secondes.',
-      html: fix(`${TETE}<h2>On mange quoi ce soir ?</h2><div class="r" role="status"></div><button class="b">Dis-moi</button><button class="c">Le faire pour toute la semaine →</button><div class="st" hidden>${FICHES.map(([d, n, m]) => `<div data-n="${n}" data-m="${m} min">${plat(d)}</div>`).join('')}</div>`),
+      html: fix(`${TETE}<h2>On mange quoi ce soir ?</h2><div class="r" role="status"></div><button class="b">Dis-moi</button><button class="c">Le faire pour toute la semaine →</button><div class="st" hidden>${FICHES.map(([d, n, m]) => `<div data-n="${n}" data-m="${m} min">${plat(d)}</div>`).join('')}</div>`),
       css: `${T}
 ${TETECSS}
 .fix { background: var(--accent); color: var(--accent-ink); } h2 { padding: 4px 18px; font-size: 67px; line-height: .9; letter-spacing: -.055em; overflow-wrap: normal; } .r { flex: 1; position: relative; min-height: 0; clip-path: inset(0 -20px -20px); } .r > div { position: absolute; inset: 12px 18px; display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 700; line-height: 1.05; } .r span { flex: 0 0 128px; padding: 5px; border-radius: 50%; background: var(--accent-ink); } .r small { display: block; margin-top: 4px; font-size: 16px; font-weight: 400; }

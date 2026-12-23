@@ -1,12 +1,10 @@
-<vg-example id="overview" title="A week, day by day" note="The planned days fill one after the other, each with a small bounce where the brand has one." card>
-  <div class="ex-row" id="week">
-    <span style="display: grid; justify-items: center; gap: var(--vg-s-3)"><span>Mon</span><vg-dot order="0" on label="Mon, planned"></vg-dot></span>
-    <span style="display: grid; justify-items: center; gap: var(--vg-s-3)"><span>Tue</span><vg-dot order="1" on label="Tue, planned"></vg-dot></span>
-    <span style="display: grid; justify-items: center; gap: var(--vg-s-3)"><span>Wed</span><vg-dot order="2" label="Wed, free"></vg-dot></span>
-    <span style="display: grid; justify-items: center; gap: var(--vg-s-3)"><span>Thu</span><vg-dot order="3" on label="Thu, planned"></vg-dot></span>
-    <span style="display: grid; justify-items: center; gap: var(--vg-s-3)"><span>Fri</span><vg-dot order="4" label="Fri, free"></vg-dot></span>
-    <span style="display: grid; justify-items: center; gap: var(--vg-s-3)"><span>Sat</span><vg-dot order="5" on label="Sat, planned"></vg-dot></span>
-    <span style="display: grid; justify-items: center; gap: var(--vg-s-3)"><span>Sun</span><vg-dot order="6" on label="Sun, planned"></vg-dot></span>
+<vg-example id="overview" title="Who cooks when" note="The planned days fill one after the other, each with a small bounce where the brand has one." width="480" card>
+  <div class="ex-panel" id="week" style="display: grid; grid-template-columns: minmax(0, 1fr) repeat(7, 28px); gap: var(--vg-s-6) var(--vg-s-4); align-items: center; justify-items: center">
+    <strong style="justify-self: start">This week</strong><small>Mon</small><small>Tue</small><small>Wed</small><small>Thu</small><small>Fri</small><small>Sat</small><small>Sun</small>
+    <span style="justify-self: start">Nora</span><vg-dot order="0" on label="Mon, Nora cooks"></vg-dot><vg-dot order="1" on label="Tue, Nora cooks"></vg-dot><vg-dot order="2"></vg-dot><vg-dot order="3"></vg-dot><vg-dot order="4"></vg-dot><vg-dot order="5" on label="Sat, Nora cooks"></vg-dot><vg-dot order="6"></vg-dot>
+    <span style="justify-self: start">Paul</span><vg-dot order="0"></vg-dot><vg-dot order="1"></vg-dot><vg-dot order="2"></vg-dot><vg-dot order="3" on label="Thu, Paul cooks"></vg-dot><vg-dot order="4"></vg-dot><vg-dot order="5"></vg-dot><vg-dot order="6" on label="Sun, Paul cooks"></vg-dot>
+    <span style="justify-self: start">Jo</span><vg-dot order="0"></vg-dot><vg-dot order="1"></vg-dot><vg-dot order="2" on label="Wed, Jo cooks"></vg-dot><vg-dot order="3"></vg-dot><vg-dot order="4"></vg-dot><vg-dot order="5"></vg-dot><vg-dot order="6"></vg-dot>
+    <span style="justify-self: start">Takeaway</span><vg-dot order="0"></vg-dot><vg-dot order="1"></vg-dot><vg-dot order="2"></vg-dot><vg-dot order="3"></vg-dot><vg-dot order="4" on label="Fri, Takeaway cooks"></vg-dot><vg-dot order="5"></vg-dot><vg-dot order="6"></vg-dot>
   </div>
   <div class="ex-bar" data-nocode><button type="button" id="again">Fill the week again</button></div>
   <script type="module">

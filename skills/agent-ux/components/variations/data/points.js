@@ -238,15 +238,25 @@ const ecouter = {
       },
     },
     {
-      id: 'balancier', name: 'Balancier', idea: 'Le point va et vient sur un fil, comme une tête qui cherche d’où vient la voix.',
-      html: '<button class="b"><i></i><span>Micro coupé</span></button>',
+      id: 'barre', name: 'Micro barré', idea: 'Le dessin que tout le monde connaît : barré, il n’entend rien ; le trait se retire et le micro se remplit de ta voix.',
+      html: '<button class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="9" y="3" width="6" height="11" rx="3"/><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/><path class="y" pathLength="1" d="M4.5 3.5 19.5 20.5"/><path class="x" pathLength="1" d="M4.5 3.5 19.5 20.5"/></svg><span>Micro coupé</span></button>',
       css: `
-.b { display: grid; gap: 14px; justify-items: center; min-width: 164px; min-height: 64px; padding: 14px 16px 10px; border: 0; background: none; cursor: pointer; }
-.b i { position: relative; width: 96px; height: 2px; background: var(--line); }
-.b i::before { content: ""; position: absolute; left: 41px; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: var(--muted); }
-.b[data-ouvert] i::before { background: var(--alert); animation: va 1.1s cubic-bezier(.45, 0, .55, 1) -.55s infinite alternate; }
-@keyframes va { from { transform: translateX(-41px); } to { transform: translateX(41px); } }${rm('.b')}`,
-      js: ecoute,
+.b { display: grid; gap: 4px; justify-items: center; min-width: 164px; padding: 8px 16px 10px; border: 0; border-radius: var(--r); background: none; cursor: pointer; }
+.b svg { width: 60px; height: 60px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.b .f { fill: var(--alert); stroke: none; clip-path: inset(100% 0 0); }
+.b .x, .b .y { stroke-dasharray: 1 2; transition: stroke-dashoffset 320ms cubic-bezier(.6, 0, .2, 1); }
+.b .y { stroke: var(--surface); stroke-width: 4.5; }
+.b[data-ouvert] .x, .b[data-ouvert] .y { stroke-dashoffset: 1.1; }
+.b[data-ouvert] span { font-weight: 700; }
+.b[data-ouvert] .f { clip-path: inset(40% 0 0); animation: voix 1.3s 240ms ease-in-out infinite alternate backwards; }
+@keyframes voix { 0% { clip-path: inset(92% 0 0); } 22% { clip-path: inset(38% 0 0); } 40% { clip-path: inset(64% 0 0); } 66% { clip-path: inset(8% 0 0); } 82% { clip-path: inset(48% 0 0); } 100% { clip-path: inset(22% 0 0); } }${rm('.b')}`,
+      js: (root) => {
+        const b = root.querySelector('.b'), t = b.querySelector('span');
+        b.addEventListener('click', () => {
+          b.toggleAttribute('data-ouvert');
+          t.textContent = b.hasAttribute('data-ouvert') ? 'J’écoute' : 'Micro coupé';
+        });
+      },
     },
     {
       id: 'dictee', name: 'Il écrit', idea: 'Le point devient un curseur et pousse les mots entendus : on sait tout de suite s’il a compris.',
@@ -454,27 +464,29 @@ const alertes = {
       js: alerte,
     },
     {
-      id: 'batons', name: 'Bâtons', idea: 'On compte comme sur une ardoise : un trait par alerte, le cinquième barre les autres.',
-      html: `<button class="c" aria-label="Alertes : 3">${CLOCHE}<span aria-hidden="true"><i></i></span></button>`,
+      id: 'allume', name: 'Tout le bouton', idea: 'Sans alerte, la case n’est qu’un contour ; à la première, elle s’allume tout entière et se voit depuis la cuisine.',
+      html: `<button class="c" aria-label="Alertes : 3">${CLOCHE}<b>3</b></button>`,
       css: `${C}
-.c { width: auto; grid-auto-flow: column; gap: 10px; padding: 0 8px; }
-.c span { display: flex; gap: 9px; }
-.c i { position: relative; display: flex; gap: 4px; }
-.c u { width: 3px; height: 22px; border-radius: 2px; background: var(--alert); transform-origin: 50% 0; animation: trait 200ms ease-out backwards; }
-.c u:nth-child(5) { position: absolute; left: 11px; top: -4px; height: 30px; rotate: 62deg; transform-origin: 50% 50%; }
-@keyframes trait { from { scale: 1 0; } }${rm('.c')}`,
+.c { display: flex; align-items: center; justify-content: center; gap: 8px; width: 104px; height: 56px; overflow: hidden; border: 2px solid var(--alert); color: var(--alert-ink); }
+.c::before { content: ""; position: absolute; inset: 0; background: var(--alert); transform-origin: 50% 100%; }
+.c svg { position: relative; stroke: currentColor; }
+.c b { position: relative; min-width: 18px; font-size: 28px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.c[data-vide] { border-color: var(--ink); color: var(--ink); } .c[data-vide]::before { transform: scaleY(0); }
+.c[data-neuf]::before { animation: allume 200ms steps(4, end); } .c[data-neuf] b { animation: cran 200ms steps(3, end); }
+@keyframes allume { from { transform: scaleY(0); } }
+@keyframes cran { from { transform: translateY(-40px); } }${rm('.c')}`,
       js(root) {
-        const b = root.querySelector('.c'), box = b.querySelector('span');
-        let n = 0;
-        const add = () => {
-          if (n === 9) { n = 0; box.innerHTML = '<i></i>'; }
-          if (n === 5) box.append(document.createElement('i'));
-          n += 1;
-          box.lastElementChild.append(document.createElement('u'));
+        const b = root.querySelector('.c'), t = b.querySelector('b');
+        let n = 3;
+        b.addEventListener('click', () => {
+          n = n === 5 ? 0 : n + 1;
+          t.textContent = n;
           b.setAttribute('aria-label', `Alertes : ${n}`);
-        };
-        add(); add(); add();
-        b.addEventListener('click', add);
+          b.toggleAttribute('data-vide', !n);
+          b.removeAttribute('data-neuf');
+          void b.offsetWidth;
+          b.toggleAttribute('data-neuf', !!n);
+        });
       },
     },
     {
@@ -691,16 +703,19 @@ const neutre = {
       },
     },
     {
-      id: 'intercalaire', name: 'Intercalaire', idea: 'Le nombre est un onglet de classeur : celui de la page ouverte sort du bord.',
-      html: liens((l) => `${l[0]}<span>${l[1]}</span>`),
+      id: 'dernier', name: 'Et le dernier', idea: 'Sous chaque nom, la dernière chose arrivée : on sait ce que compte le nombre avant d’ouvrir.',
+      html: liens((l) => `<b>${l[0]}</b><span>${l[1]}</span><small>${{ Recettes: 'Gratin de courge, hier', Achats: 'Crème, ce matin', Messages: 'Léa, il y a 5 min' }[l[0]]}</small>`),
       css: `${M}
-.m { width: min(100% - 32px, 200px); border-right: 1.5px solid var(--ink); }
-.l { min-height: 48px; border-radius: 0; border-bottom: 1px solid var(--line); }
-.l:last-child { border-bottom: 0; }
-.l span { position: absolute; right: 0; top: 5px; bottom: 5px; display: grid; place-items: center; width: 44px; border: 1.5px solid var(--ink); border-right: 0; border-radius: 6px 0 0 6px; font-variant-numeric: tabular-nums; transition: transform 240ms var(--ease), background-color 120ms, color 120ms; }
-.l:hover span { transform: translateX(6px); }
-.l[aria-current] span { transform: translateX(22px); border-radius: 0 6px 6px 0; background: var(--ink); color: var(--surface); }
-.l[aria-current] { font-weight: 700; }${rm('.m')}`,
+.l { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-content: center; min-height: 64px; padding: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+.l b { font-weight: 500; transition: font-weight 160ms; }
+.l span { grid-row: span 2; align-self: center; font-size: 26px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.l small { font-size: 14px; color: var(--muted); }
+.l::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2.5px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform 360ms var(--ease); }
+.l:hover::after { transform: scaleX(.18); }
+.l[aria-current]::after { transform: none; }
+.l[aria-current] b, .l[aria-current] span { font-weight: 750; }
+.l[aria-current] small { animation: ecrit 480ms cubic-bezier(.3, 0, .2, 1); }
+@keyframes ecrit { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }${rm('.m')}`,
       js: choix,
     },
   ],
@@ -777,14 +792,17 @@ const initiale = {
 .c:hover .d, .c:focus-visible .d { transform: translateX(3px) rotate(14deg); }${rm('.c')}`,
     },
     {
-      id: 'foyer', name: 'Le foyer autour', idea: 'De petits points autour du rond : autant que de proches à table. Ils livrent leur initiale au survol.',
-      html: '<button class="c" aria-label="Compte de Camille Moreau, foyer de 4"><b>CM</b><i>L</i><i>P</i><i>Z</i></button>',
+      id: 'proches', name: 'Avec les tiens', idea: 'Ceux de la maison se tiennent derrière toi : on voit d’un coup que le compte est partagé, et avec qui.',
+      html: '<button class="c" aria-label="Compte de Camille Moreau, partagé avec Léa, Paul et Zoé"><b>CM</b><i>L</i><i>P</i><i>Z</i></button>',
       css: `
-.c { position: relative; width: 96px; height: 84px; padding: 0; border: 0; background: none; cursor: pointer; }
-.c b { position: absolute; left: 28px; top: 34px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--surface); font-size: 14px; }
-.c i { position: absolute; left: 36px; top: 42px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: transparent; font-size: 13px; font-style: normal; font-weight: 700; transform: rotate(var(--t)) translateY(-27px) rotate(calc(-1 * var(--t))) scale(.36); transition: transform 340ms cubic-bezier(.3, 1.5, .5, 1); }
-.c i:nth-of-type(1) { --t: -58deg; } .c i:nth-of-type(2) { --t: 0deg; transition-delay: 40ms; } .c i:nth-of-type(3) { --t: 58deg; transition-delay: 80ms; }
-.c:hover i, .c:focus-visible i { transform: rotate(var(--t)) translateY(-32px) rotate(calc(-1 * var(--t))) scale(1); color: var(--accent-ink); }${rm('.c')}`,
+.c { position: relative; width: 118px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: none; cursor: pointer; }
+.c b, .c i { position: absolute; display: grid; place-items: center; border-radius: 50%; transition: transform 380ms cubic-bezier(.3, 1.4, .5, 1); }
+.c b { z-index: 4; left: 0; top: 0; width: 48px; height: 48px; background: var(--ink); color: var(--surface); font-size: 16px; }
+.c i { left: calc(12px + 23px * var(--n)); top: 5px; width: 38px; height: 38px; padding-left: 15px; border: 2px solid var(--surface); background: color-mix(in srgb, var(--accent) calc(46% - 12% * var(--n)), var(--surface)); font-size: 14px; font-style: normal; font-weight: 700; transition-property: transform, padding; }
+.c i:nth-of-type(1) { --n: 1; z-index: 3; } .c i:nth-of-type(2) { --n: 2; z-index: 2; } .c i:nth-of-type(3) { --n: 3; z-index: 1; }
+.c:hover b, .c:focus-visible b { transform: translateX(-16px); }
+.c:hover i, .c:focus-visible i { padding-left: 0; transform: translateX(calc(-16px + 12px * var(--n))); }
+.c:active b { transform: translateX(-16px) scale(.94); }${rm('.c')}`,
     },
     {
       id: 'verso', name: 'Recto verso', idea: 'La pièce se retourne et montre l’icône du menu : on comprend que ça s’ouvre.',
@@ -815,7 +833,7 @@ const initiale = {
 
 // ---- Bouton radio
 const QUI = [['Moi seul', 'Personne d’autre ne la voit.'], ['Mes contacts', 'Léa, Paul et 3 autres la verront.'], ['Tout le monde', 'Elle aura une page publique.']];
-const radios = (f, after = '') => `<fieldset class="g"><legend>Qui voit cette recette ?</legend><div class="x">
+const radios = (f, after = '') => `<fieldset class="g"><legend>Qui voit cette recette ?</legend><div class="x">
 ${QUI.map((q, i) => `  <label class="o"><input type="radio" name="qui"${i ? '' : ' checked'}>${f(q, i)}</label>`).join('\n')}${after}
 </div></fieldset>`;
 const G = `

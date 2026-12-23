@@ -1,11 +1,14 @@
 <vg-example id="overview" title="The refund desk, today" note="Only the digits that changed roll: up when the number grows, down when it shrinks, units first, all within 320 ms. Screen readers get the final value as text at once; the rolling digits are hidden from them." card>
-  <div class="ex-panel ex-medium">
-    <p class="ex-label">Refunded today</p>
-    <p><vg-number id="n-spent" locale="fr-FR" value="1284.5" format="currency" currency="EUR"></vg-number> of a 2 000,00 € daily limit</p>
-    <p class="ex-label">Limit used</p>
-    <p><vg-number id="n-used" locale="fr-FR" value="0.64225" format="percent" digits="1"></vg-number></p>
-    <p class="ex-label">Tickets closed since 08:00</p>
-    <p><vg-number id="n-closed" locale="fr-FR" value="98"></vg-number></p>
+  <div class="ex-panel ex-medium ex-stack-lg">
+    <div>
+      <p class="ex-label">Refunded today</p>
+      <p style="margin: 0; font: var(--vg-heading-weight) var(--vg-text-2xl) / 1.2 var(--vg-font-display)"><vg-number id="n-spent" locale="fr-FR" value="1284.5" format="currency" currency="EUR"></vg-number></p>
+      <span>of a 2 000,00 € daily limit</span>
+    </div>
+    <div class="ex-grid-2" style="grid-template-columns: 1fr 1fr">
+      <div><p class="ex-label">Limit used</p><p style="margin: 0; font: var(--vg-heading-weight) var(--vg-text-2xl) / 1.2 var(--vg-font-display)"><vg-number id="n-used" locale="fr-FR" value="0.64225" format="percent" digits="1"></vg-number></p></div>
+      <div><p class="ex-label">Closed since 08:00</p><p style="margin: 0; font: var(--vg-heading-weight) var(--vg-text-2xl) / 1.2 var(--vg-font-display)"><vg-number id="n-closed" locale="fr-FR" value="98"></vg-number></p></div>
+    </div>
   </div>
   <div class="ex-bar" data-nocode data-nocard>
     <button type="button" id="n-refund">Refund 84,00 €</button>

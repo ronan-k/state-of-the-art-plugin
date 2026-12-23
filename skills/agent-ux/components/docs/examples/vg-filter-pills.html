@@ -1,9 +1,21 @@
-<vg-example id="overview" title="Several at once" note="On is inverted, not just coloured. The dashed one is announced and does nothing yet." card>
-  <vg-filter-pills id="fp" label="Filter the orders"></vg-filter-pills>
+<vg-example id="overview" title="Several at once" note="On is inverted, not just coloured. The dashed one is announced and does nothing yet. Turn a second one on and the list gets longer." width="480" card>
+  <div class="ex-panel ex-stack">
+    <vg-filter-pills id="fp" label="Filter the orders"></vg-filter-pills>
+    <div class="ex-rows" id="fp-list">
+      <div data-is="gift"><span><strong>Desk lamp, brass</strong><small>Order 4821, gift wrapped</small></span><span>84,00 €</span></div>
+      <div data-is="late"><span><strong>Hugo’s order</strong><small>Order 4830, three days late</small></span><span>46,00 €</span></div>
+      <div data-is="gift abroad"><span><strong>Weekend bag</strong><small>To Ghent, gift wrapped</small></span><span>310,00 €</span></div>
+      <div data-is="late abroad"><span><strong>Belt, two buckles</strong><small>Held at customs in Oslo</small></span><span>95,00 €</span></div>
+      <div data-is="gift"><span><strong>Card holder</strong><small>With a note for Jo</small></span><span>65,00 €</span></div>
+    </div>
+  </div>
   <script type="module">
     const fp = document.getElementById('fp');
-    fp.options = [{ id: 'late', label: 'Late', count: 4 }, { id: 'gift', label: 'Gifts', count: 12 }, { id: 'abroad', label: 'Abroad' }, { id: 'repair', label: 'Repairs', soon: true }];
+    fp.options = [{ id: 'late', label: 'Late', count: 2 }, { id: 'gift', label: 'Gifts', count: 3 }, { id: 'abroad', label: 'Abroad', count: 2 }, { id: 'repair', label: 'Repairs', soon: true }];
     fp.value = ['gift'];
+    const show = (on) => document.querySelectorAll('#fp-list [data-is]').forEach((row) => { row.hidden = on.length > 0 && !row.dataset.is.split(' ').some((x) => on.includes(x)); });
+    show(fp.value);
+    fp.addEventListener('vg-filter-change', (e) => show(e.detail.value));
   </script>
   <div class="ex-bar" data-nocode><p class="ex-ev" id="fp-ev">Press a filter to see the event.</p></div>
   <script type="module" data-nocode>

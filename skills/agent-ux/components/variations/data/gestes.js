@@ -537,10 +537,29 @@ const ligne = {
 .lc span::after { content: ""; position: absolute; inset: calc(50% - 2px) -4px auto; height: 4px; background: var(--ink); clip-path: inset(0 100% 0 0); }
 .lc label:has(:checked) span::after { clip-path: inset(0); animation: m 360ms steps(4, end); }
 @keyframes m { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }`),
-    L('pend', 'Ne tient plus', 'Joueur : l’article se décroche d’un côté, se balance, et reste pendu de travers.', `
-.lc span { transform-origin: 2px 50%; }
-.lc label:has(:checked) span { transform: rotate(9deg); color: var(--muted); animation: p 900ms ease-in-out; }
-@keyframes p { 0% { transform: none; animation-timing-function: ease-in; } 25% { transform: rotate(26deg); } 48% { transform: rotate(-2deg); } 68% { transform: rotate(15deg); } 86% { transform: rotate(6deg); } 100% { transform: rotate(9deg); } }`),
+    L('panier', 'Tombe au panier', 'Joueur : une bille quitte la case, saute dans le panier, et le compte monte. On sait toujours combien on en a.', `
+.lc label { transition: color 300ms; }
+.lc label:has(:checked) { color: var(--muted); }
+.pan { position: relative; display: flex; align-items: center; justify-content: space-between; margin: 12px 0 0; padding: 8px 16px; border: 2px solid var(--ink); border-top-width: 0; border-radius: 0 0 18px 18px; font-weight: 600; }
+.pan b { display: inline-block; font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.zone { position: relative; }
+.bille { position: absolute; z-index: 2; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); pointer-events: none; }`,
+      LB().replace('</ul></div>', '</ul><p class="pan" role="status"><span>Au panier</span> <b>0</b></p></div>'), (root) => {
+        const z = root.querySelector('.zone'), p = root.querySelector('.pan'), b = p.querySelector('b'), li = [...root.querySelectorAll('input')], calm = matchMedia('(prefers-reduced-motion: reduce)');
+        const dit = () => { b.textContent = li.filter((x) => x.checked).length; if (!calm.matches) b.animate([{ transform: 'translateY(-7px) scale(1.25)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.3, 1.8, .5, 1)' }); };
+        z.addEventListener('change', (e) => {
+          if (calm.matches || !e.target.checked) { dit(); return; }
+          const o = z.getBoundingClientRect(), c = e.target.getBoundingClientRect(), f = p.getBoundingClientRect(), d = document.createElement('i');
+          const x = c.x - o.x + 11, y = c.y - o.y + 11, x2 = f.right - o.x - 60, y2 = f.y - o.y + 20;
+          d.className = 'bille';
+          z.append(d);
+          const pas = [...Array(13)].map((_, i) => { const t = i / 12; return { transform: `translate(${x + (x2 - x) * t}px, ${y + (y2 - y) * t * t - 90 * t * (1 - t)}px)` }; });
+          d.animate(pas, { duration: 480, easing: 'linear' }).onfinish = () => { d.remove(); dit(); };
+        });
+        const t = setTimeout(() => li[1].click(), 800);
+        z.addEventListener('pointerdown', () => clearTimeout(t));
+        return () => clearTimeout(t);
+      }),
     L('fond', 'Se dissout', 'Calme : la quantité s’en va, le mot pâlit lentement ; la liste se vide sans bruit.', `
 .lc :is(span, b) { transition: color 1100ms ease, opacity 700ms ease; }
 .lc b { transition: opacity 700ms ease; }

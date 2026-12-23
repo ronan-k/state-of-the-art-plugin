@@ -11,12 +11,12 @@
    "title": "Ask, confirm, done",
    "note": "The question opens where the button was, with the focus on the safe answer. Escape goes back.",
    "stage": "pad",
-   "width": 0,
+   "width": 560,
    "height": 0,
-   "card": true,
+   "card": false,
    "imports": [],
-   "body": "<div class=\"ex-medium\"><vg-danger-button id=\"dg\" label=\"Cancel the subscription\" heading=\"Cancel Noa’s monthly box?\" consequence=\"The January box is packed and will not be sent.\" confirm-label=\"Cancel the box\" cancel-label=\"Keep it\" done-label=\"Subscription cancelled\"></vg-danger-button></div>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"dg-ev\">Confirm or keep to see the event.</p></div>\n<script type=\"module\" data-nocode>\n  document.getElementById('dg').addEventListener('vg-confirm', (e) => { document.getElementById('dg-ev').textContent = `vg-confirm ${JSON.stringify(e.detail)}`; });\n  document.getElementById('dg').addEventListener('vg-cancel', (e) => { document.getElementById('dg-ev').textContent = `vg-cancel ${JSON.stringify(e.detail)}`; });\n</script>",
-   "code": "<div class=\"ex-medium\"><vg-danger-button id=\"dg\" label=\"Cancel the subscription\" heading=\"Cancel Noa’s monthly box?\" consequence=\"The January box is packed and will not be sent.\" confirm-label=\"Cancel the box\" cancel-label=\"Keep it\" done-label=\"Subscription cancelled\"></vg-danger-button></div>",
+   "body": "<div class=\"ex-panel ex-stack\">\n  <div class=\"ex-rows\">\n    <div><span><strong>Noa’s monthly box</strong><small>24,90 € a month, since March</small></span></div>\n    <div><span>Next box</span><span>5 January</span></div>\n  </div>\n  <vg-danger-button id=\"dg\" label=\"Cancel the subscription\" heading=\"Cancel Noa’s monthly box?\" consequence=\"The January box is packed and will not be sent.\" confirm-label=\"Cancel the box\" cancel-label=\"Keep it\" done-label=\"Subscription cancelled\"></vg-danger-button>\n</div>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"dg-ev\">Confirm or keep to see the event.</p></div>\n<script type=\"module\" data-nocode>\n  document.getElementById('dg').addEventListener('vg-confirm', (e) => { document.getElementById('dg-ev').textContent = `vg-confirm ${JSON.stringify(e.detail)}`; });\n  document.getElementById('dg').addEventListener('vg-cancel', (e) => { document.getElementById('dg-ev').textContent = `vg-cancel ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<div class=\"ex-panel ex-stack\">\n  <div class=\"ex-rows\">\n    <div><span><strong>Noa’s monthly box</strong><small>24,90 € a month, since March</small></span></div>\n    <div><span>Next box</span><span>5 January</span></div>\n  </div>\n  <vg-danger-button id=\"dg\" label=\"Cancel the subscription\" heading=\"Cancel Noa’s monthly box?\" consequence=\"The January box is packed and will not be sent.\" confirm-label=\"Cancel the box\" cancel-label=\"Keep it\" done-label=\"Subscription cancelled\"></vg-danger-button>\n</div>",
    "react": ""
   },
   {
@@ -26,7 +26,7 @@
    "stage": "pad",
    "width": 0,
    "height": 0,
-   "card": false,
+   "card": true,
    "imports": [],
    "body": "<div class=\"ex-medium\"><vg-danger-button step=\"asking\" label=\"Delete the server\" heading=\"Delete par1-web-03?\" consequence=\"Its disk and 14 snapshots are erased. The address 10.0.4.12 is released.\" confirm-label=\"Delete par1-web-03\" cancel-label=\"Keep the server\" done-label=\"par1-web-03 deleted\"></vg-danger-button></div>",
    "code": "<div class=\"ex-medium\"><vg-danger-button step=\"asking\" label=\"Delete the server\" heading=\"Delete par1-web-03?\" consequence=\"Its disk and 14 snapshots are erased. The address 10.0.4.12 is released.\" confirm-label=\"Delete par1-web-03\" cancel-label=\"Keep the server\" done-label=\"par1-web-03 deleted\"></vg-danger-button></div>",
@@ -60,7 +60,7 @@
   }
  ],
  "card": {
-  "ex": "overview",
+  "ex": "asking",
   "width": 0,
   "height": 0,
   "stage": "pad"

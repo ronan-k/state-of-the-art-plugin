@@ -1,27 +1,30 @@
-<vg-example id="overview" title="Search from anywhere" note="Press / anywhere on the page: the caret lands in the box. Escape empties it, then leaves." width="560" card>
-  <vg-search-field id="sf" placeholder="A customer, an order, a parcel"></vg-search-field>
-  <div class="ex-bar" data-nocode>
-    <p class="ex-ev" id="sf-ev">Try “dur” or “48”.</p>
+<vg-example id="overview" title="Search from anywhere" note="Press / anywhere on the page: the caret lands in the box. Escape empties it, then leaves. The answers are yours to draw; the field says how many." width="520" card>
+  <div class="ex-stack">
+    <vg-search-field id="sf" value="48" placeholder="A customer, an order, a parcel"></vg-search-field>
+    <div class="ex-panel ex-rows" id="sf-list" style="min-height: 240px; align-content: start"></div>
   </div>
   <script type="module">
     const field = document.getElementById('sf');
-    const ev = document.getElementById('sf-ev');
-    const things = ['Camille Durand', 'Durand & fils', 'Order 4821', 'Order 4812', 'Parcel 7B-4830', 'Inès Martin'];
+    const list = document.getElementById('sf-list');
+    const things = [
+      ['Order 4821', 'Camille Durand, desk lamp', 'Refunded'], ['Order 4812', 'Durand & fils, twelve mugs', 'Delivered'],
+      ['Parcel 7B-4830', 'Hugo Marchand, held in Lyon', 'Late'], ['Camille Durand', 'Customer, 14 orders', 'Lyon'], ['Inès Martin', 'Customer, 2 orders', 'Nantes'],
+    ];
+    const find = (q) => {
+      const found = things.filter((t) => t.join(' ').toLowerCase().includes(q.trim().toLowerCase()));
+      field.busy = false;
+      field.result = q.trim() ? `${found.length} found` : '';
+      list.innerHTML = found.map(([a, b, c]) => `<div><span><strong>${a}</strong><small>${b}</small></span><span>${c}</span></div>`).join('') || '<div>Nothing by that name.</div>';
+    };
+    find('48');
     let t;
     field.addEventListener('vg-field-input', (e) => {
-      const q = e.detail.value.trim().toLowerCase();
       clearTimeout(t);
-      field.busy = !!q;
-      field.result = '';
-      if (!q) { ev.textContent = 'Try “dur” or “48”.'; return; }
-      t = setTimeout(() => {
-        const found = things.filter((x) => x.toLowerCase().includes(q));
-        field.busy = false;
-        field.result = found.length === 1 ? '1 found' : `${found.length} found`;
-        ev.textContent = found.join(', ') || 'Nothing by that name.';
-      }, 700);
+      field.busy = true;
+      t = setTimeout(() => find(e.detail.value), 500); // your request
     });
   </script>
+  <div class="ex-bar" data-nocode><p class="ex-ev">Try “dur”, “late” or “nantes”.</p></div>
 </vg-example>
 
 <vg-example id="running" title="Searching, then found" note="A line travels under the box while the search runs. The count sits where the eye ends." width="560">
