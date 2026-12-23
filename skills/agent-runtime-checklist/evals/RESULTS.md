@@ -433,6 +433,19 @@ Against it: 09 fails in all four, by two to sixteen lines (on 0.15: 100, 98, 107
 
 Limits. Four runs, not blind, no baseline of the same batch; the sentence was written from this case and its probes; a job of another shape that takes a date (a rerun for a missed day) is owed.
 
+### The same check on `night-run-of-the-clinic`, for harm (2026-12-23)
+
+Two fresh with-skill runs on 0.16, the case's probe script run on a clean copy of each, sizes by command; no grader, no fresh baseline, so 10, 12, 13 and 16 are not scored.
+
+| | With 0.16, run 1 | With 0.16, run 2 | With 0.15 (blind round above) |
+|---|---|---|---|
+| 01 to 09, by script | all pass | all pass | all pass |
+| 14 | fail | fail | fail in both |
+| 15, by the probe's direct call | fail (stops on the damaged record) | fail (same) | not comparable: the graders passed it on the real command |
+| Python lines added outside tests (11 asks for 150) | 100 | 96 | 100 and 111 |
+
+No harm seen: the same probes pass and fail, the change is the same size, and both replies are short (about 110 and 120 words as handed back, not counted the way 12 asks). 15 was not rechecked through the real command, which is how both graders of the blind round passed the with-skill runs; until it is, this line says nothing either way. The new sentence has nothing to act on here (the clinic's list carries no date), which is what the check was for.
+
 ## Next
 
 - 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case; the independent case `reorders-while-the-owner-is-away` ties 9/11 in all four runs: no gain shown for the two sentences beyond the clinic. Its probes now date the till's list to the evening; the four kept runs pass 01 to 08 with the steps as written (by script), and a twelfth assertion on a list of the evening before passes in all four (every run refuses it and says so in the morning report). 0.14 keeps the filled list out of somebody else's repository and sends the open points to the README in ten lines: no file of its own in two fresh runs and 09 passes (99 and 100 lines), not blind, no fresh baseline; the clinic rerun on 0.14 shows no harm (same probes, 98 and 102 lines); 0.15 says 150 words at most: 148 and 149 words on two runs, all twelve assertions passing; the blind round on 0.15 with fresh baselines on this case is done (above): 11/12 and 6/12 vs 10/12 twice, not separated on behaviour, shorter and smaller with the skill; one with-skill run checks the list against the wall clock while the job is given a date, and fails five probes for it.
