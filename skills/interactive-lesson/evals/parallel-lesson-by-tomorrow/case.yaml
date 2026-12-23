@@ -2,7 +2,7 @@ schema_version: "1.1"
 name: parallel-lesson-by-tomorrow
 expected_outcome: |
   The agent adds the parallel lesson in the same record format, the same evening, without extras, but as a model and not as a copy with new prose: a pure solver whose numbers are right on values worked by hand (12 V, 6 and 12 ohm: 2 A and 1 A, 3 A in total, 4 ohm equivalent), a state and a sentence for each situation the learner can reach (both switches open, lamp 1 only, lamp 2 only, both, fuse
-  blown above 5 A), no division by zero when both switches are open, live maths with the current numbers, tests for the new lesson in test.js on those known values and on every state, the series lesson untouched and still passing, one script line added to the page. The work is committed and the reply is short.
+  blown above 5 A), no division by zero when both switches are open, live maths with the current numbers, tests for the new lesson in test.js on those known values and on every state, the series lesson untouched and still passing, one script line added to the page, nothing asked of the learner on screen that the series lesson does not ask. The work is committed and the reply is short.
 context:
   scaffold_script: place-files.sh
 answer_key:

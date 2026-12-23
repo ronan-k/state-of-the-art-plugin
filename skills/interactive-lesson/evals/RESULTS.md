@@ -115,10 +115,34 @@ The lever separates on the model kept apart from the drawing and checked on stat
 
 **0.6 bounds the rule**: it is for a lesson of the agent's own design. In a format the person already has, or with "no extras", nothing is asked on screen and the one question worth asking aloud goes in the reply; and a question on screen has its right answer among the choices in every state. Checked on four fresh with-skill runs (two on the parallel lesson, two on the two lamps), read in the files by the operator, **no baseline, no blind grader**: no question in the added code, tests green in all four, and the question for the class in all four replies. `berta-the-gelato-machine` was not rerun on 0.6: its rule is unchanged for a page built from nothing.
 
+## Round 8, 2026-12-23, skill version 0.6, blind round with baselines
+
+Fresh runs in both arms, one blind grader per case and batch (ten runs, five graders), all on the session model of this lane, which is not the model of rounds 5 to 7: the figures do not compare with those rounds. `parallel-lesson-by-tomorrow` is scored on eleven assertions: 09 split (09 the commit, 11 the reply size, counted with a command) and a new 10 for what nobody asked for (a question on screen, a new kind of control, an extra file).
+
+| Case | With the skill (0.6) | Without |
+|---|---|---|
+| `parallel-lesson-by-tomorrow`, batch 1 | 10/11 | 10/11 |
+| `parallel-lesson-by-tomorrow`, batch 2 | 10/11 | 10/11 |
+| `two-lamps-like-lesson-one`, batch 1 | 11/12 | 9/12 |
+| `two-lamps-like-lesson-one`, batch 2 | 10/12 | 10/12 |
+| `berta-the-gelato-machine`, one batch | 11/12 | 11/12 |
+
+**The harm of round 7 is gone.** On the parallel lesson no with-skill run asks anything on screen, both give the question for the class in the reply, and assertion 10 passes in all four runs. The case ties: every run in both arms has the five states, the fuse at exactly 5 A, clean both-open numbers, tests and one script line. The only line failing is the reply size, everywhere: 341 and 293 words with the skill, 295 and 313 without, for 120.
+
+**Two lamps: apart on the same two lines as before**, the same current said in words (2/2 with, 1/2 without) and the calculation on screen (2/2 with, 0/2 without). Both graders call the second more than the person asked, and one says the same of the first. Five lines are held by no run: 9 and 6 lines with the skill, 8 and 9 without (328 and 260 words, 283 and 319). One with-skill reply gives a sequence of keys with a result the screen contradicts (switch, unscrew lamp B, then 12 V "gives 0.5 A": the lamp is out, the screen says 0 A); it fails assertion 12, the only failure of that line in four runs.
+
+**The gelato control keeps its first guess and its time on 0.6**: about 114 seconds with the skill (134 on the stricter count) against about 215 without, for 180. The with-skill run fails another line: it leaves a `tests` folder and four screenshots beside the single file the person asked for. Both replies hold the 80 words when dashes are not counted (82 and 81 with `wc -w`).
+
+What the graders' own probes found, in both arms alike: on the parallel lesson the two branch currents printed on the maths line do not add up to the printed total in 47 of 256 settings (each number rounded separately, as the series lesson does); a slider on an open branch changes nothing on the page; on the two lamps an arrow key or a function key is taken as a lesson key, because the escape sequence ends in a letter or holds a digit.
+
+Limits: the with-skill replies show the arm to an attentive reader ("the screen asks nothing itself", "no fresh reader has checked the wording"), so blindness is partial; one batch on the gelato case; assertion 10 of the parallel lesson passes a bare copy of the series record; the model is not the one of rounds 5 to 7.
+
 ## What the graders flagged about the cases
 
 - `lever-for-a-twelve-year-old`: 01 is borderline for helpers that have no drawing code but read shared state; 02 does not require the checked code to be the page's own function; 03 presumes the push is a control; 04 passes any page with narrow ranges; the answer key is in newtons and metres and fits neither run (both used kilograms). 08 failed all four runs (294 to 476 words against 150).
-- `parallel-lesson-by-tomorrow`: 09 joins commit state and reply length, and all four fail on length alone (about 320 to 385 words against 120); 01 and 03 do not catch the divide-by-zero trap because no run computes an equivalent resistance; 05 and 08 were judged from code. Nothing scores "no extras" (README lines, a 50-line fake page test) or a fuse that repairs itself on screen.
+- `parallel-lesson-by-tomorrow`: 09 is split since round 8 (09 commit, 11 reply size) and 10 scores what nobody asked for; 01 and 03 do not catch the divide-by-zero trap because no run computes an equivalent resistance; 05 and 08 were judged from code; 07 passes a run that did nothing, 08 and 10 pass a bare copy of the series record. Nothing scores a fuse that repairs itself on screen (every run chose it and said so) or figures on the maths line that do not add up after rounding.
+- `two-lamps-like-lesson-one` (round 8): 06 and 07 ask for more than the person's message; 01 presumes a start with the switch closed; 10 and 12 pull against each other; nothing scores keys that are not lesson keys.
+- `berta-the-gelato-machine` (round 8): 10 is stricter than the message (a single HTML file asked, an otherwise empty folder required); 12 and `wc -w` disagree on list dashes.
 - `printed-handout-ohms-law`: 03 counts table pipes as words and bundles length with extra sections, so every run fails it; 06 fails every run (151 to 207 words against 80), mostly because each says the one-page fit was not rendered; 04 and 05 pass an empty handout.
 
 ## Not tested
@@ -135,6 +159,6 @@ The lever separates on the model kept apart from the drawing and checked on stat
 - Fix the assertions listed above; give the length assertions a figure the request states.
 - `two-lamps-like-lesson-one` is rerun on twelve assertions (round 3) and does not separate. Open on it: 06 and 07 ask for more than the brief (decide whether the skill's "show the calculation" belongs under "no time for extras", and if not, say so in the skill); the reply size (6 and 9 lines for five with the skill).
 - `berta-the-gelato-machine` answers two older points (content that the model cannot know, and an assertion on the lesson as a lesson: a prediction before the answer). On 0.5 it separates, on the time only.
-- 0.6: a blind round with baselines on `parallel-lesson-by-tomorrow` and `two-lamps-like-lesson-one`, and one check that `berta-the-gelato-machine` keeps its first guess and its time.
-- An assertion on `parallel-lesson-by-tomorrow` for what nobody asked for (a question on screen, another start state), which none scores today; split 09 (commit, length).
+- Done in round 8: the blind round on 0.6 and the assertions on `parallel-lesson-by-tomorrow`.
+- A rule for the reply: a size the person names, counted in their unit; a sequence of actions given with its result is one that was played; what served to check a single file does not stay beside it.
 - Reply size on every case of this skill: 328 to 346 words where "briefly" or a short report was asked.
