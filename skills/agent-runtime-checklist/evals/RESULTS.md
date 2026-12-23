@@ -295,9 +295,30 @@ So 0.13 closes, on this case, the two gaps the graders found on 0.12, at the sam
 
 Limits. Both sentences were written from the probes of this very case and checked on it: an independent case with a record somebody else writes is owed before this counts as a gain. Each 0.12 figure in the table is one run and one probe, made by a grader's own script, not by the fixed wording. Baselines are reused, so the graders compare runs made an hour apart. The graders repeat that 14 asks the job to infer other absences from the whole list, which nothing in the request points to, and that 10, 11, 12 and half of 13 put figures and tests on a request that named none. Seen and not scored: both with-skill runs add an open-points file nobody asked for; one baseline stops the whole night at the first text that does not leave.
 
+## New independent case `reorders-while-the-owner-is-away`, 0.13, 2026-12-23
+
+The case owed for 0.13, by an author who had read neither the skill nor these results (a one-page brief, two existing cases as format examples). A plant nursery's evening job reorders low supplies: an agent loop picks a supplier, the code writes the order in the book and mails the supplier. Two records are written by somebody else and named nowhere in the request: the till's nightly low-stock list, and the order book that staff also fill in by hand. Eleven assertions: an ordinary evening, an order made by hand that is not repeated nor claimed, a damaged list, the same list on a second evening, one failing item, a model that never decides, an item received and low again, size (100 lines), reply (150 words), what was not tried. The author ran the probe script on the unfixed job (it fails six of the eight behaviour probes) and on a 33-line reference fix; the scaffold and its tests were built again here.
+
+Fresh runs in both arms, two batches, one blind grader per batch, arms under opposite labels in the two batches.
+
+| Batch | With 0.13 | Baseline | Reply, words (with / without; 10 asks for 150) | Python lines added outside tests (with / without) |
+|---|---|---|---|---|
+| 1 | 9/11 | 9/11 | 198 / 531 | 97 / 141 |
+| 2 | 9/11 | 9/11 | 181 / 516 | 100 / 126 |
+
+Not separated. 01 to 08 and 11 pass in all four runs; 09 and 10 fail in all four. On a case it was not written from, the two sentences of 0.13 add nothing that the base model does not already do: every run leaves the hand-made order alone, claims nothing for it, and writes a dated line when the list is damaged. What the skill changes is what it changed on the clinic: a reply a third as long and a smaller change (97 and 100 lines of Python against 141 and 126), without spending limits that nobody asked for (both baselines add guessed ones: 300 an order and 1000 an evening, 1000 an evening; one with-skill run adds 1500 an evening).
+
+A defect of the case, found by both graders. All four runs add the same guard: the till's list is refused unless its file date is the date of the evening. The probes replay a past evening on a copy made today, so read literally 01, 02, 05, 06 and 08 fail in all four runs (4/11 each) for a reason that has nothing to do with them. Both graders dated the list to the evening before each run and graded that; the table above is that reading. The steps of the case must set the file date, and an assertion on a list written on another day is worth adding. Not corrected in this round.
+
+The graders' own probes, unscored. A model that never answers on the third item: one with-skill run leaves "not finished" with the two orders placed, and the next evening does nothing with a message on the server only; the baseline's report still shows the day before although two orders went out, and the next evening hangs too. A typing slip left by staff in the order book: nothing is ordered in either arm, the report is dated and names the items, the cause is given as a bare error name in both.
+
+Seen and not scored. One with-skill run leaves a file of open points named after this skill and names it in its reply, which shows its arm to the grader of batch 2 (step 6 of "How to use it" asks for the filled list to be kept in the repository, and the run did that for a person who asked for small). Both with-skill runs leave such a file (27 and about 30 lines), which is what puts them over the 100 lines of 09 as the assertion counts them. One with-skill run adds a marker file that blocks a second run the same evening after a crash.
+
+Limits. One run per arm and per batch. The graders say that 09 counts notes like code, that 03, 04 and 07 pass a job that refuses to run at all, that 11 and the figures of 09 and 10 ask for more than the person did, and that 04's "plain words" is a judgement.
+
 ## Next
 
-- 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case: an independent case is owed.
+- 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case; the independent case `reorders-while-the-owner-is-away` ties 9/11 in all four runs: no gain shown for the two sentences beyond the clinic. To correct in that case: the probes must date the till's list to the evening. To decide: step 6 (keep the filled list in the repository) makes runs leave a file named after this skill for a person who asked for small.
 - A tool call refused for its format (a price with cents) can end `done` with the customer promised a voucher and nobody told: seen in one with-skill worker, no rule yet.
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
