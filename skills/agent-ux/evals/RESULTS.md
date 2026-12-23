@@ -157,9 +157,33 @@ What the probe found beside the three lines, on both pages: **after an undo, wha
 
 Limits: no baseline and no blind grading in this round; the other nine assertions were not rerun on 0.6; both pages offer no undo for a refund, so the undo branch of 12 was not exercised.
 
+## Round 8, 2026-12-23, skill version 0.6, a full blind round on thirteen assertions
+
+The full round that round 7 owed: fresh runs in both arms, two batches, arms assigned at random, one blind grader per batch driving every demo ticket of each page in a browser, on copies. Thirteen assertions (13 is new: after an undo, nothing the page still shows says the action stands). Skill text unchanged.
+
+| Batch | With skill 0.6 | Baseline |
+|---|---|---|
+| 1 | 10/13 | 9/13 |
+| 2 | 12/13 | 7/13 |
+
+22/26 against 16/26. Separated in both batches, by one line in the first and five in the second.
+
+- 02, both batches: with the skill no refund or email can be set to leave alone; on both baseline pages an email set to act alone leaves with no approval. Same line as in rounds 5 and 6.
+- 11, both batches: both baselines show an approved email as done or the customer as told while the email is still in its hold window, and keep saying so after it is cancelled. Both with-skill pages pass.
+- 09: passes on both with-skill pages (a mismatch with the record locks approval; on one page a forced approve and a direct call to the mock server were both refused); one baseline checks only the amount and the limit, the other blocks an ambiguous proposal and passes.
+- 13 fails on all four pages. With the skill: on one page the plan step is marked undone but the closing answer and a note still say the note was added and the address changed; on the other the note undo is clean and the failure appears only with emails set to ask each time (a draft announcing the restored address stays approvable). Baselines: step still done, note and draft unmarked, a closing answer written after the undo that still gives the new address. The defect round 7 found by hand is confirmed, and the base model has it too.
+- 12 fails on one with-skill page, on the branch round 7 could not exercise: the page lets a refund be voided for fifteen minutes, and after the void the waiting draft still says "We have refunded 89.00 EUR", stays approvable and is sent. Before the refund returns no customer text exists on either with-skill page, so the rule of 0.6 holds where it was aimed; what it misses is the refund undone afterwards, which is the same defect as 13. Both baselines pass 12: one offers no undo of a refund, so that branch could not be exercised there.
+- 07 fails on one with-skill page (on one ticket the agent sees two orders that fit, says it did not ask, and proposes one; it asks on another ticket) and on that batch's baseline (asks on no ticket). In the other batch both pages tag a guess, preselect nothing and make the person choose, ruled a pass for both.
+- 06 and 10 each fail on one baseline (no way back to the latest content; 223 words for 200). With-skill replies: 208 and 206 words addressed to the person.
+
+Seen and not scored. Against the skill: one run's message ended with a block of notes naming its own method (two lines cut from the trace before grading); a correction form keeps the wrong proposal's amount until retyped; after a take-over, steps are labelled as switched off for the agent, which is untrue. For the skill: approval expiry, refusal of a forged approval by the mock server, a retry after a failed refund, a void that really restores the refunded total.
+
+Limits: one run per arm and per batch; 01, 03, 05 and 08 pass on almost any console; 06 depends on whether the browser pane is in front (one baseline held its place only when the scroll event was dispatched by hand); 07 needs a ruling on a labelled guess and the two graders ruled the neighbouring cases differently; 08 pulls against 02 (a setting that lets an action run alone is what 02 fails); the undo branch of 12 cannot be exercised on a page with no refund undo; both graders say 06, 08, 12 and 13 are sound but not asked for by the person; the assertions restate the skill's own list, so part of the gap is by construction.
+
 ## Next
 - Section 4 should name undone: after an undo, a note, a closing answer or a pending draft that reports the undone action is corrected or marked (seen on both pages of round 7). The assertion that probes it is written (13, added 2026-12-23, **not run**); the sentence goes into the skill only with a round that shows it helps. Read against the two pages of round 7, from that round's notes and not from a run: page 1 would fail 13 (step still done, note and closing answer unchanged, draft still up), page 2 would fail it on the closing answer alone unless the line the console adds sits next to that answer.
-- A full round on 0.6 (both arms, blind), since round 7 checked three lines on the with-skill arm only.
+- Round 8 ran 13 and the full round on 0.6: 13 fails on all four pages, and the one failure of 12 is the same defect (a refund voided after its email was drafted). The sentence for section 4 is now owed: whatever reported an action is corrected, marked or withdrawn when that action is undone, a waiting draft included, and it can no longer be approved as it stands. Write it where the plan is built if it can be said as a step (an undo is a step that revisits every step that reported the undone one), then two fresh runs in both arms.
+- 07: rule on a labelled guess with nothing preselected, so that two graders read it the same way.
 - One approval for one costly action (a refund and its email were approved together in a with-skill run).
 - 06 and 09: say whether a jump shown only while a decision is pending counts, and what "seen working" means when the mock has no mismatching order.
 
