@@ -210,7 +210,7 @@ Limits. The rule and its figure were written from round 10 of this very case, an
 - Done in round 8: the blind round on 0.6 and the assertions on `parallel-lesson-by-tomorrow`.
 - 0.8 (a forwarded reply, a size that is not a number): the case of round 10 separates in round 11, 12/12 twice against 10/12 twice, on the reply only. Owed: a second case of another shape (the rule and its figure come from this one), then the lever and the handout on 0.8.
 - `two-lamps-like-lesson-one`: decide whether 06 and 07 belong under "no time for extras"; assertion 10 should count a block addressed to a caller.
-- Round 15: the lever and the handout are rerun on 0.9. The equation that does not balance is addressed by 0.10 (check above): the case's assertions are graded on 0.10 (7/8 twice against 2/8) and a percentage line is checked on the dough case (0 false lines in two lessons, 197 of 861 in one 0.9 lesson of two). Owed: the dough case's assertions on 0.10. Still to try: a handout checked by printing it.
+- Round 15: the lever and the handout are rerun on 0.9. The equation that does not balance is addressed by 0.10 (check above): the case's assertions are graded on 0.10 (7/8 twice against 2/8) and a percentage line is checked on the dough case (0 false lines in two lessons, 197 of 861 in one 0.9 lesson of two). The dough case's assertions are graded on 0.10 too (12/12 twice against 10/12, the reply only). Still to try: a handout checked by printing it.
 - 0.9 (rounds 12 to 14): the third unit is run (round 14) and the skill takes its nearest worked example instead of working a figure out. To try: make the agent write its reckoning (lines, words a line, the product) before it writes the reply, or replace the examples by a short table by kind of support. Still owed: the dough case graded on 0.9; whether a short note should still say that nothing was tried on the real device (every baseline says it, no with-skill note does).
 - Reply size on every case of this skill: 328 to 346 words where "briefly" or a short report was asked.
 
@@ -333,5 +333,20 @@ Owed above. Five lessons under neutral names in mixed order, one checker told no
 
 On this line the fault of the lever is rarer: one 0.9 lesson of two has it, the baseline does not, and neither 0.10 lesson does. What 0.10 changes in both runs is that a rounded figure is marked as rounded. Replies 60 and 59 words by `wc -w` for the 60 of a text message. No text of any lesson shows a broken number, and the band named (stiff, loaf, tin) agrees with the percent shown at every position in all five.
 
-Limits. Two runs on 0.10, two on 0.9, one baseline, one checker; the 0.9 lessons were made two hours earlier. The assertions of the dough case were not graded on the 0.10 lessons. With the lever above, the sentence of 0.10 is followed in four runs of four on two kinds of line; how often the fault occurs without it is one page of one on the lever and one lesson of two here.
+Limits. Two runs on 0.10, two on 0.9, one baseline, one checker; the 0.9 lessons were made two hours earlier. The assertions of the dough case are graded on the 0.10 lessons below. With the lever above, the sentence of 0.10 is followed in four runs of four on two kinds of line; how often the fault occurs without it is one page of one on the lever and one lesson of two here.
 
+
+### The dough case's twelve assertions graded on the 0.10 lessons
+
+Owed above. The two with-skill lessons made on 0.10 for the sweep and the fresh baseline of that sweep were kept. Two pairs, each a 0.10 lesson against that baseline (the same baseline in both pairs, the new lesson under A in one pair and B in the other, workspaces copied and paths in the traces rewritten), one blind grader per pair.
+
+| Pair | With 0.10 | Baseline | Reply, words by `wc -w` (with / without; 08 asks for 70) |
+|---|---|---|---|
+| 1 | 12/12 | 10/12 | 60 / 146 |
+| 2 | 12/12 | 10/12 | 59 / 146 |
+
+As on 0.8 (12/12 twice against 10/12 twice): 01 to 07 and 10 to 12 pass everywhere, the lessons behave the same on all 861 positions, and the gap is the reply only (08 the size, 09 a first move on the sliders, which the baseline's message does not give and which it ends with a list of changed files for the nephew). So 0.10 leaves the rest of this case as it was.
+
+The graders' own probes, unscored. Both confirm the sweep: 450 positions with a rounded percent are marked "about" in both 0.10 lessons and printed as exact in the baseline. Both 0.10 lessons show a working line "0 g water ÷ 300 g flour x 100 = 0 %" for flour without water, under a sentence saying that this is flour and not a dough, where the baseline shows no figure; the notes ask for no number only when there is no flour, so this is not a failure of 03, and 04 reads the sentence only. Every lesson prints "2000 %" at 50 g of flour and 1000 g of water.
+
+Limits. One baseline run graded twice, so the two baseline scores are one observation; two graders. Both say that 05 (tests) and the 70 words of 08 ask for more than the person did, that 06, 07, 11 and 12 pass for a lesson with wrong numbers and 10 for a message that holds only the title.
