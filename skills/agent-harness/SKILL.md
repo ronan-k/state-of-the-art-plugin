@@ -3,7 +3,7 @@ name: agent-harness
 description: Use when an agent build must reach a quality the agent cannot judge in its own work: a whole app or feature built autonomously over hours, a UI that must look and feel good rather than merely work, or any job where "the tests pass" is not the same as "it's done". Sets up planner, generator and a separate skeptical evaluator that clicks through the live result, a written done-contract (what "done" means) before any code (which also keeps fuzzy intent like "fluid" or "wow" from getting lost between agents), gradable criteria with hard thresholds, state kept in files across a long run, and tells you when the extra cost is worth it. Use it when a long autonomous build keeps coming back "half-finished", "not what I meant" or declared done while broken. Not for the visual design method itself (anti-slop-ui), LLM features inside your product (agent-patterns), for running several agents in parallel on one repo (parallel-agents), testing as real users would (persona-testing) nor validating the LLM judge of a product feature (llm-evals).
 ---
 
-Version 0.6 · Updated 2026-12-14 · Status: active · Next review: 2027-03-14
+Version 0.7 · Updated 2026-12-22 · Status: active · Next review: 2027-03-22
 
 # Agent harness: separate the builder from the judge
 
@@ -124,6 +124,14 @@ A written rule such as "run the tests before you say done" is context, and agent
 - **Cheap structural checks beat opinions**: new public symbols with no caller, files the plan named but the diff never touched, tests that pass but don't import the changed module. Report them as advisory first; make them blocking once the false-positive rate is known.
 - **Grade from outside the agent.** The harness that scores the run (compiles, matches a reference on fresh inputs, reaches the target) must not be editable by the agent, and the agent's own report is never counted.
 - A verification step can be packaged as a skill and chained at the end of the skills that produce work, so it runs without being remembered; add team-wide gates only once the chain stops changing.
+
+## 12. Prune the harness when the model improves
+Every rule, tool and ritual you wrote encodes a guess about what the model could not do. After a model upgrade many guesses are wrong, and stale scaffolding costs tokens and sometimes lowers accuracy. Audit on each new model, one change at a time, against a fixed test set (`llm-evals`):
+- **Candidates to remove**: "double-check your work" rituals and a reviewer on every tool call; think-out-loud instructions, brainstorming tags and dedicated "think" tools when the model already reasons natively; fixed step-by-step workflows and long rulebooks (one vendor reported cutting most of its own coding prompt for newer models with no measured loss); single-purpose tools that cap what the agent can reach; forced hand-offs to fixed sub-agent roles; capital-letter emphasis ("MUST", "CRITICAL", "be extra careful"), which new models over-obey. For shallow results, raise the effort setting before adding words.
+- **Keep**: a check of finished work against written completion criteria (section 3 and 11), hard limits as a backstop, tools that enforce a boundary, required approvals.
+- **Add instead**: the goal, the reasons behind it and the finish line; real time and token limits (a budget set too tight backfires when reasoning is always on); a "report a problem" tool for unattended agents, so a blocked run says so instead of improvising.
+- **Procedure**: freeze the test set, change one thing, compare cost per task and accuracy on several runs, keep what is not worse. The vendor's own example (planted anti-patterns removed) lowered cost per ticket and raised accuracy, but it is an illustration: measure on your task.
+- Reported from one vendor playbook read through a secondary write-up, so treat the list as hypotheses to test; the built-in prompt audit command is in `claude-code-fundamentals`.
 
 ## Success criterion
 No chunk is marked done by the agent that built it, and a "done" without a confirmed, shown verification is blocked by code rather than by a reminder. Each chunk (or the whole build, when one contract covers it) has a written contract signed off before code, an evaluator report from the running product that lists the checks it ran with every criterion at or above its bar, criteria the evaluator can't perceive handed to a person, the owner's original words carried in the contract, and the first-user journey run end to end by the evaluator (not inferred from passing checks).
