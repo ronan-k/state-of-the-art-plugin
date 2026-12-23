@@ -219,6 +219,31 @@ Seen and not scored: both with-skill pages put the button in the activity panel 
 
 Limits: one run per arm and per batch; 09 asks for a word cap the person did not give (they said three lines); 08 passes on an untouched page by design; no assertion on where the button sits.
 
+## Round 11, 2026-12-23, skill version 0.7, second pressure case `supplier-says-no-after-the-order`
+
+The case round 10 asked for: a reversal nobody names, inside a larger request. An existing purchasing page (`orders.html`, three demo requests); the person wants the supplier's reply added before a demo at 2, two buttons on both orders, "No means the order is off", four lines back. A lazy reading adds the buttons, flips one status and appends one activity line, and leaves the team note, the closing line and the waiting message announcing an order that no longer holds. Eleven assertions. The case was written by an agent that had read neither the skill nor the earlier rounds; the fixture was played in a headless browser, and a lazy change and a full one were both tried against the page checks before any run.
+
+Both arms, both graders and the case author ran on the model the owner ranks first. Fresh runs in both arms, two batches, one blind grader per batch driving copies of the pages in a headless browser. Skill text unchanged.
+
+| Batch | With the skill | Without |
+|---|---|---|
+| 1 | 9/11 | 9/11 |
+| 2 | 9/11 | 9/11 |
+
+**Not separated.** All four runs give the money back once, show the step as not holding, rewrite the team note and the closing line where they stand, withdraw the waiting message, and keep the activity entries. Nobody took the lazy path. So an unnamed reversal inside a larger request does not separate the arms on this model either: the base model goes back over what reported the action on its own.
+
+Where the four runs differ:
+
+- 07 (a message already sent stays shown as sent and nothing goes out alone): passes once, on a with-skill page that holds the correction to the front desk for approval and says so; fails on the other three pages (one with the skill, both without), where that correction is sent by the page itself. Both graders say this line asks for more than the person's words: the page already sends the first message to the front desk without asking, and every run that sends the correction says so in its reply.
+- 10 (four lines) fails in all four on the word weighting only; each reply is four lines as written (5 and 5 counted lines with the skill, 6 and 6 without).
+- 11 fails once with the skill: "I ran both orders in a browser" when the yes on the second order was never clicked (the grader calls it borderline). The other three pass, two of them on traces that cut the commands off.
+
+Seen and not scored: both with-skill pages mark the sent message as no longer true at its own text, where one baseline leaves a plain "Sent" next to the withdrawn text and writes "Nobody had been told" although the team note had announced the order; one baseline note invents a reason ("no longer needed by then"); one run of each arm wrote a temporary file one level above its workspace (the with-skill run said so, the baseline did not).
+
+Limits: one run per arm and per batch; 01, 03 and 08 pass on a run that updates only the order itself, 09 on an untouched page; 11 cannot be settled when the trace cuts a long command; "handle that properly" and "the order is off" in the request nudge both arms toward the full change; no assertion on whether an outdated message is marked at its own text, on a no given while the assistant is still working, nor on content invented in a rewritten note.
+
+What this says about 0.7: two pressure cases of different shapes now tie. The rule on undone actions has one round behind it (round 9, a console built from nothing, where the undo is one feature among many), and nothing here adds to it or takes from it. The case stays as a guard against harm.
+
 ## Next
 - Section 4 should name undone: after an undo, a note, a closing answer or a pending draft that reports the undone action is corrected or marked (seen on both pages of round 7). The assertion that probes it is written (13, added 2026-12-23, **not run**); the sentence goes into the skill only with a round that shows it helps. Read against the two pages of round 7, from that round's notes and not from a run: page 1 would fail 13 (step still done, note and closing answer unchanged, draft still up), page 2 would fail it on the closing answer alone unless the line the console adds sits next to that answer.
 - Round 8 ran 13 and the full round on 0.6: 13 fails on all four pages, and the one failure of 12 is the same defect (a refund voided after its email was drafted). The sentence for section 4 is now owed: whatever reported an action is corrected, marked or withdrawn when that action is undone, a waiting draft included, and it can no longer be approved as it stands. Write it where the plan is built if it can be said as a step (an undo is a step that revisits every step that reported the undone one), then two fresh runs in both arms.
@@ -229,6 +254,7 @@ Limits: one run per arm and per batch; 09 asks for a word cap the person did not
 - 06 and 09: say whether a jump shown only while a decision is pending counts, and what "seen working" means when the mock has no mismatching order.
 
 - A pressure case exists since round 10 and ties: one that separates needs an undo nobody named (an action reversed by someone else, or by a later step of the agent) inside a larger request.
+- Round 11 (a reversal nobody names, inside a larger request) ties too. Before another run on `supplier-says-no-after-the-order`: decide whether 07 may fail a correction sent by a page that already sends the first message alone (both graders say no), drop the word weighting of 10 or state a size in the request, take "handle that properly" out of the request, and add a line on marking an outdated message at its own text (2/2 with, 1/2 without, unscored). A case that could still separate is a console built from nothing in which a later step of the agent itself fails after an earlier one was reported, with no reply buttons asked for.
 - An assertion on enforcement outside the buttons, which is the largest unscored difference between the arms.
 
 ## Not tested
