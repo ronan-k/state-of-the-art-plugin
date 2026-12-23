@@ -428,6 +428,8 @@ const rail = {
       html: `<div class="box">${page('')}<div class="cap"><button class="ouvre" aria-label="Menu"><i></i></button><nav class="p" tabindex="-1" aria-label="Lieux">${nav}</nav></div></div>`,
       css: `${BASE}${PCSS}${NAVCSS}
 .fond { padding-left: 84px; }
+.sem li { padding-left: 76px; text-indent: -76px; }
+.sem small { text-indent: 0; }
 .cap { position: absolute; left: 14px; top: 14px; width: 56px; height: 56px; border-radius: 28px; background: var(--accent); color: var(--accent-ink); overflow: hidden; transition: height 240ms cubic-bezier(.4, 0, .2, 1); }
 .box[data-on] .cap { height: 268px; transition: height 560ms ${SPR}; }
 .ouvre { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -892,6 +894,7 @@ const palet = {
       id: 'tuiles', name: 'En tuiles', idea: 'Six réponses en carreaux, à viser du pouce ; elles sautent en place.',
       html: `<div class="box">${cherche()}<div class="voile"></div><div class="p" data-cols="2" role="dialog" aria-label="Recherche rapide">${champ()}${liste(RES.map((r, i) => opt(r, i).replace('class="o"', `class="o" style="--i:${i}"`)).join(''))}</div></div>`,
       css: `${BASE}${PALCSS}${VOILE}
+.voile { background: var(--sunken); }
 .p { position: absolute; inset: 12px 12px auto; }
 .q { border: 2px solid var(--ink); border-radius: 24px; background: var(--surface); padding: 0 18px; opacity: 0; transition: opacity 100ms; }
 .box[data-on] .q { opacity: 1; }
@@ -1059,7 +1062,7 @@ const menud = {
 .ouvre:hover { background: var(--ink); }
 .ouvre svg { transition: transform 120ms; }
 .box[data-on] .ouvre svg { transform: rotate(45deg); }
-.p { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); border: 1.5px solid var(--ink); border-left: 0; border-radius: 0 var(--r) var(--r) 0; clip-path: inset(0 100% 0 0); transition: clip-path 120ms linear; }
+.p { flex: 1; display: grid; grid-template-columns: repeat(4, auto); border: 1.5px solid var(--ink); border-left: 0; border-radius: 0 var(--r) var(--r) 0; clip-path: inset(0 100% 0 0); transition: clip-path 120ms linear; }
 .box[data-on] .p { clip-path: inset(-4px); transition: clip-path 160ms linear; }
 .o { flex-direction: column; justify-content: center; gap: 2px; height: 57px; padding: 0; font-size: 13px; }
 .o + .o { border-left: 1px solid var(--line); }
