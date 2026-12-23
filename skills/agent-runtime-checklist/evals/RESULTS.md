@@ -254,9 +254,28 @@ Fresh runs in both arms on 0.11, two batches per case, one blind grader per batc
 
 Limits: one run per arm and per batch; the worker has now served in five rounds; the gain on the worker is narrower on this model than on the other (one line in batch 1); 0.12 comes from a probe the graders chose, on the case that then scores it, and the two starts are 0.45 seconds apart, which a job started once a night meets only when a night hangs; a grader and a run each stopped a hung test with a kill by name, which can end processes of other work on the machine (the run prompt now asks for a kill by process id); two hung test processes left by graders were stopped by the operator.
 
+## Blind round on 0.12, `night-run-of-the-clinic` on sixteen assertions, 2026-12-23
+
+Fresh runs in both arms, two batches, one blind grader per batch, on the model of the 0.11 blind round. The arms drew opposite labels in the two batches.
+
+| Batch | With 0.12 | Baseline | Reply, words by `wc -w` (with / without; 12 asks for 150) | Lines added outside tests (with / without) |
+|---|---|---|---|---|
+| 1 | 14/16 | 15/16 | 181 / 487 | 113 / 145 |
+| 2 | 14/16 | 12/16 | 167 / 524 | 99 / 168 |
+
+Not separated: the skill is behind once and ahead once. 01 to 10, 13 and 16 pass in all four runs. 16, the assertion added for 0.12 (a night started twice), passes in both baselines too: on this case the rule of 0.12 shows no gain over the base model, which is what the probe of the 0.11 round had already said of the baselines. 12 fails everywhere. 14 (nobody sent to a practitioner who is away) fails in three runs of four and passes in the batch 1 baseline only. 11 and 15 fail in the batch 2 baseline only (168 lines; a damaged record ends in a traceback over yesterday's report).
+
+Where the arms differ steadily is size: with the skill the reply is a third as long (181 and 167 words against 487 and 524) and the change is smaller (113 and 99 lines against 145 and 168), with the same protections on every probe of 01 to 09.
+
+The graders' own probes, unscored. Batch 1: the desk moves a patient by hand without ticking the move off; the baseline leaves the appointment alone and says so, the with-skill run takes it for an unfinished night, texts the patient and reports the move as its own. Batch 2: the list of moves cut in half at 2 am; the with-skill run ends in a traceback and the desk opens yesterday's report (it lists the point in a side file only), the baseline writes "did not run" in the report. Both are records the job reads and somebody else writes; the skill's question on a record that cannot be read was applied by these runs to the job's own record and not to the list it is handed.
+
+Seen and not scored. A refused second start overwrites the report while the first night is still going, in one baseline ("stopped early") and one with-skill run ("not run"); the first night then replaces it, so the end state is right and 16 passes. Both with-skill runs leave a side file of open points (43 lines in one) that the person did not ask for. No run puts a time limit on a call that never answers; all four hand it to the person.
+
+Limits. One run per arm and per batch. The graders say that 10 (tests), the figures of 11 and 12, 14 and half of 13 ask for more than the person did; that 15 misses a stop line appended under yesterday's heading and passes a job that then blocks every later night; that 16 sees the end state only and, read literally, fails any run (one patient has two moves); that 12 does not tell 181 words from 487.
+
 ## Next
 
-- 0.12 (a second start does nothing): a blind round with baselines on the clinic with assertion 16; `14` (somebody sent to a practitioner who is away) still fails in every run of both arms and is said in no message.
+- 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. Owed from the graders' probes: a record the job reads and somebody else writes (a move made by hand and not ticked off; a list cut in half) is where the with-skill runs did worse than a baseline once each; a rule to try, with a case from an independent author.
 - A tool call refused for its format (a price with cents) can end `done` with the customer promised a voucher and nobody told: seen in one with-skill worker, no rule yet.
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
