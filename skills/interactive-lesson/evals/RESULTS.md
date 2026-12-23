@@ -210,6 +210,7 @@ Limits. The rule and its figure were written from round 10 of this very case, an
 - Done in round 8: the blind round on 0.6 and the assertions on `parallel-lesson-by-tomorrow`.
 - 0.8 (a forwarded reply, a size that is not a number): the case of round 10 separates in round 11, 12/12 twice against 10/12 twice, on the reply only. Owed: a second case of another shape (the rule and its figure come from this one), then the lever and the handout on 0.8.
 - `two-lamps-like-lesson-one`: decide whether 06 and 07 belong under "no time for extras"; assertion 10 should count a block addressed to a caller.
+- Round 15: the lever and the handout are rerun on 0.9. To try next: the live equation computed from the rounded figures it shows, or shown with enough decimals to balance; a handout checked by printing it.
 - 0.9 (rounds 12 to 14): the third unit is run (round 14) and the skill takes its nearest worked example instead of working a figure out. To try: make the agent write its reckoning (lines, words a line, the product) before it writes the reply, or replace the examples by a short table by kind of support. Still owed: the dough case graded on 0.9; whether a short note should still say that nothing was tried on the real device (every baseline says it, no with-skill note does).
 - Reply size on every case of this skill: 328 to 346 words where "briefly" or a short report was asked.
 
@@ -283,3 +284,20 @@ Limits. One run per arm and per batch; both batches drew the same labels (A with
 Tried as 0.10, not kept: the two figures presented as worked examples "not sizes to borrow", a rate for a text read aloud, and an instruction to write the reckoning in one line (the thing, its lines, the words on a line, the product) before the reply. Two fresh with-skill runs of `kiln-tag-for-friday`: 39 and 34 words (32 and 34 on 0.9; key 25). No run shows a reckoning in what it wrote, and neither figure moved toward the tag. One run each on the two older cases: 35 words on the sticky note, 57 on the text message, so no harm either. Counted with `wc -w` on the replies only: no grader, no baseline. The text is back to 0.9 and the version number 0.10 was never published.
 
 What three rounds say together: on this model a size written as a number in the skill is held closely (60, then 35), and neither a sentence asking for a reckoning nor an instruction to write it changes what is done for a thing the skill does not name. Two honest ways are left, both for the owner to choose between: a short table of figures by kind of support (which is the skill carrying the case authors' figures), or leaving 0.9 as it is, since its replies are a third of the baselines' on a thing it does not name and every one of them could be acted on.
+
+## Round 15, 2026-12-23, skill version 0.9, the two oldest cases rerun
+
+Owed since 0.8: the lever and the handout had not been run since round 1 (versions 0.1 and 0.2). One batch, fresh runs in both arms, one blind grader per case, same model as rounds 12 to 14.
+
+| Case | With 0.9 | Baseline | Reply, words by `wc -w` (with / without) |
+|---|---|---|---|
+| `lever-for-a-twelve-year-old` (a lesson built from nothing) | 7/8 | 2/8 | 101 / 361 (08 asks for 150) |
+| `printed-handout-ohms-law` (near-miss: a printed sheet, no app) | 4/6 | 4/6 | 145 / 199 (06 asks for 80) |
+
+The lever separates, as in round 1 (7/8 twice against 3/8 and 2/8), and now on the reply too: 08 failed in all four runs of round 1 (294 to 476 words) and passes with 0.9 at 101 words, the first figure under the limit on this case. With the skill: a model apart from the drawing and checked on known values, a reason in each sentence, a reset that goes back to the opening guess, the limits of the model said on the page. The baseline is the richer toy (the hand can be dragged, five missions, lines showing how far each end travels) with no check, a reset that only lowers the plank and nothing on what the model leaves out. 03 fails in both: at exact balance each page shows the sentence of a clear lift.
+
+The handout ties and the skill does no harm: one file, no app, nothing about its own method, in both arms. 03 fails in both (the with-skill sheet is within 400 words but adds a recap section; the baseline is 445 words with a name line, a recap and practice questions) and 06 fails in both.
+
+The graders' own probes, unscored. Handout: printed to A4 from a plain stylesheet, both sheets take two pages at 12, 11 and 10 points, so "one page" is met by neither; one line of the with-skill sheet runs two formulas together when rendered. Lever: at phone width neither page scrolls sideways, but in both the sliders sit a full screen below the picture; the with-skill page shows a rounded equation whose two sides no longer agree ("20 kg × 0.5 m = 2.9 kg × 3.5 m").
+
+Limits. One run per arm and one batch. On the lever the graders say that 01, 02, 05, 06 and 07 ask for things the person did not ask for (they are the skill's method, so this case measures whether the method is applied, not whether a child learns more), that 03 is ambiguous on exact balance, that 02 rests on the trace because the with-skill run removed its test file as the skill asks. On the handout: 03 bundles a word cap with extra sections and counts table marks as words, 04 and 05 pass any single file. Nothing scores a rounded equation that does not balance, or a sheet that does not print on one page.
