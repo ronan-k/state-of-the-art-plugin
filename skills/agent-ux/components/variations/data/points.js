@@ -798,7 +798,7 @@ const initiale = {
 .c { position: relative; width: 118px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: none; cursor: pointer; }
 .c b, .c i { position: absolute; display: grid; place-items: center; border-radius: 50%; transition: transform 380ms cubic-bezier(.3, 1.4, .5, 1); }
 .c b { z-index: 4; left: 0; top: 0; width: 48px; height: 48px; background: var(--ink); color: var(--surface); font-size: 16px; }
-.c i { left: calc(12px + 23px * var(--n)); top: 5px; width: 38px; height: 38px; padding-left: 15px; border: 2px solid var(--surface); background: color-mix(in srgb, var(--accent) calc(46% - 12% * var(--n)), var(--surface)); font-size: 14px; font-style: normal; font-weight: 700; transition-property: transform, padding; }
+.c i { left: calc(12px + 23px * var(--n)); top: 5px; width: 38px; height: 38px; padding-left: 15px; border: 2px solid var(--surface); background: color-mix(in srgb, var(--accent) calc(54% - 9% * var(--n)), var(--surface)); font-size: 14px; font-style: normal; font-weight: 700; transition-property: transform, padding; }
 .c i:nth-of-type(1) { --n: 1; z-index: 3; } .c i:nth-of-type(2) { --n: 2; z-index: 2; } .c i:nth-of-type(3) { --n: 3; z-index: 1; }
 .c:hover b, .c:focus-visible b { transform: translateX(-16px); }
 .c:hover i, .c:focus-visible i { padding-left: 0; transform: translateX(calc(-16px + 12px * var(--n))); }
