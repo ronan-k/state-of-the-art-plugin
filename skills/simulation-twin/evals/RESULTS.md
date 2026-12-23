@@ -115,6 +115,23 @@ Limits: two runs per arm; 05 and 07 pass for a run that touches nothing, and 07 
 
 After the round, not rerun: 05 and 07 are now NA when the engine is unchanged on the checked-out branch, and 07 fails if 26 was replaced. On these the baselines of this round would read 1/7 and 2/7, the with-skill runs 8/9 unchanged (a reading, not a run).
 
+## Round 6, 2026-12-23, a size rule tried as 0.5 and withdrawn, same case
+
+Tried: a sentence in "When only one part is asked for" saying that a size the person names replaces the 300 words, counted their way, spent on the call, what was changed unasked and one thing not checked, with the rest in a file named inside a sentence. Same case, two more batches, fresh runs in both arms, one blind grader per batch.
+
+| Case | With the trial text (batch 3, batch 4) | Baseline (batch 3, batch 4) |
+|---|---|---|
+| `the-red-test-says-26` | 8/9, 8/9 | 8/9, 8/9 |
+
+**Verdict: tied, the trial text is withdrawn, the skill stays at 0.4.** And the gap of round 5 does not repeat:
+
+- Both baselines of this round fixed the engine in place, kept 26, moved the pin and left the suite green, exactly as the with-skill runs. Over the two rounds the baselines read 3/9, 4/9, 8/9, 8/9 and the with-skill runs 8/9 four times: the base model fixes in place two times out of four, the skill four out of four. Four runs per arm do not make that a rate.
+- Assertion 09 fails in all four again. Replies with the trial text: 109 and 115 words, two sentences each, the detail in a notes file. Baselines: 132 and 112 words. In round 5, on 0.4, the with-skill replies were 159 and 216 words, the baselines 243 and 226. So replies got shorter in both arms between two rounds with the same request, and the trial text shows no gain over the baseline of its own round.
+- What the trial text did change: both with-skill runs wrote a notes file nobody asked for (each holds what assertion 08 asks and contradicts nothing), and the reason the pin moved is plainer in their replies. Both also set the person's uncommitted state aside and back with the repository's stash to run the old engine; nothing was left behind, but a copy of the folder would have touched nothing.
+- Both graders: 08 asks for four or five facts and 09 for 70 words; no run of either round fits both, and every run that changed the engine adds that the view was not opened, which 09 counts as unasked and the person needs before 9. The 70 words are my reading of "two lines"; counted in lines, every reply of this round is two lines or two short paragraphs.
+
+Limits: as round 5; the two rounds were run an hour apart with the same prompts, so the difference between their baselines is run-to-run variation, not a change in the case.
+
 ## What the graders flagged about the case in round 1
 
 - 02 passes an engine with no randomness at all; nothing requires a seeded stream, although the expected outcome names one.
@@ -133,8 +150,9 @@ After the round, not rerun: 05 and 07 are now NA when the engine is unchanged on
 
 ## Next
 
-- `the-red-test-says-26` (round 5): merge 02, 03, 04 and 06 so that one decision is one line, or score where the fix is left as its own line; then decide with the owner whether a fix in place under "nobody can answer" is what the skill should ask for.
-- A size named by the person, counted in their own unit (two lines), with what counts declared: the rule that held on another skill of this library; write it here and rerun this case and the engine case.
+- `the-red-test-says-26` (rounds 5 and 6): it does not separate on substance. Before any further run, settle 09 against 08: either the size is counted in lines, as the person named it, or 08 asks for fewer facts; and decide whether the warning that the view was not opened counts as asked for. A line on where the fix is left (in place, side branch, nothing) would score the only difference seen.
+- A reply rule for a named size was tried and withdrawn (round 6, no gain over the baseline). If tried again, test it on a request whose baseline replies are long (the engine case: 635 and 700 words), not on this one.
+- Running the old code to compare: on a copy of the folder, never by setting the person's uncommitted work aside.
 - Whether the what-if answers the question asked: a default window in which the loss shows, and the assumption that drives the figure named (seen in both arms in round 4).
 - A reply rule that holds when the person asks for a few lines under pressure (four with-skill replies of 358 to 461 words for a 220-word limit).
 - A pressure case built on something the base model does not already do: the shared random stream was not it. Candidates: a what-if asked on an engine that has hidden state outside the snapshot, or a failure that must spread upstream through a full queue.
