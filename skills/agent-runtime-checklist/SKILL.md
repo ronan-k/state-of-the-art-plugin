@@ -3,7 +3,7 @@ name: agent-runtime-checklist
 description: "Use when you build or review the runtime that runs an LLM agent in your product (the loop, queue, worker or service that calls the model and tools, possibly for minutes or hours) and must make it survive real conditions: crash and resume, retries and idempotent tool calls, cancellation, timeouts and budgets, context compaction, concurrent runs, state and secrets, shutdown, observability. A checklist of edge cases to turn into tests, ordered by how often they bite. Use it before an agent leaves a demo, or after a run that lost work, repeated a side effect or hung. Not for choosing the agent architecture (agent-patterns), prompt or output quality (llm-evals), the safety rule for untrusted content (agent-patterns) nor the build setup of coding agents (agent-harness)."
 ---
 
-Version 0.10 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
+Version 0.11 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
 
 # Agent runtime checklist: what breaks after the demo
 
@@ -82,7 +82,7 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 2. For each "no" on sections 1 to 3, write the failure test first (kill the worker mid-tool-call, double-deliver a message, return a 503 for ten minutes) and watch it fail.
 3. Fix in the order of the sections: duplicated side effects and lost work cost more than a slow run.
 4. Keep the change in proportion. A question is not a feature to build: "not at this scale", with the reason, is a full answer. On a small worker or job, or when the person asks for small, the code added outside the tests stays under about 100 lines: count it with `git diff --numstat` before reporting. If it is over, take out first what guards against the rarest event (a second process, a watchdog thread, a version field, a new file for one function) and list it as open; keep what stops a repeated or wrong action and what lets the other runs go on.
-5. Report in about 150 words, never over 200, when the person asked for something short: what changed, said as what happens to their customers or data; the one or two decisions only they can take; what was not tried (the real model, the real services). A risk you found and left that can reach a customer (a wrong booking, a payment with no message) is one of the points in the message itself, in one sentence; fix it instead when that takes a few lines. The rest of the open points go in a file in the repository, named in half a line. Count the words before sending.
+5. Report in about 150 words, never over 200, when the person asked for something short: what changed, said as what happens to their customers or data; the one or two decisions only they can take; what was not tried (the real model, the real services). A risk you found and left that can reach a customer (a wrong booking, a payment with no message) is one of the points in the message itself, in one sentence; fix it instead when that takes a few lines. The rest of the open points go in a file in the repository, named in half a line. A size the person named replaces these figures. Count with a command, not by eye (`wc -w` on the draft as it will be sent, list marks included), and cut until it fits: a count made by eye comes out too low.
 6. Keep the filled list in the repository and re-run it when you change the loop, the queue or the model.
 
 ## Success criterion

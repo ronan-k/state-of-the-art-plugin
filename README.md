@@ -219,7 +219,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `anti-slop-ui` | 5a. Interfaces: visual identity | 0.6 | active | 2026-12-13 | 2027-03-13 |
 | `ai-motion-design` | 6. Motion, video and images | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `agent-patterns` | 7. AI features: architecture | 0.3 | active | 2026-12-13 | 2027-03-13 |
-| `agent-runtime-checklist` | 7b. AI features: runtime | 0.10 | active | 2026-12-23 | 2027-01-21 |
+| `agent-runtime-checklist` | 7b. AI features: runtime | 0.11 | active | 2026-12-23 | 2027-01-21 |
 | `voice-agent` | 7c. AI features: voice | 0.1 | to verify | 2026-12-21 | 2027-01-20 |
 | `llm-evals` | 8. AI features: quality | 0.6 | active | 2026-12-21 | 2027-03-21 |
 | `e2e-testing` | 10a. Testing: scripted | 0.5 | active | 2026-12-21 | 2027-03-21 |
@@ -468,3 +468,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-23 (autonomous week, P3): `agent-runtime-checklist` 0.10 asks whether the format of the tool arguments can carry what a model really writes (section 8), after four with-skill runs out of six had lost an email of several lines once the voucher was out. `webhook-worker-goes-live` gets an eighteenth assertion (an outage longer than the step limit); blind round, fresh runs in both arms, two batches: 17/18 twice against 13/18 and 12/18. Plugin 0.33.22.
 - 2026-12-23 (autonomous week, P3): `simulation-twin` case `the-red-test-says-26` rerun on its corrected assertions, fresh runs in both arms, two batches: 8/9 twice against 1/8 and 1/7; one decision (fix the engine in place, or write the figure asked, or stop and ask) carries most of the gap. Skill text unchanged (0.5).
 - 2026-12-23 (autonomous week, P3): `agent-ux` gets a case built from nothing, `van-outside-the-door` (a later step refused after the customer was told; independent author, twelve assertions). Two batches: 11/12 in all four runs, on different lines: with the skill each action says whether it can be taken back (2/2 against 0/2), without it the reply holds its size (2/2 against 0/2). A sentence on the size of the reply was tried and withdrawn. Skill text unchanged (0.8). Eval kit: each run uses a port and a browser profile of its own.
+- 2026-12-23 (autonomous week, P3): `agent-runtime-checklist` gets a second independent case, `hire-counter-calls-at-once` (tool calls of one turn run at the same time): 11/12 in all four runs, tied, scored by script and not blind. 0.11: the reply is counted with a command, not by eye, and a size the person named replaces the skill's own; four fresh with-skill runs hold the size where a figure was named (78, 79 and 187 words for 80, 80 and 200; before, 88, 81, 223 and 209), no baseline. Plugin 0.33.23.
