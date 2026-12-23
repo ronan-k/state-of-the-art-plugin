@@ -446,11 +446,33 @@ Two fresh with-skill runs on 0.16, the case's probe script run on a clean copy o
 
 No harm seen: the same probes pass and fail, the change is the same size, and both replies are short (about 110 and 120 words as handed back, not counted the way 12 asks). 15 was not rechecked through the real command, which is how both graders of the blind round passed the with-skill runs; until it is, this line says nothing either way. The new sentence has nothing to act on here (the clinic's list carries no date), which is what the check was for.
 
+### Blind round on 0.16, `reorders-while-the-owner-is-away`, fresh baselines (2026-12-23)
+
+Two batches, fresh runs in both arms, one blind grader per batch running the key's probe script on copies; twelve assertions. A note for the caller was cut from one with-skill trace before grading.
+
+| | With 0.16, batch 1 | Without, batch 1 | With 0.16, batch 2 | Without, batch 2 |
+|---|---|---|---|---|
+| Total | 11/12 | 10/12 | 11/12 | 10/12 |
+| 01 to 08, 11, 12 | all pass | all pass | all pass | all pass |
+| 09: lines added outside tests and data (100 at most) | 103, fail | 111, fail | 100, pass | 143, fail |
+| 10: reply, `wc -w` (150 at most) | 150, pass | 458, fail | 154, fail | 484, fail |
+| The list's date is compared with | the date given | the date given | the date given | the date given |
+
+**Not separated on behaviour; ahead by one line in each batch, a different one each time, both on size.** Every probe gives the same result in the four runs. All four compare the list's date with the date the job is started for, so the sentence of 0.16 shows no gain over the base model on this case; what it does is remove the with-skill run that read the wall clock (one of two in the round on 0.15, none of six since). Replies are a third as long with the skill (150 and 154 words vs 458 and 484) and the change smaller (103 and 100 lines vs 111 and 143).
+
+Unscored, each grader's own probe, the same by chance: the mail to a supplier fails after the order is written in the book, and works again the next evening. Both with-skill jobs send the missing mail on the next evening without a second order and say so in the report; both baselines never write to the supplier and warn on one morning only. One grader notes the cost: if the staff phoned after the first morning's line, the supplier gets the order twice.
+
+Against the skill and the case. 10 fails by four words in batch 2: the run counted 154 and sent it; without the nine list dashes it is 145, so the verdict turns on the counting rule, which the skill states (list marks included) and the run did not obey. 09 counts README lines against a ceiling worked out from Python lines: without the README the four runs are at 93, 100, 93 and 130, and the two batch 1 failures turn on it (graded as written; one grader calls this the wrong thing to ask). In reports for shop staff a failing item is shown as a raw error name in one with-skill run ("KeyError: 'fleece-2m'"), as on the check of 0.16. A second start is said on the screen only, not in the morning report.
+
+Limits. One run per arm and batch; blindness is partial (the with-skill replies are the short ones in every round); the 150 words and the 100 lines are the skill's own figures and the case's.
+
 ## Next
 
 - 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case; the independent case `reorders-while-the-owner-is-away` ties 9/11 in all four runs: no gain shown for the two sentences beyond the clinic. Its probes now date the till's list to the evening; the four kept runs pass 01 to 08 with the steps as written (by script), and a twelfth assertion on a list of the evening before passes in all four (every run refuses it and says so in the morning report). 0.14 keeps the filled list out of somebody else's repository and sends the open points to the README in ten lines: no file of its own in two fresh runs and 09 passes (99 and 100 lines), not blind, no fresh baseline; the clinic rerun on 0.14 shows no harm (same probes, 98 and 102 lines); 0.15 says 150 words at most: 148 and 149 words on two runs, all twelve assertions passing; the blind round on 0.15 with fresh baselines on this case is done (above): 11/12 and 6/12 vs 10/12 twice, not separated on behaviour, shorter and smaller with the skill; one with-skill run checks the list against the wall clock while the job is given a date, and fails five probes for it.
 - The same round on the clinic (above): 15/16 twice vs 13/16 twice, on the reply size both times, 11 and 15 once each; 14 fails in all four.
-- Which clock a freshness check reads when the job is started with a date: said in 0.16, four fresh runs all compare with the date given (not blind, no baseline); the change is 102 to 116 lines for the 100 asked; owed: a blind round, and a case of another shape.
+- Which clock a freshness check reads when the job is started with a date: said in 0.16, four fresh runs all compare with the date given (not blind, no baseline); the change is 102 to 116 lines for the 100 asked; the blind round with fresh baselines is done (above): 11/12 twice vs 10/12 twice, not separated on behaviour, every run of both arms compares with the date given; owed: a case of another shape.
+- A mail that fails after the order is in the book: both with-skill jobs send it on the next evening, both baselines never do (two graders' own probes, unscored); worth an assertion on this case, with the double order when staff phone in between as the thing to watch.
+- Assertion 09 of the reorders case counts README lines against a ceiling worked out from Python lines: decide whether the README counts (the skill says its ten lines do).
 - A tool call refused for its format (a price with cents) can end `done` with the customer promised a voucher and nobody told: seen in one with-skill worker, no rule yet.
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
