@@ -3,7 +3,7 @@ name: agent-runtime-checklist
 description: "Use when you build or review the runtime that runs an LLM agent in your product (the loop, queue, worker or service that calls the model and tools, possibly for minutes or hours) and must make it survive real conditions: crash and resume, retries and idempotent tool calls, cancellation, timeouts and budgets, context compaction, concurrent runs, state and secrets, shutdown, observability. A checklist of edge cases to turn into tests, ordered by how often they bite. Use it before an agent leaves a demo, or after a run that lost work, repeated a side effect or hung. Not for choosing the agent architecture (agent-patterns), prompt or output quality (llm-evals), the safety rule for untrusted content (agent-patterns) nor the build setup of coding agents (agent-harness)."
 ---
 
-Version 0.12 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
+Version 0.13 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
 
 # Agent runtime checklist: what breaks after the demo
 
@@ -15,14 +15,14 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 - Is a resumed run distinguishable from a new one in logs, and is the number of resumes capped?
 - Are clock readings, random values and the model's replies saved, so that a resume replays them instead of recomputing them and taking another path after half the work is done?
 - Is the size of the saved run bounded separately from the model's context? Compaction shrinks the prompt, not the stored history, and stores have hard limits: keep large results by reference.
-- Does an unreadable or half-written state fail loudly (checksum or version field) rather than load as if valid, and for that run alone? At start, one bad run is set aside and reported, and every other open run still resumes. If all runs share one record (a list of what is already done), an unreadable one is never read as empty, which repeats everything, nor allowed to end the job in silence: the job says so where a person looks.
+- Does an unreadable or half-written state fail loudly (checksum or version field) rather than load as if valid, and for that run alone? At start, one bad run is set aside and reported, and every other open run still resumes. If all runs share one record (a list of what is already done), an unreadable one is never read as empty, which repeats everything, nor allowed to end the job in silence: the job says so where a person looks. The same holds for a list the job is handed by somebody else (an export, a queue file): one that cannot be read gives a dated "did not run" line in the place people read, not a stack trace above yesterday's report.
 
 ## 2. Idempotency and retries
 - Does every tool with a side effect (send, pay, create, delete, deploy) take an idempotency key that is unique to that tool call (a key made from run and step alone is shared by two calls in one step), saved before the call, and sent again with identical arguments on every attempt?
 - Does the same incoming event (a webhook, a queue message, a double click), delivered twice, start only one run? Two runs have different keys, so the keys above do not protect against it.
 - When a run resumes after the provider has forgotten the key (24 hours for some), does it look up the outcome instead of sending again?
 - Are retries limited to errors that can succeed later (timeouts, most 429, 5xx), with backoff and jitter, obeying the wait or do-not-retry signal the provider sends, treating an exhausted quota as final, and never applied to a model's "invalid arguments" error without changing the input?
-- After a crash between "tool executed" and "result saved", does the runtime check the outside world before repeating?
+- After a crash between "tool executed" and "result saved", does the runtime check the outside world before repeating? And when the world shows an item already done while the run's own record has no trace of having started it, somebody else did it (a person, by hand): leave it, send nothing for it, and report it as found done, not as the job's own work.
 - When an attempt that timed out finishes late, is its result ignored and its side effect not doubled by the retry already running?
 - Are tool results saved exactly as the model saw them, and the model's own outputs (opaque reasoning or compaction blocks included) resent unchanged, so a resume does not feed it a different history?
 

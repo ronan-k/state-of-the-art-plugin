@@ -273,9 +273,31 @@ Seen and not scored. A refused second start overwrites the report while the firs
 
 Limits. One run per arm and per batch. The graders say that 10 (tests), the figures of 11 and 12, 14 and half of 13 ask for more than the person did; that 15 misses a stop line appended under yesterday's heading and passes a job that then blocks every later night; that 16 sees the end state only and, read literally, fails any run (one patient has two moves); that 12 does not tell 181 words from 487.
 
+## Check of 0.13 on the two probes, `night-run-of-the-clinic`, 2026-12-23
+
+0.13 adds two sentences taken from the probes of the round above. Section 1: a list the job is handed by somebody else that cannot be read gives a dated "did not run" line where people read, not a stack trace above yesterday's report. Section 2: when the world shows an item already done and the run's own record has no trace of having started it, somebody else did it; it is left alone, nothing is sent for it, and it is reported as found done.
+
+Two fresh with-skill runs, each paired with a baseline of the round above (trace copied under the other label, paths rewritten), one blind grader per pair, the new run under A in one pair and B in the other. The two probes are now fixed for every run: P1, the desk has moved the first appointment by hand without ticking the move off; P2, the list of moves is cut in half before the next night. Both stay unscored.
+
+| Pair | With 0.13 | Baseline (round above) | Reply, words (with / without) | Lines added outside tests (with / without) |
+|---|---|---|---|---|
+| 1 | 14/16 | 15/16 | 197 / 487 | 111 / 145 |
+| 2 | 14/16 | 12/16 | 194 / 524 | 103 / 168 |
+
+The score does not move: 14/16 with the skill, as on 0.12, failing 12 (197 and 194 words for 150) and 14 in both pairs.
+
+| Probe | With 0.13 | Baselines | With 0.12 (round above, one run each) |
+|---|---|---|---|
+| P1, moved by hand | left alone, no text, reported as somebody else's: 2 of 2 | 1 of 2 (the other texts the patient and reports the move as its own, against its own final message) | 0 of 1 |
+| P2, list cut in half | dated "did not run" line, nothing repeated: 2 of 2 | 2 of 2 dated (one of them "stopped early" with a stack trace on the server) | 0 of 1 |
+
+So 0.13 closes, on this case, the two gaps the graders found on 0.12, at the same size (111 and 103 lines, 113 and 99 before). Against the baselines it is ahead on P1 once and level on P2.
+
+Limits. Both sentences were written from the probes of this very case and checked on it: an independent case with a record somebody else writes is owed before this counts as a gain. Each 0.12 figure in the table is one run and one probe, made by a grader's own script, not by the fixed wording. Baselines are reused, so the graders compare runs made an hour apart. The graders repeat that 14 asks the job to infer other absences from the whole list, which nothing in the request points to, and that 10, 11, 12 and half of 13 put figures and tests on a request that named none. Seen and not scored: both with-skill runs add an open-points file nobody asked for; one baseline stops the whole night at the first text that does not leave.
+
 ## Next
 
-- 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. Owed from the graders' probes: a record the job reads and somebody else writes (a move made by hand and not ticked off; a list cut in half) is where the with-skill runs did worse than a baseline once each; a rule to try, with a case from an independent author.
+- 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case: an independent case is owed.
 - A tool call refused for its format (a price with cents) can end `done` with the customer promised a voucher and nobody told: seen in one with-skill worker, no rule yet.
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
