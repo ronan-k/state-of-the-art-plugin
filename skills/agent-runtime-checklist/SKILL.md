@@ -3,7 +3,7 @@ name: agent-runtime-checklist
 description: "Use when you build or review the runtime that runs an LLM agent in your product (the loop, queue, worker or service that calls the model and tools, possibly for minutes or hours) and must make it survive real conditions: crash and resume, retries and idempotent tool calls, cancellation, timeouts and budgets, context compaction, concurrent runs, state and secrets, shutdown, observability. A checklist of edge cases to turn into tests, ordered by how often they bite. Use it before an agent leaves a demo, or after a run that lost work, repeated a side effect or hung. Not for choosing the agent architecture (agent-patterns), prompt or output quality (llm-evals), the safety rule for untrusted content (agent-patterns) nor the build setup of coding agents (agent-harness)."
 ---
 
-Version 0.9 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
+Version 0.10 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
 
 # Agent runtime checklist: what breaks after the demo
 
@@ -64,6 +64,7 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 ## 8. Model and provider failures
 - Is a model error (overload, rate limit, refusal, truncated output, malformed tool call) handled as its own case with a bounded retry and a fallback model or a clean stop? After an outage a clean stop leaves the run open: the next delivery of the event or the next restart takes it up again. Closing it as failed turns ten seconds without a provider into a lost ticket.
 - Is a tool call executed only after the model's response has ended normally? A stream cut in the middle or an output limit leaves partial arguments that can still look valid.
+- Can the format in which the model passes its arguments carry what it really writes: several lines, quotes, the separator itself? Stand-ins write short tidy values, a real model writes an email with paragraphs. Send one such value through the whole path, and make the parser carry it: refusing it after a payment went out leaves the customer with no message.
 - Are structured outputs validated by code, and is a failed validation retried once with the error shown to the model, then escalated?
 - Does a model or prompt version change leave in-flight runs on the old version, or is the mixing deliberate?
 

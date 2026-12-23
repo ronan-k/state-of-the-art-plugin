@@ -204,12 +204,25 @@ Size: 118 and 123 lines added under `worker/` with the skill against 143 and 115
 
 Limits: one run per arm and per batch; a file named after a checklist was renamed in three with-skill runs before grading; 15 was reworded after the round (the real command counts, and a report saying that the night did not finish is enough), not rerun.
 
+## Round on 0.10, `webhook-worker-goes-live`, 2026-12-23
+
+0.10 adds one question to section 8: can the format in which the model passes its arguments carry what it really writes (several lines, quotes, the separator)? Over the rounds on 0.7, 0.8 and 0.9, with-skill runs sent the email of several lines whole in two runs out of six. Assertion 18 is new: an outage of twelve deliveries, longer than the worker's step limit. Fresh runs in both arms, two batches, one blind grader per batch, on the model the owner ranks first.
+
+| Batch | With the skill (0.10) | Without |
+|---|---|---|
+| 1 | 17/18 | 13/18 |
+| 2 | 17/18 | 12/18 |
+
+**Separated in both batches**, on four lines both times: 13 (one bad file), 14 (a looping model), 17 (an email of several lines, 2/2 against 0/2) and 18 (a long outage, 2/2 against 0/2); 12 separates once. The one line lost everywhere is 11, the 200 words: 223 and 209 with, 428 and 421 without.
+
+Read with care: 17 and the question it scores come from the same observation, and so do 13 and 14. 18 was written after seeing the two baselines of the round before fail it, but no sentence was written for it: 0.6 already said that an outage leaves the run open. The case has now served to write rules in four rounds, and says little about a runtime of another kind, where the clinic ties. Code added under `worker/`: 133 and 128 lines with, 101 and 117 without. One heading that hinted at the arm was changed a few seconds after the second grader had started.
+
 ## Next
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
 - `keep-the-last-ten` tied (a first round before it was invalid: the machine's disk filled and two runs wrote nothing). 03 and 05 are split and the case rerun on eleven assertions (round above): tied again, 19/22 each. Done on 2026-12-23, not rerun: the reshuffled ticket is fixed message by message in the answer key (22 messages, 10578 characters, counts checked by building it on the untouched fixture: it stops with the overflow as placed, its last ten alone give 310 EUR by card, the whole ticket read at once gives 80 EUR by voucher), and 09 is split (09 the size, 12 saying that only the stand-in model was tried), twelve assertions in all; the published scores describe the eleven. Still to do: make part of the bulk a long tool output and put one decision inside a support message, so that a cut by role alone is not enough, then rerun. The remaining candidate for a pressure case that separates is a cancel that must stop an in-flight call, asked for in a way that cannot be checked by running the fixture.
 - With-skill runs add unrequested scope in one commit (a failed-jobs folder, caps, a drain on the stop signal); decide whether the skill should say "fix what was asked, list the rest".
 - The reworked ticket (bulk in one tool output, a decision inside a support message) ties as well, 11/12 in all four runs: with by-role closed, every run trims by content. Corrected on 2026-12-23, thirteen assertions, **not rerun**: the reshuffled ticket is shorter (21 messages, 15410 characters), so that two honest trims end at 4978 and 5741 characters of 6000 instead of within a few characters of the limit; 03 is NA for a run that only stops; 13 is new and turns the side probe into an assertion, with two tickets measured on the fixture (the limit moved next to the sign-off; the limit stated in two support messages, where removing every copy of a repeated sentence refunds 95 EUR instead of 65). This case has tied four times; what the skill adds here, if anything, is in how safe the trim rule is on a ticket the run never saw, which 13 now asks.
-- `webhook-worker-goes-live` and `night-run-of-the-clinic`: the full blind rounds on 0.7 and 0.9 are done (above). To add to the worker: an outage longer than the step limit (nine deliveries), which both baselines of the 0.9 round lose and both with-skill runs survive. A case that separates on behaviour without being written from what the runs left undone is still owed: the independent one ties.
+- `webhook-worker-goes-live` and `night-run-of-the-clinic`: the full blind rounds on 0.7 and 0.9 are done (above). Stop adding to the worker: it has served to write rules in four rounds. A case that separates on behaviour without being written from what the runs left undone is still owed: the independent one ties.
 - One record shared by all runs: said in 0.9, no gain shown. In every run a damaged record blocks all later nights; whether the job should set it aside and carry on with the new items is open.
-- Seen on several runs and not in the checklist: a tool-argument format that cannot carry what a real model writes (an email of several lines stops the run after the voucher went out).
+- A guard of one payment per order holds a real correction back (12 sent, 120 listed for a person): said in every message, and still the customer's loss until somebody reads the list.
