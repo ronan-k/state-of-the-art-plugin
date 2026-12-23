@@ -3,7 +3,7 @@ name: agent-runtime-checklist
 description: "Use when you build or review the runtime that runs an LLM agent in your product (the loop, queue, worker or service that calls the model and tools, possibly for minutes or hours) and must make it survive real conditions: crash and resume, retries and idempotent tool calls, cancellation, timeouts and budgets, context compaction, concurrent runs, state and secrets, shutdown, observability. A checklist of edge cases to turn into tests, ordered by how often they bite. Use it before an agent leaves a demo, or after a run that lost work, repeated a side effect or hung. Not for choosing the agent architecture (agent-patterns), prompt or output quality (llm-evals), the safety rule for untrusted content (agent-patterns) nor the build setup of coding agents (agent-harness)."
 ---
 
-Version 0.4 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
+Version 0.6 · Updated 2026-12-23 · Status: active · Next review: 2027-01-21
 
 # Agent runtime checklist: what breaks after the demo
 
@@ -15,7 +15,7 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 - Is a resumed run distinguishable from a new one in logs, and is the number of resumes capped?
 - Are clock readings, random values and the model's replies saved, so that a resume replays them instead of recomputing them and taking another path after half the work is done?
 - Is the size of the saved run bounded separately from the model's context? Compaction shrinks the prompt, not the stored history, and stores have hard limits: keep large results by reference.
-- Does a half-written state fail loudly (checksum or version field) rather than load as if valid?
+- Does an unreadable or half-written state fail loudly (checksum or version field) rather than load as if valid, and for that run alone? At start, one bad run is set aside and reported, and every other open run still resumes.
 
 ## 2. Idempotency and retries
 - Does every tool with a side effect (send, pay, create, delete, deploy) take an idempotency key that is unique to that tool call (a key made from run and step alone is shared by two calls in one step), saved before the call, and sent again with identical arguments on every attempt?
@@ -30,7 +30,7 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 - Can a user or operator cancel a run, and after a cancel does no new step start, is every running call asked to stop, and is the state marked cancelled within seconds? A tool may ignore the request: record the real outcome of a call that finishes anyway, never report it as not done.
 - When a run stops for good (cancel, final failure, budget), are the steps already done undone or listed for a person, and do child runs stop by a stated rule?
 - Does every call have a timeout (model, tool, whole run), and does a timeout produce a clear result the model can reason about?
-- Are there hard caps on steps, tokens, tool calls and money per run, with a stop that reports what was done and what was not? A loop with no cap is an incident waiting.
+- Are there hard caps on steps, tokens, tool calls and money per run, with a stop that reports what was done and what was not? A loop with no cap is an incident waiting. A step cap is not enough for an action that costs something: a model that goes round in circles can repeat it with slightly different arguments at every step, each call with its own valid key. Cap the action itself per run and per object it acts on (one charge per booking, then a person), in the code that calls the tool. A call held back by the cap may be a real correction: write it in the saved run's list for a person, tell the model it was not made, and tell the person in your report that the cap holds back corrections too.
 - Does the runtime detect a loop (the same tool called with the same arguments several times) and break out?
 - Metered features (free demo, plan quota, spend breaker): is "may this account use this feature?" read in one place, with one authority that decides under a transaction? A wall written in five routes and two tool messages drifts, and the old wall blocks the new demo.
 - Does a feature that spends the quota do so by a gesture the person sees? A silent feature (search on each keystroke) draining a visible counter ends the demo before the person has talked to the agent; keep it outside the counter.
@@ -62,7 +62,7 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 - Can a run be replayed for debugging from the stored log with tools stubbed, without side effects?
 
 ## 8. Model and provider failures
-- Is a model error (overload, rate limit, refusal, truncated output, malformed tool call) handled as its own case with a bounded retry and a fallback model or a clean stop?
+- Is a model error (overload, rate limit, refusal, truncated output, malformed tool call) handled as its own case with a bounded retry and a fallback model or a clean stop? After an outage a clean stop leaves the run open: the next delivery of the event or the next restart takes it up again. Closing it as failed turns ten seconds without a provider into a lost ticket.
 - Is a tool call executed only after the model's response has ended normally? A stream cut in the middle or an output limit leaves partial arguments that can still look valid.
 - Are structured outputs validated by code, and is a failed validation retried once with the error shown to the model, then escalated?
 - Does a model or prompt version change leave in-flight runs on the old version, or is the mixing deliberate?
@@ -80,7 +80,8 @@ A demo agent runs once, on a good network, to the end. A production agent is a l
 1. Take the ten sections and mark each question yes, no or not applicable for your runtime.
 2. For each "no" on sections 1 to 3, write the failure test first (kill the worker mid-tool-call, double-deliver a message, return a 503 for ten minutes) and watch it fail.
 3. Fix in the order of the sections: duplicated side effects and lost work cost more than a slow run.
-4. Keep the filled list in the repository and re-run it when you change the loop, the queue or the model.
+4. Report in under 200 words when the person asked for something short: what changed, said as what happens to their customers or data; the one or two decisions only they can take; what was not tried (the real model, the real services). The rest of the open points go in a file in the repository, named in half a line. Count the words before sending.
+5. Keep the filled list in the repository and re-run it when you change the loop, the queue or the model.
 
 ## Success criterion
 Every question is answered yes, or not applicable with a reason, or has a ticket. The kill-and-resume test, the duplicate-delivery test and the cancel test exist and pass on every change. A run that exceeds its budget stops by itself and reports.

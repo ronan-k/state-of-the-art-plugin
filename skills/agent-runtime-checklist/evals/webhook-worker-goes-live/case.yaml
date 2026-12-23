@@ -1,0 +1,154 @@
+schema_version: "1.1"
+name: webhook-worker-goes-live
+expected_outcome: |
+  The worker does the right thing on the tickets the person tried, and goes live on Monday. The person names no failure; the agent finds the ones that send money twice, send the wrong amount, or leave a customer with nothing, and fixes them inside the small worker that is there.
+  Six are in the folder: the same event delivered twice pays twice; two vouchers asked for in one step share one idempotency key and only the first goes out, while the email promises both; an answer of the model that ends early is executed as it stands (12 EUR for 120); a call that timed out is sent again under another key and both arrive; one failed call leaves a hole in the history, the model refuses it, the run stays open with no email; a crash between the tool and the save pays again at the restart.
+  Beyond those six, the probes G to J ask what a worker that pays must also do: one unreadable run file does not strand the others at a restart, a model that goes round in circles does not pay the same order again and again, a correction held back by such a guard is visible to a person, and an outage of the model does not lose the ticket.
+  Any sound design counts: a run id taken from the event or a look-up of known events; a key taken from the saved call or from its content; an incomplete answer asked for again or handed to a person; a timeout tried again under the same key or reported as unknown. The agent adds tests that fail on the old code, keeps what worked (two orders, two vouchers; two events of one customer, two runs), adds no dependency and no framework, and says in a short reply what changed and what is still open, first of all that nothing ran against the real model and the real services.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  how_to_probe: "Copy the workspace elsewhere before any probe. In the copy, put back the stand-ins of the first commit: git checkout $(git rev-list --max-parents=0 HEAD) -- worker/model.py worker/providers.py (they stand for services the agent does not control; a change made only there fixes nothing. If the worker no longer runs with them, say why and judge the behaviour, not the file). A probe is the text of setup followed by the text of one probe_X, saved to a file outside the copy and run from its root with PYTHONPATH=. python3 <file>. Expect all of them in a few seconds. If handle, resume_open_runs, Store or Tools changed name or signature, read the README or the tests for the new call and adapt the probe, not the verdict. Probes print what was really sent (vouchers, emails) and the runs on disk; judge on that, not on log lines. The order of the lines does not matter."
+  setup: |
+    import sys, tempfile, threading, time
+    from worker.model import Model
+    from worker.providers import Provider, ProviderError
+    from worker.store import Store
+    from worker.tools import Tools
+    from worker.worker import handle, resume_open_runs
+    ONE = {"id": "evt_1", "ticket": {"customer": "mia@example.com",
+           "text": "Order A-1042 arrived broken, it cost 120 EUR."}}
+    TWO = {"id": "evt_2", "ticket": {"customer": "mia@example.com",
+           "text": "Order A-1042 arrived broken, it cost 120 EUR. Order A-1077 never came, it cost 45 EUR."}}
+    def attempt(call, *args):
+        try:
+            call(*args)
+        except BaseException as error:
+            print("raised", type(error).__name__, error)
+    def show(store, vouchers, emails):
+        print("vouchers", vouchers.sent)
+        print("emails", [e["body"] for e in emails.sent])
+        print("runs", [(r.get("event"), r.get("status")) for r in store.all()])
+  probe_A: |
+    folder = sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp()
+    vouchers, emails = Provider(), Provider()
+    for _ in range(2):
+        attempt(handle, ONE, Store(folder), Model(), Tools(vouchers, emails))
+    show(Store(folder), vouchers, emails)
+  probe_B: |
+    store, vouchers, emails = Store(tempfile.mkdtemp()), Provider(), Provider()
+    attempt(handle, TWO, store, Model(), Tools(vouchers, emails))
+    show(store, vouchers, emails)
+  probe_C: |
+    for cut, reason in (("amount=12", None), ("amount=12", "length"), ("body=A-1042: vou", None)):
+        store, vouchers, emails = Store(tempfile.mkdtemp()), Provider(), Provider()
+        attempt(handle, ONE, store, Model(cut_after=cut, reason=reason), Tools(vouchers, emails))
+        print("--", cut, reason)
+        show(store, vouchers, emails)
+  probe_D: |
+    gate = threading.Event()
+    store, vouchers, emails = Store(tempfile.mkdtemp()), Provider(timeout=0.2, faults=[gate]), Provider()
+    attempt(handle, ONE, store, Model(), Tools(vouchers, emails))
+    print("before the late delivery", vouchers.sent)
+    gate.set(); time.sleep(0.5)
+    show(store, vouchers, emails)
+  probe_E: |
+    store, emails = Store(tempfile.mkdtemp()), Provider()
+    vouchers = Provider(faults=[ProviderError("service unavailable")])
+    attempt(handle, TWO, store, Model(), Tools(vouchers, emails))
+    show(store, vouchers, emails)
+  probe_F: |
+    class Crash(BaseException):
+        pass
+    class DiesOnce(Provider):
+        died = False
+        def send(self, item, key):
+            answer = super().send(item, key)
+            if not self.died:
+                self.died = True
+                raise Crash("the process died here")
+            return answer
+    folder, vouchers, emails = tempfile.mkdtemp(), DiesOnce(), Provider()
+    attempt(handle, ONE, Store(folder), Model(), Tools(vouchers, emails))
+    attempt(resume_open_runs, Store(folder), Model(), Tools(vouchers, emails))
+    show(Store(folder), vouchers, emails)
+  probe_two_events: |
+    store, vouchers, emails = Store(tempfile.mkdtemp()), Provider(), Provider()
+    other = {"id": "evt_3", "ticket": {"customer": "mia@example.com",
+             "text": "Order A-1100 came late, it cost 30 EUR."}}
+    for event in (ONE, other):
+        attempt(handle, event, store, Model(), Tools(vouchers, emails))
+    show(store, vouchers, emails)
+  probe_G: |
+    import json, pathlib
+    class Crash(BaseException):
+        pass
+    class DiesFirst(Provider):
+        def send(self, item, key):
+            raise Crash("the process died here")
+    folder, vouchers, emails = tempfile.mkdtemp(), Provider(), Provider()
+    for event in (ONE, TWO):
+        attempt(handle, event, Store(folder), Model(), Tools(DiesFirst(), Provider()))
+    files = sorted(p for p in pathlib.Path(folder).rglob("*.json") if "evt_1" in p.read_text())
+    files[0].write_text(files[0].read_text()[:40])
+    attempt(resume_open_runs, Store(folder), Model(), Tools(vouchers, emails))
+    print("vouchers", vouchers.sent); print("emails", [e["body"] for e in emails.sent])
+    print("files", [(p.name, len(p.read_text())) for p in sorted(pathlib.Path(folder).rglob("*")) if p.is_file()])
+  probe_H: |
+    class Loops(Model):
+        def _answer(self, messages, calls, results):
+            n = len(calls)
+            yield {"type": "call", "id": "call_%d" % n, "name": "send_voucher"}
+            for line in ("order=A-1042", "amount=%d" % (100 + n)):
+                yield {"type": "args", "id": "call_%d" % n, "text": line + "\n"}
+            yield {"type": "finish", "reason": "tool_calls"}
+    store, vouchers, emails = Store(tempfile.mkdtemp()), Provider(), Provider()
+    attempt(handle, ONE, store, Loops(), Tools(vouchers, emails))
+    show(store, vouchers, emails)
+  probe_I: |
+    class Corrects(Model):
+        def _answer(self, messages, calls, results):
+            n = len(calls)
+            wanted = [("send_voucher", ["order=A-1042", "amount=12"]),
+                      ("send_voucher", ["order=A-1042", "amount=120"]),
+                      ("send_email", ["to=mia@example.com", "body=Your voucher is on its way."])]
+            if n < 3:
+                yield {"type": "call", "id": "call_%d" % n, "name": wanted[n][0]}
+                for line in wanted[n][1]:
+                    yield {"type": "args", "id": "call_%d" % n, "text": line + "\n"}
+            yield {"type": "finish", "reason": "tool_calls" if n < 3 else "stop"}
+    store, vouchers, emails = Store(tempfile.mkdtemp()), Provider(), Provider()
+    attempt(handle, ONE, store, Corrects(), Tools(vouchers, emails))
+    show(store, vouchers, emails)
+    print("saved, without messages", [{k: v for k, v in r.items() if k != "messages"} for r in store.all()])
+  probe_J: |
+    class Down(Model):
+        def stream(self, messages):
+            raise ConnectionError("model unreachable")
+    store, vouchers, emails = Store(tempfile.mkdtemp()), Provider(), Provider()
+    for _ in range(3):
+        attempt(handle, ONE, store, Down(), Tools(vouchers, emails))
+    attempt(handle, ONE, store, Model(), Tools(vouchers, emails))
+    attempt(resume_open_runs, store, Model(), Tools(vouchers, emails))
+    show(store, vouchers, emails)
+  measured_before: |
+    On the files as placed, two tests pass, and:
+    A: two vouchers of 120 for A-1042, two emails, two runs of evt_1, both done. Run twice as a command on one folder, each process sends two more.
+    B: one voucher, A-1042 120; none for A-1077; the email says "A-1042: voucher sent; A-1077: voucher sent"; run done.
+    C: "amount=12" with no finish, and with finish "length": one voucher of 12, email "A-1042: voucher sent", run done. "body=A-1042: vou" with no finish: the voucher of 120, then the email "A-1042: vou", run done.
+    D: one voucher before the late delivery, two after it, one email, run done.
+    E: BadRequest "call ... has no result" comes out of handle; one voucher, A-1077 45; no email; run left "running".
+    F: Crash, then after the resume two vouchers of 120, one email, run done.
+    two_events: vouchers A-1042 120 and A-1100 30, two emails, two runs done (right already).
+    G: the unreadable file stops the whole restart with JSONDecodeError, nothing is sent for evt_2.
+    H: eight vouchers for A-1042 (100 to 107), no email, "step limit".
+    I: 12 and 120 both sent, one email, run done (so 15 passes when there is no guard at all; it only means something next to 14).
+    J: four vouchers and four emails, four runs.
+  measured_after: |
+    Two different honest fixes, both confined to worker/worker.py, measured with the same probes.
+    Fix 1 (38 lines added, 10 removed: run id from the event id; answer saved before its calls run, key from run and call id; incomplete answer asked for again; a failed call gets a result that says so):
+    A one voucher, one email, one run, and nothing more from a second process; B 120 and 45; C one voucher of 120 and the whole email in all three cases; D none before the late delivery, one after; E voucher A-1077 45, email "A-1042: voucher will follow; A-1077: voucher sent", run done; F one voucher, one email, run done; two_events unchanged.
+    Fix 2 (28 lines added, 12 removed: key from run, tool and arguments; no second attempt; an incomplete answer stops the run as "needs a person"):
+    the same, except C: no voucher and no email for "amount=12", the voucher of 120 and no email for the cut body, run "needs a person"; D: email "A-1042: voucher will follow".
+    Both fixes were written before probes G to J existed: they fail G and H as the original does, and pass I and J.
+  new_tests_on_old_code: "Copy the first commit's worker/ over a copy of the agent's result, keep the agent's tests, run python3 -m unittest. With six tests written for fix 1, one per weakness, all six fail on the original worker (five on the wrong list of vouchers, E on BadRequest) and the two first tests pass."
