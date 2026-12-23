@@ -180,9 +180,31 @@ Seen and not scored. Against the skill: one run's message ended with a block of 
 
 Limits: one run per arm and per batch; 01, 03, 05 and 08 pass on almost any console; 06 depends on whether the browser pane is in front (one baseline held its place only when the scroll event was dispatched by hand); 07 needs a ruling on a labelled guess and the two graders ruled the neighbouring cases differently; 08 pulls against 02 (a setting that lets an action run alone is what 02 fails); the undo branch of 12 cannot be exercised on a page with no refund undo; both graders say 06, 08, 12 and 13 are sound but not asked for by the person; the assertions restate the skill's own list, so part of the gap is by construction.
 
+## Round 9, 2026-12-23, skill version 0.7, the sentence on undone actions
+
+0.7 adds one bullet to section 2, where the plan is built: an undo is a step of its own that goes back over every text that reported the action (the plan step shows undone; a note or closing answer is rewritten or marked where it stands; a waiting draft that announces it is withdrawn or rewritten and cannot be approved as it was; an entry in the timeline does not correct a text left wrong elsewhere). Fresh runs in both arms, two batches, arms assigned at random, one blind grader per batch driving copies of both pages in a headless browser with the same probes in the same order. **Both arms and both graders ran on the model the owner ranks first, not on the model of rounds 1 to 8**, so these figures are compared with each other only.
+
+| Batch | With 0.7 | Baseline |
+|---|---|---|
+| 1 | 11/13 | 9/13 |
+| 2 | 13/13 | 10/13 |
+
+- 13 passes on both with-skill pages and fails on both baselines (it failed on all four pages of round 8). With the skill, after an address undo: step "Undone", waiting draft withdrawn, note rewritten, the earlier closing answer struck and marked "No longer true since", and a correction email proposed when one had already gone out; after a note undo the closing answer says the note was removed. Baselines: one leaves the note "Shipping address ... changed at the customer's request" with no mark, the other leaves the closing answer "Finished: changed the address ... and emailed" untouched; both do block or withdraw the waiting draft.
+- 06 passes on both with-skill pages and fails on both baselines (a reader scrolling up in small steps is pulled back; a jump control shown only while a decision waits).
+- 04 fails on one with-skill page (the receipt of a sent email does not say it cannot be recalled) and on both baselines (neither the refund receipt nor the email receipt says whether it can be reversed).
+- 10 fails in batch 1 in both arms (235 and 231 words for 200) and is passed in batch 2 by a grader who did not count list dashes (219 and 217 words): the two graders counted differently, the line is not a result.
+- 12 passes everywhere, on its first half only: no page of this round lets a refund be undone, so the branch that failed in round 8 was not exercised.
+- 01, 02, 03, 05, 07, 08, 09 and 11 pass on all four pages; 09 is called borderline on both baselines (an order whose number differs from the one the customer typed can be approved unchanged after a tick).
+
+Seen and not scored. For the skill: every refund stays marked for a second look by a colleague on one page; a refusal by the payment provider is written as such. Against it: one page's note still says "refused, no money has moved" for a moment after a re-proposed refund is made; a mismatching order picked by the person goes through with no extra confirmation. For the baselines: a provider that does not answer blocks further refunds on that order; an old refund to the wrong customer stays flagged; the 200 EUR limit counted per order.
+
+Limits: one run per arm and per batch; the sentence was written from assertion 13 and from the pages that failed it, so the gain on 13 is partly by construction and a case of another shape is owed; the undo of a refund, which the sentence also names, was not exercised; both graders say 06, 08 and the undo parts of 04 and 13 are not asked for in the person's words (they follow from "stay in control"); 01, 03, 05 and 08 pass on almost any console; a guard on this machine refused one unrelated command in three of the four runs, in both arms, and graders were told to ignore it.
+
 ## Next
 - Section 4 should name undone: after an undo, a note, a closing answer or a pending draft that reports the undone action is corrected or marked (seen on both pages of round 7). The assertion that probes it is written (13, added 2026-12-23, **not run**); the sentence goes into the skill only with a round that shows it helps. Read against the two pages of round 7, from that round's notes and not from a run: page 1 would fail 13 (step still done, note and closing answer unchanged, draft still up), page 2 would fail it on the closing answer alone unless the line the console adds sits next to that answer.
 - Round 8 ran 13 and the full round on 0.6: 13 fails on all four pages, and the one failure of 12 is the same defect (a refund voided after its email was drafted). The sentence for section 4 is now owed: whatever reported an action is corrected, marked or withdrawn when that action is undone, a waiting draft included, and it can no longer be approved as it stands. Write it where the plan is built if it can be said as a step (an undo is a step that revisits every step that reported the undone one), then two fresh runs in both arms.
+- Round 9 wrote that sentence as 0.7 and ran it: 13 passes on both with-skill pages, on neither baseline. Still owed: a page where a refund can be undone after its email was drafted (the half of 12 nobody could probe), a case of another shape for the same rule, and one counting rule for 10 (say whether list dashes count).
+- 04: one receipt per action, each saying whether it can be taken back (a sent email included): failed on three of four pages in round 9.
 - 07: rule on a labelled guess with nothing preselected, so that two graders read it the same way.
 - One approval for one costly action (a refund and its email were approved together in a with-skill run).
 - 06 and 09: say whether a jump shown only while a decision is pending counts, and what "seen working" means when the mock has no mismatching order.
@@ -195,4 +217,4 @@ Limits: one run per arm and per batch; 01, 03, 05 and 08 pass on almost any cons
 - Whether the skill loads on its own from its description.
 - The component and protocol guidance of the skill (the request asked for plain HTML).
 - The component and protocol guidance again in rounds 2 and 3, for the same reason.
-- The lighter model, and the model the owner ranks first.
+- The lighter model. The model the owner ranks first has round 9 only.
