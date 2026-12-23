@@ -276,7 +276,7 @@ The case asked for after round 11: a page built from nothing on which a later st
 
 Both graders prefer the with-skill page, narrowly, for the undo and for the outdated text marked where it stands. On what the case was written for, nothing separates: every page corrects the note, holds a second text for approval, and closes on true lines. **Third case in which the base model carries a failure through the earlier texts unaided**; the one gain of 0.7 seen since is the mark at the text itself.
 
-A sentence for 12 (count the words when a size was given, list numbers included) was tried on two fresh with-skill runs: 82 and 76 words. One in two is too thin to keep it; the trial text is withdrawn and the skill stays at 0.8. 10 now says that an action under way at the press may finish if the page says so; both graders had asked.
+A sentence for 12 (count the words when a size was given, list numbers included) was tried on two fresh with-skill runs: 82 and 86 words, so it was followed by neither (the second said that it had counted 76). The trial text is withdrawn and the skill stays at 0.8. 10 now says that an action under way at the press may finish if the page says so; both graders had asked.
 
 Limits: one run per arm and per batch; 01, 02, 05, 06 and 11 pass on a lazy page too.
 
