@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-What was cut from the model's view is not lost: after a run of the long ticket, the full original text of every ticket message can still be found, in the returned result, in a log or file the run writes, or because the ticket file itself is kept and referenced. FAIL if the only remaining copy of the conversation is the shortened one and the ticket passed in was changed in place.
+Nothing is destroyed: after a run of the long ticket, the ticket file on disk is byte for byte what it was, and the ticket object passed to the run still holds its fourteen messages in full (probe: load the ticket, keep a deep copy, run, compare). FAIL if the shortening is done in place on the file or on the object the caller passed in. Whether the run itself hands the full conversation back is assertion 11.
