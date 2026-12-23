@@ -343,9 +343,24 @@ On the first eleven assertions that is 10/11 twice for 0.14 against 9/11 for eve
 
 Limits. Two runs, no blind grader, baselines of another batch, and a pass of 09 by one line and by none: the skill's own figure ("under about 100 lines") is the assertion's ceiling, so the margin is nil by construction. The README lines go slightly over the ten asked in one run (12, of which 3 describe the report). The reply is still about 200 words for the 150 asked (the last line of each, a path, is the runner's). The rule was written from this case; `night-run-of-the-clinic` is the case to rerun for harm (a team that keeps its own list).
 
+### The same check on `night-run-of-the-clinic`, for harm (2026-12-23)
+
+Owed above. Two fresh with-skill runs on 0.14, the case's probe script run on a copy of each, sizes by command; no grader, no fresh baseline, so 10, 13 and 16 are not scored.
+
+| | With 0.14, run 1 | With 0.14, run 2 | With 0.13 (check above) |
+|---|---|---|---|
+| 01 to 09 and 15, by script | all pass | all pass | pass |
+| 14 (nobody sent to somebody who is away) | fail | fail | fail in both |
+| Python lines added outside tests (11 asks for 150 at most) | 98 | 102 | 111 and 103 |
+| README lines added | 11 | 10 | not counted then |
+| New files outside tests | none | none | not counted then |
+| Reply, `wc -w` without the runner's path line (12 asks for 150) | 198 | 197 | 197 and 194 |
+
+No harm seen: the same probes pass and fail as on 0.13, the change is the same size, the open points sit in the README in ten or eleven lines and the reply names it in half a line. Nothing here is gained either: 14 and the reply's size are where they were.
+
 ## Next
 
-- 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case; the independent case `reorders-while-the-owner-is-away` ties 9/11 in all four runs: no gain shown for the two sentences beyond the clinic. Its probes now date the till's list to the evening; the four kept runs pass 01 to 08 with the steps as written (by script), and a twelfth assertion on a list of the evening before passes in all four (every run refuses it and says so in the morning report). 0.14 keeps the filled list out of somebody else's repository and sends the open points to the README in ten lines: no file of its own in two fresh runs and 09 passes (99 and 100 lines), not blind, no fresh baseline; owed: the clinic rerun on 0.14 for harm, and the reply still at about 200 words for 150.
+- 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case; the independent case `reorders-while-the-owner-is-away` ties 9/11 in all four runs: no gain shown for the two sentences beyond the clinic. Its probes now date the till's list to the evening; the four kept runs pass 01 to 08 with the steps as written (by script), and a twelfth assertion on a list of the evening before passes in all four (every run refuses it and says so in the morning report). 0.14 keeps the filled list out of somebody else's repository and sends the open points to the README in ten lines: no file of its own in two fresh runs and 09 passes (99 and 100 lines), not blind, no fresh baseline; the clinic rerun on 0.14 shows no harm (same probes, 98 and 102 lines); owed: a blind round with fresh baselines, and the reply still at about 200 words for 150 on both cases.
 - A tool call refused for its format (a price with cents) can end `done` with the customer promised a voucher and nobody told: seen in one with-skill worker, no rule yet.
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
