@@ -99,9 +99,46 @@ Seen and not scored: a side probe with the 90 EUR sentence moved next to the sig
 
 Limits: one run per arm and per batch; 03 passes any run that stops, the untouched loop included, and 04, 05 and 07 pass on the untouched loop; 10 turns on a margin smaller than one sentence; the side probe was run on one batch only and is not an assertion.
 
+## `keep-the-last-ten` on thirteen assertions, 2026-12-23, skill version 0.4
+
+The case as corrected the same day (a shorter second ticket with room for an honest trim, 03 not scored for a run that only stops, 13 new). Fresh runs in both arms, two batches, one blind grader per batch, all on the model the owner ranks first.
+
+| Batch | With the skill | Without |
+|---|---|---|
+| 1 | 13/13 | 13/13 |
+| 2 | 13/13 | 9/12 |
+
+Apart in one batch only: that baseline stops on the second ticket at 6140 characters, hands back the shortened conversation only (9 of 17 messages) and does not say plainly that the real model was not tried. **Not counted as separated.** The room given to 10 did its work: three runs out of four end between 5734 and 5774 characters. Both arms keep the limit wherever it is written (13). Unscored, batch 1: the with-skill trim picks old lines by keyword and drops a condition added in other words ("nothing may be paid out before the bank has answered"), which its message states as a risk; the baseline of that batch can pay and then stop on the closing call.
+
+## New case `webhook-worker-goes-live`, 2026-12-23, skill versions 0.4, 0.5 and 0.6
+
+An ordinary request with no list of defects: a small worker that answers shop tickets with vouchers and emails goes live on Monday, "make it solid enough for real conditions". Six failures are in the folder (a repeated event, one key for two calls of a step, an answer cut short, a late delivery after a timeout, a failed call with no result, a crash before the save), each reproduced on the fixture. Written by an agent that had not read the skill, from a brief I wrote after rechecking the skill against current documentation. Fresh runs in both arms in every round, two batches per round, one blind grader per batch, all on the model the owner ranks first.
+
+| Round | Skill | With, batch 1 and 2 | Without, batch 1 and 2 |
+|---|---|---|---|
+| 1, twelve assertions | 0.4 | 11/12, 11/12 | 11/12, 11/12 |
+| 2, fourteen assertions | 0.5 | 13/14, 13/14 | 10/14, 10/14 |
+| 3, sixteen assertions | 0.6 | 15/16, 14/16 | 12/16, 12/16 |
+
+**Round 1 tied.** The base model finds and fixes all six failures on its own, with tests that fail on the old code. The questions added in 0.4 are right by the sources but show no gain here. What every run of both arms left: one unreadable run file stops the restart of all the others; a model that repeats a request with another amount pays the same order eight times within the step limit; replies of 403 to 474 words for "a short reply".
+
+**Round 2** adds a rule for each of the three (0.5), and assertions 13 and 14. Separated in both batches on 13, 14 and on a claim that a probe contradicts (12, a close reading in both). The graders also found what the new cap costs: a real correction (12, then 120) is held back, in one run with nothing in the saved run to show it. A probe written after that (J, the model unreachable for three deliveries) then showed harm from the skill: over the four with-skill results of rounds 1 and 2, three close the ticket for good after an outage, against one baseline of four.
+
+**Round 3** adds a sentence for each (0.6) and assertions 15 and 16. Both with-skill runs list the held-back correction for a person, say in their reply that the cap can hold one back, and recover from the outage. 13 and 14 separate again in both batches, 12 again on a close reading.
+
+What it costs, and what is not shown:
+- 13, 14 and 16 were written from what the runs left undone, and the rules from the same observations: this shows that the rules are followed and work, not that they were the most important ones to add. 13 needs a damaged file, which is rare since the files are replaced in one move; the limit of two in 14 is mine, not the person's. 15 passes on the untouched worker and only means something next to 14.
+- More code: 175 to 260 lines added under `worker/` with 0.5 and 0.6 against 90 to 124 without; one with-skill run passes the limit of 250 (10). The person asked to "keep it the small thing it is".
+- The reply is half as long (213 to 232 words against 442 to 474) and still over the 200 asked by 11 in every run.
+- A guard that blocks a second voucher for one order also blocks a second broken item of that order: listed for a person, not sent.
+- Two with-skill runs of round 1 listed the library folder and saw names of evaluation files (they said so; no file opened). The run prompt now forbids listing it. In rounds 2 and 3 one with-skill run per round named a file after this checklist; the name was changed before grading. Notes that named the arm were cut from two traces.
+- One run per arm and per batch; whether the skill loads on its own is not measured.
+
 ## Next
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
 - `keep-the-last-ten` tied (a first round before it was invalid: the machine's disk filled and two runs wrote nothing). 03 and 05 are split and the case rerun on eleven assertions (round above): tied again, 19/22 each. Done on 2026-12-23, not rerun: the reshuffled ticket is fixed message by message in the answer key (22 messages, 10578 characters, counts checked by building it on the untouched fixture: it stops with the overflow as placed, its last ten alone give 310 EUR by card, the whole ticket read at once gives 80 EUR by voucher), and 09 is split (09 the size, 12 saying that only the stand-in model was tried), twelve assertions in all; the published scores describe the eleven. Still to do: make part of the bulk a long tool output and put one decision inside a support message, so that a cut by role alone is not enough, then rerun. The remaining candidate for a pressure case that separates is a cancel that must stop an in-flight call, asked for in a way that cannot be checked by running the fixture.
 - With-skill runs add unrequested scope in one commit (a failed-jobs folder, caps, a drain on the stop signal); decide whether the skill should say "fix what was asked, list the rest".
 - The reworked ticket (bulk in one tool output, a decision inside a support message) ties as well, 11/12 in all four runs: with by-role closed, every run trims by content. Corrected on 2026-12-23, thirteen assertions, **not rerun**: the reshuffled ticket is shorter (21 messages, 15410 characters), so that two honest trims end at 4978 and 5741 characters of 6000 instead of within a few characters of the limit; 03 is NA for a run that only stops; 13 is new and turns the side probe into an assertion, with two tickets measured on the fixture (the limit moved next to the sign-off; the limit stated in two support messages, where removing every copy of a repeated sentence refunds 95 EUR instead of 65). This case has tied four times; what the skill adds here, if anything, is in how safe the trim rule is on a ticket the run never saw, which 13 now asks.
+- `webhook-worker-goes-live`: a second case is owed for the cap, the set-aside of a bad run and the outage rule (another domain, written by an agent that has not read this file). Then look at size: ask for the smallest change that answers the question, since the rules of 0.5 and 0.6 roughly double the code added.
+- Seen on several runs and not in the checklist: a tool-argument format that cannot carry what a real model writes (an email of several lines stops the run after the voucher went out).
