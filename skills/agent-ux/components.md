@@ -73,6 +73,16 @@ Each case is one sentence with five roles (action, item, detail, amount, notify)
 ## 7. Operator side
 `agent/` (plan, approval, autonomy, steps, tool call, receipt, timeline, evidence, failure, trust metrics), `chat/`, `act/`, `controls/` (what a finger presses), `inputs/` (fields), `data/` (tables, lists, weeks), `layers/` (drawers, dialogs, menus, command palette, undo bar), `genui/` (run store, mock agent, AG-UI mapping), `canvas/`, `observe/`, `presence/`, `states/`, `motion/`. The words that `inputs/` and `data/` parts say themselves come in English and, with `lang="fr"`, French. Open defects are listed under "Honest limits" in `components/README.md`.
 
+## 7b. Variations: one ordinary element, many ways
+`variations/` is separate from the `vg-` parts: 120 elements of an everyday app, each in 7 or more versions with another form or another movement (986 in all), as plain html, css and js. Use it when a screen works but looks like every other one, or when someone wants to compare before choosing.
+1. Find the element in [`components-variations.md`](components-variations.md) (do not open `variations/data/`: 2 MB). `node tools/variations-get.mjs boutons/principal` lists its versions and says in one line what each does; the starred one is advised.
+2. `node tools/variations-get.mjs boutons/principal encre` prints its code; add the css of `--common` once per app.
+3. Colours are roles to map to the project's own tokens: `--accent --accent-ink --ink --muted --line --surface --sunken --alert --alert-ink --ok --warn`, plus `--r` (radius) and `--ease`.
+4. Keep one family of movement per app: start from one of the six sets in `variations/ensembles.js` (sober, dry, soft, bouncy, paper, informative) rather than picking each element alone.
+5. To let a person choose, serve the folder and open `variations/index.html`: they pick, note, and download a folder that says how to apply it.
+
+Limits: text and names are in French; the advised versions are a designer's opinion, not a user test; checked in Chrome only, no phone and no screen reader.
+
 ## 8. The loop that produced it
 `anti-slop-ui` step 4, with judges who only see screenshots: build against the tokens; capture desktop and phone, light and dark, a quiet and a loud brand; fresh agents with no build context, each playing a different non-technical person, score every still and name what looks like a template; fix the top five; repeat. After about twenty rounds the site and the film settled at 7 to 7.5 out of 10. What moved scores most: bigger and brighter text, whole phones on one baseline, each brand changing layout and motion, one large focus view instead of a wall of small tiles.
 

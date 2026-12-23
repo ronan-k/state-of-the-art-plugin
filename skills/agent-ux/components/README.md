@@ -51,6 +51,7 @@ With the server running, `node tools/sweep.mjs` checks every page and example in
 | `observe/` | After the fact and across runs: trace waterfall, run table, cost, latency, eval scorecard, comparison, feedback inbox, audit log. | `docs/index.html?lib=observe` |
 | `presence/` | How an agent with a face or voice shows its state: a precise mark driven by real events. | `docs/index.html?lib=presence` |
 | `states/` | Everything besides the happy path: loading without flicker, empty, error, offline, undo instead of "Are you sure?". | `docs/index.html?lib=states` |
+| `variations/` | 120 ordinary interface elements in 986 versions (form and motion), plain html, css and js to paste in any app; six ready sets, one advised version per element. French examples. No `vg-` parts, no dependency on the rest. | `variations/index.html` |
 | `motion/` | Small primitives where motion only marks a state change: springs, collapse, swap, number, list enter/exit, view transitions. | `docs/index.html?lib=motion` |
 | `themes/` | Brand packs: one kit, different characters in colour, type, shape and motion. | `docs/themes.html`, `docs/brand.html` |
 | `core/`, `tokens/` | The ~400-line base class (templates, DOM morph, props, delegated events), icons, and the token file every value comes from. | |
