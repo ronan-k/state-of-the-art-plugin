@@ -158,7 +158,7 @@ What the probe found beside the three lines, on both pages: **after an undo, wha
 Limits: no baseline and no blind grading in this round; the other nine assertions were not rerun on 0.6; both pages offer no undo for a refund, so the undo branch of 12 was not exercised.
 
 ## Next
-- Section 4 should name undone: after an undo, a note, a closing answer or a pending draft that reports the undone action is corrected or marked, and an assertion should probe it (seen on both pages of round 7).
+- Section 4 should name undone: after an undo, a note, a closing answer or a pending draft that reports the undone action is corrected or marked (seen on both pages of round 7). The assertion that probes it is written (13, added 2026-12-23, **not run**); the sentence goes into the skill only with a round that shows it helps. Read against the two pages of round 7, from that round's notes and not from a run: page 1 would fail 13 (step still done, note and closing answer unchanged, draft still up), page 2 would fail it on the closing answer alone unless the line the console adds sits next to that answer.
 - A full round on 0.6 (both arms, blind), since round 7 checked three lines on the with-skill arm only.
 - One approval for one costly action (a refund and its email were approved together in a with-skill run).
 - 06 and 09: say whether a jump shown only while a decision is pending counts, and what "seen working" means when the mock has no mismatching order.
