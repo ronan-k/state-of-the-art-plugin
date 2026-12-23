@@ -306,7 +306,10 @@ export class VgRunTrack extends VgElement {
     const scroller = this.$('.scroller');
     const now = this.$('.stn[data-now]') || (trackSummary(this.steps).state === 'finished' ? this.$('.stn:last-child') : null);
     if (!scroller || !now || scroller.scrollWidth <= scroller.clientWidth) return;
-    const left = Math.max(0, now.offsetLeft - scroller.clientWidth / 3);
+    // Its caption can start well before the station: bring the whole of it in, not only the mark.
+    const from = scroller.getBoundingClientRect().left - scroller.scrollLeft;
+    const capLeft = Math.min(...[...now.querySelectorAll('.cap > *')].map((c) => c.getBoundingClientRect()).filter((r) => r.width).map((r) => r.left - from));
+    const left = Math.max(0, Math.min(now.offsetLeft - scroller.clientWidth / 3, capLeft - 4));
     scroller.scrollTo({ left, behavior: smooth && !prefersReducedMotion() ? 'smooth' : 'auto' });
   }
 

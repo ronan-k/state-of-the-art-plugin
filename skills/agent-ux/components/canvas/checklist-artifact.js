@@ -112,7 +112,7 @@ export class VgChecklistArtifact extends VgElement {
             ? html`<a href="${it.evidence.href}">${cicon('link', 12)} ${it.evidence.label || 'Evidence'}</a>`
             : html`<span>${cicon('file', 12)} ${it.evidence.label}</span>`) : ''}
         </p>
-        ${isNew ? html`<p class="newmark"><span class="pip" aria-hidden="true"></span>Changed by ${it.changedBy} while you were away${at ? html`, at <time class="mono">${formatTime(at)}</time>` : ''}</p>` : ''}
+        ${isNew ? html`<p class="newmark"><span class="pip" aria-hidden="true"></span><span>Changed by ${it.changedBy} while you were away${at ? html`, at <time class="mono">${formatTime(at)}</time>` : ''}</span></p>` : ''}
       </li>
     `;
   }

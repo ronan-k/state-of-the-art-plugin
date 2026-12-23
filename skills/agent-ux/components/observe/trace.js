@@ -98,7 +98,7 @@ export class VgTrace extends VgObserveElement {
     .hatch-line { stroke: var(--vg-fg-2); stroke-width: 1.5; }
     .brk { fill: var(--vg-surface-2); }
     .brk-mark { fill: none; stroke: var(--vg-fg-2); stroke-width: 1.4; stroke-linecap: round; }
-    .axnote { display: block; font-size: var(--vg-text-2xs); color: var(--vg-fg-3); padding-bottom: var(--vg-s-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .axnote { display: block; font-size: var(--vg-text-2xs); color: var(--vg-fg-3); padding-bottom: var(--vg-s-2); overflow-wrap: anywhere; }
     .tools .btn[aria-pressed="true"] { background: var(--vg-ink-soft); border-color: var(--vg-ink); color: var(--vg-ink); }
     .axnote svg { display: inline-block; vertical-align: -2px; margin-right: var(--vg-s-1); }
     [data-status="retried"] > rect.bar, [data-status="cancelled"] > rect.bar, [data-status="skipped"] > rect.bar { fill-opacity: 0.25; stroke: currentColor; stroke-width: 1; stroke-dasharray: 3 2; }
@@ -266,7 +266,8 @@ export class VgTrace extends VgObserveElement {
     // Too narrow for any of them: say at least where the axis starts, and where it ends if there is room.
     if (!tickMs.length) {
       const near = (g) => ((100 - timeToX(T.v((g.start + g.end) / 2), vwin, 100)) / 100) * trackPx < 70;
-      tickMs.push(win.start, ...(T.gaps.some(near) ? [] : [win.end]));
+      const nearStart = (g) => (timeToX(T.v((g.start + g.end) / 2), vwin, 100) / 100) * trackPx < 24;
+      tickMs.push(...(T.gaps.some(nearStart) ? [] : [win.start]), ...(T.gaps.some(near) ? [] : [win.end]));
     }
     const ticks = tickMs.map((t) => timeToX(T.v(t), vwin, 100));
     const breaks = (this._breaks = T.gaps

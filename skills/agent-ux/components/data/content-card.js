@@ -48,6 +48,8 @@ export class VgContentCard extends VgElement {
     .d { font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
     .d span + span::before { content: "·"; margin: 0 0.45em; }
     .tg { position: absolute; left: var(--vg-s-4); top: var(--vg-s-4); padding: 3px var(--vg-s-4); border-radius: min(var(--vg-tier-radius, var(--vg-radius-sm)), 999px); background: var(--vg-fg); color: var(--vg-surface); font-family: var(--vg-tier-font, inherit); font-size: var(--vg-text-2xs); font-weight: var(--vg-tier-weight, 600); letter-spacing: 0.04em; text-transform: uppercase; }
+    /* The label stops before the heart instead of running under it. */
+    .c:has(.hr) .tg { max-width: calc(100% - 40px - 3 * var(--vg-s-4)); line-height: var(--vg-leading-tight); }
     .hr { position: absolute; z-index: 1; right: var(--vg-s-4); top: var(--vg-s-4); display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: max(1px, var(--vg-border-w, 1px)) solid var(--vg-line-strong); border-radius: min(var(--vg-btn-radius, var(--vg-radius)), 999px); background: var(--vg-surface); color: var(--vg-fg); cursor: pointer; }
     .hr:hover { color: var(--vg-ink); border-color: var(--vg-ink); }
     .hr:focus-visible { border-radius: min(var(--vg-btn-radius, var(--vg-radius)), 999px); }
