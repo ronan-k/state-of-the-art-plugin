@@ -583,6 +583,8 @@ const travel = {
 
 const pay = {
   base: async (s, from, to, run, sym) => {
+    // Approved: the rings that marked what was waiting go, or they would hang over the receipt.
+    for (const rg of s.shadowRoot.querySelectorAll('.layer .ring-hit[data-tier="costly"]')) s._a(rg, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out' });
     const { path, len } = svgPath(s, `M ${r2(from.x)} ${r2(from.y)} L ${r2(to.x)} ${r2(to.y)}`, 'write');
     const a1 = s._a(path, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 500, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' });
     const tag = add(s, 'i', 'tick', { text: sym, style: { left: `${to.x}px`, top: `${to.y}px` } });
@@ -590,6 +592,7 @@ const pay = {
     s._a(tag, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(-18px)' }], { duration: 300, easing: 'ease-out' });
     s._a(path, [{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 300 });
     await s._wait(500, run);
+    s._a(tag, [{ opacity: 1, transform: 'translateY(-18px)' }, { opacity: 0, transform: 'translateY(-26px)' }], { duration: 240, easing: 'ease-in' });
   },
   bonk: async (s, from, to, run, sym, p) => {
     const coins = Array.from({ length: 9 }, (_, i) => {

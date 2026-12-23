@@ -77,7 +77,7 @@
   "width": 0,
   "height": 0,
   "stage": "phone",
-  "top": 250
+  "top": 100
  },
  "k": "speech microphone mic talk listen audio transcript mute call money refund approve approval confirm consent permission yes voice speak mobile phone app customer",
  "registry": "agent-ux-voice-mode",
@@ -174,7 +174,7 @@
    {
     "kind": "prose",
     "topic": "notes",
-    "html": "<p>Each brand composes this screen: the <code>--vg-voice-*</code> tokens (defaults in <code>tokens/tokens.css</code>) set the shape and place of the mark, the size and alignment of the words, how a key word is drawn and how it arrives, and the call buttons. Over 24 words the type steps down; the call buttons stay at the bottom of the screen while the rest scrolls.</p>"
+    "html": "<p>Each brand composes this screen: the <code>--vg-voice-*</code> tokens (defaults in <code>tokens/tokens.css</code>) set the shape and place of the mark, the size and alignment of the words, how a key word is drawn and how it arrives, and the call buttons. Over 24 words (16 when three actions or more share the screen) the type steps down; the call buttons stay at the bottom of the screen while the rest scrolls.</p>"
    }
   ]
  },

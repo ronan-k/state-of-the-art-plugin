@@ -12,11 +12,13 @@
    "note": "Press / anywhere. Arrows move one cursor through every group, Enter opens, Escape leaves.",
    "stage": "pad",
    "width": 0,
-   "height": 0,
+   "height": 480,
    "card": true,
-   "imports": [],
-   "body": "<button type=\"button\" class=\"ex-btn\" id=\"cp-open\">Search or press /</button>\n<vg-command-palette id=\"cp\" label=\"Search races, runners, actions\" more-label=\"See everything for\" empty-hint=\"Try a bib number or a town.\" open></vg-command-palette>\n<p class=\"ex-ev\" id=\"cp-ev\" data-nocode>Choose something to see the event.</p>\n<script type=\"module\">\n  const palette = document.getElementById('cp');\n  palette.items = [\n    { id: 'r1', label: 'Annecy half marathon', hint: '1 204 runners', group: 'Races', icon: 'flag' },\n    { id: 'r2', label: 'Vercors trail, 24 km', hint: 'Sunday', group: 'Races', icon: 'flag' },\n    { id: 'p1', label: 'Inès Martin', hint: 'Bib 418', group: 'Runners', icon: 'user' },\n    { id: 'p2', label: 'Théo Lambert', hint: 'Bib 77', group: 'Runners', icon: 'user' },\n    { id: 'a1', label: 'Find a missing lap', hint: 'Agent', group: 'Actions', icon: 'search', keywords: 'chip lost time' },\n    { id: 'a2', label: 'Publish the results', group: 'Actions', icon: 'send' },\n    { id: 'a3', label: 'Print the bibs', group: 'Actions', icon: 'file' },\n  ];\n  document.getElementById('cp-open').addEventListener('click', () => palette.show());\n</script>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('cp-ev');\n  for (const t of ['vg-select', 'vg-more']) document.getElementById('cp').addEventListener(t, (e) => { ev.textContent = `${t} ${JSON.stringify(e.detail)}`; });\n</script>",
-   "code": "<button type=\"button\" class=\"ex-btn\" id=\"cp-open\">Search or press /</button>\n<vg-command-palette id=\"cp\" label=\"Search races, runners, actions\" more-label=\"See everything for\" empty-hint=\"Try a bib number or a town.\" open></vg-command-palette>\n\n<script type=\"module\">\n  const palette = document.getElementById('cp');\n  palette.items = [\n    { id: 'r1', label: 'Annecy half marathon', hint: '1 204 runners', group: 'Races', icon: 'flag' },\n    { id: 'r2', label: 'Vercors trail, 24 km', hint: 'Sunday', group: 'Races', icon: 'flag' },\n    { id: 'p1', label: 'Inès Martin', hint: 'Bib 418', group: 'Runners', icon: 'user' },\n    { id: 'p2', label: 'Théo Lambert', hint: 'Bib 77', group: 'Runners', icon: 'user' },\n    { id: 'a1', label: 'Find a missing lap', hint: 'Agent', group: 'Actions', icon: 'search', keywords: 'chip lost time' },\n    { id: 'a2', label: 'Publish the results', group: 'Actions', icon: 'send' },\n    { id: 'a3', label: 'Print the bibs', group: 'Actions', icon: 'file' },\n  ];\n  document.getElementById('cp-open').addEventListener('click', () => palette.show());\n</script>",
+   "imports": [
+    "../controls/button.js"
+   ],
+   "body": "<vg-button id=\"cp-open\">Search or press /</vg-button>\n<vg-command-palette id=\"cp\" label=\"Search races, runners, actions\" more-label=\"See everything for\" empty-hint=\"Try a bib number or a town.\" open></vg-command-palette>\n<p class=\"ex-ev\" id=\"cp-ev\" data-nocode>Choose something to see the event.</p>\n<script type=\"module\">\n  const palette = document.getElementById('cp');\n  palette.items = [\n    { id: 'r1', label: 'Annecy half marathon', hint: '1 204 runners', group: 'Races', icon: 'flag' },\n    { id: 'r2', label: 'Vercors trail, 24 km', hint: 'Sunday', group: 'Races', icon: 'flag' },\n    { id: 'p1', label: 'Inès Martin', hint: 'Bib 418', group: 'Runners', icon: 'user' },\n    { id: 'p2', label: 'Théo Lambert', hint: 'Bib 77', group: 'Runners', icon: 'user' },\n    { id: 'a1', label: 'Find a missing lap', hint: 'Agent', group: 'Actions', icon: 'search', keywords: 'chip lost time' },\n    { id: 'a2', label: 'Publish the results', group: 'Actions', icon: 'send' },\n    { id: 'a3', label: 'Print the bibs', group: 'Actions', icon: 'file' },\n  ];\n  document.getElementById('cp-open').addEventListener('click', () => palette.show());\n</script>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('cp-ev');\n  for (const t of ['vg-select', 'vg-more']) document.getElementById('cp').addEventListener(t, (e) => { ev.textContent = `${t} ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-button id=\"cp-open\">Search or press /</vg-button>\n<vg-command-palette id=\"cp\" label=\"Search races, runners, actions\" more-label=\"See everything for\" empty-hint=\"Try a bib number or a town.\" open></vg-command-palette>\n\n<script type=\"module\">\n  const palette = document.getElementById('cp');\n  palette.items = [\n    { id: 'r1', label: 'Annecy half marathon', hint: '1 204 runners', group: 'Races', icon: 'flag' },\n    { id: 'r2', label: 'Vercors trail, 24 km', hint: 'Sunday', group: 'Races', icon: 'flag' },\n    { id: 'p1', label: 'Inès Martin', hint: 'Bib 418', group: 'Runners', icon: 'user' },\n    { id: 'p2', label: 'Théo Lambert', hint: 'Bib 77', group: 'Runners', icon: 'user' },\n    { id: 'a1', label: 'Find a missing lap', hint: 'Agent', group: 'Actions', icon: 'search', keywords: 'chip lost time' },\n    { id: 'a2', label: 'Publish the results', group: 'Actions', icon: 'send' },\n    { id: 'a3', label: 'Print the bibs', group: 'Actions', icon: 'file' },\n  ];\n  document.getElementById('cp-open').addEventListener('click', () => palette.show());\n</script>",
    "react": ""
   },
   {
@@ -25,11 +27,13 @@
    "note": "It says what was looked for and what could be tried instead.",
    "stage": "pad",
    "width": 0,
-   "height": 0,
+   "height": 480,
    "card": false,
-   "imports": [],
-   "body": "<button type=\"button\" class=\"ex-btn\" id=\"ce-open\">Search the pantry</button>\n<vg-command-palette id=\"ce\" hotkey=\"\" label=\"Search the pantry\" empty-label=\"Nothing in the pantry for\" empty-hint=\"Try a shorter word, or the name of a shelf.\"></vg-command-palette>\n<script type=\"module\">\n  const palette = document.getElementById('ce');\n  palette.items = [{ id: 'rice', label: 'Carnaroli rice', group: 'Dry goods', icon: 'bag' }, { id: 'oil', label: 'Olive oil', group: 'Dry goods', icon: 'bag' }];\n  document.getElementById('ce-open').addEventListener('click', () => {\n    palette.show();\n    const field = palette.shadowRoot.querySelector('input');\n    field.value = 'saffron';\n    field.dispatchEvent(new Event('input', { bubbles: true }));\n  });\n</script>",
-   "code": "<button type=\"button\" class=\"ex-btn\" id=\"ce-open\">Search the pantry</button>\n<vg-command-palette id=\"ce\" hotkey=\"\" label=\"Search the pantry\" empty-label=\"Nothing in the pantry for\" empty-hint=\"Try a shorter word, or the name of a shelf.\"></vg-command-palette>\n<script type=\"module\">\n  const palette = document.getElementById('ce');\n  palette.items = [{ id: 'rice', label: 'Carnaroli rice', group: 'Dry goods', icon: 'bag' }, { id: 'oil', label: 'Olive oil', group: 'Dry goods', icon: 'bag' }];\n  document.getElementById('ce-open').addEventListener('click', () => {\n    palette.show();\n    const field = palette.shadowRoot.querySelector('input');\n    field.value = 'saffron';\n    field.dispatchEvent(new Event('input', { bubbles: true }));\n  });\n</script>",
+   "imports": [
+    "../controls/button.js"
+   ],
+   "body": "<vg-button id=\"ce-open\">Search the pantry</vg-button>\n<vg-command-palette id=\"ce\" hotkey=\"\" label=\"Search the pantry\" empty-label=\"Nothing in the pantry for\" empty-hint=\"Try a shorter word, or the name of a shelf.\"></vg-command-palette>\n<script type=\"module\">\n  const palette = document.getElementById('ce');\n  palette.items = [{ id: 'rice', label: 'Carnaroli rice', group: 'Dry goods', icon: 'bag' }, { id: 'oil', label: 'Olive oil', group: 'Dry goods', icon: 'bag' }];\n  document.getElementById('ce-open').addEventListener('click', () => palette.show());\n  // Opening clears the field: type the word once it is open.\n  palette.addEventListener('vg-open', () => {\n    const field = palette.shadowRoot.querySelector('input');\n    field.value = 'saffron';\n    field.dispatchEvent(new Event('input', { bubbles: true }));\n  });\n</script>\n<script type=\"module\" data-nocode>\n  if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('ce-open').click();\n</script>",
+   "code": "<vg-button id=\"ce-open\">Search the pantry</vg-button>\n<vg-command-palette id=\"ce\" hotkey=\"\" label=\"Search the pantry\" empty-label=\"Nothing in the pantry for\" empty-hint=\"Try a shorter word, or the name of a shelf.\"></vg-command-palette>\n<script type=\"module\">\n  const palette = document.getElementById('ce');\n  palette.items = [{ id: 'rice', label: 'Carnaroli rice', group: 'Dry goods', icon: 'bag' }, { id: 'oil', label: 'Olive oil', group: 'Dry goods', icon: 'bag' }];\n  document.getElementById('ce-open').addEventListener('click', () => palette.show());\n  // Opening clears the field: type the word once it is open.\n  palette.addEventListener('vg-open', () => {\n    const field = palette.shadowRoot.querySelector('input');\n    field.value = 'saffron';\n    field.dispatchEvent(new Event('input', { bubbles: true }));\n  });\n</script>",
    "react": ""
   },
   {
@@ -38,18 +42,20 @@
    "note": "Before a word is typed it shows recent things. With remote, your server answers each vg-query, and a line runs while it looks.",
    "stage": "pad",
    "width": 0,
-   "height": 0,
+   "height": 480,
    "card": false,
-   "imports": [],
-   "body": "<button type=\"button\" class=\"ex-btn\" id=\"cr-open\">Search orders</button>\n<vg-command-palette id=\"cr\" hotkey=\"\" label=\"Search orders\" remote></vg-command-palette>\n<script type=\"module\">\n  const palette = document.getElementById('cr');\n  const recent = [{ id: '4821', label: 'Order #4821', hint: 'Camille Durand', group: 'Recent', icon: 'clock' }, { id: '4790', label: 'Order #4790', hint: 'Noé Petit', group: 'Recent', icon: 'clock' }];\n  const orders = ['Camille Durand', 'Noé Petit', 'Ana Ruiz', 'Bo Lindqvist', 'Cyril Haddad'].map((who, i) => ({ id: String(4821 + i * 7), label: `Order #${4821 + i * 7}`, hint: who, group: 'Orders', icon: 'bag' }));\n  let wait;\n  palette.addEventListener('vg-query', ({ detail: { query } }) => {\n    clearTimeout(wait);\n    if (!query) { palette.busy = false; palette.items = recent; return; }\n    palette.busy = true;\n    wait = setTimeout(() => { // your request here\n      palette.items = orders.filter((o) => `${o.label} ${o.hint}`.toLowerCase().includes(query.toLowerCase()));\n      palette.busy = false;\n    }, 700);\n  });\n  document.getElementById('cr-open').addEventListener('click', () => palette.show());\n</script>",
-   "code": "<button type=\"button\" class=\"ex-btn\" id=\"cr-open\">Search orders</button>\n<vg-command-palette id=\"cr\" hotkey=\"\" label=\"Search orders\" remote></vg-command-palette>\n<script type=\"module\">\n  const palette = document.getElementById('cr');\n  const recent = [{ id: '4821', label: 'Order #4821', hint: 'Camille Durand', group: 'Recent', icon: 'clock' }, { id: '4790', label: 'Order #4790', hint: 'Noé Petit', group: 'Recent', icon: 'clock' }];\n  const orders = ['Camille Durand', 'Noé Petit', 'Ana Ruiz', 'Bo Lindqvist', 'Cyril Haddad'].map((who, i) => ({ id: String(4821 + i * 7), label: `Order #${4821 + i * 7}`, hint: who, group: 'Orders', icon: 'bag' }));\n  let wait;\n  palette.addEventListener('vg-query', ({ detail: { query } }) => {\n    clearTimeout(wait);\n    if (!query) { palette.busy = false; palette.items = recent; return; }\n    palette.busy = true;\n    wait = setTimeout(() => { // your request here\n      palette.items = orders.filter((o) => `${o.label} ${o.hint}`.toLowerCase().includes(query.toLowerCase()));\n      palette.busy = false;\n    }, 700);\n  });\n  document.getElementById('cr-open').addEventListener('click', () => palette.show());\n</script>",
+   "imports": [
+    "../controls/button.js"
+   ],
+   "body": "<vg-button id=\"cr-open\">Search orders</vg-button>\n<vg-command-palette id=\"cr\" hotkey=\"\" label=\"Search orders\" remote></vg-command-palette>\n<script type=\"module\">\n  const palette = document.getElementById('cr');\n  const recent = [{ id: '4821', label: 'Order #4821', hint: 'Camille Durand', group: 'Recent', icon: 'clock' }, { id: '4790', label: 'Order #4790', hint: 'Noé Petit', group: 'Recent', icon: 'clock' }];\n  const orders = ['Camille Durand', 'Noé Petit', 'Ana Ruiz', 'Bo Lindqvist', 'Cyril Haddad'].map((who, i) => ({ id: String(4821 + i * 7), label: `Order #${4821 + i * 7}`, hint: who, group: 'Orders', icon: 'bag' }));\n  let wait;\n  palette.addEventListener('vg-query', ({ detail: { query } }) => {\n    clearTimeout(wait);\n    if (!query) { palette.busy = false; palette.items = recent; return; }\n    palette.busy = true;\n    wait = setTimeout(() => { // your request here\n      palette.items = orders.filter((o) => `${o.label} ${o.hint}`.toLowerCase().includes(query.toLowerCase()));\n      palette.busy = false;\n    }, 700);\n  });\n  document.getElementById('cr-open').addEventListener('click', () => palette.show());\n</script>\n<script type=\"module\" data-nocode>\n  if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('cr-open').click();\n</script>",
+   "code": "<vg-button id=\"cr-open\">Search orders</vg-button>\n<vg-command-palette id=\"cr\" hotkey=\"\" label=\"Search orders\" remote></vg-command-palette>\n<script type=\"module\">\n  const palette = document.getElementById('cr');\n  const recent = [{ id: '4821', label: 'Order #4821', hint: 'Camille Durand', group: 'Recent', icon: 'clock' }, { id: '4790', label: 'Order #4790', hint: 'Noé Petit', group: 'Recent', icon: 'clock' }];\n  const orders = ['Camille Durand', 'Noé Petit', 'Ana Ruiz', 'Bo Lindqvist', 'Cyril Haddad'].map((who, i) => ({ id: String(4821 + i * 7), label: `Order #${4821 + i * 7}`, hint: who, group: 'Orders', icon: 'bag' }));\n  let wait;\n  palette.addEventListener('vg-query', ({ detail: { query } }) => {\n    clearTimeout(wait);\n    if (!query) { palette.busy = false; palette.items = recent; return; }\n    palette.busy = true;\n    wait = setTimeout(() => { // your request here\n      palette.items = orders.filter((o) => `${o.label} ${o.hint}`.toLowerCase().includes(query.toLowerCase()));\n      palette.busy = false;\n    }, 700);\n  });\n  document.getElementById('cr-open').addEventListener('click', () => palette.show());\n</script>",
    "react": ""
   }
  ],
  "card": {
   "ex": "overview",
   "width": 0,
-  "height": 0,
+  "height": 480,
   "stage": "pad"
  },
  "k": "search command palette spotlight quick jump keyboard shortcut slash",
@@ -143,6 +149,14 @@
   {
    "name": "vg-select",
    "cancelable": true
+  },
+  {
+   "name": "vg-close",
+   "cancelable": true
+  },
+  {
+   "name": "vg-open",
+   "cancelable": false
   }
  ],
  "slots": [],

@@ -131,7 +131,7 @@ Accessibility: `aria-current="step"` on the current station.
 Method `play()`. Events: `vg-mute { muted }`, `vg-type`, `vg-end`. Costly actions say "Needs your yes".
 
 Each brand composes this screen: the `--vg-voice-*` tokens (defaults in `tokens/tokens.css`) set the shape and place of the mark, the
-size and alignment of the words, how a key word is drawn and how it arrives, and the call buttons. Over 24 words the type steps down;
+size and alignment of the words, how a key word is drawn and how it arrives, and the call buttons. Over 24 words (16 when three actions or more share the screen) the type steps down;
 the call buttons stay at the bottom of the screen while the rest scrolls.
 
 ## `<vg-not-sure>`

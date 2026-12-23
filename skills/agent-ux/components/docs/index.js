@@ -86,20 +86,42 @@ if (hero) {
   });
   still.addEventListener('change', () => { paint(); frame.replay(); });
 
-  // The two ways to have it: the folder first, because it works as pasted.
+  // The two ways to have it, one at a time: the folder first, because it works as pasted.
   const folder = index.kit.folder;
   const box = $('#h-install');
+  const tabs = document.createElement('div');
+  tabs.className = 'h-ways';
+  tabs.setAttribute('role', 'tablist');
+  tabs.setAttribute('aria-label', 'Two ways to install');
+  box.append(tabs);
   const way = (title, note, node) => {
+    const n = tabs.children.length;
     const d = document.createElement('div');
-    d.innerHTML = `<p class="h-way"><b>${title}</b> ${note}</p>`;
+    d.id = `h-way-${n}`;
+    d.setAttribute('role', 'tabpanel');
+    d.setAttribute('aria-labelledby', `h-tab-${n}`);
+    d.hidden = n > 0;
+    d.innerHTML = `<p class="h-way">${note}</p>`;
     d.append(node);
     box.append(d);
+    tabs.insertAdjacentHTML('beforeend', `<button type="button" role="tab" id="h-tab-${n}" aria-controls="${d.id}" aria-selected="${!n}" tabindex="${n ? -1 : 0}">${title}</button>`);
     return d;
   };
+  const pickWay = (b) => { for (const t of tabs.children) { const on = t === b; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; } };
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pickWay(b); });
+  tabs.addEventListener('keydown', (e) => {
+    const all = [...tabs.children];
+    const to = { ArrowRight: all.indexOf(document.activeElement) + 1, ArrowLeft: all.indexOf(document.activeElement) - 1, Home: 0, End: all.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const b = all[(to + all.length) % all.length];
+    pickWay(b);
+    b.focus();
+  });
   const file = `${hero.lib}/index.js`;
-  way('Any page:', `copy the kit’s folder next to it as <code>${esc(folder)}/</code> and import one file.`, codeBlock(`<link rel="stylesheet" href="${folder}/tokens/tokens.css">\n<link rel="stylesheet" href="${folder}/themes/scoped.css">\n<script type="module" src="${folder}/${file}"></script>\n<${hero.tag} brand="${HERO_BRAND}"></${hero.tag}>`));
+  way('Any page', `Copy the kit’s folder next to it as <code>${esc(folder)}/</code> and import one file.`, codeBlock(`<link rel="stylesheet" href="${folder}/tokens/tokens.css">\n<link rel="stylesheet" href="${folder}/themes/scoped.css">\n<script type="module" src="${folder}/${file}"></script>\n<${hero.tag} brand="${HERO_BRAND}"></${hero.tag}>`));
   if (hero.registry && index.kit.registryBase) {
-    const d = way('React:', 'one line with the shadcn CLI.', registryLine(index, hero.registry));
+    const d = way('React', 'One line with the shadcn CLI.', registryLine(index, hero.registry));
     const note = registryNote(index);
     if (note) { const p = document.createElement('p'); p.className = 'h-swapnote'; p.innerHTML = note; d.append(p); }
   }
@@ -198,6 +220,13 @@ const sections = index.libs.map((l, i, all) => {
   gallery.append(s);
   const fit = () => {
     const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    // A flagship that ends a shelf and has no room left on its row would leave a hole there: the card before it goes after it.
+    const seen = Object.values(cards).filter((c) => !c.hidden);
+    for (const c of Object.values(cards)) c.style.order = '';
+    const last = seen.at(-1);
+    if (cols === 3 && seen.length > 1 && last.classList.contains('h-flag') && !seen.at(-2).classList.contains('h-flag')
+      && seen.slice(0, -1).reduce((n, c) => n + (c.classList.contains('h-flag') ? 2 : 1), 0) % 3 === 2) seen.at(-2).style.order = 1;
+    tail.style.order = 2;
     const cells = Object.values(cards).reduce((n, c) => n + (c.hidden ? 0 : c.classList.contains('h-flag') && cols > 1 ? 2 : 1), 0);
     const left = cols > 1 && cells % cols ? cols - (cells % cols) : 0;
     tail.hidden = !left || !cells;
@@ -264,7 +293,9 @@ chips.addEventListener('click', (e) => {
   if (!b) return;
   state.lib = b.dataset.lib;
   apply();
-  if (document.documentElement.scrollTop > $('.h-filter').offsetTop) scrollTo({ top: $('.h-filter').offsetTop - 56 });
+  reveal(b, chips, 40);
+  // The answer is under the bar: bring it there, from the top of the page as from the middle of the gallery.
+  scrollTo({ top: gallery.getBoundingClientRect().top + scrollY - $('.h-filter').offsetHeight - 56, behavior: scrollY < innerHeight && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
 });
 
 // The gallery is long: a menu of its libraries, always in the bar. It moves the page and leaves nothing selected.

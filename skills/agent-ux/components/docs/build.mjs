@@ -152,7 +152,7 @@ export function parseEvents(body) {
   const add = (text, rest, silent) => {
     for (const n of text.matchAll(/'(vg-[a-z0-9-]+)'/g)) {
       const e = out.get(n[1]) || { name: n[1], cancelable: false };
-      if (/cancelable\s*:\s*true/.test(rest)) e.cancelable = true;
+      if (/cancelable\s*:\s*(?!false)/.test(rest)) e.cancelable = true;
       if (silent) e.bubbles = false;
       out.set(n[1], e);
     }
@@ -167,6 +167,23 @@ export function parseEvents(body) {
     for (const call of body.matchAll(new RegExp(`\\bthis\\.${method[1]}\\(`, 'g'))) add(callArgs(block(body, call.index + call[0].length - 1))[at] || '', options);
   }
   return [...out.values()];
+}
+
+/** The bodies of the classes a part extends, below VgElement: a drawer fires what every layer fires. */
+function inheritedBodies(src, tag, file) {
+  const cls = (src.match(new RegExp(`define\\(\\s*'${tag}'\\s*,\\s*(\\w+)`)) || [])[1];
+  const out = [];
+  for (let name = cls, text = src, at = file; name; ) {
+    const base = (text.match(new RegExp(`class\\s+${name}\\s+extends\\s+(\\w+)`)) || [])[1];
+    if (!base || base === 'VgElement') break;
+    const from = (text.match(new RegExp(`import\\s*\\{[^}]*\\b${base}\\b[^}]*\\}\\s*from\\s*'(\\.[^']+)'`)) || [])[1];
+    if (from) { at = posix.normalize(posix.join(posix.dirname(at), from)); if (!has(at)) break; text = read(at); }
+    const c = text.match(new RegExp(`class\\s+${base}\\b[^{]*\\{`));
+    if (!c) break;
+    out.push(block(text, c.index + c[0].length - 1));
+    name = base;
+  }
+  return out;
 }
 
 export function parseSlots(body) {
@@ -524,7 +541,7 @@ export function build() {
       file: p.file,
       module: has(`${p.lib}/index.js`) ? `${p.lib}/index.js` : p.file,
       props: withValues(parseProps(body), m, index.kit.brands.map((b) => b.id)),
-      events: parseEvents(body),
+      events: parseEvents([body, ...inheritedBodies(src, p.tag, p.file)].join('\n')),
       slots: parseSlots(body),
       reference: { from: sections[p.tag]?.from || '', blocks },
       examples,

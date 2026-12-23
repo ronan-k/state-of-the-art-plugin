@@ -19,7 +19,12 @@
   .h-install { margin-top: 24px; max-width: 720px; display: grid; gap: 14px; }
   .h-install > div { min-width: 0; }
   .h-way { margin: 0 0 7px; font-size: 14px; color: var(--l-fg-2); }
-  .h-way b { color: var(--l-fg); }
+  .h-install > [hidden] { display: none; }
+  .h-ways { display: flex; gap: 22px; border-bottom: 1px solid var(--l-rule-strong); }
+  .h-ways button { position: relative; height: 36px; padding: 0; border: 0; background: transparent; font-size: 15px; font-weight: 600; color: var(--l-fg-2); cursor: pointer; }
+  .h-ways button:hover { color: var(--l-fg); }
+  .h-ways button[aria-selected="true"] { color: var(--l-fg); }
+  .h-ways button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--l-signal); }
   .h-install .l-code pre { padding: 11px 90px 11px 16px; }
   .h-install .l-copy { top: 8px; right: 6px; }
   .h-swapnote { margin: 7px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--l-fg-2); }
@@ -210,7 +215,6 @@
     .h-filter[data-q-open] .h-chips { display: none; }
     .h-install .l-code pre { padding: 42px 16px 12px; }
     .h-install .l-pm .l-line { padding-left: 14px; }
-    .h-install .l-line code { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); padding-right: 16px; }
     .h-live-well { min-height: 240px; }
     .h-live { margin-top: 22px; }
     /* What is playing on one line, its controls and the way in on the next, at a thumb's size */

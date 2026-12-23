@@ -302,12 +302,22 @@ export function fitCard(stage, frame, card) {
   // true for every example of the part, or { id: width } for some, drawn that wide).
   try { const d = el.contentDocument; d.documentElement.scrollTop = 0; d.body.scrollTop = 0; } catch {} // an example that opens with focus inside scrolls its page
   if (card.whole === true) { put(0, 0, base); return; }
+  // A window over the page (drawer, dialog, palette) is the page: show all of it, edge to edge.
+  try {
+    if ([...el.contentDocument.getElementById('stage').children].some((n) => n.shadowRoot?.querySelector('dialog:modal'))) {
+      el.style.width = Math.ceil(W / base) + 'px';
+      stage.removeAttribute('data-tall');
+      put(0, 0, base);
+      return;
+    }
+  } catch {}
   let box = null;
   try {
     const doc = el.contentDocument;
     const root = doc?.getElementById('stage');
     if (root && el.hasAttribute('data-ready')) {
-      for (const n of root.children) {
+      // An open menu or popover hangs outside its part's box: it counts too.
+      for (const n of [...root.children].flatMap((c) => [c, ...(c.shadowRoot?.querySelectorAll(':popover-open') || [])])) {
         const r = n.getBoundingClientRect();
         if (!r.width || !r.height) continue;
         box = box ? { l: Math.min(box.l, r.left), t: Math.min(box.t, r.top), r: Math.max(box.r, r.right), b: Math.max(box.b, r.bottom) } : { l: r.left, t: r.top, r: r.right, b: r.bottom };

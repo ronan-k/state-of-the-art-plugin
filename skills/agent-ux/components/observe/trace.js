@@ -142,13 +142,13 @@ export class VgTrace extends VgObserveElement {
     }
     @container (max-width: 700px) {
       .grid { --name-w: 210px; }
-      .row, .hrow { grid-template-columns: var(--name-w) minmax(0, 1fr) 72px; }
+      .row, .hrow { grid-template-columns: var(--name-w) minmax(0, 1fr) 88px; }
       .c-tok, .c-cost { display: none; }
       .c-dur { padding-right: var(--vg-s-5); }
     }
     @container (max-width: 460px) {
       .grid { --name-w: 128px; }
-      .row, .hrow { grid-template-columns: var(--name-w) minmax(0, 1fr) 74px; }
+      .row, .hrow { grid-template-columns: var(--name-w) minmax(0, 1fr) 80px; }
       .sw { margin-right: 0; }
       .head, .detail, .legend { padding-left: var(--vg-s-5); padding-right: var(--vg-s-5); }
       .hrow .c-name { padding-left: var(--vg-s-5); }

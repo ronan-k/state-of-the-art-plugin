@@ -214,7 +214,7 @@
   "flagship": true,
   "k": "speech microphone mic talk listen audio transcript mute call money refund approve approval confirm consent permission yes voice speak mobile phone app customer",
   "crop": {
-   "top": 250
+   "top": 100
   }
  },
  "vg-waiting": {
@@ -616,6 +616,10 @@
   "d": "Every weight of labelled button, with busy and soon as real states",
   "k": "button primary secondary danger link cta submit loading busy disabled soon add",
   "flagship": true,
+  "crop": {
+   "width": 330,
+   "zoom": 1.5
+  },
   "values": {
    "variant": [
     "primary",

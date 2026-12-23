@@ -73,7 +73,8 @@ a.bb-btn { display: inline-flex; align-items: center; text-decoration: none; }
 
 /* ---------- side by side ---------- */
 #compare { margin-top: 56px; border-top: 1px solid var(--l-fg); }
-.th-scroll { overflow-x: auto; }
+/* Room at the left for the ring of the brand picked */
+.th-scroll { overflow-x: auto; margin-left: -5px; padding-left: 5px; }
 .th-table { width: 100%; min-width: 1120px; border-collapse: collapse; font-size: 14px; line-height: 1.35; }
 .th-table :is(th, td) { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--l-rule); text-align: left; vertical-align: middle; }
 .th-table thead th { font: 500 11.5px var(--l-mono); color: var(--l-fg-3); white-space: nowrap; border-bottom-color: var(--l-fg); }
@@ -114,4 +115,16 @@ a.bb-btn { display: inline-flex; align-items: center; text-decoration: none; }
   .th-chips i { height: 40px; padding-left: 9px; font-size: 17px; }
   .th-chips { font-size: 12.5px; }
   .th-code .l-code pre { padding-right: 16px; }
+}
+@media (max-width: 760px) {
+  .th-table { min-width: 0; }
+  .th-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .th-table, .th-table tbody { display: block; }
+  .th-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; padding: 16px 0; border-bottom: 1px solid var(--l-rule); }
+  .th-table tr:first-child { border-top: 1px solid var(--l-fg); }
+  .th-table :is(tbody th, td) { display: block; padding: 0; border: 0; }
+  .th-table b { white-space: normal; }
+  .th-table .k { white-space: normal; }
+  .th-table td[data-l]::before { content: attr(data-l); display: block; margin-bottom: 2px; font: 500 11px var(--l-mono); color: var(--l-fg-3); }
+  .th-table td:nth-child(8) { grid-column: 1 / -1; order: 1; }
 }

@@ -12,7 +12,7 @@
    "note": "A detail on demand. The page stays alive; Escape or a click elsewhere puts it away.",
    "stage": "pad",
    "width": 0,
-   "height": 0,
+   "height": 300,
    "card": true,
    "imports": [],
    "body": "<vg-popover id=\"po\" label=\"24,90 €\" heading=\"24,90 €, in detail\">\n  <p>Monthly box, 19,90 €</p>\n  <p>Delivery in 48 hours, 5,00 €</p>\n  <a href=\"#rates\">All delivery rates</a>\n</vg-popover>\n<script type=\"module\" data-nocode>\n  if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('po').show();\n</script>",
@@ -25,7 +25,7 @@
    "note": "Small controls live well in it: the change shows on the page behind.",
    "stage": "pad",
    "width": 0,
-   "height": 0,
+   "height": 300,
    "card": false,
    "imports": [],
    "body": "<p id=\"ps-text\">Take the 08:42 to Lisbon, gate B14.</p>\n<vg-popover label=\"Reading\" heading=\"Reading\" width=\"260\">\n  <p><label>Text size<br><input type=\"range\" id=\"ps-size\" min=\"14\" max=\"30\" value=\"16\" autofocus></label></p>\n  <p><label><input type=\"checkbox\" id=\"ps-wide\"> More space between letters</label></p>\n</vg-popover>\n<script type=\"module\">\n  const text = document.getElementById('ps-text');\n  document.getElementById('ps-size').addEventListener('input', (e) => { text.style.fontSize = `${e.target.value / 16}rem`; });\n  document.getElementById('ps-wide').addEventListener('change', (e) => { text.style.letterSpacing = e.target.checked ? '0.08em' : ''; });\n</script>",
@@ -36,7 +36,7 @@
  "card": {
   "ex": "overview",
   "width": 0,
-  "height": 0,
+  "height": 300,
   "stage": "pad"
  },
  "k": "popover floating panel tooltip detail info",
@@ -81,7 +81,16 @@
    "doc": "Width of the panel in px"
   }
  ],
- "events": [],
+ "events": [
+  {
+   "name": "vg-open",
+   "cancelable": false
+  },
+  {
+   "name": "vg-close",
+   "cancelable": false
+  }
+ ],
  "slots": [
   {
    "name": "trigger"

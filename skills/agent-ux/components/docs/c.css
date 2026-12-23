@@ -179,6 +179,7 @@
 .c-sec h3 small { margin-left: 10px; font: 500 11.5px var(--l-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--l-fg-3); }
 
 .c-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 20px; }
+@media (min-width: 981px) { .c-thumbs[data-pairs] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .c-thumb { display: flex; flex-direction: column; padding: 0; border: 1px solid var(--l-rule); border-radius: 10px; background: var(--l-card); overflow: hidden; text-align: left; cursor: pointer; }
 .c-thumb:hover { border-color: var(--l-fg); }
 .c-thumb[aria-pressed="true"] { border-color: var(--l-signal); box-shadow: 0 0 0 1.5px var(--l-signal); }
@@ -200,6 +201,8 @@
 .c-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
 .c-two > div { min-width: 0; }
 .c-two h3 { margin-top: 18px; }
+/* Half a page wide: a long line folds, so nothing hides behind Copy or past the edge */
+.c-two .l-code pre { padding-right: 82px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .c-files { list-style: none; margin: 12px 0 0; padding: 0; columns: 2 200px; column-gap: 24px; font: 12.5px / 1.9 var(--l-mono); color: var(--l-fg-2); }
 .c-files a { overflow-wrap: anywhere; text-decoration-color: var(--l-rule-strong); text-underline-offset: 3px; }
 .c-files a:hover { color: var(--l-signal-text); text-decoration-color: currentColor; }
@@ -276,6 +279,7 @@
   .c-field :is(input:not([type="checkbox"]), select, textarea) { font-size: 16px; }
   .c-field :is(input:not([type="checkbox"]), select) { height: 40px; }
   .c-files { columns: 1; }
+  .c-two .l-code pre { padding-right: 16px; }
   .c-pn a strong { font-size: 18px; }
 }
 

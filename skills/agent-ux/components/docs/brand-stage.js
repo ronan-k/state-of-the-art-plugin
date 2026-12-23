@@ -99,7 +99,7 @@ ${scene ? '' : CHAT}</div>${scene ? '<div class="col" id="scene"></div>' : ''}</
     $('title').textContent = title;
     $('who').textContent = name; $('logo').innerHTML = logo; $('who').parentElement.hidden = !name;
     $('ap').approval = { id: d.caseId, title: 'Refund ' + money + ' to ' + d.customer, tier: 'costly', tool: 'refunds.create', toolLabel: 'Money goes back to the card used for ' + d.order,
-      consequence: 'Only Finance can reverse a refund.', args: { order: d.order, amount: d.amount }, fields: [{ name: 'amount', label: 'Amount in euros', type: 'number', min: 0.01, max: d.amount }], expiresAt: now + 3600000, status: 'pending' };
+      consequence: 'Only Finance can reverse a refund.', args: { order: d.order.replace(/^order /, ''), amount: d.amount }, fields: [{ name: 'amount', label: 'Amount in euros', type: 'number', min: 0.01, max: d.amount }], expiresAt: now + 3600000, status: 'pending' };
     $('rc').action = 'Labelled the case “Refund in full”'; $('rc').target = d.caseId; $('rc').at = now; $('rc').undoUntil = now + 1800000;
     $('steps').steps = [
       { id: 's1', label: 'Read the case and its notes', tool: 'tickets.get', tier: 'read', status: 'done', durationMs: 800 },
