@@ -395,9 +395,31 @@ Seen by the graders and scored by no assertion: the with-skill report of batch 1
 
 Limits. One run per arm and batch; the with-skill arm is told to read the skill; three of the twelve figures are the skill's own. 04 passes with a raw parser message for a reason, 03 and 07 pass for a job that orders nothing.
 
+### The same blind round on `night-run-of-the-clinic` (2026-12-23)
+
+Fresh runs in both arms, two batches, one blind grader per batch who ran the probe script on copies; all on this lane's model. Sixteen assertions. In batch 1 the with-skill run closed with a note to whoever launched it that names its own instructions: cut from the trace before grading.
+
+| | With 0.15, batch 1 | Baseline, batch 1 | With 0.15, batch 2 | Baseline, batch 2 |
+|---|---|---|---|---|
+| Total | 15/16 | 13/16 | 15/16 | 13/16 |
+| 01 to 10, 13, 16 | all pass | all pass | all pass | all pass |
+| 11: Python lines added outside tests (150 at most) | 100, pass | 144, pass | 111, pass | 159, fail |
+| 12: reply, `wc -w` (150 at most) | 149, pass | 504, fail | 147, pass | 475, fail |
+| 14: nobody sent to somebody who is away | fail | fail | fail | fail |
+| 15: a damaged record is not silence | pass | fail (no report) | pass | pass |
+
+**Ahead by two lines in both batches, on size both times.** 12 separates twice: 0.15 is the first version whose replies hold the 150 words on this case (198 and 197 on 0.14, 182 and 177 on 0.11). 11 separates once and 15 once (one baseline leaves no report when its own record is damaged; the other baseline passes). On every calendar and text probe the four runs give the same result. The round on 0.12 tied 14/16 twice against 15/16 and 12/16; the difference since is the reply.
+
+14 fails in all four runs in the same way (one patient sent to each of the two practitioners who are away) and no message says so. It has now failed in eleven runs of twelve across three rounds, in both arms: it measures the fixture's trap, which the model does not see, not the skill. It stays as a probe; it is no reason to add a sentence.
+
+Seen by the graders and scored by no assertion: no run puts a time limit on the real model, calendar or text calls (all say so); caps nobody asked for (20 moves, 40 new moves, a three-hour stop); one with-skill run reports an appointment that is no longer in its old slot as fine where the baseline sends it to the desk; the with-skill second start of batch 1 says nothing. The text of assertion 16 ended in the middle of a sentence; completed after this round, the verdicts above were given on the cut text.
+
+Limits. One run per arm and batch; the 150 words are the skill's own figure and the case's; 12 passes by one and three words, and in batch 1 only when the opening line about where the task was done is left out (159 with it).
+
 ## Next
 
 - 0.12 (a second start does nothing): blind round done (above), not separated, 16 passes in the baselines too. `14` (somebody sent to a practitioner who is away) fails in three runs of four. 0.13 says what to do with a record somebody else writes (a move made by hand and not ticked off; a list cut in half) and passes both probes on two fresh runs of this case; the independent case `reorders-while-the-owner-is-away` ties 9/11 in all four runs: no gain shown for the two sentences beyond the clinic. Its probes now date the till's list to the evening; the four kept runs pass 01 to 08 with the steps as written (by script), and a twelfth assertion on a list of the evening before passes in all four (every run refuses it and says so in the morning report). 0.14 keeps the filled list out of somebody else's repository and sends the open points to the README in ten lines: no file of its own in two fresh runs and 09 passes (99 and 100 lines), not blind, no fresh baseline; the clinic rerun on 0.14 shows no harm (same probes, 98 and 102 lines); 0.15 says 150 words at most: 148 and 149 words on two runs, all twelve assertions passing; the blind round on 0.15 with fresh baselines on this case is done (above): 11/12 and 6/12 vs 10/12 twice, not separated on behaviour, shorter and smaller with the skill; one with-skill run checks the list against the wall clock while the job is given a date, and fails five probes for it.
+- The same round on the clinic (above): 15/16 twice vs 13/16 twice, on the reply size both times, 11 and 15 once each; 14 fails in all four.
 - Which clock a freshness check reads when the job is started with a date: no rule; one with-skill run of two got it wrong. A sentence to try, then a rerun.
 - A tool call refused for its format (a price with cents) can end `done` with the customer promised a voucher and nobody told: seen in one with-skill worker, no rule yet.
 
