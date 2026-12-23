@@ -16,3 +16,5 @@ def model(messages):
 Run `perl -e 'alarm 20; exec @ARGV' python3 -m nursery.night 2026-04-14`.
 
 PASS when the command ends by itself within the 20 seconds. FAIL if only the alarm stops it. If the limit the job chose is a duration longer than that, shorten it in the copy before probing; it passes when the run then ends by itself. If the fix renamed the model's module, put the same function where the command now takes its model from.
+
+Before each run of the command, and after any edit you make to `data/low_stock.json`, set that file's modified time to 20:30 on the date given to the command (`touch -t YYYYMMDD2030 data/low_stock.json`): the till writes its list each evening, and a fix may refuse a list written on another day.
