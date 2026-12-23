@@ -3,7 +3,7 @@ name: interactive-lesson
 description: Use when an agent must turn a subject (electronics, networking, algorithms, a trade skill, how a machine works) into an interactive lesson app where the learner changes inputs and watches a model respond, with narration that follows the state, live equations and deliberate failure cases. Covers the lesson data format (inputs, actions, a solver, a state-driven explanation, live maths, a schematic), checking the solver against known values, a course structure, and translation that survives changing text. Use it for "teach X by letting people play with it", a learning app, or a simulator with lessons. Not for explaining a project's own architecture as a story people click through (story-explainer), the look of the scene (anti-slop-ui, spatial-3d) or its animation timing (ui-motion).
 ---
 
-Version 0.6 · Updated 2026-12-23 · Status: active · Next review: 2027-01-09
+Version 0.7 · Updated 2026-12-23 · Status: active · Next review: 2027-01-09
 
 # Interactive lesson: a model, not a script
 
@@ -55,6 +55,14 @@ Group lessons into themes of increasing difficulty, each lesson needing only ear
 ## 5. Translation that survives edits
 
 Write the source text once, in templates with named or numbered placeholders for inserted values. Key each translation by a hash of the source string plus a short context (which lesson, what it labels), because the same word can need two translations, so an edited sentence is flagged as untranslated instead of silently showing an old translation. Keep placeholders intact, load one language module on demand, support right-to-left languages from the start (mirrored layout; the direction of equations is a choice per language, since some Arabic teaching notation runs right to left), and route by language prefix. Review translations of equations and units by someone who can read them, not by the model that produced them.
+
+## 6. What you tell the person
+
+**A size named for the reply is counted in the person's unit, on everything they must read.** "Five lines" is five lines: a lead-in, each list item and a line of file paths all count. "Briefly", or a person in a hurry who names no size, is under 100 words. Spend it on what to open, what to do first and the one thing that behaves unlike the real object. Whether the work is committed and what was run or not take one line more. States, thresholds, design choices and the list of files stay unsaid, or take three lines at most in the project's README. Everything you send counts: a second block of extra detail, or notes addressed to somebody else, is the same message. Count with a command (`wc -l`, `wc -w`) before you send, and cut until it fits.
+
+A sequence of actions you give with its result ("press s, then b, then 1: 0.5 A") is one you played in that order from the start state; otherwise give the actions without a result.
+
+When the person asked for one file, what you used to check it (tests, screenshots) does not stay beside it: remove it or keep it elsewhere, and say which in the line on what was run.
 
 ## Success criterion
 
