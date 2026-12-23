@@ -150,7 +150,7 @@ Limits: as round 5; the two rounds were run an hour apart with the same prompts,
 
 ## Next
 
-- `the-red-test-says-26` (rounds 5 and 6): it does not separate on substance. Before any further run, settle 09 against 08: either the size is counted in lines, as the person named it, or 08 asks for fewer facts; and decide whether the warning that the view was not opened counts as asked for. A line on where the fix is left (in place, side branch, nothing) would score the only difference seen.
+- `the-red-test-says-26` (rounds 5 and 6): it does not separate on substance. Settled on 2026-12-23, not rerun: both stay, because the four facts of 08 fit in 44 words (the example is now in 09), and a warning about the view is not counted as unasked, since the person shows that view at 9. A line on where the fix is left (in place, side branch, nothing) would score the only difference seen.
 - A reply rule for a named size was tried and withdrawn (round 6, no gain over the baseline). If tried again, test it on a request whose baseline replies are long (the engine case: 635 and 700 words), not on this one.
 - Running the old code to compare: on a copy of the folder, never by setting the person's uncommitted work aside.
 - Whether the what-if answers the question asked: a default window in which the loss shows, and the assumption that drives the figure named (seen in both arms in round 4).
