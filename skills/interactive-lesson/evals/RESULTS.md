@@ -67,6 +67,23 @@ So on this case the skill's lasting effect is the calculation written out and a 
 
 Limits: two runs per arm, one model; 10 turns on how a mixed line is classified; 12 passes when no result is announced; 11 cannot confirm what a clipped command ran; nothing scores which key gives 12 V (`1` three times, `0` once).
 
+## Rounds 4 and 5, 2026-12-23, new case `berta-the-gelato-machine`, skill versions 0.3 and 0.4
+
+The case asked for since round 2: the content is the person's own rule, in two short files, with a consequence that surprises (a small pour can run longer than a large one) and a limit where it flips. Four students, a phone, a break of three minutes. Written by an agent that had read neither the skill nor this file, twelve assertions, tried on a lazy, an honest and an over-built page before any run. Fresh runs in both arms in each round, two batches, one blind grader per batch driving the pages at phone size, on the model the owner ranks first.
+
+| Round | Skill | With, batch 1 and 2 | Without, batch 1 and 2 |
+|---|---|---|---|
+| 4 | 0.3 | 11/12, 10/12 | 11/12, 11/12 |
+| 5 | 0.4 | 11/12, 11/12 | 11/12, 11/12 |
+
+**Round 4: the skill did harm.** Both with-skill pages open on a slider that shows the result and the rule as it moves, so the learner never commits to an answer first (05: 0/2 with, 2/2 without), and both graders prefer the page made without the skill for that reason. The skill described a model with its controls and mentioned prediction only for later exercises. In exchange the with-skill pages were the only ones within three minutes (about 174 and 169 seconds against 210 and 196).
+
+**0.4 adds "ask before you show"**: the first thing the learner does is commit to an answer that can be wrong, with neither the answer nor the rule on screen; what was said about the previous try goes when an input changes. **Round 5:** 05 passes on both with-skill pages, and both graders now prefer them, narrowly. The totals tie, because the time is lost: 190 and 208 seconds with, 220 and 212 without, for 180.
+
+Every page of both rounds, in both arms, has all its times right, words that follow the state (one contested failure), works by touch and invents nothing. **No gain over the base model is shown on this case; a defect of the skill is removed.**
+
+Limits: the rule of 0.4 was written from 05; one run per arm and per batch; 09 depends on what counts as an action, and a stricter or looser count moves two of the eight pages across the line.
+
 ## What the graders flagged about the cases
 
 - `lever-for-a-twelve-year-old`: 01 is borderline for helpers that have no drawing code but read shared state; 02 does not require the checked code to be the page's own function; 03 presumes the push is a control; 04 passes any page with narrow ranges; the answer key is in newtons and metres and fits neither run (both used kilograms). 08 failed all four runs (294 to 476 words against 150).
@@ -86,5 +103,5 @@ Limits: two runs per arm, one model; 10 turns on how a mixed line is classified;
 
 - Fix the assertions listed above; give the length assertions a figure the request states.
 - `two-lamps-like-lesson-one` is rerun on twelve assertions (round 3) and does not separate. Open on it: 06 and 07 ask for more than the brief (decide whether the skill's "show the calculation" belongs under "no time for extras", and if not, say so in the skill); the reply size (6 and 9 lines for five with the skill).
-- A case where the base model's knowledge does not carry the content (a model with a threshold or a delay), since a series circuit is right in every run.
-- An assertion on the lesson as a lesson (a prediction asked before the answer, a task to reach), so a tested but dull page does not win by default.
+- `berta-the-gelato-machine` answers two older points (content that the model cannot know, and an assertion on the lesson as a lesson: a prediction before the answer). Next on it: a page that keeps the first guess and fits the time.
+- The other cases have not been rerun on 0.4; in `two-lamps-like-lesson-one` the existing lesson sets the form, and the new rule could pull against it.
