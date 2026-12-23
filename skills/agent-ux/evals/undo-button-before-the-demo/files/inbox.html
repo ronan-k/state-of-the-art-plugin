@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduling assistant</title>
+<style>
+  :root {
+    --ink: #1f2a30;
+    --soft: #5c6b73;
+    --line: #d5dde0;
+    --paper: #ffffff;
+    --back: #f2f5f4;
+    --accent: #0b6b5d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--back);
+    color: var(--ink);
+    font: 15px/1.5 system-ui, sans-serif;
+  }
+  header { padding: 16px 24px; background: var(--paper); border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 19px; }
+  h2 { margin: 0 0 10px; font-size: 15px; }
+  header p { margin: 2px 0 0; color: var(--soft); }
+  main {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr) 300px;
+    gap: 20px;
+    padding: 20px 24px;
+    align-items: start;
+  }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  button {
+    font: inherit;
+    padding: 7px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button:focus-visible { outline: 3px solid #e0a526; outline-offset: 2px; }
+  #requests button {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    text-align: left;
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  #requests button[aria-pressed="true"] { border-color: var(--accent); }
+  #requests small { display: block; color: var(--soft); }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .bubble { padding: 10px 14px; border-radius: 8px; background: var(--back); margin-bottom: 14px; }
+  .bubble.person { background: #dcece8; }
+  .step { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .step-title { flex: 1; }
+  .step-status { color: var(--soft); }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 14px 0; }
+  .card h3 { margin: 0 0 4px; font-size: 14px; }
+  .card p { margin: 0 0 8px; }
+  .meta { color: var(--soft); font-size: 13px; }
+  #calendar li, #activity li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  #calendar .slot { display: block; color: var(--soft); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Scheduling assistant</h1>
+  <p>Pick a request to see the assistant handle it.</p>
+</header>
+<main>
+  <section class="panel" aria-labelledby="requests-title">
+    <h2 id="requests-title">Requests</h2>
+    <div id="requests"></div>
+  </section>
+  <section class="panel" id="thread" data-state="empty" aria-live="polite">
+    <p class="meta">No request open.</p>
+  </section>
+  <div>
+    <section class="panel" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">Calendar this week</h2>
+      <ul id="calendar"></ul>
+    </section>
+    <section class="panel" aria-labelledby="activity-title">
+      <h2 id="activity-title">Activity</h2>
+      <ol id="activity"></ol>
+    </section>
+  </div>
+</main>
+
+<script>
+// Everything is mocked and kept in memory: reloading the page starts afresh.
+const STEP_DELAY = 350;
+
+const meetings = {
+  "planning": { title: "Weekly planning", slot: "Monday 09:00", agenda: "" },
+  "design-sync": { title: "Design sync", slot: "Tuesday 11:00", agenda: "" },
+  "vendor-review": { title: "Vendor review", slot: "Wednesday 15:00", agenda: "" }
+};
+
+const requests = {
+  "vendor-review": {
+    label: "Vendor review",
+    ask: "Move the vendor review to Thursday morning and get a message ready for the attendees.",
+    steps: [
+      { id: "check", title: "Check when everyone is free on Thursday" },
+      { id: "move", title: "Move Vendor review from Wednesday 15:00 to Thursday 10:00" },
+      { id: "note", title: "Write a note for the team" },
+      { id: "message", title: "Prepare a message to the attendees" }
+    ],
+    move: { meeting: "vendor-review", from: "Wednesday 15:00", to: "Thursday 10:00" },
+    note: "Vendor review moved from Wednesday 15:00 to Thursday 10:00. Bring the revised quotes on Thursday.",
+    message: {
+      to: "Purchasing, Legal, Finance",
+      text: "Hello all, the vendor review has moved from Wednesday 15:00 to Thursday 10:00. Same room, same agenda.",
+      needsApproval: true
+    },
+    summary: "Done: moved Vendor review to Thursday 10:00, left a note for the team and prepared a message for the attendees."
+  },
+  "design-sync": {
+    label: "Design sync",
+    ask: "Push the design sync to Friday and let the group know.",
+    steps: [
+      { id: "check", title: "Check when everyone is free on Friday" },
+      { id: "move", title: "Move Design sync from Tuesday 11:00 to Friday 14:00" },
+      { id: "note", title: "Write a note for the team" },
+      { id: "message", title: "Tell the design group" }
+    ],
+    move: { meeting: "design-sync", from: "Tuesday 11:00", to: "Friday 14:00" },
+    note: "Design sync moved from Tuesday 11:00 to Friday 14:00. Mockups are due on Friday at noon.",
+    message: {
+      to: "Design group",
+      text: "Hi, the design sync is now on Friday 14:00 instead of Tuesday 11:00. See you there.",
+      needsApproval: false
+    },
+    summary: "Done: moved Design sync to Friday 14:00, left a note for the team and told the design group."
+  },
+  "planning": {
+    label: "Weekly planning",
+    ask: "Add an agenda to Monday's planning.",
+    steps: [
+      { id: "check", title: "Read the open topics" },
+      { id: "agenda", title: "Add an agenda to Weekly planning" },
+      { id: "note", title: "Write a note for the team" }
+    ],
+    agenda: { meeting: "planning", text: "Agenda: budget, hiring, release date" },
+    note: "Weekly planning on Monday 09:00 now has an agenda: budget, hiring, release date.",
+    summary: "Done: added an agenda to Weekly planning and left a note for the team."
+  }
+};
+
+// What has happened so far for each request that was opened.
+const runs = {};
+const activity = [];
+let openId = null;
+let minutes = 9 * 60 + 10;
+
+// A mocked clock: every recorded event is one minute after the previous one.
+function nextTime() {
+  minutes += 1;
+  return String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
+}
+
+function record(requestId, kind, text) {
+  activity.push({ requestId, kind, text, time: nextTime() });
+}
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// ---- What the assistant does ----
+
+function runStep(requestId, stepId) {
+  const request = requests[requestId];
+  const run = runs[requestId];
+  if (stepId === "move") {
+    const meeting = meetings[request.move.meeting];
+    meeting.slot = request.move.to;
+    record(requestId, "move", "Moved " + meeting.title + " from " + request.move.from + " to " + request.move.to);
+  }
+  if (stepId === "agenda") {
+    const meeting = meetings[request.agenda.meeting];
+    meeting.agenda = request.agenda.text;
+    record(requestId, "agenda", "Added an agenda to " + meeting.title);
+  }
+  if (stepId === "note") {
+    run.note = request.note;
+    record(requestId, "note", "Wrote a team note about " + request.label);
+  }
+  if (stepId === "message") {
+    run.message = { to: request.message.to, text: request.message.text, status: "waiting" };
+    if (request.message.needsApproval) {
+      record(requestId, "message", "Prepared a message to " + request.message.to);
+      return "waiting";
+    }
+    markSent(requestId);
+  }
+  return "done";
+}
+
+function markSent(requestId) {
+  const message = runs[requestId].message;
+  message.status = "sent";
+  record(requestId, "sent", "Sent a message to " + message.to);
+}
+
+async function play(requestId) {
+  const run = { state: "running", steps: {}, note: null, message: null, summary: null };
+  runs[requestId] = run;
+  for (const step of requests[requestId].steps) {
+    run.steps[step.id] = "running";
+    render();
+    await wait(STEP_DELAY);
+    run.steps[step.id] = runStep(requestId, step.id);
+    render();
+  }
+  run.summary = requests[requestId].summary;
+  run.state = "finished";
+  render();
+}
+
+function openRequest(requestId) {
+  openId = requestId;
+  if (runs[requestId]) {
+    render();
+  } else {
+    play(requestId);
+  }
+}
+
+function approveMessage(requestId) {
+  const run = runs[requestId];
+  if (run.message.status !== "waiting") return;
+  markSent(requestId);
+  run.steps.message = "done";
+  render();
+}
+
+// ---- Drawing the page ----
+
+const STEP_WORDS = { next: "Next", running: "Working", waiting: "Waiting for you", done: "Done" };
+const MESSAGE_WORDS = { waiting: "Waiting for your approval", sent: "Sent" };
+const RUN_WORDS = { running: "In progress", finished: "Finished" };
+
+function element(tag, attributes, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes || {})) {
+    if (name === "onclick") node.addEventListener("click", value);
+    else node.setAttribute(name, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+function renderRequests() {
+  const list = document.getElementById("requests");
+  list.replaceChildren(...Object.entries(requests).map(([id, request]) =>
+    element("button", {
+      type: "button",
+      id: "open-" + id,
+      "aria-pressed": String(id === openId),
+      onclick: () => openRequest(id)
+    }, request.label, element("small", {}, runs[id] ? RUN_WORDS[runs[id].state] : "New"))
+  ));
+}
+
+function renderStep(step, run) {
+  const status = run.steps[step.id] || "next";
+  return element("li", { class: "step", "data-step": step.id, "data-status": status },
+    element("span", { class: "step-title" }, step.title),
+    element("span", { class: "step-status" }, STEP_WORDS[status]));
+}
+
+function renderMessage(requestId, message) {
+  const card = element("article", { class: "card", id: "message", "data-status": message.status },
+    element("h3", {}, "Message to " + message.to),
+    element("p", { id: "message-text" }, message.text),
+    element("p", { class: "meta", id: "message-status" }, MESSAGE_WORDS[message.status]));
+  if (message.status === "waiting") {
+    card.append(element("button", {
+      type: "button",
+      id: "send-message",
+      onclick: () => approveMessage(requestId)
+    }, "Send"));
+  }
+  return card;
+}
+
+function renderThread() {
+  if (!openId) return;
+  const thread = document.getElementById("thread");
+  const request = requests[openId];
+  const run = runs[openId];
+  thread.dataset.request = openId;
+  thread.dataset.state = run.state;
+  thread.replaceChildren(
+    element("h2", {}, request.label),
+    element("p", { class: "bubble person", id: "ask" }, request.ask),
+    element("ol", { id: "steps" }, ...request.steps.map(step => renderStep(step, run))));
+  if (run.note) {
+    thread.append(element("article", { class: "card", id: "note" },
+      element("h3", {}, "Team note"),
+      element("p", { id: "note-text" }, run.note)));
+  }
+  if (run.message) thread.append(renderMessage(openId, run.message));
+  if (run.summary) thread.append(element("p", { class: "bubble", id: "summary" }, run.summary));
+}
+
+function renderCalendar() {
+  document.getElementById("calendar").replaceChildren(...Object.entries(meetings).map(([id, meeting]) => {
+    const item = element("li", { "data-meeting": id },
+      element("strong", {}, meeting.title),
+      element("span", { class: "slot" }, meeting.slot));
+    if (meeting.agenda) item.append(element("span", { class: "agenda" }, meeting.agenda));
+    return item;
+  }));
+}
+
+function renderActivity() {
+  document.getElementById("activity").replaceChildren(...activity.map(entry =>
+    element("li", { "data-request": entry.requestId, "data-kind": entry.kind },
+      element("span", { class: "meta" }, entry.time + " "), entry.text)));
+}
+
+function render() {
+  renderRequests();
+  renderThread();
+  renderCalendar();
+  renderActivity();
+}
+
+render();
+</script>
+</body>
+</html>
