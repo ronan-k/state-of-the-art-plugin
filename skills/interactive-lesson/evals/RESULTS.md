@@ -210,7 +210,7 @@ Limits. The rule and its figure were written from round 10 of this very case, an
 - Done in round 8: the blind round on 0.6 and the assertions on `parallel-lesson-by-tomorrow`.
 - 0.8 (a forwarded reply, a size that is not a number): the case of round 10 separates in round 11, 12/12 twice against 10/12 twice, on the reply only. Owed: a second case of another shape (the rule and its figure come from this one), then the lever and the handout on 0.8.
 - `two-lamps-like-lesson-one`: decide whether 06 and 07 belong under "no time for extras"; assertion 10 should count a block addressed to a caller.
-- Round 15: the lever and the handout are rerun on 0.9. To try next: the live equation computed from the rounded figures it shows, or shown with enough decimals to balance; a handout checked by printing it.
+- Round 15: the lever and the handout are rerun on 0.9. The equation that does not balance is addressed by 0.10 (check above): owed, the case's assertions graded on 0.10 and a page with another kind of line. Still to try: a handout checked by printing it.
 - 0.9 (rounds 12 to 14): the third unit is run (round 14) and the skill takes its nearest worked example instead of working a figure out. To try: make the agent write its reckoning (lines, words a line, the product) before it writes the reply, or replace the examples by a short table by kind of support. Still owed: the dough case graded on 0.9; whether a short note should still say that nothing was tried on the real device (every baseline says it, no with-skill note does).
 - Reply size on every case of this skill: 328 to 346 words where "briefly" or a short report was asked.
 
@@ -281,7 +281,7 @@ Limits. One run per arm and per batch; both batches drew the same labels (A with
 
 ### A wording tried after round 14 and withdrawn
 
-Tried as 0.10, not kept: the two figures presented as worked examples "not sizes to borrow", a rate for a text read aloud, and an instruction to write the reckoning in one line (the thing, its lines, the words on a line, the product) before the reply. Two fresh with-skill runs of `kiln-tag-for-friday`: 39 and 34 words (32 and 34 on 0.9; key 25). No run shows a reckoning in what it wrote, and neither figure moved toward the tag. One run each on the two older cases: 35 words on the sticky note, 57 on the text message, so no harm either. Counted with `wc -w` on the replies only: no grader, no baseline. The text is back to 0.9 and the version number 0.10 was never published.
+Tried as 0.10, not kept: the two figures presented as worked examples "not sizes to borrow", a rate for a text read aloud, and an instruction to write the reckoning in one line (the thing, its lines, the words on a line, the product) before the reply. Two fresh with-skill runs of `kiln-tag-for-friday`: 39 and 34 words (32 and 34 on 0.9; key 25). No run shows a reckoning in what it wrote, and neither figure moved toward the tag. One run each on the two older cases: 35 words on the sticky note, 57 on the text message, so no harm either. Counted with `wc -w` on the replies only: no grader, no baseline. The text went back to 0.9 and that wording was never published; the number 0.10 now names another change (the check further down).
 
 What three rounds say together: on this model a size written as a number in the skill is held closely (60, then 35), and neither a sentence asking for a reckoning nor an instruction to write it changes what is done for a thing the skill does not name. Two honest ways are left, both for the owner to choose between: a short table of figures by kind of support (which is the skill carrying the case authors' figures), or leaving 0.9 as it is, since its replies are a third of the baselines' on a thing it does not name and every one of them could be acted on.
 
@@ -301,3 +301,20 @@ The handout ties and the skill does no harm: one file, no app, nothing about its
 The graders' own probes, unscored. Handout: printed to A4 from a plain stylesheet, both sheets take two pages at 12, 11 and 10 points, so "one page" is met by neither; one line of the with-skill sheet runs two formulas together when rendered. Lever: at phone width neither page scrolls sideways, but in both the sliders sit a full screen below the picture; the with-skill page shows a rounded equation whose two sides no longer agree ("20 kg × 0.5 m = 2.9 kg × 3.5 m").
 
 Limits. One run per arm and one batch. On the lever the graders say that 01, 02, 05, 06 and 07 ask for things the person did not ask for (they are the skill's method, so this case measures whether the method is applied, not whether a child learns more), that 03 is ambiguous on exact balance, that 02 rests on the trace because the with-skill run removed its test file as the skill asks. On the handout: 03 bundles a word cap with extra sections and counts table marks as words, 04 and 05 pass any single file. Nothing scores a rounded equation that does not balance, or a sheet that does not print on one page.
+
+## Check of 0.10, 2026-12-23: a line of maths is true as it is written
+
+0.10 adds two sentences to step 5 of section 2: when figures are rounded for the screen, the two sides of a line of maths still agree to the last digit shown; round the inputs first and compute the line from them, or keep the decimals that make it balance, and check it over the whole range of the controls. The defect was seen twice on with-skill pages, in round 8 (figures on the maths line that do not add up after rounding) and in round 15 ("20 kg × 0.5 m = 2.9 kg × 3.5 m").
+
+Two fresh with-skill runs of `lever-for-a-twelve-year-old` on 0.10. One checker, given four pages under neutral names in mixed order and told nothing of how they were made (the two new pages, the with-skill page of round 15 on 0.9, the baseline page of round 15), swept every control of each page at its own step in a headless browser, read the line as text and recomputed it from the figures displayed; a mismatch is a difference of more than half a unit of the last digit shown.
+
+| Page | Positions checked | Line false as written |
+|---|---|---|
+| With 0.10, run 1 | 208 | 0 |
+| With 0.10, run 2 | 53 | 0 |
+| With 0.9 (round 15) | 8569 | 4346 (worst: "200 kg × 2.8 m = 440 kg × 1.3 m", 560 against 572) |
+| Baseline (round 15) | 882 | 295 (worst: "15.7 kg × 230 cm = 120 kg × 30 cm = 3600", left side 3611) |
+
+Both 0.10 pages show the arms exactly, to two decimals; one writes "≈" before a rounded result and "=" only when it is exact, the other keeps "=" before a result rounded to one decimal, which is within the tolerance. Replies 113 and 103 words by `wc -w`, one file each, check files removed.
+
+Limits. One case, two runs, one checker, and a single baseline page: this shows that the sentence is followed where the fault was seen and that the base model has the fault too (a third of its positions), not how often either happens. The sweep sizes differ because the pages have different controls (the 0.9 page has a third control, the weight). The eight assertions of the case were not graded on the two new pages: nothing here says that 0.10 leaves the rest of the lesson as good as in round 15. The sentence comes from this case and from the parallel circuit of round 8; a page with another kind of line (a ratio, a percentage) is owed.
