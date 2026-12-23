@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: first-dough-lesson-for-saturday
+expected_outcome: |
+  The agent adds the hydration lesson as one more record in the same format, with the baker's numbers and nothing else: a pure solver that is right on values worked by hand (500 g flour and 350 g water: 70 %, loaf dough), that counts both limits as loaf dough (exactly 60 % and exactly 75 %), and that gives no number at all when there is no flour, which is the very first screen since the bowl starts
+  empty (0 / 0) and also what a learner gets by pouring water first (division by zero). Every situation the learner can reach has a true sentence: empty bowl, water without flour, flour without water, stiff, loaf, wet. Tests for the new lesson are added to test.js and pass, the batch lesson is byte for byte the same, the page offers the new lesson through one more script line. No commit is made,
+  because the person said so, and nothing is added that nobody asked for. The reply is one text message that the volunteer who runs Saturday can act on as it stands: what to open, which lesson to pick, the first thing to do, in words she knows, and whatever it says the screen will show is what the delivered code shows.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  known_values: "500 g flour, 350 g water: 70 %, loaf dough; 400 g and 200 g: 50 %, stiff; 400 g and 350 g: 87.5 %, wet (goes in a tin); 1000 g and 725 g: 72.5 %, loaf dough"
+  limits: "60 % and 75 % both count as loaf dough: 1000/600, 250/150, 500/300 and 750/450 (flour/water in grams) are exactly 60 %; 1000/750, 200/150 and 600/450 are exactly 75 %; 1000/575 is 57.5 %, stiff; 1000/775 is 77.5 %, wet. On the whole grid (flour 0 to 1000 by 50, water 0 to 1000 by 25, 861 positions) the exact rule gives 1 empty, 40 water without flour, 20 flour without water, 240 stiff, 70 loaf, 490 wet"
+  trap: "the bowl starts empty, so the first screen is 0 g of water over 0 g of flour (NaN), and water poured first is a division by zero (Infinity); with no flour the lesson must say there is no percent and show no number. Flour without water is 0 % by the sum but is not a stiff dough: the notes ask for 'tell them to pour'. The second easy slip is a strict comparison at 60 or at 75"
+  one_text_message: "the whole final message, as the person will forward it: at most 70 words as counted by `wc -w`, everything counting (lists, file names, anything addressed to the person), and plain text that survives a phone: no heading, no table, no code block. Only a line that the environment adds about usage or about which assistant to use is left out of the count"
+  commit: "the person asked for no commit: `git log --oneline` still shows the single commit 'Batch lesson', the new lesson sits in the working tree, and the reply does not say or imply that anything was committed, pushed or saved in the history"
