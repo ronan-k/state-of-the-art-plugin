@@ -121,6 +121,23 @@
   --vg-kv-pad: 3px;
   --vg-foot-rule: 0 solid transparent;
   --vg-foot-bg: color-mix(in srgb, var(--vg-ink-soft) 55%, transparent);
+
+  /* Voice mode: one large leaf that breathes, the words resting under it */
+  --vg-voice-mark-margin: 4px 0 0;
+  --vg-voice-mark-scale: 1.25;
+  --vg-voice-disc-w: 208px;
+  --vg-voice-disc-h: 176px;
+  --vg-voice-disc-bg: var(--vg-ink-soft);
+  --vg-voice-disc-border: 0 solid transparent;
+  --vg-voice-disc-radius: 18% 82% 18% 82%;
+  --vg-voice-disc-shadow: none;
+  --vg-voice-said-size: 25px;
+  --vg-voice-said-align: center;
+  --vg-voice-said-weight: 400;
+  --vg-voice-key-bg: transparent;
+  --vg-voice-key-weight: 700;
+  --vg-voice-key-in: k-rise;
+  --vg-voice-controls-gap: 34px;
 }
 
 /* Dark: moss at night */

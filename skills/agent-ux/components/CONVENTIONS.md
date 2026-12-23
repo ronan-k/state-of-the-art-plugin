@@ -149,3 +149,4 @@ A framed surface reads how it is built, not only its colours, so a brand can cha
 `background: var(--vg-frame-image, none), var(--vg-frame-bg, var(--vg-surface)); border: var(--vg-frame-border, var(--vg-border)); border-radius: var(--vg-frame-radius, var(--vg-radius)); box-shadow: var(--vg-frame-shadow, none);`
 Header strips, tier marks, label and value rows, footers and button rows have their own tokens (`--vg-head-*`, `--vg-mark-*`,
 `--vg-kv-*`, `--vg-foot-*`, `--vg-action*`). They are listed with their defaults in `tokens/tokens.css`; the defaults draw the plain card.
+Voice mode is composed the same way with `--vg-voice-*`.

@@ -170,6 +170,11 @@
     "kind": "prose",
     "topic": "notes",
     "html": "<p>Method <code>play()</code>. Events: <code>vg-mute { muted }</code>, <code>vg-type</code>, <code>vg-end</code>. Costly actions say &quot;Needs your yes&quot;.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Each brand composes this screen: the <code>--vg-voice-*</code> tokens (defaults in <code>tokens/tokens.css</code>) set the shape and place of the mark, the size and alignment of the words, how a key word is drawn and how it arrives, and the call buttons. Over 24 words the type steps down; the call buttons stay at the bottom of the screen while the rest scrolls.</p>"
    }
   ]
  },

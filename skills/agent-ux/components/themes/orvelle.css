@@ -139,6 +139,27 @@
   --vg-kv-justify: end;
   --vg-foot-rule: 0 solid transparent;
   --vg-actions-justify: center;
+
+  /* Voice mode: a dictated letter, the mark signs under it */
+  --vg-voice-mark-order: 3;
+  --vg-voice-mark-margin: 0;
+  --vg-voice-mark-scale: 0.62;
+  --vg-voice-disc-w: 72px;
+  --vg-voice-disc-h: 60px;
+  --vg-voice-disc-bg: transparent;
+  --vg-voice-disc-border: 0 solid transparent;
+  --vg-voice-disc-shadow: none;
+  --vg-voice-said-size: 32px;
+  --vg-voice-said-weight: 400;
+  --vg-voice-said-align: center;
+  --vg-voice-said-margin: 22px 0 0;
+  --vg-voice-key-bg: var(--vg-fg);
+  --vg-voice-key-h: 1px;
+  --vg-voice-key-weight: 400;
+  --vg-voice-key-style: italic;
+  --vg-voice-controls-gap: 0px;
+  --vg-voice-btn-radius: 0px;
+  --vg-voice-btn-flex: 1 1 0;
 }
 
 /* Dark: ivory on noir */

@@ -136,6 +136,27 @@
   --vg-title-size: 25px;
   --vg-kv-weight: 700;
   --vg-action-flex: 1 1 auto;
+
+  /* Voice mode: the customer speaks in a balloon */
+  --vg-voice-mark-margin: 0;
+  --vg-voice-disc-w: 112px;
+  --vg-voice-disc-h: 112px;
+  --vg-voice-disc-bg: var(--vg-ink);
+  --vg-voice-disc-border: 3px solid var(--vg-line-strong);
+  --vg-voice-mark-fg: var(--vg-on-ink);
+  --vg-voice-said-size: 25px;
+  --vg-voice-said-weight: 700;
+  --vg-voice-said-bg: var(--vg-surface);
+  --vg-voice-said-border: 3px solid var(--vg-line-strong);
+  --vg-voice-said-radius: 22px;
+  --vg-voice-said-shadow: 6px 6px 0 var(--vg-line-strong);
+  --vg-voice-said-pad: 14px 0;
+  --vg-voice-said-pad-x: 16px;
+  --vg-voice-key-bg: var(--vg-ink);
+  --vg-voice-key-fg: var(--vg-on-ink);
+  --vg-voice-key-radius: 5px;
+  --vg-voice-key-in: k-jump;
+  --vg-voice-key-ease: var(--vg-spring-snappy);
 }
 
 /* Dark: the two colours swap roles */

@@ -222,6 +222,7 @@ export const GROUPS = [
     'head-surface-2', 'head-ink', 'head-tint', 'head-pad', 'head-justify', 'head-rule', 'title-size', 'title-align', 'rows-cols', 'kv-span',
     'kv-cols', 'kv-pad', 'kv-rule', 'kv-justify', 'kv-weight', 'foot-bg', 'foot-rule', 'actions-justify', 'action-flex', 'btn-before',
     'btn-after', 'title-before']],
+  ['Voice mode', ['voice-mark-order', 'voice-mark-flow', 'voice-mark-justify', 'voice-mark-margin', 'voice-mark-fg', 'voice-mark-scale', 'voice-state-order', 'voice-disc-w', 'voice-disc-h', 'voice-disc-bg', 'voice-disc-border', 'voice-disc-radius', 'voice-disc-shadow', 'voice-said-size', 'voice-said-weight', 'voice-said-align', 'voice-said-fg', 'voice-said-bg', 'voice-said-border', 'voice-said-radius', 'voice-said-shadow', 'voice-said-pad', 'voice-said-pad-x', 'voice-said-margin', 'voice-said-bleed', 'voice-said-before', 'voice-key-bg', 'voice-key-fg', 'voice-key-h', 'voice-key-radius', 'voice-key-weight', 'voice-key-style', 'voice-key-in', 'voice-key-ease', 'voice-controls-justify', 'voice-controls-gap', 'voice-btn-flex', 'voice-btn-radius']],
   ['What flies from a word to its target', ['act-arc', 'act-dot-size', 'act-dot-shape', 'act-turn', 'act-ring-w', 'act-halo', 'act-trail', 'act-dot-radius', 'act-sway', 'act-dot-bg']],
   ['Motion', MOTION_TOKENS.map((t) => t.slice(5))],
 ];

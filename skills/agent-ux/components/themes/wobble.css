@@ -147,6 +147,24 @@
   --vg-foot-rule: 0 solid transparent;
   --vg-actions-justify: center;
   --vg-action-flex: 1 1 40%;
+
+  /* Voice mode: a gummy on its side, every understood word a sweet */
+  --vg-voice-mark-margin: 0;
+  --vg-voice-mark-fg: var(--vg-on-ink);
+  --vg-voice-disc-w: 178px;
+  --vg-voice-disc-h: 118px;
+  --vg-voice-disc-bg: var(--vg-ink);
+  --vg-voice-disc-border: 4px solid var(--vg-line-strong);
+  --vg-voice-disc-radius: 58% 42% 46% 54% / 60% 52% 48% 40%;
+  --vg-voice-disc-shadow: 0 9px 0 var(--vg-line-strong);
+  --vg-voice-said-size: 26px;
+  --vg-voice-said-align: center;
+  --vg-voice-said-margin: 8px 0 0;
+  --vg-voice-key-bg: var(--vg-ink);
+  --vg-voice-key-fg: var(--vg-on-ink);
+  --vg-voice-key-radius: 12px;
+  --vg-voice-key-in: k-jump;
+  --vg-voice-key-ease: var(--vg-spring-gentle);
 }
 
 /* Dark: the grape is the page and the candy glows */
