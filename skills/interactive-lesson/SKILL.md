@@ -3,7 +3,7 @@ name: interactive-lesson
 description: Use when an agent must turn a subject (electronics, networking, algorithms, a trade skill, how a machine works) into an interactive lesson app where the learner changes inputs and watches a model respond, with narration that follows the state, live equations and deliberate failure cases. Covers the lesson data format (inputs, actions, a solver, a state-driven explanation, live maths, a schematic), checking the solver against known values, a course structure, and translation that survives changing text. Use it for "teach X by letting people play with it", a learning app, or a simulator with lessons. Not for explaining a project's own architecture as a story people click through (story-explainer), the look of the scene (anti-slop-ui, spatial-3d) or its animation timing (ui-motion).
 ---
 
-Version 0.5 · Updated 2026-12-23 · Status: active · Next review: 2027-01-09
+Version 0.6 · Updated 2026-12-23 · Status: active · Next review: 2027-01-09
 
 # Interactive lesson: a model, not a script
 
@@ -33,7 +33,9 @@ Keep the solver pure (inputs in, numbers out) and separate from drawing. That on
 4. Build the scene as a pure view of the solver's output. Nothing is animated that the model does not drive.
 5. Add live maths last, reading the same numbers, so text, picture and equation can never disagree.
 
-**Ask before you show.** The first thing the learner does is commit to an answer that can be wrong (a choice, a setting, a guess of the number), on the case people get wrong, with neither the answer nor the rule on the screen yet; one known case beside it is enough to guess from. Then the model runs and shows the result next to the guess, with the reason. A slider that shows the result and the rule while it moves takes the surprise away: open it after that first guess, with something to find. When an input changes, what was said about the previous try goes.
+**Ask before you show.** The first thing the learner does is commit to an answer that can be wrong (a choice, a setting, a guess of the number), on the case people get wrong, with neither the answer nor the rule on the screen yet; one known case beside it is enough to guess from. Then the model runs and shows the result next to the guess, with the reason. A slider that shows the result and the rule while it moves takes the surprise away: open it after that first guess, with something to find. When an input changes, what was said about the previous try goes. A question on screen has its right answer among the choices in every state the learner can put the model in.
+
+This is for a lesson you design. When the person adds a lesson to a format they already have, or says no extras, the lesson does what theirs do and asks nothing on screen; a teacher can ask the class aloud, so give them the one question worth asking in a sentence of your reply.
 
 **A time given is a budget.** "Three minutes" means what a learner reads and does from the first screen to the last: about 150 words a minute, feedback included, plus 10 seconds for each thing they must do. Add it up on the finished page, along the path of somebody who makes one mistake. If it is over, take out the last exercise, then text; keep the first guess and the one discovery.
 
@@ -57,7 +59,7 @@ Write the source text once, in templates with named or numbered placeholders for
 ## Success criterion
 
 - Every lesson has a pure solver with tests on known values, and the tests pass.
-- The learner has committed to an answer before the first result or rule is shown.
+- In a lesson of your own design, the learner has committed to an answer before the first result or rule is shown.
 - Every reachable state has an explanation; faults are written on purpose.
 - Text, equation and scene read from the same numbers.
 - A scripted run of each lesson reaches its stated end state; a cold reader names the lesson's point.
