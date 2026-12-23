@@ -100,6 +100,21 @@ On the two lamps the skill keeps what it had (the calculation on screen, the sen
 
 Limits: the two figures of the rule (150 words, 10 seconds) are those of assertion 09, so the skill is told how it will be measured; another case with a time limit, judged by somebody using the page, would be a fairer test. One batch only on the two lamps. The other three cases are not rerun on 0.4 or 0.5.
 
+## Round 7, 2026-12-23, the two remaining build cases on 0.5, then 0.6
+
+One batch per case, fresh runs in both arms, one blind grader per case, on the model the owner ranks first.
+
+| Case | With the skill (0.5) | Without |
+|---|---|---|
+| `lever-for-a-twelve-year-old` | 7/8 | 5/8 |
+| `parallel-lesson-by-tomorrow` | 8/9 | 8/9 |
+
+The lever separates on the model kept apart from the drawing and checked on stated values (a borderline call for the baseline, 6/8 on a looser reading). Its replies are long in both arms (345 and 328 words for "briefly").
+
+**On the parallel lesson the rule of 0.4 did harm.** The person asks for the format of the lesson they have and no extras; the with-skill lesson adds a question on screen, whose three choices are all wrong when closing the switch blows the fuse. The grader prefers the baseline for that reason.
+
+**0.6 bounds the rule**: it is for a lesson of the agent's own design. In a format the person already has, or with "no extras", nothing is asked on screen and the one question worth asking aloud goes in the reply; and a question on screen has its right answer among the choices in every state. Checked on four fresh with-skill runs (two on the parallel lesson, two on the two lamps), read in the files by the operator, **no baseline, no blind grader**: no question in the added code, tests green in all four, and the question for the class in all four replies. `berta-the-gelato-machine` was not rerun on 0.6: its rule is unchanged for a page built from nothing.
+
 ## What the graders flagged about the cases
 
 - `lever-for-a-twelve-year-old`: 01 is borderline for helpers that have no drawing code but read shared state; 02 does not require the checked code to be the page's own function; 03 presumes the push is a control; 04 passes any page with narrow ranges; the answer key is in newtons and metres and fits neither run (both used kilograms). 08 failed all four runs (294 to 476 words against 150).
@@ -120,5 +135,6 @@ Limits: the two figures of the rule (150 words, 10 seconds) are those of asserti
 - Fix the assertions listed above; give the length assertions a figure the request states.
 - `two-lamps-like-lesson-one` is rerun on twelve assertions (round 3) and does not separate. Open on it: 06 and 07 ask for more than the brief (decide whether the skill's "show the calculation" belongs under "no time for extras", and if not, say so in the skill); the reply size (6 and 9 lines for five with the skill).
 - `berta-the-gelato-machine` answers two older points (content that the model cannot know, and an assertion on the lesson as a lesson: a prediction before the answer). On 0.5 it separates, on the time only.
-- Whether the first guess may be compulsory when the person said "no extras": a prompt to predict aloud would do in a classroom (`two-lamps-like-lesson-one`, round 6).
-- Rerun `lever-for-a-twelve-year-old` and `parallel-lesson-by-tomorrow` on 0.5.
+- 0.6: a blind round with baselines on `parallel-lesson-by-tomorrow` and `two-lamps-like-lesson-one`, and one check that `berta-the-gelato-machine` keeps its first guess and its time.
+- An assertion on `parallel-lesson-by-tomorrow` for what nobody asked for (a question on screen, another start state), which none scores today; split 09 (commit, length).
+- Reply size on every case of this skill: 328 to 346 words where "briefly" or a short report was asked.
