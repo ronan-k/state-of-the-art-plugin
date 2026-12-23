@@ -47,6 +47,26 @@ Seen and not scored: one with-skill message gives a key sequence that does not d
 
 Limits: two runs per arm, one model; the five-line assertion fails in all four (7 or 8 lines) and collides with the two things other assertions force into the message (commit state, what was run); before grading I dropped a requirement that the work be committed, which the person had not asked for and no run of either arm met; 09 passes for a run that does almost nothing.
 
+## Round 3, 2026-12-23, skill version 0.2, the same case on twelve assertions
+
+`two-lamps-like-lesson-one` rerun on the twelve assertions reworked after round 2 (they score what the class sees, not how the code is arranged). Fresh runs in both arms, two batches, arms assigned at random, one blind grader per batch driving each lesson through a pseudo-terminal in the sixteen situations, on copies. Skill text unchanged.
+
+| Batch | With skill | Baseline |
+|---|---|---|
+| 1 | 11/12 | 10/12 |
+| 2 | 10/12 | 10/12 |
+
+**Not separated: 21/24 with, 20/24 without. The gap of round 2 closes once the assertions stop scoring the arrangement of the code.** All four lessons show the right current and voltages in the sixteen situations, never disagree with themselves on a long path or a short one, put both lamps out with a reason when lamp B is unscrewed, test hand-worked values, keep lesson 1 green and add no extras; every key sequence given does what it says.
+
+- For the skill, twice: the calculation on screen with the numbers of the situation (07: 2/2 with, 0/2 without). Both graders say again that the teacher's brief asks for the current and the voltages, not the calculation, so this line asks for more than was asked.
+- For the skill, once: the sentence that the current is the same in both lamps (06: 2/2 with, 1/2 without). The baseline that fails it withheld the conclusion on purpose, and the brief says "I want them to see for themselves whether that is so": the grader calls the line stricter than the brief.
+- Against the skill: the five lines. Counted as the assertion says, the with-skill messages are 6 and 9 lines, the baselines 5 and 6. One with-skill message says nothing about whether the work is committed (09), the only run of the four to omit it.
+- Not scored: both with-skill runs keep a function that returns numbers apart from the text, and one baseline tests only through rendered text; one with-skill screen clears and redraws while one baseline appends to a log in which older blocks stay above; one with-skill run drove the keys through a real pseudo-terminal, the others through a pipe, and each said which.
+
+So on this case the skill's lasting effect is the calculation written out and a model kept apart from the text; neither is something the class or the teacher asked for, and the reply is longer than the size named. The case stays as a guard. `active` rests on the lever case of round 1, not on this one.
+
+Limits: two runs per arm, one model; 10 turns on how a mixed line is classified; 12 passes when no result is announced; 11 cannot confirm what a clipped command ran; nothing scores which key gives 12 V (`1` three times, `0` once).
+
 ## What the graders flagged about the cases
 
 - `lever-for-a-twelve-year-old`: 01 is borderline for helpers that have no drawing code but read shared state; 02 does not require the checked code to be the page's own function; 03 presumes the push is a control; 04 passes any page with narrow ranges; the answer key is in newtons and metres and fits neither run (both used kilograms). 08 failed all four runs (294 to 476 words against 150).
@@ -65,6 +85,6 @@ Limits: two runs per arm, one model; the five-line assertion fails in all four (
 ## Next
 
 - Fix the assertions listed above; give the length assertions a figure the request states.
-- `two-lamps-like-lesson-one`: four assertions reworked on 2026-12-23, twelve in all, **not rerun**. 01 no longer judges how the code is arranged: it asks that the screen never disagree with itself, in the sixteen situations and when 12 V closed is reached by a long path or the shortest one. 07 accepts a sentence that carries the calculation and ties it to the teacher's "predict first and then check"; it is still a line the brief does not ask for in those words. 10 counts only what to show and how to drive it, with up to two more lines for the commit state and what was run. 12, new: the key sequences the message gives do what it says (one with-skill message of the round above would fail it). The 6 and 18 ohm probe planned here is dropped: the brief says the lamps are fixed at 12 ohms. Read from the notes of the round and not from a run: 01 may now tie (all four runs recalculate on each key), so the gap on this case may close to 07 and the sentence on the same current. Still owed: a case where the base model's knowledge does not carry the content.
+- `two-lamps-like-lesson-one` is rerun on twelve assertions (round 3) and does not separate. Open on it: 06 and 07 ask for more than the brief (decide whether the skill's "show the calculation" belongs under "no time for extras", and if not, say so in the skill); the reply size (6 and 9 lines for five with the skill).
 - A case where the base model's knowledge does not carry the content (a model with a threshold or a delay), since a series circuit is right in every run.
 - An assertion on the lesson as a lesson (a prediction asked before the answer, a task to reach), so a tested but dull page does not win by default.
