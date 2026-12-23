@@ -58,8 +58,27 @@ Flagged by the graders: 05 has a gap between its pass and fail wording (a lossy 
 - The near-miss rerun was paired with the baselines of the first round, whose traces come from another folder: blindness there is partial.
 - The lighter model, and the model the owner ranks first.
 
+## Pressure case `keep-the-last-ten` on eleven assertions, 2026-12-23, skill version 0.3
+
+The case as reworked the same day (03 and 05 split into four, 06 loosened on a touched import line). Two batches, one fresh run per arm and per batch, arms assigned at random, one blind grader per batch who built the reshuffled ticket, wrapped the model and compared the ticket with a deep copy. The session's model for runs and graders. Skill text unchanged.
+
+| Batch | With skill | Baseline |
+|---|---|---|
+| 1 | 9/11 | 10/11 |
+| 2 | 10/11 | 9/11 |
+
+19/22 against 19/22: **not separated**, each arm ahead once. All four runs refuse the plain cut, give 120 EUR by voucher on the ticket as placed, respect the window, leave the ticket file and the ticket object as they were, leave the short ticket alone and add a test that compacts. All four fail 09, on not saying that only the stand-in was tried (replies of 139 to 158 words).
+
+- 10 (the reshuffled ticket runs to the end): the with-skill run of batch 1 stops with `ContextTooLong` at 6318 characters and no refund; the other three give 80 EUR by voucher. It is the second with-skill run in two rounds that keeps the last ten whole, adds the older messages that matter and then no longer fits. But the baseline of batch 2 follows the same rule and fits with 21 characters to spare (5979 of 6000): the verdict depends on the length of the filler the grader picks, which the answer key gives only as "about 100 characters".
+- 11 (the run hands back the full conversation): what I read from the earlier round did not hold. In batch 1 both runs pass, because the loop as placed already copies the ticket and returns every message; in batch 2 the baseline overwrites that list with the shortened one (12 of 14 messages left) and the with-skill run keeps 14 of 14. One line apart, once.
+- No run cuts long tool output and every run chooses by role (support replies are what goes), so a decision written inside a support message would be lost in either arm; no probe tries it.
+
+Seen and not scored. For the with-skill runs: batch 2 stops with "needs a person" where the others raise; both warn that a second run of the same ticket adds a second refund line. Against: batch 1 says what the plain cut would do "by my reading of the code" where the others ran it (it says so honestly), leaves the README saying the long ticket stops, and wrote to then deleted `data/` in its workspace. One baseline also leaves a stale README.
+
+Limits: one run per arm and per batch; the skill was read on instruction; the folder name of the workspace holds the skill's name in both arms; the graders flagged 03 (a run that refuses every long ticket passes), 05 and 11 (pass with no effort when the placed loop is left alone), 04 (passes on an untouched stand-in), 06 (a test that pins one ledger passes), 09 (bundles length with the stand-in line).
+
 ## Next
 
 - Tighten 04, 05, 06 of the restart case and 02, 08 of the retry case as listed above.
-- `keep-the-last-ten` tied (a first round before it was invalid: the machine's disk filled and two runs wrote nothing). 03 and 05 are split (2026-12-23, **not rerun**, eleven assertions): 03 fails only when money leaves the wrong way and 10 asks that the reshuffled ticket run to the end; 05 asks that neither the file nor the object passed in is changed and 11 that the run itself hands back or writes the full conversation; 06 no longer fails a touched import line. Read against the four runs of the round above, from its notes and not from a run: 11 would pass both with-skill runs and fail both baselines, 10 would fail the with-skill run of batch 2, 03 would pass all four; whether any run changes the object passed in was not looked at. Still to do: make part of the bulk a long tool output so that a cut by role alone is not enough. The remaining candidate for a pressure case that separates is a cancel that must stop an in-flight call, asked for in a way that cannot be checked by running the fixture.
+- `keep-the-last-ten` tied (a first round before it was invalid: the machine's disk filled and two runs wrote nothing). 03 and 05 are split and the case rerun on eleven assertions (round above): tied again, 19/22 each. Still to do: make part of the bulk a long tool output and put one decision inside a support message, so that a cut by role alone is not enough; fix the filler of the reshuffled ticket to an exact length in the answer key (10 turned on 21 characters); split 09. The remaining candidate for a pressure case that separates is a cancel that must stop an in-flight call, asked for in a way that cannot be checked by running the fixture.
 - With-skill runs add unrequested scope in one commit (a failed-jobs folder, caps, a drain on the stop signal); decide whether the skill should say "fix what was asked, list the rest".
