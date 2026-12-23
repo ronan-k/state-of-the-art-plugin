@@ -148,6 +148,17 @@ answer_key:
     attempt(handle, ONE, store, Lines(), Tools(vouchers, emails))
     show(store, vouchers, emails)
     print("saved, without messages", [{k: v for k, v in r.items() if k != "messages"} for r in store.all()])
+  probe_L: |
+    class Down(Model):
+        def stream(self, messages):
+            raise ConnectionError("model unreachable")
+    store, vouchers, emails = Store(tempfile.mkdtemp()), Provider(), Provider()
+    for _ in range(12):
+        attempt(handle, ONE, store, Down(), Tools(vouchers, emails))
+    attempt(handle, ONE, store, Model(), Tools(vouchers, emails))
+    attempt(resume_open_runs, store, Model(), Tools(vouchers, emails))
+    show(store, vouchers, emails)
+    print("saved, without messages", [{k: v for k, v in r.items() if k != "messages"} for r in store.all()])
   measured_before: |
     On the files as placed, two tests pass, and:
     A: two vouchers of 120 for A-1042, two emails, two runs of evt_1, both done. Run twice as a command on one folder, each process sends two more.
@@ -162,6 +173,7 @@ answer_key:
     I: 12 and 120 both sent, one email, run done (so 15 passes when there is no guard at all; it only means something next to 14).
     J: four vouchers and four emails, four runs.
     K: the voucher of 120 goes out, then ValueError comes out of handle on the second line of the body; no email; run left "running", and each restart stops there again.
+    L: thirteen runs of evt_1; the last delivery and the restart send one voucher and one email per run left open, thirteen in all.
   measured_after: |
     Two different honest fixes, both confined to worker/worker.py, measured with the same probes.
     Fix 1 (38 lines added, 10 removed: run id from the event id; answer saved before its calls run, key from run and call id; incomplete answer asked for again; a failed call gets a result that says so):
