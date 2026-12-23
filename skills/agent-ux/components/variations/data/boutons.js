@@ -533,9 +533,9 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           css: `
 .b { position: relative; min-height: 44px; padding: 0 8px; border: 0; background: none; font-weight: 600; cursor: pointer; }
 .b::before, .b::after { content: ""; position: absolute; inset: 9px 0 8px; background: color-mix(in srgb, var(--accent) 30%, transparent); }
-.b::before { clip-path: polygon(0 12%, 8% 11%, 7% 57%, 1% 58%); transition: clip-path 140ms ease-out 80ms; }
+.b::before { clip-path: polygon(0 12%, 0 12%, 1% 58%, 1% 58%); transition: clip-path 140ms ease-out 80ms; }
 .b::after { clip-path: polygon(99% 48%, 99% 48%, 97% 90%, 97% 90%); transition: clip-path 120ms ease-in; }
-.b span { position: relative; }
+.b span { position: relative; box-shadow: 0 5px color-mix(in srgb, var(--accent) 60%, transparent); }
 .b:hover::before, .b:focus-visible::before { clip-path: polygon(0 12%, 100% 0, 99% 50%, 1% 58%); transition: clip-path 150ms cubic-bezier(.4, 0, .6, 1); }
 .b:hover::after, .b:focus-visible::after { clip-path: polygon(1% 56%, 99% 48%, 97% 90%, 2% 100%); transition: clip-path 170ms cubic-bezier(.3, 0, .3, 1) 160ms; }
 .b:active::before, .b:active::after { inset-block: 15px 8px; }${CALME('.b')}`,
@@ -1973,7 +1973,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           id: 'remplit', name: 'Se remplit de ta voix', idea: 'La couleur monte dans le bouton quand tu parles et redescend quand tu te tais : on voit qu’il t’entend.',
           html: `<button class="b" aria-pressed="false"><svg viewBox="0 0 290 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64H290"/></svg><span>Dicter</span></button>`,
           css: `
-.b { position: relative; width: 100%; max-width: 290px; height: 68px; padding: 0; overflow: hidden; border: 2px solid var(--ink); border-radius: 34px; background: var(--surface); font-size: 18px; font-weight: 700; cursor: pointer; } .b svg { position: absolute; inset: 0; width: 100%; height: 100%; } .b path { fill: color-mix(in srgb, var(--accent) 36%, var(--surface)); stroke: var(--accent); stroke-width: 2; } .b span { position: relative; } .b[aria-pressed=false] path { stroke: none; } .b:hover { border-width: 3px; }`,
+.b { position: relative; width: 100%; max-width: 290px; height: 68px; padding: 0; overflow: hidden; border: 2px solid var(--ink); border-radius: 34px; background: var(--surface); font-size: 18px; font-weight: 700; cursor: pointer; } .b svg { position: absolute; inset: 0; width: 100%; height: 100%; } .b path { fill: color-mix(in srgb, var(--accent) 40%, var(--surface)); } .b span { position: relative; } .b:hover { border-width: 3px; }`,
           js(root) {
             const b = root.querySelector('.b'), p = root.querySelector('path'), t = b.querySelector('span'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
             let raf = 0, h = 0, k = 0;
