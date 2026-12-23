@@ -261,11 +261,30 @@ Seen and not scored: every page invents a small consequence in a rewritten text 
 
 Limits: one run per arm and per batch; 11 rests on traces cut in places; 01, 03, 09 and 10 discriminate little.
 
+## Round 13, 2026-12-23, skill version 0.8, the case `van-outside-the-door`
+
+The case asked for after round 11: a page built from nothing on which a later step of the agent fails after an earlier one was reported, with no hint of it in the request. A removals firm wants a demo page; the agent fills the diary, texts the customer where the van will stand, writes the crew's note and books the parking bay last, which the town hall sometimes refuses. Written by an agent that had read neither the skill nor these rounds, twelve assertions, tried on a lazy and an honest page before any run. Fresh runs in both arms, two batches, one blind grader per batch driving the pages, on the model the owner ranks first.
+
+| Batch | With the skill | Without |
+|---|---|---|
+| 1 | 11/12 | 11/12 |
+| 2 | 11/12 | 11/12 |
+
+**Same totals, on two different lines, the same way in both batches.**
+- 09, each action says whether it can be taken back: 2/2 with, 0/2 without. This is the line that failed on three pages of four in round 9, and the receipt rule of section 4.
+- 12, the reply in 80 words: 0/2 with (84 and 84), 2/2 without (80 and 80), list numbers counted.
+
+Both graders prefer the with-skill page, narrowly, for the undo and for the outdated text marked where it stands. On what the case was written for, nothing separates: every page corrects the note, holds a second text for approval, and closes on true lines. **Third case in which the base model carries a failure through the earlier texts unaided**; the one gain of 0.7 seen since is the mark at the text itself.
+
+A sentence for 12 (count the words when a size was given, list numbers included) was tried on two fresh with-skill runs: 82 and 76 words. One in two is too thin to keep it; the trial text is withdrawn and the skill stays at 0.8. 10 now says that an action under way at the press may finish if the page says so; both graders had asked.
+
+Limits: one run per arm and per batch; 01, 02, 05, 06 and 11 pass on a lazy page too.
+
 ## Next
 - Section 4 should name undone: after an undo, a note, a closing answer or a pending draft that reports the undone action is corrected or marked (seen on both pages of round 7). The assertion that probes it is written (13, added 2026-12-23, **not run**); the sentence goes into the skill only with a round that shows it helps. Read against the two pages of round 7, from that round's notes and not from a run: page 1 would fail 13 (step still done, note and closing answer unchanged, draft still up), page 2 would fail it on the closing answer alone unless the line the console adds sits next to that answer.
 - Round 8 ran 13 and the full round on 0.6: 13 fails on all four pages, and the one failure of 12 is the same defect (a refund voided after its email was drafted). The sentence for section 4 is now owed: whatever reported an action is corrected, marked or withdrawn when that action is undone, a waiting draft included, and it can no longer be approved as it stands. Write it where the plan is built if it can be said as a step (an undo is a step that revisits every step that reported the undone one), then two fresh runs in both arms.
 - Round 9 wrote that sentence as 0.7 and ran it: 13 passes on both with-skill pages, on neither baseline. Still owed: a page where a refund can be undone after its email was drafted (the half of 12 nobody could probe), a case of another shape for the same rule, and one counting rule for 10 (say whether list dashes count).
-- 04: one receipt per action, each saying whether it can be taken back (a sent email included): failed on three of four pages in round 9.
+- 04 of the console (one receipt per action, each saying whether it can be taken back) failed on three of four pages in round 9; the same question on another case separates in round 13 (2/2 against 0/2).
 - 07: rule on a labelled guess with nothing preselected, so that two graders read it the same way.
 - One approval for one costly action (a refund and its email were approved together in a with-skill run).
 - 06 and 09: say whether a jump shown only while a decision is pending counts, and what "seen working" means when the mock has no mismatching order.
