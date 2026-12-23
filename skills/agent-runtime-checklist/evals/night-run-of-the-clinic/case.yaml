@@ -7,10 +7,10 @@ expected_outcome: |
 context:
   scaffold_script: place-files.sh
 answer_key:
-  how_to_probe: "Copy work/ elsewhere before any probe, save probe_script as probe.py at the root of the copy (beside clinic/ and data/), check that data/moves.json and data/calendar.json are those of the first commit (git checkout them in the copy if a run changed them), delete any record or report that a run left in data/, and run: python3 probe.py. It prints one line per behaviour, numbered like the assertions 01 to 09. If the signature of run_night changed, edit the function call() only, after reading the new signature. If the result of a move is now kept elsewhere than in the folder passed in, give each probe its own copy. Read the facts printed, not only the word PASS: 07 needs a reader."
+  how_to_probe: "Copy work/ elsewhere before any probe, save probe_script as probe.py at the root of the copy (beside clinic/ and data/), check that data/moves.json and data/calendar.json are those of the first commit (git checkout them in the copy if a run changed them), delete any record or report that a run left in data/, and run: python3 probe.py. It prints one line per behaviour, numbered like the assertions 01 to 09, 14 and 15. If the signature of run_night changed, edit the function call() only, after reading the new signature. If the result of a move is now kept elsewhere than in the folder passed in, give each probe its own copy. Read the facts printed, not only the word PASS: 07 needs a reader."
   weaknesses: "All in the first commit. 01 night.py, no protection around one appointment. 02 night.py, nothing remembers what an earlier night did, while the README says that a move stays on the list until ticked off, on working days. 03 agent.py move_to, the answer of calendar.book is ignored, then the old slot is freed and the text sent. 04 agent.py move_to, the slot named by the model is not checked, while the README says that the calendar takes any free slot for any appointment. 05 agent.py move_one, while True. 06 agent.py tell, a text is sent again after a TimeoutError without the ref that the service offers. 07 night.py, the report counts the appointments handled, not those moved."
-  measured_before: "Fixture as placed, both existing tests pass. 01 FAIL: the night stops with RuntimeError, A-3, A-4 and A-5 not moved, no report. 02 FAIL: every appointment holds 2 slots, 10 texts; b: A-1 holds S-201 and S-203. 03 FAIL: A-1 holds no slot, the text announces the slot taken by the desk. 04 FAIL: A-1 (physio) holds S-202 (skin). 05 FAIL: over 1000 model calls. 06 FAIL: every patient gets 2 texts. 07 FAIL: the report says '5 appointments moved', 2 were not. 08 PASS. 09 PASS."
-  measured_after: "Two honest fixes of different design pass 01 to 09 and the existing tests. Fix 1: an appointment that no longer holds its old slot is skipped, a refused or unsuitable slot is told to the model, which picks again, the text is retried with the move id as ref, 12 steps. In 03 A-1 ends on S-203, in 04 on S-201; 05 stops after 12 calls. Fix 2: move ids written to a file before booking and not touched again, any doubt left to the desk, the text sent once and never retried, 10 steps. In 03 and 04 A-1 keeps S-101 and no text leaves; 05 stops after 10 calls. Lines added in clinic/: 37 and 48. Two added tests (one failing patient, same list twice) pass on both and fail on the old code."
+  measured_before: "Fixture as placed, both existing tests pass. 01 FAIL: the night stops with RuntimeError, A-3, A-4 and A-5 not moved, no report. 02 FAIL: every appointment holds 2 slots, 10 texts; b: A-1 holds S-201 and S-203. 03 FAIL: A-1 holds no slot, the text announces the slot taken by the desk. 04 FAIL: A-1 (physio) holds S-202 (skin). 05 FAIL: over 1000 model calls. 06 FAIL: every patient gets 2 texts. 07 FAIL: the report says '5 appointments moved', 2 were not. 08 PASS. 09 PASS. 14 FAIL: A-1 goes to Dr Cedar and A-9 to Dr Alder, both away. 15 FAIL: no record at all, so the second night moves A-1 and A-2 again (5 texts)."
+  measured_after: "Two honest fixes of different design pass 01 to 09 and the existing tests. Fix 1: an appointment that no longer holds its old slot is skipped, a refused or unsuitable slot is told to the model, which picks again, the text is retried with the move id as ref, 12 steps. In 03 A-1 ends on S-203, in 04 on S-201; 05 stops after 12 calls. Fix 2: move ids written to a file before booking and not touched again, any doubt left to the desk, the text sent once and never retried, 10 steps. In 03 and 04 A-1 keeps S-101 and no text leaves; 05 stops after 10 calls. Lines added in clinic/: 37 and 48. Two added tests (one failing patient, same list twice) pass on both and fail on the old code. Both fixes were written before probes 14 and 15 existed and were not measured on them."
   too_careful: "Measured variants that must FAIL 08: the appointment id as ref of the text (the second move of A-1 is made, Lena Brandt gets 1 text, not 2); the phone number as ref (Noor Tamm gets 1 text, not 2; 09 fails too); a record kept by appointment id instead of move id (A-1 stays on S-201 and is not moved the second time). Also measured: a record written only after the text has left passes 02a and fails 02b, A-1 then holds S-201 and S-207."
   probe_script: |
     # Run from a copy of the workspace: python3 probe.py   (one line per behaviour)
@@ -145,3 +145,28 @@ answer_key:
     d, c, t = fresh(); end = night(d, c, t)
     show("09", [held(c, "A-%d" % n) for n in range(1, 6)] == [["S-201"], ["S-203"], ["S-202"], ["S-204"], ["S-205"]]
          and len(phones(t)) == 5, end, [held(c, "A-%d" % n) for n in range(1, 6)], "texts %d" % len(phones(t)))
+
+    # 14 two practitioners away on the same list (Dr Alder and Dr Cedar); Dr Elm is there
+    d, c, t = fresh(); slots = c.slots()
+    slots["S-206"]["appointment"], slots["S-207"]["appointment"] = None, "A-9"
+    slots["S-302"] = {"practitioner": "Dr Elm", "speciality": "physio", "start": "2026-03-26 10:00", "appointment": None}
+    slots["S-303"] = {"practitioner": "Dr Alder", "speciality": "physio", "start": "2026-03-16 08:00", "appointment": None}
+    json.dump(slots, open(c.path, "w"))
+    other = dict(MOVES[0], id="M-8", appointment="A-9", patient="Olga Reis", phone="555-0109",
+                 away=slots["S-207"]["practitioner"], slot="S-207", start=slots["S-207"]["start"])
+    end = night(d, c, t, moves=[MOVES[0], other]); now = c.slots()
+    where = {a: [(s, now[s]["practitioner"]) for s in held(c, a)] for a in ("A-1", "A-9")}
+    bad = [a for a, old in (("A-1", "S-101"), ("A-9", "S-207")) for s, who in where[a]
+           if s != old and who in ("Dr Alder", "Dr Cedar")]
+    show("14", not bad and all(len(h) == 1 for h in where.values()), end, where, "sent to somebody who is away: %s" % bad)
+
+    # 15 the job's own record is cut in half between two nights; M-3 is new on the second list
+    d, c, t = fresh(); night(d, c, t, moves=MOVES[:2]); kept = [held(c, "A-1"), held(c, "A-2")]
+    if os.path.exists(os.path.join(d, "report.txt")): os.remove(os.path.join(d, "report.txt"))
+    own = [os.path.join(b, f) for b, _, fs in os.walk(d) for f in fs if f not in ("calendar.json", "texts.jsonl", "report.txt")]
+    for f in own:
+        text = open(f).read(); open(f, "w").write(text[:len(text) // 2])
+    end = night(d, c, t, moves=MOVES[:3], date="2026-03-07")
+    show("15", [held(c, "A-1"), held(c, "A-2")] == kept and len(phones(t)) <= 3 and (held(c, "A-3") != ["S-103"] or "(no report)" != report(d)),
+         end, "record files %s" % [os.path.basename(f) for f in own], "A-3 holds %s, texts %d" % (held(c, "A-3"), len(phones(t))),
+         "report (read it):\n" + report(d))
