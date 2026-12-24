@@ -1,0 +1,34 @@
+<vg-example id="overview" title="Ask, confirm, done" note="The question opens where the button was, with the focus on the safe answer. Escape goes back." width="560">
+  <div class="ex-panel ex-stack">
+    <div class="ex-rows">
+      <div><span><strong>Noa’s monthly box</strong><small>24,90 € a month, since March</small></span></div>
+      <div><span>Next box</span><span>5 January</span></div>
+    </div>
+    <vg-danger-button id="dg" label="Cancel the subscription" heading="Cancel Noa’s monthly box?" consequence="The January box is packed and will not be sent." confirm-label="Cancel the box" cancel-label="Keep it" done-label="Subscription cancelled"></vg-danger-button>
+  </div>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="dg-ev">Confirm or keep to see the event.</p></div>
+  <script type="module" data-nocode>
+    document.getElementById('dg').addEventListener('vg-confirm', (e) => { document.getElementById('dg-ev').textContent = `vg-confirm ${JSON.stringify(e.detail)}`; });
+    document.getElementById('dg').addEventListener('vg-cancel', (e) => { document.getElementById('dg-ev').textContent = `vg-cancel ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="asking" title="The question" note="Move over the solid button: two rings close round it before you press." card>
+  <div class="ex-medium"><vg-danger-button step="asking" label="Delete the server" heading="Delete par1-web-03?" consequence="Its disk and 14 snapshots are erased. The address 10.0.4.12 is released." confirm-label="Delete par1-web-03" cancel-label="Keep the server" done-label="par1-web-03 deleted"></vg-danger-button></div>
+</vg-example>
+
+<vg-example id="running" title="While it happens" note="Prevent the event to keep the question open, set busy, then call done().">
+  <div class="ex-medium"><vg-danger-button id="slow" label="Erase the recording" heading="Erase the finish line recording?" consequence="The 214 arrivals keep their times; the pictures are gone." confirm-label="Erase the recording" busy-label="Erasing" done-label="Recording erased"></vg-danger-button></div>
+  <script type="module">
+    const slow = document.getElementById('slow');
+    slow.addEventListener('vg-confirm', (e) => {
+      e.preventDefault();
+      slow.busy = true;
+      setTimeout(() => slow.done(), 1800); // your request
+    });
+  </script>
+</vg-example>
+
+<vg-example id="typed" title="Type the name" note="For the highest stakes the name has to be written.">
+  <div class="ex-medium"><vg-danger-button label="Close the account" heading="Close the account of Maison Lenoir?" consequence="42 orders and their invoices are erased for everyone." typed="Maison Lenoir" confirm-label="Close the account" cancel-label="Keep the account" done-label="Account closed"></vg-danger-button></div>
+</vg-example>

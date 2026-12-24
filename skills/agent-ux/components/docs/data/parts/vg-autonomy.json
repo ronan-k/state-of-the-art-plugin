@@ -1,0 +1,144 @@
+{
+ "tag": "vg-autonomy",
+ "name": "Autonomy per task",
+ "d": "How much the agent may do, set per kind of task rather than by one global switch",
+ "lib": "agent",
+ "code": "AG·02",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A level per kind of task",
+   "note": "Not one global switch: each kind of task has its own level, from watching to acting alone. Arrow keys move along a row. Costly tasks stop before “Act alone” and say why.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-autonomy id=\"auto\"></vg-autonomy>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"auto-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"auto-ev\">Change a level to see the event.</p>\n</div>\n<script type=\"module\">\n  const tasks = [\n    { id: 'lookup', label: 'Look up orders and tickets', tier: 'read', level: 'alone' },\n    { id: 'label', label: 'Label and route tickets', tier: 'write', level: 'alone' },\n    { id: 'draft', label: 'Draft replies to customers', tier: 'write', level: 'propose' },\n    { id: 'refund', label: 'Refund a customer', tier: 'costly', level: 'approve', lockReason: 'Refunds move money and only Finance can reverse them.' },\n    { id: 'email', label: 'Send email to customers', tier: 'costly', level: 'watch', lockReason: 'A sent email cannot be recalled.' },\n  ];\n  const el = document.getElementById('auto');\n  const ev = document.getElementById('auto-ev');\n  const reset = () => { el.tasks = structuredClone(tasks); ev.textContent = 'Change a level to see the event.'; };\n  reset();\n  el.addEventListener('vg-autonomy-change', (e) => { ev.textContent = `vg-autonomy-change ${JSON.stringify(e.detail)}`; });\n  document.getElementById('auto-reset').addEventListener('click', reset);\n</script>",
+   "code": "<vg-autonomy id=\"auto\"></vg-autonomy>\n<button type=\"button\" id=\"auto-reset\">Reset</button>\n<p id=\"auto-ev\">Change a level to see the event.</p>\n<script type=\"module\">\n  const tasks = [\n    { id: 'lookup', label: 'Look up orders and tickets', tier: 'read', level: 'alone' },\n    { id: 'label', label: 'Label and route tickets', tier: 'write', level: 'alone' },\n    { id: 'draft', label: 'Draft replies to customers', tier: 'write', level: 'propose' },\n    { id: 'refund', label: 'Refund a customer', tier: 'costly', level: 'approve', lockReason: 'Refunds move money and only Finance can reverse them.' },\n    { id: 'email', label: 'Send email to customers', tier: 'costly', level: 'watch', lockReason: 'A sent email cannot be recalled.' },\n  ];\n  const el = document.getElementById('auto');\n  const ev = document.getElementById('auto-ev');\n  const reset = () => { el.tasks = structuredClone(tasks); ev.textContent = 'Change a level to see the event.'; };\n  reset();\n  el.addEventListener('vg-autonomy-change', (e) => { ev.textContent = `vg-autonomy-change ${JSON.stringify(e.detail)}`; });\n  document.getElementById('auto-reset').addEventListener('click', reset);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "compact",
+   "title": "Compact, read-only",
+   "note": "The compact form shows the level in force wherever the agent works: all tasks, or one task with task-id.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <div>\n    <p class=\"ex-label\">Every kind of task</p>\n    <vg-autonomy id=\"all\" compact></vg-autonomy>\n  </div>\n  <div>\n    <p class=\"ex-label\">One task, beside a refund</p>\n    <vg-autonomy id=\"one\" compact task-id=\"refund\"></vg-autonomy>\n  </div>\n</div>\n<script type=\"module\">\n  const tasks = [\n    { id: 'lookup', label: 'Look up orders and tickets', tier: 'read', level: 'alone' },\n    { id: 'label', label: 'Label and route tickets', tier: 'write', level: 'alone' },\n    { id: 'draft', label: 'Draft replies to customers', tier: 'write', level: 'propose' },\n    { id: 'refund', label: 'Refund a customer', tier: 'costly', level: 'approve' },\n    { id: 'email', label: 'Send email to customers', tier: 'costly', level: 'watch' },\n  ];\n  document.getElementById('all').tasks = tasks;\n  document.getElementById('one').tasks = tasks;\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <div>\n    <p class=\"ex-label\">Every kind of task</p>\n    <vg-autonomy id=\"all\" compact></vg-autonomy>\n  </div>\n  <div>\n    <p class=\"ex-label\">One task, beside a refund</p>\n    <vg-autonomy id=\"one\" compact task-id=\"refund\"></vg-autonomy>\n  </div>\n</div>\n<script type=\"module\">\n  const tasks = [\n    { id: 'lookup', label: 'Look up orders and tickets', tier: 'read', level: 'alone' },\n    { id: 'label', label: 'Label and route tickets', tier: 'write', level: 'alone' },\n    { id: 'draft', label: 'Draft replies to customers', tier: 'write', level: 'propose' },\n    { id: 'refund', label: 'Refund a customer', tier: 'costly', level: 'approve' },\n    { id: 'email', label: 'Send email to customers', tier: 'costly', level: 'watch' },\n  ];\n  document.getElementById('all').tasks = tasks;\n  document.getElementById('one').tasks = tasks;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No tasks set up",
+   "note": "Before any kind of task is configured the table says so instead of drawing empty rails.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-autonomy heading=\"What the returns agent may do\"></vg-autonomy>",
+   "code": "<vg-autonomy heading=\"What the returns agent may do\"></vg-autonomy>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "permissions level control trust slider settings security privacy",
+ "registry": "agent-ux-autonomy",
+ "file": "agent/autonomy.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "tasks",
+   "attr": "tasks",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label, tier, level, maxLevel?, lockReason? }] — level: watch | propose | approve | alone"
+  },
+  {
+   "name": "compact",
+   "attr": "compact",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Read-only one-line form"
+  },
+  {
+   "name": "taskId",
+   "attr": "task-id",
+   "type": "String",
+   "reflect": false,
+   "doc": "In compact form, show only this task"
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "default": "'What the agent may do'",
+   "reflect": false,
+   "doc": "Heading of the table"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-autonomy-change",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-live.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>tasks</code></td><td>Array</td><td><code>[{ id, label, tier, level, maxLevel?, lockReason? }]</code>, level is <code>watch</code> | <code>propose</code> | <code>approve</code> | <code>alone</code></td></tr><tr><td><code>compact</code></td><td>Boolean</td><td>Read-only one-line form</td></tr><tr><td><code>task-id</code></td><td>String</td><td>In compact form, show only this task</td></tr><tr><td><code>heading</code></td><td>String</td><td>Heading of the table</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">Cancelable</th></tr></thead><tbody><tr><td><code>vg-autonomy-change</code></td><td><code>{ taskId, level, previous }</code></td><td>yes</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A costly task stops at <code>approve</code> unless <code>maxLevel</code> says otherwise; the row explains why (<code>lockReason</code>).</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: each row is a radio group with one tab stop. Left/Up and Right/Down move and select, skipping locked levels and wrapping; Home and End jump to the ends.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_live-util.js",
+  "agent/_tiers.js",
+  "agent/autonomy.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-autonomy",
+  "url": "https://agent-ux.example/registry/r/agent-ux-autonomy.json",
+  "wrapper": "registry/react/autonomy.tsx",
+  "target": "components/agent-ux/autonomy.tsx",
+  "component": "VgAutonomy",
+  "handlers": [
+   "onChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-approval",
+ "next": "vg-budget"
+}

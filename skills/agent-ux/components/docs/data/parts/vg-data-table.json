@@ -1,0 +1,215 @@
+{
+ "tag": "vg-data-table",
+ "name": "Data table",
+ "d": "A compact table for what an agent found",
+ "lib": "genui",
+ "code": "GU·02",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "long",
+   "title": "Five hundred orders",
+   "note": "Drawn a slice per frame, so the page never stalls. Sort by any column; tick rows and the bar above counts them and totals the refunded amount.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-data-table id=\"tb-long\" caption=\"Orders refunded this quarter\" selectable max-height=\"300\" sort-key=\"total\" sort-dir=\"desc\"></vg-data-table>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"tb-long-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"tb-long-ev\">Sort a column or tick rows to see the events.</p>\n</div>\n<script type=\"module\">\n  const customers = ['Camille Durand', 'Bo Lindqvist', 'Ana Ferreira', 'Cy Okafor', 'Mina Haddad', 'Jonas Weber', 'Priya Raman', 'Tomás Echeverría-Larrañaga de la Fuente'];\n  const items = ['Desk lamp, brass', 'Replacement bulb, warm white (pack of 2)', 'Linen lampshade, large', 'Extension cable, 3 m', 'Floor lamp with reading arm and dimmer, walnut', 'Ceiling rose, white'];\n  const reasons = ['Damaged on arrival', 'Wrong item', 'Late delivery', 'Changed mind', 'Billing mistake'];\n  // Deterministic pseudo-random, so the table looks the same on every load.\n  let seed = 4821;\n  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;\n  const pick = (list) => list[Math.floor(rnd() * list.length)];\n  const rows = Array.from({ length: 500 }, (_, i) => ({\n    id: String(9500 - i),\n    customer: pick(customers),\n    item: pick(items),\n    reason: pick(reasons),\n    delivered: new Date(Date.UTC(2026, 11, 9) - i * 5.3e7).toISOString().slice(0, 10),\n    qty: 1 + Math.floor(rnd() * 4),\n    total: Math.round((6 + rnd() * 240) * 100) / 100,\n  }));\n\n  const tb = document.getElementById('tb-long');\n  const ev = document.getElementById('tb-long-ev');\n  tb.columns = [\n    { key: 'id', label: 'Order' }, { key: 'customer', label: 'Customer' }, { key: 'item', label: 'Item' },\n    { key: 'reason', label: 'Reason' }, { key: 'delivered', label: 'Delivered', type: 'date' },\n    { key: 'qty', label: 'Qty', type: 'number' }, { key: 'total', label: 'Refunded', type: 'money', currency: 'EUR', sum: true },\n  ];\n  tb.rows = rows;\n  tb.addEventListener('vg-table-sort', (e) => { ev.textContent = `vg-table-sort ${JSON.stringify(e.detail)}`; });\n  tb.addEventListener('vg-table-select', (e) => {\n    const keys = e.detail.keys;\n    ev.textContent = `vg-table-select: ${keys.length} keys ${JSON.stringify(keys.slice(0, 8))}${keys.length > 8 ? '…' : ''}`;\n  });\n  document.getElementById('tb-long-reset').addEventListener('click', () => {\n    tb.selected = [];\n    tb.sortKey = 'total';\n    tb.sortDir = 'desc';\n    ev.textContent = 'Sort a column or tick rows to see the events.';\n  });\n</script>",
+   "code": "<vg-data-table id=\"tb-long\" caption=\"Orders refunded this quarter\" selectable max-height=\"300\" sort-key=\"total\" sort-dir=\"desc\"></vg-data-table>\n<button type=\"button\" id=\"tb-long-reset\">Reset</button>\n<p id=\"tb-long-ev\">Sort a column or tick rows to see the events.</p>\n<script type=\"module\">\n  const customers = ['Camille Durand', 'Bo Lindqvist', 'Ana Ferreira', 'Cy Okafor', 'Mina Haddad', 'Jonas Weber', 'Priya Raman', 'Tomás Echeverría-Larrañaga de la Fuente'];\n  const items = ['Desk lamp, brass', 'Replacement bulb, warm white (pack of 2)', 'Linen lampshade, large', 'Extension cable, 3 m', 'Floor lamp with reading arm and dimmer, walnut', 'Ceiling rose, white'];\n  const reasons = ['Damaged on arrival', 'Wrong item', 'Late delivery', 'Changed mind', 'Billing mistake'];\n  // Deterministic pseudo-random, so the table looks the same on every load.\n  let seed = 4821;\n  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;\n  const pick = (list) => list[Math.floor(rnd() * list.length)];\n  const rows = Array.from({ length: 500 }, (_, i) => ({\n    id: String(9500 - i),\n    customer: pick(customers),\n    item: pick(items),\n    reason: pick(reasons),\n    delivered: new Date(Date.UTC(2026, 11, 9) - i * 5.3e7).toISOString().slice(0, 10),\n    qty: 1 + Math.floor(rnd() * 4),\n    total: Math.round((6 + rnd() * 240) * 100) / 100,\n  }));\n\n  const tb = document.getElementById('tb-long');\n  const ev = document.getElementById('tb-long-ev');\n  tb.columns = [\n    { key: 'id', label: 'Order' }, { key: 'customer', label: 'Customer' }, { key: 'item', label: 'Item' },\n    { key: 'reason', label: 'Reason' }, { key: 'delivered', label: 'Delivered', type: 'date' },\n    { key: 'qty', label: 'Qty', type: 'number' }, { key: 'total', label: 'Refunded', type: 'money', currency: 'EUR', sum: true },\n  ];\n  tb.rows = rows;\n  tb.addEventListener('vg-table-sort', (e) => { ev.textContent = `vg-table-sort ${JSON.stringify(e.detail)}`; });\n  tb.addEventListener('vg-table-select', (e) => {\n    const keys = e.detail.keys;\n    ev.textContent = `vg-table-select: ${keys.length} keys ${JSON.stringify(keys.slice(0, 8))}${keys.length > 8 ? '…' : ''}`;\n  });\n  document.getElementById('tb-long-reset').addEventListener('click', () => {\n    tb.selected = [];\n    tb.sortKey = 'total';\n    tb.sortDir = 'desc';\n    ev.textContent = 'Sort a column or tick rows to see the events.';\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "selected",
+   "title": "Rows already picked",
+   "note": "The agent proposed three orders; they arrive ticked. The bar turns to the selection: how many, the total, and a way to clear it.",
+   "stage": "pad",
+   "width": 720,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-data-table id=\"tb-sel\" caption=\"Orders the agent proposes to refund\" selectable max-height=\"0\"\n  selected='[\"4821\",\"4792\",\"4655\"]'\n  columns='[{\"key\":\"id\",\"label\":\"Order\"},{\"key\":\"item\",\"label\":\"Item\"},{\"key\":\"delivered\",\"label\":\"Delivered\",\"type\":\"date\"},{\"key\":\"total\",\"label\":\"Total\",\"type\":\"money\",\"currency\":\"EUR\",\"sum\":true}]'\n  rows='[{\"id\":\"4821\",\"item\":\"Desk lamp, brass\",\"delivered\":\"2026-12-09\",\"total\":84},{\"id\":\"4792\",\"item\":\"Replacement bulb, warm white (pack of 2)\",\"delivered\":\"2026-12-02\",\"total\":12.5},{\"id\":\"4655\",\"item\":\"Linen lampshade, large\",\"delivered\":\"2026-11-14\",\"total\":39},{\"id\":\"4412\",\"item\":\"Extension cable, 3 m\",\"delivered\":\"2026-09-30\",\"total\":9.9}]'></vg-data-table>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"tb-sel-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"tb-sel-ev\">Untick a row to see vg-table-select.</p>\n</div>\n<script type=\"module\">\n  const tb = document.getElementById('tb-sel');\n  const ev = document.getElementById('tb-sel-ev');\n  tb.addEventListener('vg-table-select', (e) => { ev.textContent = `vg-table-select ${JSON.stringify(e.detail.keys)}`; });\n  document.getElementById('tb-sel-reset').addEventListener('click', () => { tb.selected = ['4821', '4792', '4655']; ev.textContent = 'Untick a row to see vg-table-select.'; });\n</script>",
+   "code": "<vg-data-table id=\"tb-sel\" caption=\"Orders the agent proposes to refund\" selectable max-height=\"0\"\n  selected='[\"4821\",\"4792\",\"4655\"]'\n  columns='[{\"key\":\"id\",\"label\":\"Order\"},{\"key\":\"item\",\"label\":\"Item\"},{\"key\":\"delivered\",\"label\":\"Delivered\",\"type\":\"date\"},{\"key\":\"total\",\"label\":\"Total\",\"type\":\"money\",\"currency\":\"EUR\",\"sum\":true}]'\n  rows='[{\"id\":\"4821\",\"item\":\"Desk lamp, brass\",\"delivered\":\"2026-12-09\",\"total\":84},{\"id\":\"4792\",\"item\":\"Replacement bulb, warm white (pack of 2)\",\"delivered\":\"2026-12-02\",\"total\":12.5},{\"id\":\"4655\",\"item\":\"Linen lampshade, large\",\"delivered\":\"2026-11-14\",\"total\":39},{\"id\":\"4412\",\"item\":\"Extension cable, 3 m\",\"delivered\":\"2026-09-30\",\"total\":9.9}]'></vg-data-table>\n<button type=\"button\" id=\"tb-sel-reset\">Reset</button>\n<p id=\"tb-sel-ev\">Untick a row to see vg-table-select.</p>\n<script type=\"module\">\n  const tb = document.getElementById('tb-sel');\n  const ev = document.getElementById('tb-sel-ev');\n  tb.addEventListener('vg-table-select', (e) => { ev.textContent = `vg-table-select ${JSON.stringify(e.detail.keys)}`; });\n  document.getElementById('tb-sel-reset').addEventListener('click', () => { tb.selected = ['4821', '4792', '4655']; ev.textContent = 'Untick a row to see vg-table-select.'; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "narrow",
+   "title": "At 320 px",
+   "note": "Too many columns for the width: the table scrolls sideways inside its own box and says that columns are out of view, instead of squeezing the text.",
+   "stage": "pad",
+   "width": 340,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-data-table id=\"tb-narrow\" caption=\"Orders for Camille Durand\" max-height=\"0\"></vg-data-table>\n<script type=\"module\">\n  const tb = document.getElementById('tb-narrow');\n  tb.columns = [\n    { key: 'id', label: 'Order' }, { key: 'item', label: 'Item' }, { key: 'reason', label: 'Reason' },\n    { key: 'delivered', label: 'Delivered', type: 'date' }, { key: 'total', label: 'Refunded', type: 'money', currency: 'EUR', sum: true },\n  ];\n  tb.rows = [\n    { id: '4821', item: 'Desk lamp, brass', reason: 'Damaged on arrival', delivered: '2026-12-09', total: 84 },\n    { id: '4655', item: 'Linen lampshade, large', reason: 'Late delivery', delivered: '2026-11-14', total: 39 },\n    { id: '4402', item: 'Ceiling rose, white', reason: 'Wrong item', delivered: '2026-09-28', total: 14.9 },\n  ];\n</script>",
+   "code": "<vg-data-table id=\"tb-narrow\" caption=\"Orders for Camille Durand\" max-height=\"0\"></vg-data-table>\n<script type=\"module\">\n  const tb = document.getElementById('tb-narrow');\n  tb.columns = [\n    { key: 'id', label: 'Order' }, { key: 'item', label: 'Item' }, { key: 'reason', label: 'Reason' },\n    { key: 'delivered', label: 'Delivered', type: 'date' }, { key: 'total', label: 'Refunded', type: 'money', currency: 'EUR', sum: true },\n  ];\n  tb.rows = [\n    { id: '4821', item: 'Desk lamp, brass', reason: 'Damaged on arrival', delivered: '2026-12-09', total: 84 },\n    { id: '4655', item: 'Linen lampshade, large', reason: 'Late delivery', delivered: '2026-11-14', total: 39 },\n    { id: '4402', item: 'Ceiling rose, white', reason: 'Wrong item', delivered: '2026-09-28', total: 14.9 },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No rows",
+   "note": "An empty table keeps its caption and headers and says, in the team’s words, why there is nothing to show.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-data-table caption=\"Refunds waiting for Finance\" empty-text=\"No refund is waiting for Finance.\"\n  columns='[{\"key\":\"id\",\"label\":\"Order\"},{\"key\":\"customer\",\"label\":\"Customer\"},{\"key\":\"total\",\"label\":\"Total\",\"type\":\"money\"}]'></vg-data-table>",
+   "code": "<vg-data-table caption=\"Refunds waiting for Finance\" empty-text=\"No refund is waiting for Finance.\"\n  columns='[{\"key\":\"id\",\"label\":\"Order\"},{\"key\":\"customer\",\"label\":\"Customer\"},{\"key\":\"total\",\"label\":\"Total\",\"type\":\"money\"}]'></vg-data-table>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "long",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "grid rows sort select columns spreadsheet table data",
+ "registry": "agent-ux-data-table",
+ "file": "genui/data-table.js",
+ "module": "genui/index.js",
+ "props": [
+  {
+   "name": "columns",
+   "attr": "columns",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ key, label, type?: text|number|money|date, currency?, sortable?: false, sum?: true }]"
+  },
+  {
+   "name": "rows",
+   "attr": "rows",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Row objects, read by column key"
+  },
+  {
+   "name": "rowKey",
+   "attr": "row-key",
+   "type": "String",
+   "default": "'id'",
+   "reflect": false,
+   "doc": "Field that identifies a row (falls back to its position)"
+  },
+  {
+   "name": "caption",
+   "attr": "caption",
+   "type": "String",
+   "reflect": false,
+   "doc": "Name of the table, shown above it and read as its caption"
+  },
+  {
+   "name": "selectable",
+   "attr": "selectable",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Add a checkbox per row and a selection summary"
+  },
+  {
+   "name": "selected",
+   "attr": "selected",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Selected row keys"
+  },
+  {
+   "name": "sortKey",
+   "attr": "sort-key",
+   "type": "String",
+   "reflect": false,
+   "doc": "Column key the rows are sorted by"
+  },
+  {
+   "name": "sortDir",
+   "attr": "sort-dir",
+   "type": "String",
+   "reflect": false,
+   "doc": "asc | desc",
+   "values": [
+    "asc",
+    "desc"
+   ]
+  },
+  {
+   "name": "maxHeight",
+   "attr": "max-height",
+   "type": "Number",
+   "default": "360",
+   "reflect": false,
+   "doc": "Height of the scrolling box in px (0: grow with the rows)"
+  },
+  {
+   "name": "chunk",
+   "attr": "chunk",
+   "type": "Number",
+   "default": "60",
+   "reflect": false,
+   "doc": "Rows added per slice while a large table renders"
+  },
+  {
+   "name": "emptyText",
+   "attr": "empty-text",
+   "type": "String",
+   "default": "'No rows to show.'",
+   "reflect": false,
+   "doc": "Line shown when there are no rows"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-table-sort",
+   "cancelable": false
+  },
+  {
+   "name": "vg-table-select",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "genui/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>columns</code></td><td>Array</td><td><code>[{ key, label, type?, currency?, sortable?: false, sum? }]</code></td></tr><tr><td><code>rows</code></td><td>Array</td><td>Row objects.</td></tr><tr><td><code>row-key</code></td><td>String</td><td>Default <code>id</code>.</td></tr><tr><td><code>caption</code>, <code>empty-text</code></td><td>String</td><td></td></tr><tr><td><code>selectable</code></td><td>Boolean</td><td></td></tr><tr><td><code>selected</code></td><td>Array</td><td>Selected keys.</td></tr><tr><td><code>sort-key</code>, <code>sort-dir</code></td><td>String</td><td><code>asc</code>, <code>desc</code>.</td></tr><tr><td><code>max-height</code></td><td>Number</td><td>px; 0 grows with the rows. Default 360.</td></tr><tr><td><code>chunk</code></td><td>Number</td><td>Rows per slice. Default 60.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Events: <code>vg-table-sort { key, dir }</code>, <code>vg-table-select { keys, rows }</code>. Getter <code>selectedKeys</code>.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: header buttons sort (asc, desc, none); checkboxes select; the scroll box is focusable and scrolls with the arrow keys; edge buttons scroll sideways.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "genui/_icons.js",
+  "genui/_util.js",
+  "genui/data-table.js"
+ ],
+ "install": {
+  "item": "agent-ux-data-table",
+  "url": "https://agent-ux.example/registry/r/agent-ux-data-table.json",
+  "wrapper": "registry/react/data-table.tsx",
+  "target": "components/agent-ux/data-table.tsx",
+  "component": "VgDataTable",
+  "handlers": [
+   "onSort",
+   "onSelect"
+  ]
+ },
+ "usedBy": [
+  "vg-surface"
+ ],
+ "usedIn": [],
+ "prev": "vg-choice",
+ "next": "vg-form"
+}

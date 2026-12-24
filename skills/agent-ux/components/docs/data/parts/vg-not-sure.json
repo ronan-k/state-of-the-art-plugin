@@ -1,0 +1,160 @@
+{
+ "tag": "vg-not-sure",
+ "name": "Not sure",
+ "d": "The assistant is not sure: what it understood, two or three choices, a person",
+ "lib": "client",
+ "code": "CL·08",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "choosing",
+   "title": "Two readings, one choice",
+   "note": "When a request could mean more than one thing, the assistant quotes what it heard, says what it understood, and lets the customer pick instead of guessing.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-not-sure id=\"ns\"\n  heading=\"Which would help most?\"\n  heard=\"The lamp came broken, can you sort the whole order out?\"\n  understood=\"Your desk lamp arrived cracked. “The whole order” could mean one of these:\"></vg-not-sure>\n<script type=\"module\">\n  document.getElementById('ns').options = [\n    { id: 'lamp', title: 'Send a new lamp', detail: 'Free, posted tomorrow', icon: 'refresh' },\n    { id: 'refund', title: 'Refund the lamp, 79,00 €', detail: 'Back on your card, the delivery fee stays', icon: 'coin' },\n    { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'Lamp and delivery, no need to send it back', icon: 'box' },\n  ];\n</script>",
+   "code": "<vg-not-sure id=\"ns\"\n  heading=\"Which would help most?\"\n  heard=\"The lamp came broken, can you sort the whole order out?\"\n  understood=\"Your desk lamp arrived cracked. “The whole order” could mean one of these:\"></vg-not-sure>\n<script type=\"module\">\n  document.getElementById('ns').options = [\n    { id: 'lamp', title: 'Send a new lamp', detail: 'Free, posted tomorrow', icon: 'refresh' },\n    { id: 'refund', title: 'Refund the lamp, 79,00 €', detail: 'Back on your card, the delivery fee stays', icon: 'coin' },\n    { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'Lamp and delivery, no need to send it back', icon: 'box' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "chosen",
+   "title": "Chosen",
+   "note": "The chosen reading is pressed and ticked, so the customer sees what the assistant will act on.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-not-sure id=\"ns-chosen\"\n  heading=\"Which would help most?\"\n  heard=\"The lamp came broken, can you sort the whole order out?\"\n  understood=\"Your desk lamp arrived cracked. “The whole order” could mean one of these:\"\n  chosen=\"refund\"></vg-not-sure>\n<script type=\"module\">\n  document.getElementById('ns-chosen').options = [\n    { id: 'lamp', title: 'Send a new lamp', detail: 'Free, posted tomorrow', icon: 'refresh' },\n    { id: 'refund', title: 'Refund the lamp, 79,00 €', detail: 'Back on your card, the delivery fee stays', icon: 'coin' },\n    { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'Lamp and delivery, no need to send it back', icon: 'box' },\n  ];\n</script>",
+   "code": "<vg-not-sure id=\"ns-chosen\"\n  heading=\"Which would help most?\"\n  heard=\"The lamp came broken, can you sort the whole order out?\"\n  understood=\"Your desk lamp arrived cracked. “The whole order” could mean one of these:\"\n  chosen=\"refund\"></vg-not-sure>\n<script type=\"module\">\n  document.getElementById('ns-chosen').options = [\n    { id: 'lamp', title: 'Send a new lamp', detail: 'Free, posted tomorrow', icon: 'refresh' },\n    { id: 'refund', title: 'Refund the lamp, 79,00 €', detail: 'Back on your card, the delivery fee stays', icon: 'coin' },\n    { id: 'order', title: 'Refund the whole order, 84,00 €', detail: 'Lamp and delivery, no need to send it back', icon: 'box' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "interactive",
+   "title": "Choose or ask a person",
+   "note": "The bare part with two readings. vg-choose is cancelable; Talk to a person is always there.",
+   "stage": "pad",
+   "width": 390,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-not-sure id=\"ns-i\"\n  heard=\"Send it back\"\n  understood=\"You want to return order #4821. Did you mean:\"></vg-not-sure>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"ns-i-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"ns-i-ev\">Choose a reading or ask for a person.</p>\n</div>\n<script type=\"module\">\n  const ask = document.getElementById('ns-i');\n  ask.options = [\n    { id: 'return', title: 'Return it for a refund', detail: 'Free pickup on Tuesday', icon: 'undo' },\n    { id: 'exchange', title: 'Exchange it for another colour', detail: 'Sand, slate or moss', icon: 'refresh' },\n  ];\n  ask.addEventListener('vg-choose', (e) => { /* continue with e.detail.id */ });\n</script>\n<script type=\"module\" data-nocode>\n  const ask = document.getElementById('ns-i');\n  const ev = document.getElementById('ns-i-ev');\n  ask.addEventListener('vg-choose', (e) => { ev.textContent = `vg-choose ${JSON.stringify({ id: e.detail.id, title: e.detail.option.title })}`; });\n  ask.addEventListener('vg-person', () => { ev.textContent = 'vg-person'; });\n  document.getElementById('ns-i-reset').addEventListener('click', () => { ask.chosen = ''; ev.textContent = 'Choose a reading or ask for a person.'; });\n</script>",
+   "code": "<vg-not-sure id=\"ns-i\"\n  heard=\"Send it back\"\n  understood=\"You want to return order #4821. Did you mean:\"></vg-not-sure>\n\n<script type=\"module\">\n  const ask = document.getElementById('ns-i');\n  ask.options = [\n    { id: 'return', title: 'Return it for a refund', detail: 'Free pickup on Tuesday', icon: 'undo' },\n    { id: 'exchange', title: 'Exchange it for another colour', detail: 'Sand, slate or moss', icon: 'refresh' },\n  ];\n  ask.addEventListener('vg-choose', (e) => { /* continue with e.detail.id */ });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "choosing",
+  "width": 0,
+  "height": 0,
+  "stage": "phone",
+  "top": 62
+ },
+ "k": "clarify ambiguous choose options question unsure person mobile phone app customer uncertain",
+ "registry": "agent-ux-not-sure",
+ "file": "client/not-sure.js",
+ "module": "client/index.js",
+ "props": [
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "default": "'I want to get this right'",
+   "reflect": false,
+   "doc": "The question: \"Which would you like?\""
+  },
+  {
+   "name": "heard",
+   "attr": "heard",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the customer said, quoted"
+  },
+  {
+   "name": "understood",
+   "attr": "understood",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the assistant understood, in one sentence"
+  },
+  {
+   "name": "options",
+   "attr": "options",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, title, detail?, icon? }] two or three readings"
+  },
+  {
+   "name": "chosen",
+   "attr": "chosen",
+   "type": "String",
+   "reflect": true,
+   "doc": "Id of the chosen option, once chosen"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-choose",
+   "cancelable": true
+  },
+  {
+   "name": "vg-person",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "client/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>heading</code>, <code>heard</code>, <code>understood</code></td><td>String</td><td>The question, the customer's words, what was understood</td></tr><tr><td><code>options</code></td><td>Array</td><td><code>[{ id, title, detail?, icon? }]</code>, two or three</td></tr><tr><td><code>chosen</code></td><td>String</td><td>Id of the chosen option (<code>aria-pressed</code>)</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Events: <code>vg-choose { id, option }</code> (cancelable), <code>vg-person</code>.</p>"
+   }
+  ]
+ },
+ "files": [
+  "client/_icons.js",
+  "client/_styles.js",
+  "client/not-sure.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "presence/_poses.js",
+  "presence/_util.js",
+  "presence/presence.js",
+  "presence/state-machine.js"
+ ],
+ "install": {
+  "item": "agent-ux-not-sure",
+  "url": "https://agent-ux.example/registry/r/agent-ux-not-sure.json",
+  "wrapper": "registry/react/not-sure.tsx",
+  "target": "components/agent-ux/not-sure.tsx",
+  "component": "VgNotSure",
+  "handlers": [
+   "onChoose",
+   "onPerson"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Client phone screens",
+   "file": "client/screens.js"
+  },
+  {
+   "label": "Not sure",
+   "block": "not-sure"
+  }
+ ],
+ "prev": "vg-human-handoff",
+ "next": "vg-permission-ask"
+}

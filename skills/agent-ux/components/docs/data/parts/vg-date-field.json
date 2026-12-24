@@ -1,0 +1,231 @@
+{
+ "tag": "vg-date-field",
+ "name": "Date field",
+ "d": "Type a day the way you say it, or pick it in the month",
+ "lib": "inputs",
+ "code": "IN·04",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Type it or pick it",
+   "note": "“friday”, “24/12” and “24 dec” all work. In the month: arrows, Page Up and Page Down, Escape.",
+   "stage": "pad",
+   "width": 400,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div style=\"min-height: 420px\">\n  <vg-date-field id=\"df\" label=\"Delivery day\" name=\"day\" value=\"2026-12-24\" min=\"2026-12-22\" today=\"2026-12-22\" locale=\"en-GB\"></vg-date-field>\n  <p class=\"ex-ev\" id=\"df-ev\" data-nocode data-nocard style=\"margin-top: 12px\"></p>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('df');\n  field.addEventListener('vg-field-change', (e) => { document.getElementById('df-ev').textContent = `vg-field-change: ${e.detail.value}`; });\n  queueMicrotask(() => field.show());\n</script>",
+   "code": "<div style=\"min-height: 420px\">\n  <vg-date-field id=\"df\" label=\"Delivery day\" name=\"day\" value=\"2026-12-24\" min=\"2026-12-22\" today=\"2026-12-22\" locale=\"en-GB\"></vg-date-field>\n  <p id=\"df-ev\" style=\"margin-top: 12px\"></p>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('df');\n  field.addEventListener('vg-field-change', (e) => { document.getElementById('df-ev').textContent = `vg-field-change: ${e.detail.value}`; });\n  queueMicrotask(() => field.show());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "states",
+   "title": "Empty, filled, refused",
+   "note": "A day out of range is named, with the first one that works.",
+   "stage": "pad",
+   "width": 400,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-date-field label=\"Best before\" name=\"best\" optional locale=\"en-GB\"></vg-date-field>\n    <vg-date-field label=\"Fitting\" name=\"fitting\" value=\"2027-01-14\" locale=\"en-GB\" filled filled-note=\"First free morning at the workshop\"></vg-date-field>\n    <vg-date-field label=\"Collection\" name=\"collect\" value=\"2026-12-20\" locale=\"en-GB\" error=\"Choose 22/12/2026 or later\"></vg-date-field>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-date-field label=\"Best before\" name=\"best\" optional locale=\"en-GB\"></vg-date-field>\n    <vg-date-field label=\"Fitting\" name=\"fitting\" value=\"2027-01-14\" locale=\"en-GB\" filled filled-note=\"First free morning at the workshop\"></vg-date-field>\n    <vg-date-field label=\"Collection\" name=\"collect\" value=\"2026-12-20\" locale=\"en-GB\" error=\"Choose 22/12/2026 or later\"></vg-date-field>\n  </div>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "french",
+   "title": "In French",
+   "note": "Under lang=\"fr\" the words, the month and what can be typed are French: “demain”, “vendredi prochain”, “24 déc”, “dans 3 jours”.",
+   "stage": "pad",
+   "width": 400,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\" lang=\"fr\">\n  <div class=\"ex-stack-lg\">\n    <vg-date-field label=\"Jour de livraison\" name=\"livraison\" today=\"2026-12-22\" required></vg-date-field>\n    <vg-date-field label=\"À consommer avant\" name=\"dlc\" value=\"2027-01-14\" today=\"2026-12-22\" optional></vg-date-field>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\" lang=\"fr\">\n  <div class=\"ex-stack-lg\">\n    <vg-date-field label=\"Jour de livraison\" name=\"livraison\" today=\"2026-12-22\" required></vg-date-field>\n    <vg-date-field label=\"À consommer avant\" name=\"dlc\" value=\"2027-01-14\" today=\"2026-12-22\" optional></vg-date-field>\n  </div>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 448,
+  "height": 0,
+  "stage": "pad",
+  "zoom": 1.1
+ },
+ "k": "date day calendar month picker datepicker schedule delivery booking input",
+ "registry": "agent-ux-date-field",
+ "file": "inputs/date-field.js",
+ "module": "inputs/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the day is for: \"Delivery day\""
+  },
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": true,
+   "doc": "Key in events and in a surrounding form"
+  },
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "reflect": false,
+   "doc": "The day, as 2026-12-24"
+  },
+  {
+   "name": "min",
+   "attr": "min",
+   "type": "String",
+   "reflect": false,
+   "doc": "First day accepted, as 2026-12-24"
+  },
+  {
+   "name": "max",
+   "attr": "max",
+   "type": "String",
+   "reflect": false,
+   "doc": "Last day accepted, as 2026-12-24"
+  },
+  {
+   "name": "today",
+   "attr": "today",
+   "type": "String",
+   "reflect": false,
+   "doc": "The day marked as today, for examples and tests. Empty: the real one."
+  },
+  {
+   "name": "locale",
+   "attr": "locale",
+   "type": "String",
+   "reflect": false,
+   "doc": "Language and order of dates: \"en-GB\". Empty: the closest `lang`, else the page's."
+  },
+  {
+   "name": "hint",
+   "attr": "hint",
+   "type": "String",
+   "reflect": false,
+   "doc": "One line of help above the box"
+  },
+  {
+   "name": "error",
+   "attr": "error",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is wrong, in words"
+  },
+  {
+   "name": "required",
+   "attr": "required",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Leaving it empty is an error"
+  },
+  {
+   "name": "optional",
+   "attr": "optional",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Say \"(optional)\" after the label"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Seen, not changed"
+  },
+  {
+   "name": "filled",
+   "attr": "filled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The assistant chose this day"
+  },
+  {
+   "name": "filledNote",
+   "attr": "filled-note",
+   "type": "String",
+   "reflect": false,
+   "doc": "Where the assistant took it from"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ optional?: string, filledBy?: string, date?: string, openCalendar?: string, closeCalendar?: string, chooseDay?: string, previousMonth?: string, nextMonth?: string, notADay?: string, orLater?: string, orEarlier?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-field-change",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "inputs/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A day, typed or picked. &quot;24/12&quot;, &quot;24 dec&quot;, &quot;friday&quot; and &quot;tomorrow&quot; are understood; without a year it is the next time that date comes. <code>value</code> is always <code>2026-12-24</code>. English and French are both read, accents optional: &quot;24 déc&quot;, &quot;vendredi prochain&quot;, &quot;après-demain&quot;, &quot;dans 3 jours&quot;. The language of the page settles what reads two ways (&quot;mar 24&quot;). &quot;vendredi prochain&quot; is the first Friday to come, &quot;vendredi en huit&quot; the one after; &quot;vendredi 24 décembre&quot; is refused when the 24th is no Friday. Figures follow the order of the locale, and the month starts on its first day: Monday in French.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>What the day is for: &quot;Delivery day&quot;</td></tr><tr><td><code>name</code></td><td>string</td><td></td><td>Key in events and in a surrounding form</td></tr><tr><td><code>value</code></td><td>string</td><td></td><td>The day, as 2026-12-24</td></tr><tr><td><code>min</code></td><td>string</td><td></td><td>First day accepted, as 2026-12-24</td></tr><tr><td><code>max</code></td><td>string</td><td></td><td>Last day accepted, as 2026-12-24</td></tr><tr><td><code>today</code></td><td>string</td><td></td><td>The day marked as today, for examples and tests. Empty: the real one.</td></tr><tr><td><code>locale</code></td><td>string</td><td></td><td>Language and order of dates: &quot;en-GB&quot;. Empty: the closest <code>lang</code>, else the page's.</td></tr><tr><td><code>hint</code></td><td>string</td><td></td><td>One line of help above the box</td></tr><tr><td><code>error</code></td><td>string</td><td></td><td>What is wrong, in words</td></tr><tr><td><code>required</code></td><td>boolean</td><td></td><td>Leaving it empty is an error</td></tr><tr><td><code>optional</code></td><td>boolean</td><td></td><td>Say &quot;(optional)&quot; after the label</td></tr><tr><td><code>disabled</code></td><td>boolean</td><td></td><td>Seen, not changed</td></tr><tr><td><code>filled</code></td><td>boolean</td><td></td><td>The assistant chose this day</td></tr><tr><td><code>filledNote</code> (<code>filled-note</code>)</td><td>string</td><td></td><td>Where the assistant took it from</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ optional?: string, filledBy?: string, date?: string, openCalendar?: string, closeCalendar?: string, chooseDay?: string, previousMonth?: string, nextMonth?: string, notADay?: string, orLater?: string, orEarlier?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-field-change</code></td><td><code>{ name, value }</code></td><td>A day is chosen or typed</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Arrows</td><td>In the month: one day, one week</td></tr><tr><td>Home / End</td><td>Start and end of the week</td></tr><tr><td>Page Up / Page Down</td><td>One month</td></tr><tr><td>Enter</td><td>Takes the day</td></tr><tr><td>Escape</td><td>Closes and goes back to the button</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>show()</code></td><td>Opens the month without moving the focus</td></tr><tr><td><code>validate()</code></td><td>Checks now, returns true when all is well</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "inputs/_field.js",
+  "inputs/_icons.js",
+  "inputs/_listbox.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "inputs/date-field.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-date-field",
+  "url": "https://agent-ux.example/registry/r/agent-ux-date-field.json",
+  "wrapper": "registry/react/date-field.tsx",
+  "target": "components/agent-ux/date-field.tsx",
+  "component": "VgDateField",
+  "handlers": [
+   "onChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-code-field",
+ "next": "vg-file-field"
+}

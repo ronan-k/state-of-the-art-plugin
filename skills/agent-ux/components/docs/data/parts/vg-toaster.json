@@ -1,0 +1,183 @@
+{
+ "tag": "vg-toaster",
+ "name": "Toasts and Undo",
+ "d": "Feedback that does not block: “Deleted. Undo” instead of “Are you sure?”",
+ "lib": "states",
+ "code": "ST·10",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Feedback that does not block",
+   "note": "toast() for an acknowledgement, undoable() for act-then-Undo. Three show at most and the rest wait; timers pause on hover, on focus and while the tab is hidden. F6 moves focus to the newest toast and back.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [
+    "../data/nav-list.js"
+   ],
+   "body": "<!-- Room under the buttons for the toasts, which sit at the bottom of the page. -->\n<div class=\"ex-stack\" style=\"align-content: start; min-height: 400px\">\n  <div class=\"ex-row\">\n    <button type=\"button\" class=\"ex-btn\" id=\"to-save\">Save a note</button>\n    <button type=\"button\" class=\"ex-btn\" id=\"to-decline\">Decline 3 requests</button>\n    <button type=\"button\" class=\"ex-btn\" id=\"to-fail\">Send an email that fails</button>\n    <button type=\"button\" class=\"ex-btn\" id=\"to-many\">Approve 5 at once</button>\n  </div>\n  <vg-nav-list id=\"to-list\" label=\"9 refund requests in the queue\"></vg-nav-list>\n</div>\n<script type=\"module\">\n  import { toast, undoable } from '../states/toaster.js';\n  const $ = (id) => document.getElementById(id);\n  const all = [['Hugo Marchand', 'Arrived late', '46,00 €'], ['Nadia Benali', 'Arrived damaged', '19,90 €'], ['Bastien Leroy', 'Returned to sender', '212,50 €'], ['Inès Roche', 'Wrong size', '64,00 €'],\n    ['Julien Roche', 'Missing part', '38,00 €'], ['Ana Ruiz', 'Charged twice', '129,00 €'], ['Noé Petit', 'Arrived damaged', '84,00 €'], ['Bo Lindqvist', 'Changed his mind', '27,00 €'], ['Mina Haddad', 'Arrived late', '15,50 €']]\n    .map(([label, detail, meta], i) => ({ id: `q${i}`, label, detail, meta }));\n  let queue = all;\n  const show = () => { $('to-list').label = `${queue.length} refund requests in the queue`; $('to-list').items = queue.slice(0, 4); };\n  show();\n  $('to-save').addEventListener('click', () => toast({ message: 'Note saved on order #4821', tone: 'success' }));\n  $('to-decline').addEventListener('click', () => {\n    if (queue.length < 6) queue = all;\n    const before = queue;\n    undoable({ do: () => { queue = before.slice(3); show(); }, undo: () => { queue = before; show(); }, message: 'Declined 3 refund requests', window: 8000 });\n  });\n  $('to-fail').addEventListener('click', () => toast({\n    tone: 'error', message: 'Couldn’t email Camille Durand', detail: 'The refund went through. Only the confirmation email failed.',\n    action: { label: 'Send again', onAction: () => toast({ message: 'Confirmation email sent to Camille Durand', tone: 'success' }) },\n  }));\n  $('to-many').addEventListener('click', () => {\n    ['Hugo Marchand', 'Nadia Benali', 'Bastien Leroy', 'Inès Roche', 'Julien Roche'].forEach((n) => toast({ message: `Approved the refund for ${n}`, tone: 'success' }));\n  });\n  // Two to start with, so there is something to see before a click.\n  setTimeout(() => { $('to-decline').click(); $('to-save').click(); }, 200);\n</script>",
+   "code": "<!-- Room under the buttons for the toasts, which sit at the bottom of the page. -->\n<div class=\"ex-stack\" style=\"align-content: start; min-height: 400px\">\n  <div class=\"ex-row\">\n    <button type=\"button\" class=\"ex-btn\" id=\"to-save\">Save a note</button>\n    <button type=\"button\" class=\"ex-btn\" id=\"to-decline\">Decline 3 requests</button>\n    <button type=\"button\" class=\"ex-btn\" id=\"to-fail\">Send an email that fails</button>\n    <button type=\"button\" class=\"ex-btn\" id=\"to-many\">Approve 5 at once</button>\n  </div>\n  <vg-nav-list id=\"to-list\" label=\"9 refund requests in the queue\"></vg-nav-list>\n</div>\n<script type=\"module\">\n  import { toast, undoable } from '../states/toaster.js';\n  const $ = (id) => document.getElementById(id);\n  const all = [['Hugo Marchand', 'Arrived late', '46,00 €'], ['Nadia Benali', 'Arrived damaged', '19,90 €'], ['Bastien Leroy', 'Returned to sender', '212,50 €'], ['Inès Roche', 'Wrong size', '64,00 €'],\n    ['Julien Roche', 'Missing part', '38,00 €'], ['Ana Ruiz', 'Charged twice', '129,00 €'], ['Noé Petit', 'Arrived damaged', '84,00 €'], ['Bo Lindqvist', 'Changed his mind', '27,00 €'], ['Mina Haddad', 'Arrived late', '15,50 €']]\n    .map(([label, detail, meta], i) => ({ id: `q${i}`, label, detail, meta }));\n  let queue = all;\n  const show = () => { $('to-list').label = `${queue.length} refund requests in the queue`; $('to-list').items = queue.slice(0, 4); };\n  show();\n  $('to-save').addEventListener('click', () => toast({ message: 'Note saved on order #4821', tone: 'success' }));\n  $('to-decline').addEventListener('click', () => {\n    if (queue.length < 6) queue = all;\n    const before = queue;\n    undoable({ do: () => { queue = before.slice(3); show(); }, undo: () => { queue = before; show(); }, message: 'Declined 3 refund requests', window: 8000 });\n  });\n  $('to-fail').addEventListener('click', () => toast({\n    tone: 'error', message: 'Couldn’t email Camille Durand', detail: 'The refund went through. Only the confirmation email failed.',\n    action: { label: 'Send again', onAction: () => toast({ message: 'Confirmation email sent to Camille Durand', tone: 'success' }) },\n  }));\n  $('to-many').addEventListener('click', () => {\n    ['Hugo Marchand', 'Nadia Benali', 'Bastien Leroy', 'Inès Roche', 'Julien Roche'].forEach((n) => toast({ message: `Approved the refund for ${n}`, tone: 'success' }));\n  });\n  // Two to start with, so there is something to see before a click.\n  setTimeout(() => { $('to-decline').click(); $('to-save').click(); }, 200);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "undo",
+   "title": "Undo instead of a question",
+   "note": "undoable() applies the change at once, offers Undo for the window, and commits only when the window closes. It resolves with committed, undone, reverted or failed.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack ex-medium\">\n  <div class=\"ex-row\"><button type=\"button\" class=\"ex-btn\" id=\"to-del\">Delete Camille Durand’s request</button></div>\n  <p class=\"ex-prose\" id=\"to-state\">Request from Camille Durand, order #4821, 84,00 €.</p>\n</div>\n<p class=\"ex-ev\" id=\"to-ev\" data-nocode>Delete, then Undo or wait.</p>\n<script type=\"module\">\n  import { undoable } from '../states/toaster.js';\n  const state = document.getElementById('to-state');\n  document.getElementById('to-del').addEventListener('click', async () => {\n    const result = await undoable({\n      do: () => { state.textContent = 'Deleted. It is removed for good when the toast closes.'; },\n      undo: () => { state.textContent = 'Request from Camille Durand, order #4821, 84,00 €.'; },\n      commit: async () => { /* delete on your server */ },\n      message: 'Deleted the request from Camille Durand',\n      window: 6000,\n    });\n    document.getElementById('to-ev').textContent = `undoable() resolved ${JSON.stringify(result)}`;\n  });\n</script>\n<script type=\"module\" data-nocode>\n  if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('to-del').click();\n</script>",
+   "code": "<div class=\"ex-stack ex-medium\">\n  <div class=\"ex-row\"><button type=\"button\" class=\"ex-btn\" id=\"to-del\">Delete Camille Durand’s request</button></div>\n  <p class=\"ex-prose\" id=\"to-state\">Request from Camille Durand, order #4821, 84,00 €.</p>\n</div>\n<p id=\"to-ev\">Delete, then Undo or wait.</p>\n<script type=\"module\">\n  import { undoable } from '../states/toaster.js';\n  const state = document.getElementById('to-state');\n  document.getElementById('to-del').addEventListener('click', async () => {\n    const result = await undoable({\n      do: () => { state.textContent = 'Deleted. It is removed for good when the toast closes.'; },\n      undo: () => { state.textContent = 'Request from Camille Durand, order #4821, 84,00 €.'; },\n      commit: async () => { /* delete on your server */ },\n      message: 'Deleted the request from Camille Durand',\n      window: 6000,\n    });\n    document.getElementById('to-ev').textContent = `undoable() resolved ${JSON.stringify(result)}`;\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "An error that stays",
+   "note": "An error toast never dismisses itself: it says what failed and what did not, and carries the action that fixes it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<button type=\"button\" class=\"ex-btn\" id=\"to-fail\">Show it again</button>\n<script type=\"module\">\n  import { toast } from '../states/toaster.js';\n  const fail = () => toast({\n    id: 'mail-fail', tone: 'error', message: 'Couldn’t email Camille Durand', detail: 'The refund went through. Only the confirmation email failed.',\n    action: { label: 'Send again', onAction: () => toast({ message: 'Confirmation email sent to Camille Durand', tone: 'success' }) },\n  });\n  document.getElementById('to-fail').addEventListener('click', fail);\n  fail();\n</script>",
+   "code": "<button type=\"button\" class=\"ex-btn\" id=\"to-fail\">Show it again</button>\n<script type=\"module\">\n  import { toast } from '../states/toaster.js';\n  const fail = () => toast({\n    id: 'mail-fail', tone: 'error', message: 'Couldn’t email Camille Durand', detail: 'The refund went through. Only the confirmation email failed.',\n    action: { label: 'Send again', onAction: () => toast({ message: 'Confirmation email sent to Camille Durand', tone: 'success' }) },\n  });\n  document.getElementById('to-fail').addEventListener('click', fail);\n  fail();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "placement",
+   "title": "Top end, clear of a bar",
+   "note": "Put a vg-toaster in the page to choose where the stack sits, and set its block offset so it never covers a sticky bar or the controls in that corner.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-toaster placement=\"top-end\" style=\"--vg-toaster-offset-block: 72px\"></vg-toaster>\n<button type=\"button\" class=\"ex-btn\" id=\"to-go\">Send a toast</button>\n<script type=\"module\">\n  import { toast } from '../states/toaster.js';\n  const go = () => toast({ message: 'Refund of 84,00 € approved for Camille Durand', tone: 'success' });\n  document.getElementById('to-go').addEventListener('click', go);\n  go();\n</script>",
+   "code": "<vg-toaster placement=\"top-end\" style=\"--vg-toaster-offset-block: 72px\"></vg-toaster>\n<button type=\"button\" class=\"ex-btn\" id=\"to-go\">Send a toast</button>\n<script type=\"module\">\n  import { toast } from '../states/toaster.js';\n  const go = () => toast({ message: 'Refund of 84,00 € approved for Camille Durand', tone: 'success' });\n  document.getElementById('to-go').addEventListener('click', go);\n  go();\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad",
+  "whole": true
+ },
+ "k": "toast undo notification snackbar alert message revert reverse error failure",
+ "registry": "agent-ux-toaster",
+ "file": "states/toaster.js",
+ "module": "states/index.js",
+ "props": [
+  {
+   "name": "placement",
+   "attr": "placement",
+   "type": "String",
+   "default": "'bottom-end'",
+   "reflect": true,
+   "doc": "Where the stack sits: bottom-end (default) | bottom-start | bottom-center | top-end | top-start | top-center",
+   "values": [
+    "bottom-end",
+    "bottom-start",
+    "bottom-center",
+    "top-end",
+    "top-start",
+    "top-center"
+   ]
+  },
+  {
+   "name": "shortcut",
+   "attr": "shortcut",
+   "type": "String",
+   "default": "'F6'",
+   "reflect": false,
+   "doc": "Key that moves focus to the toasts and back"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "states/README.md",
+  "blocks": [
+   {
+    "kind": "code",
+    "html": "<pre><code>import { toast, undoable } from '../states/toaster.js';\ntoast({ message: 'Note saved on order #4821', tone: 'success' });\ntoast({ message: &quot;Couldn't email Camille&quot;, detail: 'The refund went through.', tone: 'error', action: { label: 'Send again', onAction } });\nawait undoable({ do, undo, commit, message: 'Deleted the request from Camille Durand', window: 6000 }); // → { status }</code></pre>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>toast({ message, detail, tone, action: { label, onAction }, duration, countdown, onDismiss, id })</code> → <code>{ id, dismiss() }</code>. <code>tone</code>: <code>info</code>, <code>success</code>, <code>warning</code>, <code>error</code>. Default duration 5 s, 8 s with an action; <code>error</code> never auto-dismisses. Reusing an <code>id</code> updates that toast. <code>undoable</code> resolves with <code>committed</code>, <code>undone</code>, <code>reverted</code> (commit failed, undone for you) or <code>failed</code>. <code>toast()</code> creates a <code>&lt;vg-toaster&gt;</code> in <code>&lt;body&gt;</code> if there is none.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>placement</code></td><td>String</td><td><code>bottom-end</code></td><td><code>bottom-end</code>, <code>bottom-start</code>, <code>bottom-center</code>, <code>top-end</code>, <code>top-start</code>, <code>top-center</code>.</td></tr><tr><td><code>shortcut</code></td><td>String</td><td><code>F6</code></td><td>Key that moves focus to the newest toast and back.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Keeping it clear of the page's own controls: the stack sits 16px from the viewport edges. Set these custom properties on the <code>&lt;vg-toaster&gt;</code> or on <code>:root</code> when a sticky bar or a button group lives in that corner:</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "styling",
+    "html": "<table><thead><tr><th scope=\"col\">Custom property</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>--vg-toaster-offset-block</code></td><td><code>--vg-toaster-offset</code>, else <code>var(--vg-s-6)</code></td><td>Distance from the top or bottom edge (by placement): the height of your sticky bar plus a gap.</td></tr><tr><td><code>--vg-toaster-offset-inline</code></td><td><code>--vg-toaster-offset</code>, else <code>var(--vg-s-6)</code></td><td>Distance from the side edge.</td></tr><tr><td><code>--vg-toaster-offset</code></td><td><code>var(--vg-s-6)</code></td><td>Both at once.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>toast({ placement })</code> sets the placement only when that call creates the toaster.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Behaviour: 3 visible, the rest queue (their timers start when they appear); timers pause on hover, on focus inside, and while the tab is hidden.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: <code>F6</code> to the newest toast and back; <code>Tab</code> between its buttons; <code>Escape</code> dismisses the focused toast and returns focus. Touch: swipe sideways.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Accessibility: <code>role=&quot;region&quot;</code> &quot;Notifications&quot;; each toast is announced politely through the shared live region (&quot;Undo available: press F6&quot;); a toast never takes focus.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "states/_util.js",
+  "states/clock.js",
+  "states/toast-queue.js",
+  "states/toaster.js",
+  "states/undoable.js"
+ ],
+ "install": {
+  "item": "agent-ux-toaster",
+  "url": "https://agent-ux.example/registry/r/agent-ux-toaster.json",
+  "wrapper": "registry/react/toaster.tsx",
+  "target": "components/agent-ux/toaster.tsx",
+  "component": "VgToaster",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Operator desk demo",
+   "file": "demo/index.html"
+  },
+  {
+   "label": "Refund desk",
+   "block": "refund-desk"
+  }
+ ],
+ "prev": "vg-state-switcher",
+ "next": "vg-collapse"
+}

@@ -1,0 +1,209 @@
+{
+ "tag": "vg-spoken-line",
+ "name": "Spoken line",
+ "d": "A sentence, typed or spoken, whose words light up and become actions",
+ "lib": "act",
+ "code": "AC·05",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A sentence fills the week",
+   "note": "Each recognised word sends a dot to the day it changes. The sitter costs money, so that one stops and waits for a yes. Take it back plays it all the other way.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<style>\n  .wk { list-style: none; margin: 0; padding: 0 var(--vg-s-5); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .wk li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); align-items: center; gap: var(--vg-s-4); min-height: 34px; padding: var(--vg-s-1) var(--vg-s-3); border-bottom: var(--vg-border); }\n  .wk li:last-child { border-bottom: 0; }\n  .wk b { font: 600 var(--vg-text-sm) / 1.2 var(--vg-font-display); }\n  .wk b small { font: var(--vg-text-xs) var(--vg-font-mono); color: var(--vg-fg-3); }\n  .wk div { display: flex; flex-wrap: wrap; gap: var(--vg-s-2); }\n  .wk span { padding: var(--vg-s-1) var(--vg-s-4); border-radius: var(--vg-radius-sm); background: var(--vg-surface-2); font-size: var(--vg-text-sm); }\n  .wk span.new { background: var(--vg-ink-soft); font-weight: 600; }\n</style>\n<vg-spoken-line id=\"wk-line\" label=\"Plan the week\" placeholder=\"What is happening this week?\"></vg-spoken-line>\n<ul class=\"wk\" id=\"wk\" aria-label=\"This week\"></ul>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"wk-play\">Say it again</button>\n  <p class=\"ex-ev\">Or type your own: swimming, dinner, dentist, football, with a day.</p>\n</div>\n<script type=\"module\">\n  const days = [['Monday', 5, ['Bins out']], ['Tuesday', 6, []], ['Wednesday', 7, ['Choir 18:30']], ['Thursday', 8, []], ['Friday', 9, []], ['Saturday', 10, ['Market']], ['Sunday', 11, []]];\n  const week = document.getElementById('wk');\n  week.innerHTML = days.map(([d, n, has]) => `<li id=\"d-${d}\"><b>${d.slice(0, 3)} <small>${n}</small></b><div>${has.map((h) => `<span>${h}</span>`).join('')}</div></li>`).join('');\n  const day = (d) => document.querySelector(`#d-${d} div`);\n  const add = (d, text) => {\n    const el = Object.assign(document.createElement('span'), { className: 'new', textContent: text });\n    day(d).append(el);\n    return el; // the ring goes around what was just made\n  };\n\n  const line = document.getElementById('wk-line');\n  // The host decides what a word means. A real product would ask its model; here a few patterns are enough.\n  line.plan = (text) => {\n    const out = [];\n    const re = /(swimming|dinner with \\w+|dinner|dentist|football)( at \\d+(?::\\d\\d)?)? on (monday|tuesday|wednesday|thursday|friday|saturday|sunday)/gi;\n    for (const m of text.matchAll(re)) {\n      const d = m[3][0].toUpperCase() + m[3].slice(1).toLowerCase();\n      const what = m[1][0].toUpperCase() + m[1].slice(1) + (m[2] || '').replace(' at', '');\n      out.push({ word: m[0], label: `${what} on ${d}`, target: () => day(d), into: true, apply: () => add(d, what), undo: (el) => el.remove() });\n    }\n    const sitter = text.match(/book the sitter/i);\n    if (sitter) out.push({ word: sitter[0], label: 'Sitter on Friday', tier: 'costly', ask: 'Book Léa for Friday, 45 €?', yes: 'Yes, book her',\n      target: () => day('Friday'), into: true, apply: () => add('Friday', 'Sitter: Léa'), undo: (el) => el.remove() });\n    return out;\n  };\n  line.say('Swimming on Saturday, dinner with Nora on Friday, and book the sitter');\n</script>\n<script type=\"module\" data-nocode>\n  const line = document.getElementById('wk-line');\n  const text = 'Swimming on Saturday, dinner with Nora on Friday, and book the sitter';\n  const wait = (ms) => new Promise((r) => setTimeout(r, ms));\n  document.getElementById('wk-play').onclick = async () => { if (line.state === 'acting' || line.state === 'waiting' || line.state === 'done') await line.takeBack(); line.say(text); };\n  // On the gallery card nobody can press: it says yes, takes it back and starts again.\n  if (document.documentElement.classList.contains('fr-fit-card')) {\n    for (;;) {\n      await wait(400);\n      if (line.state === 'waiting') { await wait(1600); line.yes(); }\n      if (line.state === 'done') { await wait(2600); await line.takeBack(); await wait(1400); line.say(text); }\n    }\n  }\n</script>",
+   "code": "<style>\n  .wk { list-style: none; margin: 0; padding: 0 var(--vg-s-5); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .wk li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); align-items: center; gap: var(--vg-s-4); min-height: 34px; padding: var(--vg-s-1) var(--vg-s-3); border-bottom: var(--vg-border); }\n  .wk li:last-child { border-bottom: 0; }\n  .wk b { font: 600 var(--vg-text-sm) / 1.2 var(--vg-font-display); }\n  .wk b small { font: var(--vg-text-xs) var(--vg-font-mono); color: var(--vg-fg-3); }\n  .wk div { display: flex; flex-wrap: wrap; gap: var(--vg-s-2); }\n  .wk span { padding: var(--vg-s-1) var(--vg-s-4); border-radius: var(--vg-radius-sm); background: var(--vg-surface-2); font-size: var(--vg-text-sm); }\n  .wk span.new { background: var(--vg-ink-soft); font-weight: 600; }\n</style>\n<vg-spoken-line id=\"wk-line\" label=\"Plan the week\" placeholder=\"What is happening this week?\"></vg-spoken-line>\n<ul class=\"wk\" id=\"wk\" aria-label=\"This week\"></ul>\n\n<script type=\"module\">\n  const days = [['Monday', 5, ['Bins out']], ['Tuesday', 6, []], ['Wednesday', 7, ['Choir 18:30']], ['Thursday', 8, []], ['Friday', 9, []], ['Saturday', 10, ['Market']], ['Sunday', 11, []]];\n  const week = document.getElementById('wk');\n  week.innerHTML = days.map(([d, n, has]) => `<li id=\"d-${d}\"><b>${d.slice(0, 3)} <small>${n}</small></b><div>${has.map((h) => `<span>${h}</span>`).join('')}</div></li>`).join('');\n  const day = (d) => document.querySelector(`#d-${d} div`);\n  const add = (d, text) => {\n    const el = Object.assign(document.createElement('span'), { className: 'new', textContent: text });\n    day(d).append(el);\n    return el; // the ring goes around what was just made\n  };\n\n  const line = document.getElementById('wk-line');\n  // The host decides what a word means. A real product would ask its model; here a few patterns are enough.\n  line.plan = (text) => {\n    const out = [];\n    const re = /(swimming|dinner with \\w+|dinner|dentist|football)( at \\d+(?::\\d\\d)?)? on (monday|tuesday|wednesday|thursday|friday|saturday|sunday)/gi;\n    for (const m of text.matchAll(re)) {\n      const d = m[3][0].toUpperCase() + m[3].slice(1).toLowerCase();\n      const what = m[1][0].toUpperCase() + m[1].slice(1) + (m[2] || '').replace(' at', '');\n      out.push({ word: m[0], label: `${what} on ${d}`, target: () => day(d), into: true, apply: () => add(d, what), undo: (el) => el.remove() });\n    }\n    const sitter = text.match(/book the sitter/i);\n    if (sitter) out.push({ word: sitter[0], label: 'Sitter on Friday', tier: 'costly', ask: 'Book Léa for Friday, 45 €?', yes: 'Yes, book her',\n      target: () => day('Friday'), into: true, apply: () => add('Friday', 'Sitter: Léa'), undo: (el) => el.remove() });\n    return out;\n  };\n  line.say('Swimming on Saturday, dinner with Nora on Friday, and book the sitter');\n</script>",
+   "react": ""
+  },
+  {
+   "id": "waiting",
+   "title": "One word costs money",
+   "note": "Both words light up, but only one of them runs by itself. The other dot stops short of its place until you say yes; with Not now it goes back to its word.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<style>\n  .tb { display: grid; grid-template-columns: 1fr auto; gap: var(--vg-s-4) var(--vg-s-6); margin: 0; padding: var(--vg-s-5) var(--vg-s-6); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); font-size: var(--vg-text-md); }\n  .tb dt { color: var(--vg-fg-2); }\n  .tb dd { margin: 0; font-weight: 600; text-align: end; }\n</style>\n<vg-spoken-line id=\"tb-line\" value=\"Make it nine people and pay the deposit\"></vg-spoken-line>\n<dl class=\"tb\"><dt>Table at Chez Mina, Friday 20:00</dt><dd id=\"tb-n\">6 people</dd><dt>Deposit, 60 €</dt><dd id=\"tb-d\">Not paid</dd></dl>\n<script type=\"module\">\n  const line = document.getElementById('tb-line');\n  const swap = (id, to) => { const el = document.getElementById(id); const was = el.textContent; return { target: el, apply: () => { el.textContent = to; }, undo: () => { el.textContent = was; } }; };\n  line.plan = (text) => [\n    { word: 'nine people', label: 'Table for 9', ...swap('tb-n', '9 people') },\n    { word: 'pay the deposit', label: 'Deposit of 60 €', tier: 'costly', ask: 'Pay 60 € to Chez Mina with the card ending 4410?', yes: 'Yes, pay 60 €', ...swap('tb-d', 'Paid') },\n  ].filter((p) => text.toLowerCase().includes(p.word));\n  customElements.whenDefined('vg-spoken-line').then(() => line.go());\n</script>",
+   "code": "<style>\n  .tb { display: grid; grid-template-columns: 1fr auto; gap: var(--vg-s-4) var(--vg-s-6); margin: 0; padding: var(--vg-s-5) var(--vg-s-6); background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); font-size: var(--vg-text-md); }\n  .tb dt { color: var(--vg-fg-2); }\n  .tb dd { margin: 0; font-weight: 600; text-align: end; }\n</style>\n<vg-spoken-line id=\"tb-line\" value=\"Make it nine people and pay the deposit\"></vg-spoken-line>\n<dl class=\"tb\"><dt>Table at Chez Mina, Friday 20:00</dt><dd id=\"tb-n\">6 people</dd><dt>Deposit, 60 €</dt><dd id=\"tb-d\">Not paid</dd></dl>\n<script type=\"module\">\n  const line = document.getElementById('tb-line');\n  const swap = (id, to) => { const el = document.getElementById(id); const was = el.textContent; return { target: el, apply: () => { el.textContent = to; }, undo: () => { el.textContent = was; } }; };\n  line.plan = (text) => [\n    { word: 'nine people', label: 'Table for 9', ...swap('tb-n', '9 people') },\n    { word: 'pay the deposit', label: 'Deposit of 60 €', tier: 'costly', ask: 'Pay 60 € to Chez Mina with the card ending 4410?', yes: 'Yes, pay 60 €', ...swap('tb-d', 'Paid') },\n  ].filter((p) => text.toLowerCase().includes(p.word));\n  customElements.whenDefined('vg-spoken-line').then(() => line.go());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "voice",
+   "title": "Spoken, word by word",
+   "note": "With a microphone button. The host turns speech into text and calls hear(); words light up as they are said, before the sentence is over. Here the voice is simulated.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-spoken-line id=\"vo\" voice placeholder=\"Press the microphone and talk\"></vg-spoken-line>\n<div class=\"ex-row\"><label class=\"ex-label\">Living room lamp <output id=\"vo-l\">Off</output></label><label class=\"ex-label\">Heating <output id=\"vo-h\">19°</output></label></div>\n<script type=\"module\">\n  const line = document.getElementById('vo');\n  const set = (id, to) => { const el = document.getElementById(id); const was = el.textContent; return { target: el, apply: () => { el.textContent = to; }, undo: () => { el.textContent = was; } }; };\n  line.plan = (text) => [\n    { word: 'lamp on', label: 'Living room lamp on', ...set('vo-l', 'On') },\n    { word: 'heating to 21', label: 'Heating at 21 degrees', ...set('vo-h', '21°') },\n  ].filter((p) => text.toLowerCase().includes(p.word));\n  // Your recogniser goes here: on each partial result, line.hear(text); on the last one, line.hear(text, { final: true }).\n  line.addEventListener('vg-line-mic', (e) => { if (e.detail.on) line.say('Turn the living room lamp on and the heating to 21'); });\n</script>",
+   "code": "<vg-spoken-line id=\"vo\" voice placeholder=\"Press the microphone and talk\"></vg-spoken-line>\n<div class=\"ex-row\"><label class=\"ex-label\">Living room lamp <output id=\"vo-l\">Off</output></label><label class=\"ex-label\">Heating <output id=\"vo-h\">19°</output></label></div>\n<script type=\"module\">\n  const line = document.getElementById('vo');\n  const set = (id, to) => { const el = document.getElementById(id); const was = el.textContent; return { target: el, apply: () => { el.textContent = to; }, undo: () => { el.textContent = was; } }; };\n  line.plan = (text) => [\n    { word: 'lamp on', label: 'Living room lamp on', ...set('vo-l', 'On') },\n    { word: 'heating to 21', label: 'Heating at 21 degrees', ...set('vo-h', '21°') },\n  ].filter((p) => text.toLowerCase().includes(p.word));\n  // Your recogniser goes here: on each partial result, line.hear(text); on the last one, line.hear(text, { final: true }).\n  line.addEventListener('vg-line-mic', (e) => { if (e.detail.on) line.say('Turn the living room lamp on and the heating to 21'); });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing recognised",
+   "note": "A sentence with nothing to do says so, and the button stays off: no guess, no error.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-spoken-line id=\"no\" value=\"I was thinking about the garden\"></vg-spoken-line>\n<script type=\"module\">\n  document.getElementById('no').plan = () => [];\n</script>",
+   "code": "<vg-spoken-line id=\"no\" value=\"I was thinking about the garden\"></vg-spoken-line>\n<script type=\"module\">\n  document.getElementById('no').plan = () => [];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 560,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "voice speech dictation transcript command prompt input sentence words highlight planner week calendar action microphone undo",
+ "registry": "agent-ux-spoken-line",
+ "file": "act/spoken-line.js",
+ "module": "act/index.js",
+ "props": [
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "reflect": false,
+   "doc": "The sentence"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Tell the assistant what to do'",
+   "reflect": false,
+   "doc": "What the field is for, read by assistive tech"
+  },
+  {
+   "name": "placeholder",
+   "attr": "placeholder",
+   "type": "String",
+   "default": "'Say it in one sentence'",
+   "reflect": false,
+   "doc": "Shown while the sentence is empty"
+  },
+  {
+   "name": "plan",
+   "attr": "",
+   "type": "Object",
+   "reflect": false,
+   "doc": "Function (text) => [{ word, target, label, tier, ask, yes, into, apply, undo }]: what each recognised word does. Called as the sentence changes"
+  },
+  {
+   "name": "voice",
+   "attr": "voice",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": false,
+   "doc": "Show the microphone button. The part never opens the microphone: listen to vg-line-mic and call hear()"
+  },
+  {
+   "name": "level",
+   "attr": "level",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "Loudness of the voice, 0 to 1, while listening"
+  },
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'idle'",
+   "reflect": true,
+   "doc": "idle, hearing, acting, waiting, done or back. Read it; the part sets it"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-line-change",
+   "cancelable": false
+  },
+  {
+   "name": "vg-line-mic",
+   "cancelable": true
+  },
+  {
+   "name": "vg-line-run",
+   "cancelable": true
+  },
+  {
+   "name": "vg-line-done",
+   "cancelable": false
+  },
+  {
+   "name": "vg-line-back",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "act/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A sentence, typed or heard. The words it understands light up, then become the sources of the action.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>value</code></td><td>String</td><td></td><td>The sentence</td></tr><tr><td><code>label</code></td><td>String</td><td><code>Tell the assistant what to do</code></td><td>Name of the field</td></tr><tr><td><code>placeholder</code></td><td>String</td><td><code>Say it in one sentence</code></td><td></td></tr><tr><td><code>plan</code></td><td>Function</td><td></td><td><code>(text) =&gt; [{ word, target, label, tier, ask, yes, into, apply, undo }]</code>. Property only</td></tr><tr><td><code>voice</code></td><td>Boolean</td><td><code>false</code></td><td>Show the microphone button. The part never opens the microphone</td></tr><tr><td><code>level</code></td><td>Number 0..1</td><td><code>0</code></td><td>Loudness while listening</td></tr><tr><td><code>state</code></td><td>String</td><td><code>idle</code></td><td><code>idle</code>, <code>hearing</code>, <code>acting</code>, <code>waiting</code>, <code>done</code>, <code>back</code>. Set by the part</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th></tr></thead><tbody><tr><td><code>vg-line-change</code></td><td><code>{ text, found }</code></td></tr><tr><td><code>vg-line-mic</code></td><td><code>{ on }</code>, cancelable</td></tr><tr><td><code>vg-line-run</code></td><td><code>{ text, items }</code>, cancelable</td></tr><tr><td><code>vg-line-done</code></td><td><code>{ text, run }</code></td></tr><tr><td><code>vg-line-back</code></td><td><code>{ text, run }</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Methods: <code>hear(text, { final })</code> for a transcript as it arrives, <code>say(text)</code>, <code>go()</code>, <code>yes()</code>, <code>no()</code>, <code>stop()</code>, <code>takeBack()</code>; <code>run</code> is the current run. Keyboard: Enter sends, Shift+Enter adds a line, Escape stops while it acts.</p>"
+   }
+  ]
+ },
+ "files": [
+  "act/_bars.js",
+  "act/_dom.js",
+  "act/_math.js",
+  "act/act-layer.js",
+  "act/engine.js",
+  "act/spoken-line.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "motion/_util.js",
+  "motion/spring.js"
+ ],
+ "install": {
+  "item": "agent-ux-spoken-line",
+  "url": "https://agent-ux.example/registry/r/agent-ux-spoken-line.json",
+  "wrapper": "registry/react/spoken-line.tsx",
+  "target": "components/agent-ux/spoken-line.tsx",
+  "component": "VgSpokenLine",
+  "handlers": [
+   "onChange",
+   "onMic",
+   "onRun",
+   "onDone",
+   "onBack"
+  ]
+ },
+ "usedBy": [
+  "vg-assistant-panel"
+ ],
+ "usedIn": [],
+ "prev": "vg-recognised-chips",
+ "next": "vg-touched"
+}

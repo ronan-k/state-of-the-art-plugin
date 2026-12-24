@@ -1,0 +1,33 @@
+<vg-example id="overview" title="Change one thing, in place" note="It fades in under its row, takes focus, and gives it back. Nothing covers the page." width="560" card>
+  <div class="ex-stack">
+    <div class="ex-row-center"><p><strong>Thursday</strong><br><span id="ep-meal">Mushroom risotto</span></p><button type="button" class="ex-btn" id="ep-open">Change</button></div>
+    <vg-edit-panel id="ep" heading="Thursday dinner" save-label="Keep this" open>
+      <p><label><input type="radio" name="ep-m" value="Mushroom risotto" checked> Mushroom risotto, 35 min</label></p>
+      <p><label><input type="radio" name="ep-m" value="Lentil salad"> Lentil salad, 20 min</label></p>
+      <p><label><input type="radio" name="ep-m" value="Leek soup"> Leek soup, 30 min</label></p>
+    </vg-edit-panel>
+  </div>
+  <script type="module">
+    const panel = document.getElementById('ep');
+    document.getElementById('ep-open').addEventListener('click', () => { panel.open = true; });
+    panel.addEventListener('vg-save', () => {
+      document.getElementById('ep-meal').textContent = panel.querySelector(':checked').value;
+    });
+  </script>
+</vg-example>
+
+<vg-example id="refused" title="A change that can’t be kept" note="preventDefault() on vg-save keeps the panel open; say why inside it." width="560">
+  <vg-edit-panel id="er" heading="Bib number of Inès Martin" save-label="Change the bib" open>
+    <div class="ex-stack">
+      <p><label>Bib<br><input class="ex-btn" id="er-bib" inputmode="numeric" value="77"></label></p>
+      <vg-notice id="er-n" tone="error" heading="77 is taken" message="Théo Lambert wears it. The next free one is 419." hidden></vg-notice>
+    </div>
+  </vg-edit-panel>
+  <script type="module">
+    document.getElementById('er').addEventListener('vg-save', (e) => {
+      const taken = document.getElementById('er-bib').value.trim() === '77';
+      document.getElementById('er-n').hidden = !taken;
+      if (taken) e.preventDefault();
+    });
+  </script>
+</vg-example>

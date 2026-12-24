@@ -1,0 +1,286 @@
+<vg-example id="running" title="Answer streaming" note="The answer grows at the bottom and the view follows it while you stay there. Scroll up and it stops following; Jump to latest brings you back. The composer stays live: Enter queues, Send became Stop." card>
+  <div class="ex-stack">
+    <vg-thread id="th-r" label="Refund desk conversation" style="height: 270px; --vg-thread-pad: 0 0 var(--vg-s-5)">
+      <vg-message role="user" text="Camille says the lamp from order #4821 arrived broken. Refund it in full and show me what you will send."></vg-message>
+      <vg-message id="th-r-m" role="agent" author="Refund agent" status="streaming">
+        <vg-reasoning duration-ms="6000" reasons='["Order #4821 was delivered 6 days ago, inside the 30-day window", "The photo on ticket #9912 shows a cracked base"]'></vg-reasoning>
+        <vg-markdown streaming></vg-markdown>
+      </vg-message>
+    </vg-thread>
+    <vg-prompt-input id="th-r-in" label="Message the refund agent" busy></vg-prompt-input>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="th-r-reset">Replay</button>
+    <p class="ex-ev" id="th-r-ev">Scroll up while it streams to see vg-follow-change.</p>
+  </div>
+  <script type="module">
+    import { streamText } from '../chat/index.js';
+    const thread = document.getElementById('th-r');
+    const m = document.getElementById('th-r-m');
+    const md = m.querySelector('vg-markdown');
+    const composer = document.getElementById('th-r-in');
+    const ev = document.getElementById('th-r-ev');
+    const t = Date.now();
+    thread.querySelectorAll('vg-message').forEach((n, i) => { n.at = t - (1 - i) * 30000; });
+    const head = 'Here is the refund I would send for **order #4821**. Nothing leaves until you approve it.\n\n';
+    const rest = '| Item | Amount |\n|:--|--:|\n| Desk lamp, brass | 79,00 € |\n| Standard delivery | 5,00 € |\n| **Total to refund** | **84,00 €** |\n\nWhen you approve:\n\n1. The 84,00 € goes back to the Visa ending 4410, in 3 to 5 working days\n2. Ticket #9912 is labelled *Damaged item* and closed\n3. The lamp is **not** collected: returns are waived under 100 €\n';
+    let abort = null;
+    async function play() {
+      abort?.abort();
+      const mine = (abort = new AbortController());
+      m.status = 'streaming';
+      md.streaming = true;
+      md.text = head;
+      composer.busy = true;
+      thread.scrollToLatest();
+      for await (const d of streamText(rest, { chunk: [1, 4], interval: 45, signal: mine.signal })) md.append(d);
+      if (abort !== mine) return;
+      md.streaming = false;
+      m.text = md.text;
+      m.status = mine.signal.aborted ? 'stopped' : 'done';
+      composer.busy = false;
+    }
+    composer.addEventListener('vg-stop', () => abort?.abort());
+    composer.addEventListener('vg-queue', (e) => { composer.queued = [...(composer.queued || []), e.detail.text]; });
+    composer.addEventListener('vg-queue-remove', (e) => { composer.queued = composer.queued.filter((_, i) => i !== e.detail.index); });
+    thread.addEventListener('vg-follow-change', (e) => { ev.textContent = `vg-follow-change ${JSON.stringify(e.detail)}`; });
+    document.getElementById('th-r-reset').addEventListener('click', () => { composer.queued = []; ev.textContent = 'Scroll up while it streams to see vg-follow-change.'; play(); });
+    play();
+  </script>
+</vg-example>
+
+<vg-example id="idle" title="Ask, then follow up" note="A settled conversation with follow-ups under the last answer. Send a message or pick a follow-up: it streams in, and you can stop it from the composer.">
+  <div class="ex-stack">
+    <vg-thread id="th-i" label="Refund desk conversation" style="height: 440px; --vg-thread-pad: 0 0 var(--vg-s-6)">
+      <vg-message role="system" text="Ticket #9912 opened by Camille Durand: “Lamp arrived broken”."></vg-message>
+      <vg-message role="user" editable text="Camille says the lamp from order #4821 arrived broken. What are our options?"></vg-message>
+      <vg-message role="agent" author="Refund agent">
+        <vg-reasoning duration-ms="7000" reasons='["Order #4821 was delivered 6 days ago, inside the 30-day window", "The photo on the ticket shows a cracked base", "No earlier refund or replacement exists for this order"]'></vg-reasoning>
+        <vg-markdown>
+          Order **#4821** qualifies for either remedy under the damaged-item rule. Nothing has been sent or refunded yet.
+
+          1. **Full refund** of 84,00 € to the original card, in 3 to 5 working days.
+          2. **Replacement** shipped today. The same lamp is in stock (14 left).
+        </vg-markdown>
+      </vg-message>
+      <vg-suggestions id="th-i-next" dense label="Next" items='[{"label":"Refund order #4821 in full","prompt":"Refund order #4821 in full."},{"label":"Draft the email to Camille"},{"label":"What does the policy say about damaged items?"}]'></vg-suggestions>
+    </vg-thread>
+    <vg-prompt-input id="th-i-in" label="Message the refund agent"></vg-prompt-input>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="th-i-reset">Reset</button>
+    <p class="ex-ev" id="th-i-ev">Send a message or pick a follow-up.</p>
+  </div>
+  <script type="module">
+    import { streamText } from '../chat/index.js';
+    const thread = document.getElementById('th-i');
+    const composer = document.getElementById('th-i-in');
+    const ev = document.getElementById('th-i-ev');
+    const t = Date.now();
+    thread.querySelectorAll('vg-message').forEach((m, i) => { m.at = t - (4 - i) * 60000; });
+    const initial = [...thread.children];
+    setTimeout(() => thread.scrollToLatest(), 300);
+    const answers = {
+      email: 'A draft for Camille. It is **not sent**.\n\n> Hello Camille,\n>\n> I am sorry the lamp arrived with a cracked base. You do not need to send it back. I can refund the full 84,00 € to your card, or ship a replacement today. Which do you prefer?\n>\n> Ana, Refund desk\n',
+      policy: 'The **damaged-item rule**, the part that applies here:\n\n> An item that arrives damaged is refunded in full or replaced, at the customer\'s choice, when it is reported within 30 days of delivery with a photo.\n\n- [x] Reported within 30 days\n- [x] Photo attached to ticket #9912\n- [ ] Customer\'s choice recorded: **not yet**\n',
+      refund: 'Ready to refund **84,00 €** to the Visa ending 4410 and close ticket #9912 as *Damaged item*. I will ask for your approval before anything is sent.\n',
+    };
+    const pick = (text) => (/polic/i.test(text) ? answers.policy : /email|draft/i.test(text) ? answers.email : answers.refund);
+    let abort = null;
+    async function send(text) {
+      if (abort) return;
+      document.getElementById('th-i-next')?.remove();
+      const u = document.createElement('vg-message');
+      u.setAttribute('role', 'user');
+      u.editable = true;
+      u.at = Date.now();
+      u.textContent = text;
+      const m = document.createElement('vg-message');
+      m.setAttribute('role', 'agent');
+      m.author = 'Refund agent';
+      m.at = Date.now();
+      m.status = 'streaming';
+      const md = document.createElement('vg-markdown');
+      md.streaming = true;
+      m.append(md);
+      thread.append(u, m);
+      thread.startTurn(u);
+      const mine = (abort = new AbortController());
+      composer.busy = true;
+      for await (const d of streamText(pick(text), { chunk: [1, 4], interval: 26, signal: mine.signal })) md.append(d);
+      md.streaming = false;
+      m.text = md.text;
+      m.status = mine.signal.aborted ? 'stopped' : 'done';
+      composer.busy = false;
+      abort = null;
+    }
+    composer.addEventListener('vg-submit', (e) => { ev.textContent = `vg-submit ${JSON.stringify({ text: e.detail.text })}`; send(e.detail.text); });
+    composer.addEventListener('vg-stop', () => { ev.textContent = 'vg-stop {}'; abort?.abort(); });
+    thread.addEventListener('vg-suggest', (e) => { ev.textContent = `vg-suggest ${JSON.stringify({ prompt: e.detail.prompt })}`; send(e.detail.prompt); });
+    document.getElementById('th-i-reset').addEventListener('click', () => {
+      abort?.abort();
+      abort = null;
+      composer.busy = false;
+      composer.clear();
+      thread.replaceChildren(...initial);
+      thread.scrollToLatest();
+      ev.textContent = 'Send a message or pick a follow-up.';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="A reply that did not finish" note="The failed turn keeps what arrived, says why and what did not happen, and offers Retry. Retry streams the answer again in the same place.">
+  <div class="ex-stack">
+    <vg-thread id="th-f" label="Refund desk conversation" style="height: 300px; --vg-thread-pad: 0 0 var(--vg-s-6)">
+      <vg-message role="user" text="Refund order #4821 in full, then tell Camille."></vg-message>
+      <vg-message id="th-f-m" role="agent" author="Refund agent" status="failed" error="The orders service did not answer within 30 s. Nothing was refunded.">
+        <vg-markdown>I found order #4821 and started preparing the refund of 84,00 €</vg-markdown>
+      </vg-message>
+    </vg-thread>
+    <vg-prompt-input id="th-f-in" label="Message the refund agent"></vg-prompt-input>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="th-f-reset">Reset</button>
+    <p class="ex-ev" id="th-f-ev">Press Retry to see vg-retry.</p>
+  </div>
+  <script type="module">
+    import { streamText } from '../chat/index.js';
+    const thread = document.getElementById('th-f');
+    const m = document.getElementById('th-f-m');
+    const md = m.querySelector('vg-markdown');
+    const composer = document.getElementById('th-f-in');
+    const ev = document.getElementById('th-f-ev');
+    const first = 'I found order #4821 and started preparing the refund of 84,00 €';
+    const t = Date.now();
+    thread.querySelectorAll('vg-message').forEach((n, i) => { n.at = t - (2 - i) * 60000; });
+    let abort = null;
+    thread.addEventListener('vg-retry', async (e) => {
+      ev.textContent = `vg-retry ${JSON.stringify(e.detail).slice(0, 120)}`;
+      const mine = (abort = new AbortController());
+      m.status = 'streaming';
+      md.text = '';
+      md.streaming = true;
+      composer.busy = true;
+      const text = 'Refunded **84,00 €** to the Visa ending 4410. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.';
+      for await (const d of streamText(text, { chunk: [1, 4], interval: 30, signal: mine.signal })) md.append(d);
+      if (abort !== mine) return;
+      md.streaming = false;
+      m.text = md.text;
+      m.status = mine.signal.aborted ? 'stopped' : 'done';
+      composer.busy = false;
+    });
+    composer.addEventListener('vg-stop', () => abort?.abort());
+    document.getElementById('th-f-reset').addEventListener('click', () => {
+      abort?.abort();
+      abort = null;
+      md.streaming = false;
+      md.text = first;
+      m.text = '';
+      m.status = 'failed';
+      composer.busy = false;
+      ev.textContent = 'Press Retry to see vg-retry.';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="A long conversation" note="Thirty turns. The top edge says how many messages are hidden above; scroll up and the view stops following, then Jump to latest brings you back with the count of what arrived meanwhile.">
+  <vg-thread id="th-l" label="Refund desk conversation" style="height: 420px; --vg-thread-pad: var(--vg-s-6) 0 var(--vg-s-6)"></vg-thread>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="th-l-add">Add a reply</button>
+    <button type="button" id="th-l-reset">Reset</button>
+    <p class="ex-ev" id="th-l-ev">Scroll up, then add a reply.</p>
+  </div>
+  <script type="module">
+    const thread = document.getElementById('th-l');
+    const ev = document.getElementById('th-l-ev');
+    const orders = [
+      ['Camille Durand', 4821, 'Desk lamp, brass', '84,00 €', 'damaged item'],
+      ['Ana Ruiz', 6161, 'Linen duvet cover', '119,00 €', 'wrong size'],
+      ['Bo Lindqvist', 6162, 'Oak side table', '210,00 €', 'late delivery'],
+      ['Cyril Martin', 6163, 'Ceramic vase set', '46,50 €', 'damaged item'],
+      ['Dalia Haddad', 6164, 'Wool throw', '72,00 €', 'changed mind'],
+      ['Emil Novak', 6165, 'Desk lamp, black', '58,00 €', 'wrong item'],
+      ['Fanny Leroy', 6166, 'Mirror, round', '95,00 €', 'damaged item'],
+      ['Gus Petit', 6167, 'Bath towels, set of 4', '39,90 €', 'late delivery'],
+      ['Hana Sato', 6168, 'Pendant light', '134,00 €', 'damaged item'],
+      ['Ines Moreau', 6169, 'Curtains, pair', '88,00 €', 'wrong colour'],
+      ['Jonas Weber', 6170, 'Rug, 160 × 230', '249,00 €', 'late delivery'],
+      ['Karim Benali', 6171, 'Cushion covers', '29,00 €', 'changed mind'],
+      ['Lea Fontaine', 6172, 'Bookshelf', '179,00 €', 'damaged item'],
+      ['Mateo Rossi', 6173, 'Table lamp, brass', '64,00 €', 'wrong item'],
+      ['Nora Blanc', 6174, 'Shower curtain', '24,50 €', 'damaged item'],
+    ];
+    const answer = ([who, id, item, amount, reason]) => {
+      const big = parseFloat(amount.replace(',', '.')) > 100;
+      return `Order #${id} (${item}, ${amount}) for ${who}: ${reason}. ${big ? 'Above 100 €, so it waits for Ana before anything is refunded.' : 'Under 100 €: refund prepared, waiting for your approval.'}`;
+    };
+    let extra = 0;
+    function fill() {
+      const t = Date.now() - orders.length * 2 * 60000;
+      const nodes = [];
+      orders.forEach((o, i) => {
+        const u = document.createElement('vg-message');
+        u.setAttribute('role', 'user');
+        u.at = t + i * 120000;
+        u.text = `What do we do with order #${o[1]}?`;
+        const a = document.createElement('vg-message');
+        a.setAttribute('role', 'agent');
+        a.author = 'Refund agent';
+        a.at = t + i * 120000 + 30000;
+        a.text = answer(o);
+        nodes.push(u, a);
+      });
+      thread.replaceChildren(...nodes);
+      extra = 0;
+      requestAnimationFrame(() => thread.scrollToLatest());
+    }
+    fill();
+    document.getElementById('th-l-add').addEventListener('click', () => {
+      extra++;
+      const a = document.createElement('vg-message');
+      a.setAttribute('role', 'agent');
+      a.author = 'Refund agent';
+      a.at = Date.now();
+      a.text = `Update ${extra}: the carrier confirmed the claim for order #4821. Credit of 79,00 € expected within 10 working days.`;
+      thread.append(a);
+      ev.textContent = `following: ${thread.following}, unread: ${thread.unread}`;
+    });
+    thread.addEventListener('vg-follow-change', (e) => { ev.textContent = `vg-follow-change ${JSON.stringify(e.detail)}`; });
+    document.getElementById('th-l-reset').addEventListener('click', () => { fill(); ev.textContent = 'Scroll up, then add a reply.'; });
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No messages yet" note="A new conversation has nothing to scroll: the starters fill the space, and picking one sends it.">
+  <div class="ex-stack">
+    <vg-thread id="th-e" label="Refund desk conversation" style="height: 300px; --vg-thread-pad: 0 0 var(--vg-s-6)">
+      <vg-suggestions id="th-e-start" label="Start with" items='[{"label":"Which tickets are waiting on a refund decision?","detail":"7 open, 2 older than a day"},{"label":"Refund order #4821 in full","detail":"Camille Durand, 84,00 €, damaged item"},{"label":"Summarise what Camille has written to us this year"}]'></vg-suggestions>
+    </vg-thread>
+    <vg-prompt-input id="th-e-in" label="Message the refund agent"></vg-prompt-input>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="th-e-reset">Reset</button>
+    <p class="ex-ev" id="th-e-ev">Pick a starter or type a message.</p>
+  </div>
+  <script type="module">
+    const thread = document.getElementById('th-e');
+    const composer = document.getElementById('th-e-in');
+    const ev = document.getElementById('th-e-ev');
+    const start = document.getElementById('th-e-start');
+    function send(text) {
+      start.remove();
+      const u = document.createElement('vg-message');
+      u.setAttribute('role', 'user');
+      u.at = Date.now();
+      u.text = text;
+      const a = document.createElement('vg-message');
+      a.setAttribute('role', 'agent');
+      a.author = 'Refund agent';
+      a.at = Date.now();
+      a.text = 'Seven tickets wait on a refund decision. The two oldest are #9874 (Bo Lindqvist, late delivery) and #9881 (Hana Sato, damaged item).';
+      thread.append(u, a);
+    }
+    thread.addEventListener('vg-suggest', (e) => { ev.textContent = `vg-suggest ${JSON.stringify({ index: e.detail.index, prompt: e.detail.prompt })}`; send(e.detail.prompt); });
+    composer.addEventListener('vg-submit', (e) => { ev.textContent = `vg-submit ${JSON.stringify({ text: e.detail.text })}`; send(e.detail.text); });
+    document.getElementById('th-e-reset').addEventListener('click', () => { thread.replaceChildren(start); composer.clear(); ev.textContent = 'Pick a starter or type a message.'; });
+  </script>
+</vg-example>

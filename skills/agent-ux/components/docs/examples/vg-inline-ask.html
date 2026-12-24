@@ -1,0 +1,167 @@
+<vg-example id="idle" title="Select text to ask" note="Select any sentence below: a small bar offers quick actions and a free question. Selecting and copying work as usual; by keyboard, the “Ask about selection” button after the content opens the same bar.">
+  <vg-inline-ask id="ia-i" agent="Refund agent" hint="">
+    <div class="ex-panel">
+        <p>We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.</p>
+        <p>You do not need to send the lamp back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
+        <p>Best regards,<br>Inès Morel, refund desk</p>
+      <p>P.S. The refund receipt is attached, with the carrier's damage report number, CD-2291.</p>
+    </div>
+  </vg-inline-ask>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ia-i-reset">Reset</button>
+    <p class="ex-ev" id="ia-i-ev">Select text, then pick an action to see the event.</p>
+  </div>
+  <script type="module">
+    const ask = document.getElementById('ia-i');
+    const ev = document.getElementById('ia-i-ev');
+    const reply = ({ text, action, question }) => {
+      if (action === 'explain') return { answer: 'This tells Camille what was done and when the money arrives. The amount and the order number come from the refund receipt; the delay comes from policy R-12.' };
+      let out = text;
+      if (action === 'shorten') out = text.replace('We have refunded the full', 'We refunded').replace(' to the Visa card you paid with', ' to your Visa').replace('The money should reach your account in 5 days.', 'Expect it within 5 working days.');
+      else if (action === 'friendlier') out = text.replace(/^We have/, 'Good news: we have').replace('You do not need', 'There is no need for you');
+      else if (question) out = text.replace('in 5 days', 'within 5 working days');
+      return out === text ? { answer: 'Refund agent would leave this as it is. Select a longer passage to give it more to work with.' } : { replacement: out };
+    };
+    ask.addEventListener('vg-inline-ask', (e) => {
+      ev.textContent = `vg-inline-ask ${JSON.stringify({ action: e.detail.action, question: e.detail.question, text: e.detail.text.slice(0, 40) + '…' })}`;
+      setTimeout(() => ask.propose(reply(e.detail)), 700);
+    });
+    for (const name of ['vg-inline-accept', 'vg-inline-reject', 'vg-inline-cancel']) ask.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify({ action: e.detail.action })}`; });
+    const original = ask.querySelector('.ex-panel').innerHTML;
+    document.getElementById('ia-i-reset').addEventListener('click', () => {
+      ask.dismiss();
+      getSelection().removeAllRanges();
+      ask.querySelector('.ex-panel').innerHTML = original;
+      ev.textContent = 'Select text, then pick an action to see the event.';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="done" title="A proposal to accept" note="The reply comes back in place as a word diff of the selected text. Nothing changes until you accept; Reject leaves the text as it was." card>
+  <vg-inline-ask id="ia-d" agent="Refund agent" hint="">
+    <div class="ex-panel">
+        <p id="ia-d-p">We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.</p>
+        <p>You do not need to send the lamp back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
+        <p>Best regards,<br>Inès Morel, refund desk</p>
+      <p>P.S. The refund receipt is attached, with the carrier's damage report number, CD-2291.</p>
+    </div>
+  </vg-inline-ask>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ia-d-reset">Reset</button>
+    <p class="ex-ev" id="ia-d-ev">Accept or reject the proposal to see the event.</p>
+  </div>
+  <script type="module">
+    await customElements.whenDefined('vg-inline-ask');
+    const ask = document.getElementById('ia-d');
+    const ev = document.getElementById('ia-d-ev');
+    const p = document.getElementById('ia-d-p');
+    const sentence = 'We have refunded the full 84,00 € for order #4821 to the Visa card you paid with. The money should reach your account in 5 days.';
+    ask.addEventListener('vg-inline-ask', (e) => {
+      setTimeout(() => ask.propose({ replacement: e.detail.text.replace('We have refunded the full', 'We refunded').replace(' to the Visa card you paid with', ' to your Visa').replace('should reach your account in 5 days', 'reaches you within 5 working days') }), 300);
+    });
+    for (const name of ['vg-inline-accept', 'vg-inline-reject']) ask.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify({ action: e.detail.action, replacement: e.detail.replacement })}`; });
+    const start = () => {
+      ask.dismiss();
+      p.textContent = sentence;
+      const node = p.firstChild;
+      const range = document.createRange();
+      range.setStart(node, 0);
+      range.setEnd(node, node.data.length);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      ask.readSelection();
+      ask.ask({ action: ask.actions[0] });
+      ev.textContent = 'Accept or reject the proposal to see the event.';
+    };
+    document.getElementById('ia-d-reset').addEventListener('click', start);
+    start();
+  </script>
+</vg-example>
+
+<vg-example id="waiting" title="Waiting for the agent" note="Once asked, the bar quotes the selection and says what it is waiting for; Cancel stops waiting and emits vg-inline-cancel.">
+  <vg-inline-ask id="ia-w" agent="Refund agent" hint="">
+    <div class="ex-panel">
+        <p id="ia-w-p">You do not need to send the lamp back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
+        <p>Best regards,<br>Inès Morel, refund desk</p>
+        <p>Order #4821 · Ticket #9912</p>
+    </div>
+  </vg-inline-ask>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ia-w-reset">Reset</button>
+    <p class="ex-ev" id="ia-w-ev">The agent answers after about eight seconds. Cancel to see the event.</p>
+  </div>
+  <script type="module">
+    await customElements.whenDefined('vg-inline-ask');
+    const ask = document.getElementById('ia-w');
+    const ev = document.getElementById('ia-w-ev');
+    const p = document.getElementById('ia-w-p');
+    let timer;
+    ask.addEventListener('vg-inline-ask', (e) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => ask.propose({ replacement: e.detail.text.replace('You do not need to send the lamp back.', 'Good news: there is no need to send the lamp back.') }), 8000);
+    });
+    ask.addEventListener('vg-inline-cancel', (e) => { clearTimeout(timer); ev.textContent = `vg-inline-cancel ${JSON.stringify(e.detail)}`; });
+    const start = () => {
+      clearTimeout(timer);
+      ask.dismiss();
+      const node = p.firstChild;
+      const range = document.createRange();
+      range.setStart(node, 0);
+      range.setEnd(node, node.data.length);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      ask.readSelection();
+      ask.ask({ action: ask.actions.find((a) => a.id === 'friendlier') || ask.actions[0] });
+      ev.textContent = 'The agent answers after about eight seconds. Cancel to see the event.';
+    };
+    document.getElementById('ia-w-reset').addEventListener('click', start);
+    start();
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="The tool did not answer" note="A failed reply is shown as text in the same place: nothing was changed, and the person can close it and try again.">
+  <vg-inline-ask id="ia-f" agent="Refund agent" hint="">
+    <div class="ex-panel">
+        <p id="ia-f-p">We have refunded the full 84,00 € for order #4821 to the Visa card you paid with.</p>
+        <p>You do not need to send the lamp back. If you would still like one, reply to this email and we will ship a replacement at no cost.</p>
+        <p>Best regards,<br>Inès Morel, refund desk</p>
+      <p>P.S. The refund receipt is attached, with the carrier's damage report number, CD-2291.</p>
+    </div>
+  </vg-inline-ask>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ia-f-reset">Reset</button>
+    <p class="ex-ev" id="ia-f-ev">Translate fails on purpose here.</p>
+  </div>
+  <script type="module">
+    await customElements.whenDefined('vg-inline-ask');
+    const ask = document.getElementById('ia-f');
+    const ev = document.getElementById('ia-f-ev');
+    const p = document.getElementById('ia-f-p');
+    ask.actions = [
+      { id: 'shorten', label: 'Shorten', doing: 'Shortening' },
+      { id: 'translate', label: 'Translate to French', doing: 'Translating' },
+      { id: 'explain', label: 'Explain', doing: 'Explaining' },
+    ];
+    ask.addEventListener('vg-inline-ask', (e) => {
+      ev.textContent = `vg-inline-ask ${JSON.stringify({ action: e.detail.action })}`;
+      setTimeout(() => ask.propose(e.detail.action === 'translate'
+        ? { error: 'The translation tool did not answer. Nothing was changed; try again in a moment.' }
+        : { answer: 'This sentence states the amount, the order and the card. Refund agent would leave it as it is.' }), 300);
+    });
+    const start = () => {
+      ask.dismiss();
+      const node = p.firstChild;
+      const range = document.createRange();
+      range.setStart(node, 0);
+      range.setEnd(node, node.data.length);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      ask.readSelection();
+      ask.ask({ action: ask.actions[1] });
+      ev.textContent = 'Translate fails on purpose here.';
+    };
+    document.getElementById('ia-f-reset').addEventListener('click', start);
+    start();
+  </script>
+</vg-example>

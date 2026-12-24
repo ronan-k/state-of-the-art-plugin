@@ -1,0 +1,44 @@
+<vg-example id="overview" title="Tick it" note="The fill sweeps in, the tick is drawn, the box settles. How it settles is the brand's." width="460" card>
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-checkbox label="Remind me the evening before" detail="A message at 18:00, never later" name="remind" checked></vg-checkbox>
+      <vg-checkbox label="Leave it with a neighbour if I am out" name="neighbour"></vg-checkbox>
+      <vg-checkbox label="Skip nuts in every box" name="nuts" checked filled filled-note="You said so in March"></vg-checkbox>
+      <vg-checkbox label="Send the invoice to my accountant" detail="Coming in January" name="invoice" disabled></vg-checkbox>
+    </div>
+  </div>
+</vg-example>
+
+<vg-example id="mixed" title="All, some, none" note="The first box stands for the others: a dash when only some are ticked." width="460">
+  <div class="ex-panel">
+    <div class="ex-stack" id="cb-group">
+      <vg-checkbox id="cb-all" label="Every photo of the album"></vg-checkbox>
+      <div class="ex-stack ex-pad" style="padding-block: 0">
+        <vg-checkbox class="one" label="The harbour at seven" checked></vg-checkbox>
+        <vg-checkbox class="one" label="Lunch on the wall"></vg-checkbox>
+        <vg-checkbox class="one" label="Jo asleep on the ferry" checked></vg-checkbox>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    const all = document.getElementById('cb-all');
+    const ones = [...document.querySelectorAll('#cb-group .one')];
+    const sync = () => {
+      const n = ones.filter((c) => c.checked).length;
+      all.checked = n === ones.length;
+      all.mixed = n > 0 && n < ones.length;
+    };
+    all.addEventListener('vg-field-change', (e) => { for (const c of ones) c.checked = e.detail.checked; });
+    for (const c of ones) c.addEventListener('vg-field-change', () => queueMicrotask(sync));
+    sync();
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="Needed to go on" note="Said in words, under the box." width="460">
+  <div class="ex-panel">
+    <vg-checkbox id="cb-req" label="I have read what happens to my photos" required></vg-checkbox>
+  </div>
+  <script type="module">
+    document.getElementById('cb-req').validate();
+  </script>
+</vg-example>

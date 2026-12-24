@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion: nine choreographies, four moods</title>
+<meta name="description" content="Each brand has its own way of turning a word into an action: trace, cartoon, ink, terminal, print, drift, jelly, flight, playhead. Play them, read what their four hooks do, then change the customer's mood.">
+<script>try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="lib.css">
+<link rel="stylesheet" href="c.css">
+<link rel="stylesheet" href="pages.css">
+<script type="module" src="choreography.js"></script>
+</head>
+<body>
+<main id="main">
+  <!-- The hero is the picker and the scene: the first screen plays. -->
+  <section class="p-hero m-hero l-wrap" aria-label="Pick a choreography">
+    <div class="p-text">
+      <p class="l-label">Motion · 9 choreographies · 4 moods · undo plays them backward</p>
+      <h1>One sentence, <span class="num">nine</span> ways to move.</h1>
+      <p class="p-lede">A brand is not a new colour on the same animation. Each one has its own way of turning a word into an action, and the customer’s mood sets the tempo on top. Pick one, watch it, read what it does.</p>
+    </div>
+    <ol class="m-board m-chor" id="m-board" role="radiogroup" aria-label="Choreography"></ol>
+    <div class="m-live" id="m-stage"></div>
+  </section>
+
+  <section class="p-sec l-wrap" id="choreographies">
+    <header class="p-head">
+      <span class="p-plate" aria-hidden="true">09</span>
+      <h2>Choreographies</h2>
+      <p>The same story every time: the customer says a sentence, its key words go to what they act on, the money waits at a gate, a receipt lands, Undo takes it all back. What changes is how each of those moves.</p>
+      <p class="l-label">kinetic/choreo.js</p>
+    </header>
+
+    <h3 class="m-sub" id="hooks"><span id="m-hooks-title">Four hooks</span><small>what each one does, in plain words</small></h3>
+    <ol class="m-hooks" id="m-hooks" aria-live="polite"></ol>
+    <div class="c-two p-gap">
+      <div>
+        <h3 class="m-sub" style="margin-top: 20px">A choreography is four functions</h3>
+        <p class="c-small" style="font-size: 15px; max-width: 34em">The scene calls them at the four moments of the story and hands each one its recorder. Whatever a hook animates through the recorder is replayed in reverse when the customer presses Undo, so a new choreography gets its undo for free. Under reduced motion the scene skips the hooks and shows each state as it is reached.</p>
+      </div>
+      <div id="m-code"></div>
+    </div>
+  </section>
+
+  <section class="p-sec l-wrap" id="moods">
+    <header class="p-head">
+      <span class="p-plate" aria-hidden="true">04</span>
+      <h2>Moods</h2>
+      <p>Someone in a hurry gets a snap, someone let down gets a soft hand, someone annoyed gets short, firm moves and no jokes. A mood rewrites the sentence, the reply and the motion profile. It never shortens the gate on the money.</p>
+      <p class="l-label">kinetic/moods.js</p>
+    </header>
+    <div class="m-duo">
+      <ol class="m-board" id="m-moods" role="radiogroup" aria-label="How the customer feels"></ol>
+      <div id="m-mood-stage"></div>
+    </div>
+
+    <h3 class="m-sub"><span id="m-says-title">What is said</span><small>the same request, four ways</small></h3>
+    <div class="c-table-wrap"><table class="c-table m-says"><thead><tr><th scope="col">Mood</th><th scope="col">The customer says</th><th scope="col">The assistant answers</th></tr></thead><tbody id="m-says"></tbody></table></div>
+
+    <h3 class="m-sub">Read a mood from a sentence<small>readMood(text)</small></h3>
+    <p class="c-small" style="font-size: 15px; max-width: 46em">Not a model: a handful of honest signals (capitals, “again”, “quick”, “please”, a very short message), returned with the cues it used so the interface can say why it chose a tempo. Type something and the scene above follows.</p>
+    <form class="m-read" id="m-read" autocomplete="off">
+      <label class="l-sr" for="m-say">A customer message</label>
+      <input id="m-say" name="say" placeholder="The Chili Puffs came squashed AGAIN. Refund me now.">
+      <button type="submit">Read the mood</button>
+      <output for="m-say" aria-live="polite"></output>
+    </form>
+  </section>
+</main>
+</body>
+</html>

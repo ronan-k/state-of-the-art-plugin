@@ -1,0 +1,155 @@
+{
+ "tag": "vg-brand-switcher",
+ "name": "Brand switcher",
+ "d": "Choose the brand the page wears",
+ "lib": "themes",
+ "code": "TH·01",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "full",
+   "title": "Choose a brand",
+   "note": "A radio group with one tab stop: arrow keys move and select. Each option shows the brand's mark, name, what it pushes and its two colours. With manual the switcher only emits, so this preview reports the choice instead of re-branding the page.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-brand-switcher id=\"bs\" manual label=\"Brand\"></vg-brand-switcher>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"bs-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"bs-ev\">Pick a brand to see the event.</p>\n</div>\n<script type=\"module\">\n  const switcher = document.getElementById('bs');\n  switcher.addEventListener('vg-brand-change', (e) => {\n    // Without manual, the switcher calls setBrand() itself and the page changes brand.\n    switcher.value = e.detail.brand;\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const switcher = document.getElementById('bs');\n  const first = switcher.value;\n  const ev = document.getElementById('bs-ev');\n  switcher.addEventListener('vg-brand-change', (e) => { ev.textContent = `vg-brand-change ${JSON.stringify({ brand: e.detail.brand, previous: e.detail.previous })}`; });\n  document.getElementById('bs-reset').addEventListener('click', () => { switcher.value = first; ev.textContent = 'Pick a brand to see the event.'; });\n</script>",
+   "code": "<vg-brand-switcher id=\"bs\" manual label=\"Brand\"></vg-brand-switcher>\n\n<script type=\"module\">\n  const switcher = document.getElementById('bs');\n  switcher.addEventListener('vg-brand-change', (e) => {\n    // Without manual, the switcher calls setBrand() itself and the page changes brand.\n    switcher.value = e.detail.brand;\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "compact",
+   "title": "Compact, for a toolbar",
+   "note": "compact puts marks and names on one line and drops the descriptions; the selected brand keeps its outline.",
+   "stage": "pad",
+   "width": 720,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-brand-switcher compact manual label=\"Brand, compact\"></vg-brand-switcher>",
+   "code": "<vg-brand-switcher compact manual label=\"Brand, compact\"></vg-brand-switcher>",
+   "react": ""
+  },
+  {
+   "id": "subset",
+   "title": "A subset, applied by the host",
+   "note": "only offers three brands in that order. The host applies the choice to one preview area with data-vg-brand and the scoped brand sheet, so the rest of the page keeps its brand.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [
+    "../agent/index.js"
+   ],
+   "body": "<link rel=\"stylesheet\" href=\"../themes/scoped.css\">\n<div class=\"ex-stack\">\n  <vg-brand-switcher id=\"bs-sub\" compact manual label=\"Brand of the preview\" only='[\"bonk\",\"fern\",\"segfault\"]' value=\"bonk\"></vg-brand-switcher>\n  <div id=\"bs-preview\" data-vg-brand=\"bonk\" class=\"ex-panel\">\n    <vg-receipt id=\"bs-receipt\" action=\"Refunded order #4821\" target=\"Camille Durand · 84,00 €\" tier=\"write\" agent=\"Refund agent\"></vg-receipt>\n  </div>\n</div>\n<script type=\"module\">\n  const switcher = document.getElementById('bs-sub');\n  const preview = document.getElementById('bs-preview');\n  switcher.addEventListener('vg-brand-change', (e) => {\n    preview.dataset.vgBrand = e.detail.brand;\n    switcher.value = e.detail.brand;\n  });\n  const receipt = document.getElementById('bs-receipt');\n  receipt.at = Date.now();\n  receipt.undoUntil = Date.now() + 90_000;\n</script>",
+   "code": "<link rel=\"stylesheet\" href=\"../themes/scoped.css\">\n<div class=\"ex-stack\">\n  <vg-brand-switcher id=\"bs-sub\" compact manual label=\"Brand of the preview\" only='[\"bonk\",\"fern\",\"segfault\"]' value=\"bonk\"></vg-brand-switcher>\n  <div id=\"bs-preview\" data-vg-brand=\"bonk\" class=\"ex-panel\">\n    <vg-receipt id=\"bs-receipt\" action=\"Refunded order #4821\" target=\"Camille Durand · 84,00 €\" tier=\"write\" agent=\"Refund agent\"></vg-receipt>\n  </div>\n</div>\n<script type=\"module\">\n  const switcher = document.getElementById('bs-sub');\n  const preview = document.getElementById('bs-preview');\n  switcher.addEventListener('vg-brand-change', (e) => {\n    preview.dataset.vgBrand = e.detail.brand;\n    switcher.value = e.detail.brand;\n  });\n  const receipt = document.getElementById('bs-receipt');\n  receipt.at = Date.now();\n  receipt.undoUntil = Date.now() + 90_000;\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "full",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "theme skin colours picker dark brand light",
+ "registry": "agent-ux-brand-switcher",
+ "file": "themes/brand-switcher.js",
+ "module": "themes/brand-switcher.js",
+ "props": [
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "default": "''",
+   "reflect": true,
+   "doc": "Id of the selected brand. Follows the page; set it to select without a click."
+  },
+  {
+   "name": "compact",
+   "attr": "compact",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "One-line form for a toolbar: marks and names, no descriptions."
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Brand'",
+   "reflect": false,
+   "doc": "Accessible name of the group"
+  },
+  {
+   "name": "only",
+   "attr": "only",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Only these brand ids, in this order (default: all of them)"
+  },
+  {
+   "name": "manual",
+   "attr": "manual",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": false,
+   "doc": "Do not call setBrand(): only emit, and let the host apply the choice"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-brand-change",
+   "cancelable": true,
+   "bubbles": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "themes/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>value</code></td><td>String</td><td>the brand worn</td><td>Selected id. Reflected; follows <code>vg-brand-change</code> on document</td></tr><tr><td><code>compact</code></td><td>Boolean</td><td>false</td><td>One-line form for a toolbar</td></tr><tr><td><code>label</code></td><td>String</td><td><code>Brand</code></td><td>Accessible name of the group</td></tr><tr><td><code>only</code></td><td>Array</td><td>all brands</td><td>Ids to offer, in order</td></tr><tr><td><code>manual</code></td><td>Boolean</td><td>false</td><td>Emit only; the host applies the choice</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-brand-change</code></td><td><code>{ brand, previous, info }</code></td><td>On the element, cancelable, not bubbling. Unless prevented (or <code>manual</code>), <code>setBrand()</code> then fires the same event name on <code>document</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Method: <code>select(id)</code>. Each option carries the mark, the name, a two-swatch chip and what the brand is.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: a radio group with one tab stop; arrows move and select (wrapping), Home and End jump. The chip is hidden from assistive tech; the change is announced politely.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "themes/brand-switcher.js",
+  "themes/brand.js"
+ ],
+ "install": {
+  "item": "agent-ux-brand-switcher",
+  "url": "https://agent-ux.example/registry/r/agent-ux-brand-switcher.json",
+  "wrapper": "registry/react/brand-switcher.tsx",
+  "target": "components/agent-ux/brand-switcher.tsx",
+  "component": "VgBrandSwitcher",
+  "handlers": [
+   "onChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-swap",
+ "next": ""
+}

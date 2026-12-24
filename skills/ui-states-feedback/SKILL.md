@@ -3,7 +3,7 @@ name: ui-states-feedback
 description: Use whenever you build or polish a screen or component and need it to feel solid in every situation, not just the happy path: loading (spinner, skeleton, progress, show-delay), empty states, errors, offline, optimistic updates, undo, worst-case real data (long names, zero items, huge counts). Reach for it when a user says the app "feels unfinished", "breaks with real data", "flickers", or asks to "add loading/empty/error states", even if they don't name it. Not for visual identity (anti-slop-ui), animation timing (ui-motion), form validation flow (forms-ux), accessibility compliance (accessibility), auditing the usability of an existing screen (ux-challenge) nor writing automated tests for these states (e2e-testing).
 ---
 
-Version 0.4 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
+Version 0.5 · Updated 2026-12-19 · Status: active · Next review: 2027-03-08
 
 # Interface states and feedback
 
@@ -60,4 +60,5 @@ Every key component has a dev-only state gallery with a worst-case toggle, no st
 - Visual identity: `anti-slop-ui`. Animation timing and easing: `ui-motion`.
 - Form validation timing and error summaries: `forms-ux`. WCAG compliance: `accessibility`.
 - A full usability audit across all its frameworks: `ux-challenge`.
+- Ready-made loading, empty, error, progress, confirm and undo-toast parts, themable by tokens: the `states/` library in `agent-ux/components/` (Web Components, no dependencies).
 

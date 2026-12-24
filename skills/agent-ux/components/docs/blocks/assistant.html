@@ -1,0 +1,28 @@
+<vg-example id="screen" title="Assistant" note="At 2 am the customer types what went wrong in their own words. The assistant answers with what it actually saw, then offers replies to tap." stage="phone" imports="../client/index.js">
+
+  <vg-app-bar brand="bonk" action="Help"></vg-app-bar>
+  <div class="ex-pad ex-stack">
+    <p class="ex-label">Order #5307 · delivered 01:58</p>
+    <div class="ex-panel ex-stack">
+      <div class="ex-row-center" style="justify-content: space-between"><span>2 × Chili Puffs, family bag</span><b>€8.00</b></div>
+      <div class="ex-row-center" style="justify-content: space-between"><span>1 × Fizz cola, 1.5 l</span><b>€2.90</b></div>
+    </div>
+  </div>
+  <vg-assistant-sheet id="sheet" heading="Bonk assistant"></vg-assistant-sheet>
+  <script type="module">
+    const sheet = document.getElementById('sheet');
+    sheet.messages = [{ role: 'agent', text: 'Hi Camille. Anything wrong with order #5307?' }];
+    setTimeout(() => sheet.say('user', 'Both bags of Chili Puffs came flat. Like, pancake flat.'), 700);
+    setTimeout(() => { sheet.state = 'thinking'; }, 1300);
+    setTimeout(() => {
+      sheet.state = 'idle';
+      sheet.say('agent', 'Sorry about that. The rider’s photo shows them under a crate of soda. I can refund the two bags or send fresh ones.');
+      sheet.suggestions = ['Refund the €8', 'Send fresh ones', 'Talk to a person'];
+    }, 2500);
+  </script>
+  <script type="module" data-nocode>
+    // The preview frame can dress the phone in another brand: the app bar follows it.
+    const worn = document.querySelector('vg-phone')?.getAttribute('brand');
+    if (worn) document.querySelector('vg-app-bar').brand = worn;
+  </script>
+</vg-example>

@@ -1,0 +1,217 @@
+{
+ "tag": "vg-checkbox",
+ "name": "Checkbox",
+ "d": "Swept in, ticked, settled the way the brand settles",
+ "lib": "inputs",
+ "code": "IN·02",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Tick it",
+   "note": "The fill sweeps in, the tick is drawn, the box settles. How it settles is the brand's.",
+   "stage": "pad",
+   "width": 460,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-checkbox label=\"Remind me the evening before\" detail=\"A message at 18:00, never later\" name=\"remind\" checked></vg-checkbox>\n    <vg-checkbox label=\"Leave it with a neighbour if I am out\" name=\"neighbour\"></vg-checkbox>\n    <vg-checkbox label=\"Skip nuts in every box\" name=\"nuts\" checked filled filled-note=\"You said so in March\"></vg-checkbox>\n    <vg-checkbox label=\"Send the invoice to my accountant\" detail=\"Coming in January\" name=\"invoice\" disabled></vg-checkbox>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-checkbox label=\"Remind me the evening before\" detail=\"A message at 18:00, never later\" name=\"remind\" checked></vg-checkbox>\n    <vg-checkbox label=\"Leave it with a neighbour if I am out\" name=\"neighbour\"></vg-checkbox>\n    <vg-checkbox label=\"Skip nuts in every box\" name=\"nuts\" checked filled filled-note=\"You said so in March\"></vg-checkbox>\n    <vg-checkbox label=\"Send the invoice to my accountant\" detail=\"Coming in January\" name=\"invoice\" disabled></vg-checkbox>\n  </div>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "mixed",
+   "title": "All, some, none",
+   "note": "The first box stands for the others: a dash when only some are ticked.",
+   "stage": "pad",
+   "width": 460,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack\" id=\"cb-group\">\n    <vg-checkbox id=\"cb-all\" label=\"Every photo of the album\"></vg-checkbox>\n    <div class=\"ex-stack ex-pad\" style=\"padding-block: 0\">\n      <vg-checkbox class=\"one\" label=\"The harbour at seven\" checked></vg-checkbox>\n      <vg-checkbox class=\"one\" label=\"Lunch on the wall\"></vg-checkbox>\n      <vg-checkbox class=\"one\" label=\"Jo asleep on the ferry\" checked></vg-checkbox>\n    </div>\n  </div>\n</div>\n<script type=\"module\">\n  const all = document.getElementById('cb-all');\n  const ones = [...document.querySelectorAll('#cb-group .one')];\n  const sync = () => {\n    const n = ones.filter((c) => c.checked).length;\n    all.checked = n === ones.length;\n    all.mixed = n > 0 && n < ones.length;\n  };\n  all.addEventListener('vg-field-change', (e) => { for (const c of ones) c.checked = e.detail.checked; });\n  for (const c of ones) c.addEventListener('vg-field-change', () => queueMicrotask(sync));\n  sync();\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack\" id=\"cb-group\">\n    <vg-checkbox id=\"cb-all\" label=\"Every photo of the album\"></vg-checkbox>\n    <div class=\"ex-stack ex-pad\" style=\"padding-block: 0\">\n      <vg-checkbox class=\"one\" label=\"The harbour at seven\" checked></vg-checkbox>\n      <vg-checkbox class=\"one\" label=\"Lunch on the wall\"></vg-checkbox>\n      <vg-checkbox class=\"one\" label=\"Jo asleep on the ferry\" checked></vg-checkbox>\n    </div>\n  </div>\n</div>\n<script type=\"module\">\n  const all = document.getElementById('cb-all');\n  const ones = [...document.querySelectorAll('#cb-group .one')];\n  const sync = () => {\n    const n = ones.filter((c) => c.checked).length;\n    all.checked = n === ones.length;\n    all.mixed = n > 0 && n < ones.length;\n  };\n  all.addEventListener('vg-field-change', (e) => { for (const c of ones) c.checked = e.detail.checked; });\n  for (const c of ones) c.addEventListener('vg-field-change', () => queueMicrotask(sync));\n  sync();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Needed to go on",
+   "note": "Said in words, under the box.",
+   "stage": "pad",
+   "width": 460,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <vg-checkbox id=\"cb-req\" label=\"I have read what happens to my photos\" required></vg-checkbox>\n</div>\n<script type=\"module\">\n  document.getElementById('cb-req').validate();\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <vg-checkbox id=\"cb-req\" label=\"I have read what happens to my photos\" required></vg-checkbox>\n</div>\n<script type=\"module\">\n  document.getElementById('cb-req').validate();\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 460,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "checkbox check tick consent agree option form mixed indeterminate case a cocher",
+ "registry": "agent-ux-checkbox",
+ "file": "inputs/checkbox.js",
+ "module": "inputs/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What saying yes means: \"Send me a reminder the day before\""
+  },
+  {
+   "name": "detail",
+   "attr": "detail",
+   "type": "String",
+   "reflect": false,
+   "doc": "A second line, quieter"
+  },
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": true,
+   "doc": "Key in events and in a surrounding form"
+  },
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "default": "'on'",
+   "reflect": false,
+   "doc": "What a form sends when it is ticked"
+  },
+  {
+   "name": "checked",
+   "attr": "checked",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Ticked"
+  },
+  {
+   "name": "mixed",
+   "attr": "mixed",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Neither yes nor no: some of what it stands for is ticked"
+  },
+  {
+   "name": "error",
+   "attr": "error",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is wrong, in words"
+  },
+  {
+   "name": "required",
+   "attr": "required",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "It has to be ticked to go on"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Seen, not changed"
+  },
+  {
+   "name": "filled",
+   "attr": "filled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The assistant ticked it"
+  },
+  {
+   "name": "filledNote",
+   "attr": "filled-note",
+   "type": "String",
+   "reflect": false,
+   "doc": "Where the assistant took it from"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ filledBy?: string, tickThis?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-field-change",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "inputs/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A real checkbox under a drawn one: the fill is swept in, the tick is traced, the box settles the way the brand settles.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>What saying yes means: &quot;Send me a reminder the day before&quot;</td></tr><tr><td><code>detail</code></td><td>string</td><td></td><td>A second line, quieter</td></tr><tr><td><code>name</code></td><td>string</td><td></td><td>Key in events and in a surrounding form</td></tr><tr><td><code>value</code></td><td>string</td><td><code>on</code></td><td>What a form sends when it is ticked</td></tr><tr><td><code>checked</code></td><td>boolean</td><td></td><td>Ticked</td></tr><tr><td><code>mixed</code></td><td>boolean</td><td></td><td>Neither yes nor no: some of what it stands for is ticked</td></tr><tr><td><code>error</code></td><td>string</td><td></td><td>What is wrong, in words</td></tr><tr><td><code>required</code></td><td>boolean</td><td></td><td>It has to be ticked to go on</td></tr><tr><td><code>disabled</code></td><td>boolean</td><td></td><td>Seen, not changed</td></tr><tr><td><code>filled</code></td><td>boolean</td><td></td><td>The assistant ticked it</td></tr><tr><td><code>filledNote</code> (<code>filled-note</code>)</td><td>string</td><td></td><td>Where the assistant took it from</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ filledBy?: string, tickThis?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-field-change</code></td><td><code>{ name, value, checked }</code></td><td>Ticked or not. Cancelable.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Space</td><td>Ticks or unticks</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>validate()</code></td><td>Checks now, returns true when all is well</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Tokens read, all optional: <code>--vg-check-size</code>, <code>--vg-check-radius</code>, <code>--vg-check-on</code>, <code>--vg-check-tick</code>, <code>--vg-pop-scale</code>.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "inputs/_check.js",
+  "inputs/_field.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "inputs/checkbox.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-checkbox",
+  "url": "https://agent-ux.example/registry/r/agent-ux-checkbox.json",
+  "wrapper": "registry/react/checkbox.tsx",
+  "target": "components/agent-ux/checkbox.tsx",
+  "component": "VgCheckbox",
+  "handlers": [
+   "onFieldChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-autocomplete",
+ "next": "vg-code-field"
+}

@@ -1,0 +1,40 @@
+<vg-example id="overview" title="The places of an app" note="The icon of the place you enter is drawn again and the brand’s mark moves over it. The page above is yours: it follows vg-tab-change." width="560" card>
+  <div class="ex-stack">
+    <div class="ex-panel" id="tb-page" style="min-height: 190px"></div>
+    <vg-tab-bar id="tb" value="bag"></vg-tab-bar>
+  </div>
+  <script type="module">
+    const bar = document.getElementById('tb');
+    bar.items = [{ id: 'home', label: 'Today', icon: 'home' }, { id: 'week', label: 'Week', icon: 'calendar' }, { id: 'bag', label: 'Orders', icon: 'bag', count: 2, countLabel: 'to collect' }, { id: 'me', label: 'You', icon: 'user' }];
+    const pages = {
+      home: ['Today', [['Leek tart', 'Forty minutes, most of them in the oven', '19:30'], ['Cream', 'The only thing missing', '40 cl']]],
+      week: ['This week', [['Wednesday', 'Leek tart', '4 people'], ['Friday', 'Raclette with Nora', '6 people']]],
+      bag: ['Orders', [['Vegetable box', 'Ready at the Saturday market', 'To collect'], ['Olive oil, 3 litres', 'Chez Mina, until 20:00', 'To collect']]],
+      me: ['You', [['Things you avoid', 'Peanuts, raw onion', '2'], ['Delivery address', '14 rue des Tanneurs, Nantes', '']]],
+    };
+    const show = (id) => {
+      const [title, rows] = pages[id];
+      document.getElementById('tb-page').innerHTML = `<p class="ex-title">${title}</p><div class="ex-rows">${rows.map(([a, b, c]) => `<div><span><strong>${a}</strong><small>${b}</small></span><span>${c}</span></div>`).join('')}</div>`;
+    };
+    show('bag');
+    bar.addEventListener('vg-tab-change', (e) => show(e.detail.value));
+  </script>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="tb-ev">Choose a place to see the event.</p></div>
+  <script type="module" data-nocode>
+    document.getElementById('tb').addEventListener('vg-tab-change', (e) => { document.getElementById('tb-ev').textContent = `vg-tab-change ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="narrow" title="On a phone" note="Only the active place keeps its word; the others give it their room and slide aside.">
+  <div class="ex-narrow"><vg-tab-bar id="tn" value="gifts"></vg-tab-bar></div>
+  <script type="module">
+    document.getElementById('tn').items = [{ id: 'home', label: 'Today', icon: 'home' }, { id: 'week', label: 'Calendar', icon: 'calendar' }, { id: 'bag', label: 'Orders', icon: 'bag', count: 2, countLabel: 'to collect' }, { id: 'gifts', label: 'Gifts', icon: 'gift' }, { id: 'me', label: 'Account', icon: 'user' }];
+  </script>
+</vg-example>
+
+<vg-example id="words" title="On a phone, every word" note="With words, the labels go under the icons.">
+  <div class="ex-narrow"><vg-tab-bar id="tw" words value="week"></vg-tab-bar></div>
+  <script type="module">
+    document.getElementById('tw').items = [{ id: 'home', label: 'Today', icon: 'home' }, { id: 'week', label: 'Calendar', icon: 'calendar' }, { id: 'bag', label: 'Orders', icon: 'bag', count: 2, countLabel: 'to collect' }, { id: 'gifts', label: 'Gifts', icon: 'gift' }, { id: 'me', label: 'Account', icon: 'user' }];
+  </script>
+</vg-example>

@@ -1,0 +1,53 @@
+<vg-example id="done" title="Done, details open" note="One call in the user’s words, with the raw tool name, arguments and result one click away. Values print as a tree: nested objects indent, short lists stay on one line." card>
+  <vg-tool-call id="tc" open></vg-tool-call>
+  <div class="ex-bar" data-nocode data-nocard>
+    <p class="ex-ev" id="tc-ev">Fold the call or copy a block to see the event.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('tc');
+    el.call = {
+      id: 't1', label: 'Check the refund policy', targets: ['order #4821'], tool: 'policy.lookup', tier: 'read', status: 'done', durationMs: 640,
+      args: { topic: 'damaged goods', amount: 84 },
+      result: { allowed: true, rule: 'Refund in full, no return needed.', needs: ['photo', 'order number'] },
+    };
+    const ev = document.getElementById('tc-ev');
+    el.addEventListener('vg-tool-call-toggle', (e) => { ev.textContent = `vg-tool-call-toggle ${JSON.stringify(e.detail)}`; });
+    el.addEventListener('vg-copy', (e) => { ev.textContent = `vg-copy { what: "${e.detail.what}", ${e.detail.text.length} characters }`; });
+  </script>
+</vg-example>
+
+<vg-example id="running" title="Running and pending" note="A call in progress and one not started yet. Fields can come from attributes one by one, without a call object.">
+  <div class="ex-stack">
+    <vg-tool-call id="tc" label="Search order history" tool="orders.search" tier="read" status="running"></vg-tool-call>
+    <vg-tool-call label="Refund 84,00 € to the original card" tool="refunds.create" tier="costly" status="pending"></vg-tool-call>
+  </div>
+  <script type="module">
+    document.getElementById('tc').args = { customer: 'camille.durand@example.com', since: '2024-12-01', limit: 25 };
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="Failed" note="The error is said in plain words first; the arguments that were sent stay beside it, so the failed request can be checked or repeated.">
+  <vg-tool-call id="tc" open></vg-tool-call>
+  <script type="module">
+    document.getElementById('tc').call = {
+      id: 't2', label: 'Refund 84,00 € to the original card', targets: ['order #4821'], tool: 'refunds.create', tier: 'costly', status: 'failed', durationMs: 620,
+      args: { order: '#4821', amount: 84, currency: 'EUR', reason: 'damaged', idempotencyKey: 'rf-4821-01' },
+      error: 'Finance API refused the request: this card was closed by the bank. Nothing was refunded. Ask Camille for another way to pay her back.',
+    };
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long result" note="A long note folds after 160 characters and a list of 34 tickets after 20 items; Show all opens the rest.">
+  <vg-tool-call id="tc" open></vg-tool-call>
+  <script type="module">
+    document.getElementById('tc').call = {
+      id: 't3', label: 'List this week’s refund requests', tool: 'tickets.search', tier: 'read', status: 'done', durationMs: 2310,
+      args: { queue: 'Refunds', openedAfter: '2026-12-14', status: ['open', 'pending'] },
+      result: {
+        total: 34,
+        note: 'Customer wrote on 18 December: the box looked fine but the lamp base has a crack right across it. She attached a photo and asked for a refund to her card rather than a replacement. No return is needed under 100 €.',
+        tickets: Array.from({ length: 34 }, (_, i) => ({ id: `#${9880 + i}`, order: `#${6401 + i}`, amount: 12 + ((i * 37) % 90) })),
+      },
+    };
+  </script>
+</vg-example>

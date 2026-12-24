@@ -1,0 +1,188 @@
+{
+ "tag": "vg-plan",
+ "name": "Plan preview",
+ "d": "What the agent intends to do, shown before it does anything",
+ "lib": "agent",
+ "code": "AG·11",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "waiting",
+   "title": "Plan waiting for review",
+   "note": "Nothing has run yet. Each step names what it touches and its tier, and the two costly steps are counted before you choose an exit.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-plan id=\"plan\" run-label=\"Run the refund\"></vg-plan>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"plan-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"plan-ev\">Run, edit or take over to see the event.</p>\n</div>\n<script type=\"module\">\n  const plan = {\n    id: 'plan-4821',\n    goal: 'Refund Camille Durand for the desk lamp that arrived damaged',\n    estimate: { ms: 40000, cost: 0.04, currency: 'EUR' },\n    steps: [\n      { id: 'p1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', status: 'pending', targets: ['Ticket #9912'] },\n      { id: 'p2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', status: 'pending', targets: ['Version 7'] },\n      { id: 'p3', label: 'Refund 84,00 € to the card', tool: 'refunds.create', tier: 'costly', status: 'pending', targets: ['order #4821'] },\n      { id: 'p4', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', status: 'pending', targets: ['Camille Durand'] },\n    ],\n  };\n  const el = document.getElementById('plan');\n  const ev = document.getElementById('plan-ev');\n  const reset = () => {\n    el.decided = '';\n    el.editing = false;\n    el.plan = structuredClone(plan);\n    ev.textContent = 'Run, edit or take over to see the event.';\n  };\n  reset();\n  el.addEventListener('vg-plan-decide', (e) => {\n    ev.textContent = `vg-plan-decide { decision: \"${e.detail.decision}\", steps: ${e.detail.plan.steps.length} }`;\n  });\n  document.getElementById('plan-reset').addEventListener('click', reset);\n</script>",
+   "code": "<vg-plan id=\"plan\" run-label=\"Run the refund\"></vg-plan>\n<button type=\"button\" id=\"plan-reset\">Reset</button>\n<p id=\"plan-ev\">Run, edit or take over to see the event.</p>\n<script type=\"module\">\n  const plan = {\n    id: 'plan-4821',\n    goal: 'Refund Camille Durand for the desk lamp that arrived damaged',\n    estimate: { ms: 40000, cost: 0.04, currency: 'EUR' },\n    steps: [\n      { id: 'p1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', status: 'pending', targets: ['Ticket #9912'] },\n      { id: 'p2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', status: 'pending', targets: ['Version 7'] },\n      { id: 'p3', label: 'Refund 84,00 € to the card', tool: 'refunds.create', tier: 'costly', status: 'pending', targets: ['order #4821'] },\n      { id: 'p4', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', status: 'pending', targets: ['Camille Durand'] },\n    ],\n  };\n  const el = document.getElementById('plan');\n  const ev = document.getElementById('plan-ev');\n  const reset = () => {\n    el.decided = '';\n    el.editing = false;\n    el.plan = structuredClone(plan);\n    ev.textContent = 'Run, edit or take over to see the event.';\n  };\n  reset();\n  el.addEventListener('vg-plan-decide', (e) => {\n    ev.textContent = `vg-plan-decide { decision: \"${e.detail.decision}\", steps: ${e.detail.plan.steps.length} }`;\n  });\n  document.getElementById('plan-reset').addEventListener('click', reset);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "editing",
+   "title": "Editing the plan",
+   "note": "Each step has its own labelled fields and Move up, Move down, Remove buttons. Saving sends the corrected plan and the card waits again for a decision.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-plan id=\"plan\" editing></vg-plan>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"plan-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"plan-ev\">Reorder, reword or remove a step, then save.</p>\n</div>\n<script type=\"module\">\n  const plan = {\n    id: 'plan-4830',\n    goal: 'Refund Hugo Marchand for order #4830, paid half by gift card',\n    estimate: { ms: 35000, cost: 0.03, currency: 'EUR' },\n    steps: [\n      { id: 'e1', label: 'Read the order and both payments', tool: 'orders.get', tier: 'read', targets: ['order #4830'] },\n      { id: 'e2', label: 'Refund 23,00 € to the gift card', tool: 'giftcards.credit', tier: 'write', targets: ['Gift card ending 7781'] },\n      { id: 'e3', label: 'Refund 23,00 € to the card', tool: 'refunds.create', tier: 'costly', targets: ['Card ending 2209'] },\n      { id: 'e4', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['hugo.marchand@example.com'] },\n    ],\n  };\n  const el = document.getElementById('plan');\n  const ev = document.getElementById('plan-ev');\n  const reset = () => {\n    el.decided = '';\n    el.editing = false;\n    el.plan = structuredClone(plan);\n    el.editing = true;\n    ev.textContent = 'Reorder, reword or remove a step, then save.';\n  };\n  reset();\n  el.addEventListener('vg-plan-decide', (e) => {\n    ev.textContent = `vg-plan-decide { decision: \"${e.detail.decision}\", steps: [${e.detail.plan.steps.map((s) => s.id).join(', ')}] }`;\n  });\n  document.getElementById('plan-reset').addEventListener('click', reset);\n</script>",
+   "code": "<vg-plan id=\"plan\" editing></vg-plan>\n<button type=\"button\" id=\"plan-reset\">Reset</button>\n<p id=\"plan-ev\">Reorder, reword or remove a step, then save.</p>\n<script type=\"module\">\n  const plan = {\n    id: 'plan-4830',\n    goal: 'Refund Hugo Marchand for order #4830, paid half by gift card',\n    estimate: { ms: 35000, cost: 0.03, currency: 'EUR' },\n    steps: [\n      { id: 'e1', label: 'Read the order and both payments', tool: 'orders.get', tier: 'read', targets: ['order #4830'] },\n      { id: 'e2', label: 'Refund 23,00 € to the gift card', tool: 'giftcards.credit', tier: 'write', targets: ['Gift card ending 7781'] },\n      { id: 'e3', label: 'Refund 23,00 € to the card', tool: 'refunds.create', tier: 'costly', targets: ['Card ending 2209'] },\n      { id: 'e4', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['hugo.marchand@example.com'] },\n    ],\n  };\n  const el = document.getElementById('plan');\n  const ev = document.getElementById('plan-ev');\n  const reset = () => {\n    el.decided = '';\n    el.editing = false;\n    el.plan = structuredClone(plan);\n    el.editing = true;\n    ev.textContent = 'Reorder, reword or remove a step, then save.';\n  };\n  reset();\n  el.addEventListener('vg-plan-decide', (e) => {\n    ev.textContent = `vg-plan-decide { decision: \"${e.detail.decision}\", steps: [${e.detail.plan.steps.map((s) => s.id).join(', ')}] }`;\n  });\n  document.getElementById('plan-reset').addEventListener('click', reset);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Approved",
+   "note": "Once decided the card is a read-only record: it says who approved it and which steps will still stop for a yes.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-plan id=\"plan\" decided=\"go\"></vg-plan>\n<script type=\"module\">\n  document.getElementById('plan').plan = {\n    id: 'plan-4821',\n    goal: 'Refund Camille Durand for the desk lamp that arrived damaged',\n    estimate: { ms: 40000, cost: 0.04, currency: 'EUR' },\n    steps: [\n      { id: 'p1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', targets: ['Ticket #9912'] },\n      { id: 'p2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', targets: ['Damaged goods under 100 €'] },\n      { id: 'p3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', targets: ['“Damaged item”'] },\n      { id: 'p4', label: 'Refund 84,00 € to the original card', tool: 'refunds.create', tier: 'costly', targets: ['Camille Durand', 'order #4821'] },\n      { id: 'p5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['camille.durand@example.com'] },\n    ],\n  };\n</script>",
+   "code": "<vg-plan id=\"plan\" decided=\"go\"></vg-plan>\n<script type=\"module\">\n  document.getElementById('plan').plan = {\n    id: 'plan-4821',\n    goal: 'Refund Camille Durand for the desk lamp that arrived damaged',\n    estimate: { ms: 40000, cost: 0.04, currency: 'EUR' },\n    steps: [\n      { id: 'p1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', targets: ['Ticket #9912'] },\n      { id: 'p2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', targets: ['Damaged goods under 100 €'] },\n      { id: 'p3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', targets: ['“Damaged item”'] },\n      { id: 'p4', label: 'Refund 84,00 € to the original card', tool: 'refunds.create', tier: 'costly', targets: ['Camille Durand', 'order #4821'] },\n      { id: 'p5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['camille.durand@example.com'] },\n    ],\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "manual",
+   "title": "Taken over by a person",
+   "note": "“I’ll do it myself” is an exit too: the plan stays on record, and the agent will not act on it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-plan id=\"plan\" decided=\"manual\"></vg-plan>\n<script type=\"module\">\n  document.getElementById('plan').plan = {\n    id: 'plan-4907',\n    goal: 'Refund Bastien Leroy 212,50 € by bank transfer, his card has expired',\n    estimate: { ms: 60000, cost: 0.05, currency: 'EUR' },\n    steps: [\n      { id: 'm1', label: 'Ask Bastien Leroy for his bank details', tool: 'mail.send', tier: 'costly', targets: ['bastien.leroy@example.com'] },\n      { id: 'm2', label: 'Request a bank transfer from Finance', tool: 'finance.transfer', tier: 'costly', targets: ['212,50 €'] },\n      { id: 'm3', label: 'Close the ticket', tool: 'tickets.close', tier: 'write', targets: ['Ticket #9931'] },\n    ],\n  };\n</script>",
+   "code": "<vg-plan id=\"plan\" decided=\"manual\"></vg-plan>\n<script type=\"module\">\n  document.getElementById('plan').plan = {\n    id: 'plan-4907',\n    goal: 'Refund Bastien Leroy 212,50 € by bank transfer, his card has expired',\n    estimate: { ms: 60000, cost: 0.05, currency: 'EUR' },\n    steps: [\n      { id: 'm1', label: 'Ask Bastien Leroy for his bank details', tool: 'mail.send', tier: 'costly', targets: ['bastien.leroy@example.com'] },\n      { id: 'm2', label: 'Request a bank transfer from Finance', tool: 'finance.transfer', tier: 'costly', targets: ['212,50 €'] },\n      { id: 'm3', label: 'Close the ticket', tool: 'tickets.close', tier: 'write', targets: ['Ticket #9931'] },\n    ],\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No plan, no steps",
+   "note": "Before the agent proposes anything the card says where the plan will appear. A plan whose steps were all removed cannot be run.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-plan></vg-plan>\n  <vg-plan id=\"plan\"></vg-plan>\n</div>\n<script type=\"module\">\n  document.getElementById('plan').plan = {\n    id: 'plan-6103',\n    goal: 'Check why order #6103 was refunded twice',\n    steps: [],\n  };\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <vg-plan></vg-plan>\n  <vg-plan id=\"plan\"></vg-plan>\n</div>\n<script type=\"module\">\n  document.getElementById('plan').plan = {\n    id: 'plan-6103',\n    goal: 'Check why order #6103 was refunded twice',\n    steps: [],\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long plan",
+   "note": "Twelve steps, a long goal and long targets: labels wrap, targets past four are counted, and the tier column stays aligned.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-plan id=\"plan\" run-label=\"Run the batch\"></vg-plan>\n<script type=\"module\">\n  const orders = ['#6111', '#6112', '#6113', '#6114', '#6115', '#6116'];\n  document.getElementById('plan').plan = {\n    id: 'plan-week-51',\n    goal: 'Process the weekly batch of approved refunds for damaged or late deliveries, then tell each customer and close their tickets',\n    estimate: { ms: 7 * 60000, cost: 0.42, currency: 'EUR' },\n    steps: [\n      { id: 'w1', label: 'Read this week’s approved refund requests from the Refunds queue', tool: 'tickets.search', tier: 'read', targets: ['14 tickets'] },\n      { id: 'w2', label: 'Match each request to its order and payment', tool: 'orders.search', tier: 'read', targets: ['14 orders'] },\n      { id: 'w3', label: 'Check each amount against refund policy version 7', tool: 'policy.lookup', tier: 'read' },\n      { id: 'w4', label: 'Label the tickets', tool: 'tickets.label', tier: 'write', targets: ['“Refund approved”'] },\n      ...orders.map((o, i) => ({ id: `r${i}`, label: `Refund order ${o}`, tool: 'refunds.create', tier: 'costly', targets: [['Louise Garnier', 'Mathis Roux', 'Nadia Benali', 'Sofia Lindqvist', 'Tomás Reyes', 'Yuki Tanaka'][i]] })),\n      { id: 'w5', label: 'Email each customer their refund confirmation', tool: 'mail.send', tier: 'costly', targets: ['Louise Garnier', 'Mathis Roux', 'Nadia Benali', 'Sofia Lindqvist', 'Tomás Reyes', 'Yuki Tanaka'] },\n      { id: 'w6', label: 'Close the tickets', tool: 'tickets.close', tier: 'write', targets: ['14 tickets'] },\n    ],\n  };\n</script>",
+   "code": "<vg-plan id=\"plan\" run-label=\"Run the batch\"></vg-plan>\n<script type=\"module\">\n  const orders = ['#6111', '#6112', '#6113', '#6114', '#6115', '#6116'];\n  document.getElementById('plan').plan = {\n    id: 'plan-week-51',\n    goal: 'Process the weekly batch of approved refunds for damaged or late deliveries, then tell each customer and close their tickets',\n    estimate: { ms: 7 * 60000, cost: 0.42, currency: 'EUR' },\n    steps: [\n      { id: 'w1', label: 'Read this week’s approved refund requests from the Refunds queue', tool: 'tickets.search', tier: 'read', targets: ['14 tickets'] },\n      { id: 'w2', label: 'Match each request to its order and payment', tool: 'orders.search', tier: 'read', targets: ['14 orders'] },\n      { id: 'w3', label: 'Check each amount against refund policy version 7', tool: 'policy.lookup', tier: 'read' },\n      { id: 'w4', label: 'Label the tickets', tool: 'tickets.label', tier: 'write', targets: ['“Refund approved”'] },\n      ...orders.map((o, i) => ({ id: `r${i}`, label: `Refund order ${o}`, tool: 'refunds.create', tier: 'costly', targets: [['Louise Garnier', 'Mathis Roux', 'Nadia Benali', 'Sofia Lindqvist', 'Tomás Reyes', 'Yuki Tanaka'][i]] })),\n      { id: 'w5', label: 'Email each customer their refund confirmation', tool: 'mail.send', tier: 'costly', targets: ['Louise Garnier', 'Mathis Roux', 'Nadia Benali', 'Sofia Lindqvist', 'Tomás Reyes', 'Yuki Tanaka'] },\n      { id: 'w6', label: 'Close the tickets', tool: 'tickets.close', tier: 'write', targets: ['14 tickets'] },\n    ],\n  };\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "waiting",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "approve steps preview review edit todo intent cost refund approval confirm consent permission yes",
+ "registry": "agent-ux-plan",
+ "file": "agent/plan.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "plan",
+   "attr": "plan",
+   "type": "Object",
+   "reflect": false,
+   "doc": "Plan: { id, goal, steps: Step[], estimate?: { ms, cost, currency } }"
+  },
+  {
+   "name": "decided",
+   "attr": "decided",
+   "type": "String",
+   "reflect": true,
+   "doc": "'' while the user has not chosen; 'go' or 'manual' once decided (read-only)",
+   "values": [
+    "",
+    "go",
+    "manual"
+   ]
+  },
+  {
+   "name": "editing",
+   "attr": "editing",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Edit mode is on"
+  },
+  {
+   "name": "runLabel",
+   "attr": "run-label",
+   "type": "String",
+   "default": "'Run plan'",
+   "reflect": false,
+   "doc": "Label of the primary button"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-plan-decide",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-live.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>plan</code></td><td>Plan</td><td><code>{ id, goal, steps: Step[], estimate?: { ms, cost, currency } }</code></td></tr><tr><td><code>decided</code></td><td><code>''</code> | <code>'go'</code> | <code>'manual'</code></td><td>Once set the card is a read-only record of the choice</td></tr><tr><td><code>editing</code></td><td>Boolean</td><td>Edit mode is on</td></tr><tr><td><code>run-label</code></td><td>String</td><td>Label of the primary button, default &quot;Run plan&quot;</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">Cancelable</th></tr></thead><tbody><tr><td><code>vg-plan-decide</code></td><td><code>{ decision: 'go' | 'edit' | 'manual', plan }</code></td><td>yes</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>edit</code> is emitted when the user saves an edited plan (the detail carries the new plan); the card then shows it and still waits for <code>go</code> or <code>manual</code>. The line &quot;2 steps need your approval&quot; is derived from the tiers of the steps.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: Tab through the three exits. In edit mode each step has two labelled fields and Move up, Move down, Remove buttons; focus stays on the step that moved, and goes to the neighbouring step after a removal. Save with an empty label moves focus to that field.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_live-util.js",
+  "agent/_tiers.js",
+  "agent/plan.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-plan",
+  "url": "https://agent-ux.example/registry/r/agent-ux-plan.json",
+  "wrapper": "registry/react/plan.tsx",
+  "target": "components/agent-ux/plan.tsx",
+  "component": "VgPlan",
+  "handlers": [
+   "onDecide"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-handoff",
+ "next": "vg-queue"
+}

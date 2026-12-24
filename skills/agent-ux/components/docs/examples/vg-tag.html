@@ -1,0 +1,31 @@
+<vg-example id="overview" title="Six kinds" note="Told apart by shape as much as by colour: solid, tinted, outlined, dotted, a dot, an icon." width="480" card>
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <div class="ex-row-center"><vg-tag kind="category" label="Main course"></vg-tag><vg-tag kind="category" label="Winter"></vg-tag></div>
+      <div class="ex-row-center"><vg-tag label="Serves four"></vg-tag><vg-tag kind="warning" label="Contains nuts"></vg-tag><vg-tag kind="uncertain" label="perhaps chervil"></vg-tag></div>
+      <div class="ex-row-center"><vg-tag kind="status" tone="ok" label="Published"></vg-tag><vg-tag kind="status" tone="busy" label="Being read"></vg-tag><vg-tag kind="status" label="Draft"></vg-tag><vg-tag kind="status" tone="fail" label="Withdrawn"></vg-tag></div>
+      <div class="ex-row-center"><vg-tag kind="source" label="Order 4821" href="#order"></vg-tag><vg-tag kind="source" icon="mail" label="Email of 18 December" href="#mail"></vg-tag></div>
+    </div>
+  </div>
+</vg-example>
+
+<vg-example id="removable" title="Take one away" note="It shrinks out. For a field that adds and removes them, use vg-tag-input." width="480">
+  <div class="ex-panel">
+    <div class="ex-row-center" id="tg-row">
+      <vg-tag label="Under 30 min" removable></vg-tag><vg-tag label="Vegetarian" removable></vg-tag><vg-tag label="In season" removable></vg-tag>
+    </div>
+  </div>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="tg-ev">Filters of a search.</p></div>
+  <script type="module">
+    document.getElementById('tg-row').addEventListener('vg-tag-remove', (e) => { document.getElementById('tg-ev').textContent = `vg-tag-remove: ${e.detail.label}`; });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Too many words" note="A long one wraps inside its shape." width="300">
+  <div class="ex-panel">
+    <div class="ex-stack">
+      <vg-tag kind="warning" label="Best before 24 December, open the smaller jar first"></vg-tag>
+      <vg-tag kind="source" label="Minutes of the meeting of the residents' association, page 4"></vg-tag>
+    </div>
+  </div>
+</vg-example>

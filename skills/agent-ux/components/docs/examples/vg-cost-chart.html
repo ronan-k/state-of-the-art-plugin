@@ -1,0 +1,42 @@
+<vg-example id="overview" title="Spend per day" note="Thirty days of spend, stacked by model and tools, against the daily budget. The axis starts at zero and a quiet weekend is drawn as a quiet weekend. Bars are grey; the one you select turns to ink." card>
+  <vg-cost-chart id="cc"></vg-cost-chart>
+  <p class="ex-ev" id="cc-ev" data-nocode data-nocard>Select a bar to see the event.</p>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    const el = document.getElementById('cc');
+    el.runs = data.runs;
+    el.budget = data.budget.perDay;
+    el.now = data.now;
+    el.addEventListener('vg-cost-bucket', (e) => {
+      // Filter your run table to e.detail.start .. e.detail.end.
+    });
+  </script>
+  <script type="module" data-nocode>
+    const ev = document.getElementById('cc-ev');
+    const el = document.getElementById('cc');
+    el.addEventListener('vg-cost-bucket', (e) => { ev.textContent = `vg-cost-bucket { label: "${e.detail.label}", runs: ${e.detail.runs} }`; });
+    el.addEventListener('vg-cost-view', (e) => { ev.textContent = `vg-cost-view ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="week" title="By week and agent, with the table" note="The same runs per week and split by agent, with the table that carries every figure as text. The budget line is scaled to the week.">
+  <vg-cost-chart id="cc" period="week" by="agent" table></vg-cost-chart>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    const el = document.getElementById('cc');
+    el.runs = data.runs;
+    el.budget = data.budget.perDay;
+    el.now = data.now;
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No spend recorded" note="Before any run reports a cost, the chart says what will fill it.">
+  <vg-cost-chart id="cc" budget="12"></vg-cost-chart>
+  <script type="module">
+    document.getElementById('cc').runs = [];
+  </script>
+</vg-example>

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-ux-controls",
+  "type": "registry:lib",
+  "title": "Agent UX controls",
+  "description": "The controls library whole: everything a finger presses, with its index.js and the wrappers of its parts.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://agent-ux.example/registry/r/agent-ux-core.json",
+    "https://agent-ux.example/registry/r/agent-ux-button.json",
+    "https://agent-ux.example/registry/r/agent-ux-count.json",
+    "https://agent-ux.example/registry/r/agent-ux-danger-button.json",
+    "https://agent-ux.example/registry/r/agent-ux-dot.json",
+    "https://agent-ux.example/registry/r/agent-ux-filter-pills.json",
+    "https://agent-ux.example/registry/r/agent-ux-icon-button.json",
+    "https://agent-ux.example/registry/r/agent-ux-initials.json",
+    "https://agent-ux.example/registry/r/agent-ux-list.json",
+    "https://agent-ux.example/registry/r/agent-ux-mic-button.json",
+    "https://agent-ux.example/registry/r/agent-ux-more-menu.json",
+    "https://agent-ux.example/registry/r/agent-ux-radio-group.json",
+    "https://agent-ux.example/registry/r/agent-ux-rating.json",
+    "https://agent-ux.example/registry/r/agent-ux-row-actions.json",
+    "https://agent-ux.example/registry/r/agent-ux-segmented.json",
+    "https://agent-ux.example/registry/r/agent-ux-stepper.json",
+    "https://agent-ux.example/registry/r/agent-ux-tab-bar.json",
+    "https://agent-ux.example/registry/r/agent-ux-toggle-button.json"
+  ],
+  "files": [
+    {
+      "path": "controls/index.js",
+      "content": "// Controls: everything a finger presses. Importing this file registers every element.\nexport { VgButton } from './button.js';\nexport { VgIconButton } from './icon-button.js';\nexport { VgToggleButton } from './toggle-button.js';\nexport { VgDangerButton } from './danger-button.js';\nexport { VgSegmented } from './segmented.js';\nexport { VgFilterPills } from './filter-pills.js';\nexport { VgStepper } from './stepper.js';\nexport { VgRating } from './rating.js';\nexport { VgRadioGroup } from './radio-group.js';\nexport { VgMicButton } from './mic-button.js';\nexport { VgTabBar } from './tab-bar.js';\nexport { VgRowActions, moveRows } from './row-actions.js';\nexport { VgMoreMenu } from './more-menu.js';\nexport { VgCount } from './count.js';\nexport { VgInitials } from './initials.js';\nexport { VgDot } from './dot.js';\nexport { VgList } from './list.js';\n\n// DOM-free logic, usable without the elements (and from tests).\nexport { giveOf, snap, rove, initialsOf, countParts, barLevels } from './_logic.js';\nexport { glyph, glyphNames } from './_icons.js';\n",
+      "type": "registry:file",
+      "target": "components/agent-ux/kit/controls/index.js"
+    }
+  ]
+}

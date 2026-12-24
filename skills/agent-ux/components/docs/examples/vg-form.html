@@ -1,0 +1,56 @@
+<vg-example id="idle" title="A short form" note="Nothing is checked while typing. The button is never disabled in advance; pressing it checks everything at once." card width="520">
+  <vg-form id="fm-idle" name="credit" label="Goodwill credit" submit-label="Add credit"
+    fields='[{"name":"email","label":"Customer email","type":"email","required":true,"value":"camille.durand@example.com"},{"name":"amount","label":"Credit in euros","type":"number","required":true,"min":1,"max":50,"hint":"Between 1 and 50 €"},{"name":"reason","label":"Reason","type":"select","required":true,"options":["Late delivery","Damaged item","Billing mistake"]}]'></vg-form>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="fm-idle-reset">Reset</button>
+    <p class="ex-ev" id="fm-idle-ev">Press “Add credit” to see vg-form-submit or vg-form-invalid.</p>
+  </div>
+  <script type="module">
+    const fm = document.getElementById('fm-idle');
+    const ev = document.getElementById('fm-idle-ev');
+    fm.addEventListener('vg-form-submit', (e) => { ev.textContent = `vg-form-submit ${JSON.stringify(e.detail.values)}`; });
+    fm.addEventListener('vg-form-invalid', (e) => { ev.textContent = `vg-form-invalid ${e.detail.errors.map((x) => `${x.name}: ${x.message}`).join(' · ')}`; });
+    document.getElementById('fm-idle-reset').addEventListener('click', () => { fm.reset(); ev.textContent = 'Press “Add credit” to see vg-form-submit or vg-form-invalid.'; });
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="Errors after Send" note="The form was sent as it was: a summary lists what to correct and takes focus, each line links to its field, and each field says what is wrong next to it." width="560">
+  <vg-form id="fm-bad" name="credit" label="Goodwill credit" submit-label="Add credit"
+    values='{"email":"camille.durand@example","amount":80}'
+    fields='[{"name":"email","label":"Customer email","type":"email","required":true},{"name":"amount","label":"Credit in euros","type":"number","required":true,"min":1,"max":50,"hint":"Between 1 and 50 €"},{"name":"reason","label":"Reason","type":"select","required":true,"options":["Late delivery","Damaged item","Billing mistake"]}]'></vg-form>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="fm-bad-reset">Reset</button>
+    <p class="ex-ev" id="fm-bad-ev">Correct the fields and press “Add credit” again.</p>
+  </div>
+  <script type="module">
+    const fm = document.getElementById('fm-bad');
+    const ev = document.getElementById('fm-bad-ev');
+    fm.addEventListener('vg-form-submit', (e) => { ev.textContent = `vg-form-submit ${JSON.stringify(e.detail.values)}`; });
+    fm.addEventListener('vg-form-invalid', (e) => { ev.textContent = `vg-form-invalid ${e.detail.errors.map((x) => `${x.name}: ${x.message}`).join(' · ')}`; });
+    const send = () => requestAnimationFrame(() => fm.submit());
+    customElements.whenDefined('vg-form').then(send);
+    document.getElementById('fm-bad-reset').addEventListener('click', () => { fm.values = { email: 'camille.durand@example', amount: 80 }; fm.reset(); send(); });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Every field type" note="Email, number with a range, select, date, a textarea with a character limit and a checkbox. Optional fields say so in the label; required ones are not starred." width="560">
+  <vg-form id="fm-all" name="credit" label="Goodwill credit" submit-label="Add credit"
+    fields='[{"name":"email","label":"Customer email","type":"email","required":true,"autocomplete":"email"},{"name":"amount","label":"Credit in euros","type":"number","required":true,"min":1,"max":50,"hint":"Between 1 and 50 €"},{"name":"reason","label":"Reason","type":"select","required":true,"options":["Late delivery","Damaged item","Billing mistake"]},{"name":"expires","label":"Expires on","type":"date"},{"name":"note","label":"Note on the account","type":"textarea","maxLength":140,"hint":"Visible to the support team only"},{"name":"tell","label":"Tell the customer by email","type":"checkbox","value":true}]'></vg-form>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="fm-all-reset">Reset</button>
+    <p class="ex-ev" id="fm-all-ev">Fill it in and press “Add credit”.</p>
+  </div>
+  <script type="module">
+    const fm = document.getElementById('fm-all');
+    const ev = document.getElementById('fm-all-ev');
+    fm.addEventListener('vg-form-submit', (e) => { ev.textContent = `vg-form-submit ${JSON.stringify(e.detail.values)}`; });
+    fm.addEventListener('vg-form-invalid', (e) => { ev.textContent = `vg-form-invalid: ${e.detail.errors.length} to correct`; });
+    document.getElementById('fm-all-reset').addEventListener('click', () => { fm.reset(); ev.textContent = 'Fill it in and press “Add credit”.'; });
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Sent, read only" note="After the request left, the same form shows what was sent with every field disabled and no button: a record, not a second chance to edit." width="520">
+  <vg-form label="Goodwill credit" disabled embedded
+    values='{"email":"camille.durand@example.com","amount":15,"reason":"Late delivery","tell":true}'
+    fields='[{"name":"email","label":"Customer email","type":"email","required":true},{"name":"amount","label":"Credit in euros","type":"number","required":true,"min":1,"max":50},{"name":"reason","label":"Reason","type":"select","required":true,"options":["Late delivery","Damaged item","Billing mistake"]},{"name":"tell","label":"Tell the customer by email","type":"checkbox"}]'></vg-form>
+</vg-example>

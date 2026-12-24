@@ -1,0 +1,79 @@
+<vg-example id="overview" title="A case the agent keeps up to date" note="Tick an item, hand it to the agent or take it over, add one. Items the agent changed since you last looked carry a mark that clears once the pointer or the focus has been on them." card>
+  <vg-checklist-artifact id="ck-o" agent="Refund agent"></vg-checklist-artifact>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ck-o-reset">Reset</button>
+    <button type="button" id="ck-o-sim">Agent finishes an item</button>
+    <p class="ex-ev" id="ck-o-ev">Tick, reassign or add an item to see the event.</p>
+  </div>
+  <script type="module">
+    const list = document.getElementById('ck-o');
+    const ev = document.getElementById('ck-o-ev');
+    const reset = () => {
+      const t = Date.now();
+      list.lastSeen = String(t - 20 * 60000);
+      list.items = [
+        { id: 'refund', label: 'Refund 84,00 € to Visa ··4410', owner: 'agent', status: 'done', evidence: { label: 'Receipt #R-4821', href: '#receipt' }, changedBy: 'Refund agent', changedAt: t - 12 * 60000 },
+        { id: 'email', label: 'Send the confirmation email to camille.durand@example.com', owner: 'you', status: 'todo', note: 'waiting for your approval', changedBy: 'Refund agent', changedAt: t - 9 * 60000 },
+        { id: 'stock', label: 'Flag the batch of brass desk lamps for a packaging check', owner: 'agent', status: 'doing', changedBy: 'Refund agent', changedAt: t - 30 * 60000 },
+        { id: 'carrier', label: 'File the damage claim with the carrier', owner: 'agent', status: 'blocked', note: 'the carrier portal asks for a login the agent does not have', changedBy: 'Refund agent', changedAt: t - 6 * 60000 },
+        { id: 'close', label: 'Close ticket #9912', owner: 'you', status: 'todo', changedBy: 'you', changedAt: t - 50 * 60000 },
+      ];
+      ev.textContent = 'Tick, reassign or add an item to see the event.';
+    };
+    list.addEventListener('vg-checklist-change', (e) => { const { items, ...rest } = e.detail; ev.textContent = `vg-checklist-change ${JSON.stringify(rest)}`; });
+    list.addEventListener('vg-checklist-seen', (e) => { ev.textContent = `vg-checklist-seen ${JSON.stringify(e.detail)}`; });
+    document.getElementById('ck-o-sim').addEventListener('click', () => {
+      list.lastSeen = String(Date.now() - 1000);
+      list.items = list.items.map((i) => (i.id === 'stock' ? { ...i, status: 'done', evidence: { label: 'Batch L-0312 flagged', href: '#batch' }, changedBy: 'Refund agent', changedAt: Date.now() } : i));
+    });
+    document.getElementById('ck-o-reset').addEventListener('click', reset);
+    reset();
+  </script>
+</vg-example>
+
+<vg-example id="done" title="All done, read-only" note="A finished case shown to someone who cannot change it: no checkboxes to tick, no reassign buttons, the evidence links stay." width="560">
+  <vg-checklist-artifact id="ck-d" agent="Refund agent" readonly></vg-checklist-artifact>
+  <script type="module">
+    document.getElementById('ck-d').items = [
+      { id: 'photos', label: 'Check the two photos against the order', owner: 'agent', status: 'done', evidence: { label: 'Photo check, 2 of 2 match', href: '#photos' } },
+      { id: 'refund', label: 'Refund 84,00 € to Visa ··4410', owner: 'agent', status: 'done', evidence: { label: 'Receipt #R-4821', href: '#receipt' } },
+      { id: 'email', label: 'Send the confirmation email', owner: 'you', status: 'done' },
+      { id: 'close', label: 'Close ticket #9912', owner: 'you', status: 'done' },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing on the list yet" note="An empty list says so and offers the add field, never a blank box." width="560">
+  <vg-checklist-artifact id="ck-e" agent="Refund agent"></vg-checklist-artifact>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ck-e-reset">Reset</button>
+    <p class="ex-ev" id="ck-e-ev">Add an item to see the event.</p>
+  </div>
+  <script type="module">
+    const list = document.getElementById('ck-e');
+    const ev = document.getElementById('ck-e-ev');
+    list.addEventListener('vg-checklist-change', (e) => { const { items, ...rest } = e.detail; ev.textContent = `vg-checklist-change ${JSON.stringify(rest)}`; });
+    document.getElementById('ck-e-reset').addEventListener('click', () => { list.items = []; ev.textContent = 'Add an item to see the event.'; });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long labels, many items" note="Long labels wrap; a dozen items stay readable, with the progress line counting what is done, with the agent and blocked.">
+  <vg-checklist-artifact id="ck-l" agent="Refund agent"></vg-checklist-artifact>
+  <script type="module">
+    const steps = [
+      ['Read the ticket and the two photos Camille Durand attached', 'agent', 'done'],
+      ['Match the photos against the packing record for order #4821', 'agent', 'done'],
+      ['Confirm the order is inside the 30-day refund window', 'agent', 'done'],
+      ['Refund 84,00 € to Visa ··4410', 'agent', 'done'],
+      ['Send the confirmation email to camille.durand@example.com', 'you', 'todo'],
+      ['File the damage claim with the carrier, including the depot scan, both photos and the signed delivery note', 'agent', 'blocked', 'the carrier portal asks for a login the agent does not have'],
+      ['Flag batch L-0312 of brass desk lamps for a packaging check at the warehouse', 'agent', 'doing'],
+      ['Ask the warehouse whether other parcels from the same pallet were reported damaged this week', 'agent', 'todo'],
+      ['Update the macro for damaged items with the 30-day replacement window', 'you', 'todo'],
+      ['Tag ticket #9912 as “Damaged item”', 'agent', 'done'],
+      ['Add a note to Camille Durand’s contact record', 'agent', 'done'],
+      ['Close ticket #9912', 'you', 'todo'],
+    ];
+    document.getElementById('ck-l').items = steps.map(([label, owner, status, note], i) => ({ id: `s${i + 1}`, label, owner, status, note }));
+  </script>
+</vg-example>

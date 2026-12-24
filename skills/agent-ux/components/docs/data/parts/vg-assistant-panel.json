@@ -1,0 +1,242 @@
+{
+ "tag": "vg-assistant-panel",
+ "name": "Assistant panel",
+ "d": "The assistant beside the page, docked or as a column, with its voice and history",
+ "lib": "act",
+ "code": "AC·02",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Beside the page",
+   "note": "Press the microphone. Its mark leans in to listen, tilts to think, then speaks; the bars follow. The arrow opens everything that was said.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-assistant-panel id=\"pa\" open name=\"Pip\" voice></vg-assistant-panel>\n<script type=\"module\">\n  const el = document.getElementById('pa');\n  el.messages = [\n    { id: 1, role: 'user', text: 'What is left to buy for Friday?' },\n    { id: 2, role: 'agent', text: 'Basil and honey. Everything else is at home.' },\n  ];\n  const wait = (ms) => new Promise((r) => setTimeout(r, ms));\n  let turn = 0;\n  async function talk(ask, answer) {\n    const me = ++turn;\n    const go = async (state, label, ms) => { if (me !== turn) throw 0; el.state = state; el.label = label; await wait(ms); };\n    try {\n      el.state = 'listening';\n      el.label = '';\n      for (let i = 0; i < 16; i++) { el.level = 0.3 + 0.6 * Math.abs(Math.sin(i * 1.3)); await wait(110); if (me !== turn) return; }\n      el.level = 0;\n      el.messages = [...el.messages, { id: `u${me}`, role: 'user', text: ask }];\n      await go('thinking', 'Looking at your list', 1300);\n      el.messages = [...el.messages, { id: `a${me}`, role: 'agent', text: answer }];\n      await go('speaking', '', 2000);\n      await go('idle', '', 0);\n    } catch { /* a newer turn took over */ }\n  }\n  el.addEventListener('vg-panel-mic', (e) => { if (e.detail.on) talk('Is there a shop open late?', 'Yes, the one by the station, until 22:00.'); else { turn++; el.level = 0; el.state = 'idle'; } });\n  el.addEventListener('vg-panel-send', (e) => { talk(e.detail.text, 'Noted. I added it to the list.'); });\n  el.addEventListener('vg-panel-close', (e) => e.preventDefault());\n  talk('Is there a shop open late?', 'Yes, the one by the station, until 22:00.');\n</script>\n<script type=\"module\" data-nocode>\n  const el = document.getElementById('pa');\n  if (document.documentElement.classList.contains('fr-fit-card')) {\n    el.history = true;\n    setInterval(() => { if (el.messages.length > 4) el.messages = el.messages.slice(0, 2); el.dispatchEvent(new CustomEvent('vg-panel-mic', { detail: { on: true } })); }, 9000);\n  }\n</script>",
+   "code": "<vg-assistant-panel id=\"pa\" open name=\"Pip\" voice></vg-assistant-panel>\n<script type=\"module\">\n  const el = document.getElementById('pa');\n  el.messages = [\n    { id: 1, role: 'user', text: 'What is left to buy for Friday?' },\n    { id: 2, role: 'agent', text: 'Basil and honey. Everything else is at home.' },\n  ];\n  const wait = (ms) => new Promise((r) => setTimeout(r, ms));\n  let turn = 0;\n  async function talk(ask, answer) {\n    const me = ++turn;\n    const go = async (state, label, ms) => { if (me !== turn) throw 0; el.state = state; el.label = label; await wait(ms); };\n    try {\n      el.state = 'listening';\n      el.label = '';\n      for (let i = 0; i < 16; i++) { el.level = 0.3 + 0.6 * Math.abs(Math.sin(i * 1.3)); await wait(110); if (me !== turn) return; }\n      el.level = 0;\n      el.messages = [...el.messages, { id: `u${me}`, role: 'user', text: ask }];\n      await go('thinking', 'Looking at your list', 1300);\n      el.messages = [...el.messages, { id: `a${me}`, role: 'agent', text: answer }];\n      await go('speaking', '', 2000);\n      await go('idle', '', 0);\n    } catch { /* a newer turn took over */ }\n  }\n  el.addEventListener('vg-panel-mic', (e) => { if (e.detail.on) talk('Is there a shop open late?', 'Yes, the one by the station, until 22:00.'); else { turn++; el.level = 0; el.state = 'idle'; } });\n  el.addEventListener('vg-panel-send', (e) => { talk(e.detail.text, 'Noted. I added it to the list.'); });\n  el.addEventListener('vg-panel-close', (e) => e.preventDefault());\n  talk('Is there a shop open late?', 'Yes, the one by the station, until 22:00.');\n</script>",
+   "react": ""
+  },
+  {
+   "id": "column",
+   "title": "As a column, acting on the page",
+   "note": "Docked on the right with a spoken line inside. The sentence is on one side, the shopping list on the other, and the dots cross from one to the other.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<style>\n  .co { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: var(--vg-s-6); min-height: 420px; }\n  .co ul { margin: 0; padding: 0; list-style: none; background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .co li { display: flex; justify-content: space-between; padding: var(--vg-s-5) var(--vg-s-6); border-bottom: var(--vg-border); }\n  .co h3 { margin: 0 0 var(--vg-s-4); font: var(--vg-heading-weight) var(--vg-text-xl) / 1.3 var(--vg-font-display); }\n  @media (max-width: 640px) { .co { grid-template-columns: minmax(0, 1fr); } }\n</style>\n<div class=\"co\">\n  <div><h3>To buy</h3><ul id=\"co-l\"><li data-n=\"Milk\">Milk <b>1</b></li><li data-n=\"Eggs\">Eggs <b>6</b></li><li data-n=\"Honey\">Honey <b>1</b></li></ul></div>\n  <vg-assistant-panel id=\"co-p\" open layout=\"column\" name=\"Pip\">\n    <vg-spoken-line slot=\"line\" id=\"co-s\" placeholder=\"Add something\"></vg-spoken-line>\n  </vg-assistant-panel>\n</div>\n<script type=\"module\">\n  const list = document.getElementById('co-l');\n  const panel = document.getElementById('co-p');\n  const line = document.getElementById('co-s');\n  panel.messages = [{ id: 1, role: 'agent', text: 'Tell me what is missing.' }];\n  const add = (name) => { const li = document.createElement('li'); li.append(name, Object.assign(document.createElement('b'), { textContent: '1' })); list.append(li); return li; };\n  line.plan = (text) => {\n    const out = [];\n    if (/two milks/i.test(text)) { const li = list.querySelector('[data-n=\"Milk\"]'); const b = li.querySelector('b'); out.push({ word: 'two milks', target: li, label: 'Two milks', apply: () => { b.textContent = '2'; }, undo: () => { b.textContent = '1'; } }); }\n    for (const w of ['basil', 'lemons', 'coffee']) if (text.toLowerCase().includes(w)) out.push({ word: w, target: list, into: true, label: w, apply: () => add(w[0].toUpperCase() + w.slice(1)), undo: (li) => li.remove() });\n    return out;\n  };\n  line.addEventListener('vg-line-run', () => { panel.state = 'acting'; });\n  line.addEventListener('vg-line-done', () => { panel.state = 'idle'; });\n  line.addEventListener('vg-line-back', () => { panel.state = 'idle'; });\n  customElements.whenDefined('vg-spoken-line').then(() => line.say('Two milks, basil and some coffee'));\n</script>",
+   "code": "<style>\n  .co { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: var(--vg-s-6); min-height: 420px; }\n  .co ul { margin: 0; padding: 0; list-style: none; background: var(--vg-surface); border: var(--vg-border); border-radius: var(--vg-radius); }\n  .co li { display: flex; justify-content: space-between; padding: var(--vg-s-5) var(--vg-s-6); border-bottom: var(--vg-border); }\n  .co h3 { margin: 0 0 var(--vg-s-4); font: var(--vg-heading-weight) var(--vg-text-xl) / 1.3 var(--vg-font-display); }\n  @media (max-width: 640px) { .co { grid-template-columns: minmax(0, 1fr); } }\n</style>\n<div class=\"co\">\n  <div><h3>To buy</h3><ul id=\"co-l\"><li data-n=\"Milk\">Milk <b>1</b></li><li data-n=\"Eggs\">Eggs <b>6</b></li><li data-n=\"Honey\">Honey <b>1</b></li></ul></div>\n  <vg-assistant-panel id=\"co-p\" open layout=\"column\" name=\"Pip\">\n    <vg-spoken-line slot=\"line\" id=\"co-s\" placeholder=\"Add something\"></vg-spoken-line>\n  </vg-assistant-panel>\n</div>\n<script type=\"module\">\n  const list = document.getElementById('co-l');\n  const panel = document.getElementById('co-p');\n  const line = document.getElementById('co-s');\n  panel.messages = [{ id: 1, role: 'agent', text: 'Tell me what is missing.' }];\n  const add = (name) => { const li = document.createElement('li'); li.append(name, Object.assign(document.createElement('b'), { textContent: '1' })); list.append(li); return li; };\n  line.plan = (text) => {\n    const out = [];\n    if (/two milks/i.test(text)) { const li = list.querySelector('[data-n=\"Milk\"]'); const b = li.querySelector('b'); out.push({ word: 'two milks', target: li, label: 'Two milks', apply: () => { b.textContent = '2'; }, undo: () => { b.textContent = '1'; } }); }\n    for (const w of ['basil', 'lemons', 'coffee']) if (text.toLowerCase().includes(w)) out.push({ word: w, target: list, into: true, label: w, apply: () => add(w[0].toUpperCase() + w.slice(1)), undo: (li) => li.remove() });\n    return out;\n  };\n  line.addEventListener('vg-line-run', () => { panel.state = 'acting'; });\n  line.addEventListener('vg-line-done', () => { panel.state = 'idle'; });\n  line.addEventListener('vg-line-back', () => { panel.state = 'idle'; });\n  customElements.whenDefined('vg-spoken-line').then(() => line.say('Two milks, basil and some coffee'));\n</script>",
+   "react": ""
+  },
+  {
+   "id": "waiting",
+   "title": "Waiting for you",
+   "note": "When it needs an answer, the words under its name change colour and say so. Nothing blinks.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-assistant-panel open name=\"Pip\" state=\"waiting\" label=\"Pay 60 € to Chez Mina?\" messages='[{\"id\":1,\"role\":\"agent\",\"text\":\"The table is free on Friday. They ask for a deposit of 60 €. Shall I pay it?\"}]'></vg-assistant-panel>",
+   "code": "<vg-assistant-panel open name=\"Pip\" state=\"waiting\" label=\"Pay 60 € to Chez Mina?\" messages='[{\"id\":1,\"role\":\"agent\",\"text\":\"The table is free on Friday. They ask for a deposit of 60 €. Shall I pay it?\"}]'></vg-assistant-panel>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Just opened",
+   "note": "show() brings it in and puts the keyboard in its field; Escape closes it and gives the keyboard back to the button.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\"><div><button type=\"button\" class=\"ex-btn\" id=\"em-b\">Ask Pip</button></div><vg-assistant-panel id=\"em\" name=\"Pip\"></vg-assistant-panel></div>\n<script type=\"module\">\n  document.getElementById('em-b').onclick = () => document.getElementById('em').show();\n</script>",
+   "code": "<div class=\"ex-stack\"><div><button type=\"button\" class=\"ex-btn\" id=\"em-b\">Ask Pip</button></div><vg-assistant-panel id=\"em\" name=\"Pip\"></vg-assistant-panel></div>\n<script type=\"module\">\n  document.getElementById('em-b').onclick = () => document.getElementById('em').show();\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 520,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "sidebar dock drawer chat column copilot voice speech microphone level history conversation presence avatar",
+ "registry": "agent-ux-assistant-panel",
+ "file": "act/assistant-panel.js",
+ "module": "act/index.js",
+ "props": [
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "Shown. Use show() and close() to move the focus with it"
+  },
+  {
+   "name": "layout",
+   "attr": "layout",
+   "type": "String",
+   "default": "'docked'",
+   "reflect": true,
+   "doc": "Where it sits: docked (bottom of its container) or column (full height, on the right)",
+   "values": [
+    "docked",
+    "column"
+   ]
+  },
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "default": "'Assistant'",
+   "reflect": false,
+   "doc": "The assistant's name"
+  },
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'idle'",
+   "reflect": true,
+   "doc": "idle, listening, thinking, speaking, acting, waiting, error or offline",
+   "values": [
+    "idle",
+    "listening",
+    "thinking",
+    "speaking",
+    "acting",
+    "waiting",
+    "error",
+    "offline"
+   ]
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What it is doing, in plain words. Defaults to the state's name"
+  },
+  {
+   "name": "level",
+   "attr": "level",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "Loudness of the voice, 0 to 1"
+  },
+  {
+   "name": "messages",
+   "attr": "messages",
+   "type": "Array",
+   "reflect": false,
+   "doc": "What was said: [{ id, role: 'user' | 'agent', text }], oldest first"
+  },
+  {
+   "name": "history",
+   "attr": "history",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "Show everything that was said, not only the last answer"
+  },
+  {
+   "name": "voice",
+   "attr": "voice",
+   "type": "Boolean",
+   "default": "true",
+   "reflect": false,
+   "doc": "Show the microphone button"
+  },
+  {
+   "name": "placeholder",
+   "attr": "placeholder",
+   "type": "String",
+   "default": "'Ask for something'",
+   "reflect": false,
+   "doc": "Placeholder of the built-in field"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-panel-close",
+   "cancelable": true
+  },
+  {
+   "name": "vg-panel-history",
+   "cancelable": false
+  },
+  {
+   "name": "vg-panel-mic",
+   "cancelable": false
+  },
+  {
+   "name": "vg-panel-send",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": "line"
+  }
+ ],
+ "reference": {
+  "from": "act/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>The assistant beside the page: its mark (<code>&lt;vg-presence&gt;</code>), what it is doing, the last thing said, the history, a field.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>open</code></td><td>Boolean</td><td><code>false</code></td><td>Shown</td></tr><tr><td><code>layout</code></td><td>String</td><td><code>docked</code></td><td><code>docked</code> or <code>column</code></td></tr><tr><td><code>name</code></td><td>String</td><td><code>Assistant</code></td><td></td></tr><tr><td><code>state</code></td><td>String</td><td><code>idle</code></td><td><code>idle</code>, <code>listening</code>, <code>thinking</code>, <code>speaking</code>, <code>acting</code>, <code>waiting</code>, <code>error</code> or <code>offline</code></td></tr><tr><td><code>label</code></td><td>String</td><td>state name</td><td>What it is doing, in plain words</td></tr><tr><td><code>level</code></td><td>Number 0..1</td><td><code>0</code></td><td>Loudness of the voice</td></tr><tr><td><code>messages</code></td><td>Array</td><td></td><td><code>[{ id, role: 'user' | 'agent', text }]</code></td></tr><tr><td><code>history</code></td><td>Boolean</td><td><code>false</code></td><td>Show everything said</td></tr><tr><td><code>voice</code></td><td>Boolean</td><td><code>true</code></td><td>Show the microphone button</td></tr><tr><td><code>placeholder</code></td><td>String</td><td><code>Ask for something</code></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th></tr></thead><tbody><tr><td><code>vg-panel-close</code></td><td><code>{}</code>, cancelable</td></tr><tr><td><code>vg-panel-history</code></td><td><code>{ open }</code></td></tr><tr><td><code>vg-panel-mic</code></td><td><code>{ on }</code></td></tr><tr><td><code>vg-panel-send</code></td><td><code>{ text }</code>, cancelable</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Slot <code>line</code> replaces the field, for example with a <code>&lt;vg-spoken-line&gt;</code>. Methods: <code>show()</code> opens and focuses the field, <code>close()</code> gives the focus back to what opened it, <code>toggleHistory()</code>. Keyboard: Enter sends, Escape closes.</p>"
+   }
+  ]
+ },
+ "files": [
+  "act/_bars.js",
+  "act/assistant-panel.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "presence/_poses.js",
+  "presence/_util.js",
+  "presence/presence.js",
+  "presence/state-machine.js"
+ ],
+ "install": {
+  "item": "agent-ux-assistant-panel",
+  "url": "https://agent-ux.example/registry/r/agent-ux-assistant-panel.json",
+  "wrapper": "registry/react/assistant-panel.tsx",
+  "target": "components/agent-ux/assistant-panel.tsx",
+  "component": "VgAssistantPanel",
+  "handlers": [
+   "onClose",
+   "onHistory",
+   "onMic",
+   "onSend"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-act-layer",
+ "next": "vg-proposals"
+}

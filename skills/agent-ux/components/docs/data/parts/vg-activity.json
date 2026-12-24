@@ -1,0 +1,191 @@
+{
+ "tag": "vg-activity",
+ "name": "Activity",
+ "d": "What the agent is doing right now, in the user's words, instead of \"Thinking…\"",
+ "lib": "presence",
+ "code": "PR·01",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "running",
+   "title": "What it is doing now",
+   "note": "The line that used to say “Thinking…”, in the user's words. A burst of labels is shown one at a time, each for at least 600 ms, and the seconds appear once the work takes more than 2.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-stack\">\n  <p class=\"ex-title\" style=\"margin: 0\">Ticket #9912, charged twice</p>\n  <vg-activity id=\"ac\" stuck-after=\"0\" label=\"Opening the thread\"></vg-activity>\n  <vg-activity class=\"ac-past\" done label=\"Refunded the second one\"></vg-activity>\n  <vg-activity class=\"ac-past\" done label=\"Found both charges of 84,00 €\"></vg-activity>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"ac-reset\">Reset</button>\n  <p class=\"ex-ev\">Five labels arrive within half a second; the line stays readable.</p>\n</div>\n<script type=\"module\">\n  const activity = document.getElementById('ac');\n  activity.startedAt = Date.now();\n  document.querySelectorAll('.ac-past').forEach((past, i) => { past.startedAt = Date.now() - [4_000, 9_000][i]; });\n  ['Looking up her language', 'Finding the last reply', 'Checking the refund date', 'Drafting the reply to Camille Durand']\n    .forEach((label, i) => setTimeout(() => activity.push(label), 90 * (i + 1)));\n</script>\n<script type=\"module\" data-nocode>\n  const activity = document.getElementById('ac');\n  document.getElementById('ac-reset').addEventListener('click', () => {\n    activity.startedAt = Date.now();\n    ['Opening the thread', 'Looking up her language', 'Finding the last reply', 'Checking the refund date', 'Drafting the reply to Camille Durand']\n      .forEach((label, i) => setTimeout(() => activity.push(label), 90 * i));\n  });\n</script>",
+   "code": "<div class=\"ex-panel ex-stack\">\n  <p class=\"ex-title\" style=\"margin: 0\">Ticket #9912, charged twice</p>\n  <vg-activity id=\"ac\" stuck-after=\"0\" label=\"Opening the thread\"></vg-activity>\n  <vg-activity class=\"ac-past\" done label=\"Refunded the second one\"></vg-activity>\n  <vg-activity class=\"ac-past\" done label=\"Found both charges of 84,00 €\"></vg-activity>\n</div>\n\n<script type=\"module\">\n  const activity = document.getElementById('ac');\n  activity.startedAt = Date.now();\n  document.querySelectorAll('.ac-past').forEach((past, i) => { past.startedAt = Date.now() - [4_000, 9_000][i]; });\n  ['Looking up her language', 'Finding the last reply', 'Checking the refund date', 'Drafting the reply to Camille Durand']\n    .forEach((label, i) => setTimeout(() => activity.push(label), 90 * (i + 1)));\n</script>",
+   "react": ""
+  },
+  {
+   "id": "stuck",
+   "title": "Taking too long",
+   "note": "Past stuck-after seconds (20 by default) it offers to stop. vg-stop is cancelable: the host stops the run, then sets done.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-activity id=\"ac-stuck\" label=\"Waiting for the payment provider to confirm the refund\"></vg-activity>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"ac-stuck-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"ac-stuck-ev\">Press Stop.</p>\n</div>\n<script type=\"module\">\n  const activity = document.getElementById('ac-stuck');\n  activity.startedAt = Date.now() - 34_000;\n  activity.addEventListener('vg-stop', () => {\n    // Cancel the run on your server, then:\n    activity.label = 'Stopped. The refund was not sent';\n    activity.done = true;\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const activity = document.getElementById('ac-stuck');\n  const ev = document.getElementById('ac-stuck-ev');\n  activity.addEventListener('vg-stop', (e) => { ev.textContent = `vg-stop ${JSON.stringify({ label: e.detail.label, elapsedMs: Math.round(e.detail.elapsedMs) })}`; });\n  document.getElementById('ac-stuck-reset').addEventListener('click', () => {\n    activity.done = false;\n    activity.startedAt = Date.now() - 34_000;\n    activity.label = 'Waiting for the payment provider to confirm the refund';\n    ev.textContent = 'Press Stop.';\n  });\n</script>",
+   "code": "<vg-activity id=\"ac-stuck\" label=\"Waiting for the payment provider to confirm the refund\"></vg-activity>\n\n<script type=\"module\">\n  const activity = document.getElementById('ac-stuck');\n  activity.startedAt = Date.now() - 34_000;\n  activity.addEventListener('vg-stop', () => {\n    // Cancel the run on your server, then:\n    activity.label = 'Stopped. The refund was not sent';\n    activity.done = true;\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Finished",
+   "note": "done stops the sweep and the timer and keeps the last label as the outcome.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-activity id=\"ac-done\" done label=\"Refunded 84,00 € to Camille Durand\"></vg-activity>\n<script type=\"module\">\n  document.getElementById('ac-done').startedAt = Date.now() - 12_000;\n</script>",
+   "code": "<vg-activity id=\"ac-done\" done label=\"Refunded 84,00 € to Camille Durand\"></vg-activity>\n<script type=\"module\">\n  document.getElementById('ac-done').startedAt = Date.now() - 12_000;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long label, no label yet",
+   "note": "A long label wraps instead of being cut; before the first label the line shows a neutral placeholder, not a blank.",
+   "stage": "pad",
+   "width": 360,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-activity id=\"ac-long\" state=\"acting\" label=\"Emailing 3 people about the delayed refunds: Ana Ruiz, Bo Lindqvist and Cy Okafor, with the new expected dates for each order\"></vg-activity>\n  <vg-activity></vg-activity>\n</div>\n<script type=\"module\">\n  document.getElementById('ac-long').startedAt = Date.now() - 3_000;\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <vg-activity id=\"ac-long\" state=\"acting\" label=\"Emailing 3 people about the delayed refunds: Ana Ruiz, Bo Lindqvist and Cy Okafor, with the new expected dates for each order\"></vg-activity>\n  <vg-activity></vg-activity>\n</div>\n<script type=\"module\">\n  document.getElementById('ac-long').startedAt = Date.now() - 3_000;\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "running",
+  "width": 560,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "thinking status loading typing indicator working stop wait waiting progress chat cancel",
+ "registry": "agent-ux-activity",
+ "file": "presence/activity.js",
+ "module": "presence/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Current activity, in the user's words: \"Searching order history\". Each new value joins the queue."
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Several activities at once; shown in order, each for at least 600 ms."
+  },
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'acting'",
+   "reflect": false,
+   "doc": "thinking | acting | speaking | waiting : the pose of the small mark",
+   "values": [
+    "thinking",
+    "acting",
+    "speaking",
+    "waiting"
+   ]
+  },
+  {
+   "name": "startedAt",
+   "attr": "started-at",
+   "type": "Number",
+   "reflect": false,
+   "doc": "When the work started (ms since epoch). Defaults to when the element appeared."
+  },
+  {
+   "name": "stuckAfter",
+   "attr": "stuck-after",
+   "type": "Number",
+   "default": "20",
+   "reflect": false,
+   "doc": "Seconds after which \"Still working. Stop?\" appears"
+  },
+  {
+   "name": "done",
+   "attr": "done",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "The work is over: no sweep, the timer stops, no stop offer"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-stop",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "presence/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>label</code></td><td>String</td><td></td><td>Current activity in the user's words. Each new value joins the queue</td></tr><tr><td><code>labels</code></td><td>Array</td><td></td><td>Several at once</td></tr><tr><td><code>state</code></td><td>String</td><td><code>acting</code></td><td>Pose of the small mark</td></tr><tr><td><code>started-at</code></td><td>Number (ms)</td><td>when it appeared</td><td>Start of the work</td></tr><tr><td><code>stuck-after</code></td><td>Number (s)</td><td><code>20</code></td><td>When &quot;Still working. Stop?&quot; appears; <code>0</code> never</td></tr><tr><td><code>done</code></td><td>Boolean</td><td><code>false</code></td><td>Work over: no sweep, timer stops</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>push(label)</code></td><td>Queue a label. Text never changes faster than every 600 ms; at most 3 wait, older ones are dropped</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-stop</code></td><td><code>{ label, elapsedMs }</code></td><td>Cancelable. The host stops the run, then sets <code>done</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Elapsed seconds show after 2 s.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: the Stop button is a normal button.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Accessibility: the label is a polite <code>role=&quot;status&quot;</code>; the seconds are not announced.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "presence/_poses.js",
+  "presence/_util.js",
+  "presence/activity.js",
+  "presence/presence.js",
+  "presence/state-machine.js"
+ ],
+ "install": {
+  "item": "agent-ux-activity",
+  "url": "https://agent-ux.example/registry/r/agent-ux-activity.json",
+  "wrapper": "registry/react/activity.tsx",
+  "target": "components/agent-ux/activity.tsx",
+  "component": "VgActivity",
+  "handlers": [
+   "onStop"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-trace",
+ "next": "vg-agent-badge"
+}

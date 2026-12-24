@@ -1,0 +1,173 @@
+{
+ "tag": "vg-form",
+ "name": "Form",
+ "d": "A short form an agent asked for, built from a list of fields",
+ "lib": "genui",
+ "code": "GU·03",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "idle",
+   "title": "A short form",
+   "note": "Nothing is checked while typing. The button is never disabled in advance; pressing it checks everything at once.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-form id=\"fm-idle\" name=\"credit\" label=\"Goodwill credit\" submit-label=\"Add credit\"\n  fields='[{\"name\":\"email\",\"label\":\"Customer email\",\"type\":\"email\",\"required\":true,\"value\":\"camille.durand@example.com\"},{\"name\":\"amount\",\"label\":\"Credit in euros\",\"type\":\"number\",\"required\":true,\"min\":1,\"max\":50,\"hint\":\"Between 1 and 50 €\"},{\"name\":\"reason\",\"label\":\"Reason\",\"type\":\"select\",\"required\":true,\"options\":[\"Late delivery\",\"Damaged item\",\"Billing mistake\"]}]'></vg-form>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"fm-idle-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"fm-idle-ev\">Press “Add credit” to see vg-form-submit or vg-form-invalid.</p>\n</div>\n<script type=\"module\">\n  const fm = document.getElementById('fm-idle');\n  const ev = document.getElementById('fm-idle-ev');\n  fm.addEventListener('vg-form-submit', (e) => { ev.textContent = `vg-form-submit ${JSON.stringify(e.detail.values)}`; });\n  fm.addEventListener('vg-form-invalid', (e) => { ev.textContent = `vg-form-invalid ${e.detail.errors.map((x) => `${x.name}: ${x.message}`).join(' · ')}`; });\n  document.getElementById('fm-idle-reset').addEventListener('click', () => { fm.reset(); ev.textContent = 'Press “Add credit” to see vg-form-submit or vg-form-invalid.'; });\n</script>",
+   "code": "<vg-form id=\"fm-idle\" name=\"credit\" label=\"Goodwill credit\" submit-label=\"Add credit\"\n  fields='[{\"name\":\"email\",\"label\":\"Customer email\",\"type\":\"email\",\"required\":true,\"value\":\"camille.durand@example.com\"},{\"name\":\"amount\",\"label\":\"Credit in euros\",\"type\":\"number\",\"required\":true,\"min\":1,\"max\":50,\"hint\":\"Between 1 and 50 €\"},{\"name\":\"reason\",\"label\":\"Reason\",\"type\":\"select\",\"required\":true,\"options\":[\"Late delivery\",\"Damaged item\",\"Billing mistake\"]}]'></vg-form>\n<button type=\"button\" id=\"fm-idle-reset\">Reset</button>\n<p id=\"fm-idle-ev\">Press “Add credit” to see vg-form-submit or vg-form-invalid.</p>\n<script type=\"module\">\n  const fm = document.getElementById('fm-idle');\n  const ev = document.getElementById('fm-idle-ev');\n  fm.addEventListener('vg-form-submit', (e) => { ev.textContent = `vg-form-submit ${JSON.stringify(e.detail.values)}`; });\n  fm.addEventListener('vg-form-invalid', (e) => { ev.textContent = `vg-form-invalid ${e.detail.errors.map((x) => `${x.name}: ${x.message}`).join(' · ')}`; });\n  document.getElementById('fm-idle-reset').addEventListener('click', () => { fm.reset(); ev.textContent = 'Press “Add credit” to see vg-form-submit or vg-form-invalid.'; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Errors after Send",
+   "note": "The form was sent as it was: a summary lists what to correct and takes focus, each line links to its field, and each field says what is wrong next to it.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-form id=\"fm-bad\" name=\"credit\" label=\"Goodwill credit\" submit-label=\"Add credit\"\n  values='{\"email\":\"camille.durand@example\",\"amount\":80}'\n  fields='[{\"name\":\"email\",\"label\":\"Customer email\",\"type\":\"email\",\"required\":true},{\"name\":\"amount\",\"label\":\"Credit in euros\",\"type\":\"number\",\"required\":true,\"min\":1,\"max\":50,\"hint\":\"Between 1 and 50 €\"},{\"name\":\"reason\",\"label\":\"Reason\",\"type\":\"select\",\"required\":true,\"options\":[\"Late delivery\",\"Damaged item\",\"Billing mistake\"]}]'></vg-form>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"fm-bad-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"fm-bad-ev\">Correct the fields and press “Add credit” again.</p>\n</div>\n<script type=\"module\">\n  const fm = document.getElementById('fm-bad');\n  const ev = document.getElementById('fm-bad-ev');\n  fm.addEventListener('vg-form-submit', (e) => { ev.textContent = `vg-form-submit ${JSON.stringify(e.detail.values)}`; });\n  fm.addEventListener('vg-form-invalid', (e) => { ev.textContent = `vg-form-invalid ${e.detail.errors.map((x) => `${x.name}: ${x.message}`).join(' · ')}`; });\n  const send = () => requestAnimationFrame(() => fm.submit());\n  customElements.whenDefined('vg-form').then(send);\n  document.getElementById('fm-bad-reset').addEventListener('click', () => { fm.values = { email: 'camille.durand@example', amount: 80 }; fm.reset(); send(); });\n</script>",
+   "code": "<vg-form id=\"fm-bad\" name=\"credit\" label=\"Goodwill credit\" submit-label=\"Add credit\"\n  values='{\"email\":\"camille.durand@example\",\"amount\":80}'\n  fields='[{\"name\":\"email\",\"label\":\"Customer email\",\"type\":\"email\",\"required\":true},{\"name\":\"amount\",\"label\":\"Credit in euros\",\"type\":\"number\",\"required\":true,\"min\":1,\"max\":50,\"hint\":\"Between 1 and 50 €\"},{\"name\":\"reason\",\"label\":\"Reason\",\"type\":\"select\",\"required\":true,\"options\":[\"Late delivery\",\"Damaged item\",\"Billing mistake\"]}]'></vg-form>\n<button type=\"button\" id=\"fm-bad-reset\">Reset</button>\n<p id=\"fm-bad-ev\">Correct the fields and press “Add credit” again.</p>\n<script type=\"module\">\n  const fm = document.getElementById('fm-bad');\n  const ev = document.getElementById('fm-bad-ev');\n  fm.addEventListener('vg-form-submit', (e) => { ev.textContent = `vg-form-submit ${JSON.stringify(e.detail.values)}`; });\n  fm.addEventListener('vg-form-invalid', (e) => { ev.textContent = `vg-form-invalid ${e.detail.errors.map((x) => `${x.name}: ${x.message}`).join(' · ')}`; });\n  const send = () => requestAnimationFrame(() => fm.submit());\n  customElements.whenDefined('vg-form').then(send);\n  document.getElementById('fm-bad-reset').addEventListener('click', () => { fm.values = { email: 'camille.durand@example', amount: 80 }; fm.reset(); send(); });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Every field type",
+   "note": "Email, number with a range, select, date, a textarea with a character limit and a checkbox. Optional fields say so in the label; required ones are not starred.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-form id=\"fm-all\" name=\"credit\" label=\"Goodwill credit\" submit-label=\"Add credit\"\n  fields='[{\"name\":\"email\",\"label\":\"Customer email\",\"type\":\"email\",\"required\":true,\"autocomplete\":\"email\"},{\"name\":\"amount\",\"label\":\"Credit in euros\",\"type\":\"number\",\"required\":true,\"min\":1,\"max\":50,\"hint\":\"Between 1 and 50 €\"},{\"name\":\"reason\",\"label\":\"Reason\",\"type\":\"select\",\"required\":true,\"options\":[\"Late delivery\",\"Damaged item\",\"Billing mistake\"]},{\"name\":\"expires\",\"label\":\"Expires on\",\"type\":\"date\"},{\"name\":\"note\",\"label\":\"Note on the account\",\"type\":\"textarea\",\"maxLength\":140,\"hint\":\"Visible to the support team only\"},{\"name\":\"tell\",\"label\":\"Tell the customer by email\",\"type\":\"checkbox\",\"value\":true}]'></vg-form>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"fm-all-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"fm-all-ev\">Fill it in and press “Add credit”.</p>\n</div>\n<script type=\"module\">\n  const fm = document.getElementById('fm-all');\n  const ev = document.getElementById('fm-all-ev');\n  fm.addEventListener('vg-form-submit', (e) => { ev.textContent = `vg-form-submit ${JSON.stringify(e.detail.values)}`; });\n  fm.addEventListener('vg-form-invalid', (e) => { ev.textContent = `vg-form-invalid: ${e.detail.errors.length} to correct`; });\n  document.getElementById('fm-all-reset').addEventListener('click', () => { fm.reset(); ev.textContent = 'Fill it in and press “Add credit”.'; });\n</script>",
+   "code": "<vg-form id=\"fm-all\" name=\"credit\" label=\"Goodwill credit\" submit-label=\"Add credit\"\n  fields='[{\"name\":\"email\",\"label\":\"Customer email\",\"type\":\"email\",\"required\":true,\"autocomplete\":\"email\"},{\"name\":\"amount\",\"label\":\"Credit in euros\",\"type\":\"number\",\"required\":true,\"min\":1,\"max\":50,\"hint\":\"Between 1 and 50 €\"},{\"name\":\"reason\",\"label\":\"Reason\",\"type\":\"select\",\"required\":true,\"options\":[\"Late delivery\",\"Damaged item\",\"Billing mistake\"]},{\"name\":\"expires\",\"label\":\"Expires on\",\"type\":\"date\"},{\"name\":\"note\",\"label\":\"Note on the account\",\"type\":\"textarea\",\"maxLength\":140,\"hint\":\"Visible to the support team only\"},{\"name\":\"tell\",\"label\":\"Tell the customer by email\",\"type\":\"checkbox\",\"value\":true}]'></vg-form>\n<button type=\"button\" id=\"fm-all-reset\">Reset</button>\n<p id=\"fm-all-ev\">Fill it in and press “Add credit”.</p>\n<script type=\"module\">\n  const fm = document.getElementById('fm-all');\n  const ev = document.getElementById('fm-all-ev');\n  fm.addEventListener('vg-form-submit', (e) => { ev.textContent = `vg-form-submit ${JSON.stringify(e.detail.values)}`; });\n  fm.addEventListener('vg-form-invalid', (e) => { ev.textContent = `vg-form-invalid: ${e.detail.errors.length} to correct`; });\n  document.getElementById('fm-all-reset').addEventListener('click', () => { fm.reset(); ev.textContent = 'Fill it in and press “Add credit”.'; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Sent, read only",
+   "note": "After the request left, the same form shows what was sent with every field disabled and no button: a record, not a second chance to edit.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-form label=\"Goodwill credit\" disabled embedded\n  values='{\"email\":\"camille.durand@example.com\",\"amount\":15,\"reason\":\"Late delivery\",\"tell\":true}'\n  fields='[{\"name\":\"email\",\"label\":\"Customer email\",\"type\":\"email\",\"required\":true},{\"name\":\"amount\",\"label\":\"Credit in euros\",\"type\":\"number\",\"required\":true,\"min\":1,\"max\":50},{\"name\":\"reason\",\"label\":\"Reason\",\"type\":\"select\",\"required\":true,\"options\":[\"Late delivery\",\"Damaged item\",\"Billing mistake\"]},{\"name\":\"tell\",\"label\":\"Tell the customer by email\",\"type\":\"checkbox\"}]'></vg-form>",
+   "code": "<vg-form label=\"Goodwill credit\" disabled embedded\n  values='{\"email\":\"camille.durand@example.com\",\"amount\":15,\"reason\":\"Late delivery\",\"tell\":true}'\n  fields='[{\"name\":\"email\",\"label\":\"Customer email\",\"type\":\"email\",\"required\":true},{\"name\":\"amount\",\"label\":\"Credit in euros\",\"type\":\"number\",\"required\":true,\"min\":1,\"max\":50},{\"name\":\"reason\",\"label\":\"Reason\",\"type\":\"select\",\"required\":true,\"options\":[\"Late delivery\",\"Damaged item\",\"Billing mistake\"]},{\"name\":\"tell\",\"label\":\"Tell the customer by email\",\"type\":\"checkbox\"}]'></vg-form>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "idle",
+  "width": 520,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "input fields validation submit errors error failed form",
+ "registry": "agent-ux-form",
+ "file": "genui/form.js",
+ "module": "genui/index.js",
+ "props": [
+  {
+   "name": "fields",
+   "attr": "fields",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ name, label, type: text|email|number|textarea|select|date|checkbox, required?, hint?, options?, min?, max?, maxLength?, autocomplete?, value? }]"
+  },
+  {
+   "name": "values",
+   "attr": "values",
+   "type": "Object",
+   "reflect": false,
+   "doc": "Initial values by field name (overrides each field's own `value`)"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Accessible name of the form, shown as its heading when set"
+  },
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": false,
+   "doc": "Key reported in events"
+  },
+  {
+   "name": "submitLabel",
+   "attr": "submit-label",
+   "type": "String",
+   "default": "'Submit'",
+   "reflect": false,
+   "doc": "Text of the submit button"
+  },
+  {
+   "name": "embedded",
+   "attr": "embedded",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "No submit button and no submit on Enter: a parent (the surface) decides when to send"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Show the fields but do not let them change"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-form-invalid",
+   "cancelable": false
+  },
+  {
+   "name": "vg-form-submit",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "genui/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>fields</code></td><td>Array</td><td>See the <code>form</code> row above.</td></tr><tr><td><code>values</code></td><td>Object</td><td>Initial values by name.</td></tr><tr><td><code>label</code>, <code>name</code>, <code>submit-label</code></td><td>String</td><td></td></tr><tr><td><code>embedded</code></td><td>Boolean</td><td>No button, no submit on Enter.</td></tr><tr><td><code>disabled</code></td><td>Boolean</td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Events: <code>vg-form-submit { name, values }</code>, <code>vg-form-invalid { name, errors: [{ name, label, message }] }</code>. Methods: <code>submit()</code>, <code>validate({ focus })</code> -&gt; <code>{ ok, errors }</code>, <code>getValues()</code>, <code>describe()</code>, <code>reset()</code>, <code>focusError()</code>. Also exported: <code>fieldError(field, raw)</code>, <code>parseNumber(raw)</code>. Fields are required only with <code>required: true</code>; the others are marked &quot;(optional)&quot;. Numbers use a text input with <code>inputmode=&quot;decimal&quot;</code> and accept a comma.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "genui/form.js"
+ ],
+ "install": {
+  "item": "agent-ux-form",
+  "url": "https://agent-ux.example/registry/r/agent-ux-form.json",
+  "wrapper": "registry/react/form.tsx",
+  "target": "components/agent-ux/form.tsx",
+  "component": "VgForm",
+  "handlers": [
+   "onInvalid",
+   "onSubmit"
+  ]
+ },
+ "usedBy": [
+  "vg-surface"
+ ],
+ "usedIn": [],
+ "prev": "vg-data-table",
+ "next": "vg-host-card"
+}

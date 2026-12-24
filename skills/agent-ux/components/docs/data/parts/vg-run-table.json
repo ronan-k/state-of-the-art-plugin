@@ -1,0 +1,233 @@
+{
+ "tag": "vg-run-table",
+ "name": "Run table",
+ "d": "The past runs of an agent as a dense, sortable list",
+ "lib": "observe",
+ "code": "OB·08",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Thirty days of runs",
+   "note": "Every past run of the refund desk with what an operator scans for: how it ended, how long it took, how often a person stepped in, what it cost. Sort by any column, filter by status or text.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-run-table id=\"rt\"></vg-run-table>\n<p class=\"ex-ev\" id=\"rt-ev\" data-nocode data-nocard>Select a run to see the event.</p>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('rt');\n  el.runs = data.runs;\n  el.selected = data.featuredRunId;\n  el.addEventListener('vg-run-select', (e) => {\n    // Open the trace of e.detail.id.\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('rt-ev');\n  const el = document.getElementById('rt');\n  el.addEventListener('vg-run-select', (e) => { ev.textContent = `vg-run-select { id: \"${e.detail.id}\" }`; });\n  el.addEventListener('vg-run-filter', (e) => { ev.textContent = `vg-run-filter ${JSON.stringify({ status: e.detail.status, query: e.detail.query, sort: e.detail.sort, dir: e.detail.dir, count: e.detail.count })}`; });\n</script>",
+   "code": "<vg-run-table id=\"rt\"></vg-run-table>\n\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('rt');\n  el.runs = data.runs;\n  el.selected = data.featuredRunId;\n  el.addEventListener('vg-run-select', (e) => {\n    // Open the trace of e.detail.id.\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "running",
+   "title": "Running and long goals",
+   "note": "A run still in progress sits with the finished ones, a stopped run says so, and a goal written in full is cut to one line, with the whole goal in its tooltip, so the figures stay in their columns.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-run-table id=\"rt\" heading=\"Today\"></vg-run-table>\n<script type=\"module\">\n  const MIN = 60_000;\n  const now = Date.now();\n  document.getElementById('rt').runs = [\n    { id: 'run-0512', goal: 'Refund Nadia Benali for the second cracked mug in order #4862', agent: 'Refund agent', customer: 'Nadia Benali', status: 'running', startedAt: now - 2 * MIN, durationMs: 2 * MIN, steps: 4, approvals: { asked: 1, edited: 0, cancelled: 0 }, undone: 0, cost: { model: 0.018, tools: 0.004 } },\n    { id: 'run-0511', goal: 'Find out why parcel 6A 2219 8804 1173 for Hugo Marchand has been stuck at the Lyon hub since 14 December, ask the carrier for a new delivery date, and tell the customer what happens next if it does not move by Friday', agent: 'Delivery agent', customer: 'Hugo Marchand', status: 'done', startedAt: now - 38 * MIN, durationMs: 6 * MIN + 12_000, steps: 11, approvals: { asked: 2, edited: 1, cancelled: 0 }, undone: 0, cost: { model: 0.061, tools: 0.012 } },\n    { id: 'run-0510', goal: 'Cancel order #4907 for Bastien Leroy', agent: 'Refund agent', customer: 'Bastien Leroy', status: 'stopped', startedAt: now - 64 * MIN, durationMs: 48_000, steps: 3, approvals: { asked: 1, edited: 0, cancelled: 1 }, undone: 0, cost: { model: 0.009, tools: 0 } },\n    { id: 'run-0509', goal: 'Refund the late delivery of order #4830', agent: 'Refund agent', customer: 'Hugo Marchand', status: 'timeout', startedAt: now - 95 * MIN, durationMs: 31_000, steps: 5, approvals: { asked: 1, edited: 0, cancelled: 0 }, undone: 0, cost: { model: 0.014, tools: 0.006 } },\n  ];\n</script>",
+   "code": "<vg-run-table id=\"rt\" heading=\"Today\"></vg-run-table>\n<script type=\"module\">\n  const MIN = 60_000;\n  const now = Date.now();\n  document.getElementById('rt').runs = [\n    { id: 'run-0512', goal: 'Refund Nadia Benali for the second cracked mug in order #4862', agent: 'Refund agent', customer: 'Nadia Benali', status: 'running', startedAt: now - 2 * MIN, durationMs: 2 * MIN, steps: 4, approvals: { asked: 1, edited: 0, cancelled: 0 }, undone: 0, cost: { model: 0.018, tools: 0.004 } },\n    { id: 'run-0511', goal: 'Find out why parcel 6A 2219 8804 1173 for Hugo Marchand has been stuck at the Lyon hub since 14 December, ask the carrier for a new delivery date, and tell the customer what happens next if it does not move by Friday', agent: 'Delivery agent', customer: 'Hugo Marchand', status: 'done', startedAt: now - 38 * MIN, durationMs: 6 * MIN + 12_000, steps: 11, approvals: { asked: 2, edited: 1, cancelled: 0 }, undone: 0, cost: { model: 0.061, tools: 0.012 } },\n    { id: 'run-0510', goal: 'Cancel order #4907 for Bastien Leroy', agent: 'Refund agent', customer: 'Bastien Leroy', status: 'stopped', startedAt: now - 64 * MIN, durationMs: 48_000, steps: 3, approvals: { asked: 1, edited: 0, cancelled: 1 }, undone: 0, cost: { model: 0.009, tools: 0 } },\n    { id: 'run-0509', goal: 'Refund the late delivery of order #4830', agent: 'Refund agent', customer: 'Hugo Marchand', status: 'timeout', startedAt: now - 95 * MIN, durationMs: 31_000, steps: 5, approvals: { asked: 1, edited: 0, cancelled: 0 }, undone: 0, cost: { model: 0.014, tools: 0.006 } },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "compact",
+   "title": "Compact rows",
+   "note": "Tighter rows without the second line, for a table that sits beside a trace.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-run-table id=\"rt\" compact></vg-run-table>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('rt').runs = data.runs;\n</script>",
+   "code": "<vg-run-table id=\"rt\" compact></vg-run-table>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('rt').runs = data.runs;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "nomatch",
+   "title": "No run matches",
+   "note": "Filters that leave nothing say which filters, among how many runs, and offer to clear them.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-run-table id=\"rt\" status=\"failed\" query=\"trampoline\"></vg-run-table>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('rt').runs = data.runs;\n</script>",
+   "code": "<vg-run-table id=\"rt\" status=\"failed\" query=\"trampoline\"></vg-run-table>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('rt').runs = data.runs;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No runs yet",
+   "note": "A new desk with no runs says when one will appear.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-run-table></vg-run-table>",
+   "code": "<vg-run-table></vg-run-table>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "history list sort filter runs cost error failed table data search find log",
+ "registry": "agent-ux-run-table",
+ "file": "observe/run-table.js",
+ "module": "observe/index.js",
+ "props": [
+  {
+   "name": "runs",
+   "attr": "runs",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, goal, status: 'done'|'failed'|'timeout'|'stopped'|'running', startedAt, durationMs, steps, approvals: { asked, edited, cancelled }, undone, cost: { model, tools }, agent?, customer? }]"
+  },
+  {
+   "name": "selected",
+   "attr": "selected",
+   "type": "String",
+   "reflect": false,
+   "doc": "Id of the selected run"
+  },
+  {
+   "name": "status",
+   "attr": "status",
+   "type": "String",
+   "default": "'all'",
+   "reflect": false,
+   "doc": "Status filter: all | done | failed | timeout | stopped | running",
+   "values": [
+    "all",
+    "done",
+    "failed",
+    "timeout",
+    "stopped",
+    "running"
+   ]
+  },
+  {
+   "name": "query",
+   "attr": "query",
+   "type": "String",
+   "reflect": false,
+   "doc": "Free-text filter over goal, id, agent and customer"
+  },
+  {
+   "name": "sort",
+   "attr": "sort",
+   "type": "String",
+   "default": "'startedAt'",
+   "reflect": false,
+   "doc": "Sort column: status | goal | startedAt | durationMs | steps | approvals | undone | cost",
+   "values": [
+    "status",
+    "goal",
+    "startedAt",
+    "durationMs",
+    "steps",
+    "approvals",
+    "undone",
+    "cost"
+   ]
+  },
+  {
+   "name": "dir",
+   "attr": "dir",
+   "type": "String",
+   "default": "'desc'",
+   "reflect": false,
+   "doc": "asc | desc",
+   "values": [
+    "asc",
+    "desc"
+   ]
+  },
+  {
+   "name": "range",
+   "attr": "range",
+   "type": "Object",
+   "reflect": false,
+   "doc": "Only runs started in this period: { start, end, label }"
+  },
+  {
+   "name": "compact",
+   "attr": "compact",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Tighter rows, no second line"
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "default": "'Runs'",
+   "reflect": false,
+   "doc": "Heading of the panel"
+  },
+  {
+   "name": "currency",
+   "attr": "currency",
+   "type": "String",
+   "default": "'EUR'",
+   "reflect": false,
+   "doc": "Currency of costs"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-run-filter",
+   "cancelable": false
+  },
+  {
+   "name": "vg-run-select",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "observe/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "notes",
+    "html": "<table><thead><tr><th scope=\"col\"></th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Props</td><td><code>runs</code> <code>[{ id, goal, agent?, customer?, status: 'done'|'failed'|'timeout'|'stopped'|'running', startedAt, durationMs, steps, approvals: {asked, edited, cancelled}, undone, cost: {model, tools} }]</code> · <code>selected</code> · <code>status</code> filter · <code>query</code> · <code>sort</code> · <code>dir</code> · <code>range</code> <code>{ start, end, label }</code> · <code>compact</code> · <code>heading</code> · <code>currency</code></td></tr><tr><td>Events</td><td><code>vg-run-select</code> <code>{ id, run }</code> · <code>vg-run-filter</code> <code>{ status, query, sort, dir, range, count }</code></td></tr><tr><td>Slots</td><td>none</td></tr><tr><td>Keyboard</td><td>Column headers are buttons that set <code>aria-sort</code>. Each row's goal is a button: <code>Tab</code> to it, <code>Enter</code>/<code>Space</code> selects the run.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Rows render in chunks (60, then 120 per frame), so 500 runs do not block the page.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "observe/_base.js",
+  "observe/_util.js",
+  "observe/run-table.js"
+ ],
+ "install": {
+  "item": "agent-ux-run-table",
+  "url": "https://agent-ux.example/registry/r/agent-ux-run-table.json",
+  "wrapper": "registry/react/run-table.tsx",
+  "target": "components/agent-ux/run-table.tsx",
+  "component": "VgRunTable",
+  "handlers": [
+   "onFilter",
+   "onSelect"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-latency-chart",
+ "next": "vg-tool-health"
+}

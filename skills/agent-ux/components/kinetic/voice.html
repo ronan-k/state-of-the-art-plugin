@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-vg-locale="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kinetic voice · Agent UX components</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../themes/scoped.css">
+<script>if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');</script>
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; background: #0f0f12; color: #f4f3ef; font: 15px/1.5 system-ui, sans-serif; display: flex; flex-direction: column; overflow-x: hidden; }
+  .picker { flex: none; display: flex; align-items: center; gap: 18px; padding: 10px 20px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .picker::-webkit-scrollbar { display: none; }
+  .grp { display: flex; align-items: center; gap: 6px; flex: none; }
+  .grp > span { font: 600 12px/1 system-ui; color: #a9a7a0; margin-right: 4px; }
+  .picker button { font: 600 12px/1 system-ui; padding: 8px 12px; border-radius: 999px; border: 1px solid #3a3a3f; background: transparent; color: inherit; cursor: pointer; }
+  .picker button:hover { border-color: #6a6a70; }
+  .picker button:focus-visible { outline: 2px solid #d63a17; outline-offset: 2px; }
+  .grp[data-g="brand"] button[aria-pressed="true"] { background: #f4f3ef; color: #0f0f12; border-color: #f4f3ef; }
+  .grp[data-g="case"] button[aria-pressed="true"], .grp[data-g="mood"] button[aria-pressed="true"] { background: #d63a17; border-color: #d63a17; color: #fff; }
+  .grp[data-g="mood"] button small { font-weight: 500; color: #a9a7a0; margin-left: 5px; }
+  .grp[data-g="mood"] button[aria-pressed="true"] small { color: #ffe3da; }
+  .sep { width: 1px; height: 22px; background: #2a2a2f; flex: none; }
+  .picker button[data-t] { margin-left: auto; }
+  #stage { flex: 1 1 auto; min-height: 0; background: transparent; }
+  #stage vg-kinetic-voice { height: 100%; }
+  @media (max-width: 600px) { .picker { padding: 8px 12px; gap: 12px; } .grp > span { display: none; } }
+</style>
+</head>
+<body>
+<nav class="picker" aria-label="Brand, use case and mood">
+  <div class="grp" data-g="brand" role="group" aria-label="Brand"></div>
+  <span class="sep"></span>
+  <div class="grp" data-g="case" role="group" aria-label="What the customer wants"></div>
+  <span class="sep"></span>
+  <div class="grp" data-g="mood" role="group" aria-label="How the customer sounds"></div>
+  <button type="button" data-t></button>
+</nav>
+<main id="stage" data-vg-brand="bonk" data-vg-theme="light">
+  <vg-kinetic-voice></vg-kinetic-voice>
+</main>
+<script>
+  // Before the element is defined, so it starts in the right brand, case and mood.
+  (function () {
+    var q = new URLSearchParams(location.search), st = document.getElementById('stage'), el = st.firstElementChild;
+    if (q.get('brand')) st.dataset.vgBrand = q.get('brand');
+    if (q.get('theme')) st.dataset.vgTheme = q.get('theme');
+    if (q.get('mood') && q.get('mood') !== 'relaxed') el.setAttribute('mood', q.get('mood'));
+    if (q.get('case')) el.setAttribute('usecase', q.get('case'));
+  })();
+</script>
+<script type="module">
+  import './voice.js';
+  import { brands } from '../themes/brand.js';
+  import { MOODS } from './moods.js';
+  import { casesFor } from './cases.js';
+  import { worlds } from './worlds.js';
+  // The six brands that have a world of their own (worlds.js).
+  const six = brands.filter((x) => x.id in worlds);
+
+  const stage = document.getElementById('stage');
+  const voice = stage.querySelector('vg-kinetic-voice');
+  const g = (id) => document.querySelector(`.grp[data-g="${id}"]`);
+  const sync = () => {
+    const q = new URLSearchParams(location.search);
+    const set = (k, v) => (v ? q.set(k, v) : q.delete(k));
+    set('brand', stage.dataset.vgBrand);
+    set('case', voice.usecase);
+    set('mood', voice.mood);
+    set('theme', stage.dataset.vgTheme === 'dark' ? 'dark' : '');
+    history.replaceState(null, '', `${location.pathname}?${q}`.replace(/\?$/, ''));
+  };
+  const draw = () => {
+    const b = stage.dataset.vgBrand;
+    g('brand').innerHTML = '<span>Brand</span>' + six.map((x) => `<button type="button" data-b="${x.id}" aria-pressed="${x.id === b}">${x.name}</button>`).join('');
+    g('case').innerHTML = '<span>Wants to</span>' + casesFor(b).map((c) => `<button type="button" data-c="${c.id}" aria-pressed="${(voice.usecase || '') === c.id}">${c.label}</button>`).join('');
+    g('mood').innerHTML = '<span>Sounds</span>' + Object.entries(MOODS).map(([id, m]) =>
+      `<button type="button" data-m="${id}" aria-pressed="${(voice.mood || 'relaxed') === id}">${m.label}<small>${m.feel}</small></button>`).join('');
+    const dark = stage.dataset.vgTheme === 'dark';
+    const t = document.querySelector('[data-t]');
+    t.textContent = dark ? '☀ Light' : '☾ Dark';
+    t.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+  };
+  draw();
+  document.querySelector('.picker').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.b) { voice.usecase = ''; stage.dataset.vgBrand = b.dataset.b; }
+    else if ('c' in b.dataset) voice.usecase = b.dataset.c;
+    else if (b.dataset.m) voice.mood = b.dataset.m === 'relaxed' ? '' : b.dataset.m;
+    else if ('t' in b.dataset) { stage.dataset.vgTheme = stage.dataset.vgTheme === 'dark' ? 'light' : 'dark'; voice.restart(); }
+    draw(); sync();
+  });
+</script>
+</body>
+</html>

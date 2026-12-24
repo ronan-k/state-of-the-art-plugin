@@ -1,0 +1,26 @@
+{
+ "id": "kinetic-scene",
+ "tag": "kinetic-scene",
+ "name": "Kinetic scene",
+ "d": "The whole story plays by itself: key words lift out of the sentence and fly to what they act on, the costly one waits at a gate for a held yes, a receipt lands, then Undo plays it backward. The scene takes its world and its choreography from the brand.",
+ "examples": [
+  {
+   "id": "screen",
+   "title": "Kinetic scene",
+   "note": "The whole story plays by itself: key words lift out of the sentence and fly to what they act on, the costly one waits at a gate for a held yes, a receipt lands, then Undo plays it backward. The scene takes its world and its choreography from the brand.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [
+    "../kinetic/index.js"
+   ],
+   "body": "<vg-kinetic-scene></vg-kinetic-scene>",
+   "code": "<vg-kinetic-scene></vg-kinetic-scene>",
+   "react": "\"use client\";\nimport { VgKineticScene } from \"@/components/agent-ux/kinetic-scene\";\nimport \"@/components/agent-ux/kit/themes/scoped.css\"; // the brands: registry item agent-ux-themes\n\nexport default function SceneExample() {\n  return <VgKineticScene brand=\"bonk\" className=\"block w-full\" />;\n}"
+  }
+ ],
+ "parts": [
+  "vg-kinetic-scene"
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "tag": "vg-kinetic-voice",
+ "name": "Voice scene",
+ "d": "A spoken request on a phone: the transcript is the screen, key words become actions",
+ "lib": "kinetic",
+ "code": "KI·02",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "refund",
+   "title": "Spoken, then done",
+   "note": "The voice twin of the kinetic scene. Each word condenses out of the waveform as it is heard, key words fly into an action stack, and the costly one waits for a spoken or held yes before the receipt is read back.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [
+    "../kinetic/voice.js"
+   ],
+   "body": "<vg-kinetic-voice></vg-kinetic-voice>",
+   "code": "<vg-kinetic-voice></vg-kinetic-voice>",
+   "react": ""
+  },
+  {
+   "id": "hurried",
+   "title": "In a hurry",
+   "note": "mood=\"hurried\": faster syllables, shorter gaps, a two-word reply. The gate on the money does not get shorter.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [
+    "../kinetic/voice.js"
+   ],
+   "body": "<vg-kinetic-voice mood=\"hurried\"></vg-kinetic-voice>",
+   "code": "<vg-kinetic-voice mood=\"hurried\"></vg-kinetic-voice>",
+   "react": ""
+  },
+  {
+   "id": "usecase",
+   "title": "Book a table",
+   "note": "usecase=\"table\": the same voice flow for a booking with a 40 € deposit. Use cases belong to a brand world; under a brand without this case the voice plays its refund.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [
+    "../kinetic/voice.js"
+   ],
+   "body": "<vg-kinetic-voice usecase=\"table\" once></vg-kinetic-voice>",
+   "code": "<vg-kinetic-voice usecase=\"table\" once></vg-kinetic-voice>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "refund",
+  "width": 0,
+  "height": 0,
+  "stage": "flush"
+ },
+ "k": "speech microphone talk animation motion booking transcript money refund pay payment cost price amount approve approval confirm consent permission yes undo revert reverse voice speak mic audio mobile phone app",
+ "registry": "agent-ux-kinetic-voice",
+ "file": "kinetic/voice.js",
+ "module": "kinetic/index.js",
+ "props": [
+  {
+   "name": "once",
+   "attr": "once",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Play once instead of looping."
+  },
+  {
+   "name": "brand",
+   "attr": "brand",
+   "type": "String",
+   "reflect": false,
+   "doc": "Force a brand instead of reading it from the page.",
+   "values": [
+    "base",
+    "bonk",
+    "orvelle",
+    "segfault",
+    "fern",
+    "overprint",
+    "wobble",
+    "atlas",
+    "lapcount"
+   ]
+  },
+  {
+   "name": "mood",
+   "attr": "mood",
+   "type": "String",
+   "reflect": false,
+   "doc": "relaxed (default), hurried, letdown, annoyed: the sentence, the reply, the voice and the motion follow."
+  },
+  {
+   "name": "usecase",
+   "attr": "usecase",
+   "type": "String",
+   "reflect": false,
+   "doc": "A use case from cases.js other than the refund."
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "",
+  "blocks": []
+ },
+ "files": [
+  "kinetic/_layer.js",
+  "kinetic/_path.js",
+  "kinetic/_playhead.js",
+  "kinetic/_tracks.js",
+  "kinetic/cases.js",
+  "kinetic/choreo.js",
+  "kinetic/moods.js",
+  "kinetic/voice.js",
+  "kinetic/worlds.js"
+ ],
+ "install": {
+  "item": "agent-ux-kinetic-voice",
+  "url": "https://agent-ux.example/registry/r/agent-ux-kinetic-voice.json",
+  "wrapper": "registry/react/kinetic-voice.tsx",
+  "target": "components/agent-ux/kinetic-voice.tsx",
+  "component": "VgKineticVoice",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Voice scene",
+   "file": "kinetic/voice.js"
+  },
+  {
+   "label": "Voice mode, kinetic",
+   "block": "kinetic-voice"
+  }
+ ],
+ "prev": "vg-kinetic-scene",
+ "next": "vg-act-layer"
+}

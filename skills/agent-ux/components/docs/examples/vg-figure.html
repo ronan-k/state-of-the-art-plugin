@@ -1,0 +1,29 @@
+<vg-example id="overview" title="Four figures of a recipe" note="Small label, large value. Change the number of people: the values that move take their place from the right side." width="560" card>
+  <vg-figure id="fg" framed></vg-figure>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="fg-less">Fewer people</button>
+    <button type="button" id="fg-more">More people</button>
+  </div>
+  <script type="module">
+    const fig = document.getElementById('fg');
+    let people = 4;
+    const show = () => {
+      fig.items = [
+        { label: 'People', value: String(people) },
+        { label: 'Preparation', value: String(12 + people * 2), unit: 'min' },
+        { label: 'Oven', value: '35', unit: 'min' },
+        { label: 'About', value: (people * 2.35).toFixed(2).replace('.', ','), unit: '€', note: '2,35 € each' },
+      ];
+    };
+    show();
+    document.getElementById('fg-less').addEventListener('click', () => { people = Math.max(1, people - 1); show(); });
+    document.getElementById('fg-more').addEventListener('click', () => { people = Math.min(12, people + 1); show(); });
+  </script>
+</vg-example>
+
+<vg-example id="single" title="One alone" note="With a line under it, or with a vg-number in its slot when it should count." width="320" imports="../motion/index.js">
+  <div class="ex-stack-lg">
+    <vg-figure label="Water used in November" value="7,4" unit="m³" note="1,1 less than in October" framed></vg-figure>
+    <vg-figure label="Lap 14" framed><vg-number value="92.418" decimals="3"></vg-number></vg-figure>
+  </div>
+</vg-example>

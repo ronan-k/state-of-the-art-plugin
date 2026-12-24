@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The nine brands</title>
+<meta name="description" content="Nine brands on one screen of real parts: press one and its colour, type, shape and motion change. See its tokens and contrast, copy its pack, or open it in the builder.">
+<script>try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../themes/scoped.css">
+<link rel="stylesheet" href="lib.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="themes.css">
+<script type="module" src="themes.js"></script>
+</head>
+<body>
+<main id="main">
+  <header class="bb-hero l-wrap">
+    <div>
+      <nav class="bb-two" aria-label="Brand pages"><a href="themes.html" aria-current="page">The nine</a><a href="brand.html">Make the tenth</a></nav>
+      <h1>Same parts, <span class="num">nine</span> characters.</h1>
+    </div>
+    <p class="p-lede">A brand is one stylesheet of tokens. Press one: the same screen changes colour, type, shape and the way it moves. No part knows which brand it wears.</p>
+  </header>
+
+  <div class="th-show l-wrap">
+    <fieldset class="th-pick" id="th-pick"><legend class="l-sr">Brand worn by the screen</legend></fieldset>
+    <div class="th-now">
+      <div class="th-name"><h2 id="th-name"></h2><p id="th-tag"></p></div>
+      <div class="th-move">
+        <button class="bb-btn th-play" type="button" data-act="play" aria-describedby="th-choreo"></button>
+        <p class="bb-small" id="th-choreo"></p>
+      </div>
+      <div class="bb-seg th-theme" role="group" aria-label="Theme of the screen"><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button></div>
+    </div>
+    <section class="th-stage" id="th-stage" aria-label="Live screen"></section>
+    <section class="th-strip" id="tokens" aria-label="Its tokens"></section>
+  </div>
+
+  <section class="th-code l-wrap" id="code">
+    <div class="th-code-side">
+      <h2 id="th-wear"></h2>
+      <div class="bb-seg" role="group" aria-label="Where the brand applies"><button type="button" data-scope="page">Whole page</button><button type="button" data-scope="element">One element</button></div>
+      <p class="bb-small" id="th-scope-note"></p>
+      <div class="th-acts">
+        <button class="bb-btn th-main" type="button" data-act="copy">Copy pack</button>
+        <a class="bb-btn" id="th-build">Open in the builder</a>
+        <a class="bb-btn" id="th-part">See a part wearing it</a>
+      </div>
+    </div>
+    <div id="th-plate"></div>
+  </section>
+
+  <section class="p-sec l-wrap" id="compare">
+    <header class="p-head">
+      <span class="p-plate" aria-hidden="true">9</span>
+      <h2>Side by side</h2>
+      <p>What each pack sets, read from its stylesheet. Press a name to put it on the screen.</p>
+    </header>
+    <div class="th-scroll" tabindex="0" role="region" aria-label="The nine brands compared">
+      <table class="th-table">
+        <thead><tr><th scope="col">Brand</th><th scope="col">Headings, text</th><th scope="col">Corner</th><th scope="col">Line</th><th scope="col">Shadow</th><th scope="col">Durations</th><th scope="col">Overshoot</th><th scope="col">When pressed</th><th scope="col">Scene</th><th scope="col">Lowest text contrast</th></tr></thead>
+        <tbody id="th-rows"></tbody>
+      </table>
+    </div>
+    <p class="th-end"><a class="bb-btn th-main" href="brand.html">Make the tenth</a> <span class="bb-small">To let people switch, use <a href="c.html?c=vg-brand-switcher">the brand switcher</a>.</span></p>
+  </section>
+</main>
+</body>
+</html>

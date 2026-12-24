@@ -1,0 +1,163 @@
+{
+ "tag": "vg-waveform",
+ "name": "Waveform",
+ "d": "The recent history of a voice level, as bars or as a trace",
+ "lib": "presence",
+ "code": "PR·06",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "live",
+   "title": "Live bars",
+   "note": "The recent level history as bars, fed with push() about 20 times a second. Pause the source: it freezes, greys out and says Paused instead of decaying into a fake silence.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-stack\">\n  <div class=\"ex-rows\"><div><span><strong>Camille Durand</strong><small>Phone call about order 4821</small></span><span>Live</span></div></div>\n  <vg-waveform id=\"wf\" mode=\"bars\" height=\"96\" label=\"Customer’s voice\"></vg-waveform>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"wf-pause\" aria-pressed=\"false\">Pause the source</button>\n  <button type=\"button\" id=\"wf-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"wf-ev\">Live: 20 samples a second.</p>\n</div>\n<script type=\"module\">\n  const wave = document.getElementById('wf');\n  // A stand-in for real analyser levels; with a stream you already have, call wave.attach(stream).\n  const level = (t) => Math.min(1, Math.abs(Math.sin(t * 0.009)) * (0.4 + 0.6 * Math.abs(Math.sin(t * 0.0021 + 2))) * (Math.sin(t * 0.0019) > -0.55 ? 1 : 0.06) + 0.04);\n  let t = 0;\n  for (; t < 6000; t += 50) wave.push(level(t));\n  setInterval(() => { if (!wave.hasAttribute('data-paused')) { t += 50; wave.push(level(t)); } }, 50);\n</script>\n<script type=\"module\" data-nocode>\n  const wave = document.getElementById('wf');\n  const pause = document.getElementById('wf-pause');\n  const ev = document.getElementById('wf-ev');\n  pause.addEventListener('click', () => {\n    const paused = wave.toggleAttribute('data-paused');\n    pause.setAttribute('aria-pressed', String(paused));\n    pause.textContent = paused ? 'Resume the source' : 'Pause the source';\n    ev.textContent = paused ? 'No samples: after 600 ms the display freezes and says Paused.' : 'Live: 20 samples a second.';\n  });\n  document.getElementById('wf-reset').addEventListener('click', () => {\n    wave.clear();\n    wave.removeAttribute('data-paused');\n    pause.setAttribute('aria-pressed', 'false');\n    pause.textContent = 'Pause the source';\n    ev.textContent = 'History cleared. Live: 20 samples a second.';\n  });\n</script>",
+   "code": "<div class=\"ex-panel ex-stack\">\n  <div class=\"ex-rows\"><div><span><strong>Camille Durand</strong><small>Phone call about order 4821</small></span><span>Live</span></div></div>\n  <vg-waveform id=\"wf\" mode=\"bars\" height=\"96\" label=\"Customer’s voice\"></vg-waveform>\n</div>\n\n<script type=\"module\">\n  const wave = document.getElementById('wf');\n  // A stand-in for real analyser levels; with a stream you already have, call wave.attach(stream).\n  const level = (t) => Math.min(1, Math.abs(Math.sin(t * 0.009)) * (0.4 + 0.6 * Math.abs(Math.sin(t * 0.0021 + 2))) * (Math.sin(t * 0.0019) > -0.55 ? 1 : 0.06) + 0.04);\n  let t = 0;\n  for (; t < 6000; t += 50) wave.push(level(t));\n  setInterval(() => { if (!wave.hasAttribute('data-paused')) { t += 50; wave.push(level(t)); } }, 50);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "trace",
+   "title": "Trace",
+   "note": "mode=\"trace\" draws the same history as one line, for places where bars would be too loud.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-waveform id=\"wf-trace\" mode=\"trace\" label=\"Refund agent’s voice\"></vg-waveform>\n<script type=\"module\">\n  const wave = document.getElementById('wf-trace');\n  const level = (t) => Math.min(1, Math.abs(Math.sin(t * 0.008)) * (0.35 + 0.65 * Math.abs(Math.sin(t * 0.0017 + 1))) + 0.04);\n  let t = 0;\n  for (; t < 6000; t += 50) wave.push(level(t));\n  setInterval(() => { t += 50; wave.push(level(t)); }, 50);\n</script>",
+   "code": "<vg-waveform id=\"wf-trace\" mode=\"trace\" label=\"Refund agent’s voice\"></vg-waveform>\n<script type=\"module\">\n  const wave = document.getElementById('wf-trace');\n  const level = (t) => Math.min(1, Math.abs(Math.sin(t * 0.008)) * (0.35 + 0.65 * Math.abs(Math.sin(t * 0.0017 + 1))) + 0.04);\n  let t = 0;\n  for (; t < 6000; t += 50) wave.push(level(t));\n  setInterval(() => { t += 50; wave.push(level(t)); }, 50);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "clip",
+   "title": "A recorded clip",
+   "note": "levels replaces the history with a finished recording, oldest first: here a six-second voicemail. Nothing moves because nothing is live.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-waveform id=\"wf-clip\" height=\"24\" label=\"Voicemail from Camille Durand, 6 seconds\"></vg-waveform>\n<script type=\"module\">\n  const level = (t) => Math.min(1, Math.abs(Math.sin(t * 0.009)) * (0.4 + 0.6 * Math.abs(Math.sin(t * 0.0021 + 2))) + 0.04);\n  document.getElementById('wf-clip').levels = Array.from({ length: 120 }, (_, i) => level(i * 50 + 900));\n</script>",
+   "code": "<vg-waveform id=\"wf-clip\" height=\"24\" label=\"Voicemail from Camille Durand, 6 seconds\"></vg-waveform>\n<script type=\"module\">\n  const level = (t) => Math.min(1, Math.abs(Math.sin(t * 0.009)) * (0.4 + 0.6 * Math.abs(Math.sin(t * 0.0021 + 2))) + 0.04);\n  document.getElementById('wf-clip').levels = Array.from({ length: 120 }, (_, i) => level(i * 50 + 900));\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No audio yet",
+   "note": "Before the first sample the waveform shows a flat baseline and says so, rather than inventing a level.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-waveform height=\"24\" label=\"Customer’s voice\"></vg-waveform>",
+   "code": "<vg-waveform height=\"24\" label=\"Customer’s voice\"></vg-waveform>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "live",
+  "width": 520,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "audio voice sound microphone level visualizer speech speak mic chart graph",
+ "registry": "agent-ux-waveform",
+ "file": "presence/waveform.js",
+ "module": "presence/index.js",
+ "props": [
+  {
+   "name": "levels",
+   "attr": "levels",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Levels 0..1, oldest first. Setting it replaces the history (a recorded clip, not a live source)."
+  },
+  {
+   "name": "mode",
+   "attr": "mode",
+   "type": "String",
+   "default": "'bars'",
+   "reflect": true,
+   "doc": "bars | trace",
+   "values": [
+    "bars",
+    "trace"
+   ]
+  },
+  {
+   "name": "height",
+   "attr": "height",
+   "type": "Number",
+   "default": "40",
+   "reflect": false,
+   "doc": "Height in px"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Audio level'",
+   "reflect": false,
+   "doc": "What is being measured, for assistive tech: \"Your microphone\""
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-level",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "presence/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>levels</code></td><td>Array of 0..1</td><td><code>[]</code></td><td>A recorded clip, oldest first. Replaces the history</td></tr><tr><td><code>mode</code></td><td>String</td><td><code>bars</code></td><td><code>bars</code> or <code>trace</code></td></tr><tr><td><code>height</code></td><td>Number</td><td><code>40</code></td><td>px</td></tr><tr><td><code>label</code></td><td>String</td><td><code>Audio level</code></td><td>What is measured, for assistive tech</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>push(level)</code></td><td>Add one live sample. Call at a steady rate (about 20 per second)</td></tr><tr><td><code>attach(mediaStream)</code></td><td>Read levels from a stream the host already has, through an <code>AnalyserNode</code>. Returns <code>false</code> if Web Audio is missing. Never asks for the microphone</td></tr><tr><td><code>detach()</code></td><td>Stop reading. The stream stays the host's to stop</td></tr><tr><td><code>clear()</code></td><td>Forget the history</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-level</code></td><td><code>{ level }</code></td><td>One per analyser sample after <code>attach()</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>No samples for 600 ms: the display freezes, turns grey and shows &quot;Paused&quot;. No samples at all: a flat baseline and &quot;No audio yet&quot;. Reduced motion: one still 12-segment meter of the latest level.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "presence/_util.js",
+  "presence/waveform.js"
+ ],
+ "install": {
+  "item": "agent-ux-waveform",
+  "url": "https://agent-ux.example/registry/r/agent-ux-waveform.json",
+  "wrapper": "registry/react/waveform.tsx",
+  "target": "components/agent-ux/waveform.tsx",
+  "component": "VgWaveform",
+  "handlers": [
+   "onLevel"
+  ]
+ },
+ "usedBy": [
+  "vg-level-meter"
+ ],
+ "usedIn": [],
+ "prev": "vg-voice-bar",
+ "next": "vg-button"
+}

@@ -1,0 +1,101 @@
+<vg-example id="running" title="Running" note="A run drawn as a line with stations: round for reads, square for reversible changes, a diamond for a step that needs approval. The running station sends out a ring; a station waiting for you is held with a second outline. Stations are buttons, and arrow keys move along the line." card>
+  <vg-run-track id="track" label="the refund for order #4821"></vg-run-track>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="track-replay">Replay</button>
+    <p class="ex-ev" id="track-ev">Select a station to see the event.</p>
+  </div>
+  <script type="module">
+    const SCRIPT = [
+      { id: 's1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', targets: ['Ticket #9912'], ms: 800 },
+      { id: 's2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', ms: 700 },
+      { id: 's3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', targets: ['“Damaged item”'], ms: 600 },
+      { id: 's4', label: 'Refund 84,00 €', tool: 'refunds.create', tier: 'costly', targets: ['order #4821'], ms: 2400, wait: 1400 },
+      { id: 's5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['Camille Durand'], ms: 900, wait: 1400 },
+      { id: 's6', label: 'Close the ticket', tool: 'tickets.close', tier: 'write', ms: 500 },
+    ];
+    const el = document.getElementById('track');
+    const ev = document.getElementById('track-ev');
+    const TICK = 100;
+    let steps, i, phase, left, timer;
+
+    const publish = () => { el.steps = steps.map((s) => ({ ...s })); };
+    const enter = () => {
+      const def = SCRIPT[i];
+      if (!def) { clearInterval(timer); publish(); return; }
+      const s = steps[i];
+      if (def.wait && phase !== 'run') { phase = 'wait'; left = def.wait; s.status = 'waiting'; }
+      else {
+        if (def.wait) s.approval = 'approved';
+        phase = 'run'; left = def.ms; s.status = 'running'; s.startedAt = Date.now();
+      }
+      publish();
+    };
+    const start = () => {
+      clearInterval(timer);
+      steps = SCRIPT.map(({ ms, wait, ...s }) => ({ ...s, status: 'pending' }));
+      i = 0; phase = '';
+      el.selected = '';
+      enter();
+      timer = setInterval(() => {
+        left -= TICK;
+        if (left > 0) return;
+        if (phase === 'wait') { enter(); return; }
+        steps[i].status = 'done';
+        steps[i].durationMs = SCRIPT[i].ms;
+        i++; phase = '';
+        enter();
+      }, TICK);
+    };
+    el.addEventListener('vg-step-select', (e) => { ev.textContent = `vg-step-select { stepId: ${JSON.stringify(e.detail.stepId)} }`; });
+    document.getElementById('track-replay').addEventListener('click', start);
+    start();
+  </script>
+</vg-example>
+
+<vg-example id="waiting" title="Held for a question" note="No step is waiting, but the agent asked something: the host sets blocked, the header says what the run waits for in the costly colour, and the next station is drawn held.">
+  <vg-run-track id="track" blocked="question" label="the refund for order #4830"></vg-run-track>
+  <script type="module">
+    document.getElementById('track').steps = [
+      { id: 'h1', label: 'Read ticket #9920', tier: 'read', status: 'done', durationMs: 900 },
+      { id: 'h2', label: 'Search order history', tier: 'read', status: 'done', durationMs: 1400, targets: ['Hugo Marchand'] },
+      { id: 'h3', label: 'Refund 46,00 €', tier: 'costly', status: 'pending', targets: ['order #4830'] },
+      { id: 'h4', label: 'Email the confirmation', tier: 'costly', status: 'pending' },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="Fourteen steps, one failed" note="A failed station is hollow and drawn heavy, the line stops at a bar behind it and is dashed beyond. With fourteen stations the names give way first; times and the line stay.">
+  <vg-run-track id="track" label="the weekly refund batch"></vg-run-track>
+  <script type="module">
+    const rows = [
+      ['Read this week’s refund requests', 'read', 'done', 2300], ['Match each request to its order', 'read', 'done', 4100],
+      ['Check the policy for 14 orders', 'read', 'done', 1900], ['Label 14 tickets', 'write', 'done', 2600],
+      ['Refund order #6111', 'costly', 'done', 1200], ['Refund order #6112', 'costly', 'done', 1100],
+      ['Refund order #6113', 'costly', 'done', 1300], ['Refund order #6114', 'costly', 'failed', 600],
+      ['Refund order #6115', 'costly', 'pending'], ['Refund order #6116', 'costly', 'pending'],
+      ['Refund order #4821', 'costly', 'pending'], ['Draft 14 confirmation emails', 'write', 'pending'],
+      ['Send 14 emails', 'costly', 'pending'], ['Close 14 tickets', 'write', 'pending'],
+    ];
+    document.getElementById('track').steps = rows.map(([label, tier, status, durationMs], n) => ({
+      id: `b${n + 1}`, label, tier, status, durationMs,
+      ...(status === 'failed' ? { error: 'Finance API refused the request: the card for order #6114 was closed by the bank.' } : {}),
+    }));
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Finished" note="A finished run says it once, with the total time. Selecting a station marks it; the selection travels in the event so a step list can open the same step.">
+  <vg-run-track id="track" label="the reply to ticket #9871"></vg-run-track>
+  <div class="ex-bar" data-nocode>
+    <p class="ex-ev" id="track-ev">Select a station to see the event.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('track');
+    el.steps = [
+      { id: 'c1', label: 'Read ticket #9871', tier: 'read', status: 'done', durationMs: 900 },
+      { id: 'c2', label: 'Draft a reply', tier: 'write', status: 'done', durationMs: 3200 },
+      { id: 'c3', label: 'Send the reply', tier: 'costly', status: 'done', durationMs: 700, approval: 'approved' },
+    ];
+    el.selected = 'c2';
+    el.addEventListener('vg-step-select', (e) => { document.getElementById('track-ev').textContent = `vg-step-select { stepId: ${JSON.stringify(e.detail.stepId)} }`; });
+  </script>
+</vg-example>

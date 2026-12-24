@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts catalogue: components for agents that act</title>
+<meta name="description" content="Every part, live: plans to approve, steps to watch, receipts to undo, and the customer's side on a phone. Web Components with React wrappers.">
+<script>try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="lib.css">
+<style>
+  /* ---------- hero ---------- */
+  /* Words on the left, one flagship running on the right: the first screen shows a part, not a list of names. */
+  .h-hero { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); grid-template-areas: "text live" "act live"; column-gap: clamp(32px, 4vw, 72px); padding-top: clamp(28px, 3.4vw, 52px); padding-bottom: clamp(28px, 3vw, 44px); }
+  .h-text { grid-area: text; min-width: 0; align-self: end; }
+  .h-act { grid-area: act; min-width: 0; }
+  .h-hero h1 { margin: 14px 0 0; font: 800 clamp(46px, 6.7vw, 112px) / 0.9 var(--l-head); letter-spacing: -0.04em; text-wrap: balance; }
+  .h-hero h1 .num { color: var(--l-signal); font-variant-numeric: tabular-nums; }
+  .h-lede { margin: clamp(18px, 2vw, 28px) 0 0; max-width: 33em; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; color: var(--l-fg-2); text-wrap: pretty; }
+  .h-install { margin-top: 24px; max-width: 720px; display: grid; gap: 14px; }
+  .h-install > div { min-width: 0; }
+  .h-way { margin: 0 0 7px; font-size: 14px; color: var(--l-fg-2); }
+  .h-install > [hidden] { display: none; }
+  .h-ways { display: flex; gap: 22px; border-bottom: 1px solid var(--l-rule-strong); }
+  .h-ways button { position: relative; height: 36px; padding: 0; border: 0; background: transparent; font-size: 15px; font-weight: 600; color: var(--l-fg-2); cursor: pointer; }
+  .h-ways button:hover { color: var(--l-fg); }
+  .h-ways button[aria-selected="true"] { color: var(--l-fg); }
+  .h-ways button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--l-signal); }
+  .h-install .l-code pre { padding: 11px 90px 11px 16px; }
+  .h-install .l-copy { top: 8px; right: 6px; }
+  .h-swapnote { margin: 7px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--l-fg-2); }
+  .h-swapnote a, .h-more a { color: var(--l-signal-text); }
+  .h-more { margin: 12px 0 0; font-size: 14px; }
+
+  /* The live flagship: a well like the cards', the part drawn inside at its own size (or scaled down to fit) */
+  .h-live { grid-area: live; align-self: end; min-width: 0; margin: 0; }
+  .h-live-well { position: relative; overflow: hidden; min-height: 340px; border: 1px solid var(--l-rule); border-radius: 10px; background: #f4f5f2; box-shadow: inset 0 3px 0 var(--l-signal); }
+  :root[data-theme="dark"] .h-live-well { background: #0e1012; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .h-live-well { background: #0e1012; } }
+  .h-live-well:has(iframe[data-ready]) { min-height: 0; }
+  .h-live-well iframe { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .h-live-ph { position: absolute; inset: 0; display: grid; align-content: center; gap: 11px; padding: 0 9%; transition: opacity 200ms var(--l-ease); }
+  .h-live-well iframe[data-ready] ~ .h-live-ph, .h-live-well iframe[data-ready] + .h-live-ph { opacity: 0; visibility: hidden; }
+  .h-live-ph i, .h-live-ph .chip, .h-live-ph b { display: block; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--l-well) 0 40%, var(--l-rule) 50%, var(--l-well) 60% 100%) 0 0 / 300% 100%; animation: h-ph 1.4s linear infinite; }
+  .h-live-ph .chip { width: 92px; height: 18px; }
+  .h-live-ph .t { width: 70%; height: 18px; }
+  .h-live-ph .s { width: 46%; }
+  .h-live-ph hr { width: 100%; margin: 4px 0; border: 0; border-top: 1px solid var(--l-rule); }
+  .h-live-ph .btns { display: flex; gap: 10px; margin-top: 10px; }
+  .h-live-ph b { width: 124px; height: 34px; border-radius: 6px; }
+  .h-live-ph b + b { width: 72px; }
+  .h-live figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+  .h-live figcaption .dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--l-signal); vertical-align: 1px; }
+  .h-live figcaption .l-label { margin-right: auto; }
+  .h-live-controls { display: inline-flex; gap: 6px; }
+  .h-live-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); font-size: 13px; font-weight: 550; cursor: pointer; }
+  .h-live-controls [data-hero="toggle"] { min-width: 80px; }
+  .h-live-controls button:hover { border-color: var(--l-fg); }
+  .h-live-controls svg { width: 14px; height: 14px; }
+  .h-live figcaption a { font-size: 14px; font-weight: 600; color: var(--l-signal-text); white-space: nowrap; }
+  .h-live figcaption a::after { content: " →"; }
+
+  /* ---------- filter ---------- */
+  .h-filter { position: sticky; top: var(--l-bar); z-index: 30; background: var(--l-page); border-top: 1px solid var(--l-fg); border-bottom: 1px solid var(--l-rule); }
+  .h-filter-in { display: flex; align-items: center; gap: 16px; min-height: 54px; }
+  .h-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 9px 0; margin-right: auto; }
+  .h-chips button { flex: none; height: 32px; padding: 0 12px; border: 1px solid var(--l-rule-strong); border-radius: 999px; background: transparent; font-size: 14px; font-weight: 550; color: var(--l-fg-2); cursor: pointer; white-space: nowrap; }
+  /* The numbers are on the library heads already; here they count the matches while a filter is typed. */
+  .h-chips:not([data-counts]) button:not([data-lib="flagships"]) span { display: none; }
+  .h-chips button span { margin-left: 6px; font: 11.5px var(--l-mono); color: var(--l-fg-3); }
+  .h-chips button:hover { border-color: var(--l-fg); color: var(--l-fg); }
+  .h-chips button[aria-pressed="true"] { background: var(--l-fg); border-color: var(--l-fg); color: var(--l-page); }
+  .h-chips button[aria-pressed="true"] span { color: inherit; opacity: 0.7; }
+  /* Chips that do not fit scroll sideways; a fade says there is more on that side. */
+  .h-chips[data-more="end"] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+  .h-chips[data-more="start"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
+  .h-chips[data-more="both"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px calc(100% - 36px), transparent); }
+  /* The menu is the browser's own, laid invisible over a button that looks like the others */
+  .h-jump { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 11px; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); font-size: 14px; font-weight: 550; color: var(--l-fg-2); white-space: nowrap; }
+  .h-jump:hover { border-color: var(--l-fg); color: var(--l-fg); }
+  .h-jump:has(:focus-visible) { outline: 2px solid var(--l-signal); outline-offset: 2px; }
+  .h-jump select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; color: CanvasText; background: Canvas; }
+  .h-qbox { flex: none; display: flex; }
+  .h-q { flex: none; width: 184px; height: 34px; padding: 0 12px; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); font-size: 14px; }
+  .h-q::placeholder { color: var(--l-fg-3); }
+  .h-qbtn { display: none; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; border: 1px solid var(--l-rule-strong); border-radius: 6px; background: var(--l-card); color: var(--l-fg-2); cursor: pointer; }
+  .h-qbtn[aria-pressed="true"], .h-qbtn[data-on] { border-color: var(--l-fg); color: var(--l-fg); }
+
+  /* ---------- gallery ---------- */
+  .h-lib { padding-top: clamp(40px, 5vw, 72px); }
+  .h-lib-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 18px; align-items: end; margin-bottom: 22px; }
+  .h-plate { grid-row: 1 / span 2; align-self: start; display: grid; place-items: center; width: 58px; height: 58px; background: var(--l-fg); color: var(--l-page); font: 600 19px var(--l-mono); letter-spacing: 0.02em; border-radius: 4px; }
+  .h-lib-head h2 { margin: 0; font: 800 clamp(34px, 3.6vw, 52px) / 0.95 var(--l-head); letter-spacing: -0.035em; }
+  .h-lib-head h2:focus { outline: none; }
+  .h-lib-head p { grid-column: 2; margin: 0; max-width: 46em; color: var(--l-fg-2); }
+  .h-lib-head .l-label { grid-column: 3; grid-row: 1; align-self: end; padding-bottom: 6px; }
+  .h-lib:first-child { padding-top: clamp(28px, 3vw, 40px); }
+  .h-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 20px; }
+  @media (max-width: 960px) { .h-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+
+  /* Flagships only: one shelf of equal cards, two across, without the frames of their libraries */
+  .h-first { display: none; }
+  #gallery[data-flagships] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-top: clamp(28px, 3vw, 40px); }
+  #gallery[data-flagships] :is(.h-lib, .h-grid) { display: contents; }
+  #gallery[data-flagships] :is(.h-lib-head, .h-tail) { display: none; }
+  #gallery[data-flagships] .h-flag { grid-column: auto; }
+  #gallery[data-flagships]:not([data-filtering]) .h-first { display: block; grid-column: 1 / -1; }
+  .h-first h2 { margin: 0 0 8px; font: 800 clamp(34px, 3.6vw, 52px) / 0.95 var(--l-head); letter-spacing: -0.035em; }
+  .h-first p { margin: 0; max-width: 46em; color: var(--l-fg-2); }
+
+  .h-card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--l-rule); border-radius: 10px; background: var(--l-card); text-decoration: none; overflow: hidden; transition: border-color 160ms var(--l-ease), transform 160ms var(--l-ease); }
+  .h-cap strong a { text-decoration: none; }
+  .h-cap strong a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 10px; }
+  .h-cap strong a:focus-visible { outline: none; }
+  .h-card:has(strong a:focus-visible) { outline: 2px solid var(--l-signal); outline-offset: 2px; }
+  .h-copy { position: relative; z-index: 2; flex: none; height: 26px; padding: 0 9px; border: 1px solid var(--l-rule-strong); border-radius: 5px; background: var(--l-card); font-size: 12px; font-weight: 550; color: var(--l-fg-2); cursor: pointer; white-space: nowrap; }
+  .h-copy:hover { border-color: var(--l-fg); color: var(--l-fg); }
+  .h-copy[data-done] { border-color: var(--l-signal); color: var(--l-signal-text); }
+  .h-card:hover { border-color: var(--l-fg); transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .h-card { transition: none; } .h-card:hover { transform: none; } }
+  .h-flag { grid-column: span 2; }
+  .h-flag .h-stage { height: 420px; }
+  .h-stage { position: relative; flex: 1 0 auto; height: 292px; overflow: hidden; background: #f4f5f2; border-bottom: 1px solid var(--l-rule); }
+  :root[data-theme="dark"] .h-stage { background: #0e1012; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .h-stage { background: #0e1012; } }
+  /* index.js scales the part to its own size and centres it in the well; a part taller than the well keeps its top and fades out. */
+  .h-stage iframe { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+  .h-stage[data-tall] iframe { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  @media (min-width: 601px) { #lib-client .h-card:not(.h-flag) .h-stage { height: 340px; } }
+  /* A phone screen is taller than its well: it fades out where the well ends (--l-cut, set by fitCard), as tall parts do. */
+  .h-stage[data-crop] iframe { --m: linear-gradient(#000 calc(var(--l-cut, 200%) - 64px), transparent var(--l-cut, 200%)); -webkit-mask-image: var(--m); mask-image: var(--m); }
+  /* Before the frame has drawn: the part's number, the outline of a part, its tag */
+  .h-ph { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: 9px; padding: 0 12%; transition: opacity 200ms var(--l-ease); }
+  .h-ph .k { font: 600 12px var(--l-mono); letter-spacing: 0.06em; color: var(--l-fg-2); margin-bottom: 4px; }
+  .h-ph .t { font: 11.5px var(--l-mono); color: var(--l-fg-3); margin-top: 4px; }
+  .h-ph i { display: block; height: 9px; width: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--l-well) 0 40%, var(--l-rule) 50%, var(--l-well) 60% 100%) 0 0 / 300% 100%; animation: h-ph 1.4s linear infinite; }
+  .h-ph i:nth-of-type(2) { width: 72%; }
+  .h-ph i:nth-of-type(3) { width: 44%; }
+  @keyframes h-ph { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  .h-stage iframe[data-ready] + .h-ph { opacity: 0; visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { .h-ph i, .h-live-ph i, .h-live-ph .chip, .h-live-ph b { animation: none; } .h-ph, .h-live-ph { transition: none; } }
+  .h-stage .soon { position: absolute; inset: 0; display: grid; place-items: center; font: 500 13px var(--l-mono); color: var(--l-fg-3); }
+  .h-cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 13px 16px 15px; }
+  .h-cap strong { font: 700 17px / 1.25 var(--l-head); letter-spacing: -0.015em; }
+  .h-cap .c { font: 500 11.5px / 1.9 var(--l-mono); color: var(--l-fg-3); white-space: nowrap; }
+  .h-cap .c b { margin-right: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--l-signal-text); }
+  /* Flagships carry the library: wider, a heavier name, a signal edge */
+  .h-flag { box-shadow: inset 0 3px 0 var(--l-signal); }
+  .h-flag .h-cap strong { font-size: 21px; letter-spacing: -0.025em; }
+  .h-tail { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 150px; padding: 18px 20px; border: 1px dashed var(--l-rule-strong); border-radius: 10px; text-decoration: none; transition: border-color 160ms var(--l-ease), background 160ms var(--l-ease); }
+  .h-tail strong { display: flex; align-items: baseline; gap: 10px; font: 800 clamp(26px, 2.4vw, 36px) / 1 var(--l-head); letter-spacing: -0.035em; }
+  .h-tail strong::after { content: "→"; margin-left: auto; font-weight: 500; color: var(--l-signal); }
+  .h-tail .c { font: 500 12px var(--l-mono); letter-spacing: 0.02em; color: var(--l-fg-3); }
+  .h-tail small { font-size: 14px; color: var(--l-fg-2); }
+  /* What is on the next shelf, by name: the cells left over say something */
+  .h-tail ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); align-content: start; gap: 0 24px; flex: 1; margin: 0 0 18px; padding: 0; list-style: none; font-size: 16px; color: var(--l-fg-2); }
+  .h-tail li { padding: 9px 0; border-bottom: 1px solid var(--l-rule); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .h-tail:hover { border-style: solid; border-color: var(--l-fg); background: var(--l-card); }
+  /* Filtering: the headers step back to one line each, the cards are the answer */
+  .h-count { flex: none; white-space: nowrap; color: var(--l-signal-text); }
+  .h-chips button[data-empty] { opacity: 0.45; }
+  #gallery[data-filtering] .h-lib { padding-top: 26px; }
+  #gallery[data-filtering] .h-lib-head { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0 12px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--l-rule); }
+  #gallery[data-filtering] .h-plate { grid-row: auto; width: 30px; height: 30px; font-size: 11.5px; }
+  #gallery[data-filtering] .h-lib-head h2 { font-size: 22px; letter-spacing: -0.025em; }
+  #gallery[data-filtering] .h-lib-head p { display: none; }
+  #gallery[data-filtering] .h-lib-head .l-label { grid-column: 3; grid-row: 1; justify-self: end; padding: 0; }
+  #gallery[data-filtering] .h-tail { display: none; }
+  .h-cap p { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.4; color: var(--l-fg-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .h-foot { grid-column: 1 / -1; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+  .h-cap code { min-width: 0; line-height: 26px; font-size: 12px; color: var(--l-fg-3); }
+  .h-worn { margin-left: auto; font-size: 12.5px; color: var(--l-fg-3); white-space: nowrap; }
+  .h-card:hover .h-cap code { color: var(--l-signal-text); }
+  .h-none { padding: 72px 0; }
+  .h-none h2 { margin: 0 0 8px; font: 800 34px / 1 var(--l-head); letter-spacing: -0.03em; }
+  .h-none button { margin-top: 14px; height: 36px; padding: 0 14px; border: 1px solid var(--l-fg); border-radius: 6px; background: transparent; font-weight: 600; cursor: pointer; }
+
+  /* Between: the headline across, then the command beside the running part */
+  @media (min-width: 821px) and (max-width: 1100px) {
+    .h-hero { grid-template-areas: "text text" "act live"; column-gap: 28px; }
+    .h-hero .h-lede { max-width: 48em; }
+    .h-install { margin-top: 0; }
+    .h-act, .h-live { align-self: start; margin-top: 26px; }
+    .h-live figcaption { flex-wrap: wrap; }
+    .h-live figcaption .l-label { flex: 1 0 100%; }
+  }
+  /* Narrower: one column, the part right after the words that promise it, then the command */
+  @media (max-width: 820px) {
+    .h-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "live" "act"; }
+    .h-live { margin-top: 28px; max-width: 640px; }
+    .h-live-well { min-height: 300px; }
+  }
+  /* Phone: every card a whole-width window, its name and Copy on one line under it */
+  @media (max-width: 600px) {
+    .h-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .h-flag { grid-column: auto; box-shadow: inset 3px 0 0 var(--l-signal); }
+    .h-cap .c b:not(.new) { display: none; }
+    #gallery[data-flagships] { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .h-card:not(.h-flag) .h-ph { gap: 6px; }
+    .h-card:not(.h-flag) :is(.h-ph .t, .h-ph i:nth-of-type(3)) { display: none; }
+    .h-card:not(.h-flag) .h-ph i { height: 6px; }
+    .h-count { display: none; }
+    /* The others: the top of the part at a readable size. What it does is said by the part itself here, and by its page. */
+    .h-flag .h-stage, #lib-client .h-flag .h-stage { height: 250px; }
+    .h-flag .h-cap strong { font-size: 18px; }
+    .h-card:not(.h-flag) .h-stage { height: 112px; }
+    .h-cap { min-width: 0; padding: 10px 12px; align-content: start; }
+    .h-card:not(.h-flag) .h-cap { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 12px; }
+    .h-card:not(.h-flag) .h-cap strong { font-size: 15.5px; }
+    .h-card:not(.h-flag) .h-cap .c { margin-right: auto; }
+    .h-card:not(.h-flag) .h-foot { margin: 0; }
+    .h-card:not(.h-flag) .h-foot code { display: none; }
+    .h-card:not(.h-flag) .h-cap p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .h-cap p { align-self: start; font-size: 13px; }
+    .h-cap code { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .h-stage .soon { font-size: 10px; text-align: center; }
+  }
+  @media (max-width: 700px) {
+    /* The text filter folds into a button so the chips get the bar; open, it takes the bar instead. */
+    .h-filter-in { gap: 10px; }
+    .h-qbtn { display: inline-grid; }
+    .h-jump { width: 34px; padding: 0; justify-content: center; }
+    .h-jump span { display: none; }
+    .h-filter[data-q-open] .h-jump { display: none; }
+    .h-qbox .h-q { display: none; }
+    .h-filter[data-q-open] .h-qbox { flex: 1; min-width: 0; gap: 8px; }
+    .h-filter[data-q-open] .h-q { display: block; flex: 1; width: auto; min-width: 0; }
+    .h-filter[data-q-open] .h-chips { display: none; }
+    .h-install .l-code pre { padding: 42px 16px 12px; }
+    .h-install .l-pm .l-line { padding-left: 14px; }
+    .h-live-well { min-height: 240px; }
+    .h-live { margin-top: 22px; }
+    /* What is playing on one line, its controls and the way in on the next, at a thumb's size */
+    .h-live figcaption { flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    .h-live figcaption .l-label { flex: 1 0 100%; }
+    .h-live-controls button { height: 40px; padding: 0 14px; font-size: 14px; }
+    .h-live-controls [data-hero="toggle"] { min-width: 92px; }
+    .h-install { margin-top: 20px; }
+    .h-lib-head { grid-template-columns: auto minmax(0, 1fr); }
+    .h-lib-head { align-items: center; }
+    .h-lib-head .l-label { grid-column: 1 / -1; grid-row: 3; padding: 0; }
+    .h-plate { width: 44px; height: 44px; font-size: 15px; grid-row: 1; }
+    .h-lib-head p { grid-column: 1 / -1; grid-row: 2; }
+    .h-chips { min-width: 0; flex: 1; }
+  }
+</style>
+<script type="module" src="index.js"></script>
+</head>
+<body>
+<main id="main">
+  <section class="h-hero l-wrap">
+    <div class="h-text">
+      <p class="l-label" id="h-kicker">Parts catalogue</p>
+      <h1><span class="num" id="h-num">97</span> parts for agents that act.</h1>
+      <p class="h-lede">A plan to approve, steps to watch, a stop that works, a receipt to undo, and the customer’s side of it on a phone. Every part below is running: pick one, play with it, copy the code.</p>
+    </div>
+    <figure class="h-live" id="h-live" hidden>
+      <div class="h-live-well" id="h-live-well">
+        <div class="h-live-ph" aria-hidden="true"><span class="chip"></span><i class="t"></i><i></i><i class="s"></i><hr><i class="s"></i><i class="s"></i><i class="s"></i><span class="btns"><b></b><b></b></span></div>
+      </div>
+      <figcaption><span class="l-label"><span class="dot" aria-hidden="true"></span><span id="h-live-code"></span> · <span id="h-live-state">running</span></span><span class="h-live-controls" id="h-live-controls" role="group" aria-label="Playback of the live part" hidden><button type="button" data-hero="toggle">Pause</button><button type="button" data-hero="replay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 8a5.500 5.500 0 1 0 1.700-4"/><path d="M2.300 2.300v2.900h2.900"/></svg>Replay</button></span><a id="h-live-link" href="c.html">Open the part</a></figcaption>
+    </figure>
+    <div class="h-act">
+      <div class="h-install" id="h-install"></div>
+      <p class="h-more"><a href="start.html">Get started, step by step</a></p>
+    </div>
+  </section>
+
+  <div class="h-filter">
+    <div class="l-wrap h-filter-in">
+      <div class="h-chips" id="h-chips" role="group" aria-label="Filter by library"></div>
+      <label class="h-jump"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 2.500v11"/><path d="M7 4h6M7 8h6M7 12h6"/><circle cx="3.500" cy="8" r="1.700" fill="currentColor"/></svg><span aria-hidden="true">Jump to</span><select id="h-jump" aria-label="Jump to a library"></select></label>
+      <span class="h-count l-label" id="h-count" role="status" hidden></span>
+      <div class="h-qbox">
+        <button class="h-qbtn" id="h-qbtn" type="button" aria-label="Filter parts by name" aria-expanded="false" aria-controls="h-q"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg></button>
+        <input class="h-q" id="h-q" type="search" placeholder="Filter parts" aria-label="Filter parts by name">
+      </div>
+    </div>
+  </div>
+
+  <div class="l-wrap" id="gallery" aria-live="polite"></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<vg-example id="overview" title="Who cooks when" note="The planned days fill one after the other, each with a small bounce where the brand has one." width="480" card>
+  <div class="ex-panel" id="week" style="display: grid; grid-template-columns: minmax(0, 1fr) repeat(7, 28px); gap: var(--vg-s-6) var(--vg-s-4); align-items: center; justify-items: center">
+    <strong style="justify-self: start">This week</strong><small>Mon</small><small>Tue</small><small>Wed</small><small>Thu</small><small>Fri</small><small>Sat</small><small>Sun</small>
+    <span style="justify-self: start">Nora</span><vg-dot order="0" on label="Mon, Nora cooks"></vg-dot><vg-dot order="1" on label="Tue, Nora cooks"></vg-dot><vg-dot order="2"></vg-dot><vg-dot order="3"></vg-dot><vg-dot order="4"></vg-dot><vg-dot order="5" on label="Sat, Nora cooks"></vg-dot><vg-dot order="6"></vg-dot>
+    <span style="justify-self: start">Paul</span><vg-dot order="0"></vg-dot><vg-dot order="1"></vg-dot><vg-dot order="2"></vg-dot><vg-dot order="3" on label="Thu, Paul cooks"></vg-dot><vg-dot order="4"></vg-dot><vg-dot order="5"></vg-dot><vg-dot order="6" on label="Sun, Paul cooks"></vg-dot>
+    <span style="justify-self: start">Jo</span><vg-dot order="0"></vg-dot><vg-dot order="1"></vg-dot><vg-dot order="2" on label="Wed, Jo cooks"></vg-dot><vg-dot order="3"></vg-dot><vg-dot order="4"></vg-dot><vg-dot order="5"></vg-dot><vg-dot order="6"></vg-dot>
+    <span style="justify-self: start">Takeaway</span><vg-dot order="0"></vg-dot><vg-dot order="1"></vg-dot><vg-dot order="2"></vg-dot><vg-dot order="3"></vg-dot><vg-dot order="4" on label="Fri, Takeaway cooks"></vg-dot><vg-dot order="5"></vg-dot><vg-dot order="6"></vg-dot>
+  </div>
+  <div class="ex-bar" data-nocode><button type="button" id="again">Fill the week again</button></div>
+  <script type="module">
+    const fill = () => document.querySelectorAll('#week vg-dot[on]').forEach((d) => d.pop());
+    document.getElementById('again').addEventListener('click', fill);
+  </script>
+</vg-example>
+
+<vg-example id="listening" title="The ear" note="Grey while the microphone is closed, the alert colour while it is open; the words say it too.">
+  <div class="ex-row-center"><span><vg-dot kind="listening"></vg-dot> Microphone closed</span><span><vg-dot kind="listening" on></vg-dot> Listening</span></div>
+</vg-example>
+
+<vg-example id="thinking" title="Thinking" note="After the words that say what is going on. It blinks like a cursor in a brand that moves in steps.">
+  <p>Comparing three trains <vg-dot kind="thinking"></vg-dot></p>
+</vg-example>

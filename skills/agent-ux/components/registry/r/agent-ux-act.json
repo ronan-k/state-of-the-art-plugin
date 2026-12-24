@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-ux-act",
+  "type": "registry:lib",
+  "title": "Agent UX act",
+  "description": "The act library whole: act() and trace(), the gestures they are drawn with, and the wrappers of its parts.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://agent-ux.example/registry/r/agent-ux-core.json",
+    "https://agent-ux.example/registry/r/agent-ux-act-layer.json",
+    "https://agent-ux.example/registry/r/agent-ux-assistant-panel.json",
+    "https://agent-ux.example/registry/r/agent-ux-proposals.json",
+    "https://agent-ux.example/registry/r/agent-ux-recognised-chips.json",
+    "https://agent-ux.example/registry/r/agent-ux-spoken-line.json",
+    "https://agent-ux.example/registry/r/agent-ux-touched.json"
+  ],
+  "files": [
+    {
+      "path": "act/index.js",
+      "content": "// The act library: the assistant acts on the page in front of you.\nexport { act, runs, ActRun } from './engine.js';\nexport { VgActLayer, actLayer } from './act-layer.js';\nexport { trace } from './trace.js';\nexport { VgSpokenLine } from './spoken-line.js';\nexport { VgTouched } from './touched.js';\nexport { VgRecognisedChips } from './recognised-chips.js';\nexport { VgProposals } from './proposals.js';\nexport { VgAssistantPanel } from './assistant-panel.js';\n",
+      "type": "registry:file",
+      "target": "components/agent-ux/kit/act/index.js"
+    }
+  ]
+}

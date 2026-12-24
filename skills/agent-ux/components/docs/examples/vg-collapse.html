@@ -1,0 +1,80 @@
+<vg-example id="overview" title="Why the agent proposes it" note="Content of unknown height opens under the button that names it. Any button with aria-controls pointing at the collapse toggles it and gets aria-expanded. Closed content is inert, so Tab skips the link inside. Click twice quickly: it turns around mid-way." card>
+  <div class="ex-panel ex-medium ex-stack">
+    <button type="button" class="ex-btn vg-pressable" aria-controls="why-4821" aria-expanded="true">Why refund order #4821 to Camille Durand, 84,00 €</button>
+    <vg-collapse id="why-4821" open>
+      <ol class="ex-prose">
+        <li>The parcel was delivered 6 days ago, inside the 30-day window.</li>
+        <li>Camille sent two photos of a cracked base; the carrier logged damage at the depot.</li>
+        <li>84,00 € is under the 150,00 € limit for refunds without a return.</li>
+      </ol>
+      <a href="#policy">Read the refund policy, section 4.2</a>
+    </vg-collapse>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="cl-replay">Close and open again</button>
+    <p class="ex-ev" id="cl-ev">Toggle to see the event.</p>
+  </div>
+  <script type="module" data-nocode>
+    const el = document.getElementById('why-4821');
+    const ev = document.getElementById('cl-ev');
+    el.addEventListener('vg-toggle', (e) => { ev.textContent = `vg-toggle ${JSON.stringify(e.detail)}`; });
+    document.getElementById('cl-replay').addEventListener('click', () => {
+      el.toggle(false);
+      setTimeout(() => el.toggle(true), 450);
+    });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long content, opened later" note="Closed at first, with five reasons and a long heading. The height is never measured: the grid row goes from 0fr to 1fr, so any amount of content opens in the same 200 ms.">
+  <div class="ex-panel ex-medium ex-stack">
+    <button type="button" class="ex-btn vg-pressable" aria-controls="why-6102" aria-expanded="false">Why decline order #6102 for Idris Okonkwo-Fairweather, second request this month, 312,40 €</button>
+    <vg-collapse id="why-6102">
+      <ol class="ex-prose">
+        <li>The order was delivered 47 days ago, outside the 30-day window.</li>
+        <li>312,40 € is over the 150,00 € limit, so a person on the desk has to approve it.</li>
+        <li>The first request on 2 December was declined for the same reason and Idris was offered a repair.</li>
+        <li>No photos or carrier report are attached to ticket #9920.</li>
+        <li>The repair offer is still open until 30 January; the agent proposes to send it again rather than refund.</li>
+      </ol>
+      <a href="#ticket-9920">Open ticket #9920</a>
+    </vg-collapse>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="cl-replay">Open and close</button>
+  </div>
+  <script type="module" data-nocode>
+    const el = document.getElementById('why-6102');
+    document.getElementById('cl-replay').addEventListener('click', () => {
+      el.toggle(true);
+      setTimeout(() => el.toggle(false), 1200);
+    });
+  </script>
+</vg-example>
+
+<vg-example id="manual" title="The host decides" note="vg-toggle is cancelable. Here the details stay shut while the refund is running: the host prevents the event and says why, then lets it open once the refund is done.">
+  <div class="ex-panel ex-medium ex-stack">
+    <button type="button" class="ex-btn vg-pressable" aria-controls="det" aria-expanded="false">Show the refund details</button>
+    <p class="ex-prose" id="det-msg">Refund running: 84,00 € to the card ending 4410.</p>
+    <vg-collapse id="det">
+      <p class="ex-prose">Refund rf_20931 accepted by the payment gateway at 16:20 after one retry. It reaches Camille Durand’s card in 3 to 5 working days.</p>
+    </vg-collapse>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="det-done">Finish the refund</button>
+    <button type="button" id="det-reset">Reset</button>
+  </div>
+  <script type="module">
+    let running = true;
+    const el = document.getElementById('det');
+    const msg = document.getElementById('det-msg');
+    el.addEventListener('vg-toggle', (e) => {
+      if (running && e.detail.open) { e.preventDefault(); msg.textContent = 'Details open once the refund has gone through.'; }
+    });
+    window.finishRefund = () => { running = false; msg.textContent = 'Refunded 84,00 € to Camille Durand.'; };
+    window.resetRefund = () => { running = true; el.open = false; msg.textContent = 'Refund running: 84,00 € to the card ending 4410.'; };
+  </script>
+  <script type="module" data-nocode>
+    document.getElementById('det-done').addEventListener('click', () => window.finishRefund());
+    document.getElementById('det-reset').addEventListener('click', () => window.resetRefund());
+  </script>
+</vg-example>

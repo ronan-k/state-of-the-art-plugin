@@ -1,0 +1,131 @@
+{
+ "tag": "vg-swap",
+ "name": "Swap",
+ "d": "One small piece of UI that changes state in place",
+ "lib": "motion",
+ "code": "MO·07",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A label through three states",
+   "note": "Save, Saving…, Saved: all three share one grid cell, so the button is as wide as its widest label from the start and never changes size. The old label leaves in 120 ms, the new one arrives on the snappy spring. The line beside it changes with it, by fading only.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium ex-stack\">\n  <p class=\"ex-label\">Reply to Camille Durand</p>\n  <p style=\"margin: 0\">Your refund of 84,00 € is on its way to the card you paid with.</p>\n  <div class=\"ex-row-center\">\n    <button type=\"button\" class=\"ex-btn vg-pressable\" id=\"save\">\n      <vg-swap id=\"sw\" value=\"idle\" style=\"--vg-swap-justify: center\">\n        <span data-value=\"idle\">Save reply</span>\n        <span data-value=\"busy\">Saving…</span>\n        <span data-value=\"done\">Reply saved</span>\n      </vg-swap>\n    </button>\n    <vg-swap id=\"state\" value=\"idle\" effect=\"fade\">\n      <span data-value=\"idle\">Not saved</span>\n      <span data-value=\"busy\">Saving</span>\n      <span data-value=\"done\">Saved just now</span>\n    </vg-swap>\n  </div>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"sw-replay\">Replay</button>\n</div>\n<script type=\"module\">\n  import { announce } from '../core/element.js';\n  const sw = document.getElementById('sw');\n  const state = document.getElementById('state');\n  const show = (value) => { sw.value = value; state.value = value; };\n  let timers = [];\n  const save = () => {\n    timers.forEach(clearTimeout);\n    show('busy');\n    timers = [\n      setTimeout(() => { show('done'); announce('Reply saved'); }, 700),\n      setTimeout(() => show('idle'), 2600),\n    ];\n  };\n  document.getElementById('save').addEventListener('click', save);\n</script>\n<script type=\"module\" data-nocode>\n  document.getElementById('sw-replay').addEventListener('click', () => document.getElementById('save').click());\n</script>",
+   "code": "<div class=\"ex-panel ex-medium ex-stack\">\n  <p class=\"ex-label\">Reply to Camille Durand</p>\n  <p style=\"margin: 0\">Your refund of 84,00 € is on its way to the card you paid with.</p>\n  <div class=\"ex-row-center\">\n    <button type=\"button\" class=\"ex-btn vg-pressable\" id=\"save\">\n      <vg-swap id=\"sw\" value=\"idle\" style=\"--vg-swap-justify: center\">\n        <span data-value=\"idle\">Save reply</span>\n        <span data-value=\"busy\">Saving…</span>\n        <span data-value=\"done\">Reply saved</span>\n      </vg-swap>\n    </button>\n    <vg-swap id=\"state\" value=\"idle\" effect=\"fade\">\n      <span data-value=\"idle\">Not saved</span>\n      <span data-value=\"busy\">Saving</span>\n      <span data-value=\"done\">Saved just now</span>\n    </vg-swap>\n  </div>\n</div>\n\n<script type=\"module\">\n  import { announce } from '../core/element.js';\n  const sw = document.getElementById('sw');\n  const state = document.getElementById('state');\n  const show = (value) => { sw.value = value; state.value = value; };\n  let timers = [];\n  const save = () => {\n    timers.forEach(clearTimeout);\n    show('busy');\n    timers = [\n      setTimeout(() => { show('done'); announce('Reply saved'); }, 700),\n      setTimeout(() => show('idle'), 2600),\n    ];\n  };\n  document.getElementById('save').addEventListener('click', save);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "copy",
+   "title": "Icon to check, after a copy",
+   "note": "An icon swaps to a check for 1.6 s after the order number is copied. The swap says nothing to assistive tech, so the page announces “Copied” itself.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<p class=\"ex-row-center\">\n  <span>Order <strong>ORD-4821-FR</strong></span>\n  <button type=\"button\" class=\"ex-btn vg-pressable\" id=\"copy\" aria-label=\"Copy order number ORD-4821-FR\">\n    <vg-swap id=\"sw\" value=\"idle\" style=\"--vg-swap-justify: center\">\n      <span data-value=\"idle\" data-icon=\"copy\"></span>\n      <span data-value=\"done\" data-icon=\"check\"></span>\n    </vg-swap>\n  </button>\n</p>\n<script type=\"module\">\n  import { icon } from '../core/icons.js';\n  import { announce } from '../core/element.js';\n  for (const el of document.querySelectorAll('[data-icon]')) el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon, 16));\n  const sw = document.getElementById('sw');\n  let t;\n  document.getElementById('copy').addEventListener('click', () => {\n    navigator.clipboard?.writeText('ORD-4821-FR').catch(() => {});\n    sw.value = 'done';\n    announce('Copied order number ORD-4821-FR');\n    clearTimeout(t);\n    t = setTimeout(() => { sw.value = 'idle'; }, 1600);\n  });\n</script>",
+   "code": "<p class=\"ex-row-center\">\n  <span>Order <strong>ORD-4821-FR</strong></span>\n  <button type=\"button\" class=\"ex-btn vg-pressable\" id=\"copy\" aria-label=\"Copy order number ORD-4821-FR\">\n    <vg-swap id=\"sw\" value=\"idle\" style=\"--vg-swap-justify: center\">\n      <span data-value=\"idle\" data-icon=\"copy\"></span>\n      <span data-value=\"done\" data-icon=\"check\"></span>\n    </vg-swap>\n  </button>\n</p>\n<script type=\"module\">\n  import { icon } from '../core/icons.js';\n  import { announce } from '../core/element.js';\n  for (const el of document.querySelectorAll('[data-icon]')) el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon, 16));\n  const sw = document.getElementById('sw');\n  let t;\n  document.getElementById('copy').addEventListener('click', () => {\n    navigator.clipboard?.writeText('ORD-4821-FR').catch(() => {});\n    sw.value = 'done';\n    announce('Copied order number ORD-4821-FR');\n    clearTimeout(t);\n    t = setTimeout(() => { sw.value = 'idle'; }, 1600);\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "status",
+   "title": "A status word, fade only",
+   "note": "With effect set to fade there is no travel: the status of a refund changes in place, and the longest wording sets the width from the start.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium ex-stack\">\n  <p class=\"ex-label\">Ticket #9912</p>\n  <vg-swap id=\"sw\" value=\"running\" effect=\"fade\">\n    <span data-value=\"running\">Refund running</span>\n    <span data-value=\"done\">Refunded 84,00 €</span>\n    <span data-value=\"failed\">The bank declined the refund</span>\n  </vg-swap>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" data-v=\"running\">Running</button>\n  <button type=\"button\" data-v=\"done\">Done</button>\n  <button type=\"button\" data-v=\"failed\">Failed</button>\n</div>\n<script type=\"module\" data-nocode>\n  const sw = document.getElementById('sw');\n  for (const b of document.querySelectorAll('[data-v]')) b.addEventListener('click', () => { sw.value = b.dataset.v; });\n</script>",
+   "code": "<div class=\"ex-panel ex-medium ex-stack\">\n  <p class=\"ex-label\">Ticket #9912</p>\n  <vg-swap id=\"sw\" value=\"running\" effect=\"fade\">\n    <span data-value=\"running\">Refund running</span>\n    <span data-value=\"done\">Refunded 84,00 €</span>\n    <span data-value=\"failed\">The bank declined the refund</span>\n  </vg-swap>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "icon label transition morph copy button",
+ "registry": "agent-ux-swap",
+ "file": "motion/swap.js",
+ "module": "motion/index.js",
+ "props": [
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "default": "''",
+   "reflect": true,
+   "doc": "Which child shows: the one whose data-value equals this. Empty: the first child."
+  },
+  {
+   "name": "effect",
+   "attr": "effect",
+   "type": "String",
+   "default": "'slide'",
+   "reflect": true,
+   "doc": "\"slide\" (default): the new state rises in as the old one leaves upward. \"fade\": opacity only."
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "motion/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Swaps between states of a small piece of UI. All states share one grid cell, so the box is as large as the largest state and never changes size.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>value</code></td><td>String</td><td><code>''</code></td><td>Shows the child whose <code>data-value</code> equals it; empty shows the first child</td></tr><tr><td><code>effect</code></td><td>String</td><td><code>slide</code></td><td><code>slide</code> or <code>fade</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "slots",
+    "html": "<table><thead><tr><th scope=\"col\">Slot</th><th scope=\"col\"></th></tr></thead><tbody><tr><td>default</td><td>The states, each with <code>data-value</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>CSS: <code>--vg-swap-justify</code> (<code>start</code> by default; <code>center</code> inside a button). Events: none.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: none. It announces nothing: hidden states are <code>visibility: hidden</code>, and a host that needs the change spoken calls <code>announce()</code> itself (the visible label of a button changing is not announced by itself).</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "motion/_util.js",
+  "motion/swap.js"
+ ],
+ "install": {
+  "item": "agent-ux-swap",
+  "url": "https://agent-ux.example/registry/r/agent-ux-swap.json",
+  "wrapper": "registry/react/swap.tsx",
+  "target": "components/agent-ux/swap.tsx",
+  "component": "VgSwap",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-stream-text",
+ "next": "vg-brand-switcher"
+}

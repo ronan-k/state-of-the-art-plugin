@@ -1,0 +1,26 @@
+<vg-example id="overview" title="Who changed the agent's room to act" note="One step line per task type, then the same changes as a table with the evidence at the time. Labelling was pulled back after a third of its labels were undone, and given back once the rules were fixed." card>
+  <vg-autonomy-ledger id="al"></vg-autonomy-ledger>
+  <p class="ex-ev" id="al-ev" data-nocode data-nocard>Select a change marker to see the event.</p>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    Object.assign(document.getElementById('al'), {
+      entries: data.autonomy.entries,
+      taskTypes: data.autonomy.taskTypes,
+      from: data.now - 30 * 86_400_000,
+      to: data.now,
+    });
+  </script>
+  <script type="module" data-nocode>
+    const ev = document.getElementById('al-ev');
+    document.getElementById('al').addEventListener('vg-ledger-select', (e) => { ev.textContent = `vg-ledger-select { id: "${e.detail.id}", by: "${e.detail.entry?.by || ''}" }`; });
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No change recorded" note="Before anyone has changed a setting, the ledger says what it will record.">
+  <vg-autonomy-ledger id="al"></vg-autonomy-ledger>
+  <script type="module">
+    document.getElementById('al').entries = [];
+  </script>
+</vg-example>

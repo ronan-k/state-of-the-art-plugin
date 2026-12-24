@@ -1,0 +1,122 @@
+{
+ "tag": "vg-scope",
+ "name": "Scope and memory",
+ "d": "What the agent can reach, what it cannot, and what it remembers",
+ "lib": "agent",
+ "code": "AG·17",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Reach, limits and memory",
+   "note": "What the agent can reach, what it cannot, and what it remembers. Memory belongs to you: edit a note, or forget it after one confirmation.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-scope id=\"scope\"></vg-scope>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"scope-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"scope-ev\">Edit or forget a note to see the event.</p>\n</div>\n<script type=\"module\">\n  const scope = () => ({\n    can: [\n      { label: 'Orders and refunds', detail: 'Shopfront, the last 24 months', icon: 'database' },\n      { label: 'Email from refunds@maison-lune.example', detail: 'Each message needs your approval', icon: 'mail' },\n    ],\n    cannot: [\n      { label: 'Refunds above 100 €', detail: 'Those go to a person in Finance' },\n    ],\n    memory: [\n      { id: 'm1', text: 'Refund damaged items under 100 € without asking for the item back.', source: 'what you said on ticket #9870', at: Date.now() - 6 * 86400000 },\n      { id: 'm2', text: 'Camille Durand prefers email to phone calls.', source: 'ticket #9912', at: Date.now() - 42 * 60000 },\n    ],\n  });\n  const el = document.getElementById('scope');\n  const ev = document.getElementById('scope-ev');\n  const reset = () => { el.scope = scope(); ev.textContent = 'Edit or forget a note to see the event.'; };\n  reset();\n  el.addEventListener('vg-memory-edit', (e) => { ev.textContent = `vg-memory-edit ${JSON.stringify({ id: e.detail.id, text: e.detail.text })}`; });\n  el.addEventListener('vg-memory-forget', (e) => { ev.textContent = `vg-memory-forget { id: \"${e.detail.id}\" }`; });\n  document.getElementById('scope-reset').addEventListener('click', reset);\n</script>",
+   "code": "<vg-scope id=\"scope\"></vg-scope>\n<button type=\"button\" id=\"scope-reset\">Reset</button>\n<p id=\"scope-ev\">Edit or forget a note to see the event.</p>\n<script type=\"module\">\n  const scope = () => ({\n    can: [\n      { label: 'Orders and refunds', detail: 'Shopfront, the last 24 months', icon: 'database' },\n      { label: 'Email from refunds@maison-lune.example', detail: 'Each message needs your approval', icon: 'mail' },\n    ],\n    cannot: [\n      { label: 'Refunds above 100 €', detail: 'Those go to a person in Finance' },\n    ],\n    memory: [\n      { id: 'm1', text: 'Refund damaged items under 100 € without asking for the item back.', source: 'what you said on ticket #9870', at: Date.now() - 6 * 86400000 },\n      { id: 'm2', text: 'Camille Durand prefers email to phone calls.', source: 'ticket #9912', at: Date.now() - 42 * 60000 },\n    ],\n  });\n  const el = document.getElementById('scope');\n  const ev = document.getElementById('scope-ev');\n  const reset = () => { el.scope = scope(); ev.textContent = 'Edit or forget a note to see the event.'; };\n  reset();\n  el.addEventListener('vg-memory-edit', (e) => { ev.textContent = `vg-memory-edit ${JSON.stringify({ id: e.detail.id, text: e.detail.text })}`; });\n  el.addEventListener('vg-memory-forget', (e) => { ev.textContent = `vg-memory-forget { id: \"${e.detail.id}\" }`; });\n  document.getElementById('scope-reset').addEventListener('click', reset);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Many limits",
+   "note": "A wider scope with every limit spelled out, and three notes in memory.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-scope id=\"scope\"></vg-scope>\n<script type=\"module\">\n  document.getElementById('scope').scope = {\n    can: [\n      { label: 'Orders and refunds', detail: 'Shopfront, the last 24 months', icon: 'database' },\n      { label: 'Tickets in the Refunds queue', detail: 'Read, label and close', icon: 'file' },\n      { label: 'Refund policy, version 7', detail: 'Read only', icon: 'shield' },\n      { label: 'Email from refunds@maison-lune.example', detail: 'Each message needs your approval', icon: 'mail' },\n    ],\n    cannot: [\n      { label: 'Card numbers', detail: 'It sees the last four digits only' },\n      { label: 'Other teams’ queues', detail: 'Billing, Wholesale and Returns stay closed' },\n      { label: 'Customer passwords and logins' },\n      { label: 'Refunds above 100 €', detail: 'Those go to a person in Finance' },\n    ],\n    memory: [\n      { id: 'm1', text: 'Refund damaged items under 100 € without asking for the item back.', source: 'what you said on ticket #9870', at: Date.now() - 6 * 86400000 },\n      { id: 'm2', text: 'Camille Durand prefers email to phone calls.', source: 'ticket #9912', at: Date.now() - 42 * 60000 },\n      { id: 'm3', text: 'Sign customer emails “The Maison Lune team”, never with a first name.', source: 'your correction', at: Date.now() - 20 * 86400000 },\n    ],\n  };\n</script>",
+   "code": "<vg-scope id=\"scope\"></vg-scope>\n<script type=\"module\">\n  document.getElementById('scope').scope = {\n    can: [\n      { label: 'Orders and refunds', detail: 'Shopfront, the last 24 months', icon: 'database' },\n      { label: 'Tickets in the Refunds queue', detail: 'Read, label and close', icon: 'file' },\n      { label: 'Refund policy, version 7', detail: 'Read only', icon: 'shield' },\n      { label: 'Email from refunds@maison-lune.example', detail: 'Each message needs your approval', icon: 'mail' },\n    ],\n    cannot: [\n      { label: 'Card numbers', detail: 'It sees the last four digits only' },\n      { label: 'Other teams’ queues', detail: 'Billing, Wholesale and Returns stay closed' },\n      { label: 'Customer passwords and logins' },\n      { label: 'Refunds above 100 €', detail: 'Those go to a person in Finance' },\n    ],\n    memory: [\n      { id: 'm1', text: 'Refund damaged items under 100 € without asking for the item back.', source: 'what you said on ticket #9870', at: Date.now() - 6 * 86400000 },\n      { id: 'm2', text: 'Camille Durand prefers email to phone calls.', source: 'ticket #9912', at: Date.now() - 42 * 60000 },\n      { id: 'm3', text: 'Sign customer emails “The Maison Lune team”, never with a first name.', source: 'your correction', at: Date.now() - 20 * 86400000 },\n    ],\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing remembered",
+   "note": "A scope with no memory says so: the agent starts every conversation fresh.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-scope id=\"scope\"></vg-scope>\n<script type=\"module\">\n  document.getElementById('scope').scope = {\n    can: [{ label: 'Tickets in the Returns queue', detail: 'Read only', icon: 'file' }],\n    cannot: [{ label: 'Refunds', detail: 'The returns agent cannot move money' }],\n    memory: [],\n  };\n</script>",
+   "code": "<vg-scope id=\"scope\"></vg-scope>\n<script type=\"module\">\n  document.getElementById('scope').scope = {\n    can: [{ label: 'Tickets in the Returns queue', detail: 'Read only', icon: 'file' }],\n    cannot: [{ label: 'Refunds', detail: 'The returns agent cannot move money' }],\n    memory: [],\n  };\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "permissions access memory forget privacy data tools security",
+ "registry": "agent-ux-scope",
+ "file": "agent/scope.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "scope",
+   "attr": "scope",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ can: [{ label, detail, icon }], cannot: [{ label, detail, icon }], memory: [{ id, text, source, at }] }"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-memory-edit",
+   "cancelable": true
+  },
+  {
+   "name": "vg-memory-forget",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-live.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>scope</code></td><td>Object</td><td><code>{ can: [{ label, detail, icon }], cannot: [{ label, detail }], memory: [{ id, text, source, at }] }</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">Cancelable</th></tr></thead><tbody><tr><td><code>vg-memory-edit</code></td><td><code>{ id, text, previous }</code></td><td>yes</td></tr><tr><td><code>vg-memory-forget</code></td><td><code>{ id, item }</code></td><td>yes</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: Edit opens a labelled text area (Escape cancels, focus returns to Edit). Forget asks once in place, with focus on Keep; Escape keeps.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_live-util.js",
+  "agent/_tiers.js",
+  "agent/scope.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-scope",
+  "url": "https://agent-ux.example/registry/r/agent-ux-scope.json",
+  "wrapper": "registry/react/scope.tsx",
+  "target": "components/agent-ux/scope.tsx",
+  "component": "VgScope",
+  "handlers": [
+   "onMemoryEdit",
+   "onMemoryForget"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-run-track",
+ "next": "vg-source"
+}

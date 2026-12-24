@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund order #4821</title>
+<!--
+  A card rendered INSIDE someone else's assistant, in the style of an MCP App.
+
+  How it would be declared (WRITTEN FROM MEMORY of the MCP Apps extension; UNVERIFIED, check the
+  current spec before relying on any name below):
+
+    1. The MCP server exposes this page as a UI resource:
+         { uri: "ui://refund-desk/confirm-refund", mimeType: "text/html;profile=mcp-app", text: "<this file>" }
+    2. The tool that needs the card points at it in its metadata:
+         { name: "prepare_refund", inputSchema: {…}, _meta: { ui: { resourceUri: "ui://refund-desk/confirm-refund" } } }
+    3. The host renders the resource in a sandboxed iframe and talks to it with JSON-RPC 2.0 over
+       postMessage: the card sends "ui/initialize", the host answers with its context (theme, size),
+       then pushes the tool arguments ("ui/notifications/tool-input"). The card asks the host to run
+       a tool with "tools/call" and reports its height with "ui/notifications/size-changed".
+
+  What is certain, because it is this kit's own rule and not the protocol's: the card does one job,
+  has two actions at most, does not scroll inside itself, and shows its own state.
+
+  Packaging: a real ui:// resource must be self-contained (the sandbox cannot reach your origin
+  unless the resource's CSP metadata allows it), so inline tokens.css and the three modules below
+  into this file when you ship it. They are linked here so the example stays readable.
+
+  The refund itself is NOT done by this page. Pressing the button only asks the host to call the
+  server's tool; the server decides whether the request is allowed.
+-->
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+  html, body { margin: 0; background: transparent; }
+  body { padding: var(--vg-s-2); font: var(--vg-text-md) / var(--vg-leading) var(--vg-font-sans); color: var(--vg-fg); }
+  p.note { margin: 0; color: var(--vg-fg-2); font-size: var(--vg-text-sm); }
+</style>
+<script type="module">
+  import './host-card.js';
+  import { formatAmount as money } from './_util.js';
+
+  const card = document.getElementById('card');
+  const order = { id: 4821, customer: 'Camille Durand', amount: 84, currency: 'EUR', reason: 'Damaged on arrival' };
+
+  function paint() {
+    card.heading = `Refund order #${order.id}`;
+    card.facts = [
+      { label: 'Customer', value: order.customer },
+      { label: 'Amount', value: money(order.amount, order.currency) },
+      { label: 'Reason', value: order.reason },
+    ];
+    card.consequence = `${money(order.amount, order.currency)} leaves the company account. Only Finance can reverse it.`;
+    card.actions = [
+      { id: 'refund', label: `Refund ${money(order.amount, order.currency)}`, primary: true },
+      { id: 'dismiss', label: 'Not now' },
+    ];
+  }
+  paint();
+
+  /* ---- host bridge: JSON-RPC 2.0 over postMessage (method names from memory, unverified) ---- */
+  const embedded = window.parent !== window;
+  let hostReady = false;
+  let nextId = 1;
+  const waiting = new Map();
+
+  function request(method, params) {
+    const id = nextId++;
+    // '*' because a sandboxed frame cannot know its host's origin; nothing secret is posted.
+    window.parent.postMessage({ jsonrpc: '2.0', id, method, params }, '*');
+    return new Promise((resolve, reject) => {
+      waiting.set(id, { resolve, reject });
+      setTimeout(() => { if (waiting.delete(id)) reject(new Error('The host did not answer')); }, 8000);
+    });
+  }
+  const notify = (method, params) => { if (embedded) window.parent.postMessage({ jsonrpc: '2.0', method, params }, '*'); };
+
+  window.addEventListener('message', (e) => {
+    const m = e.data;
+    if (e.source !== window.parent || !m || m.jsonrpc !== '2.0') return;
+    if (m.id != null && waiting.has(m.id)) {
+      const { resolve, reject } = waiting.get(m.id);
+      waiting.delete(m.id);
+      return m.error ? reject(new Error(String(m.error.message || 'Host error'))) : resolve(m.result);
+    }
+    if (m.method === 'ui/notifications/tool-input' && m.params?.arguments) {
+      // Arguments are data, not markup: take only the fields this card knows, as text and numbers.
+      const a = m.params.arguments;
+      if (Number.isFinite(a.orderId)) order.id = a.orderId;
+      if (typeof a.customer === 'string') order.customer = a.customer.slice(0, 80);
+      if (Number.isFinite(a.amount) && a.amount > 0) order.amount = a.amount;
+      if (typeof a.reason === 'string') order.reason = a.reason.slice(0, 120);
+      paint();
+    }
+  });
+
+  if (embedded) {
+    request('ui/initialize', { appInfo: { name: 'refund-desk', version: '1.0.0' } })
+      .then(() => { hostReady = true; notify('ui/notifications/initialized', {}); })
+      .catch(() => { hostReady = false; }); // no MCP host around: the card runs as a standalone demo
+  }
+
+  // Tell the host how tall the card is, so the host never needs a scrollbar for it.
+  new ResizeObserver(() => notify('ui/notifications/size-changed', { height: Math.ceil(document.documentElement.getBoundingClientRect().height) })).observe(document.body);
+
+  /* ---- the one job ---- */
+  async function refund() {
+    card.state = 'working';
+    card.statusText = `Asking the refund desk to refund ${money(order.amount, order.currency)}`;
+    try {
+      if (hostReady) {
+        const result = await request('tools/call', { name: 'refund_order', arguments: { orderId: order.id, amount: order.amount, reason: order.reason } });
+        if (result?.isError) throw new Error('The refund desk refused the request');
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 1400)); // demo mode
+        if (new URLSearchParams(location.search).has('fail')) throw new Error('The payment provider did not answer');
+      }
+      card.state = 'done';
+      card.statusText = `Refund of ${money(order.amount, order.currency)} sent to ${order.customer}’s card. Finance can reverse it.`;
+    } catch (err) {
+      card.state = 'failed';
+      card.statusText = `${err.message}. Nothing was refunded; you can try again.`;
+    }
+  }
+
+  card.addEventListener('vg-card-action', (e) => {
+    if (e.detail.id === 'refund') return refund();
+    card.state = 'idle';
+    card.statusText = 'Nothing was refunded. Ask again when you are ready.';
+    card.actions = [{ id: 'refund', label: `Refund ${money(order.amount, order.currency)}`, primary: true }];
+  });
+</script>
+</head>
+<body>
+  <vg-host-card id="card" app="Refund desk" heading="Refund order #4821" tier="costly" enforced-by="Refund desk" status-text="Nothing has been refunded yet">
+    <p class="note">The money goes back to the card used for the order.</p>
+  </vg-host-card>
+</body>
+</html>

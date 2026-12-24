@@ -1,0 +1,190 @@
+{
+ "tag": "vg-app-bar",
+ "name": "App bar",
+ "d": "The top of a client screen: back, the brand’s mark and name, one action",
+ "lib": "client",
+ "code": "CL·02",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "variants",
+   "title": "Back, title, action",
+   "note": "The top of a client screen: an optional back button, a page title, and one action on the right. Each button emits its own event; the host navigates.",
+   "stage": "pad",
+   "width": 390,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <div class=\"ex-panel\" style=\"padding: 0\"><vg-app-bar id=\"ab-1\" heading=\"Order #4821\" back></vg-app-bar><p style=\"margin: 0; padding: var(--vg-s-5) var(--vg-s-6) var(--vg-s-6)\">Desk lamp, brass. Delivered on 9 December.</p></div>\n  <div class=\"ex-panel\" style=\"padding: 0\"><vg-app-bar id=\"ab-2\" heading=\"Your refunds\" action=\"Help\"></vg-app-bar><p style=\"margin: 0; padding: var(--vg-s-5) var(--vg-s-6) var(--vg-s-6)\">84,00 € on its way to your Visa ending 4410.</p></div>\n  <div class=\"ex-panel\" style=\"padding: 0\"><vg-app-bar id=\"ab-3\" heading=\"Replacement\" back action=\"Cancel\"></vg-app-bar><p style=\"margin: 0; padding: var(--vg-s-5) var(--vg-s-6) var(--vg-s-6)\">A new lamp leaves the warehouse tomorrow.</p></div>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"ab-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"ab-ev\">Press back or an action.</p>\n</div>\n<script type=\"module\">\n  document.getElementById('ab-1').addEventListener('vg-back', () => { /* navigate back in your router */ });\n  document.getElementById('ab-2').addEventListener('vg-action', () => { /* open help */ });\n</script>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('ab-ev');\n  for (const id of ['ab-1', 'ab-2', 'ab-3']) {\n    const bar = document.getElementById(id);\n    bar.addEventListener('vg-back', () => { ev.textContent = `vg-back from “${bar.heading}”`; });\n    bar.addEventListener('vg-action', (e) => { ev.textContent = `vg-action ${JSON.stringify(e.detail)}`; });\n  }\n  document.getElementById('ab-reset').addEventListener('click', () => { ev.textContent = 'Press back or an action.'; });\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <div class=\"ex-panel\" style=\"padding: 0\"><vg-app-bar id=\"ab-1\" heading=\"Order #4821\" back></vg-app-bar><p style=\"margin: 0; padding: var(--vg-s-5) var(--vg-s-6) var(--vg-s-6)\">Desk lamp, brass. Delivered on 9 December.</p></div>\n  <div class=\"ex-panel\" style=\"padding: 0\"><vg-app-bar id=\"ab-2\" heading=\"Your refunds\" action=\"Help\"></vg-app-bar><p style=\"margin: 0; padding: var(--vg-s-5) var(--vg-s-6) var(--vg-s-6)\">84,00 € on its way to your Visa ending 4410.</p></div>\n  <div class=\"ex-panel\" style=\"padding: 0\"><vg-app-bar id=\"ab-3\" heading=\"Replacement\" back action=\"Cancel\"></vg-app-bar><p style=\"margin: 0; padding: var(--vg-s-5) var(--vg-s-6) var(--vg-s-6)\">A new lamp leaves the warehouse tomorrow.</p></div>\n</div>\n\n<script type=\"module\">\n  document.getElementById('ab-1').addEventListener('vg-back', () => { /* navigate back in your router */ });\n  document.getElementById('ab-2').addEventListener('vg-action', () => { /* open help */ });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "phone",
+   "title": "Above a sheet",
+   "note": "On a phone the bar sits under the status bar and the screen's content follows; here the assistant sheet rises from the bottom.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-app-bar heading=\"Order #4821\" back action=\"Help\"></vg-app-bar>\n<vg-assistant-sheet id=\"ab-sheet\" heading=\"Your assistant\"></vg-assistant-sheet>\n<script type=\"module\">\n  const sheet = document.getElementById('ab-sheet');\n  sheet.messages = [{ role: 'agent', text: 'Your new lamp is with the carrier. It should arrive on Tuesday.' }];\n  sheet.suggestions = ['Change the address', 'Talk to a person'];\n</script>",
+   "code": "<vg-app-bar heading=\"Order #4821\" back action=\"Help\"></vg-app-bar>\n<vg-assistant-sheet id=\"ab-sheet\" heading=\"Your assistant\"></vg-assistant-sheet>\n<script type=\"module\">\n  const sheet = document.getElementById('ab-sheet');\n  sheet.messages = [{ role: 'agent', text: 'Your new lamp is with the carrier. It should arrive on Tuesday.' }];\n  sheet.suggestions = ['Change the address', 'Talk to a person'];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long title",
+   "note": "A long title truncates on one line with an ellipsis; the back button and the action keep their size.",
+   "stage": "pad",
+   "width": 390,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-app-bar heading=\"Replacement for the brass desk lamp in order #4821\" back action=\"Help\"></vg-app-bar>",
+   "code": "<vg-app-bar heading=\"Replacement for the brass desk lamp in order #4821\" back action=\"Help\"></vg-app-bar>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "variants",
+  "width": 300,
+  "height": 0,
+  "stage": "pad",
+  "zoom": 1.6
+ },
+ "k": "header navigation back title toolbar navbar mobile phone app brand",
+ "registry": "agent-ux-app-bar",
+ "file": "client/app-bar.js",
+ "module": "client/index.js",
+ "props": [
+  {
+   "name": "brand",
+   "attr": "brand",
+   "type": "String",
+   "reflect": false,
+   "doc": "Brand id: its mark and name are shown (from themes/brand.js, trusted markup of this kit). Without it, the brand of the nearest [data-vg-brand] (the phone it sits in), else base.",
+   "values": [
+    "base",
+    "bonk",
+    "orvelle",
+    "segfault",
+    "fern",
+    "overprint",
+    "wobble",
+    "atlas",
+    "lapcount"
+   ]
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "Page title instead of the brand name"
+  },
+  {
+   "name": "back",
+   "attr": "back",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Show a back button"
+  },
+  {
+   "name": "action",
+   "attr": "action",
+   "type": "String",
+   "reflect": false,
+   "doc": "Label of the action on the right (\"Help\"), empty for none"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-back",
+   "cancelable": false
+  },
+  {
+   "name": "vg-action",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "client/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\"></th><th scope=\"col\">Events</th></tr></thead><tbody><tr><td><code>brand</code></td><td>String</td><td>Mark and name from <code>themes/brand.js</code>; without it, the brand of the nearest <code>[data-vg-brand]</code> (the phone it sits in), else base</td><td><code>vg-back</code>, <code>vg-action { label }</code></td></tr><tr><td><code>heading</code></td><td>String</td><td>Page title instead of the brand name</td><td></td></tr><tr><td><code>back</code></td><td>Boolean</td><td>Show a back button</td><td></td></tr><tr><td><code>action</code></td><td>String</td><td>Label of the right-hand button</td><td></td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "client/_icons.js",
+  "client/app-bar.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "themes/brand.js"
+ ],
+ "install": {
+  "item": "agent-ux-app-bar",
+  "url": "https://agent-ux.example/registry/r/agent-ux-app-bar.json",
+  "wrapper": "registry/react/app-bar.tsx",
+  "target": "components/agent-ux/app-bar.tsx",
+  "component": "VgAppBar",
+  "handlers": [
+   "onBack",
+   "onAction"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Client phone screens",
+   "file": "client/screens.js"
+  },
+  {
+   "label": "What it did",
+   "block": "account-feed"
+  },
+  {
+   "label": "Agent fill",
+   "block": "agent-fill"
+  },
+  {
+   "label": "Assistant",
+   "block": "assistant"
+  },
+  {
+   "label": "Waiting",
+   "block": "credit-wait"
+  },
+  {
+   "label": "Delivery tracker",
+   "block": "delivery-tracker"
+  },
+  {
+   "label": "Human handoff",
+   "block": "handoff"
+  },
+  {
+   "label": "Not sure",
+   "block": "not-sure"
+  },
+  {
+   "label": "Permission",
+   "block": "permission"
+  },
+  {
+   "label": "Receipt",
+   "block": "receipt"
+  },
+  {
+   "label": "Repair tracker",
+   "block": "repair-tracker"
+  }
+ ],
+ "prev": "vg-agent-fill",
+ "next": "vg-assistant-sheet"
+}

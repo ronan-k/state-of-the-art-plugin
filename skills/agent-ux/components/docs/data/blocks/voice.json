@@ -1,0 +1,26 @@
+{
+ "id": "voice",
+ "tag": "voice",
+ "name": "Voice mode",
+ "d": "Spoken, not typed. Key words light up as they are understood, and each one turns into an action the customer can see; the refund waits for a yes.",
+ "examples": [
+  {
+   "id": "screen",
+   "title": "Voice mode",
+   "note": "Spoken, not typed. Key words light up as they are understood, and each one turns into an action the customer can see; the refund waits for a yes.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [
+    "../client/index.js"
+   ],
+   "body": "<vg-voice-mode id=\"voice\" heading=\"Bonk assistant\" pace=\"150\"\n  transcript=\"My Chili Puffs showed up squashed again. Can you refund the two bags and pack snacks on top next time?\"></vg-voice-mode>\n<script type=\"module\">\n  const voice = document.getElementById('voice');\n  voice.keywords = ['Chili Puffs', 'squashed', 'refund the two bags', 'snacks on top'];\n  voice.actions = [\n    { label: 'Found order #5307: 2 bags of Chili Puffs', at: 6, icon: 'search', note: 'Delivered at 01:58' },\n    { label: 'Refund €8 to your card', at: 13, needsYes: true },\n    { label: 'Note for riders: snacks on top', at: 19, icon: 'edit', note: 'Saved to your account, undo any time' },\n  ];\n  setTimeout(() => voice.play(), 60);\n</script>",
+   "code": "<vg-voice-mode id=\"voice\" heading=\"Bonk assistant\" pace=\"150\"\n  transcript=\"My Chili Puffs showed up squashed again. Can you refund the two bags and pack snacks on top next time?\"></vg-voice-mode>\n<script type=\"module\">\n  const voice = document.getElementById('voice');\n  voice.keywords = ['Chili Puffs', 'squashed', 'refund the two bags', 'snacks on top'];\n  voice.actions = [\n    { label: 'Found order #5307: 2 bags of Chili Puffs', at: 6, icon: 'search', note: 'Delivered at 01:58' },\n    { label: 'Refund €8 to your card', at: 13, needsYes: true },\n    { label: 'Note for riders: snacks on top', at: 19, icon: 'edit', note: 'Saved to your account, undo any time' },\n  ];\n  setTimeout(() => voice.play(), 60);\n</script>",
+   "react": ""
+  }
+ ],
+ "parts": [
+  "vg-voice-mode"
+ ]
+}

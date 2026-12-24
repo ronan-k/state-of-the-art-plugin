@@ -1,0 +1,195 @@
+{
+ "tag": "vg-drawer",
+ "name": "Drawer",
+ "d": "A panel from any edge, that can be thrown back with a finger",
+ "lib": "layers",
+ "code": "LA·04",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A basket, from the side",
+   "note": "It slides in over a veil, keeps Tab inside, and gives focus back. Drag its header towards the edge to throw it away.",
+   "stage": "pad",
+   "width": 0,
+   "height": 520,
+   "card": true,
+   "imports": [
+    "../controls/button.js",
+    "../inputs/text-field.js"
+   ],
+   "body": "<vg-button id=\"dr-open\">Open the basket</vg-button>\n<vg-drawer id=\"dr\" heading=\"Tonight’s basket\" open>\n  <vg-notice tone=\"success\" heading=\"Arrives before 01:40\" message=\"Two streets away from you.\"></vg-notice>\n  <p><strong>Salted caramel popcorn</strong><br>2 bags, 7,80 €</p>\n  <p><strong>Cherry cola</strong><br>4 cans, 6,40 €</p>\n  <vg-text-field label=\"Note for the rider\" value=\"Ring twice, the bell is shy\"></vg-text-field>\n  <vg-button slot=\"footer\" id=\"dr-pay\" variant=\"primary\">Order, 14,20 €</vg-button>\n  <vg-button slot=\"footer\" id=\"dr-later\">Keep it for later</vg-button>\n</vg-drawer>\n<p class=\"ex-ev\" id=\"dr-ev\" data-nocode>Close it with Escape, the veil, the cross or a drag.</p>\n<script type=\"module\">\n  const drawer = document.getElementById('dr');\n  document.getElementById('dr-open').addEventListener('click', () => drawer.show());\n  for (const id of ['dr-pay', 'dr-later']) document.getElementById(id).addEventListener('click', () => drawer.close());\n</script>\n<script type=\"module\" data-nocode>\n  document.getElementById('dr').addEventListener('vg-close', (e) => { document.getElementById('dr-ev').textContent = `vg-close ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-button id=\"dr-open\">Open the basket</vg-button>\n<vg-drawer id=\"dr\" heading=\"Tonight’s basket\" open>\n  <vg-notice tone=\"success\" heading=\"Arrives before 01:40\" message=\"Two streets away from you.\"></vg-notice>\n  <p><strong>Salted caramel popcorn</strong><br>2 bags, 7,80 €</p>\n  <p><strong>Cherry cola</strong><br>4 cans, 6,40 €</p>\n  <vg-text-field label=\"Note for the rider\" value=\"Ring twice, the bell is shy\"></vg-text-field>\n  <vg-button slot=\"footer\" id=\"dr-pay\" variant=\"primary\">Order, 14,20 €</vg-button>\n  <vg-button slot=\"footer\" id=\"dr-later\">Keep it for later</vg-button>\n</vg-drawer>\n\n<script type=\"module\">\n  const drawer = document.getElementById('dr');\n  document.getElementById('dr-open').addEventListener('click', () => drawer.show());\n  for (const id of ['dr-pay', 'dr-later']) document.getElementById(id).addEventListener('click', () => drawer.close());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "edges",
+   "title": "From any edge",
+   "note": "The same panel from the start, the end, the top or the bottom. On a phone the bottom one is within reach of the thumb.",
+   "stage": "pad",
+   "width": 0,
+   "height": 520,
+   "card": false,
+   "imports": [
+    "../controls/button.js",
+    "../inputs/text-field.js"
+   ],
+   "body": "<div class=\"ex-row\" id=\"ed\">\n  <vg-button data-side=\"start\">Start</vg-button>\n  <vg-button data-side=\"end\">End</vg-button>\n  <vg-button data-side=\"top\">Top</vg-button>\n  <vg-button data-side=\"bottom\">Bottom</vg-button>\n</div>\n<vg-drawer id=\"ed-dr\" heading=\"What you need\">\n  <p>300 g carnaroli rice</p>\n  <p>1 litre of stock, kept hot</p>\n  <p>A handful of parmesan, grated at the last minute</p>\n</vg-drawer>\n<script type=\"module\">\n  const drawer = document.getElementById('ed-dr');\n  document.getElementById('ed').addEventListener('click', (e) => {\n    if (!e.target.dataset.side) return;\n    drawer.side = e.target.dataset.side;\n    drawer.show();\n  });\n</script>\n<script type=\"module\" data-nocode>\n  if (document.documentElement.classList.contains('fr-fit-card')) { const d = document.getElementById('ed-dr'); d.side = 'bottom'; d.show(); }\n</script>",
+   "code": "<div class=\"ex-row\" id=\"ed\">\n  <vg-button data-side=\"start\">Start</vg-button>\n  <vg-button data-side=\"end\">End</vg-button>\n  <vg-button data-side=\"top\">Top</vg-button>\n  <vg-button data-side=\"bottom\">Bottom</vg-button>\n</div>\n<vg-drawer id=\"ed-dr\" heading=\"What you need\">\n  <p>300 g carnaroli rice</p>\n  <p>1 litre of stock, kept hot</p>\n  <p>A handful of parmesan, grated at the last minute</p>\n</vg-drawer>\n<script type=\"module\">\n  const drawer = document.getElementById('ed-dr');\n  document.getElementById('ed').addEventListener('click', (e) => {\n    if (!e.target.dataset.side) return;\n    drawer.side = e.target.dataset.side;\n    drawer.show();\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "menu",
+   "title": "The sections of a phone",
+   "note": "A side rail put in a drawer: the menu of a site on a phone. Choosing a section closes it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 520,
+   "card": false,
+   "imports": [
+    "../controls/button.js",
+    "../inputs/text-field.js"
+   ],
+   "body": "<vg-button id=\"mn-open\">Menu</vg-button>\n<vg-drawer id=\"mn\" side=\"start\" size=\"300px\" heading=\"Lapcount\">\n  <vg-side-rail id=\"mn-rail\" fixed current=\"results\"></vg-side-rail>\n</vg-drawer>\n<script type=\"module\">\n  const drawer = document.getElementById('mn');\n  const rail = document.getElementById('mn-rail');\n  rail.items = [\n    { id: 'today', label: 'Today', icon: 'home' },\n    { id: 'results', label: 'Results', icon: 'clock', count: 3 },\n    { id: 'runners', label: 'Runners', icon: 'user' },\n    { id: 'prefs', label: 'Preferences', icon: 'sliders', group: 'me' },\n  ];\n  document.getElementById('mn-open').addEventListener('click', () => drawer.show());\n  rail.addEventListener('vg-navigate', () => drawer.close());\n</script>\n<script type=\"module\" data-nocode>\n  if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('mn').show();\n</script>",
+   "code": "<vg-button id=\"mn-open\">Menu</vg-button>\n<vg-drawer id=\"mn\" side=\"start\" size=\"300px\" heading=\"Lapcount\">\n  <vg-side-rail id=\"mn-rail\" fixed current=\"results\"></vg-side-rail>\n</vg-drawer>\n<script type=\"module\">\n  const drawer = document.getElementById('mn');\n  const rail = document.getElementById('mn-rail');\n  rail.items = [\n    { id: 'today', label: 'Today', icon: 'home' },\n    { id: 'results', label: 'Results', icon: 'clock', count: 3 },\n    { id: 'runners', label: 'Runners', icon: 'user' },\n    { id: 'prefs', label: 'Preferences', icon: 'sliders', group: 'me' },\n  ];\n  document.getElementById('mn-open').addEventListener('click', () => drawer.show());\n  rail.addEventListener('vg-navigate', () => drawer.close());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "unsaved",
+   "title": "Unsaved work",
+   "note": "With sticky, a click on the veil does nothing; the host can also refuse to close, here while the note is not saved.",
+   "stage": "pad",
+   "width": 0,
+   "height": 520,
+   "card": false,
+   "imports": [
+    "../controls/button.js",
+    "../inputs/text-field.js"
+   ],
+   "body": "<vg-button id=\"un-open\">Write a note</vg-button>\n<vg-drawer id=\"un\" heading=\"Note for the workshop\" sticky>\n  <vg-text-field id=\"un-t\" type=\"textarea\" label=\"What should the saddler know\" value=\"The strap rubs at the third hole.\" autofocus></vg-text-field>\n  <vg-notice id=\"un-n\" tone=\"warning\" heading=\"This note is not saved\" message=\"Save it, or empty the field to leave.\" hidden></vg-notice>\n  <vg-button slot=\"footer\" id=\"un-save\" variant=\"primary\">Save the note</vg-button>\n</vg-drawer>\n<script type=\"module\">\n  const drawer = document.getElementById('un');\n  const text = document.getElementById('un-t');\n  const warn = document.getElementById('un-n');\n  document.getElementById('un-open').addEventListener('click', () => { warn.hidden = true; drawer.show(); });\n  drawer.addEventListener('vg-close', (e) => {\n    if (text.value.trim()) { e.preventDefault(); warn.hidden = false; }\n  });\n  document.getElementById('un-save').addEventListener('click', () => drawer.close());\n</script>\n<script type=\"module\" data-nocode>\n  if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('un').show();\n</script>",
+   "code": "<vg-button id=\"un-open\">Write a note</vg-button>\n<vg-drawer id=\"un\" heading=\"Note for the workshop\" sticky>\n  <vg-text-field id=\"un-t\" type=\"textarea\" label=\"What should the saddler know\" value=\"The strap rubs at the third hole.\" autofocus></vg-text-field>\n  <vg-notice id=\"un-n\" tone=\"warning\" heading=\"This note is not saved\" message=\"Save it, or empty the field to leave.\" hidden></vg-notice>\n  <vg-button slot=\"footer\" id=\"un-save\" variant=\"primary\">Save the note</vg-button>\n</vg-drawer>\n<script type=\"module\">\n  const drawer = document.getElementById('un');\n  const text = document.getElementById('un-t');\n  const warn = document.getElementById('un-n');\n  document.getElementById('un-open').addEventListener('click', () => { warn.hidden = true; drawer.show(); });\n  drawer.addEventListener('vg-close', (e) => {\n    if (text.value.trim()) { e.preventDefault(); warn.hidden = false; }\n  });\n  document.getElementById('un-save').addEventListener('click', () => drawer.close());\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 520,
+  "stage": "pad"
+ },
+ "k": "drawer sheet side panel slide over modal bottom sheet drag",
+ "registry": "agent-ux-drawer",
+ "file": "layers/drawer.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Shown or not"
+  },
+  {
+   "name": "side",
+   "attr": "side",
+   "type": "String",
+   "default": "'end'",
+   "reflect": true,
+   "doc": "The edge it comes from: start | end | top | bottom",
+   "values": [
+    "start",
+    "end",
+    "top",
+    "bottom"
+   ]
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "Title of the panel, and its accessible name"
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "String",
+   "reflect": false,
+   "doc": "Width (start, end) or maximum height (top, bottom), any CSS length"
+  },
+  {
+   "name": "sticky",
+   "attr": "sticky",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "A click on the veil does not close it (unsaved work)"
+  },
+  {
+   "name": "closeLabel",
+   "attr": "close-label",
+   "type": "String",
+   "default": "'Close'",
+   "reflect": false,
+   "doc": "Label of the close button"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-close",
+   "cancelable": true
+  },
+  {
+   "name": "vg-open",
+   "cancelable": false
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  },
+  {
+   "name": "footer"
+  }
+ ],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>side</code></td><td>String</td><td><code>end</code></td><td><code>start</code>, <code>end</code>, <code>top</code>, <code>bottom</code></td></tr><tr><td><code>heading</code></td><td>String</td><td></td><td>Title and accessible name</td></tr><tr><td><code>size</code></td><td>String</td><td>400px / 86dvh</td><td>Width, or maximum height for top and bottom</td></tr><tr><td><code>sticky</code></td><td>Boolean</td><td>false</td><td>A click on the veil does not close it</td></tr><tr><td><code>close-label</code></td><td>String</td><td><code>Close</code></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Slots: default, <code>footer</code>. Drag the header towards the edge to close (from the top, the handle under the content); the buttons do the same.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "layers/_layer.js",
+  "layers/_logic.js",
+  "layers/_styles.js",
+  "layers/drawer.js"
+ ],
+ "install": {
+  "item": "agent-ux-drawer",
+  "url": "https://agent-ux.example/registry/r/agent-ux-drawer.json",
+  "wrapper": "registry/react/drawer.tsx",
+  "target": "components/agent-ux/drawer.tsx",
+  "component": "VgDrawer",
+  "handlers": [
+   "onClose",
+   "onOpen"
+  ]
+ },
+ "usedBy": [
+  "vg-side-rail"
+ ],
+ "usedIn": [],
+ "prev": "vg-dialog",
+ "next": "vg-edit-panel"
+}

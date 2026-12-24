@@ -1,0 +1,96 @@
+<vg-example id="strips" title="Three strips, three tiers" note="A reversible write keeps Undo while the window lasts. A costly action says who can reverse it. A failed read is a state, not an apology." card>
+  <div class="ex-stack">
+    <vg-receipt id="r-write" action="Labelled ticket as “Damaged item”" target="Ticket #9912" tier="write" agent="Refund agent"></vg-receipt>
+    <vg-receipt id="r-costly" action="Refunded order #4821" target="Camille Durand · 84,00 €" tier="costly" agent="Refund agent" href="#refund" no-undo-reason="Refunds can be reversed by Finance only"></vg-receipt>
+    <vg-receipt action="Read order history" target="12 orders" tier="read" status="failed"></vg-receipt>
+  </div>
+  <script type="module">
+    const write = document.getElementById('r-write');
+    write.at = Date.now();
+    write.undoUntil = Date.now() + 90_000;
+    document.getElementById('r-costly').at = Date.now() - 120_000;
+  </script>
+</vg-example>
+
+<vg-example id="running" title="Still running" note="A receipt can exist before the action ends. While it runs it offers no Undo yet; the host switches it to done or failed.">
+  <div class="ex-stack">
+    <vg-receipt id="r-run" action="Matching 14 bank refunds to orders" target="Stripe payout of 17 December" tier="read" status="running" agent="Refund agent"></vg-receipt>
+    <vg-receipt id="r-send" action="Sending refund confirmation" target="camille.durand@example.com" tier="costly" status="running" agent="Refund agent"></vg-receipt>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="r-reset">Reset</button>
+    <p class="ex-ev" id="r-ev">The email finishes in 6 seconds.</p>
+  </div>
+  <script type="module">
+    const run = document.getElementById('r-run');
+    const send = document.getElementById('r-send');
+    const ev = document.getElementById('r-ev');
+    let t;
+    const reset = () => {
+      clearTimeout(t);
+      run.at = Date.now() - 40_000;
+      send.at = Date.now();
+      send.action = 'Sending refund confirmation';
+      send.status = 'running';
+      send.noUndoReason = '';
+      ev.textContent = 'The email finishes in 6 seconds.';
+      t = setTimeout(() => {
+        send.action = 'Emailed refund confirmation';
+        send.status = 'done';
+        send.noUndoReason = 'Sent emails cannot be recalled';
+        ev.textContent = 'status: "done", the reason replaces Undo.';
+      }, 6000);
+    };
+    reset();
+    document.getElementById('r-reset').addEventListener('click', reset);
+  </script>
+</vg-example>
+
+<vg-example id="undone" title="Undone" note="After Undo the strip stays in the record, struck through and greyed, so the history still shows what happened and what was taken back.">
+  <div class="ex-stack">
+    <vg-receipt id="r1" action="Drafted reply to Camille Durand" target="Ticket #9912" tier="write" status="undone" agent="Refund agent"></vg-receipt>
+    <vg-receipt id="r2" action="Reassigned ticket to Returns queue" target="Ticket #9931" tier="write" status="undone" agent="Triage agent"></vg-receipt>
+  </div>
+  <script type="module">
+    document.getElementById('r1').at = Date.now() - 14 * 60_000;
+    document.getElementById('r2').at = Date.now() - 6 * 60_000;
+  </script>
+</vg-example>
+
+<vg-example id="expiring" title="Undo runs out" note="This Undo lasts 12 seconds. The time left counts down beside the button; when it reaches zero the button goes and the receipt stays done.">
+  <vg-receipt id="r" action="Closed 3 duplicate tickets" target="#9940, #9941, #9944" tier="write" agent="Triage agent" href="#tickets"></vg-receipt>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="r-reset">Reset</button>
+    <p class="ex-ev" id="r-ev">Undo before the time runs out, or watch it go.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('r');
+    const ev = document.getElementById('r-ev');
+    const reset = () => {
+      el.status = 'done';
+      el.at = Date.now();
+      el.undoUntil = Date.now() + 12_000;
+      ev.textContent = 'Undo before the time runs out, or watch it go.';
+    };
+    reset();
+    el.addEventListener('vg-undo', (e) => { ev.textContent = `vg-undo ${JSON.stringify(e.detail)}`; });
+    el.addEventListener('vg-open', (e) => { e.preventDefault(); ev.textContent = `vg-open { href: "${e.detail.href}" }`; });
+    document.getElementById('r-reset').addEventListener('click', reset);
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long text and edits" note="Long actions wrap, a long target is cut with its full text in the title, an operator edit is shown, and a failed receipt names what was tried instead of claiming it was done.">
+  <div class="ex-stack">
+    <vg-receipt id="r1" action="Refunded order #4821 and added a goodwill voucher of 10,00 € for the next order" target="Camille Durand · 84,00 € to the card ending 4410 · voucher LUNE-10-7Q2K sent by email" tier="costly" agent="Refund agent" href="#order-4821" no-undo-reason="Refunds can be reversed by Finance only" edited="amount: 96,00 € → 84,00 €"></vg-receipt>
+    <vg-receipt id="r2" action="Refunded order #4907" attempted="Refund order #4907: refused, the card ending 0931 expired in November" target="Bastien Leroy · 212,50 €" tier="costly" status="failed" agent="Refund agent"></vg-receipt>
+    <vg-receipt id="r3" action="Added internal note: “Parcel returned to sender, customer asked for a refund rather than a second delivery”" target="Ticket #9931" tier="write" agent="Triage agent"></vg-receipt>
+  </div>
+  <script type="module">
+    const now = Date.now();
+    document.getElementById('r1').at = now - 96 * 60_000;
+    document.getElementById('r2').at = now - 64 * 60_000;
+    const r3 = document.getElementById('r3');
+    r3.at = now - 3 * 60_000;
+    r3.undoUntil = now + 2 * 60 * 60_000;
+  </script>
+</vg-example>

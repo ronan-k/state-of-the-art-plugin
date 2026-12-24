@@ -1,0 +1,225 @@
+{
+ "tag": "vg-top-bar",
+ "name": "Top bar",
+ "d": "Product, section, search, new, alerts and account, at the top of every page",
+ "lib": "layers",
+ "code": "LA·14",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "The frame of every page",
+   "note": "Scroll: the bar gives back 16 px and firms up its edge. Narrow the window: the search becomes a loupe and the words leave.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-top-bar id=\"tb\" product=\"Lapcount\" section=\"Results\" search-label=\"Search races and runners\" palette=\"tb-cp\" alerts=\"3\" account=\"Camille Durand\"></vg-top-bar>\n<div class=\"ex-pad ex-stack\">\n  <vg-verdict label=\"Annecy half marathon\" figure=\"1 204\" tone=\"good\" verdict=\"All runners have a time\" note=\"Three laps were found on the recording\"></vg-verdict>\n  <p>The first runner crossed the line at 10:06, the last at 12:18.</p>\n  <p>Results stay open to corrections until Tuesday noon.</p>\n  <p>Prizes are handed out under the big tent at 13:00.</p>\n  <p data-nocard>The recording of the finish line is kept for thirty days.</p>\n  <p data-nocard>Lost bibs can be collected at the timing van.</p>\n  <vg-notice data-nocard heading=\"Next race\" message=\"Vercors trail, 24 km, Sunday at 08:30.\"></vg-notice>\n</div>\n<vg-command-palette id=\"tb-cp\" label=\"Search races and runners\"></vg-command-palette>\n<script type=\"module\">\n  const bar = document.getElementById('tb');\n  bar.create = [\n    { id: 'race', label: 'Race', icon: 'flag' },\n    { id: 'runner', label: 'Runner', icon: 'user' },\n    { id: 'import', label: 'Import a start list', icon: 'file', hint: 'CSV' },\n  ];\n  bar.accountItems = [\n    { id: 'profile', label: 'Profile', icon: 'user' },\n    { id: 'prefs', label: 'Preferences', icon: 'sliders' },\n    { id: 'out', label: 'Sign out', icon: 'arrow-right', group: 'Session' },\n  ];\n  document.getElementById('tb-cp').items = [\n    { id: 'r1', label: 'Annecy half marathon', group: 'Races', icon: 'flag' },\n    { id: 'p1', label: 'Inès Martin', hint: 'Bib 418', group: 'Runners', icon: 'user' },\n  ];\n  bar.addEventListener('vg-home', (e) => e.preventDefault()); // your router here\n</script>",
+   "code": "<vg-top-bar id=\"tb\" product=\"Lapcount\" section=\"Results\" search-label=\"Search races and runners\" palette=\"tb-cp\" alerts=\"3\" account=\"Camille Durand\"></vg-top-bar>\n<div class=\"ex-pad ex-stack\">\n  <vg-verdict label=\"Annecy half marathon\" figure=\"1 204\" tone=\"good\" verdict=\"All runners have a time\" note=\"Three laps were found on the recording\"></vg-verdict>\n  <p>The first runner crossed the line at 10:06, the last at 12:18.</p>\n  <p>Results stay open to corrections until Tuesday noon.</p>\n  <p>Prizes are handed out under the big tent at 13:00.</p>\n  <p data-nocard>The recording of the finish line is kept for thirty days.</p>\n  <p data-nocard>Lost bibs can be collected at the timing van.</p>\n  <vg-notice data-nocard heading=\"Next race\" message=\"Vercors trail, 24 km, Sunday at 08:30.\"></vg-notice>\n</div>\n<vg-command-palette id=\"tb-cp\" label=\"Search races and runners\"></vg-command-palette>\n<script type=\"module\">\n  const bar = document.getElementById('tb');\n  bar.create = [\n    { id: 'race', label: 'Race', icon: 'flag' },\n    { id: 'runner', label: 'Runner', icon: 'user' },\n    { id: 'import', label: 'Import a start list', icon: 'file', hint: 'CSV' },\n  ];\n  bar.accountItems = [\n    { id: 'profile', label: 'Profile', icon: 'user' },\n    { id: 'prefs', label: 'Preferences', icon: 'sliders' },\n    { id: 'out', label: 'Sign out', icon: 'arrow-right', group: 'Session' },\n  ];\n  document.getElementById('tb-cp').items = [\n    { id: 'r1', label: 'Annecy half marathon', group: 'Races', icon: 'flag' },\n    { id: 'p1', label: 'Inès Martin', hint: 'Bib 418', group: 'Runners', icon: 'user' },\n  ];\n  bar.addEventListener('vg-home', (e) => e.preventDefault()); // your router here\n</script>",
+   "react": ""
+  },
+  {
+   "id": "tabs",
+   "title": "With tabs underneath",
+   "note": "The nav slot takes a row of tabs or links; the actions slot takes anything else that belongs up there.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-top-bar id=\"tt\" product=\"Bonk\" alerts=\"0\" account=\"Noé Petit\">\n  <a slot=\"nav\" href=\"#tonight\" aria-current=\"page\">Tonight</a>\n  <a slot=\"nav\" href=\"#orders\">Orders</a>\n  <a slot=\"nav\" href=\"#snacks\">Snacks</a>\n</vg-top-bar>\n<div class=\"ex-pad\"><p>Kitchen open until 04:00.</p></div>\n<script type=\"module\">\n  const bar = document.getElementById('tt');\n  bar.accountItems = [{ id: 'orders', label: 'My orders', icon: 'bag' }, { id: 'out', label: 'Sign out', icon: 'arrow-right' }];\n  bar.addEventListener('vg-home', (e) => e.preventDefault());\n</script>",
+   "code": "<vg-top-bar id=\"tt\" product=\"Bonk\" alerts=\"0\" account=\"Noé Petit\">\n  <a slot=\"nav\" href=\"#tonight\" aria-current=\"page\">Tonight</a>\n  <a slot=\"nav\" href=\"#orders\">Orders</a>\n  <a slot=\"nav\" href=\"#snacks\">Snacks</a>\n</vg-top-bar>\n<div class=\"ex-pad\"><p>Kitchen open until 04:00.</p></div>\n<script type=\"module\">\n  const bar = document.getElementById('tt');\n  bar.accountItems = [{ id: 'orders', label: 'My orders', icon: 'bag' }, { id: 'out', label: 'Sign out', icon: 'arrow-right' }];\n  bar.addEventListener('vg-home', (e) => e.preventDefault());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "bare",
+   "title": "Signed out",
+   "note": "Only a name and one way in: what is not given is not drawn.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-top-bar id=\"tl\" product=\"Hush & Fern\"><a slot=\"actions\" class=\"ex-btn\" href=\"#sign-in\">Sign in</a></vg-top-bar>\n<div class=\"ex-pad\"><p>A monthly box of teas and balms.</p></div>\n<script type=\"module\">\n  document.getElementById('tl').addEventListener('vg-home', (e) => e.preventDefault());\n</script>",
+   "code": "<vg-top-bar id=\"tl\" product=\"Hush & Fern\"><a slot=\"actions\" class=\"ex-btn\" href=\"#sign-in\">Sign in</a></vg-top-bar>\n<div class=\"ex-pad\"><p>A monthly box of teas and balms.</p></div>\n<script type=\"module\">\n  document.getElementById('tl').addEventListener('vg-home', (e) => e.preventDefault());\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "flush"
+ },
+ "k": "header navbar app bar sticky search account menu alerts navigation",
+ "registry": "agent-ux-top-bar",
+ "file": "layers/top-bar.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "product",
+   "attr": "product",
+   "type": "String",
+   "reflect": false,
+   "doc": "Name of the product"
+  },
+  {
+   "name": "home",
+   "attr": "home",
+   "type": "String",
+   "default": "'/'",
+   "reflect": false,
+   "doc": "Where the name leads"
+  },
+  {
+   "name": "section",
+   "attr": "section",
+   "type": "String",
+   "reflect": false,
+   "doc": "The section one is in: \"Results\""
+  },
+  {
+   "name": "searchLabel",
+   "attr": "search-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Words in the search field. Empty: no search."
+  },
+  {
+   "name": "shortcut",
+   "attr": "shortcut",
+   "type": "String",
+   "default": "'/'",
+   "reflect": false,
+   "doc": "Key shown in the field; the palette listens for it"
+  },
+  {
+   "name": "palette",
+   "attr": "palette",
+   "type": "String",
+   "reflect": false,
+   "doc": "id of the <vg-command-palette> the search opens. Without it, listen to vg-search."
+  },
+  {
+   "name": "create",
+   "attr": "create",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Choices under \"New\": [{ id, label, icon, hint }]. Empty: no button."
+  },
+  {
+   "name": "createLabel",
+   "attr": "create-label",
+   "type": "String",
+   "default": "'New'",
+   "reflect": false,
+   "doc": "Words on that button"
+  },
+  {
+   "name": "alerts",
+   "attr": "alerts",
+   "type": "Number",
+   "default": "-1",
+   "reflect": false,
+   "doc": "Alerts waiting. Below 0: no bell."
+  },
+  {
+   "name": "account",
+   "attr": "account",
+   "type": "String",
+   "reflect": false,
+   "doc": "Name of the person signed in. Empty: no account menu."
+  },
+  {
+   "name": "accountItems",
+   "attr": "account-items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Choices in the account menu, as in vg-menu"
+  },
+  {
+   "name": "condensed",
+   "attr": "condensed",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Once the page has moved (set by the bar)"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-create",
+   "cancelable": true
+  },
+  {
+   "name": "vg-account",
+   "cancelable": true
+  },
+  {
+   "name": "vg-search",
+   "cancelable": true
+  },
+  {
+   "name": "vg-alerts",
+   "cancelable": false
+  },
+  {
+   "name": "vg-home",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": "start"
+  },
+  {
+   "name": "alerts"
+  },
+  {
+   "name": "actions"
+  },
+  {
+   "name": "nav"
+  }
+ ],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>product</code>, <code>home</code>, <code>section</code>, <code>search-label</code>, <code>shortcut</code>, <code>palette</code> (id of a palette), <code>create</code> (menu items), <code>create-label</code>, <code>alerts</code> (below 0: no bell), <code>account</code>, <code>account-items</code>. Slots: <code>start</code>, <code>alerts</code>, <code>actions</code>, <code>nav</code>. Events: <code>vg-search</code>, <code>vg-create</code> <code>{ id, item }</code>, <code>vg-alerts</code> <code>{ count }</code>, <code>vg-account</code> <code>{ id, item }</code>, <code>vg-home</code> (cancelable). Sticky; it reflects <code>condensed</code> once the page has moved. Under 700 px the search is a loupe and words leave the buttons. Slotted controls sit in the brand's header strip, where the text and surface tokens are the strip's own.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "layers/_float.js",
+  "layers/_icons.js",
+  "layers/_layer.js",
+  "layers/_logic.js",
+  "layers/_styles.js",
+  "layers/menu.js",
+  "layers/top-bar.js"
+ ],
+ "install": {
+  "item": "agent-ux-top-bar",
+  "url": "https://agent-ux.example/registry/r/agent-ux-top-bar.json",
+  "wrapper": "registry/react/top-bar.tsx",
+  "target": "components/agent-ux/top-bar.tsx",
+  "component": "VgTopBar",
+  "handlers": [
+   "onCreate",
+   "onAccount",
+   "onSearch",
+   "onAlerts",
+   "onHome"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-timer",
+ "next": "vg-undo-bar"
+}

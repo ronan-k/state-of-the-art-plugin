@@ -1,0 +1,39 @@
+<vg-example id="overview" title="Three ideas, pick one" note="They arrive one after the other, the deciding words are marked. Pick one: the others leave and it takes their place. Keys 1, 2 and 3 work too." card width="560">
+  <vg-proposals id="pr" heading="Dinner for six on Friday"></vg-proposals>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="pr-ev">Choose a dinner to see the event.</p></div>
+  <script type="module">
+    const el = document.getElementById('pr');
+    el.items = [
+      { id: 'lasagne', title: 'Lasagne and a green salad', lines: ['Ready the day before', 'You already have the pasta'], mark: 'the day before', price: '24 €' },
+      { id: 'curry', title: 'Chickpea curry', lines: ['One pot, 40 minutes', 'Fine for Paul, no walnuts'], mark: '40 minutes', price: '15 €' },
+      { id: 'mina', title: 'Order from Chez Mina', lines: ['Delivered at 20:00', 'Nothing to wash'], mark: 'Nothing to wash', price: '96 €' },
+    ];
+  </script>
+  <script type="module" data-nocode>
+    const el = document.getElementById('pr');
+    const ev = document.getElementById('pr-ev');
+    el.addEventListener('vg-proposal-choose', (e) => { ev.textContent = `vg-proposal-choose ${JSON.stringify({ id: e.detail.item.id, number: e.detail.number })}`; });
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    while (document.documentElement.classList.contains('fr-fit-card')) { await wait(3400); el.choose(2); await wait(3000); el.reopen(); }
+  </script>
+</vg-example>
+
+<vg-example id="reading" title="Read aloud" note="While a voice reads the proposals, the one being read lifts. Saying its number is enough to choose it; here the reading is simulated." width="560">
+  <vg-proposals id="rd" heading="When shall I book the dentist?" action="Book"></vg-proposals>
+  <script type="module">
+    const el = document.getElementById('rd');
+    el.items = [
+      { id: 'tue', title: 'Tuesday at 08:30', lines: ['Before work, back by 09:30'], mark: 'Before work' },
+      { id: 'thu', title: 'Thursday at 17:45', lines: ['After the school run'], mark: 'After the school run' },
+    ];
+    let n = 0;
+    const read = () => { if (el.chosen) el.reading = ''; else el.reading = el.items[n++ % 2].id; };
+    read();
+    setInterval(read, 2200);
+  </script>
+</vg-example>
+
+<vg-example id="done" title="One chosen" note="The chosen proposal stays as the record of the decision. The way back is one button, not a page reload." width="560">
+  <vg-proposals chosen="b" heading="Paint for the hallway"
+    items='[{"id":"a","title":"Chalk white","lines":["Two coats"],"price":"38 €"},{"id":"b","title":"Pale green","lines":["Two coats, hides the marks by the door","In stock at the corner shop"],"mark":"hides the marks","price":"42 €"}]'></vg-proposals>
+</vg-example>

@@ -1,0 +1,145 @@
+{
+ "tag": "vg-run-inspector",
+ "name": "Run inspector",
+ "d": "A run event by event, with time travel: a developer view of the run store",
+ "lib": "genui",
+ "code": "GU·06",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "running",
+   "title": "A live run",
+   "note": "Events arrive as the mock agent emits them; the log follows the newest. Pick an event to see its payload, or drag Time travel to replay the reducer to any point.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-run-inspector id=\"ri-run\" height=\"240\"></vg-run-inspector>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"ri-run-reset\">Replay</button>\n  <p class=\"ex-ev\" id=\"ri-run-ev\">Drag Time travel or press Replay to here to see vg-inspect.</p>\n</div>\n<script type=\"module\">\n  import { createRunStore, createMockAgent, refundDeskScript, refundDeskGoal, selectPendingQuestion, selectPendingApproval } from '../genui/index.js';\n\n  const inspector = document.getElementById('ri-run');\n  const ev = document.getElementById('ri-run-ev');\n  let agent, off;\n\n  function start() {\n    off?.();\n    if (agent && !['idle', 'finished', 'stopped', 'failed'].includes(agent.state.status)) agent.stop('restart');\n    const store = createRunStore();\n    inspector.store = store;\n    agent = createMockAgent({ script: refundDeskScript, autonomy: 'approve' });\n    agent.on(store.dispatch);\n    // Stand in for the person so the run keeps moving: answer, then approve.\n    let seen = '';\n    off = store.subscribe((state) => {\n      const q = selectPendingQuestion(state);\n      const a = selectPendingApproval(state);\n      const id = q?.id || a?.id;\n      if (!id || id === seen) return;\n      seen = id;\n      setTimeout(() => (q ? agent.send({ type: 'question.answer', id, optionId: 'refund' }) : agent.approve(id)), 700);\n    });\n    agent.start(refundDeskGoal);\n  }\n  inspector.addEventListener('vg-inspect', (e) => {\n    const { index, live, state } = e.detail;\n    ev.textContent = `vg-inspect { index: ${index}, live: ${live}, state.status: \"${state.status}\" }`;\n  });\n  document.getElementById('ri-run-reset').addEventListener('click', start);\n  start();\n</script>",
+   "code": "<vg-run-inspector id=\"ri-run\" height=\"240\"></vg-run-inspector>\n<button type=\"button\" id=\"ri-run-reset\">Replay</button>\n<p id=\"ri-run-ev\">Drag Time travel or press Replay to here to see vg-inspect.</p>\n<script type=\"module\">\n  import { createRunStore, createMockAgent, refundDeskScript, refundDeskGoal, selectPendingQuestion, selectPendingApproval } from '../genui/index.js';\n\n  const inspector = document.getElementById('ri-run');\n  const ev = document.getElementById('ri-run-ev');\n  let agent, off;\n\n  function start() {\n    off?.();\n    if (agent && !['idle', 'finished', 'stopped', 'failed'].includes(agent.state.status)) agent.stop('restart');\n    const store = createRunStore();\n    inspector.store = store;\n    agent = createMockAgent({ script: refundDeskScript, autonomy: 'approve' });\n    agent.on(store.dispatch);\n    // Stand in for the person so the run keeps moving: answer, then approve.\n    let seen = '';\n    off = store.subscribe((state) => {\n      const q = selectPendingQuestion(state);\n      const a = selectPendingApproval(state);\n      const id = q?.id || a?.id;\n      if (!id || id === seen) return;\n      seen = id;\n      setTimeout(() => (q ? agent.send({ type: 'question.answer', id, optionId: 'refund' }) : agent.approve(id)), 700);\n    });\n    agent.start(refundDeskGoal);\n  }\n  inspector.addEventListener('vg-inspect', (e) => {\n    const { index, live, state } = e.detail;\n    ev.textContent = `vg-inspect { index: ${index}, live: ${live}, state.status: \"${state.status}\" }`;\n  });\n  document.getElementById('ri-run-reset').addEventListener('click', start);\n  start();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "A finished run",
+   "note": "Forty-four events from one refund: run, plan, steps, a question, two approvals, receipts and streamed text. The filter narrows the log to one family; the state tree on the right is what every component reads.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-run-inspector id=\"ri-done\" height=\"300\"></vg-run-inspector>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"ri-done-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"ri-done-ev\">Drag Time travel to replay the run.</p>\n</div>\n<script type=\"module\">\n  import { createRunStore, createMockAgent, refundDeskScript, refundDeskGoal, selectPendingQuestion, selectPendingApproval } from '../genui/index.js';\n\n  const inspector = document.getElementById('ri-done');\n  const ev = document.getElementById('ri-done-ev');\n\n  function start() {\n    const store = createRunStore();\n    inspector.store = store;\n    const agent = createMockAgent({ script: refundDeskScript, autonomy: 'approve', speed: 60 });\n    agent.on(store.dispatch);\n    store.subscribe((state) => {\n      const q = selectPendingQuestion(state);\n      if (q) agent.send({ type: 'question.answer', id: q.id, optionId: 'refund' });\n      const a = selectPendingApproval(state);\n      if (a) queueMicrotask(() => agent.approve(a.id));\n    });\n    agent.start(refundDeskGoal);\n  }\n  inspector.addEventListener('vg-inspect', (e) => {\n    ev.textContent = e.detail.live ? 'vg-inspect: back to live' : `vg-inspect: after event ${e.detail.index}, status \"${e.detail.state.status}\"`;\n  });\n  document.getElementById('ri-done-reset').addEventListener('click', start);\n  start();\n</script>",
+   "code": "<vg-run-inspector id=\"ri-done\" height=\"300\"></vg-run-inspector>\n<button type=\"button\" id=\"ri-done-reset\">Reset</button>\n<p id=\"ri-done-ev\">Drag Time travel to replay the run.</p>\n<script type=\"module\">\n  import { createRunStore, createMockAgent, refundDeskScript, refundDeskGoal, selectPendingQuestion, selectPendingApproval } from '../genui/index.js';\n\n  const inspector = document.getElementById('ri-done');\n  const ev = document.getElementById('ri-done-ev');\n\n  function start() {\n    const store = createRunStore();\n    inspector.store = store;\n    const agent = createMockAgent({ script: refundDeskScript, autonomy: 'approve', speed: 60 });\n    agent.on(store.dispatch);\n    store.subscribe((state) => {\n      const q = selectPendingQuestion(state);\n      if (q) agent.send({ type: 'question.answer', id: q.id, optionId: 'refund' });\n      const a = selectPendingApproval(state);\n      if (a) queueMicrotask(() => agent.approve(a.id));\n    });\n    agent.start(refundDeskGoal);\n  }\n  inspector.addEventListener('vg-inspect', (e) => {\n    ev.textContent = e.detail.live ? 'vg-inspect: back to live' : `vg-inspect: after event ${e.detail.index}, status \"${e.detail.state.status}\"`;\n  });\n  document.getElementById('ri-done-reset').addEventListener('click', start);\n  start();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "ignored",
+   "title": "Events the store refused",
+   "note": "A stream from a buggy server: an unknown type, an event from another run, a step that was never started. Each is logged in the warning colour with the reason, and changes nothing in the state.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-run-inspector id=\"ri-bad\" height=\"220\"></vg-run-inspector>\n<script type=\"module\">\n  import { createRunStore } from '../genui/index.js';\n\n  const store = createRunStore();\n  document.getElementById('ri-bad').store = store;\n  const runId = 'run-7';\n  let ts = Date.now() - 5000;\n  const send = (e) => store.dispatch({ runId, ts: (ts += 400), ...e });\n\n  send({ type: 'run.started', goal: 'Check whether order #6106 can still be refunded', autonomy: 'approve' });\n  send({ type: 'plan.proposed', plan: { id: 'p1', goal: 'Check order #6106', steps: [\n    { id: 'history', label: 'Read order history', tool: 'orders.search', tier: 'read', status: 'pending' },\n    { id: 'policy', label: 'Check refund policy', tool: 'policy.lookup', tier: 'read', status: 'pending' },\n  ] } });\n  send({ type: 'step.started', stepId: 'history' });\n  send({ type: 'tool.progress', stepId: 'history', percent: 40 });\n  send({ type: 'step.finished', stepId: 'history', status: 'done', durationMs: 820 });\n  send({ type: 'step.finished', runId: 'run-6', stepId: 'policy', status: 'done' });\n  send({ type: 'receipt.updated', id: 'rc-404', patch: { status: 'undone' } });\n  send({ type: 'step.started', stepId: 'policy' });\n  store.dispatch({ type: 42 });\n</script>",
+   "code": "<vg-run-inspector id=\"ri-bad\" height=\"220\"></vg-run-inspector>\n<script type=\"module\">\n  import { createRunStore } from '../genui/index.js';\n\n  const store = createRunStore();\n  document.getElementById('ri-bad').store = store;\n  const runId = 'run-7';\n  let ts = Date.now() - 5000;\n  const send = (e) => store.dispatch({ runId, ts: (ts += 400), ...e });\n\n  send({ type: 'run.started', goal: 'Check whether order #6106 can still be refunded', autonomy: 'approve' });\n  send({ type: 'plan.proposed', plan: { id: 'p1', goal: 'Check order #6106', steps: [\n    { id: 'history', label: 'Read order history', tool: 'orders.search', tier: 'read', status: 'pending' },\n    { id: 'policy', label: 'Check refund policy', tool: 'policy.lookup', tier: 'read', status: 'pending' },\n  ] } });\n  send({ type: 'step.started', stepId: 'history' });\n  send({ type: 'tool.progress', stepId: 'history', percent: 40 });\n  send({ type: 'step.finished', stepId: 'history', status: 'done', durationMs: 820 });\n  send({ type: 'step.finished', runId: 'run-6', stepId: 'policy', status: 'done' });\n  send({ type: 'receipt.updated', id: 'rc-404', patch: { status: 'undone' } });\n  send({ type: 'step.started', stepId: 'policy' });\n  store.dispatch({ type: 42 });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No events yet",
+   "note": "Before the first event the log says so, the slider is disabled and the state tree shows the idle state a store starts from.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-run-inspector id=\"ri-empty\" height=\"160\"></vg-run-inspector>\n<script type=\"module\">\n  import { createRunStore } from '../genui/index.js';\n  document.getElementById('ri-empty').store = createRunStore();\n</script>",
+   "code": "<vg-run-inspector id=\"ri-empty\" height=\"160\"></vg-run-inspector>\n<script type=\"module\">\n  import { createRunStore } from '../genui/index.js';\n  document.getElementById('ri-empty').store = createRunStore();\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "running",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "devtools events store mock debug",
+ "registry": "agent-ux-run-inspector",
+ "file": "genui/run-inspector.js",
+ "module": "genui/index.js",
+ "props": [
+  {
+   "name": "store",
+   "attr": "",
+   "type": "Object",
+   "reflect": false,
+   "doc": "A run store from createRunStore() (property only)"
+  },
+  {
+   "name": "height",
+   "attr": "height",
+   "type": "Number",
+   "default": "300",
+   "reflect": false,
+   "doc": "Height of the log and detail panes in px"
+  },
+  {
+   "name": "follow",
+   "attr": "follow",
+   "type": "Boolean",
+   "default": "true",
+   "reflect": false,
+   "doc": "Start with the log pinned to the newest event"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-inspect",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "genui/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>store</code></td><td>Object (property)</td><td>A run store.</td></tr><tr><td><code>height</code></td><td>Number</td><td>Pane height in px. Default 300.</td></tr><tr><td><code>follow</code></td><td>Boolean</td><td>Keep the newest event in view. Default true.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Event: <code>vg-inspect { state, index, live }</code> when the slider moves or &quot;Live&quot; is pressed.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: Up/Down/Home/End move through the log; the slider is a native range input. If the log was capped (<code>logDropped &gt; 0</code>) replay is partial and the header says so.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "genui/run-inspector.js",
+  "genui/run-store.js"
+ ],
+ "install": {
+  "item": "agent-ux-run-inspector",
+  "url": "https://agent-ux.example/registry/r/agent-ux-run-inspector.json",
+  "wrapper": "registry/react/run-inspector.tsx",
+  "target": "components/agent-ux/run-inspector.tsx",
+  "component": "VgRunInspector",
+  "handlers": [
+   "onInspect"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-run-debug",
+ "next": "vg-surface"
+}

@@ -1,0 +1,25 @@
+<vg-example id="overview" title="Four tones" note="A bar, an icon and a word carry the tone, never the colour alone." width="560" card>
+  <div class="ex-stack">
+    <vg-notice heading="The workshop is closed on Monday" message="Letters are answered on Tuesday."></vg-notice>
+    <vg-notice tone="success" heading="Your exchange is noted" message="The new strap leaves the bench on the 14th."></vg-notice>
+    <vg-notice tone="warning" heading="Two items expire tomorrow" message="Cream and fresh basil. Use them tonight."></vg-notice>
+    <vg-notice tone="error" heading="The label was not printed" message="The printer is out of paper. The parcel is still here."></vg-notice>
+  </div>
+</vg-example>
+
+<vg-example id="answer" title="An answer to what was just done" note="With live it is read aloud when it appears. It can offer one step, and be closed." width="560">
+  <button type="button" class="ex-btn" id="nt-go">Send the form</button>
+  <div id="nt-here" class="ex-pad"></div>
+  <script type="module">
+    document.getElementById('nt-go').addEventListener('click', () => {
+      const n = document.createElement('vg-notice');
+      Object.assign(n, { tone: 'error', heading: 'The form was not sent', message: 'The connection dropped. Your answers are still here.', actionLabel: 'Send again', dismissible: true, live: true });
+      n.addEventListener('vg-action', () => Object.assign(n, { tone: 'success', heading: 'Sent at 14:02', message: 'You will have an answer by tomorrow noon.', actionLabel: '' }));
+      document.getElementById('nt-here').replaceChildren(n);
+    });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long words, narrow column" note="Everything wraps at 320 px." width="320">
+  <vg-notice tone="warning" dismissible heading="Contains gluten, celery, mustard and traces of nuts" message="Checked against the list of allergens you gave us in September. par-3-metal-07.rack-14.segfault.example is unrelated and very long."></vg-notice>
+</vg-example>

@@ -1,0 +1,230 @@
+{
+ "tag": "vg-button",
+ "name": "Button",
+ "d": "Every weight of labelled button, with busy and soon as real states",
+ "lib": "controls",
+ "code": "CO·01",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Five weights",
+   "note": "Hover the first one: it rises 2 px onto a solid edge. Press any of them: each brand answers in its own way.",
+   "stage": "pad",
+   "width": 620,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-stack-lg\">\n  <div class=\"ex-stack\">\n    <p class=\"ex-title\" style=\"margin: 0\">Friday, 20:00, table for nine</p>\n    <span>Chez Mina keeps the back room for you until 18:00.</span>\n    <div class=\"ex-row-center\"><vg-button variant=\"primary\">Book the table</vg-button><vg-button>Change the date</vg-button><vg-button icon=\"plus\" size=\"sm\">Add a guest</vg-button></div>\n  </div>\n  <div class=\"ex-stack\" style=\"border-top: 1px solid var(--vg-line); padding-top: var(--vg-s-6)\">\n    <span>Plans changed? It is free until noon on Thursday.</span>\n    <div class=\"ex-row-center\"><vg-button variant=\"danger\">Cancel the booking</vg-button><vg-button variant=\"confirm\">Cancel for good</vg-button><vg-button variant=\"link\">Read the house rules</vg-button></div>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel ex-stack-lg\">\n  <div class=\"ex-stack\">\n    <p class=\"ex-title\" style=\"margin: 0\">Friday, 20:00, table for nine</p>\n    <span>Chez Mina keeps the back room for you until 18:00.</span>\n    <div class=\"ex-row-center\"><vg-button variant=\"primary\">Book the table</vg-button><vg-button>Change the date</vg-button><vg-button icon=\"plus\" size=\"sm\">Add a guest</vg-button></div>\n  </div>\n  <div class=\"ex-stack\" style=\"border-top: 1px solid var(--vg-line); padding-top: var(--vg-s-6)\">\n    <span>Plans changed? It is free until noon on Thursday.</span>\n    <div class=\"ex-row-center\"><vg-button variant=\"danger\">Cancel the booking</vg-button><vg-button variant=\"confirm\">Cancel for good</vg-button><vg-button variant=\"link\">Read the house rules</vg-button></div>\n  </div>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "running",
+   "title": "Busy",
+   "note": "The button holds and keeps the focus; the waiting words sit beside it, so its own label never changes.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-button id=\"send\" variant=\"primary\" busy-label=\"Sending to Camille\">Send the invitation</vg-button>\n<script type=\"module\">\n  const send = document.getElementById('send');\n  send.addEventListener('click', () => {\n    send.busy = true;\n    setTimeout(() => { send.busy = false; }, 2600); // your request\n  });\n</script>",
+   "code": "<vg-button id=\"send\" variant=\"primary\" busy-label=\"Sending to Camille\">Send the invitation</vg-button>\n<script type=\"module\">\n  const send = document.getElementById('send');\n  send.addEventListener('click', () => {\n    send.busy = true;\n    setTimeout(() => { send.busy = false; }, 2600); // your request\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "soon",
+   "title": "Not there yet, not available",
+   "note": "Soon is announced with its own mention; disabled is simply not possible now. Neither lets a click through, both can be read with the keyboard.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\"><vg-button soon=\"In March\">Gift wrapping</vg-button><vg-button disabled>Send again</vg-button></div>",
+   "code": "<div class=\"ex-row-center\"><vg-button soon=\"In March\">Gift wrapping</vg-button><vg-button disabled>Send again</vg-button></div>",
+   "react": ""
+  },
+  {
+   "id": "back",
+   "title": "A way back",
+   "note": "With an address it is a real link. The arrow leans where it leads.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-button variant=\"link\" icon=\"arrow-left\" href=\"#orders\">All orders</vg-button>",
+   "code": "<vg-button variant=\"link\" icon=\"arrow-left\" href=\"#orders\">All orders</vg-button>",
+   "react": ""
+  },
+  {
+   "id": "far",
+   "title": "Read from a distance",
+   "note": "Large, full width: 54 px high in the default brand, for a kitchen counter or a workshop.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-narrow ex-stack\"><vg-button size=\"lg\" wide variant=\"primary\">Next: fold in the flour</vg-button><vg-button size=\"lg\" wide>Go back one step</vg-button></div>",
+   "code": "<div class=\"ex-narrow ex-stack\"><vg-button size=\"lg\" wide variant=\"primary\">Next: fold in the flour</vg-button><vg-button size=\"lg\" wide>Go back one step</vg-button></div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 640,
+  "height": 0,
+  "stage": "pad",
+  "zoom": 1.3
+ },
+ "k": "button primary secondary danger link cta submit loading busy disabled soon add",
+ "registry": "agent-ux-button",
+ "file": "controls/button.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "variant",
+   "attr": "variant",
+   "type": "String",
+   "default": "'secondary'",
+   "reflect": true,
+   "doc": "primary | secondary | danger | confirm | link. danger asks first, confirm is the one that does it.",
+   "values": [
+    "primary",
+    "secondary",
+    "danger",
+    "confirm",
+    "link"
+   ]
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "String",
+   "default": "'md'",
+   "reflect": true,
+   "doc": "sm | md | lg (lg for a screen read from a distance)",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  {
+   "name": "icon",
+   "attr": "icon",
+   "type": "String",
+   "reflect": false,
+   "doc": "Icon before the label: \"plus\" to add to a list, \"arrow-left\" to go back"
+  },
+  {
+   "name": "busy",
+   "attr": "busy",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The action is in flight: the button holds, keeps focus, and says so beside it"
+  },
+  {
+   "name": "busyLabel",
+   "attr": "busy-label",
+   "type": "String",
+   "default": "'One moment'",
+   "reflect": false,
+   "doc": "The waiting words: \"Sending to Camille\""
+  },
+  {
+   "name": "soon",
+   "attr": "soon",
+   "type": "String",
+   "reflect": false,
+   "doc": "Announced but not available: greyed, dashed, with this mention (\"Soon\", \"In March\")"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Not available now"
+  },
+  {
+   "name": "href",
+   "attr": "href",
+   "type": "String",
+   "reflect": false,
+   "doc": "Makes it a link"
+  },
+  {
+   "name": "type",
+   "attr": "type",
+   "type": "String",
+   "default": "'button'",
+   "reflect": false,
+   "doc": "button | submit | reset, for the surrounding form",
+   "values": [
+    "button",
+    "submit",
+    "reset"
+   ]
+  },
+  {
+   "name": "wide",
+   "attr": "wide",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Take the whole width"
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>variant</code></td><td>String</td><td><code>secondary</code></td><td><code>primary</code>, <code>secondary</code>, <code>danger</code> (asks first), <code>confirm</code> (does it), <code>link</code></td></tr><tr><td><code>size</code></td><td>String</td><td><code>md</code></td><td><code>sm</code>, <code>md</code>, <code>lg</code></td></tr><tr><td><code>icon</code></td><td>String</td><td></td><td>Icon before the label: <code>plus</code> to add to a list, <code>arrow-left</code> to go back</td></tr><tr><td><code>busy</code>, <code>busy-label</code></td><td>Boolean, String</td><td>false, <code>One moment</code></td><td>Holds the button and shows the waiting words beside it, spoken politely</td></tr><tr><td><code>soon</code></td><td>String</td><td></td><td>Mention of an announced feature: &quot;Soon&quot;, &quot;In March&quot;</td></tr><tr><td><code>disabled</code></td><td>Boolean</td><td>false</td><td></td></tr><tr><td><code>href</code></td><td>String</td><td></td><td>A real link. Script addresses are ignored.</td></tr><tr><td><code>type</code></td><td>String</td><td><code>button</code></td><td><code>submit</code> and <code>reset</code> act on the surrounding form</td></tr><tr><td><code>wide</code></td><td>Boolean</td><td>false</td><td>Full width</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Slot: the label. Event: the native <code>click</code>. For a deletion use <code>&lt;vg-danger-button&gt;</code>, which owns the whole flow.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: a native button or link. Busy keeps the focus.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_icons.js",
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/button.js",
+  "controls/dot.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-button",
+  "url": "https://agent-ux.example/registry/r/agent-ux-button.json",
+  "wrapper": "registry/react/button.tsx",
+  "target": "components/agent-ux/button.tsx",
+  "component": "VgButton",
+  "handlers": []
+ },
+ "usedBy": [
+  "vg-danger-button"
+ ],
+ "usedIn": [],
+ "prev": "vg-waveform",
+ "next": "vg-count"
+}

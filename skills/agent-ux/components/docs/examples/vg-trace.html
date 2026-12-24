@@ -1,0 +1,66 @@
+<vg-example id="overview" title="One refund, dissected" note="Camille Durand's damaged lamp, order #4821, from goal to email. The run waited for a person most of the time, so the hatched waits are cut short and the axis says how much was not drawn. The refund call timed out once: its retry is the dashed bar, selected here." card>
+  <vg-trace id="tr"></vg-trace>
+  <p class="ex-ev" id="tr-ev" data-nocode data-nocard>Select a span to see the event.</p>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    const el = document.getElementById('tr');
+    el.trace = data.traceOf(data.featuredRunId);
+    el.selected = `${data.featuredRunId}.s16`;
+    el.addEventListener('vg-span-select', (e) => {
+      // Keep e.detail.id in your address so a link reopens the same span.
+    });
+  </script>
+  <script type="module" data-nocode>
+    const ev = document.getElementById('tr-ev');
+    document.getElementById('tr').addEventListener('vg-span-select', (e) => {
+      const s = e.detail.span;
+      ev.textContent = s ? `vg-span-select { id: "${s.id}", kind: "${s.kind}", status: "${s.status}" }` : 'vg-span-select { id: null }';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="from-log" title="Built from the event log" note="The same run without a tracing backend: traceFromRun() turns the kit event stream into spans. Plan review, the approval and the question become waits, and the retried step becomes one span per attempt.">
+  <vg-trace id="tr"></vg-trace>
+  <script type="module">
+    import { featuredEvents } from '../observe/sample-data.js';
+    import { traceFromRun } from '../observe/trace-from-run.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const price = (n, cents) => (cents ? fmtPrice(n) : fmtCost(n));
+    const el = document.getElementById('tr');
+    el.trace = traceFromRun(featuredEvents({ price }));
+    el.selected = 'wait-approval-ap-1';
+  </script>
+</vg-example>
+
+<vg-example id="scale" title="Waits drawn to scale" note="With waits set to scale, the time spent waiting for a person keeps its real width. The agent's own work shrinks to slivers, which is why the default cuts long waits short.">
+  <vg-trace id="tr" waits="scale"></vg-trace>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    document.getElementById('tr').trace = data.traceOf(data.featuredRunId);
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="A run that failed" note="A run that ended on a failed tool call. The failed span carries a glyph and the word as well as a colour, and its error is in the detail panel.">
+  <vg-trace id="tr"></vg-trace>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    const failed = data.runs.filter((r) => r.status === 'timeout' || r.status === 'failed').pop();
+    const t = data.traceOf(failed.id);
+    const el = document.getElementById('tr');
+    el.trace = t;
+    el.selected = t.spans.filter((s) => s.status === 'failed' && s.kind === 'tool').pop()?.id || '';
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No trace" note="A run that recorded no span yet says so in one line instead of drawing an empty axis.">
+  <vg-trace id="tr"></vg-trace>
+  <script type="module">
+    document.getElementById('tr').trace = { id: 'run-0000', spans: [] };
+  </script>
+</vg-example>

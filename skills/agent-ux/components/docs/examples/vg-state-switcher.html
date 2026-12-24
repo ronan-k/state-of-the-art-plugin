@@ -1,0 +1,47 @@
+<vg-example id="overview" title="Force every state" note="A development aid: wrap a vg-async and force each of its states, so none ships unseen. The states attribute chooses which are offered; it is a radio group, one tab stop." card>
+  <vg-state-switcher id="sw" states='["ready","loading","empty","error"]' value="ready" label="Customer record">
+    <div class="ex-panel ex-medium">
+      <vg-async label="customer details" state="ready">
+        <vg-skeleton slot="loading" variant="text" lines="5"></vg-skeleton>
+        <vg-empty slot="empty" variant="no-access" heading="Customer details are restricted" message="Only the Billing team can see who placed order #4821. Ask Priya Raman for access."></vg-empty>
+        <vg-error slot="error" variant="inline" heading="Couldn’t load this customer." message="The order is still shown below."></vg-error>
+        <div slot="ready" class="ex-stack">
+          <p><strong>Camille Durand</strong> · camille.durand@example.com</p>
+          <p>Customer since March 2021 · 14 orders · 2 refunded, 129,50 € in all</p>
+          <p>Open now: order #4821, 84,00 €, damaged on arrival</p>
+        </div>
+      </vg-async>
+    </div>
+  </vg-state-switcher>
+  <p class="ex-ev" id="sw-ev" data-nocode data-nocard>Choose a state to see the event.</p>
+  <script type="module" data-nocode>
+    const ev = document.getElementById('sw-ev');
+    document.getElementById('sw').addEventListener('vg-force-state', (e) => { ev.textContent = `vg-force-state { state: "${e.detail.state}" }`; });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long and slow, handled by the host" note="The switcher cannot fake long content or a slow network on its own: it emits vg-force-state and the host swaps in worst-case data or delays the request.">
+  <vg-state-switcher id="sw" states='["live","long","slow","error"]'>
+    <div class="ex-panel ex-medium">
+      <vg-async id="as" label="customer details">
+        <vg-skeleton slot="loading" variant="text" lines="3"></vg-skeleton>
+        <div slot="ready" class="ex-stack" id="as-body"></div>
+      </vg-async>
+    </div>
+  </vg-state-switcher>
+  <script type="module">
+    const NORMAL = ['Camille Durand · camille.durand@example.com', 'Open now: order #4821, 84,00 €'];
+    const LONG = ['Maximiliane-Friederike von Hohenlohe-Waldenburg-Schillingsfürst · maximiliane.friederike@schillingsfuerst-familienstiftung.example', 'Open now: order #99100221, 1 284 950,50 €, arrived late, then the replacement arrived damaged, then the second replacement was the wrong size'];
+    let rows = NORMAL, latency = 400;
+    const as = document.getElementById('as');
+    as.addEventListener('vg-async-settled', (e) => {
+      if (e.detail.status === 'ready') document.getElementById('as-body').replaceChildren(...e.detail.data.map((t) => Object.assign(document.createElement('p'), { textContent: t, style: 'margin: 0' })));
+    });
+    as.load = async () => { await new Promise((r) => setTimeout(r, latency)); return rows; };
+    document.getElementById('sw').addEventListener('vg-force-state', (e) => {
+      rows = e.detail.state === 'long' ? LONG : NORMAL;
+      latency = e.detail.state === 'slow' ? 3000 : 400;
+      if (['live', 'long', 'slow'].includes(e.detail.state)) as.run();
+    });
+  </script>
+</vg-example>

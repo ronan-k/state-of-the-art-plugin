@@ -1,0 +1,135 @@
+{
+ "tag": "vg-handoff",
+ "name": "Hand-off",
+ "d": "Passing a task to a person",
+ "lib": "agent",
+ "code": "AG·10",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "draft",
+   "title": "Before handing off",
+   "note": "Passing the task to a person: who gets it, why, and exactly what goes with it. Untick anything that should not travel; the summary is always sent.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-handoff id=\"ho\"></vg-handoff>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"ho-pick\">Léa picks it up</button>\n  <button type=\"button\" id=\"ho-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"ho-ev\">Untick an item, then hand off.</p>\n</div>\n<script type=\"module\">\n  const fresh = () => ({\n    to: { name: 'Léa Martin', role: 'Finance lead · usually answers within 2 hours' },\n    reason: 'The card used for order #4907 has expired, so the refund of 212,50 € cannot go back to it. Paying by bank transfer needs Finance approval.',\n    context: [\n      { id: 'summary', label: 'Summary of the case', detail: '3 steps done, refund refused by the payment provider', required: true },\n      { id: 'order', label: 'Order #4907 and its payment record', detail: 'Bastien Leroy · 212,50 € · card ending 0931' },\n      { id: 'thread', label: 'Ticket #9931, full conversation', detail: '6 messages, including the customer’s phone number' },\n      { id: 'notes', label: 'The agent’s working notes', detail: 'Draft reasoning, not checked', included: false },\n    ],\n    status: 'draft',\n  });\n  const el = document.getElementById('ho');\n  const ev = document.getElementById('ho-ev');\n  el.handoff = fresh();\n  for (const name of ['vg-handoff-context', 'vg-handoff-request', 'vg-handoff-cancel']) {\n    el.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail.included || e.detail.to?.name || '')}`; });\n  }\n  document.getElementById('ho-pick').addEventListener('click', () => {\n    if (el.handoff.status !== 'requested') { ev.textContent = 'Hand it off first.'; return; }\n    el.handoff = { ...el.handoff, status: 'picked-up', pickedUpBy: 'Léa Martin', pickedUpAt: Date.now() };\n  });\n  document.getElementById('ho-reset').addEventListener('click', () => { el.handoff = fresh(); ev.textContent = 'Untick an item, then hand off.'; });\n</script>",
+   "code": "<vg-handoff id=\"ho\"></vg-handoff>\n<button type=\"button\" id=\"ho-pick\">Léa picks it up</button>\n<button type=\"button\" id=\"ho-reset\">Reset</button>\n<p id=\"ho-ev\">Untick an item, then hand off.</p>\n<script type=\"module\">\n  const fresh = () => ({\n    to: { name: 'Léa Martin', role: 'Finance lead · usually answers within 2 hours' },\n    reason: 'The card used for order #4907 has expired, so the refund of 212,50 € cannot go back to it. Paying by bank transfer needs Finance approval.',\n    context: [\n      { id: 'summary', label: 'Summary of the case', detail: '3 steps done, refund refused by the payment provider', required: true },\n      { id: 'order', label: 'Order #4907 and its payment record', detail: 'Bastien Leroy · 212,50 € · card ending 0931' },\n      { id: 'thread', label: 'Ticket #9931, full conversation', detail: '6 messages, including the customer’s phone number' },\n      { id: 'notes', label: 'The agent’s working notes', detail: 'Draft reasoning, not checked', included: false },\n    ],\n    status: 'draft',\n  });\n  const el = document.getElementById('ho');\n  const ev = document.getElementById('ho-ev');\n  el.handoff = fresh();\n  for (const name of ['vg-handoff-context', 'vg-handoff-request', 'vg-handoff-cancel']) {\n    el.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail.included || e.detail.to?.name || '')}`; });\n  }\n  document.getElementById('ho-pick').addEventListener('click', () => {\n    if (el.handoff.status !== 'requested') { ev.textContent = 'Hand it off first.'; return; }\n    el.handoff = { ...el.handoff, status: 'picked-up', pickedUpBy: 'Léa Martin', pickedUpAt: Date.now() };\n  });\n  document.getElementById('ho-reset').addEventListener('click', () => { el.handoff = fresh(); ev.textContent = 'Untick an item, then hand off.'; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "waiting",
+   "title": "Requested, waiting",
+   "note": "After the request the same card tracks it until someone picks it up, and it can be cancelled until then.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-handoff id=\"ho\"></vg-handoff>\n<div class=\"ex-bar\" data-nocode>\n  <p class=\"ex-ev\" id=\"ho-ev\">Cancel the request to see the event.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('ho');\n  el.handoff = {\n    to: { name: 'Inès Roche', role: 'Returns desk' },\n    reason: 'Nadia Benali asks for a replacement in a colour that is out of stock until January. Offering a different item is outside what the agent may decide.',\n    context: [\n      { id: 'summary', label: 'Summary of the case', required: true },\n      { id: 'ticket', label: 'Ticket #9958, full conversation', detail: '4 messages' },\n      { id: 'stock', label: 'Stock levels for the Arc lamp', detail: 'Brass out of stock, black and white available' },\n    ],\n    status: 'requested', requestedAt: Date.now() - 12 * 60_000,\n  };\n  el.addEventListener('vg-handoff-cancel', (e) => { document.getElementById('ho-ev').textContent = `vg-handoff-cancel ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-handoff id=\"ho\"></vg-handoff>\n<p id=\"ho-ev\">Cancel the request to see the event.</p>\n<script type=\"module\">\n  const el = document.getElementById('ho');\n  el.handoff = {\n    to: { name: 'Inès Roche', role: 'Returns desk' },\n    reason: 'Nadia Benali asks for a replacement in a colour that is out of stock until January. Offering a different item is outside what the agent may decide.',\n    context: [\n      { id: 'summary', label: 'Summary of the case', required: true },\n      { id: 'ticket', label: 'Ticket #9958, full conversation', detail: '4 messages' },\n      { id: 'stock', label: 'Stock levels for the Arc lamp', detail: 'Brass out of stock, black and white available' },\n    ],\n    status: 'requested', requestedAt: Date.now() - 12 * 60_000,\n  };\n  el.addEventListener('vg-handoff-cancel', (e) => { document.getElementById('ho-ev').textContent = `vg-handoff-cancel ${JSON.stringify(e.detail)}`; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Picked up",
+   "note": "Once a person has it, the card names them and when, and the agent steps back.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-handoff id=\"ho\"></vg-handoff>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  document.getElementById('ho').handoff = {\n    to: { name: 'Léa Martin', role: 'Finance lead' },\n    reason: 'Paying Bastien Leroy back by bank transfer needs Finance approval.',\n    context: [\n      { id: 'summary', label: 'Summary of the case', required: true },\n      { id: 'order', label: 'Order #4907 and its payment record' },\n      { id: 'notes', label: 'The agent’s working notes', included: false },\n    ],\n    status: 'picked-up', requestedAt: now - 48 * min, pickedUpBy: 'Léa Martin', pickedUpAt: now - 9 * min,\n  };\n</script>",
+   "code": "<vg-handoff id=\"ho\"></vg-handoff>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  document.getElementById('ho').handoff = {\n    to: { name: 'Léa Martin', role: 'Finance lead' },\n    reason: 'Paying Bastien Leroy back by bank transfer needs Finance approval.',\n    context: [\n      { id: 'summary', label: 'Summary of the case', required: true },\n      { id: 'order', label: 'Order #4907 and its payment record' },\n      { id: 'notes', label: 'The agent’s working notes', included: false },\n    ],\n    status: 'picked-up', requestedAt: now - 48 * min, pickedUpBy: 'Léa Martin', pickedUpAt: now - 9 * min,\n  };\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "draft",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "escalate transfer human person agent support",
+ "registry": "agent-ux-handoff",
+ "file": "agent/handoff.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "handoff",
+   "attr": "handoff",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ to: { name, role? }, reason, context: [{ id, label, detail?, included?, required? }], status: 'draft'|'requested'|'picked-up'|'cancelled', requestedAt?, pickedUpBy?, pickedUpAt? }"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-handoff-context",
+   "cancelable": false
+  },
+  {
+   "name": "vg-handoff-request",
+   "cancelable": true
+  },
+  {
+   "name": "vg-handoff-cancel",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-after.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>handoff</code></td><td>object</td><td><code>{ to: { name, role? }, reason, context: [{ id, label, detail?, included?, required? }], status: 'draft'|'requested'|'picked-up'|'cancelled', requestedAt?, pickedUpBy?, pickedUpAt? }</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-handoff-context</code></td><td><code>{ included: [ids] }</code></td><td>A checklist item was ticked or unticked</td></tr><tr><td><code>vg-handoff-request</code></td><td><code>{ to, reason, included }</code></td><td>Cancelable. Status becomes <code>requested</code>.</td></tr><tr><td><code>vg-handoff-cancel</code></td><td><code>{ to }</code></td><td>Cancelable. Status becomes <code>cancelled</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>The host moves it to <code>picked-up</code> by assigning a new <code>handoff</code> object. Checklist items are native checkboxes; <code>required</code> items are always sent and cannot be unticked.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_after-util.js",
+  "agent/_tiers.js",
+  "agent/handoff.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-handoff",
+  "url": "https://agent-ux.example/registry/r/agent-ux-handoff.json",
+  "wrapper": "registry/react/handoff.tsx",
+  "target": "components/agent-ux/handoff.tsx",
+  "component": "VgHandoff",
+  "handlers": [
+   "onContext",
+   "onRequest",
+   "onCancel"
+  ]
+ },
+ "usedBy": [
+  "vg-clarify",
+  "vg-failure"
+ ],
+ "usedIn": [
+  {
+   "label": "Overnight queue",
+   "block": "overnight-queue"
+  }
+ ],
+ "prev": "vg-failure",
+ "next": "vg-plan"
+}

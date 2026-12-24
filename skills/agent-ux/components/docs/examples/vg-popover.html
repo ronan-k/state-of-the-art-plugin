@@ -1,0 +1,23 @@
+<vg-example id="overview" height="300" title="Where a price comes from" note="A detail on demand. The page stays alive; Escape or a click elsewhere puts it away." card>
+  <vg-popover id="po" label="24,90 €" heading="24,90 €, in detail">
+    <p>Monthly box, 19,90 €</p>
+    <p>Delivery in 48 hours, 5,00 €</p>
+    <a href="#rates">All delivery rates</a>
+  </vg-popover>
+  <script type="module" data-nocode>
+    if (document.documentElement.classList.contains('fr-fit-card')) document.getElementById('po').show();
+  </script>
+</vg-example>
+
+<vg-example id="settings" height="300" title="Two settings" note="Small controls live well in it: the change shows on the page behind.">
+  <p id="ps-text">Take the 08:42 to Lisbon, gate B14.</p>
+  <vg-popover label="Reading" heading="Reading" width="260">
+    <p><label>Text size<br><input type="range" id="ps-size" min="14" max="30" value="16" autofocus></label></p>
+    <p><label><input type="checkbox" id="ps-wide"> More space between letters</label></p>
+  </vg-popover>
+  <script type="module">
+    const text = document.getElementById('ps-text');
+    document.getElementById('ps-size').addEventListener('input', (e) => { text.style.fontSize = `${e.target.value / 16}rem`; });
+    document.getElementById('ps-wide').addEventListener('change', (e) => { text.style.letterSpacing = e.target.checked ? '0.08em' : ''; });
+  </script>
+</vg-example>

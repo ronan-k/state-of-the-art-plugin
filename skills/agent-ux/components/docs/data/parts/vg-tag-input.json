@@ -1,0 +1,207 @@
+{
+ "tag": "vg-tag-input",
+ "name": "Tag input",
+ "d": "Words become chips; heard ones fly in, removed ones shrink",
+ "lib": "inputs",
+ "code": "IN·08",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Chips that land",
+   "note": "Type a word and press Enter, or paste a list. The buttons show the assistant hearing them: each chip leaves from the word that was said.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <p class=\"ex-prose\" id=\"ti-said\" style=\"margin-top: 0\">“We are four, no <span data-w=\"Peanuts\">peanuts</span>, and Jo can’t stand <span data-w=\"Coriander\">coriander</span> or <span data-w=\"Raw onion\">raw onion</span>.”</p>\n  <vg-tag-input id=\"ti\" label=\"Things we avoid\" name=\"avoid\" values='[\"Shellfish\",\"Aubergine\",\"Blue cheese\"]'></vg-tag-input>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"ti-hear\">Hear the sentence</button>\n  <button type=\"button\" id=\"ti-undo\">Take them back</button>\n  <button type=\"button\" id=\"ti-clear\">Remove all</button>\n  <p class=\"ex-ev\" id=\"ti-ev\">Backspace in the empty box: once to point at the last chip, twice to remove it.</p>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('ti');\n  const words = [...document.querySelectorAll('#ti-said [data-w]')];\n  const ev = document.getElementById('ti-ev');\n  document.getElementById('ti-hear').addEventListener('click', () => {\n    words.forEach((w, i) => setTimeout(() => field.add([w.dataset.w], w), i * 70));\n  });\n  document.getElementById('ti-undo').addEventListener('click', () => field.drop(words.map((w) => w.dataset.w)));\n  document.getElementById('ti-clear').addEventListener('click', () => field.clear());\n  if (document.documentElement.classList.contains('fr-fit-card')) setTimeout(() => document.getElementById('ti-hear').click(), 900);\n  field.addEventListener('vg-tags-change', (e) => { ev.textContent = `vg-tags-change: ${JSON.stringify({ added: e.detail.added, removed: e.detail.removed })}`; });\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <p class=\"ex-prose\" id=\"ti-said\" style=\"margin-top: 0\">“We are four, no <span data-w=\"Peanuts\">peanuts</span>, and Jo can’t stand <span data-w=\"Coriander\">coriander</span> or <span data-w=\"Raw onion\">raw onion</span>.”</p>\n  <vg-tag-input id=\"ti\" label=\"Things we avoid\" name=\"avoid\" values='[\"Shellfish\",\"Aubergine\",\"Blue cheese\"]'></vg-tag-input>\n</div>\n<button type=\"button\" id=\"ti-hear\">Hear the sentence</button>\n<button type=\"button\" id=\"ti-undo\">Take them back</button>\n<button type=\"button\" id=\"ti-clear\">Remove all</button>\n<p id=\"ti-ev\">Backspace in the empty box: once to point at the last chip, twice to remove it.</p>\n<script type=\"module\">\n  const field = document.getElementById('ti');\n  const words = [...document.querySelectorAll('#ti-said [data-w]')];\n  const ev = document.getElementById('ti-ev');\n  document.getElementById('ti-hear').addEventListener('click', () => {\n    words.forEach((w, i) => setTimeout(() => field.add([w.dataset.w], w), i * 70));\n  });\n  document.getElementById('ti-undo').addEventListener('click', () => field.drop(words.map((w) => w.dataset.w)));\n  document.getElementById('ti-clear').addEventListener('click', () => field.clear());\n  if (document.documentElement.classList.contains('fr-fit-card')) setTimeout(() => document.getElementById('ti-hear').click(), 900);\n  field.addEventListener('vg-tags-change', (e) => { ev.textContent = `vg-tags-change: ${JSON.stringify({ added: e.detail.added, removed: e.detail.removed })}`; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "states",
+   "title": "Empty, filled, full, off",
+   "note": "A limit is counted at the end of the label. A repeated word makes the one already there jump.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-tag-input label=\"Invite\" placeholder=\"A name or an email\" optional></vg-tag-input>\n    <vg-tag-input label=\"Labels\" values='[\"damaged\",\"glassware\"]' filled filled-note=\"From the ticket and its photo\"></vg-tag-input>\n    <vg-tag-input label=\"Three words for this place\" values='[\"windy\",\"kind\",\"far\"]' max=\"3\"></vg-tag-input>\n    <vg-tag-input label=\"Regions served\" values='[\"Brittany\",\"Normandy\"]' disabled></vg-tag-input>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-tag-input label=\"Invite\" placeholder=\"A name or an email\" optional></vg-tag-input>\n    <vg-tag-input label=\"Labels\" values='[\"damaged\",\"glassware\"]' filled filled-note=\"From the ticket and its photo\"></vg-tag-input>\n    <vg-tag-input label=\"Three words for this place\" values='[\"windy\",\"kind\",\"far\"]' max=\"3\"></vg-tag-input>\n    <vg-tag-input label=\"Regions served\" values='[\"Brittany\",\"Normandy\"]' disabled></vg-tag-input>\n  </div>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Many, and long",
+   "note": "Chips wrap, long ones break inside.",
+   "stage": "pad",
+   "width": 380,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <vg-tag-input label=\"Allergens on the label\" values='[\"Gluten\",\"Milk\",\"Eggs\",\"Sesame\",\"Mustard\",\"Celery\",\"Sulphur dioxide and sulphites at more than 10 mg per kilo\",\"Lupin\",\"Molluscs\"]'></vg-tag-input>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <vg-tag-input label=\"Allergens on the label\" values='[\"Gluten\",\"Milk\",\"Eggs\",\"Sesame\",\"Mustard\",\"Celery\",\"Sulphur dioxide and sulphites at more than 10 mg per kilo\",\"Lupin\",\"Molluscs\"]'></vg-tag-input>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 520,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "tags chips tokens pills keywords allergies list input remove add paste voice",
+ "registry": "agent-ux-tag-input",
+ "file": "inputs/tag-input.js",
+ "module": "inputs/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the chips are: \"Things we avoid\""
+  },
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": true,
+   "doc": "Key in events and in a surrounding form (sent once per chip)"
+  },
+  {
+   "name": "values",
+   "attr": "values",
+   "type": "Array",
+   "reflect": false,
+   "doc": "The chips, as plain strings"
+  },
+  {
+   "name": "placeholder",
+   "attr": "placeholder",
+   "type": "String",
+   "reflect": false,
+   "doc": "Shown in the empty part of the box. Empty: \"Add one\", in the language of the page."
+  },
+  {
+   "name": "max",
+   "attr": "max",
+   "type": "Number",
+   "reflect": false,
+   "doc": "Most chips accepted (0: no limit)"
+  },
+  {
+   "name": "hint",
+   "attr": "hint",
+   "type": "String",
+   "reflect": false,
+   "doc": "One line of help above the box"
+  },
+  {
+   "name": "error",
+   "attr": "error",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is wrong, in words"
+  },
+  {
+   "name": "optional",
+   "attr": "optional",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Say \"(optional)\" after the label"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Seen, not changed"
+  },
+  {
+   "name": "filled",
+   "attr": "filled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The assistant wrote these"
+  },
+  {
+   "name": "filledNote",
+   "attr": "filled-note",
+   "type": "String",
+   "reflect": false,
+   "doc": "Where the assistant took them from"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ optional?: string, filledBy?: string, ofMax?: string, remove?: string, addedAll?: string, removedAll?: string, addOne?: string, chips?: string, pressAgain?: string, alreadyThere?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-tags-change",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "inputs/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Words as chips. A pasted list is cut at commas, semicolons and lines. Given where the words were said, chips fly from there to their place; removed, they shrink.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>What the chips are: &quot;Things we avoid&quot;</td></tr><tr><td><code>name</code></td><td>string</td><td></td><td>Key in events and in a surrounding form (sent once per chip)</td></tr><tr><td><code>values</code></td><td>array</td><td></td><td>The chips, as plain strings</td></tr><tr><td><code>placeholder</code></td><td>string</td><td></td><td>Shown in the empty part of the box. Empty: &quot;Add one&quot;, in the language of the page.</td></tr><tr><td><code>max</code></td><td>number</td><td></td><td>Most chips accepted (0: no limit)</td></tr><tr><td><code>hint</code></td><td>string</td><td></td><td>One line of help above the box</td></tr><tr><td><code>error</code></td><td>string</td><td></td><td>What is wrong, in words</td></tr><tr><td><code>optional</code></td><td>boolean</td><td></td><td>Say &quot;(optional)&quot; after the label</td></tr><tr><td><code>disabled</code></td><td>boolean</td><td></td><td>Seen, not changed</td></tr><tr><td><code>filled</code></td><td>boolean</td><td></td><td>The assistant wrote these</td></tr><tr><td><code>filledNote</code> (<code>filled-note</code>)</td><td>string</td><td></td><td>Where the assistant took them from</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ optional?: string, filledBy?: string, ofMax?: string, remove?: string, addedAll?: string, removedAll?: string, addOne?: string, chips?: string, pressAgain?: string, alreadyThere?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-tags-change</code></td><td><code>{ name, values, added, removed }</code></td><td>After each change</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Enter / comma</td><td>Adds the word</td></tr><tr><td>Backspace</td><td>In the empty box: points at the last chip, then removes it</td></tr><tr><td>Tab</td><td>Goes through the × of each chip</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>add(words, from)</code></td><td>Adds chips; <code>from</code> is the element, or one per word, they fly from</td></tr><tr><td><code>drop(words)</code></td><td>Shrinks these out, returns a promise</td></tr><tr><td><code>clear()</code></td><td>Shrinks them all out</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "inputs/_field.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "inputs/tag-input.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-tag-input",
+  "url": "https://agent-ux.example/registry/r/agent-ux-tag-input.json",
+  "wrapper": "registry/react/tag-input.tsx",
+  "target": "components/agent-ux/tag-input.tsx",
+  "component": "VgTagInput",
+  "handlers": [
+   "onChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-select",
+ "next": "vg-text-field"
+}

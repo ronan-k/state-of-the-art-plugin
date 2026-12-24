@@ -1,0 +1,229 @@
+/* Lapcount — race timing.
+   "Lapcount times amateur races to the hundredth; when a chip misses the line, the agent finds the lost
+   lap on the recording and puts the runner back in the results."
+
+   The look of a desktop profiler: everything that happens is a track on a timeline.
+   Type     Helvetica Neue for names, Lucida Grande for reading at small sizes, Monaco for every figure.
+   Colour   Graphite window. Each kind of action is a track colour: violet reads, green writes, amber waits.
+            The blue is the playhead, and only the playhead.
+   Shape    A toolbar strip with a ruler of ticks, a time grid behind the content, a thick lane at the left,
+            rows ruled like a table with the figures on the right.
+   Motion   The playhead. Things are swept in at one constant speed and stop dead on a tick. */
+
+/* Off a Mac, the brand's own faces are missing. This name stands for fonts that Windows or Android already ship, resized to take
+   the room the Mac face takes. Nothing is downloaded: local() only. */
+@font-face { font-family: "Lapcount Verdana"; src: local("Verdana"); font-weight: 100 500; size-adjust: 95%; }
+@font-face { font-family: "Lapcount Verdana"; src: local("Verdana Bold"), local("Verdana-Bold"); font-weight: 600 900; size-adjust: 92%; }
+
+:root[data-brand="lapcount"] {
+  --vg-font-sans: "Lucida Grande", "Lapcount Verdana", "Segoe UI", Tahoma, Roboto, sans-serif;
+  --vg-font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --vg-font-mono: Monaco, "Lucida Console", "DejaVu Sans Mono", monospace;
+  --vg-text-2xs: 12px;
+  --vg-text-xs: 13px;
+  --vg-text-sm: 13.5px;
+  --vg-text-md: 14px;
+  --vg-text-lg: 17px;
+  --vg-text-xl: 21px;
+  --vg-text-2xl: 30px;
+  --vg-leading-tight: 1.22;
+  --vg-tracking-caps: 0.04em;
+
+  --vg-s-3: 5px;
+  --vg-s-4: 8px;
+  --vg-s-5: 11px;
+  --vg-s-6: 14px;
+  --vg-s-7: 22px;
+  --vg-s-8: 30px;
+
+  --vg-radius-sm: 3px;
+  --vg-radius: 9px;
+  --vg-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.42), 0 0 0 1px var(--vg-line-strong);
+  --vg-shadow-raised: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 10px 28px rgb(0 0 0 / 0.2);
+  --vg-control-h: 29px;
+  --vg-control-h-sm: 24px;
+
+  --vg-btn-radius: 6px;
+  --vg-btn-weight: 500;
+  --vg-btn-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.28);
+  --vg-btn-shadow-active: inset 0 2px 4px rgb(0 0 0 / 0.34);
+  --vg-field-radius: 5px;
+  --vg-field-shadow: inset 0 1px 3px rgb(0 0 0 / 0.2);
+  --vg-tier-radius: 3px;
+  --vg-tier-weight: 600;
+  --vg-tier-tracking: 0;
+  --vg-caps-transform: none;
+  --vg-caps-weight: 600;
+  --vg-heading-weight: 600;
+  --vg-heading-tracking: -0.005em;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-arc: 0;
+  --vg-act-dot-size: 16px;
+  --vg-act-halo: 0px;
+  --vg-act-dot-shape: polygon(15% 0, 85% 0, 85% 45%, 56% 70%, 56% 100%, 44% 100%, 44% 70%, 15% 45%);
+  --vg-act-trail: line;
+  --vg-act-ring-w: 1px;
+
+  /* Anatomy: a document window with a timeline in it */
+  /* The pattern keeps to the margins: nothing runs behind what is read */
+  --vg-page-image: linear-gradient(90deg, transparent calc(50% - 610px), var(--vg-bg) calc(50% - 610px) calc(50% + 610px), transparent calc(50% + 610px)), repeating-linear-gradient(90deg, color-mix(in srgb, var(--vg-line) 60%, transparent) 0 1px, transparent 1px 60px);
+  --vg-frame-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--vg-line) 45%, transparent) 0 1px, transparent 1px 60px);
+  --vg-frame-border: 1px solid var(--vg-line-strong);
+  --vg-frame-shadow: 0 10px 28px rgb(0 0 0 / 0.2);
+  --vg-head-image:
+    repeating-linear-gradient(90deg, var(--vg-line-strong) 0 1px, transparent 1px 60px) 0 100% / 100% 9px no-repeat,
+    repeating-linear-gradient(90deg, var(--vg-line-strong) 0 1px, transparent 1px 12px) 0 100% / 100% 5px no-repeat;
+  --vg-head-bg: var(--vg-surface-2);
+  --vg-head-pad: 20px;
+  --vg-head-rule: 1px solid var(--vg-line-strong);
+  --vg-mark-w: 10px;
+  --vg-mark-gap: 10px;
+  --vg-title-size: 17px;
+  --vg-rows-cols: minmax(0, 1fr) auto;
+  --vg-kv-pad: 1px;
+  --vg-kv-rule: 1px solid var(--vg-line);
+  --vg-kv-justify: end;
+  --vg-foot-bg: var(--vg-surface-2);
+  --vg-foot-rule: 1px solid var(--vg-line-strong);
+
+  /* Voice mode: a recording: the voice is a track across the screen, words are pinned to it */
+  --vg-voice-mark-flow: row;
+  --vg-voice-mark-justify: stretch;
+  --vg-voice-mark-margin: 0;
+  --vg-voice-mark-scale: 0.8;
+  --vg-voice-disc-w: 100%;
+  --vg-voice-disc-h: 92px;
+  --vg-voice-disc-bg: repeating-linear-gradient(90deg, var(--vg-line-strong) 0 1px, transparent 1px 12px) 0 100% / 100% 6px no-repeat, repeating-linear-gradient(90deg, var(--vg-line) 0 1px, transparent 1px 60px), var(--vg-surface);
+  --vg-voice-disc-border: 1px solid var(--vg-line-strong);
+  --vg-voice-disc-radius: 6px;
+  --vg-voice-disc-shadow: none;
+  --vg-voice-said-size: 25px;
+  --vg-voice-said-weight: 600;
+  --vg-voice-key-bg: var(--vg-read-soft);
+  --vg-voice-key-fg: var(--vg-read);
+  --vg-voice-key-radius: 0px;
+  --vg-voice-key-ease: linear;
+  --vg-voice-btn-radius: 6px;
+  --vg-voice-controls-gap: 8px;
+
+  /* Motion: one speed, no ease, a hard stop */
+  --vg-dur-1: 80ms;
+  --vg-dur-2: 210ms;
+  --vg-dur-3: 360ms;
+  --vg-ease-out: cubic-bezier(0.25, 0.25, 0.6, 1);
+  --vg-ease-in-out: linear;
+  --vg-spring-snappy: cubic-bezier(0.25, 0.25, 0.6, 1);
+  --vg-spring-gentle: cubic-bezier(0.25, 0.25, 0.6, 1);
+  --vg-spring-snappy-dur: 210ms;
+  --vg-spring-gentle-dur: 360ms;
+  --vg-stagger-step: 36ms;
+  --vg-stagger-max: 288ms;
+  --vg-enter-distance: 12px;
+  --vg-exit-distance: 0px;
+  --vg-swap-distance: 6px;
+  --vg-press-scale: 1;
+  --vg-press-filter: brightness(0.88);
+
+  --vg-bg: #dfe1e6;
+  --vg-surface: #fafafc;
+  --vg-surface-2: #eaebef;
+  --vg-line: #cfd2d9;
+  --vg-line-strong: #7f8490;
+  --vg-fg: #16181d;
+  --vg-fg-2: #3b3f47;
+  --vg-fg-3: #4f535c;
+  --vg-ink: #0a57c9;
+  --vg-ink-hover: #0846a3;
+  --vg-on-ink: #ffffff;
+  --vg-ink-soft: #d9e7fd;
+  --vg-read: #6a3fc0;
+  --vg-read-soft: #ebe3fb;
+  --vg-write: #0b6b45;
+  --vg-write-soft: #d5f1e3;
+  --vg-costly: #8f4a00;
+  --vg-costly-soft: #ffe8c9;
+  --vg-ok: #1c6e2e;
+  --vg-ok-soft: #daf2de;
+  --vg-warn: #7d5200;
+  --vg-warn-soft: #fdeec4;
+  --vg-fail: #b81f2e;
+  --vg-fail-soft: #fde2e4;
+}
+
+/* Dark: the mode it is known by */
+:root[data-brand="lapcount"][data-theme="dark"] {
+  --vg-bg: #17181b;
+  --vg-surface: #222327;
+  --vg-surface-2: #2d2f35;
+  --vg-line: #383a42;
+  --vg-line-strong: #858a96;
+  --vg-fg: #f3f4f6;
+  --vg-fg-2: #c9ccd3;
+  --vg-fg-3: #abafb9;
+  --vg-ink: #57a8ff;
+  --vg-ink-hover: #83bfff;
+  --vg-on-ink: #04172e;
+  --vg-ink-soft: #16324f;
+  --vg-read: #c3a6ff;
+  --vg-read-soft: #35284f;
+  --vg-write: #55dba6;
+  --vg-write-soft: #123d2d;
+  --vg-costly: #ffb650;
+  --vg-costly-soft: #47310d;
+  --vg-ok: #6fdc84;
+  --vg-ok-soft: #173d20;
+  --vg-warn: #f5cf5b;
+  --vg-warn-soft: #40350f;
+  --vg-fail: #ff8d86;
+  --vg-fail-soft: #4c1d1d;
+}
+
+/* ---- generated by `node themes/_sync.mjs` from the blocks above and themes/brand.js: do not edit below ---- */
+@media (prefers-color-scheme: dark) {
+  :root[data-brand="lapcount"]:not([data-theme="light"]) {
+    --vg-bg: #17181b;
+    --vg-surface: #222327;
+    --vg-surface-2: #2d2f35;
+    --vg-line: #383a42;
+    --vg-line-strong: #858a96;
+    --vg-fg: #f3f4f6;
+    --vg-fg-2: #c9ccd3;
+    --vg-fg-3: #abafb9;
+    --vg-ink: #57a8ff;
+    --vg-ink-hover: #83bfff;
+    --vg-on-ink: #04172e;
+    --vg-ink-soft: #16324f;
+    --vg-read: #c3a6ff;
+    --vg-read-soft: #35284f;
+    --vg-write: #55dba6;
+    --vg-write-soft: #123d2d;
+    --vg-costly: #ffb650;
+    --vg-costly-soft: #47310d;
+    --vg-ok: #6fdc84;
+    --vg-ok-soft: #173d20;
+    --vg-warn: #f5cf5b;
+    --vg-warn-soft: #40350f;
+    --vg-fail: #ff8d86;
+    --vg-fail-soft: #4c1d1d;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-brand="lapcount"] {
+    --vg-dur-1: 0ms;
+    --vg-dur-2: 0ms;
+    --vg-dur-3: 0ms;
+    --vg-spring-snappy-dur: 0ms;
+    --vg-spring-gentle-dur: 0ms;
+    --vg-spring-firm-dur: 0ms;
+    --vg-spring-playful-dur: 0ms;
+    --vg-stagger-step: 0ms;
+    --vg-stagger-max: 0ms;
+    --vg-enter-distance: 0px;
+    --vg-exit-distance: 0px;
+    --vg-swap-distance: 0px;
+    --vg-press-scale: 1;
+    --vg-press-x: 0px;
+    --vg-press-y: 0px;
+  }
+}

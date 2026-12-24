@@ -1,0 +1,27 @@
+{
+ "id": "credit-wait",
+ "tag": "credit-wait",
+ "name": "Waiting",
+ "d": "A wait with steps the customer understands. The last step is theirs: no credit is issued without their yes.",
+ "examples": [
+  {
+   "id": "screen",
+   "title": "Waiting",
+   "note": "A wait with steps the customer understands. The last step is theirs: no credit is issued without their yes.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [
+    "../client/index.js"
+   ],
+   "body": "<vg-app-bar brand=\"segfault\" back></vg-app-bar>\n<vg-waiting id=\"wait\" heading=\"Working out your downtime credit\" pace=\"1100\"\n  lede=\"fra-2 was down for 37 hours. Your plan credits every hour past the first 4.\"\n  note=\"No money moves until you approve the amount.\"></vg-waiting>\n<script type=\"module\">\n  const wait = document.getElementById('wait');\n  wait.steps = [\n    { label: 'Matching the outage to bm-xl-17', detail: '14 Dec 03:10 to 15 Dec 16:10' },\n    { label: 'Counting hours past your limit', detail: '33 hours' },\n    { label: 'Applying it to invoice INV-7740', detail: 'Credit of €84' },\n    { label: 'Waiting for your yes' },\n  ];\n  setTimeout(() => wait.play(), 60);\n</script>\n<script type=\"module\" data-nocode>\n  // The preview frame can dress the phone in another brand: the app bar follows it.\n  const worn = document.querySelector('vg-phone')?.getAttribute('brand');\n  if (worn) document.querySelector('vg-app-bar').brand = worn;\n</script>",
+   "code": "<vg-app-bar brand=\"segfault\" back></vg-app-bar>\n<vg-waiting id=\"wait\" heading=\"Working out your downtime credit\" pace=\"1100\"\n  lede=\"fra-2 was down for 37 hours. Your plan credits every hour past the first 4.\"\n  note=\"No money moves until you approve the amount.\"></vg-waiting>\n<script type=\"module\">\n  const wait = document.getElementById('wait');\n  wait.steps = [\n    { label: 'Matching the outage to bm-xl-17', detail: '14 Dec 03:10 to 15 Dec 16:10' },\n    { label: 'Counting hours past your limit', detail: '33 hours' },\n    { label: 'Applying it to invoice INV-7740', detail: 'Credit of €84' },\n    { label: 'Waiting for your yes' },\n  ];\n  setTimeout(() => wait.play(), 60);\n</script>",
+   "react": ""
+  }
+ ],
+ "parts": [
+  "vg-app-bar",
+  "vg-waiting"
+ ]
+}

@@ -1,0 +1,39 @@
+<vg-example id="overview" height="330" title="What a button can do" note="Arrows move, letters jump to a name, Escape gives focus back to the button." card>
+  <vg-menu id="mu" label="New" icon="plus"></vg-menu>
+  <p class="ex-ev" id="mu-ev" data-nocode data-nocard>Choose something to see the event.</p>
+  <script type="module">
+    const menu = document.getElementById('mu');
+    menu.items = [
+      { id: 'text', label: 'Paste a recipe', icon: 'file' },
+      { id: 'link', label: 'From a link', icon: 'link' },
+      { id: 'voice', label: 'Say it out loud', icon: 'mic' },
+      { id: 'photo', label: 'From a photo', icon: 'eye', hint: 'Soon', disabled: true },
+      { id: 'clear', label: 'Empty the draft', icon: 'trash', danger: true, group: 'Draft' },
+    ];
+  </script>
+  <script type="module" data-nocode>
+    const menu = document.getElementById('mu');
+    menu.addEventListener('vg-select', (e) => { document.getElementById('mu-ev').textContent = `vg-select ${e.detail.id}`; });
+    if (document.documentElement.classList.contains('fr-fit-card')) menu.show();
+  </script>
+</vg-example>
+
+<vg-example id="slotted" height="330" title="Behind your own button" note="Any button can be the trigger: put it in the trigger slot. align end keeps the list on the page.">
+  <div class="ex-row-center">
+    <p>Saddle bag, cognac, No. 212</p>
+    <vg-menu id="ms" align="end" label="Actions for No. 212"><button slot="trigger" type="button" class="ex-btn" aria-label="More for No. 212">…</button></vg-menu>
+  </div>
+  <script type="module">
+    document.getElementById('ms').items = [
+      { id: 'letter', label: 'Write to the client', icon: 'mail' }, { id: 'copy', label: 'Duplicate the order', icon: 'copy' },
+      { id: 'stop', label: 'Stop the work', icon: 'stop', danger: true, group: 'Bench' },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="long" height="330" title="Long names, many of them" note="Long labels wrap, and a long list scrolls inside the window.">
+  <vg-menu id="ml" label="Move to a race"></vg-menu>
+  <script type="module">
+    document.getElementById('ml').items = Array.from({ length: 24 }, (_, i) => ({ id: `r${i}`, label: i === 2 ? 'Corporate relay of the greater Annecy basin, evening edition' : `Race ${i + 1}, ${['road', 'trail', 'track'][i % 3]}`, icon: 'flag' }));
+  </script>
+</vg-example>

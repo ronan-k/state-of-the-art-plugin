@@ -1,0 +1,270 @@
+{
+ "tag": "vg-message",
+ "name": "Message",
+ "d": "One turn in a thread",
+ "lib": "chat",
+ "code": "CH·04",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "done",
+   "title": "A finished answer",
+   "note": "Agent text sits plain on the page, your turn is a quiet inset block. Rate, copy or step through the three versions: each action emits an event the host can refuse.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-stack-lg\">\n  <div class=\"ex-stack-lg ex-medium\" id=\"ms-d\">\n    <vg-message id=\"ms-d-u\" role=\"user\" editable text=\"Refund order #4821 in full, then tell Camille.\"></vg-message>\n    <vg-message id=\"ms-d-a\" role=\"agent\" author=\"Refund agent\" branch=\"2\" branches=\"3\" feedback=\"good\">\n      <vg-reasoning duration-ms=\"6000\" reasons='[\"Order #4821 was delivered 6 days ago, inside the 30-day window\", \"84,00 € is under the 100 € approval threshold\"]'></vg-reasoning>\n      <vg-markdown>Refunded **84,00 €** to the Visa ending 4410. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.</vg-markdown>\n      <a slot=\"sources\" href=\"#order-4821\">Order #4821</a>\n      <a slot=\"sources\" href=\"#policy\">Refund policy, section 4</a>\n    </vg-message>\n  </div>\n  <div class=\"ex-bar\" data-nocode data-nocard>\n    <button type=\"button\" id=\"ms-d-reset\">Reset</button>\n    <p class=\"ex-ev\" id=\"ms-d-ev\">Copy, rate, edit or change version to see the event.</p>\n  </div>\n</div>\n<script type=\"module\">\n  const box = document.getElementById('ms-d');\n  const user = document.getElementById('ms-d-u');\n  const agent = document.getElementById('ms-d-a');\n  const md = agent.querySelector('vg-markdown');\n  const ev = document.getElementById('ms-d-ev');\n  const t = Date.now();\n  user.at = t - 90000;\n  agent.at = t - 60000;\n  const versions = [\n    'Refunded **84,00 €**. Email sent to Camille.',\n    'Refunded **84,00 €** to the Visa ending 4410. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.',\n    'Done:\\n\\n- 84,00 € refunded to the Visa ending 4410\\n- Confirmation email sent to Camille Durand\\n- Ticket #9912 closed as *Damaged item*',\n  ];\n  for (const name of ['vg-copy', 'vg-retry', 'vg-feedback', 'vg-branch-change', 'vg-message-edit']) {\n    box.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail).slice(0, 120)}`; });\n  }\n  agent.addEventListener('vg-branch-change', (e) => { md.text = versions[e.detail.branch - 1]; });\n  document.getElementById('ms-d-reset').addEventListener('click', () => {\n    agent.branch = 2;\n    agent.feedback = 'good';\n    md.text = versions[1];\n    user.text = 'Refund order #4821 in full, then tell Camille.';\n    user.edited = false;\n    ev.textContent = 'Copy, rate, edit or change version to see the event.';\n  });\n</script>",
+   "code": "<div class=\"ex-stack-lg\">\n  <div class=\"ex-stack-lg ex-medium\" id=\"ms-d\">\n    <vg-message id=\"ms-d-u\" role=\"user\" editable text=\"Refund order #4821 in full, then tell Camille.\"></vg-message>\n    <vg-message id=\"ms-d-a\" role=\"agent\" author=\"Refund agent\" branch=\"2\" branches=\"3\" feedback=\"good\">\n      <vg-reasoning duration-ms=\"6000\" reasons='[\"Order #4821 was delivered 6 days ago, inside the 30-day window\", \"84,00 € is under the 100 € approval threshold\"]'></vg-reasoning>\n      <vg-markdown>Refunded **84,00 €** to the Visa ending 4410. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.</vg-markdown>\n      <a slot=\"sources\" href=\"#order-4821\">Order #4821</a>\n      <a slot=\"sources\" href=\"#policy\">Refund policy, section 4</a>\n    </vg-message>\n  </div>\n  <button type=\"button\" id=\"ms-d-reset\">Reset</button>\n<p id=\"ms-d-ev\">Copy, rate, edit or change version to see the event.</p>\n</div>\n<script type=\"module\">\n  const box = document.getElementById('ms-d');\n  const user = document.getElementById('ms-d-u');\n  const agent = document.getElementById('ms-d-a');\n  const md = agent.querySelector('vg-markdown');\n  const ev = document.getElementById('ms-d-ev');\n  const t = Date.now();\n  user.at = t - 90000;\n  agent.at = t - 60000;\n  const versions = [\n    'Refunded **84,00 €**. Email sent to Camille.',\n    'Refunded **84,00 €** to the Visa ending 4410. Camille has the confirmation email, and ticket #9912 is closed as *Damaged item*.',\n    'Done:\\n\\n- 84,00 € refunded to the Visa ending 4410\\n- Confirmation email sent to Camille Durand\\n- Ticket #9912 closed as *Damaged item*',\n  ];\n  for (const name of ['vg-copy', 'vg-retry', 'vg-feedback', 'vg-branch-change', 'vg-message-edit']) {\n    box.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail).slice(0, 120)}`; });\n  }\n  agent.addEventListener('vg-branch-change', (e) => { md.text = versions[e.detail.branch - 1]; });\n  document.getElementById('ms-d-reset').addEventListener('click', () => {\n    agent.branch = 2;\n    agent.feedback = 'good';\n    md.text = versions[1];\n    user.text = 'Refund order #4821 in full, then tell Camille.';\n    user.edited = false;\n    ev.textContent = 'Copy, rate, edit or change version to see the event.';\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "streaming",
+   "title": "Streaming, then stopped",
+   "note": "While text arrives there is a caret and no actions. Stop it: the words already written stay, and the turn says who stopped it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack-lg\">\n  <div class=\"ex-medium\">\n    <vg-message id=\"ms-s\" role=\"agent\" author=\"Refund agent\" status=\"streaming\">\n      <vg-markdown streaming></vg-markdown>\n    </vg-message>\n  </div>\n  <div class=\"ex-bar\" data-nocode>\n    <button type=\"button\" id=\"ms-s-stop\">Stop</button>\n    <button type=\"button\" id=\"ms-s-reset\">Reset</button>\n    <p class=\"ex-ev\" id=\"ms-s-ev\">status: streaming</p>\n  </div>\n</div>\n<script type=\"module\">\n  import { streamText } from '../chat/index.js';\n  const m = document.getElementById('ms-s');\n  const md = m.querySelector('vg-markdown');\n  const ev = document.getElementById('ms-s-ev');\n  m.at = Date.now();\n  const text = 'The refund is **84,00 €** to the Visa ending 4410. Before I send it I am checking whether the carrier claim has to be opened first, because the policy asks for it on damaged items above 50 €.\\n\\n- Delivered 9 days ago, inside the 30-day window\\n- Photo of the cracked base attached to ticket #9912\\n- No earlier refund on this order\\n\\nOnce the claim reference is back I will ask for your approval.';\n  let abort = null;\n  async function play() {\n    abort?.abort();\n    const mine = (abort = new AbortController());\n    m.status = 'streaming';\n    md.text = '';\n    md.streaming = true;\n    ev.textContent = 'status: streaming';\n    for await (const d of streamText(text, { chunk: [1, 3], interval: 40, signal: mine.signal })) md.append(d);\n    if (abort !== mine) return;\n    md.streaming = false;\n    m.text = md.text;\n    m.status = mine.signal.aborted ? 'stopped' : 'done';\n    ev.textContent = `status: ${m.status}`;\n  }\n  document.getElementById('ms-s-stop').addEventListener('click', () => abort?.abort());\n  document.getElementById('ms-s-reset').addEventListener('click', play);\n  play();\n</script>",
+   "code": "<div class=\"ex-stack-lg\">\n  <div class=\"ex-medium\">\n    <vg-message id=\"ms-s\" role=\"agent\" author=\"Refund agent\" status=\"streaming\">\n      <vg-markdown streaming></vg-markdown>\n    </vg-message>\n  </div>\n  <button type=\"button\" id=\"ms-s-stop\">Stop</button>\n<button type=\"button\" id=\"ms-s-reset\">Reset</button>\n<p id=\"ms-s-ev\">status: streaming</p>\n</div>\n<script type=\"module\">\n  import { streamText } from '../chat/index.js';\n  const m = document.getElementById('ms-s');\n  const md = m.querySelector('vg-markdown');\n  const ev = document.getElementById('ms-s-ev');\n  m.at = Date.now();\n  const text = 'The refund is **84,00 €** to the Visa ending 4410. Before I send it I am checking whether the carrier claim has to be opened first, because the policy asks for it on damaged items above 50 €.\\n\\n- Delivered 9 days ago, inside the 30-day window\\n- Photo of the cracked base attached to ticket #9912\\n- No earlier refund on this order\\n\\nOnce the claim reference is back I will ask for your approval.';\n  let abort = null;\n  async function play() {\n    abort?.abort();\n    const mine = (abort = new AbortController());\n    m.status = 'streaming';\n    md.text = '';\n    md.streaming = true;\n    ev.textContent = 'status: streaming';\n    for await (const d of streamText(text, { chunk: [1, 3], interval: 40, signal: mine.signal })) md.append(d);\n    if (abort !== mine) return;\n    md.streaming = false;\n    m.text = md.text;\n    m.status = mine.signal.aborted ? 'stopped' : 'done';\n    ev.textContent = `status: ${m.status}`;\n  }\n  document.getElementById('ms-s-stop').addEventListener('click', () => abort?.abort());\n  document.getElementById('ms-s-reset').addEventListener('click', play);\n  play();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Failed, with Retry",
+   "note": "A failed turn keeps the part that arrived, says what did not happen, and offers Retry. Here Retry succeeds after a second.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack-lg\">\n  <div class=\"ex-medium\">\n    <vg-message id=\"ms-f\" role=\"agent\" author=\"Refund agent\" status=\"failed\" error=\"The orders service did not answer within 30 s. Nothing was refunded.\">\n      <vg-markdown>I found order #4821 and started the refund</vg-markdown>\n    </vg-message>\n  </div>\n  <div class=\"ex-bar\" data-nocode>\n    <button type=\"button\" id=\"ms-f-reset\">Reset</button>\n    <p class=\"ex-ev\" id=\"ms-f-ev\">Press Retry to see vg-retry.</p>\n  </div>\n</div>\n<script type=\"module\">\n  const m = document.getElementById('ms-f');\n  const md = m.querySelector('vg-markdown');\n  const ev = document.getElementById('ms-f-ev');\n  m.at = Date.now() - 60000;\n  let timer = 0;\n  m.addEventListener('vg-retry', (e) => {\n    ev.textContent = `vg-retry ${JSON.stringify(e.detail)}`;\n    m.status = 'streaming';\n    md.streaming = true;\n    timer = setTimeout(() => {\n      md.text = 'I found order #4821 and refunded **84,00 €** to the Visa ending 4410.';\n      md.streaming = false;\n      m.status = 'done';\n    }, 1200);\n  });\n  document.getElementById('ms-f-reset').addEventListener('click', () => {\n    clearTimeout(timer);\n    md.streaming = false;\n    md.text = 'I found order #4821 and started the refund';\n    m.status = 'failed';\n    ev.textContent = 'Press Retry to see vg-retry.';\n  });\n</script>",
+   "code": "<div class=\"ex-stack-lg\">\n  <div class=\"ex-medium\">\n    <vg-message id=\"ms-f\" role=\"agent\" author=\"Refund agent\" status=\"failed\" error=\"The orders service did not answer within 30 s. Nothing was refunded.\">\n      <vg-markdown>I found order #4821 and started the refund</vg-markdown>\n    </vg-message>\n  </div>\n  <button type=\"button\" id=\"ms-f-reset\">Reset</button>\n<p id=\"ms-f-ev\">Press Retry to see vg-retry.</p>\n</div>\n<script type=\"module\">\n  const m = document.getElementById('ms-f');\n  const md = m.querySelector('vg-markdown');\n  const ev = document.getElementById('ms-f-ev');\n  m.at = Date.now() - 60000;\n  let timer = 0;\n  m.addEventListener('vg-retry', (e) => {\n    ev.textContent = `vg-retry ${JSON.stringify(e.detail)}`;\n    m.status = 'streaming';\n    md.streaming = true;\n    timer = setTimeout(() => {\n      md.text = 'I found order #4821 and refunded **84,00 €** to the Visa ending 4410.';\n      md.streaming = false;\n      m.status = 'done';\n    }, 1200);\n  });\n  document.getElementById('ms-f-reset').addEventListener('click', () => {\n    clearTimeout(timer);\n    md.streaming = false;\n    md.text = 'I found order #4821 and started the refund';\n    m.status = 'failed';\n    ev.textContent = 'Press Retry to see vg-retry.';\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long turns and a system line",
+   "note": "A long user turn wraps inside its inset, even an unbroken reference. Edit it: Cmd or Ctrl+Enter saves, Escape cancels. System lines are notes between turns, not messages.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack-lg\">\n  <div class=\"ex-stack-lg ex-medium\" id=\"ms-l\">\n    <vg-message id=\"ms-l-u\" role=\"user\" editable edited text=\"Also open the carrier claim for the cracked base, and attach the photo from the ticket. Use the long reference so that Finance can match it: DMG-2026-12-18-4821-ARC-FLOOR-LAMP-BRASS-LYON-HUB.\"></vg-message>\n    <vg-message id=\"ms-l-s\" role=\"system\" text=\"Ana Ruiz joined the conversation. Refunds above 100 € now need her approval.\"></vg-message>\n    <vg-message id=\"ms-l-a\" role=\"agent\" author=\"Refund agent\" actions=\"copy feedback\">\n      <vg-markdown>\n        Claim **DMG-2026-12-18-4821** is open with the carrier. What I sent:\n\n        1. The photo of the cracked base from ticket #9912\n        2. The delivery scan from the Lyon hub, 9 December at 06:14, marked *damaged*\n        3. The declared value, 79,00 €, without the delivery fee\n\n        The carrier answers within 10 working days. If they accept, the 79,00 € is credited to our account, not to Camille: her refund is already done and does not depend on the claim.\n      </vg-markdown>\n    </vg-message>\n  </div>\n  <div class=\"ex-bar\" data-nocode>\n    <button type=\"button\" id=\"ms-l-reset\">Reset</button>\n    <p class=\"ex-ev\" id=\"ms-l-ev\">Edit the first message to see vg-message-edit.</p>\n  </div>\n</div>\n<script type=\"module\">\n  const box = document.getElementById('ms-l');\n  const user = document.getElementById('ms-l-u');\n  const ev = document.getElementById('ms-l-ev');\n  const first = user.text;\n  const t = Date.now();\n  user.at = t - 180000;\n  document.getElementById('ms-l-s').at = t - 120000;\n  document.getElementById('ms-l-a').at = t - 60000;\n  for (const name of ['vg-copy', 'vg-feedback', 'vg-message-edit']) {\n    box.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail).slice(0, 120)}`; });\n  }\n  document.getElementById('ms-l-reset').addEventListener('click', () => { user.text = first; ev.textContent = 'Edit the first message to see vg-message-edit.'; });\n</script>",
+   "code": "<div class=\"ex-stack-lg\">\n  <div class=\"ex-stack-lg ex-medium\" id=\"ms-l\">\n    <vg-message id=\"ms-l-u\" role=\"user\" editable edited text=\"Also open the carrier claim for the cracked base, and attach the photo from the ticket. Use the long reference so that Finance can match it: DMG-2026-12-18-4821-ARC-FLOOR-LAMP-BRASS-LYON-HUB.\"></vg-message>\n    <vg-message id=\"ms-l-s\" role=\"system\" text=\"Ana Ruiz joined the conversation. Refunds above 100 € now need her approval.\"></vg-message>\n    <vg-message id=\"ms-l-a\" role=\"agent\" author=\"Refund agent\" actions=\"copy feedback\">\n      <vg-markdown>\n        Claim **DMG-2026-12-18-4821** is open with the carrier. What I sent:\n\n        1. The photo of the cracked base from ticket #9912\n        2. The delivery scan from the Lyon hub, 9 December at 06:14, marked *damaged*\n        3. The declared value, 79,00 €, without the delivery fee\n\n        The carrier answers within 10 working days. If they accept, the 79,00 € is credited to our account, not to Camille: her refund is already done and does not depend on the claim.\n      </vg-markdown>\n    </vg-message>\n  </div>\n  <button type=\"button\" id=\"ms-l-reset\">Reset</button>\n<p id=\"ms-l-ev\">Edit the first message to see vg-message-edit.</p>\n</div>\n<script type=\"module\">\n  const box = document.getElementById('ms-l');\n  const user = document.getElementById('ms-l-u');\n  const ev = document.getElementById('ms-l-ev');\n  const first = user.text;\n  const t = Date.now();\n  user.at = t - 180000;\n  document.getElementById('ms-l-s').at = t - 120000;\n  document.getElementById('ms-l-a').at = t - 60000;\n  for (const name of ['vg-copy', 'vg-feedback', 'vg-message-edit']) {\n    box.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail).slice(0, 120)}`; });\n  }\n  document.getElementById('ms-l-reset').addEventListener('click', () => { user.text = first; ev.textContent = 'Edit the first message to see vg-message-edit.'; });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "done",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "bubble chat reply feedback retry copy edit thumbs message conversation streaming",
+ "registry": "agent-ux-message",
+ "file": "chat/message.js",
+ "module": "chat/index.js",
+ "props": [
+  {
+   "name": "role",
+   "attr": "role",
+   "type": "String",
+   "default": "'agent'",
+   "reflect": true,
+   "doc": "user | agent | system",
+   "values": [
+    "user",
+    "agent",
+    "system"
+   ]
+  },
+  {
+   "name": "author",
+   "attr": "author",
+   "type": "String",
+   "reflect": false,
+   "doc": "Name shown above the message. Defaults to \"You\" or \"Agent\"."
+  },
+  {
+   "name": "at",
+   "attr": "at",
+   "type": "String",
+   "reflect": false,
+   "doc": "When it was sent (ms or ISO string)"
+  },
+  {
+   "name": "status",
+   "attr": "status",
+   "type": "String",
+   "default": "'done'",
+   "reflect": true,
+   "doc": "streaming | done | stopped | failed",
+   "values": [
+    "streaming",
+    "done",
+    "stopped",
+    "failed"
+   ]
+  },
+  {
+   "name": "text",
+   "attr": "text",
+   "type": "String",
+   "reflect": false,
+   "doc": "Plain source of the message: used by Copy and Edit, and shown when nothing is slotted"
+  },
+  {
+   "name": "error",
+   "attr": "error",
+   "type": "String",
+   "reflect": false,
+   "doc": "Why it failed, shown with Retry when status is \"failed\""
+  },
+  {
+   "name": "editable",
+   "attr": "editable",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "User messages only: offer Edit"
+  },
+  {
+   "name": "edited",
+   "attr": "edited",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Mark the message as edited"
+  },
+  {
+   "name": "feedback",
+   "attr": "feedback",
+   "type": "String",
+   "reflect": true,
+   "doc": "good | bad | \"\" : the reader's rating of an agent message",
+   "values": [
+    "good",
+    "bad",
+    ""
+   ]
+  },
+  {
+   "name": "branch",
+   "attr": "branch",
+   "type": "Number",
+   "default": "1",
+   "reflect": false,
+   "doc": "Which version of this reply is shown (1-based)"
+  },
+  {
+   "name": "branches",
+   "attr": "branches",
+   "type": "Number",
+   "default": "1",
+   "reflect": false,
+   "doc": "How many versions exist. Above 1 shows the \"2 / 3\" navigation."
+  },
+  {
+   "name": "actions",
+   "attr": "actions",
+   "type": "String",
+   "default": "'copy retry feedback'",
+   "reflect": false,
+   "doc": "Footer actions of an agent message, space separated: copy retry feedback"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-copy",
+   "cancelable": true
+  },
+  {
+   "name": "vg-retry",
+   "cancelable": false
+  },
+  {
+   "name": "vg-feedback",
+   "cancelable": true
+  },
+  {
+   "name": "vg-branch-change",
+   "cancelable": true
+  },
+  {
+   "name": "vg-message-edit",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  },
+  {
+   "name": "sources"
+  }
+ ],
+ "reference": {
+  "from": "chat/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop (attribute)</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>role</code></td><td><code>user</code> | <code>agent</code> | <code>system</code></td><td><code>agent</code></td><td></td></tr><tr><td><code>author</code></td><td>String</td><td><code>You</code> / <code>Agent</code></td><td>Name above the message.</td></tr><tr><td><code>at</code></td><td>ms or ISO string</td><td></td><td>Time sent.</td></tr><tr><td><code>status</code></td><td><code>streaming</code> | <code>done</code> | <code>stopped</code> | <code>failed</code></td><td><code>done</code></td><td>Streaming hides the actions; stopped shows &quot;Stopped by you&quot;; failed shows the error and Retry.</td></tr><tr><td><code>text</code></td><td>String</td><td><code>''</code></td><td>Plain source: used by Copy and Edit, and shown when nothing is slotted.</td></tr><tr><td><code>error</code></td><td>String</td><td></td><td>Why it failed.</td></tr><tr><td><code>editable</code></td><td>Boolean</td><td>false</td><td>User messages: offer Edit.</td></tr><tr><td><code>edited</code></td><td>Boolean</td><td>false</td><td>Shows &quot;Edited&quot;.</td></tr><tr><td><code>feedback</code></td><td><code>good</code> | <code>bad</code> | <code>''</code></td><td><code>''</code></td><td></td></tr><tr><td><code>branch</code>, <code>branches</code></td><td>Number</td><td>1, 1</td><td><code>branches &gt; 1</code> shows &quot;2 / 3&quot; with previous and next.</td></tr><tr><td><code>actions</code></td><td>String</td><td><code>copy retry feedback</code></td><td>Which footer actions an agent message offers.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "slots",
+    "html": "<table><thead><tr><th scope=\"col\">Slot</th><th scope=\"col\"></th></tr></thead><tbody><tr><td>default</td><td>The content, typically <code>&lt;vg-reasoning&gt;</code> then <code>&lt;vg-markdown&gt;</code>. Plain text for a user message.</td></tr><tr><td><code>sources</code></td><td>Sources under the content. Links put here directly sit side by side; anything else takes its own line.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Links: an <code>&lt;a&gt;</code> placed directly in a slot takes the kit's link colour (<code>--vg-ink</code>), so it follows the brand; the same holds for <code>&lt;vg-reasoning&gt;</code>, <code>&lt;vg-rationale&gt;</code>, <code>&lt;vg-receipt&gt;</code> and <code>&lt;vg-host-card&gt;</code>. A part cannot style a link wrapped in another element (<code>&lt;p slot=&quot;sources&quot;&gt;&lt;a&gt;…&lt;/a&gt;&lt;/p&gt;</code>): that one belongs to the page and keeps the browser's blue until the page says <code>vg-message a { color: var(--vg-ink); }</code>. Your own <code>a</code> rules always win over the kit's.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">Cancelable</th></tr></thead><tbody><tr><td><code>vg-copy</code></td><td><code>{ text }</code></td><td>yes</td></tr><tr><td><code>vg-retry</code></td><td><code>{ text }</code></td><td>no</td></tr><tr><td><code>vg-feedback</code></td><td><code>{ value: 'good' | 'bad' | null }</code></td><td>yes</td></tr><tr><td><code>vg-branch-change</code></td><td><code>{ branch, branches }</code></td><td>yes: the host swaps the content</td></tr><tr><td><code>vg-message-edit</code></td><td><code>{ text, previous }</code></td><td>yes: the host resends</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: every action is a button; rating buttons are toggles (<code>aria-pressed</code>); in the editor Cmd/Ctrl+Enter saves and Escape cancels, and focus returns to Edit. Note: the <code>role</code> attribute carries the message role as the brief asked; <code>user</code>/<code>agent</code>/<code>system</code> are not ARIA roles, so assistive tech ignores it and reads the inner <code>&lt;article&gt;</code>.</p>"
+   }
+  ]
+ },
+ "files": [
+  "chat/_icons.js",
+  "chat/_util.js",
+  "chat/message.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-message",
+  "url": "https://agent-ux.example/registry/r/agent-ux-message.json",
+  "wrapper": "registry/react/message.tsx",
+  "target": "components/agent-ux/message.tsx",
+  "component": "VgMessage",
+  "handlers": [
+   "onCopy",
+   "onRetry",
+   "onFeedback",
+   "onBranchChange",
+   "onEdit"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Document workspace",
+   "block": "document-workspace"
+  }
+ ],
+ "prev": "vg-markdown",
+ "next": "vg-prompt-input"
+}

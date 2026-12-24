@@ -1,0 +1,182 @@
+{
+ "tag": "vg-attachment",
+ "name": "Attachment",
+ "d": "A file as a chip",
+ "lib": "chat",
+ "code": "CH·01",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Every state of a file",
+   "note": "A file as a chip: the kind is an icon and a word, never a colour alone. Ready, uploading with its progress, refused with the reason, and a name too long for the chip, truncated with the full name in a title.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-row\" id=\"at-o\">\n  <vg-attachment name=\"invoice-4821.pdf\" size=\"186368\" type=\"application/pdf\" removable></vg-attachment>\n  <vg-attachment id=\"at-o-img\" name=\"lamp-cracked-base.svg\" size=\"1258291\" type=\"image/svg+xml\" removable></vg-attachment>\n  <vg-attachment id=\"at-o-up\" name=\"orders-december.csv\" size=\"48211\" type=\"text/csv\" status=\"uploading\" progress=\"0.35\" removable></vg-attachment>\n  <vg-attachment name=\"unboxing.mov\" size=\"52428800\" type=\"video/quicktime\" status=\"error\" error=\"Larger than 10 MB\" removable></vg-attachment>\n  <vg-attachment name=\"carrier-claim-DMG-2026-12-18-4821-brass-desk-lamp-signed-by-driver.pdf\" size=\"912\" type=\"application/pdf\" removable></vg-attachment>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"at-o-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"at-o-ev\">Remove a file to see vg-remove.</p>\n</div>\n<script type=\"module\">\n  const row = document.getElementById('at-o');\n  const ev = document.getElementById('at-o-ev');\n  const initial = [...row.children];\n  const photo = '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\"><rect width=\"64\" height=\"64\" fill=\"white\"/><rect width=\"64\" height=\"64\" fill-opacity=\".1\"/><path d=\"M22 52h20M32 52V22M20 22h24l-6-10H26z\" stroke=\"black\" stroke-opacity=\".7\" stroke-width=\"3\" fill=\"none\"/><path d=\"M27 40l10 6\" stroke=\"black\" stroke-width=\"3\"/></svg>';\n  document.getElementById('at-o-img').url = URL.createObjectURL(new Blob([photo], { type: 'image/svg+xml' }));\n  const up = document.getElementById('at-o-up');\n  setInterval(() => { if (up.isConnected) up.progress = up.progress >= 0.95 ? 0.05 : Math.min(0.95, up.progress + 0.1); }, 800);\n  // The owner removes the chip: vg-remove only asks.\n  row.addEventListener('vg-remove', (e) => { ev.textContent = `vg-remove ${JSON.stringify(e.detail)}`; e.target.remove(); });\n  document.getElementById('at-o-reset').addEventListener('click', () => { row.replaceChildren(...initial); ev.textContent = 'Remove a file to see vg-remove.'; });\n</script>",
+   "code": "<div class=\"ex-row\" id=\"at-o\">\n  <vg-attachment name=\"invoice-4821.pdf\" size=\"186368\" type=\"application/pdf\" removable></vg-attachment>\n  <vg-attachment id=\"at-o-img\" name=\"lamp-cracked-base.svg\" size=\"1258291\" type=\"image/svg+xml\" removable></vg-attachment>\n  <vg-attachment id=\"at-o-up\" name=\"orders-december.csv\" size=\"48211\" type=\"text/csv\" status=\"uploading\" progress=\"0.35\" removable></vg-attachment>\n  <vg-attachment name=\"unboxing.mov\" size=\"52428800\" type=\"video/quicktime\" status=\"error\" error=\"Larger than 10 MB\" removable></vg-attachment>\n  <vg-attachment name=\"carrier-claim-DMG-2026-12-18-4821-brass-desk-lamp-signed-by-driver.pdf\" size=\"912\" type=\"application/pdf\" removable></vg-attachment>\n</div>\n<button type=\"button\" id=\"at-o-reset\">Reset</button>\n<p id=\"at-o-ev\">Remove a file to see vg-remove.</p>\n<script type=\"module\">\n  const row = document.getElementById('at-o');\n  const ev = document.getElementById('at-o-ev');\n  const initial = [...row.children];\n  const photo = '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\"><rect width=\"64\" height=\"64\" fill=\"white\"/><rect width=\"64\" height=\"64\" fill-opacity=\".1\"/><path d=\"M22 52h20M32 52V22M20 22h24l-6-10H26z\" stroke=\"black\" stroke-opacity=\".7\" stroke-width=\"3\" fill=\"none\"/><path d=\"M27 40l10 6\" stroke=\"black\" stroke-width=\"3\"/></svg>';\n  document.getElementById('at-o-img').url = URL.createObjectURL(new Blob([photo], { type: 'image/svg+xml' }));\n  const up = document.getElementById('at-o-up');\n  setInterval(() => { if (up.isConnected) up.progress = up.progress >= 0.95 ? 0.05 : Math.min(0.95, up.progress + 0.1); }, 800);\n  // The owner removes the chip: vg-remove only asks.\n  row.addEventListener('vg-remove', (e) => { ev.textContent = `vg-remove ${JSON.stringify(e.detail)}`; e.target.remove(); });\n  document.getElementById('at-o-reset').addEventListener('click', () => { row.replaceChildren(...initial); ev.textContent = 'Remove a file to see vg-remove.'; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "running",
+   "title": "Uploading",
+   "note": "Progress is a bar and a number in words, so it does not depend on colour. When the upload ends the chip becomes a ready file.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row\">\n  <vg-attachment id=\"at-r\" name=\"photos-ticket-9912.zip\" size=\"8388608\" type=\"application/zip\" status=\"uploading\" progress=\"0\" removable></vg-attachment>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"at-r-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"at-r-ev\">status: uploading</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('at-r');\n  const ev = document.getElementById('at-r-ev');\n  let timer = 0;\n  function run() {\n    clearInterval(timer);\n    el.status = 'uploading';\n    el.progress = 0;\n    ev.textContent = 'status: uploading';\n    timer = setInterval(() => {\n      el.progress = Math.min(1, el.progress + 0.08);\n      if (el.progress >= 1) { clearInterval(timer); el.status = 'ready'; ev.textContent = 'status: ready'; }\n    }, 600);\n  }\n  el.addEventListener('vg-remove', () => { clearInterval(timer); el.status = 'error'; el.error = 'Upload cancelled'; ev.textContent = 'vg-remove: the host cancelled the upload'; });\n  document.getElementById('at-r-reset').addEventListener('click', run);\n  run();\n</script>",
+   "code": "<div class=\"ex-row\">\n  <vg-attachment id=\"at-r\" name=\"photos-ticket-9912.zip\" size=\"8388608\" type=\"application/zip\" status=\"uploading\" progress=\"0\" removable></vg-attachment>\n</div>\n<button type=\"button\" id=\"at-r-reset\">Reset</button>\n<p id=\"at-r-ev\">status: uploading</p>\n<script type=\"module\">\n  const el = document.getElementById('at-r');\n  const ev = document.getElementById('at-r-ev');\n  let timer = 0;\n  function run() {\n    clearInterval(timer);\n    el.status = 'uploading';\n    el.progress = 0;\n    ev.textContent = 'status: uploading';\n    timer = setInterval(() => {\n      el.progress = Math.min(1, el.progress + 0.08);\n      if (el.progress >= 1) { clearInterval(timer); el.status = 'ready'; ev.textContent = 'status: ready'; }\n    }, 600);\n  }\n  el.addEventListener('vg-remove', () => { clearInterval(timer); el.status = 'error'; el.error = 'Upload cancelled'; ev.textContent = 'vg-remove: the host cancelled the upload'; });\n  document.getElementById('at-r-reset').addEventListener('click', run);\n  run();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Refused files",
+   "note": "The reason is written on the chip in the user's terms: what the limit is, not an error code. The chip stays until it is removed.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row\" id=\"at-f\">\n  <vg-attachment name=\"unboxing.mov\" size=\"52428800\" type=\"video/quicktime\" status=\"error\" error=\"Larger than 10 MB\" removable></vg-attachment>\n  <vg-attachment name=\"orders-export.zip\" size=\"2097152\" type=\"application/zip\" status=\"error\" error=\"Only images and PDF files\" removable></vg-attachment>\n  <vg-attachment name=\"receipt-scan.heic\" size=\"3145728\" type=\"image/heic\" status=\"error\" error=\"Upload failed, attach it again\" removable></vg-attachment>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"at-f-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"at-f-ev\">Remove a file to see vg-remove.</p>\n</div>\n<script type=\"module\">\n  const row = document.getElementById('at-f');\n  const ev = document.getElementById('at-f-ev');\n  const initial = [...row.children];\n  row.addEventListener('vg-remove', (e) => { ev.textContent = `vg-remove ${JSON.stringify(e.detail)}`; e.target.remove(); });\n  document.getElementById('at-f-reset').addEventListener('click', () => { row.replaceChildren(...initial); ev.textContent = 'Remove a file to see vg-remove.'; });\n</script>",
+   "code": "<div class=\"ex-row\" id=\"at-f\">\n  <vg-attachment name=\"unboxing.mov\" size=\"52428800\" type=\"video/quicktime\" status=\"error\" error=\"Larger than 10 MB\" removable></vg-attachment>\n  <vg-attachment name=\"orders-export.zip\" size=\"2097152\" type=\"application/zip\" status=\"error\" error=\"Only images and PDF files\" removable></vg-attachment>\n  <vg-attachment name=\"receipt-scan.heic\" size=\"3145728\" type=\"image/heic\" status=\"error\" error=\"Upload failed, attach it again\" removable></vg-attachment>\n</div>\n<button type=\"button\" id=\"at-f-reset\">Reset</button>\n<p id=\"at-f-ev\">Remove a file to see vg-remove.</p>\n<script type=\"module\">\n  const row = document.getElementById('at-f');\n  const ev = document.getElementById('at-f-ev');\n  const initial = [...row.children];\n  row.addEventListener('vg-remove', (e) => { ev.textContent = `vg-remove ${JSON.stringify(e.detail)}`; e.target.remove(); });\n  document.getElementById('at-f-reset').addEventListener('click', () => { row.replaceChildren(...initial); ev.textContent = 'Remove a file to see vg-remove.'; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long names, narrow space",
+   "note": "A chip keeps a steady width in a narrow column: a long name truncates, with the full name in its title, while the kind, the size and the remove button stay.",
+   "stage": "pad",
+   "width": 340,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-attachment name=\"carrier-claim-DMG-2026-12-18-4821-brass-desk-lamp-signed-by-driver.pdf\" size=\"912\" type=\"application/pdf\" removable></vg-attachment>\n  <vg-attachment name=\"Camille Durand – photos of the cracked lamp base taken on delivery day.png\" size=\"2516582\" type=\"image/png\" removable></vg-attachment>\n  <vg-attachment name=\"refund-ledger-week-51-all-desks-final-v3.csv\" size=\"912384\" type=\"text/csv\"></vg-attachment>\n</div>",
+   "code": "<div class=\"ex-stack\">\n  <vg-attachment name=\"carrier-claim-DMG-2026-12-18-4821-brass-desk-lamp-signed-by-driver.pdf\" size=\"912\" type=\"application/pdf\" removable></vg-attachment>\n  <vg-attachment name=\"Camille Durand – photos of the cracked lamp base taken on delivery day.png\" size=\"2516582\" type=\"image/png\" removable></vg-attachment>\n  <vg-attachment name=\"refund-ledger-week-51-all-desks-final-v3.csv\" size=\"912384\" type=\"text/csv\"></vg-attachment>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "file upload document image remove error failed chat attachment",
+ "registry": "agent-ux-attachment",
+ "file": "chat/attachment.js",
+ "module": "chat/index.js",
+ "props": [
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": false,
+   "doc": "File name"
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "Number",
+   "reflect": false,
+   "doc": "Size in bytes"
+  },
+  {
+   "name": "type",
+   "attr": "type",
+   "type": "String",
+   "reflect": false,
+   "doc": "MIME type, used for the kind icon"
+  },
+  {
+   "name": "url",
+   "attr": "url",
+   "type": "String",
+   "reflect": false,
+   "doc": "Thumbnail for images: a blob:, https: or data:image URL"
+  },
+  {
+   "name": "status",
+   "attr": "status",
+   "type": "String",
+   "default": "'ready'",
+   "reflect": true,
+   "doc": "ready | uploading | error",
+   "values": [
+    "ready",
+    "uploading",
+    "error"
+   ]
+  },
+  {
+   "name": "progress",
+   "attr": "progress",
+   "type": "Number",
+   "reflect": false,
+   "doc": "Upload progress from 0 to 1"
+  },
+  {
+   "name": "error",
+   "attr": "error",
+   "type": "String",
+   "reflect": false,
+   "doc": "What went wrong, shown when status is \"error\""
+  },
+  {
+   "name": "removable",
+   "attr": "removable",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Show a remove button"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-remove",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "chat/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>name</code></td><td>String</td><td></td><td>File name (truncated with a title).</td></tr><tr><td><code>size</code></td><td>Number</td><td>0</td><td>Bytes.</td></tr><tr><td><code>type</code></td><td>String</td><td></td><td>MIME type, picks the kind icon.</td></tr><tr><td><code>url</code></td><td>String</td><td></td><td>Image thumbnail: <code>blob:</code>, <code>https:</code> or <code>data:image/…</code>.</td></tr><tr><td><code>status</code></td><td><code>ready</code> | <code>uploading</code> | <code>error</code></td><td><code>ready</code></td><td></td></tr><tr><td><code>progress</code></td><td>Number</td><td>0</td><td>0 to 1, while uploading.</td></tr><tr><td><code>error</code></td><td>String</td><td></td><td>Shown when status is <code>error</code>.</td></tr><tr><td><code>removable</code></td><td>Boolean</td><td>false</td><td>Shows a remove button.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-remove</code></td><td><code>{ name }</code></td><td>The owner removes the chip.</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "chat/_icons.js",
+  "chat/attachment.js",
+  "chat/prompt-logic.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-attachment",
+  "url": "https://agent-ux.example/registry/r/agent-ux-attachment.json",
+  "wrapper": "registry/react/attachment.tsx",
+  "target": "components/agent-ux/attachment.tsx",
+  "component": "VgAttachment",
+  "handlers": [
+   "onRemove"
+  ]
+ },
+ "usedBy": [
+  "vg-prompt-input"
+ ],
+ "usedIn": [],
+ "prev": "vg-touched",
+ "next": "vg-code-block"
+}

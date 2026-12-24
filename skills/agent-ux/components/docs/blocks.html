@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocks: whole screens built from the parts</title>
+<meta name="description" content="Seventeen screens composed from the parts, live and with their code: eleven customer phone screens, four operator desks, the kinetic scene and voice mode.">
+<script>try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="lib.css">
+<link rel="stylesheet" href="c.css">
+<link rel="stylesheet" href="pages.css">
+<script type="module" src="blocks.js"></script>
+</head>
+<body>
+<main id="main">
+  <!-- Compact hero: the headline left, the lede and the rail beside it, so the strip of screens is on the first screen. -->
+  <section class="p-hero b-hero l-wrap">
+    <div class="p-text">
+      <p class="l-label" id="b-kicker">Blocks</p>
+      <h1><span class="num" id="b-num">17</span> screens, built from the parts.</h1>
+    </div>
+    <div class="b-side">
+      <nav class="p-lines" aria-label="Kinds of blocks: two sides of one run">
+        <ol id="b-lines"></ol>
+      </nav>
+      <p class="p-lede">A part is a sentence; a screen is the paragraph. These are the kit’s own screens, running: dress one in another brand, switch it to dark, squeeze it to a phone, then take the code.</p>
+    </div>
+  </section>
+
+  <section class="p-sec l-wrap" id="customer">
+    <header class="p-head">
+      <span class="p-plate" aria-hidden="true">CL</span>
+      <h2>The customer’s phone</h2>
+      <p>What the person on the other side sees when an assistant acts for them, in the order it happens: they ask, the assistant doubts or asks back, money waits for a yes, and proof stays behind. Each screen belongs to one invented company.</p>
+      <p class="l-label" id="b-phones-n"></p>
+    </header>
+    <div class="b-strip" id="b-strip" role="group" aria-label="Phone screens"></div>
+    <div id="phone-bench"></div>
+  </section>
+
+  <section class="p-sec l-wrap" id="operator">
+    <header class="p-head">
+      <span class="p-plate" aria-hidden="true">AG</span>
+      <h2>The operator’s desk</h2>
+      <p>The same work from the other chair, at four moments: while a run is going, after one has failed, the morning after a night without you, and over a letter that is about to leave. On each, one thing comes first: what a person has to decide.</p>
+      <p class="l-label">4 screens</p>
+    </header>
+    <div class="b-title"><h3>Refund desk</h3><span>during the run · press “Start the run”</span></div>
+    <div id="refund-desk"></div>
+    <div class="b-title p-gap"><h3>Run review</h3><span>after a failure · press “Resume”</span></div>
+    <div id="run-review"></div>
+    <div class="b-title p-gap"><h3>Overnight queue</h3><span>the morning after · answer the first decision</span></div>
+    <div id="overnight-queue"></div>
+    <div class="b-title p-gap"><h3>Document workspace</h3><span>before it leaves · decide the edits, then send</span></div>
+    <div id="document-workspace"></div>
+  </section>
+
+  <section class="p-sec l-wrap" id="kinetic">
+    <header class="p-head">
+      <span class="p-plate" aria-hidden="true">KI</span>
+      <h2>Words become action</h2>
+      <p>The signature pieces. One element each: the sentence, the phone it acts on, the gate, the receipt and the undo are all inside. They take their world and their way of moving from the brand, so try the swatches.</p>
+      <p class="l-label">2 scenes · 9 brands</p>
+    </header>
+    <div class="b-title"><h3>Kinetic scene</h3><span>&lt;vg-kinetic-scene&gt; · typed or tapped</span></div>
+    <div id="kinetic-scene"></div>
+    <div class="b-title p-gap"><h3>Voice mode</h3><span>&lt;vg-kinetic-voice&gt; · spoken</span></div>
+    <div id="kinetic-voice"></div>
+  </section>
+</main>
+</body>
+</html>

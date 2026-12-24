@@ -1,0 +1,18 @@
+<vg-example id="overview" title="Every curve, plotted and played" note="Plots the spring presets and the token easings, plays the selected one on a ball, and reads out how long it takes at the current page speed. Speed and Reduced motion are page-wide switches: they change every motion example on the page." stage="flush" card>
+  <vg-motion-lab id="lab" curve="snappy"></vg-motion-lab>
+  <p class="ex-ev ex-pad" id="lab-ev" data-nocode data-nocard>Pick a curve to see the event.</p>
+  <script type="module" data-nocode>
+    const ev = document.getElementById('lab-ev');
+    document.getElementById('lab').addEventListener('vg-curve-change', (e) => { ev.textContent = `vg-curve-change ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="gentle" title="The list curve" note="Gentle is critically damped: no overshoot, settled in 308 ms. It is what list items use when they change place. Play runs it again." stage="flush">
+  <vg-motion-lab id="lab" curve="gentle"></vg-motion-lab>
+  <div class="ex-pad" data-nocode>
+    <div class="ex-bar"><button type="button" id="lab-play">Play</button></div>
+  </div>
+  <script type="module" data-nocode>
+    document.getElementById('lab-play').addEventListener('click', () => document.getElementById('lab').play());
+  </script>
+</vg-example>

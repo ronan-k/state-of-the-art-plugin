@@ -1,0 +1,290 @@
+/* Design tokens. The only source of colour, type, space and motion values.
+   Components read these through var(); they never hard-code a value.
+   Theme: follows the OS, or force with <html data-theme="light|dark">. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Type */
+  --vg-font-sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
+  --vg-font-display: "Avenir Next", "Segoe UI Variable Display", system-ui, sans-serif;
+  --vg-font-mono: "SF Mono", ui-monospace, "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --vg-text-2xs: 12px;
+  --vg-text-xs: 13px;
+  --vg-text-sm: 14px;
+  --vg-text-md: 15px;
+  --vg-text-lg: 17px;
+  --vg-text-xl: 21px;
+  --vg-text-2xl: 29px;
+  --vg-leading-tight: 1.25;
+  --vg-leading: 1.5;
+  --vg-tracking-caps: 0.06em;
+
+  /* Space (4px grid, with 2 and 6 for dense rows) */
+  --vg-s-1: 2px;
+  --vg-s-2: 4px;
+  --vg-s-3: 6px;
+  --vg-s-4: 8px;
+  --vg-s-5: 12px;
+  --vg-s-6: 16px;
+  --vg-s-7: 24px;
+  --vg-s-8: 32px;
+  --vg-s-9: 48px;
+
+  /* Shape: squarish, instrument-like. Borders carry structure, not shadows. */
+  --vg-radius-sm: 2px;
+  --vg-radius: 6px;
+  --vg-radius-pill: 999px;
+  --vg-border-w: 1px;
+  --vg-border-style: solid;
+  --vg-border: var(--vg-border-w) var(--vg-border-style) var(--vg-line);
+  --vg-shadow-pop: 0 8px 28px rgb(0 0 0 / 0.14), 0 0 0 1px var(--vg-line);
+  --vg-shadow-raised: none;
+  --vg-raise-filter: none;
+
+  /* Brand knobs, read by the shared .btn .field .tier .caps classes and by headings in every
+     component (core/element.js). The defaults are the default look; a brand pack in themes/ sets them. */
+  --vg-btn-radius: var(--vg-radius);
+  --vg-btn-weight: 550;
+  --vg-btn-transform: none;
+  --vg-btn-tracking: normal;
+  --vg-btn-font: inherit;
+  --vg-btn-shadow: none;
+  --vg-btn-shadow-active: var(--vg-btn-shadow);
+  --vg-press-x: 0px;
+  --vg-press-y: 0px;
+  --vg-press-filter: none;
+  --vg-press-ease: var(--vg-ease-out);
+  --vg-field-radius: var(--vg-radius);
+  --vg-field-shadow: none;
+  --vg-tier-radius: var(--vg-radius-sm);
+  --vg-tier-border-w: 0px;
+  --vg-tier-weight: 600;
+  --vg-tier-transform: none;
+  --vg-tier-tracking: 0.02em;
+  --vg-tier-font: inherit;
+  --vg-caps-transform: uppercase;
+  --vg-caps-weight: 600;
+  --vg-caps-font: inherit;
+  --vg-heading-weight: 650;
+
+  /* Anatomy: how a surface is built, not only painted. The defaults draw the plain default card; a brand
+     pack turns them into a boarding pass, a stitched label, a terminal, a recorded track. */
+  /* The -image tokens are whole background layers: "gradient position / size repeat", comma separated */
+  --vg-page-image: none;
+  --vg-frame-bg: var(--vg-surface);
+  --vg-frame-image: none;
+  --vg-frame-border: var(--vg-border);
+  --vg-frame-radius: var(--vg-radius);
+  --vg-frame-shadow: none;
+  /* The tier mark of a card: a bar down the left edge unless the brand moves it */
+  --vg-mark-top: 0px;
+  --vg-mark-right: auto;
+  --vg-mark-bottom: 0px;
+  --vg-mark-left: 0px;
+  --vg-mark-w: 4px;
+  --vg-mark-h: auto;
+  --vg-mark-radius: 0;
+  --vg-mark-gap: 4px;
+  /* The top strip of a card: tint is how much of the tier colour it takes, over head-bg */
+  --vg-head-image: none;
+  --vg-head-bg: transparent;
+  /* Inside a strip the text levels, surfaces and accent take these, so everything in it stays readable on a solid colour */
+  --vg-head-fg-1: var(--vg-fg);
+  --vg-head-fg-2: var(--vg-fg-2);
+  --vg-head-fg-3: var(--vg-fg-3);
+  --vg-head-surface: var(--vg-surface);
+  --vg-head-surface-2: var(--vg-surface-2);
+  --vg-head-ink: var(--vg-ink);
+  --vg-head-tint: 0%;
+  --vg-head-pad: 0px;
+  --vg-head-justify: space-between;
+  --vg-head-rule: 0 solid transparent;
+  --vg-title-size: var(--vg-text-lg);
+  --vg-title-align: start;
+  /* Label and value rows */
+  --vg-rows-cols: minmax(96px, max-content) minmax(0, 1fr);
+  --vg-kv-span: 1 / -1;
+  --vg-kv-cols: subgrid;
+  --vg-kv-pad: 0px;
+  --vg-kv-rule: 0 solid transparent;
+  --vg-kv-justify: start;
+  --vg-kv-weight: inherit;
+  --vg-foot-bg: transparent;
+  --vg-foot-rule: var(--vg-border);
+  --vg-actions-justify: flex-start;
+  --vg-action-flex: 0 1 auto;
+  --vg-btn-before: none;
+  --vg-btn-after: none;
+  --vg-title-before: none;
+  /* Voice mode (client/voice-mode.js): how the screen is composed. mark-order 1 puts the mark over the words, 3 under them;
+     mark-flow column puts its state beside it. key-h is the height of what is drawn behind a key word: 100% a highlight, 2px a rule.
+     said-bleed 1 carries the words to both edges of the screen.
+     key-in is k-wipe, k-rise, k-jump or k-blink */
+  --vg-voice-mark-order: 1;
+  --vg-voice-mark-flow: row;
+  --vg-voice-mark-justify: center;
+  --vg-voice-mark-margin: var(--vg-s-4) 0 0;
+  --vg-voice-mark-fg: var(--vg-ink);
+  --vg-voice-mark-scale: 1;
+  --vg-voice-state-order: 0;
+  --vg-voice-disc-w: 120px;
+  --vg-voice-disc-h: 120px;
+  --vg-voice-disc-bg: var(--vg-surface);
+  --vg-voice-disc-border: var(--vg-border);
+  --vg-voice-disc-radius: 50%;
+  --vg-voice-disc-shadow: var(--vg-shadow-raised);
+  --vg-voice-said-size: var(--vg-text-2xl);
+  --vg-voice-said-weight: 500;
+  --vg-voice-said-align: start;
+  --vg-voice-said-fg: var(--vg-fg);
+  --vg-voice-said-bg: transparent;
+  --vg-voice-said-border: 0 solid transparent;
+  --vg-voice-said-radius: 0;
+  --vg-voice-said-shadow: none;
+  --vg-voice-said-pad: 0;
+  --vg-voice-said-pad-x: 0px;
+  --vg-voice-said-margin: 0;
+  --vg-voice-said-bleed: 0;
+  --vg-voice-said-before: none;
+  --vg-voice-key-bg: var(--vg-ink-soft);
+  --vg-voice-key-fg: var(--vg-ink);
+  --vg-voice-key-h: 100%;
+  --vg-voice-key-radius: var(--vg-radius-sm);
+  --vg-voice-key-weight: 650;
+  --vg-voice-key-style: normal;
+  --vg-voice-key-in: k-wipe;
+  --vg-voice-key-ease: var(--vg-ease-out);
+  --vg-voice-controls-justify: center;
+  --vg-voice-controls-gap: var(--vg-s-7);
+  --vg-voice-btn-flex: none;
+  --vg-voice-btn-radius: 50%;
+
+  /* Unset by default (headings inherit): --vg-heading-tracking, --vg-heading-transform, --vg-heading-shadow */
+
+  /* Motion */
+  --vg-dur-1: 120ms;
+  --vg-dur-2: 200ms;
+  --vg-dur-3: 320ms;
+  --vg-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --vg-ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+
+  /* Hit target */
+  --vg-control-h: 32px;
+  --vg-control-h-sm: 26px;
+
+  /* Colour, light */
+  --vg-bg: #f4f5f2;
+  --vg-surface: #ffffff;
+  --vg-surface-2: #eceee9;
+  --vg-line: #d9dcd4;
+  --vg-line-strong: #8e9488;
+  --vg-fg: #14171a;
+  --vg-fg-2: #3e454b;
+  --vg-fg-3: #535960;
+
+  /* The agent's own colour: presence, focus, primary action */
+  --vg-ink: #2438e0;
+  --vg-ink-hover: #1a2bbd;
+  --vg-on-ink: #ffffff;
+  --vg-ink-soft: #e6e9fd;
+
+  /* Risk tiers: the only other chroma in the system */
+  --vg-read: #56616b;
+  --vg-read-soft: #eceef0;
+  --vg-write: #0a7468;
+  --vg-write-soft: #dff2ee;
+  --vg-costly: #a4500a;
+  --vg-costly-soft: #fbecd7;
+
+  /* Outcome */
+  --vg-ok: #1b7339;
+  --vg-ok-soft: #e1f3e6;
+  --vg-warn: #8a5800;
+  --vg-warn-soft: #fbefd3;
+  --vg-fail: #b3261e;
+  --vg-fail-soft: #fbe6e4;
+
+  --vg-focus: 0 0 0 2px var(--vg-surface), 0 0 0 4px var(--vg-ink);
+}
+
+/* Dark values, applied by OS preference unless light is forced */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --vg-bg: #0e1012;
+    --vg-surface: #16191c;
+    --vg-surface-2: #1e2226;
+    --vg-line: #2a2f35;
+    --vg-line-strong: #636c76;
+    --vg-fg: #eceef0;
+    --vg-fg-2: #b6bdc4;
+    --vg-fg-3: #99a1a9;
+    --vg-ink: #93a2ff;
+    --vg-ink-hover: #b0bbff;
+    --vg-on-ink: #0a0d2b;
+    --vg-ink-soft: #1c2247;
+    --vg-read: #a3aeb8;
+    --vg-read-soft: #20252a;
+    --vg-write: #4fd1c0;
+    --vg-write-soft: #0f2a27;
+    --vg-costly: #f2a24e;
+    --vg-costly-soft: #2e1e0b;
+    --vg-ok: #5bd08a;
+    --vg-ok-soft: #10291a;
+    --vg-warn: #f0b44c;
+    --vg-warn-soft: #2e230c;
+    --vg-fail: #ff7a70;
+    --vg-fail-soft: #331412;
+    --vg-shadow-pop: 0 8px 28px rgb(0 0 0 / 0.5), 0 0 0 1px var(--vg-line);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --vg-bg: #0e1012;
+  --vg-surface: #16191c;
+  --vg-surface-2: #1e2226;
+  --vg-line: #2a2f35;
+  --vg-line-strong: #636c76;
+  --vg-fg: #eceef0;
+  --vg-fg-2: #b6bdc4;
+  --vg-fg-3: #99a1a9;
+  --vg-ink: #93a2ff;
+  --vg-ink-hover: #b0bbff;
+  --vg-on-ink: #0a0d2b;
+  --vg-ink-soft: #1c2247;
+  --vg-read: #a3aeb8;
+  --vg-read-soft: #20252a;
+  --vg-write: #4fd1c0;
+  --vg-write-soft: #0f2a27;
+  --vg-costly: #f2a24e;
+  --vg-costly-soft: #2e1e0b;
+  --vg-ok: #5bd08a;
+  --vg-ok-soft: #10291a;
+  --vg-warn: #f0b44c;
+  --vg-warn-soft: #2e230c;
+  --vg-fail: #ff7a70;
+  --vg-fail-soft: #331412;
+  --vg-shadow-pop: 0 8px 28px rgb(0 0 0 / 0.5), 0 0 0 1px var(--vg-line);
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vg-dur-1: 0ms;
+    --vg-dur-2: 0ms;
+    --vg-dur-3: 0ms;
+  }
+}
+
+/* Page defaults for hosts that want them (opt in with class="vg-page") */
+.vg-page {
+  margin: 0;
+  background: var(--vg-page-image, none), var(--vg-bg);
+  color: var(--vg-fg);
+  font: var(--vg-text-md) / var(--vg-leading) var(--vg-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Selected text keeps its contrast in every brand, also when the focus has moved to a popover and the
+   browser would switch to its grey "inactive" selection. */
+:where(.vg-page, vg-inline-ask) ::selection { background: color-mix(in srgb, var(--vg-ink) 35%, var(--vg-surface)); color: var(--vg-fg); }

@@ -1,0 +1,155 @@
+{
+ "tag": "vg-menu",
+ "name": "Menu",
+ "d": "A button and the short list of things it can do",
+ "lib": "layers",
+ "code": "LA·08",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "What a button can do",
+   "note": "Arrows move, letters jump to a name, Escape gives focus back to the button.",
+   "stage": "pad",
+   "width": 0,
+   "height": 330,
+   "card": true,
+   "imports": [],
+   "body": "<vg-menu id=\"mu\" label=\"New\" icon=\"plus\"></vg-menu>\n<p class=\"ex-ev\" id=\"mu-ev\" data-nocode data-nocard>Choose something to see the event.</p>\n<script type=\"module\">\n  const menu = document.getElementById('mu');\n  menu.items = [\n    { id: 'text', label: 'Paste a recipe', icon: 'file' },\n    { id: 'link', label: 'From a link', icon: 'link' },\n    { id: 'voice', label: 'Say it out loud', icon: 'mic' },\n    { id: 'photo', label: 'From a photo', icon: 'eye', hint: 'Soon', disabled: true },\n    { id: 'clear', label: 'Empty the draft', icon: 'trash', danger: true, group: 'Draft' },\n  ];\n</script>\n<script type=\"module\" data-nocode>\n  const menu = document.getElementById('mu');\n  menu.addEventListener('vg-select', (e) => { document.getElementById('mu-ev').textContent = `vg-select ${e.detail.id}`; });\n  if (document.documentElement.classList.contains('fr-fit-card')) menu.show();\n</script>",
+   "code": "<vg-menu id=\"mu\" label=\"New\" icon=\"plus\"></vg-menu>\n\n<script type=\"module\">\n  const menu = document.getElementById('mu');\n  menu.items = [\n    { id: 'text', label: 'Paste a recipe', icon: 'file' },\n    { id: 'link', label: 'From a link', icon: 'link' },\n    { id: 'voice', label: 'Say it out loud', icon: 'mic' },\n    { id: 'photo', label: 'From a photo', icon: 'eye', hint: 'Soon', disabled: true },\n    { id: 'clear', label: 'Empty the draft', icon: 'trash', danger: true, group: 'Draft' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "slotted",
+   "title": "Behind your own button",
+   "note": "Any button can be the trigger: put it in the trigger slot. align end keeps the list on the page.",
+   "stage": "pad",
+   "width": 0,
+   "height": 330,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\">\n  <p>Saddle bag, cognac, No. 212</p>\n  <vg-menu id=\"ms\" align=\"end\" label=\"Actions for No. 212\"><button slot=\"trigger\" type=\"button\" class=\"ex-btn\" aria-label=\"More for No. 212\">…</button></vg-menu>\n</div>\n<script type=\"module\">\n  document.getElementById('ms').items = [\n    { id: 'letter', label: 'Write to the client', icon: 'mail' }, { id: 'copy', label: 'Duplicate the order', icon: 'copy' },\n    { id: 'stop', label: 'Stop the work', icon: 'stop', danger: true, group: 'Bench' },\n  ];\n</script>",
+   "code": "<div class=\"ex-row-center\">\n  <p>Saddle bag, cognac, No. 212</p>\n  <vg-menu id=\"ms\" align=\"end\" label=\"Actions for No. 212\"><button slot=\"trigger\" type=\"button\" class=\"ex-btn\" aria-label=\"More for No. 212\">…</button></vg-menu>\n</div>\n<script type=\"module\">\n  document.getElementById('ms').items = [\n    { id: 'letter', label: 'Write to the client', icon: 'mail' }, { id: 'copy', label: 'Duplicate the order', icon: 'copy' },\n    { id: 'stop', label: 'Stop the work', icon: 'stop', danger: true, group: 'Bench' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long names, many of them",
+   "note": "Long labels wrap, and a long list scrolls inside the window.",
+   "stage": "pad",
+   "width": 0,
+   "height": 330,
+   "card": false,
+   "imports": [],
+   "body": "<vg-menu id=\"ml\" label=\"Move to a race\"></vg-menu>\n<script type=\"module\">\n  document.getElementById('ml').items = Array.from({ length: 24 }, (_, i) => ({ id: `r${i}`, label: i === 2 ? 'Corporate relay of the greater Annecy basin, evening edition' : `Race ${i + 1}, ${['road', 'trail', 'track'][i % 3]}`, icon: 'flag' }));\n</script>",
+   "code": "<vg-menu id=\"ml\" label=\"Move to a race\"></vg-menu>\n<script type=\"module\">\n  document.getElementById('ml').items = Array.from({ length: 24 }, (_, i) => ({ id: `r${i}`, label: i === 2 ? 'Corporate relay of the greater Annecy basin, evening edition' : `Race ${i + 1}, ${['road', 'trail', 'track'][i % 3]}`, icon: 'flag' }));\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 330,
+  "stage": "pad"
+ },
+ "k": "dropdown menu actions context more options list",
+ "registry": "agent-ux-menu",
+ "file": "layers/menu.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "items",
+   "attr": "items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Actions: [{ id, label, icon, hint, href, danger, disabled, group }]. A new `group` draws a rule, and its name if it is not empty."
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Actions'",
+   "reflect": false,
+   "doc": "Words on the built-in button, when no trigger is slotted"
+  },
+  {
+   "name": "icon",
+   "attr": "icon",
+   "type": "String",
+   "reflect": false,
+   "doc": "Icon before those words"
+  },
+  {
+   "name": "align",
+   "attr": "align",
+   "type": "String",
+   "default": "'start'",
+   "reflect": false,
+   "doc": "Line up with the start or the end of the button: start | end | center",
+   "values": [
+    "start",
+    "end",
+    "center"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-select",
+   "cancelable": true
+  },
+  {
+   "name": "vg-open",
+   "cancelable": false
+  },
+  {
+   "name": "vg-close",
+   "cancelable": false
+  }
+ ],
+ "slots": [
+  {
+   "name": "trigger"
+  }
+ ],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p><code>items</code> <code>[{ id, label, icon, hint, href, danger, disabled, group }]</code>, <code>label</code>, <code>icon</code>, <code>align</code> (<code>start</code>, <code>end</code>, <code>center</code>). Slot <code>trigger</code>: your own button. Methods <code>show()</code>, <code>hide()</code>, getter <code>isOpen</code>. Events: <code>vg-select</code> <code>{ id, item }</code> (cancelable), <code>vg-open</code>, <code>vg-close</code>. Keyboard: up or down on the button opens on the last or first item; arrows, Home, End, letters; <code>Escape</code> returns to the button; <code>Tab</code> closes.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "layers/_float.js",
+  "layers/_icons.js",
+  "layers/_layer.js",
+  "layers/_logic.js",
+  "layers/_styles.js",
+  "layers/menu.js"
+ ],
+ "install": {
+  "item": "agent-ux-menu",
+  "url": "https://agent-ux.example/registry/r/agent-ux-menu.json",
+  "wrapper": "registry/react/menu.tsx",
+  "target": "components/agent-ux/menu.tsx",
+  "component": "VgMenu",
+  "handlers": [
+   "onSelect",
+   "onOpen",
+   "onClose"
+  ]
+ },
+ "usedBy": [
+  "vg-popover",
+  "vg-top-bar"
+ ],
+ "usedIn": [],
+ "prev": "vg-level-meter",
+ "next": "vg-notice"
+}

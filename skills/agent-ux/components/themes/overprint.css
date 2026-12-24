@@ -1,0 +1,239 @@
+/* Overprint Club — risograph print shop.
+   "Overprint Club mails a two-colour zine every month; a lost issue is reprinted, and the
+   reprint slip looks like everything they make: two inks, slightly off register."
+
+   Type     American Typewriter for titles and buttons, Gill Sans for text, Courier for labels
+            and data: the three voices of a photocopied zine.
+   Colour   Two inks on cream stock. Blue is the house: text and rules are blue, never black.
+            Pink is the agent. Where the two overlap you get purple, and purple is what needs
+            approval. Wells are a pink tint, shadows are the pink plate printed off register.
+   Motion   Stamped. A short firm spring with a 9 % thud, a long 90 ms stagger so a list
+            arrives sheet by sheet, and a button that squashes to 0.95 like a rubber stamp. */
+
+/* Off a Mac, the brand's own faces are missing. This name stands for fonts that Windows or Android already ship, resized to take
+   the room the Mac face takes. Nothing is downloaded: local() only. */
+@font-face { font-family: "Overprint Machine"; src: local("Courier New Bold"), local("CourierNewPS-BoldMT"), local("Cutive Mono"), local("CutiveMono-Regular"); font-weight: 100 900; size-adjust: 88%; }
+
+:root[data-brand="overprint"] {
+  /* Type */
+  --vg-font-sans: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", Calibri, "Trebuchet MS", sans-serif;
+  --vg-font-display: "American Typewriter", Rockwell, "Rockwell Nova", "Overprint Machine", "serif-monospace", "Courier New", serif;
+  --vg-font-mono: Courier, "Courier New", monospace;
+  --vg-text-2xs: 12.5px;
+  --vg-text-xs: 14px;
+  --vg-text-sm: 15px;
+  --vg-text-md: 16px;
+  --vg-text-lg: 18px;
+  --vg-text-xl: 22px;
+  --vg-text-2xl: 36px;
+  --vg-leading-tight: 1.15;
+  --vg-tracking-caps: 0.08em;
+
+  /* Space */
+  --vg-s-4: 9px;
+  --vg-s-5: 13px;
+  --vg-s-6: 17px;
+  --vg-s-7: 24px;
+  --vg-s-8: 34px;
+  --vg-s-9: 50px;
+
+  /* Shape: cut paper, the second plate as a shadow */
+  --vg-ink-2: #ff9bcb;
+  --vg-radius-sm: 1px;
+  --vg-radius: 3px;
+  --vg-border-w: 1.5px;
+  --vg-shadow-pop: 6px 6px 0 var(--vg-ink-2), 0 0 0 1.5px var(--vg-line-strong);
+  --vg-shadow-raised: 4px 4px 0 var(--vg-ink-2);
+  --vg-raise-filter: drop-shadow(3px 3px 0 var(--vg-ink-2));
+  --vg-control-h: 36px;
+  --vg-control-h-sm: 28px;
+
+  --vg-btn-weight: 600;
+  --vg-btn-font: var(--vg-font-display);
+  --vg-btn-shadow: 3px 3px 0 var(--vg-ink-2);
+  --vg-btn-shadow-active: 1px 1px 0 var(--vg-ink-2);
+  --vg-field-shadow: 3px 3px 0 var(--vg-surface-2);
+  --vg-tier-radius: 0px;
+  --vg-tier-border-w: 1.5px;
+  --vg-tier-weight: 700;
+  --vg-tier-transform: uppercase;
+  --vg-tier-tracking: 0.04em;
+  --vg-tier-font: var(--vg-font-mono);
+  --vg-caps-font: var(--vg-font-mono);
+  --vg-caps-weight: 700;
+  --vg-heading-weight: 600;
+  --vg-heading-shadow: 0.07em 0.07em 0 var(--vg-ink-2);
+
+  /* Motion: stamped */
+  --vg-dur-1: 90ms;
+  --vg-dur-2: 180ms;
+  --vg-dur-3: 300ms;
+  --vg-ease-out: cubic-bezier(0.3, 1.25, 0.45, 1);
+  --vg-ease-in-out: cubic-bezier(0.6, 0, 0.3, 1.1);
+  --vg-spring-snappy: cubic-bezier(0.3, 1.3, 0.45, 1);
+  --vg-spring-gentle: cubic-bezier(0.3, 1.1, 0.45, 1);
+  --vg-stagger-step: 90ms;
+  --vg-stagger-max: 450ms;
+  --vg-enter-distance: 16px;
+  --vg-exit-distance: 8px;
+  --vg-swap-distance: 8px;
+  --vg-press-scale: 0.95;
+
+  /* Colour, light: federal blue and fluorescent pink on cream stock */
+  --vg-bg: #f4ede0;
+  --vg-surface: #fcf8ef;
+  --vg-surface-2: #f7dde6;
+  --vg-line: #aeb6e0;
+  --vg-line-strong: #3a4595;
+  --vg-fg: #1b2466;
+  --vg-fg-2: #303a81;
+  --vg-fg-3: #475091;
+  --vg-ink: #b80f74;
+  --vg-ink-hover: #990c60;
+  --vg-on-ink: #fff8ee;
+  --vg-ink-soft: #fbddeb;
+  --vg-read: #4a5285;
+  --vg-read-soft: #e3e6f4;
+  --vg-write: #1f3fa8;
+  --vg-write-soft: #d8e0f8;
+  --vg-costly: #6b1d7a;
+  --vg-costly-soft: #eedcf2;
+  --vg-ok: #17694a;
+  --vg-ok-soft: #d8efe3;
+  --vg-warn: #7d5200;
+  --vg-warn-soft: #f8e8c0;
+  --vg-fail: #b4161f;
+  --vg-fail-soft: #fadcda;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-arc: 0.22;
+  --vg-act-dot-size: 16px;
+  --vg-act-halo: 0px;
+  --vg-act-trail: ghost;
+  --vg-act-ring-w: 3px;
+
+  /* Anatomy: a printed sheet. The pink plate slipped under the blue one, halftone in the header, a perforated stub at the bottom */
+  --vg-page-image: linear-gradient(90deg, color-mix(in srgb, var(--vg-ink-2, var(--vg-ink)) 22%, transparent) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(color-mix(in srgb, var(--vg-ink-2, var(--vg-ink)) 22%, transparent) 1px, transparent 1px) 0 0 / 22px 22px;
+  --vg-frame-border: 2px solid var(--vg-fg);
+  --vg-frame-radius: 0px;
+  --vg-frame-shadow: -7px 7px 0 color-mix(in srgb, var(--vg-ink) 62%, var(--vg-bg));
+  --vg-head-image: linear-gradient(90deg, var(--vg-ink-soft) 62%, transparent), radial-gradient(circle, color-mix(in srgb, var(--vg-ink) 62%, transparent) 0 2.3px, transparent 2.7px) 0 0 / 8px 8px;
+  --vg-head-bg: var(--vg-ink-soft);
+  --vg-head-pad: 12px;
+  --vg-head-rule: 2px solid var(--vg-fg);
+  --vg-mark-w: 0px;
+  --vg-mark-gap: 0px;
+  --vg-title-size: 24px;
+  --vg-kv-pad: 2px;
+  --vg-kv-rule: 1px dashed var(--vg-line-strong);
+  --vg-foot-rule: 3px dotted var(--vg-fg);
+
+  /* Voice mode: a solid plate that runs off the sheet, a marker under the words */
+  --vg-voice-mark-flow: column;
+  --vg-voice-mark-justify: space-between;
+  --vg-voice-mark-margin: -4px -64px -6px 0;
+  --vg-voice-mark-fg: var(--vg-on-ink);
+  --vg-voice-mark-scale: 1;
+  --vg-voice-state-order: -1;
+  --vg-voice-disc-w: 196px;
+  --vg-voice-disc-h: 196px;
+  --vg-voice-disc-bg: var(--vg-ink);
+  --vg-voice-disc-border: 0 solid transparent;
+  --vg-voice-disc-shadow: -9px 6px 0 color-mix(in srgb, var(--vg-ink-2, var(--vg-ink)) 38%, transparent);
+  --vg-voice-said-size: 28px;
+  --vg-voice-key-bg: color-mix(in srgb, var(--vg-ink) 30%, transparent);
+  --vg-voice-key-h: 42%;
+  --vg-voice-key-fg: var(--vg-fg);
+  --vg-voice-key-radius: 0px;
+  --vg-voice-key-weight: 700;
+  --vg-voice-controls-justify: space-between;
+}
+
+/* Dark: the night edition, printed on navy stock */
+:root[data-brand="overprint"][data-theme="dark"] {
+  --vg-ink-2: #8b2a7e;
+  --vg-bg: #141a3c;
+  --vg-surface: #1b2250;
+  --vg-surface-2: #2a2360;
+  --vg-line: #343d7a;
+  --vg-line-strong: #6b76c4;
+  --vg-fg: #f3ecdd;
+  --vg-fg-2: #c4c6e6;
+  --vg-fg-3: #a0a4d6;
+  --vg-ink: #ff6fc0;
+  --vg-ink-hover: #ff94d1;
+  --vg-on-ink: #2a0a1e;
+  --vg-ink-soft: #46184a;
+  --vg-read: #aab2e6;
+  --vg-read-soft: #232b5e;
+  --vg-write: #7fa2ff;
+  --vg-write-soft: #1b2c6e;
+  --vg-costly: #e79bf2;
+  --vg-costly-soft: #3b1d52;
+  --vg-ok: #7ed6a8;
+  --vg-ok-soft: #173a30;
+  --vg-warn: #eec564;
+  --vg-warn-soft: #3a3016;
+  --vg-fail: #ff8c86;
+  --vg-fail-soft: #4a1c24;
+}
+
+/* ---- generated by `node themes/_sync.mjs` from the blocks above and themes/brand.js: do not edit below ---- */
+:root[data-brand="overprint"] {
+  --vg-spring-snappy-dur: 339ms;
+  --vg-spring-gentle-dur: 305ms;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root[data-brand="overprint"] {
+    --vg-spring-snappy: linear(0, 0.0068 1.18%, 0.026 2.35%, 0.0555 3.53%, 0.1155 5.29%, 0.244 8.24%, 0.5378 14.12%, 0.649 16.47%, 0.7732 19.41%, 0.8579 21.76%, 0.9284 24.12%, 0.9849 26.47%, 1.0281 28.82%, 1.0651 31.76%, 1.0886 35.29%, 1.0945 39.41%, 1.0808 44.71%, 1.0186 58.82%, 0.9979 67.06%, 0.991 77.65%, 1);
+    --vg-spring-gentle: linear(0, 0.0053 1.31%, 0.0304 3.27%, 0.0564 4.58%, 0.1061 6.54%, 0.2079 9.8%, 0.5455 19.61%, 0.6447 22.88%, 0.7316 26.14%, 0.8052 29.41%, 0.8657 32.68%, 0.914 35.95%, 0.9513 39.22%, 0.9791 42.48%, 1.0021 46.41%, 1.0179 50.98%, 1.025 55.56%, 1.0254 63.4%, 1);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-brand="overprint"]:not([data-theme="light"]) {
+    --vg-ink-2: #8b2a7e;
+    --vg-bg: #141a3c;
+    --vg-surface: #1b2250;
+    --vg-surface-2: #2a2360;
+    --vg-line: #343d7a;
+    --vg-line-strong: #6b76c4;
+    --vg-fg: #f3ecdd;
+    --vg-fg-2: #c4c6e6;
+    --vg-fg-3: #a0a4d6;
+    --vg-ink: #ff6fc0;
+    --vg-ink-hover: #ff94d1;
+    --vg-on-ink: #2a0a1e;
+    --vg-ink-soft: #46184a;
+    --vg-read: #aab2e6;
+    --vg-read-soft: #232b5e;
+    --vg-write: #7fa2ff;
+    --vg-write-soft: #1b2c6e;
+    --vg-costly: #e79bf2;
+    --vg-costly-soft: #3b1d52;
+    --vg-ok: #7ed6a8;
+    --vg-ok-soft: #173a30;
+    --vg-warn: #eec564;
+    --vg-warn-soft: #3a3016;
+    --vg-fail: #ff8c86;
+    --vg-fail-soft: #4a1c24;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-brand="overprint"] {
+    --vg-dur-1: 0ms;
+    --vg-dur-2: 0ms;
+    --vg-dur-3: 0ms;
+    --vg-spring-snappy-dur: 0ms;
+    --vg-spring-gentle-dur: 0ms;
+    --vg-spring-firm-dur: 0ms;
+    --vg-spring-playful-dur: 0ms;
+    --vg-stagger-step: 0ms;
+    --vg-stagger-max: 0ms;
+    --vg-enter-distance: 0px;
+    --vg-exit-distance: 0px;
+    --vg-swap-distance: 0px;
+    --vg-press-scale: 1;
+    --vg-press-x: 0px;
+    --vg-press-y: 0px;
+  }
+}

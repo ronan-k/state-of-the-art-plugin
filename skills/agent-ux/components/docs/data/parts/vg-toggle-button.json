@@ -1,0 +1,188 @@
+{
+ "tag": "vg-toggle-button",
+ "name": "Toggle button",
+ "d": "A button that stays down: follow, remind, favourite",
+ "lib": "controls",
+ "code": "CO·17",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Follow, remind, love",
+   "note": "The fill sweeps in, the check is drawn, the button bounces once. Click fast: it always ends where you left it.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-rows\">\n  <div><span><strong>Atelier Lenoir</strong><small>Leather workshop, Nantes</small></span><vg-toggle-button id=\"tg\" label=\"Follow the workshop\" label-on=\"Following\"></vg-toggle-button></div>\n  <div><span><strong>Open day</strong><small>Thursday 14 January, 10:00 to 18:00</small></span><vg-toggle-button on look=\"tint\" icon=\"none\" label=\"Remind me\"></vg-toggle-button></div>\n  <div><span><strong>Repair notes by email</strong><small>One letter a month</small></span><vg-toggle-button on label=\"Subscribe\" label-on=\"Subscribed\"></vg-toggle-button></div>\n  <div><span><strong>Weekend bag, cognac</strong><small>310,00 €</small></span><vg-toggle-button on icon-only icon=\"heart\" icon-on=\"heart\" label=\"Favourite\"></vg-toggle-button></div>\n</div>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"tg-ev\">Press Follow to see the event.</p></div>\n<script type=\"module\" data-nocode>\n  document.getElementById('tg').addEventListener('vg-toggle-change', (e) => { document.getElementById('tg-ev').textContent = `vg-toggle-change ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<div class=\"ex-panel ex-rows\">\n  <div><span><strong>Atelier Lenoir</strong><small>Leather workshop, Nantes</small></span><vg-toggle-button id=\"tg\" label=\"Follow the workshop\" label-on=\"Following\"></vg-toggle-button></div>\n  <div><span><strong>Open day</strong><small>Thursday 14 January, 10:00 to 18:00</small></span><vg-toggle-button on look=\"tint\" icon=\"none\" label=\"Remind me\"></vg-toggle-button></div>\n  <div><span><strong>Repair notes by email</strong><small>One letter a month</small></span><vg-toggle-button on label=\"Subscribe\" label-on=\"Subscribed\"></vg-toggle-button></div>\n  <div><span><strong>Weekend bag, cognac</strong><small>310,00 €</small></span><vg-toggle-button on icon-only icon=\"heart\" icon-on=\"heart\" label=\"Favourite\"></vg-toggle-button></div>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "favourites",
+   "title": "Favourites",
+   "note": "The icon alone, in a 44 px square: the same outline, filled.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\"><vg-toggle-button icon-only icon=\"heart\" icon-on=\"heart\" label=\"Love this bag\"></vg-toggle-button><vg-toggle-button icon-only icon=\"star\" icon-on=\"star\" label=\"Mark as important\"></vg-toggle-button><vg-toggle-button icon-only icon=\"bookmark\" icon-on=\"bookmark\" label=\"Keep for later\"></vg-toggle-button></div>",
+   "code": "<div class=\"ex-row-center\"><vg-toggle-button icon-only icon=\"heart\" icon-on=\"heart\" label=\"Love this bag\"></vg-toggle-button><vg-toggle-button icon-only icon=\"star\" icon-on=\"star\" label=\"Mark as important\"></vg-toggle-button><vg-toggle-button icon-only icon=\"bookmark\" icon-on=\"bookmark\" label=\"Keep for later\"></vg-toggle-button></div>",
+   "react": ""
+  },
+  {
+   "id": "refused",
+   "title": "When the change is refused",
+   "note": "The event can be prevented: the button then stays as it was.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <div><vg-toggle-button id=\"rf\" label=\"Notify me\" label-on=\"Notifying\"></vg-toggle-button></div>\n  <p class=\"ex-ev\" id=\"rf-why\">Press it: this browser blocks notifications.</p>\n</div>\n<script type=\"module\">\n  document.getElementById('rf').addEventListener('vg-toggle-change', (e) => {\n    e.preventDefault();\n    document.getElementById('rf-why').textContent = 'Notifications are blocked in the browser settings, so this stays off.';\n  });\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <div><vg-toggle-button id=\"rf\" label=\"Notify me\" label-on=\"Notifying\"></vg-toggle-button></div>\n  <p class=\"ex-ev\" id=\"rf-why\">Press it: this browser blocks notifications.</p>\n</div>\n<script type=\"module\">\n  document.getElementById('rf').addEventListener('vg-toggle-change', (e) => {\n    e.preventDefault();\n    document.getElementById('rf-why').textContent = 'Notifications are blocked in the browser settings, so this stays off.';\n  });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 480,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "toggle favourite like heart star bookmark follow pressed switch check",
+ "registry": "agent-ux-toggle-button",
+ "file": "controls/toggle-button.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "on",
+   "attr": "on",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "On or off"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What it switches; also its spoken name, which never changes: \"Follow Camille\""
+  },
+  {
+   "name": "labelOn",
+   "attr": "label-on",
+   "type": "String",
+   "reflect": false,
+   "doc": "Words shown while on (\"Following\"). Empty: the same label."
+  },
+  {
+   "name": "icon",
+   "attr": "icon",
+   "type": "String",
+   "default": "'plus'",
+   "reflect": false,
+   "doc": "Icon while off. \"none\" for no icon."
+  },
+  {
+   "name": "iconOn",
+   "attr": "icon-on",
+   "type": "String",
+   "default": "'check'",
+   "reflect": false,
+   "doc": "Icon while on; the same name as `icon` gives a filled version (heart, star, bookmark)"
+  },
+  {
+   "name": "iconOnly",
+   "attr": "icon-only",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Only the icon, in a square: the favourite of a card"
+  },
+  {
+   "name": "look",
+   "attr": "look",
+   "type": "String",
+   "default": "'solid'",
+   "reflect": true,
+   "doc": "solid (inverted when on) | tint (soft fill when on)",
+   "values": [
+    "solid",
+    "tint"
+   ]
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "String",
+   "default": "'md'",
+   "reflect": true,
+   "doc": "sm | md | lg",
+   "values": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Not available now"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-toggle-change",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>on</code></td><td>Boolean</td><td>false</td><td></td></tr><tr><td><code>label</code>, <code>label-on</code></td><td>String</td><td></td><td>Words while off and on. The spoken name is always <code>label</code>; <code>aria-pressed</code> says the state.</td></tr><tr><td><code>icon</code>, <code>icon-on</code></td><td>String</td><td><code>plus</code>, <code>check</code></td><td><code>none</code> for no icon. The same name twice gives a filled icon when on.</td></tr><tr><td><code>icon-only</code></td><td>Boolean</td><td>false</td><td>A favourite: the icon in a square</td></tr><tr><td><code>look</code></td><td>String</td><td><code>solid</code></td><td><code>tint</code> for a soft fill</td></tr><tr><td><code>size</code>, <code>disabled</code></td><td></td><td></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-toggle-change</code></td><td><code>{ on }</code></td><td>Cancelable</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: Space or Enter.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_icons.js",
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/toggle-button.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-toggle-button",
+  "url": "https://agent-ux.example/registry/r/agent-ux-toggle-button.json",
+  "wrapper": "registry/react/toggle-button.tsx",
+  "target": "components/agent-ux/toggle-button.tsx",
+  "component": "VgToggleButton",
+  "handlers": [
+   "onChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-tab-bar",
+ "next": "vg-autocomplete"
+}

@@ -1,0 +1,46 @@
+<vg-example id="full" title="Choose a brand" note="A radio group with one tab stop: arrow keys move and select. Each option shows the brand's mark, name, what it pushes and its two colours. With manual the switcher only emits, so this preview reports the choice instead of re-branding the page." card>
+  <vg-brand-switcher id="bs" manual label="Brand"></vg-brand-switcher>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="bs-reset">Reset</button>
+    <p class="ex-ev" id="bs-ev">Pick a brand to see the event.</p>
+  </div>
+  <script type="module">
+    const switcher = document.getElementById('bs');
+    switcher.addEventListener('vg-brand-change', (e) => {
+      // Without manual, the switcher calls setBrand() itself and the page changes brand.
+      switcher.value = e.detail.brand;
+    });
+  </script>
+  <script type="module" data-nocode>
+    const switcher = document.getElementById('bs');
+    const first = switcher.value;
+    const ev = document.getElementById('bs-ev');
+    switcher.addEventListener('vg-brand-change', (e) => { ev.textContent = `vg-brand-change ${JSON.stringify({ brand: e.detail.brand, previous: e.detail.previous })}`; });
+    document.getElementById('bs-reset').addEventListener('click', () => { switcher.value = first; ev.textContent = 'Pick a brand to see the event.'; });
+  </script>
+</vg-example>
+
+<vg-example id="compact" title="Compact, for a toolbar" note="compact puts marks and names on one line and drops the descriptions; the selected brand keeps its outline." width="720">
+  <vg-brand-switcher compact manual label="Brand, compact"></vg-brand-switcher>
+</vg-example>
+
+<vg-example id="subset" title="A subset, applied by the host" note="only offers three brands in that order. The host applies the choice to one preview area with data-vg-brand and the scoped brand sheet, so the rest of the page keeps its brand." imports="../agent/index.js" width="560">
+  <link rel="stylesheet" href="../themes/scoped.css">
+  <div class="ex-stack">
+    <vg-brand-switcher id="bs-sub" compact manual label="Brand of the preview" only='["bonk","fern","segfault"]' value="bonk"></vg-brand-switcher>
+    <div id="bs-preview" data-vg-brand="bonk" class="ex-panel">
+      <vg-receipt id="bs-receipt" action="Refunded order #4821" target="Camille Durand · 84,00 €" tier="write" agent="Refund agent"></vg-receipt>
+    </div>
+  </div>
+  <script type="module">
+    const switcher = document.getElementById('bs-sub');
+    const preview = document.getElementById('bs-preview');
+    switcher.addEventListener('vg-brand-change', (e) => {
+      preview.dataset.vgBrand = e.detail.brand;
+      switcher.value = e.detail.brand;
+    });
+    const receipt = document.getElementById('bs-receipt');
+    receipt.at = Date.now();
+    receipt.undoUntil = Date.now() + 90_000;
+  </script>
+</vg-example>

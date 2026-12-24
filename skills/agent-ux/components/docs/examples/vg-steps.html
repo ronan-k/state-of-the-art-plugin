@@ -1,0 +1,143 @@
+<vg-example id="running" title="Running" note="A scripted run moves through the list. The step in progress opens by itself on its reason and its clock; a costly step waits for approval first, then says it was approved while it runs. Open any step yourself and the list stops moving things under your hands." card>
+  <vg-steps id="steps"></vg-steps>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="steps-replay">Replay</button>
+    <p class="ex-ev" id="steps-ev">Open a step to see the event.</p>
+  </div>
+  <script type="module">
+    const SCRIPT = [
+      { id: 's1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', targets: ['Ticket #9912'], ms: 800,
+        reason: 'you opened ticket #9912 and asked me to handle it.',
+        args: { ticket: '#9912', include: ['messages', 'attachments'] },
+        result: { subject: 'Lamp arrived damaged', attachments: ['box.jpg', 'shade.jpg'], order: '#4821' } },
+      { id: 's2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', targets: ['Version 7'], ms: 700,
+        reason: 'you asked me to follow policy version 7.',
+        args: { topic: 'damaged goods', amount: 84 },
+        result: { allowed: true, rule: 'Damaged on arrival, under 100 €: refund in full, no return needed.' } },
+      { id: 's3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', targets: ['“Damaged item”'], ms: 600,
+        reason: 'labelled tickets reach the weekly quality report.',
+        args: { ticket: '#9912', add: ['Damaged item'] }, result: { labels: ['Refunds', 'Damaged item'] } },
+      { id: 's4', label: 'Refund 84,00 € to the card', tool: 'refunds.create', tier: 'costly', targets: ['order #4821'], ms: 2600, wait: 1600,
+        reason: 'policy version 7 allows a full refund for goods damaged on arrival under 100 €.',
+        args: { order: '#4821', amount: 84, currency: 'EUR' }, result: { refund: 'rf_20418', status: 'sent' } },
+      { id: 's5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['Camille Durand'], ms: 900, wait: 1400,
+        reason: 'Camille prefers email to phone calls.',
+        args: { to: 'camille.durand@example.com', subject: 'Your refund for order #4821' }, result: { messageId: 'msg_88213', accepted: true } },
+    ];
+    const el = document.getElementById('steps');
+    const ev = document.getElementById('steps-ev');
+    const TICK = 100;
+    let steps, i, phase, left, timer;
+
+    const publish = () => { el.steps = steps.map((s) => ({ ...s })); };
+    const enter = () => {
+      const def = SCRIPT[i];
+      if (!def) { clearInterval(timer); publish(); return; }
+      const s = steps[i];
+      if (def.wait && phase !== 'run') { phase = 'wait'; left = def.wait; s.status = 'waiting'; }
+      else {
+        if (def.wait) s.approval = 'approved';
+        phase = 'run'; left = def.ms; s.status = 'running'; s.startedAt = Date.now();
+      }
+      publish();
+    };
+    const start = () => {
+      clearInterval(timer);
+      steps = SCRIPT.map(({ ms, wait, result, ...s }) => ({ ...s, status: 'pending' }));
+      i = 0; phase = '';
+      el.selected = '';
+      el.follow();
+      enter();
+      timer = setInterval(() => {
+        left -= TICK;
+        if (left > 0) return;
+        if (phase === 'wait') { enter(); return; }
+        const s = steps[i];
+        s.status = 'done'; s.durationMs = SCRIPT[i].ms; s.result = SCRIPT[i].result;
+        i++; phase = '';
+        enter();
+      }, TICK);
+    };
+    el.addEventListener('vg-step-toggle', (e) => { ev.textContent = `vg-step-toggle ${JSON.stringify(e.detail)}`; });
+    document.getElementById('steps-replay').addEventListener('click', start);
+    start();
+  </script>
+</vg-example>
+
+<vg-example id="waiting" title="Waiting for approval" note="The run is held on a costly step. It opens by itself and says that nothing is sent until you approve; the steps after it stay under Next.">
+  <vg-steps id="steps"></vg-steps>
+  <script type="module">
+    document.getElementById('steps').steps = [
+      { id: 'w1', label: 'Read ticket #9920', tool: 'tickets.get', tier: 'read', status: 'done', durationMs: 900 },
+      { id: 'w2', label: 'Search order history', tool: 'orders.search', tier: 'read', status: 'done', durationMs: 1400, targets: ['Hugo Marchand'] },
+      { id: 'w3', label: 'Refund 46,00 €', tool: 'refunds.create', tier: 'costly', status: 'waiting', targets: ['order #4830'],
+        reason: 'the parcel arrived nine days late and policy version 7 refunds late deliveries in full.',
+        args: { order: '#4830', amount: 46, currency: 'EUR' } },
+      { id: 'w4', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', status: 'pending', targets: ['hugo.marchand@example.com'] },
+      { id: 'w5', label: 'Close the ticket', tool: 'tickets.close', tier: 'write', status: 'pending', targets: ['Ticket #9920'] },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="Stopped after a failure" note="The failed step has its own section with the error in plain words. What could not run afterwards is Not run, and a skipped step is never counted as done.">
+  <vg-steps id="steps"></vg-steps>
+  <script type="module">
+    document.getElementById('steps').steps = [
+      { id: 'k1', label: 'Read order history', tool: 'orders.search', tier: 'read', status: 'done', durationMs: 1200, targets: ['Camille Durand'] },
+      { id: 'k2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', status: 'done', durationMs: 700 },
+      { id: 'k3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', status: 'done', durationMs: 600, targets: ['“Damaged item”'] },
+      { id: 'k4', label: 'Refund 84,00 € to the original card', tool: 'payments.refund', tier: 'costly', status: 'failed', targets: ['order #4821'],
+        args: { order: '#4821', amount: 84 },
+        reason: 'policy version 7 allows a full refund for goods damaged on arrival under 100 €.',
+        error: 'The Finance API did not answer in time. No money has moved.' },
+      { id: 'k5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', status: 'skipped', targets: ['camille.durand@example.com'] },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Finished" note="Every step done, each with its duration. Open one to read the raw tool call, its arguments and its result.">
+  <vg-steps id="steps"></vg-steps>
+  <div class="ex-bar" data-nocode>
+    <p class="ex-ev" id="steps-ev">Open a step to see the event.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('steps');
+    el.steps = [
+      { id: 'd1', label: 'Read ticket #9871', tool: 'tickets.get', tier: 'read', status: 'done', durationMs: 900, targets: ['Sofia Lindqvist'],
+        args: { ticket: '#9871' }, result: { subject: 'Wrong colour delivered', order: '#4844' } },
+      { id: 'd2', label: 'Draft a reply', tool: 'mail.draft', tier: 'write', status: 'done', durationMs: 3200,
+        reason: 'the customer asked whether she can keep the item.', args: { ticket: '#9871', tone: 'warm' }, result: { draftId: 'dr_5521', words: 96 } },
+      { id: 'd3', label: 'Send the reply', tool: 'mail.send', tier: 'costly', status: 'done', durationMs: 700, approval: 'approved', targets: ['sofia.lindqvist@example.com'],
+        args: { draftId: 'dr_5521' }, result: { messageId: 'msg_90114', accepted: true } },
+    ];
+    el.addEventListener('vg-step-toggle', (e) => { document.getElementById('steps-ev').textContent = `vg-step-toggle ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Fourteen steps, one failed" note="A long run folds what is far from now: the last three finished steps and the next ones stay in view, the rest is one click away, and the failure keeps its own section.">
+  <vg-steps id="steps"></vg-steps>
+  <script type="module">
+    const rows = [
+      ['Read this week’s refund requests', 'read', 'done', 2300], ['Match each request to its order', 'read', 'done', 4100],
+      ['Check the policy for 14 orders', 'read', 'done', 1900], ['Label 14 tickets', 'write', 'done', 2600],
+      ['Refund order #6111', 'costly', 'done', 1200], ['Refund order #6112', 'costly', 'done', 1100],
+      ['Refund order #6113', 'costly', 'done', 1300], ['Refund order #6114', 'costly', 'failed', 600],
+      ['Refund order #6115', 'costly', 'pending'], ['Refund order #6116', 'costly', 'pending'],
+      ['Refund order #4821', 'costly', 'pending'], ['Draft 14 confirmation emails', 'write', 'pending'],
+      ['Send 14 emails', 'costly', 'pending'], ['Close 14 tickets', 'write', 'pending'],
+    ];
+    document.getElementById('steps').steps = rows.map(([label, tier, status, durationMs], n) => ({
+      id: `b${n + 1}`, label, tier, status, durationMs,
+      tool: tier === 'costly' ? 'refunds.create' : tier === 'write' ? 'tickets.update' : 'orders.search',
+      args: { batch: 'week-51', position: n + 1 },
+      ...(status === 'failed' ? {
+        error: 'Finance API refused the request: the card for order #6114 was closed by the bank.',
+        reason: 'order #6114 is on this week’s list of approved refunds.',
+      } : {}),
+    }));
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="No steps yet" note="Before the run starts the list says where its steps will appear.">
+  <vg-steps></vg-steps>
+</vg-example>

@@ -1,0 +1,53 @@
+<vg-example id="overview" title="Seven days" note="One dot per planned day, filled one after the other. Today is underlined. Pick a day, or let the assistant plan one." width="520" card>
+  <vg-week id="wk" kicker="This week" label="Four dinners planned" start="2026-12-21" today="2026-12-22" value="2026-12-22" locale="en-GB" intro></vg-week>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="wk-plan">Plan Thursday</button>
+    <button type="button" id="wk-again">Fill the dots again</button>
+    <p class="ex-ev" id="wk-ev">Tuesday: Leek tart</p>
+  </div>
+  <script type="module">
+    const week = document.getElementById('wk');
+    const ev = document.getElementById('wk-ev');
+    week.days = [
+      { date: '2026-12-21', items: [{ label: 'Pumpkin soup' }] },
+      { date: '2026-12-22', items: [{ label: 'Leek tart' }] },
+      { date: '2026-12-23', items: [{ label: 'Raclette' }] },
+      { date: '2026-12-26', items: [{ label: 'Rice and what is left' }] },
+    ];
+    week.addEventListener('vg-day-pick', (e) => { ev.textContent = `vg-day-pick: ${e.detail.date}, ${e.detail.day.items.map((i) => i.label).join(', ') || 'nothing planned'}`; });
+    document.getElementById('wk-plan').addEventListener('click', () => {
+      if (!week.days.some((d) => d.date === '2026-12-24')) week.days = [...week.days, { date: '2026-12-24', items: [{ label: 'Oysters, then the capon' }] }];
+      week.label = 'Five dinners planned';
+    });
+    document.getElementById('wk-again').addEventListener('click', () => week.play());
+  </script>
+</vg-example>
+
+<vg-example id="rows" title="Day by day" note="The date on the left, two meals on the right, each with its Add or Change." width="620">
+  <vg-week id="wk-r" kicker="21 to 27 December" layout="rows" start="2026-12-21" today="2026-12-22" locale="en-GB" slots='["Lunch","Dinner"]' editable intro></vg-week>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="wk-point">Point at Thursday</button>
+    <p class="ex-ev" id="wk-rev">Add or change a meal.</p>
+  </div>
+  <script type="module">
+    const week = document.getElementById('wk-r');
+    week.days = [
+      { date: '2026-12-21', items: [{ id: '1', slot: 'Dinner', label: 'Pumpkin soup', detail: '4 people', href: '#soup' }] },
+      { date: '2026-12-22', items: [{ id: '2', slot: 'Lunch', label: 'Soup, again', detail: '2 people' }, { id: '3', slot: 'Dinner', label: 'Leek tart', detail: '4 people', href: '#tart' }] },
+      { date: '2026-12-24', items: [{ id: '4', slot: 'Dinner', label: 'Oysters, then the capon', detail: '9 people' }], note: 'The capon goes in the oven at 16:30.' },
+      { date: '2026-12-26', items: [{ id: '5', slot: 'Lunch', label: 'Rice and what is left', detail: '4 people' }] },
+    ];
+    week.addEventListener('vg-day-edit', (e) => {
+      const { date, slot, id } = e.detail;
+      document.getElementById('wk-rev').textContent = `vg-day-edit: ${JSON.stringify(e.detail)}`;
+      if (id) return;
+      const item = { id: `${date}-${slot}`, slot, label: 'Omelette and salad', detail: '4 people' };
+      week.days = week.days.some((d) => d.date === date) ? week.days.map((d) => (d.date === date ? { ...d, items: [...d.items, item] } : d)) : [...week.days, { date, items: [item] }];
+    });
+    document.getElementById('wk-point').addEventListener('click', () => week.point('2026-12-24'));
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing planned yet" note="Seven empty circles. The week starts on the day the locale starts on." width="420">
+  <vg-week kicker="Next week" start="2026-12-27" today="2026-12-22" locale="en-US"></vg-week>
+</vg-example>

@@ -1,0 +1,267 @@
+{
+ "tag": "vg-autocomplete",
+ "name": "Autocomplete",
+ "d": "A few letters, then the arrows; new words can be suggested",
+ "lib": "inputs",
+ "code": "IN·01",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A few letters, then the arrows",
+   "note": "The bar follows the arrow keys and the mouse. What matched is marked. A word nobody has yet can be suggested.",
+   "stage": "pad",
+   "width": 440,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div style=\"min-height: 440px\">\n  <vg-autocomplete id=\"ac\" label=\"Ingredient\" name=\"ingredient\" value=\"le\" placeholder=\"Leek, lentils, lemon\" allow-new></vg-autocomplete>\n  <p class=\"ex-ev\" id=\"ac-ev\" data-nocode data-nocard style=\"margin-top: 12px\">Type “le”, press the down arrow, then Enter.</p>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('ac');\n  const ev = document.getElementById('ac-ev');\n  field.options = [\n    { id: 'lemon', label: 'Lemon', detail: 'Fruit', meta: 'in season' },\n    { id: 'leek', label: 'Leek', detail: 'Vegetables', meta: 'in season' },\n    { id: 'lentils', label: 'Green lentils', detail: 'Dry goods' },\n    { id: 'lettuce', label: 'Lettuce', detail: 'Vegetables' },\n    { id: 'apple', label: 'Apple', detail: 'Fruit', meta: 'in season' },\n    { id: 'creme', label: 'Crème fraîche', detail: 'Dairy' },\n    { id: 'pickle', label: 'Pickled ginger', detail: 'Jars' },\n  ];\n  field.addEventListener('vg-pick', (e) => { ev.textContent = `vg-pick: ${e.detail.label}`; });\n  field.addEventListener('vg-suggest-new', (e) => { ev.textContent = `vg-suggest-new: ${e.detail.value}`; });\n  // Shown open, as after typing.\n  queueMicrotask(() => field.show());\n</script>",
+   "code": "<div style=\"min-height: 440px\">\n  <vg-autocomplete id=\"ac\" label=\"Ingredient\" name=\"ingredient\" value=\"le\" placeholder=\"Leek, lentils, lemon\" allow-new></vg-autocomplete>\n  <p id=\"ac-ev\" style=\"margin-top: 12px\">Type “le”, press the down arrow, then Enter.</p>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('ac');\n  const ev = document.getElementById('ac-ev');\n  field.options = [\n    { id: 'lemon', label: 'Lemon', detail: 'Fruit', meta: 'in season' },\n    { id: 'leek', label: 'Leek', detail: 'Vegetables', meta: 'in season' },\n    { id: 'lentils', label: 'Green lentils', detail: 'Dry goods' },\n    { id: 'lettuce', label: 'Lettuce', detail: 'Vegetables' },\n    { id: 'apple', label: 'Apple', detail: 'Fruit', meta: 'in season' },\n    { id: 'creme', label: 'Crème fraîche', detail: 'Dairy' },\n    { id: 'pickle', label: 'Pickled ginger', detail: 'Jars' },\n  ];\n  field.addEventListener('vg-pick', (e) => { ev.textContent = `vg-pick: ${e.detail.label}`; });\n  field.addEventListener('vg-suggest-new', (e) => { ev.textContent = `vg-suggest-new: ${e.detail.value}`; });\n  // Shown open, as after typing.\n  queueMicrotask(() => field.show());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing by that name",
+   "note": "The list says so, and offers to suggest it.",
+   "stage": "pad",
+   "width": 440,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div style=\"min-height: 180px\">\n  <vg-autocomplete id=\"ac-none\" label=\"Ingredient\" name=\"ingredient\" value=\"salsify\" allow-new></vg-autocomplete>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('ac-none');\n  field.options = ['Leek', 'Lemon', 'Lentils'];\n  queueMicrotask(() => field.show());\n</script>",
+   "code": "<div style=\"min-height: 180px\">\n  <vg-autocomplete id=\"ac-none\" label=\"Ingredient\" name=\"ingredient\" value=\"salsify\" allow-new></vg-autocomplete>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('ac-none');\n  field.options = ['Leek', 'Lemon', 'Lentils'];\n  queueMicrotask(() => field.show());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "states",
+   "title": "Filled, wrong, off",
+   "note": "The same three states as every other field.",
+   "stage": "pad",
+   "width": 440,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-autocomplete label=\"Leather\" name=\"leather\" value=\"Barenia calf, natural\" options='[\"Barenia calf, natural\",\"Box calf, black\",\"Goat, bottle green\"]' filled filled-note=\"The one on your first bag\"></vg-autocomplete>\n    <vg-autocomplete label=\"City\" name=\"city\" value=\"Nantess\" options='[\"Nantes\",\"Nancy\",\"Nanterre\"]' error=\"We do not deliver to a place by that name\"></vg-autocomplete>\n    <vg-autocomplete label=\"Workshop\" name=\"shop\" value=\"Cour des Selliers\" disabled></vg-autocomplete>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-autocomplete label=\"Leather\" name=\"leather\" value=\"Barenia calf, natural\" options='[\"Barenia calf, natural\",\"Box calf, black\",\"Goat, bottle green\"]' filled filled-note=\"The one on your first bag\"></vg-autocomplete>\n    <vg-autocomplete label=\"City\" name=\"city\" value=\"Nantess\" options='[\"Nantes\",\"Nancy\",\"Nanterre\"]' error=\"We do not deliver to a place by that name\"></vg-autocomplete>\n    <vg-autocomplete label=\"Workshop\" name=\"shop\" value=\"Cour des Selliers\" disabled></vg-autocomplete>\n  </div>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 440,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "combobox typeahead suggest suggestion options list search pick input no result create new",
+ "registry": "agent-ux-autocomplete",
+ "file": "inputs/autocomplete.js",
+ "module": "inputs/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the field is: \"Ingredient\""
+  },
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": true,
+   "doc": "Key in events and in a surrounding form"
+  },
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "reflect": false,
+   "doc": "The text in the box"
+  },
+  {
+   "name": "options",
+   "attr": "options",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label, detail?, meta?, icon?, disabled? }] or plain strings"
+  },
+  {
+   "name": "remote",
+   "attr": "remote",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "The options are already filtered by the host (a search on a server): show them as they come"
+  },
+  {
+   "name": "loading",
+   "attr": "loading",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "The host is looking: said in the list while nothing has arrived"
+  },
+  {
+   "name": "limit",
+   "attr": "limit",
+   "type": "Number",
+   "default": "8",
+   "reflect": false,
+   "doc": "Most options shown at once"
+  },
+  {
+   "name": "allowNew",
+   "attr": "allow-new",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Offer to add what was typed when no option is exactly that"
+  },
+  {
+   "name": "newLabel",
+   "attr": "new-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "The word before what was typed on that line. Empty: \"Suggest\", in the language of the page."
+  },
+  {
+   "name": "placeholder",
+   "attr": "placeholder",
+   "type": "String",
+   "reflect": false,
+   "doc": "An example of what goes in"
+  },
+  {
+   "name": "hint",
+   "attr": "hint",
+   "type": "String",
+   "reflect": false,
+   "doc": "One line of help above the box"
+  },
+  {
+   "name": "error",
+   "attr": "error",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is wrong, in words. Goes away as soon as the person edits."
+  },
+  {
+   "name": "required",
+   "attr": "required",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Leaving it empty is an error"
+  },
+  {
+   "name": "optional",
+   "attr": "optional",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Say \"(optional)\" after the label"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Seen, not changed"
+  },
+  {
+   "name": "filled",
+   "attr": "filled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The assistant wrote this value"
+  },
+  {
+   "name": "filledNote",
+   "attr": "filled-note",
+   "type": "String",
+   "reflect": false,
+   "doc": "Where the assistant took it from"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ optional?: string, filledBy?: string, options?: string, clear?: string, nothingYet?: string, choose?: string, suggest?: string, suggestThis?: string, suggested?: string, looking?: string, noMatch?: string, noOption?: string, found?: string, chooseFromList?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-field-input",
+   "cancelable": false
+  },
+  {
+   "name": "vg-suggest-new",
+   "cancelable": true
+  },
+  {
+   "name": "vg-pick",
+   "cancelable": false
+  },
+  {
+   "name": "vg-field-change",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "inputs/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>A text box that proposes. Focus stays in the box (ARIA combobox); a bar on the left of the list follows the arrows and the mouse. Accents and case are ignored.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>What the field is: &quot;Ingredient&quot;</td></tr><tr><td><code>name</code></td><td>string</td><td></td><td>Key in events and in a surrounding form</td></tr><tr><td><code>value</code></td><td>string</td><td></td><td>The text in the box</td></tr><tr><td><code>options</code></td><td>array</td><td></td><td>[{ id, label, detail?, meta?, icon?, disabled? }] or plain strings</td></tr><tr><td><code>remote</code></td><td>boolean</td><td></td><td>The options are already filtered by the host (a search on a server): show them as they come</td></tr><tr><td><code>loading</code></td><td>boolean</td><td></td><td>The host is looking: said in the list while nothing has arrived</td></tr><tr><td><code>limit</code></td><td>number</td><td><code>8</code></td><td>Most options shown at once</td></tr><tr><td><code>allowNew</code> (<code>allow-new</code>)</td><td>boolean</td><td></td><td>Offer to add what was typed when no option is exactly that</td></tr><tr><td><code>newLabel</code> (<code>new-label</code>)</td><td>string</td><td></td><td>The word before what was typed on that line. Empty: &quot;Suggest&quot;, in the language of the page.</td></tr><tr><td><code>placeholder</code></td><td>string</td><td></td><td>An example of what goes in</td></tr><tr><td><code>hint</code></td><td>string</td><td></td><td>One line of help above the box</td></tr><tr><td><code>error</code></td><td>string</td><td></td><td>What is wrong, in words. Goes away as soon as the person edits.</td></tr><tr><td><code>required</code></td><td>boolean</td><td></td><td>Leaving it empty is an error</td></tr><tr><td><code>optional</code></td><td>boolean</td><td></td><td>Say &quot;(optional)&quot; after the label</td></tr><tr><td><code>disabled</code></td><td>boolean</td><td></td><td>Seen, not changed</td></tr><tr><td><code>filled</code></td><td>boolean</td><td></td><td>The assistant wrote this value</td></tr><tr><td><code>filledNote</code> (<code>filled-note</code>)</td><td>string</td><td></td><td>Where the assistant took it from</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ optional?: string, filledBy?: string, options?: string, clear?: string, nothingYet?: string, choose?: string, suggest?: string, suggestThis?: string, suggested?: string, looking?: string, noMatch?: string, noOption?: string, found?: string, chooseFromList?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-field-input</code></td><td><code>{ name, value }</code></td><td>At each keystroke: with <code>remote</code>, search now and set <code>options</code></td></tr><tr><td><code>vg-pick</code></td><td><code>{ name, id, label, option }</code></td><td>An option is chosen</td></tr><tr><td><code>vg-suggest-new</code></td><td><code>{ name, value }</code></td><td>The &quot;Suggest&quot; line is chosen. Cancelable.</td></tr><tr><td><code>vg-field-change</code></td><td><code>{ name, value }</code></td><td>After a choice, or on leaving with another text</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Down / Up</td><td>Opens the list, moves the bar</td></tr><tr><td>Enter</td><td>Takes the line the bar is on</td></tr><tr><td>Escape</td><td>Closes the list; a second time, empties the box</td></tr><tr><td>Tab</td><td>Leaves; what was typed stays</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>show()</code></td><td>Opens the list</td></tr><tr><td><code>clear()</code></td><td>Empties the box</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "inputs/_field.js",
+  "inputs/_icons.js",
+  "inputs/_listbox.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "inputs/autocomplete.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-autocomplete",
+  "url": "https://agent-ux.example/registry/r/agent-ux-autocomplete.json",
+  "wrapper": "registry/react/autocomplete.tsx",
+  "target": "components/agent-ux/autocomplete.tsx",
+  "component": "VgAutocomplete",
+  "handlers": [
+   "onFieldInput",
+   "onSuggestNew",
+   "onPick",
+   "onFieldChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-toggle-button",
+ "next": "vg-checkbox"
+}

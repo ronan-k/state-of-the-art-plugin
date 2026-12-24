@@ -1,0 +1,20 @@
+<vg-example id="overview" title="Press and speak" note="Solid, thick-edged, with a halo that breathes. The bars draw the level they are given; this example makes one up." card>
+  <vg-mic-button id="mic" label="Say what is missing" label-on="Listening, press to stop"></vg-mic-button>
+  <script type="module">
+    const mic = document.getElementById('mic');
+    let timer;
+    mic.addEventListener('vg-mic-change', (e) => {
+      clearInterval(timer);
+      // A made-up voice. In your app, set level from an AnalyserNode.
+      if (e.detail.on) timer = setInterval(() => { mic.level = 0.2 + 0.8 * Math.abs(Math.sin(performance.now() / 260) * Math.sin(performance.now() / 710)); }, 90);
+    });
+  </script>
+</vg-example>
+
+<vg-example id="listening" title="Listening" note="The open state on arrival.">
+  <vg-mic-button on level="0.7" label="Dictate the note" label-on="Listening"></vg-mic-button>
+</vg-example>
+
+<vg-example id="unavailable" title="No microphone" note="Say why beside it, and offer to type.">
+  <div class="ex-row-center"><vg-mic-button disabled label="Speak"></vg-mic-button><span>No microphone was found.</span><vg-button variant="link">Type instead</vg-button></div>
+</vg-example>

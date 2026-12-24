@@ -1,0 +1,35 @@
+<vg-example id="overview" title="Where next" note="Put the pointer on a row: its chevron steps forward. A row can carry an icon, a picture, a count." width="480" card>
+  <vg-nav-list id="nl" kicker="Before tonight"></vg-nav-list>
+  <script type="module">
+    document.getElementById('nl').items = [
+      { id: 'shop', label: 'Shopping', detail: 'Cream and lemons are missing', meta: '2 left', icon: 'bag', href: '#shopping' },
+      { id: 'cards', label: 'Recipes for this week', detail: 'Leek tart, soup, raclette, rice', meta: '4', icon: 'layers', href: '#recipes' },
+      { id: 'guests', label: 'Guests', detail: 'Jo has not answered yet', meta: '3 of 4', icon: 'user', href: '#guests' },
+      { id: 'cellar', label: 'Cellar', detail: 'Opens in January', icon: 'lock', disabled: true },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="actions" title="With one thing to do" note="The name leads to the page, the button acts here. New rows rise in." width="480">
+  <vg-nav-list id="nl-act" label="Shared with you"></vg-nav-list>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="nl-ev">Accept one.</p></div>
+  <script type="module">
+    const pic = (a, b) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" fill="${a}"/><circle cx="18" cy="18" r="11" fill="${b}"/></svg>`)}`;
+    const list = document.getElementById('nl-act');
+    list.items = [
+      { id: '1', label: 'Buckwheat pancakes', detail: 'From Inès Martin', image: pic('#d9c3a0', '#8a5a2b'), action: 'Accept', href: '#pancakes' },
+      { id: '2', label: 'The soup we had in Porto, or something close to it', detail: 'From Jo', image: pic('#cfe0c4', '#4c7a3d'), action: 'Accept', href: '#soup' },
+    ];
+    list.addEventListener('vg-nav-action', (e) => {
+      list.items = list.items.filter((i) => i.id !== e.detail.id);
+      document.getElementById('nl-ev').textContent = `vg-nav-action: ${e.detail.item.label}`;
+    });
+  </script>
+</vg-example>
+
+<vg-example id="plain" title="Inside a card, and empty" note="Without its own frame, and with the row someone is on." width="440">
+  <div class="ex-stack-lg">
+    <div class="ex-panel"><vg-nav-list plain current="b" items='[{"id":"a","label":"Profile"},{"id":"b","label":"Reminders","meta":"3 on"},{"id":"c","label":"Language","meta":"English"}]'></vg-nav-list></div>
+    <vg-nav-list label="Alerts" empty="Nothing needs you."></vg-nav-list>
+  </div>
+</vg-example>

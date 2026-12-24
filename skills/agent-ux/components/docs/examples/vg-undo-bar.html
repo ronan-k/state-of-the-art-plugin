@@ -1,0 +1,53 @@
+<vg-example id="overview" title="Ten seconds to change your mind" note="The refund is done at once and its row says so. The line drains; point at the bar or tab to the button and it waits for you." width="600" card>
+  <div class="ex-stack">
+    <div class="ex-panel ex-rows" id="ub-rows">
+      <div><span><strong>Order 5307, squashed</strong><small>Two bags of Chili Puffs, Camille Durand</small></span><span id="ub-state">Refunded, 8,00 €</span></div>
+      <div><span><strong>Order 5311, one item missing</strong><small>Fizz Cola, Hugo Marchand</small></span><span>To decide, 4,00 €</span></div>
+      <div><span><strong>Order 5318, forty minutes late</strong><small>Sour Worms, Nadia Benali</small></span><span>To decide, 3,50 €</span></div>
+    </div>
+    <vg-undo-bar id="ub" open message="Refunded the squashed order, 8,00 €"></vg-undo-bar>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ub-again">Do it again</button>
+    <p class="ex-ev" id="ub-ev">Undo, or let it run out.</p>
+  </div>
+  <script type="module">
+    const bar = document.getElementById('ub');
+    const state = document.getElementById('ub-state');
+    bar.addEventListener('vg-undo', () => { state.textContent = 'To decide, 8,00 €'; /* put it back on your server; preventDefault() if it failed */ });
+    bar.addEventListener('vg-expire', () => { /* now it is final */ });
+  </script>
+  <script type="module" data-nocode>
+    const bar = document.getElementById('ub');
+    const ev = document.getElementById('ub-ev');
+    document.getElementById('ub-again').addEventListener('click', () => { document.getElementById('ub-state').textContent = 'Refunded, 8,00 €'; bar.show(); });
+    bar.addEventListener('vg-undo', (e) => { ev.textContent = `vg-undo ${JSON.stringify(e.detail)}`; });
+    bar.addEventListener('vg-expire', () => { ev.textContent = 'vg-expire'; });
+  </script>
+</vg-example>
+
+<vg-example id="bottom" title="Over the page" note="With placement bottom it floats above whatever scrolls. Taking an item off the list shows it; undo puts the item back in its place.">
+  <ul class="ex-stack" id="ub-list"></ul>
+  <vg-undo-bar id="ub2" placement="bottom" undone-label="Back on the list"></vg-undo-bar>
+  <script type="module">
+    const bar = document.getElementById('ub2');
+    const list = document.getElementById('ub-list');
+    let items = ['Peppermint tea, 100 g', 'Rose balm', 'Beeswax candle'];
+    let before = items;
+    const draw = () => { list.innerHTML = items.map((t, i) => `<li>${t} <button type="button" class="ex-btn" data-i="${i}">Remove</button></li>`).join(''); };
+    draw();
+    list.addEventListener('click', (e) => {
+      if (!e.target.dataset.i) return;
+      before = items;
+      const gone = items[Number(e.target.dataset.i)];
+      items = items.filter((t) => t !== gone);
+      draw();
+      bar.show(`Removed ${gone}`);
+    });
+    bar.addEventListener('vg-undo', () => { items = before; draw(); });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="A long sentence" note="The words wrap; the button keeps its place." width="360">
+  <vg-undo-bar open duration="60000" message="Moved 14 fittings from Thursday to Friday and wrote to the four clients concerned"></vg-undo-bar>
+</vg-example>

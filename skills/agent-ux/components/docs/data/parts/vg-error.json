@@ -1,0 +1,267 @@
+{
+ "tag": "vg-error",
+ "name": "Error state",
+ "d": "An error state",
+ "lib": "states",
+ "code": "ST·05",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Partly failed, retrying",
+   "note": "What happened, what is safe, what is not, and what to do. It retries by itself with a visible countdown and backs off after each failure; the fourth try works. Technical details and a reference are one click away.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-error id=\"er\" heading=\"2 of 5 refunds weren’t sent\"\n    message=\"The payments provider stopped answering partway through. No customer was charged twice.\"\n    saved=\"3 refunds went out: #4821, #4830, #4839\"\n    not-saved=\"2 are still in your queue: #4848, #4857\"\n    auto-retry attempt=\"1\" max-attempts=\"5\" retry-label=\"Send the 2 again\" alt-label=\"Leave them for later\"\n    detail=\"POST /api/refunds/batch → 504 Gateway Timeout&#10;batch: b_20261218_0931, sent 3/5&#10;idempotency-key: 6f1e9c2a (safe to retry)\"\n    reference=\"REQ-7F3A-19C2\"></vg-error>\n  <p id=\"er-done\" class=\"ex-prose\" hidden>Both remaining refunds were sent on the fourth try.</p>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"er-reset\">Fail again</button>\n  <p class=\"ex-ev\" id=\"er-ev\">Wait for the countdown, or press Send the 2 again.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('er');\n  el.addEventListener('vg-retry', async () => {\n    el.retrying = true;\n    const ok = await sendRemaining();\n    el.retrying = false;\n    if (ok) { el.hidden = true; document.getElementById('er-done').hidden = false; }\n    else el.attempt++;\n  });\n  // Stand-in for your request: fails until the fourth try.\n  async function sendRemaining() {\n    await new Promise((r) => setTimeout(r, 900));\n    return el.attempt >= 3;\n  }\n</script>\n<script type=\"module\" data-nocode>\n  const el = document.getElementById('er');\n  const ev = document.getElementById('er-ev');\n  el.addEventListener('vg-retry', (e) => { ev.textContent = `vg-retry ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-alt', () => { ev.textContent = 'vg-alt'; });\n  document.getElementById('er-reset').addEventListener('click', () => {\n    document.getElementById('er-done').hidden = true;\n    el.hidden = false; el.attempt = 1;\n  });\n</script>",
+   "code": "<div class=\"ex-medium\">\n  <vg-error id=\"er\" heading=\"2 of 5 refunds weren’t sent\"\n    message=\"The payments provider stopped answering partway through. No customer was charged twice.\"\n    saved=\"3 refunds went out: #4821, #4830, #4839\"\n    not-saved=\"2 are still in your queue: #4848, #4857\"\n    auto-retry attempt=\"1\" max-attempts=\"5\" retry-label=\"Send the 2 again\" alt-label=\"Leave them for later\"\n    detail=\"POST /api/refunds/batch → 504 Gateway Timeout&#10;batch: b_20261218_0931, sent 3/5&#10;idempotency-key: 6f1e9c2a (safe to retry)\"\n    reference=\"REQ-7F3A-19C2\"></vg-error>\n  <p id=\"er-done\" class=\"ex-prose\" hidden>Both remaining refunds were sent on the fourth try.</p>\n</div>\n\n<script type=\"module\">\n  const el = document.getElementById('er');\n  el.addEventListener('vg-retry', async () => {\n    el.retrying = true;\n    const ok = await sendRemaining();\n    el.retrying = false;\n    if (ok) { el.hidden = true; document.getElementById('er-done').hidden = false; }\n    else el.attempt++;\n  });\n  // Stand-in for your request: fails until the fourth try.\n  async function sendRemaining() {\n    await new Promise((r) => setTimeout(r, 900));\n    return el.attempt >= 3;\n  }\n</script>",
+   "react": ""
+  },
+  {
+   "id": "inline",
+   "title": "Under a field",
+   "note": "The smallest size, for one field or one row: what failed and why, in one line, with its retry.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-narrow ex-stack\">\n  <div><p class=\"ex-label\">Refund amount, order #4830</p><p>46,00 €</p></div>\n  <vg-error variant=\"inline\" heading=\"Not saved.\" message=\"Hugo changed this order 2 minutes ago.\" retry-label=\"Save again\"></vg-error>\n</div>",
+   "code": "<div class=\"ex-narrow ex-stack\">\n  <div><p class=\"ex-label\">Refund amount, order #4830</p><p>46,00 €</p></div>\n  <vg-error variant=\"inline\" heading=\"Not saved.\" message=\"Hugo changed this order 2 minutes ago.\" retry-label=\"Save again\"></vg-error>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "page",
+   "title": "Nothing the user can fix",
+   "note": "The page size, when a whole screen cannot work: what still works, when it should be back, another way forward and a reference.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <vg-error variant=\"page\" heading=\"The refund desk can’t reach the payments provider\"\n    message=\"You can still read requests and add notes. Approving and sending refunds is paused until the connection is back, usually within a few minutes.\"\n    retry-label=\"Check again\" alt-label=\"See provider status\" alt-href=\"#status\" reference=\"INC-2291\"></vg-error>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <vg-error variant=\"page\" heading=\"The refund desk can’t reach the payments provider\"\n    message=\"You can still read requests and add notes. Approving and sending refunds is paused until the connection is back, usually within a few minutes.\"\n    retry-label=\"Check again\" alt-label=\"See provider status\" alt-href=\"#status\" reference=\"INC-2291\"></vg-error>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "final",
+   "title": "Out of tries",
+   "note": "After the last allowed attempt there is no retry button; the count says so, and the way forward is a person instead of another try.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium\">\n  <vg-error heading=\"Couldn’t email Camille Durand\" message=\"The mail gateway refused the message five times. The refund itself went through; only the confirmation email is missing.\"\n    attempt=\"5\" max-attempts=\"5\" no-retry alt-label=\"Copy the email and send it yourself\" reference=\"MAIL-55E1\"></vg-error>\n</div>",
+   "code": "<div class=\"ex-medium\">\n  <vg-error heading=\"Couldn’t email Camille Durand\" message=\"The mail gateway refused the message five times. The refund itself went through; only the confirmation email is missing.\"\n    attempt=\"5\" max-attempts=\"5\" no-retry alt-label=\"Copy the email and send it yourself\" reference=\"MAIL-55E1\"></vg-error>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "failed retry problem validation error failure alert",
+ "registry": "agent-ux-error",
+ "file": "states/error.js",
+ "module": "states/index.js",
+ "props": [
+  {
+   "name": "variant",
+   "attr": "variant",
+   "type": "String",
+   "default": "'block'",
+   "reflect": true,
+   "doc": "inline (inside a form or row) | block (a region failed) | page",
+   "values": [
+    "inline",
+    "block",
+    "page"
+   ]
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "What happened, in plain words: \"Couldn't load refund requests\""
+  },
+  {
+   "name": "message",
+   "attr": "message",
+   "type": "String",
+   "reflect": false,
+   "doc": "Why, and what it means for the user (or use the default slot)"
+  },
+  {
+   "name": "saved",
+   "attr": "saved",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is safe: \"The 3 refunds you approved were sent\""
+  },
+  {
+   "name": "notSaved",
+   "attr": "not-saved",
+   "type": "String",
+   "reflect": false,
+   "doc": "What was lost or not done: \"The note on order #4821 was not saved\""
+  },
+  {
+   "name": "retryLabel",
+   "attr": "retry-label",
+   "type": "String",
+   "default": "'Try again'",
+   "reflect": false,
+   "doc": "Label of the retry button. Empty string with no-retry hides it."
+  },
+  {
+   "name": "noRetry",
+   "attr": "no-retry",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Hide the retry button (the user can't fix this by retrying)"
+  },
+  {
+   "name": "attempt",
+   "attr": "attempt",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "How many tries have failed so far. The host raises it after each failure."
+  },
+  {
+   "name": "maxAttempts",
+   "attr": "max-attempts",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "Stop retrying automatically after this many failures (0: no limit shown)"
+  },
+  {
+   "name": "autoRetry",
+   "attr": "auto-retry",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Retry by itself after a backoff wait, with a visible countdown"
+  },
+  {
+   "name": "retrying",
+   "attr": "retrying",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "A retry is in flight: the button says so and can't be pressed twice"
+  },
+  {
+   "name": "altLabel",
+   "attr": "alt-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Another way forward: \"Work offline\", \"Contact Finance\""
+  },
+  {
+   "name": "altHref",
+   "attr": "alt-href",
+   "type": "String",
+   "reflect": false,
+   "doc": "Make the alternative a link"
+  },
+  {
+   "name": "detail",
+   "attr": "detail",
+   "type": "String",
+   "reflect": false,
+   "doc": "Raw error for whoever debugs it: status, message, stack"
+  },
+  {
+   "name": "reference",
+   "attr": "reference",
+   "type": "String",
+   "reflect": false,
+   "doc": "Reference id support can look up"
+  },
+  {
+   "name": "alert",
+   "attr": "alert",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Set when the error is the direct result of a user action: it is then announced at once (role=\"alert\")"
+  },
+  {
+   "name": "level",
+   "attr": "level",
+   "type": "Number",
+   "default": "3",
+   "reflect": false,
+   "doc": "Heading level for the document outline"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-retry",
+   "cancelable": false
+  },
+  {
+   "name": "vg-alt",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  },
+  {
+   "name": "actions"
+  }
+ ],
+ "reference": {
+  "from": "states/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>variant</code></td><td>String</td><td><code>block</code></td><td><code>inline</code>, <code>block</code>, <code>page</code>.</td></tr><tr><td><code>heading</code></td><td>String</td><td></td><td>What happened, in plain words.</td></tr><tr><td><code>message</code></td><td>String</td><td></td><td>Why and what it means. Or the default slot.</td></tr><tr><td><code>saved</code> / <code>not-saved</code></td><td>String</td><td></td><td>What is safe / what was lost.</td></tr><tr><td><code>retry-label</code></td><td>String</td><td><code>Try again</code></td><td></td></tr><tr><td><code>no-retry</code></td><td>Boolean</td><td>false</td><td>Hide the retry button.</td></tr><tr><td><code>attempt</code></td><td>Number</td><td>0</td><td>Failures so far; the host raises it after each one.</td></tr><tr><td><code>max-attempts</code></td><td>Number</td><td>0</td><td>Stop auto-retrying here; shown as &quot;Tried 2 of 5 times&quot;.</td></tr><tr><td><code>auto-retry</code></td><td>Boolean</td><td>false</td><td>Retry after a backoff wait (1 s, 2 s, 4 s … 30 s max) with a countdown.</td></tr><tr><td><code>retrying</code></td><td>Boolean</td><td>false</td><td>A retry is in flight.</td></tr><tr><td><code>alt-label</code> / <code>alt-href</code></td><td>String</td><td></td><td>Another way forward (button, or link with <code>alt-href</code>).</td></tr><tr><td><code>detail</code></td><td>String</td><td></td><td>Raw error, inside a &quot;Technical details&quot; disclosure.</td></tr><tr><td><code>reference</code></td><td>String</td><td></td><td>Reference id with a Copy button.</td></tr><tr><td><code>alert</code></td><td>Boolean</td><td>false</td><td>Set when a user action caused it: heading and message become <code>role=&quot;alert&quot;</code>.</td></tr><tr><td><code>level</code></td><td>Number</td><td>3</td><td>Heading level.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Slots: default (message), <code>actions</code>. Method: <code>focus()</code> moves focus to the heading. Events: <code>vg-retry</code> <code>{ attempt, manual }</code> (button or countdown), <code>vg-alt</code> (cancelable).</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Accessibility: the countdown sits outside the alert so it is not re-announced each second; the heading is prefixed &quot;Error:&quot; for screen readers; icon + colour + text.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "states/backoff.js",
+  "states/clock.js",
+  "states/error.js"
+ ],
+ "install": {
+  "item": "agent-ux-error",
+  "url": "https://agent-ux.example/registry/r/agent-ux-error.json",
+  "wrapper": "registry/react/error.tsx",
+  "target": "components/agent-ux/error.tsx",
+  "component": "VgError",
+  "handlers": [
+   "onRetry",
+   "onAlt"
+  ]
+ },
+ "usedBy": [
+  "vg-notice",
+  "vg-async"
+ ],
+ "usedIn": [],
+ "prev": "vg-empty",
+ "next": "vg-inline-edit"
+}

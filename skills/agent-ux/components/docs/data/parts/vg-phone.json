@@ -1,0 +1,202 @@
+{
+ "tag": "vg-phone",
+ "name": "Phone",
+ "d": "A device frame for client screens, with island, status bar and home bar",
+ "lib": "client",
+ "code": "CL·10",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A screen in a phone",
+   "note": "The device frame for client screens: status bar, island, home indicator and 48 px corners. Whatever goes inside fills the 390 × 790 screen and wears the phone's brand and theme.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-customer-receipt id=\"ph-receipt\"\n  heading=\"Refund sent\"\n  amount=\"84\"\n  what=\"For the desk lamp in order #4821 that arrived cracked.\"\n  method=\"Visa ending 4410\"\n  arrives=\"Usually 3 to 5 working days\"\n  reference=\"RF-4821-01\"></vg-customer-receipt>\n<script type=\"module\">\n  const receipt = document.getElementById('ph-receipt');\n  receipt.at = String(Date.now() - 60_000);\n  receipt.undoUntil = String(Date.now() + 29 * 60_000);\n</script>",
+   "code": "<vg-customer-receipt id=\"ph-receipt\"\n  heading=\"Refund sent\"\n  amount=\"84\"\n  what=\"For the desk lamp in order #4821 that arrived cracked.\"\n  method=\"Visa ending 4410\"\n  arrives=\"Usually 3 to 5 working days\"\n  reference=\"RF-4821-01\"></vg-customer-receipt>\n<script type=\"module\">\n  const receipt = document.getElementById('ph-receipt');\n  receipt.at = String(Date.now() - 60_000);\n  receipt.undoUntil = String(Date.now() + 29 * 60_000);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "props",
+   "title": "Fixed clock, smaller",
+   "note": "time fixes the status bar clock for a demo, scale shrinks the whole device (CSS zoom) for a desktop stage, and label names the screen for assistive tech. Without scoped brand styles the phone simply inherits the page's brand.",
+   "stage": "center",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-phone time=\"09:41\" scale=\"0.7\" label=\"Order tracking\">\n  <vg-case-tracker id=\"ph-tracker\"\n    heading=\"Your replacement lamp\"\n    eta=\"Tuesday 22 December\"\n    eta-label=\"Carrier estimate\"\n    reference=\"Order #4821\"\n    current=\"2\"></vg-case-tracker>\n</vg-phone>\n<script type=\"module\">\n  document.getElementById('ph-tracker').stations = [\n    { label: 'Replacement approved', at: '14:02' },\n    { label: 'Packed at the warehouse', at: '17:45' },\n    { label: 'With the carrier', detail: 'Scanned in Lyon' },\n    { label: 'Delivered' },\n  ];\n</script>",
+   "code": "<vg-phone time=\"09:41\" scale=\"0.7\" label=\"Order tracking\">\n  <vg-case-tracker id=\"ph-tracker\"\n    heading=\"Your replacement lamp\"\n    eta=\"Tuesday 22 December\"\n    eta-label=\"Carrier estimate\"\n    reference=\"Order #4821\"\n    current=\"2\"></vg-case-tracker>\n</vg-phone>\n<script type=\"module\">\n  document.getElementById('ph-tracker').stations = [\n    { label: 'Replacement approved', at: '14:02' },\n    { label: 'Packed at the warehouse', at: '17:45' },\n    { label: 'With the carrier', detail: 'Scanned in Lyon' },\n    { label: 'Delivered' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Empty screen",
+   "note": "With nothing inside, the screen shows the page colour under the status bar: the frame never invents content.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "",
+   "code": "",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "phone",
+  "top": -14
+ },
+ "k": "device mockup mobile iphone frame screen phone app brand",
+ "registry": "agent-ux-phone",
+ "file": "client/phone.js",
+ "module": "client/index.js",
+ "props": [
+  {
+   "name": "brand",
+   "attr": "brand",
+   "type": "String",
+   "default": "'base'",
+   "reflect": false,
+   "doc": "Brand id from themes/brand.js: base | bonk | fern | orvelle | overprint | segfault | wobble | atlas | lapcount",
+   "values": [
+    "base",
+    "bonk",
+    "orvelle",
+    "segfault",
+    "fern",
+    "overprint",
+    "wobble",
+    "atlas",
+    "lapcount"
+   ]
+  },
+  {
+   "name": "theme",
+   "attr": "theme",
+   "type": "String",
+   "default": "'light'",
+   "reflect": false,
+   "doc": "light | dark",
+   "values": [
+    "light",
+    "dark"
+   ]
+  },
+  {
+   "name": "scale",
+   "attr": "scale",
+   "type": "Number",
+   "default": "1",
+   "reflect": false,
+   "doc": "Size factor of the whole device: 0.8 on a desktop stage, 1 at full size"
+  },
+  {
+   "name": "time",
+   "attr": "time",
+   "type": "String",
+   "reflect": false,
+   "doc": "Clock in the status bar (\"02:14\"). Empty: the current time."
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the screen shows, for assistive tech: \"Bonk app, refund request\""
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "client/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>brand</code></td><td>String</td><td><code>base</code></td><td>Set as <code>data-vg-brand</code> on the element: slotted content wears that brand</td></tr><tr><td><code>theme</code></td><td>String</td><td><code>light</code></td><td><code>light</code> or <code>dark</code>, set as <code>data-vg-theme</code></td></tr><tr><td><code>scale</code></td><td>Number</td><td><code>1</code></td><td>Size factor (CSS <code>zoom</code>), 0.8 to 0.9 on a desktop stage</td></tr><tr><td><code>time</code></td><td>String</td><td>now</td><td>Status bar clock</td></tr><tr><td><code>label</code></td><td>String</td><td><code>Phone screen</code></td><td>Accessible name of the device</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Slot: the screen (fills 390 x 790 under the status bar). No events. Not focusable itself.</p>"
+   }
+  ]
+ },
+ "files": [
+  "client/phone.js",
+  "core/element.js",
+  "core/format.js"
+ ],
+ "install": {
+  "item": "agent-ux-phone",
+  "url": "https://agent-ux.example/registry/r/agent-ux-phone.json",
+  "wrapper": "registry/react/phone.tsx",
+  "target": "components/agent-ux/phone.tsx",
+  "component": "VgPhone",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Client phone screens",
+   "file": "client/screens.js"
+  },
+  {
+   "label": "Client gallery",
+   "file": "client/gallery.html"
+  },
+  {
+   "label": "What it did",
+   "block": "account-feed"
+  },
+  {
+   "label": "Agent fill",
+   "block": "agent-fill"
+  },
+  {
+   "label": "Assistant",
+   "block": "assistant"
+  },
+  {
+   "label": "Waiting",
+   "block": "credit-wait"
+  },
+  {
+   "label": "Delivery tracker",
+   "block": "delivery-tracker"
+  },
+  {
+   "label": "Human handoff",
+   "block": "handoff"
+  },
+  {
+   "label": "Not sure",
+   "block": "not-sure"
+  },
+  {
+   "label": "Permission",
+   "block": "permission"
+  },
+  {
+   "label": "Receipt",
+   "block": "receipt"
+  },
+  {
+   "label": "Repair tracker",
+   "block": "repair-tracker"
+  }
+ ],
+ "prev": "vg-permission-ask",
+ "next": "vg-voice-mode"
+}

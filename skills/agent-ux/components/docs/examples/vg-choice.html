@@ -1,0 +1,59 @@
+<vg-example id="idle" title="One option" note="Native radios in a fieldset: arrow keys move, Space picks, and the detail line under each option says what it means in money and time." card width="520">
+  <vg-choice id="ch-one" name="reason" label="Why is the customer asking for a refund?" required
+    options='[{"id":"damaged","label":"Damaged on arrival","detail":"Photo attached to ticket #9912"},{"id":"wrong","label":"Wrong item sent"},{"id":"late","label":"Arrived after the promised date","detail":"Promised 5 December, delivered 9 December"}]'></vg-choice>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ch-one-reset">Reset</button>
+    <p class="ex-ev" id="ch-one-ev">Pick an option to see vg-choice-change.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('ch-one');
+    const ev = document.getElementById('ch-one-ev');
+    el.addEventListener('vg-choice-change', (e) => { ev.textContent = `vg-choice-change ${JSON.stringify(e.detail)}`; });
+    document.getElementById('ch-one-reset').addEventListener('click', () => { el.value = ''; ev.textContent = 'Pick an option to see vg-choice-change.'; });
+  </script>
+</vg-example>
+
+<vg-example id="multiple" title="Several options" note="Checkboxes when several answers fit. The group is optional, so the legend says so; one option is ticked from the start." width="520">
+  <vg-choice id="ch-many" name="after" label="Also do this after the refund" multiple hint="Pick any that apply." values='["label"]'
+    options='[{"id":"label","label":"Label the ticket “Damaged item”"},{"id":"email","label":"Email Camille Durand"},{"id":"carrier","label":"Open a claim with the carrier","detail":"Colissimo, parcel 6A21 4410 9"}]'></vg-choice>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ch-many-reset">Reset</button>
+    <p class="ex-ev" id="ch-many-ev">Tick or untick to see vg-choice-change.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('ch-many');
+    const ev = document.getElementById('ch-many-ev');
+    el.addEventListener('vg-choice-change', (e) => { ev.textContent = `vg-choice-change ${JSON.stringify(e.detail)}`; });
+    document.getElementById('ch-many-reset').addEventListener('click', () => { el.values = ['label']; ev.textContent = 'Tick or untick to see vg-choice-change.'; });
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="Required, nothing picked" note="The group says what is missing only when asked to validate, here as if the reader had pressed Send with no answer. Picking an option clears the message." width="520">
+  <vg-choice id="ch-req" name="compensation" label="How should Camille be compensated?" required
+    options='[{"id":"refund","label":"Refund to her card","detail":"84,00 €, arrives in 3 to 5 days"},{"id":"credit","label":"Store credit","detail":"90,00 € credit, available today"},{"id":"replace","label":"Send a replacement","detail":"Ships Monday; no money moves"}]'></vg-choice>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ch-req-check">Validate</button>
+    <p class="ex-ev" id="ch-req-ev">validate() → false</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('ch-req');
+    const ev = document.getElementById('ch-req-ev');
+    customElements.whenDefined('vg-choice').then(() => requestAnimationFrame(() => el.validate()));
+    el.addEventListener('vg-choice-change', (e) => { ev.textContent = `vg-choice-change ${JSON.stringify(e.detail)}`; });
+    document.getElementById('ch-req-check').addEventListener('click', () => {
+      const fine = el.validate();
+      ev.textContent = `validate() → ${fine}`;
+      if (!fine) el.focusFirst();
+    });
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Answered and locked" note="Once the answer has been sent, the group stays on screen as a record: the picked option keeps its outline, the others can no longer change." width="520">
+  <vg-choice label="How should Camille be compensated?" value="refund" required disabled
+    options='[{"id":"refund","label":"Refund to her card","detail":"84,00 €, arrives in 3 to 5 days"},{"id":"credit","label":"Store credit","detail":"90,00 € credit, available today"},{"id":"replace","label":"Send a replacement","detail":"Ships Monday; no money moves"}]'></vg-choice>
+</vg-example>
+
+<vg-example id="long" title="Long labels" note="Labels and details wrap inside their box instead of truncating, so a reason quoted from the customer stays readable at any width." width="520">
+  <vg-choice label="Which part of the customer’s message is the actual request?" name="request"
+    options='[{"id":"refund","label":"“I would like my money back for the floor lamp with the reading arm and dimmer, walnut and blackened steel, because it arrived with a bent arm”","detail":"Order #6101 for Tomás Echeverría-Larrañaga de la Fuente, 212,40 €"},{"id":"swap","label":"“Or else swap it for the brass desk lamp if you still have one in stock”","detail":"Desk lamp, brass: 3 left in the Lyon warehouse"},{"id":"other","label":"Neither: forward the ticket to a person"}]'></vg-choice>
+</vg-example>

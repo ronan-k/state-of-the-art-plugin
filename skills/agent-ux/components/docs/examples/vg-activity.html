@@ -1,0 +1,72 @@
+<vg-example id="running" title="What it is doing now" note="The line that used to say “Thinking…”, in the user's words. A burst of labels is shown one at a time, each for at least 600 ms, and the seconds appear once the work takes more than 2." width="560" card>
+  <div class="ex-panel ex-stack">
+    <p class="ex-title" style="margin: 0">Ticket #9912, charged twice</p>
+    <vg-activity id="ac" stuck-after="0" label="Opening the thread"></vg-activity>
+    <vg-activity class="ac-past" done label="Refunded the second one"></vg-activity>
+    <vg-activity class="ac-past" done label="Found both charges of 84,00 €"></vg-activity>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="ac-reset">Reset</button>
+    <p class="ex-ev">Five labels arrive within half a second; the line stays readable.</p>
+  </div>
+  <script type="module">
+    const activity = document.getElementById('ac');
+    activity.startedAt = Date.now();
+    document.querySelectorAll('.ac-past').forEach((past, i) => { past.startedAt = Date.now() - [4_000, 9_000][i]; });
+    ['Looking up her language', 'Finding the last reply', 'Checking the refund date', 'Drafting the reply to Camille Durand']
+      .forEach((label, i) => setTimeout(() => activity.push(label), 90 * (i + 1)));
+  </script>
+  <script type="module" data-nocode>
+    const activity = document.getElementById('ac');
+    document.getElementById('ac-reset').addEventListener('click', () => {
+      activity.startedAt = Date.now();
+      ['Opening the thread', 'Looking up her language', 'Finding the last reply', 'Checking the refund date', 'Drafting the reply to Camille Durand']
+        .forEach((label, i) => setTimeout(() => activity.push(label), 90 * i));
+    });
+  </script>
+</vg-example>
+
+<vg-example id="stuck" title="Taking too long" note="Past stuck-after seconds (20 by default) it offers to stop. vg-stop is cancelable: the host stops the run, then sets done." width="560">
+  <vg-activity id="ac-stuck" label="Waiting for the payment provider to confirm the refund"></vg-activity>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="ac-stuck-reset">Reset</button>
+    <p class="ex-ev" id="ac-stuck-ev">Press Stop.</p>
+  </div>
+  <script type="module">
+    const activity = document.getElementById('ac-stuck');
+    activity.startedAt = Date.now() - 34_000;
+    activity.addEventListener('vg-stop', () => {
+      // Cancel the run on your server, then:
+      activity.label = 'Stopped. The refund was not sent';
+      activity.done = true;
+    });
+  </script>
+  <script type="module" data-nocode>
+    const activity = document.getElementById('ac-stuck');
+    const ev = document.getElementById('ac-stuck-ev');
+    activity.addEventListener('vg-stop', (e) => { ev.textContent = `vg-stop ${JSON.stringify({ label: e.detail.label, elapsedMs: Math.round(e.detail.elapsedMs) })}`; });
+    document.getElementById('ac-stuck-reset').addEventListener('click', () => {
+      activity.done = false;
+      activity.startedAt = Date.now() - 34_000;
+      activity.label = 'Waiting for the payment provider to confirm the refund';
+      ev.textContent = 'Press Stop.';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Finished" note="done stops the sweep and the timer and keeps the last label as the outcome." width="560">
+  <vg-activity id="ac-done" done label="Refunded 84,00 € to Camille Durand"></vg-activity>
+  <script type="module">
+    document.getElementById('ac-done').startedAt = Date.now() - 12_000;
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long label, no label yet" note="A long label wraps instead of being cut; before the first label the line shows a neutral placeholder, not a blank." width="360">
+  <div class="ex-stack">
+    <vg-activity id="ac-long" state="acting" label="Emailing 3 people about the delayed refunds: Ana Ruiz, Bo Lindqvist and Cy Okafor, with the new expected dates for each order"></vg-activity>
+    <vg-activity></vg-activity>
+  </div>
+  <script type="module">
+    document.getElementById('ac-long').startedAt = Date.now() - 3_000;
+  </script>
+</vg-example>

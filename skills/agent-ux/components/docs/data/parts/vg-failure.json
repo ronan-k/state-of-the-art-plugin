@@ -1,0 +1,151 @@
+{
+ "tag": "vg-failure",
+ "name": "Failure",
+ "d": "A failed run shown as a state, not an apology",
+ "lib": "agent",
+ "code": "AG·09",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "failed",
+   "title": "Failed, plan kept",
+   "note": "A failed run is a state with exits: what is done and stays done, where it stopped, why in plain words. The plan is kept, so Resume starts from the failed step instead of starting over.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-failure id=\"fail\"></vg-failure>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"fail-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"fail-ev\">Resume, retry or hand off to see the event.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('fail');\n  const ev = document.getElementById('fail-ev');\n  let t;\n  const reset = () => {\n    clearTimeout(t);\n    el.state = '';\n    el.failure = {\n      title: 'Refund for order #4907 did not go through',\n      error: {\n        message: 'The payment provider refused the refund: the card used for order #4907 has expired. Bastien Leroy needs another way to be paid.',\n        code: 'charge_expired_card',\n        detail: 'POST /v1/refunds → 402\\n{\"error\":{\"type\":\"card_error\",\"code\":\"charge_expired_card\"}}\\nrequest_id: req_8Hk2LmQ0vT',\n      },\n      done: ['Read order #4907 and its payment', 'Checked the parcel was returned to sender'],\n      notDone: ['Refund 212,50 € to the card ending 0931', 'Email the confirmation to Bastien Leroy'],\n      canResume: true, canRetry: true,\n    };\n    ev.textContent = 'Resume, retry or hand off to see the event.';\n  };\n  reset();\n  for (const name of ['vg-run-resume', 'vg-run-retry', 'vg-handoff']) {\n    el.addEventListener(name, (e) => {\n      ev.textContent = `${name} ${JSON.stringify(e.detail).slice(0, 110)}`;\n      if (name !== 'vg-handoff') t = setTimeout(() => { el.state = ''; ev.textContent = 'The provider refused again. Same state, plan still kept.'; }, 2200);\n    });\n  }\n  document.getElementById('fail-reset').addEventListener('click', reset);\n</script>",
+   "code": "<vg-failure id=\"fail\"></vg-failure>\n<button type=\"button\" id=\"fail-reset\">Reset</button>\n<p id=\"fail-ev\">Resume, retry or hand off to see the event.</p>\n<script type=\"module\">\n  const el = document.getElementById('fail');\n  const ev = document.getElementById('fail-ev');\n  let t;\n  const reset = () => {\n    clearTimeout(t);\n    el.state = '';\n    el.failure = {\n      title: 'Refund for order #4907 did not go through',\n      error: {\n        message: 'The payment provider refused the refund: the card used for order #4907 has expired. Bastien Leroy needs another way to be paid.',\n        code: 'charge_expired_card',\n        detail: 'POST /v1/refunds → 402\\n{\"error\":{\"type\":\"card_error\",\"code\":\"charge_expired_card\"}}\\nrequest_id: req_8Hk2LmQ0vT',\n      },\n      done: ['Read order #4907 and its payment', 'Checked the parcel was returned to sender'],\n      notDone: ['Refund 212,50 € to the card ending 0931', 'Email the confirmation to Bastien Leroy'],\n      canResume: true, canRetry: true,\n    };\n    ev.textContent = 'Resume, retry or hand off to see the event.';\n  };\n  reset();\n  for (const name of ['vg-run-resume', 'vg-run-retry', 'vg-handoff']) {\n    el.addEventListener(name, (e) => {\n      ev.textContent = `${name} ${JSON.stringify(e.detail).slice(0, 110)}`;\n      if (name !== 'vg-handoff') t = setTimeout(() => { el.state = ''; ev.textContent = 'The provider refused again. Same state, plan still kept.'; }, 2200);\n    });\n  }\n  document.getElementById('fail-reset').addEventListener('click', reset);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "uncertain",
+   "title": "Outcome not confirmed",
+   "note": "When the host cannot tell what happened it says so first, as “Not confirmed”, never as a fact. With no Resume on offer, retry runs the failed step again and the finished steps are kept.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-failure id=\"fail\"></vg-failure>\n<script type=\"module\">\n  document.getElementById('fail').failure = {\n    title: 'The refund for order #4821 did not go through',\n    error: { message: 'The Finance API did not answer in time.', code: 'FIN-504', detail: 'payments.refund → 504 Gateway Timeout (attempt 1 of 1)' },\n    uncertain: 'whether the refund of 84,00 € reached the card. The request was sent and no answer came back, so check the order in Finance before retrying.',\n    done: ['Read order history', 'Checked the refund policy', 'Labelled the ticket'],\n    notDone: ['Refund 84,00 € to the original card', 'Email the confirmation'],\n    canResume: false, canRetry: true,\n  };\n</script>",
+   "code": "<vg-failure id=\"fail\"></vg-failure>\n<script type=\"module\">\n  document.getElementById('fail').failure = {\n    title: 'The refund for order #4821 did not go through',\n    error: { message: 'The Finance API did not answer in time.', code: 'FIN-504', detail: 'payments.refund → 504 Gateway Timeout (attempt 1 of 1)' },\n    uncertain: 'whether the refund of 84,00 € reached the card. The request was sent and no answer came back, so check the order in Finance before retrying.',\n    done: ['Read order history', 'Checked the refund policy', 'Labelled the ticket'],\n    notDone: ['Refund 84,00 € to the original card', 'Email the confirmation'],\n    canResume: false, canRetry: true,\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Failed before anything ran",
+   "note": "Nothing was read and nothing was changed, so there is nothing to resume: one retry from the start, and no hand-off offered.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-failure id=\"fail\"></vg-failure>\n<script type=\"module\">\n  document.getElementById('fail').failure = {\n    title: 'Could not start the weekly refund report',\n    error: 'The orders database did not answer within 30 seconds. Nothing was read and nothing was changed.',\n    done: [], notDone: ['Read refunds of the last 7 days', 'Group them by reason', 'Write the report'],\n    canResume: false, canRetry: true, canHandoff: false,\n  };\n</script>",
+   "code": "<vg-failure id=\"fail\"></vg-failure>\n<script type=\"module\">\n  document.getElementById('fail').failure = {\n    title: 'Could not start the weekly refund report',\n    error: 'The orders database did not answer within 30 seconds. Nothing was read and nothing was changed.',\n    done: [], notDone: ['Read refunds of the last 7 days', 'Group them by reason', 'Write the report'],\n    canResume: false, canRetry: true, canHandoff: false,\n  };\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "failed",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "error failed crash retry stopped failure",
+ "registry": "agent-ux-failure",
+ "file": "agent/failure.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "failure",
+   "attr": "failure",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ title, error: string | { message, detail?, code? }, done: [labels], notDone: [labels], canResume, canRetry, canHandoff?, retryFrom?, retryLabel?, uncertain? } uncertain: what could not be confirmed, in words that follow \"Not confirmed:\" (\"whether the refund reached the card\")."
+  },
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "''",
+   "reflect": true,
+   "doc": "'' | 'resuming' | 'retrying' | 'handed-off'. Set by the component when the host accepts an action; the host resets it.",
+   "values": [
+    "",
+    "resuming",
+    "retrying",
+    "handed-off"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-run-resume",
+   "cancelable": true
+  },
+  {
+   "name": "vg-run-retry",
+   "cancelable": true
+  },
+  {
+   "name": "vg-handoff",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-after.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>failure</code></td><td>object</td><td></td><td><code>{ title, error: string | { message, detail?, code? }, done: [labels], notDone: [labels], canResume, canRetry, canHandoff?, retryFrom?, retryLabel? }</code></td></tr><tr><td><code>state</code></td><td><code>''</code> | <code>resuming</code> | <code>retrying</code> | <code>handed-off</code></td><td><code>''</code></td><td>Set by the component when the host accepts an action; the host resets it</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-run-resume</code></td><td><code>{ fromStep, label }</code></td><td>Cancelable. <code>fromStep</code> is the first step not done.</td></tr><tr><td><code>vg-run-retry</code></td><td><code>{ fromStep, label }</code></td><td>Cancelable. <code>fromStep</code> is the step the retry starts from (see below); it was always 1 before.</td></tr><tr><td><code>vg-handoff</code></td><td><code>{ title, done, notDone, error }</code></td><td>Cancelable</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>The retry button says what it will do (<code>retryPlan(failure)</code>): &quot;Retry step 4&quot; when finished steps are kept and Resume is not offered; &quot;Start over from step 1&quot; when Resume is offered beside it; &quot;Retry from step 1&quot; or &quot;Retry&quot; when nothing ran. The host can decide: <code>retryFrom</code> (1-based step, clamped to the failed step) and <code>retryLabel</code> (the exact button text).</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>error.message</code> is the cause in plain words; <code>error.code</code> and <code>error.detail</code> go in the &quot;Technical detail&quot; disclosure.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_after-util.js",
+  "agent/_tiers.js",
+  "agent/failure.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-failure",
+  "url": "https://agent-ux.example/registry/r/agent-ux-failure.json",
+  "wrapper": "registry/react/failure.tsx",
+  "target": "components/agent-ux/failure.tsx",
+  "component": "VgFailure",
+  "handlers": [
+   "onResume",
+   "onRetry",
+   "onHandoff"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Run review",
+   "block": "run-review"
+  }
+ ],
+ "prev": "vg-evidence",
+ "next": "vg-handoff"
+}

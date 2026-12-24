@@ -1,0 +1,74 @@
+<vg-example id="running" title="Thinking now" note="Short reasons, not a transcript of thought. While the agent thinks the block is open, the time ticks and reasons arrive one line at a time. Finish thinking: it closes itself, unless you opened it by hand." card>
+  <div class="ex-stack-lg ex-medium">
+    <vg-message id="rs-r-m" role="agent" author="Refund agent" status="streaming">
+      <vg-reasoning id="rs-r" streaming reasons='["Reading ticket #9912", "Looking up order #4821"]'></vg-reasoning>
+      <vg-markdown id="rs-r-md" streaming></vg-markdown>
+    </vg-message>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="rs-r-toggle">Finish thinking</button>
+    <button type="button" id="rs-r-reset">Reset</button>
+    <p class="ex-ev" id="rs-r-ev">Open or close it to see vg-toggle.</p>
+  </div>
+  <script type="module">
+    const r = document.getElementById('rs-r');
+    const btn = document.getElementById('rs-r-toggle');
+    const ev = document.getElementById('rs-r-ev');
+    const more = ['Checking the damaged-item rule: delivered 6 days ago, photo attached', 'Comparing 84,00 € with the 100 € approval threshold', 'Preparing the orders.refund call for approval'];
+    const m = document.getElementById('rs-r-m');
+    const md = document.getElementById('rs-r-md');
+    m.at = Date.now();
+    const answer = (text) => { md.text = text; md.streaming = !text; m.status = text ? 'done' : 'streaming'; };
+    let i = 0;
+    setInterval(() => { if (r.streaming && i < more.length) r.reasons = [...r.reasons, more[i++]]; }, 1100);
+    r.addEventListener('vg-toggle', (e) => { ev.textContent = `vg-toggle ${JSON.stringify(e.detail)}`; });
+    btn.addEventListener('click', () => {
+      r.streaming = !r.streaming;
+      btn.textContent = r.streaming ? 'Finish thinking' : 'Think again';
+      if (r.streaming) { r.startedAt = String(Date.now()); r.durationMs = 0; r.reasons = ['Reading ticket #9912']; i = 0; answer(''); }
+      else answer('Order **#4821** qualifies for a full refund of 84,00 € under the damaged-item rule. Nothing has been sent yet.');
+    });
+    document.getElementById('rs-r-reset').addEventListener('click', () => {
+      r.open = false;
+      r.startedAt = String(Date.now());
+      r.durationMs = 0;
+      r.reasons = ['Reading ticket #9912', 'Looking up order #4821'];
+      r.streaming = true;
+      answer('');
+      i = 0;
+      btn.textContent = 'Finish thinking';
+      ev.textContent = 'Open or close it to see vg-toggle.';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Finished thinking" note="Closed by default, with how long it took. Open it to read the reasons; the collapsed content is inert, so keyboard focus never lands inside it.">
+  <div class="ex-stack-lg ex-medium">
+    <vg-reasoning duration-ms="12000" reasons='["Order #4821 was delivered 6 days ago, inside the 30-day window", "The photo shows a cracked base: damaged item, not a change of mind", "84,00 € is under the 100 € approval threshold"]'></vg-reasoning>
+    <vg-reasoning open duration-ms="94000" reasons='["Three orders match “lamp” for this customer; #4821 is the only one delivered this month", "The other two were refunded in March and are not relevant"]'></vg-reasoning>
+  </div>
+</vg-example>
+
+<vg-example id="empty" title="No notes kept" note="When the agent kept no reasons, the block still says how long it thought and, opened, says so in one line instead of showing an empty box.">
+  <div class="ex-medium">
+    <vg-reasoning open duration-ms="2000"></vg-reasoning>
+  </div>
+</vg-example>
+
+<vg-example id="long" title="Many reasons, long lines" note="Each reason is one line that wraps; a long list stays a list, not a paragraph.">
+  <div class="ex-medium">
+    <vg-reasoning id="rs-l" open duration-ms="41000"></vg-reasoning>
+  </div>
+  <script type="module">
+    document.getElementById('rs-l').reasons = [
+      'Ticket #9912 was opened by Camille Durand on 18 December at 13:58 with one photo attached',
+      'Order #4821 holds one desk lamp, brass, 79,00 €, and standard delivery, 5,00 €',
+      'Delivery was scanned at the Lyon hub on 9 December at 06:14 and marked damaged, then released anyway',
+      'The damaged-item rule applies within 30 days of delivery with a photo: both conditions hold',
+      'Orders under 100 € need no return, so no return label is created',
+      'Camille asked for refunds on her two earlier tickets, so a refund is the likelier choice',
+      'The carrier claim is our side of the problem and does not delay her refund',
+      'The refund goes to the Visa ending 4410, the card used for the order',
+    ];
+  </script>
+</vg-example>

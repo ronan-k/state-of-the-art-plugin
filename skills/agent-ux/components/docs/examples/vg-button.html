@@ -1,0 +1,36 @@
+<vg-example id="overview" title="Five weights" width="620" note="Hover the first one: it rises 2 px onto a solid edge. Press any of them: each brand answers in its own way." card>
+  <div class="ex-panel ex-stack-lg">
+    <div class="ex-stack">
+      <p class="ex-title" style="margin: 0">Friday, 20:00, table for nine</p>
+      <span>Chez Mina keeps the back room for you until 18:00.</span>
+      <div class="ex-row-center"><vg-button variant="primary">Book the table</vg-button><vg-button>Change the date</vg-button><vg-button icon="plus" size="sm">Add a guest</vg-button></div>
+    </div>
+    <div class="ex-stack" style="border-top: 1px solid var(--vg-line); padding-top: var(--vg-s-6)">
+      <span>Plans changed? It is free until noon on Thursday.</span>
+      <div class="ex-row-center"><vg-button variant="danger">Cancel the booking</vg-button><vg-button variant="confirm">Cancel for good</vg-button><vg-button variant="link">Read the house rules</vg-button></div>
+    </div>
+  </div>
+</vg-example>
+
+<vg-example id="running" title="Busy" note="The button holds and keeps the focus; the waiting words sit beside it, so its own label never changes.">
+  <vg-button id="send" variant="primary" busy-label="Sending to Camille">Send the invitation</vg-button>
+  <script type="module">
+    const send = document.getElementById('send');
+    send.addEventListener('click', () => {
+      send.busy = true;
+      setTimeout(() => { send.busy = false; }, 2600); // your request
+    });
+  </script>
+</vg-example>
+
+<vg-example id="soon" title="Not there yet, not available" note="Soon is announced with its own mention; disabled is simply not possible now. Neither lets a click through, both can be read with the keyboard.">
+  <div class="ex-row-center"><vg-button soon="In March">Gift wrapping</vg-button><vg-button disabled>Send again</vg-button></div>
+</vg-example>
+
+<vg-example id="back" title="A way back" note="With an address it is a real link. The arrow leans where it leads.">
+  <vg-button variant="link" icon="arrow-left" href="#orders">All orders</vg-button>
+</vg-example>
+
+<vg-example id="far" title="Read from a distance" note="Large, full width: 54 px high in the default brand, for a kitchen counter or a workshop.">
+  <div class="ex-narrow ex-stack"><vg-button size="lg" wide variant="primary">Next: fold in the flour</vg-button><vg-button size="lg" wide>Go back one step</vg-button></div>
+</vg-example>

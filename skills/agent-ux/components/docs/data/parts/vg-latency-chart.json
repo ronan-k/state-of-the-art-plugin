@@ -1,0 +1,160 @@
+{
+ "tag": "vg-latency-chart",
+ "name": "Latency chart",
+ "d": "How long things take",
+ "lib": "observe",
+ "code": "OB·07",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Working time per run",
+   "note": "The distribution of working time per run with the median and 95th percentile marked and written out, then one small histogram per tool on a shared log scale. The payment gateway's timeouts are the lump at 30 s.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-latency-chart id=\"lc\" heading=\"Working time per run\" note=\"Time waiting for a person is left out\"></vg-latency-chart>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('lc');\n  el.values = data.runs.map((r) => r.activeMs);\n  const tierOf = Object.fromEntries(data.calls.map((c) => [c.tool, c.tier]));\n  el.groups = Object.keys(tierOf).map((tool) => ({\n    id: tool, label: tool, tier: tierOf[tool],\n    values: data.calls.filter((c) => c.tool === tool && c.called !== false).map((c) => c.ms),\n  }));\n</script>",
+   "code": "<vg-latency-chart id=\"lc\" heading=\"Working time per run\" note=\"Time waiting for a person is left out\"></vg-latency-chart>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('lc');\n  el.values = data.runs.map((r) => r.activeMs);\n  const tierOf = Object.fromEntries(data.calls.map((c) => [c.tool, c.tier]));\n  el.groups = Object.keys(tierOf).map((tool) => ({\n    id: tool, label: tool, tier: tierOf[tool],\n    values: data.calls.filter((c) => c.tool === tool && c.called !== false).map((c) => c.ms),\n  }));\n</script>",
+   "react": ""
+  },
+  {
+   "id": "single",
+   "title": "One distribution, with its table",
+   "note": "Without groups the chart is one histogram. The table under it gives each bin's range and count as text.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-latency-chart id=\"lc\" heading=\"Refund calls to the payment gateway\" unit=\"call\" table></vg-latency-chart>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('lc').values = data.calls.filter((c) => c.tool === 'payments.refund' && c.called !== false).map((c) => c.ms);\n</script>",
+   "code": "<vg-latency-chart id=\"lc\" heading=\"Refund calls to the payment gateway\" unit=\"call\" table></vg-latency-chart>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('lc').values = data.calls.filter((c) => c.tool === 'payments.refund' && c.called !== false).map((c) => c.ms);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No duration yet",
+   "note": "With nothing finished, the chart says when the distribution will appear.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-latency-chart id=\"lc\" heading=\"Working time per run\"></vg-latency-chart>\n<script type=\"module\">\n  document.getElementById('lc').values = [];\n</script>",
+   "code": "<vg-latency-chart id=\"lc\" heading=\"Working time per run\"></vg-latency-chart>\n<script type=\"module\">\n  document.getElementById('lc').values = [];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "speed performance duration percentile p95 graph data chart",
+ "registry": "agent-ux-latency-chart",
+ "file": "observe/latency-chart.js",
+ "module": "observe/index.js",
+ "props": [
+  {
+   "name": "values",
+   "attr": "values",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Durations in ms"
+  },
+  {
+   "name": "groups",
+   "attr": "groups",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Small multiples: [{ id, label, tier?, values: [ms] }]"
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "default": "'Run duration'",
+   "reflect": false,
+   "doc": "Heading of the panel"
+  },
+  {
+   "name": "unit",
+   "attr": "unit",
+   "type": "String",
+   "default": "'run'",
+   "reflect": false,
+   "doc": "What one value is: \"run\", \"step\", \"call\""
+  },
+  {
+   "name": "note",
+   "attr": "note",
+   "type": "String",
+   "reflect": false,
+   "doc": "A sentence on what was measured, shown under the heading"
+  },
+  {
+   "name": "groupsHeading",
+   "attr": "groups-heading",
+   "type": "String",
+   "default": "'By tool'",
+   "reflect": false,
+   "doc": "Heading of the small multiples"
+  },
+  {
+   "name": "groupUnit",
+   "attr": "group-unit",
+   "type": "String",
+   "default": "'call'",
+   "reflect": false,
+   "doc": "What one value of a group is"
+  },
+  {
+   "name": "table",
+   "attr": "table",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Show the tables under the charts"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "observe/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "notes",
+    "html": "<table><thead><tr><th scope=\"col\"></th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Props</td><td><code>values</code> (ms) · <code>groups</code> <code>[{ id, label, tier?, values }]</code> · <code>heading</code> · <code>unit</code> (<code>run</code>) · <code>note</code> · <code>groupsHeading</code> · <code>groupUnit</code> (<code>call</code>) · <code>table</code></td></tr><tr><td>Events</td><td>none</td></tr><tr><td>Slots</td><td>none</td></tr><tr><td>Keyboard</td><td><code>←</code> <code>→</code> <code>Home</code> <code>End</code> move between bins; each announces its range and count.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Median and 95th percentile are drawn as markers and written as a sentence. The slowest 1.5% go into a final &quot;longer&quot; bin so one outlier does not flatten the chart. The small multiples share one log scale.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_tiers.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "observe/_base.js",
+  "observe/_palette.js",
+  "observe/_util.js",
+  "observe/latency-chart.js"
+ ],
+ "install": {
+  "item": "agent-ux-latency-chart",
+  "url": "https://agent-ux.example/registry/r/agent-ux-latency-chart.json",
+  "wrapper": "registry/react/latency-chart.tsx",
+  "target": "components/agent-ux/latency-chart.tsx",
+  "component": "VgLatencyChart",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-feedback-inbox",
+ "next": "vg-run-table"
+}

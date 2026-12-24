@@ -1,0 +1,3490 @@
+{
+ "kit": {
+  "name": "Agent UX",
+  "version": "0.1",
+  "coreFile": "core/element.js",
+  "registryBase": "https://agent-ux.example/registry/r",
+  "registryIsPlaceholder": true,
+  "registryItems": 168,
+  "folder": "components",
+  "defaultBrand": "base",
+  "brands": [
+   {
+    "id": "base",
+    "name": "Base",
+    "swatches": [
+     "#f4f5f2",
+     "#2438e0"
+    ]
+   },
+   {
+    "id": "bonk",
+    "name": "Bonk",
+    "swatches": [
+     "#ffdd1f",
+     "#5a16e0"
+    ]
+   },
+   {
+    "id": "orvelle",
+    "name": "Maison Orvelle",
+    "swatches": [
+     "#f7f3ea",
+     "#1a1613"
+    ]
+   },
+   {
+    "id": "segfault",
+    "name": "Segfault Cloud",
+    "swatches": [
+     "#0a0f0a",
+     "#39ff14"
+    ]
+   },
+   {
+    "id": "fern",
+    "name": "Hush & Fern",
+    "swatches": [
+     "#f3eee6",
+     "#3f6b57"
+    ]
+   },
+   {
+    "id": "overprint",
+    "name": "Overprint Club",
+    "swatches": [
+     "#f4ede0",
+     "#c2127b"
+    ]
+   },
+   {
+    "id": "wobble",
+    "name": "Wobble",
+    "swatches": [
+     "#2a0c46",
+     "#ff9dd3"
+    ]
+   },
+   {
+    "id": "atlas",
+    "name": "Atlas Air",
+    "swatches": [
+     "#061633",
+     "#ffd400"
+    ]
+   },
+   {
+    "id": "lapcount",
+    "name": "Lapcount",
+    "swatches": [
+     "#222327",
+     "#57a8ff"
+    ]
+   }
+  ]
+ },
+ "libs": [
+  {
+   "id": "agent",
+   "name": "Agent",
+   "code": "AG",
+   "blurb": "The control surface of a run: plan, approval, steps, stop, then receipts, evidence and failure as a state.",
+   "parts": [
+    "vg-approval",
+    "vg-autonomy",
+    "vg-budget",
+    "vg-checkpoint",
+    "vg-citation",
+    "vg-clarify",
+    "vg-context-meter",
+    "vg-evidence",
+    "vg-failure",
+    "vg-handoff",
+    "vg-plan",
+    "vg-queue",
+    "vg-rationale",
+    "vg-receipt",
+    "vg-run-controls",
+    "vg-run-track",
+    "vg-scope",
+    "vg-source",
+    "vg-steps",
+    "vg-subagent",
+    "vg-subagent-group",
+    "vg-taskboard",
+    "vg-timeline",
+    "vg-tool-call",
+    "vg-trust-metrics"
+   ]
+  },
+  {
+   "id": "client",
+   "name": "Client",
+   "code": "CL",
+   "blurb": "The customer on the other side, on a phone: permission in plain words, a form filled in front of you, voice, a receipt.",
+   "parts": [
+    "vg-agent-fill",
+    "vg-app-bar",
+    "vg-assistant-sheet",
+    "vg-case-tracker",
+    "vg-customer-receipt",
+    "vg-did-for-you",
+    "vg-human-handoff",
+    "vg-not-sure",
+    "vg-permission-ask",
+    "vg-phone",
+    "vg-voice-mode",
+    "vg-waiting"
+   ]
+  },
+  {
+   "id": "kinetic",
+   "name": "Kinetic",
+   "code": "KI",
+   "blurb": "Words become actions you can watch: key words fly to what they act on, costly ones wait at a gate, undo plays backward.",
+   "parts": [
+    "vg-kinetic-scene",
+    "vg-kinetic-voice"
+   ]
+  },
+  {
+   "id": "act",
+   "name": "Act",
+   "code": "AC",
+   "blurb": "The assistant acts on the screen in front of you: what you said lights up, a dot flies to what it changes, the change lands.",
+   "parts": [
+    "vg-act-layer",
+    "vg-assistant-panel",
+    "vg-proposals",
+    "vg-recognised-chips",
+    "vg-spoken-line",
+    "vg-touched"
+   ]
+  },
+  {
+   "id": "chat",
+   "name": "Chat",
+   "code": "CH",
+   "blurb": "Conversation as the input: Markdown that streams without snapping, a scroller that never fights the reader.",
+   "parts": [
+    "vg-attachment",
+    "vg-code-block",
+    "vg-markdown",
+    "vg-message",
+    "vg-prompt-input",
+    "vg-reasoning",
+    "vg-suggestions",
+    "vg-thread"
+   ]
+  },
+  {
+   "id": "genui",
+   "name": "GenUI",
+   "code": "GU",
+   "blurb": "UI the agent describes, drawn with the kit’s own parts, over a run store and an event stream.",
+   "parts": [
+    "vg-choice",
+    "vg-data-table",
+    "vg-form",
+    "vg-host-card",
+    "vg-run-debug",
+    "vg-run-inspector",
+    "vg-surface"
+   ]
+  },
+  {
+   "id": "canvas",
+   "name": "Canvas",
+   "code": "CA",
+   "blurb": "The work surface beside the conversation: artifacts, diffs, tracked suggestions, a draft to approve.",
+   "parts": [
+    "vg-artifact",
+    "vg-canvas-layout",
+    "vg-checklist-artifact",
+    "vg-diff",
+    "vg-email-draft",
+    "vg-inline-ask",
+    "vg-record-diff",
+    "vg-suggest-doc",
+    "vg-version-history"
+   ]
+  },
+  {
+   "id": "observe",
+   "name": "Observe",
+   "code": "OB",
+   "blurb": "After the fact and across runs: traces, cost, latency, evals, feedback, an audit log.",
+   "parts": [
+    "vg-audit-log",
+    "vg-autonomy-ledger",
+    "vg-compare",
+    "vg-cost-chart",
+    "vg-eval-scorecard",
+    "vg-feedback-inbox",
+    "vg-latency-chart",
+    "vg-run-table",
+    "vg-tool-health",
+    "vg-trace"
+   ]
+  },
+  {
+   "id": "presence",
+   "name": "Presence",
+   "code": "PR",
+   "blurb": "How an agent with a face or a voice shows its state, driven by real events.",
+   "parts": [
+    "vg-activity",
+    "vg-agent-badge",
+    "vg-presence",
+    "vg-status",
+    "vg-voice-bar",
+    "vg-waveform"
+   ]
+  },
+  {
+   "id": "controls",
+   "name": "Controls",
+   "code": "CO",
+   "blurb": "Buttons, dots and switches: every press, toggle and count, each with the feel of its brand.",
+   "parts": [
+    "vg-button",
+    "vg-count",
+    "vg-danger-button",
+    "vg-dot",
+    "vg-filter-pills",
+    "vg-icon-button",
+    "vg-initials",
+    "vg-list",
+    "vg-mic-button",
+    "vg-more-menu",
+    "vg-radio-group",
+    "vg-rating",
+    "vg-row-actions",
+    "vg-segmented",
+    "vg-stepper",
+    "vg-tab-bar",
+    "vg-toggle-button"
+   ]
+  },
+  {
+   "id": "inputs",
+   "name": "Inputs",
+   "code": "IN",
+   "blurb": "Everything a person types, picks or uploads, and how a field shows that the assistant filled it.",
+   "parts": [
+    "vg-autocomplete",
+    "vg-checkbox",
+    "vg-code-field",
+    "vg-date-field",
+    "vg-file-field",
+    "vg-search-field",
+    "vg-select",
+    "vg-tag-input",
+    "vg-text-field"
+   ]
+  },
+  {
+   "id": "data",
+   "name": "Data",
+   "code": "DA",
+   "blurb": "Text marks, tags, rows, figures, weeks and cards: content laid out so it can be read at a glance.",
+   "parts": [
+    "vg-check-list",
+    "vg-chevron-steps",
+    "vg-content-card",
+    "vg-cover",
+    "vg-disclosure",
+    "vg-figure",
+    "vg-mark-text",
+    "vg-nav-list",
+    "vg-page-title",
+    "vg-rule",
+    "vg-table",
+    "vg-tag",
+    "vg-terms",
+    "vg-week"
+   ]
+  },
+  {
+   "id": "layers",
+   "name": "Layers",
+   "code": "LA",
+   "blurb": "What sits around and above a page: header, tabs, drawer, dialog, palette, messages, and how pages arrive and leave.",
+   "parts": [
+    "vg-busy-region",
+    "vg-command-palette",
+    "vg-dialog",
+    "vg-drawer",
+    "vg-edit-panel",
+    "vg-footer",
+    "vg-level-meter",
+    "vg-menu",
+    "vg-notice",
+    "vg-page",
+    "vg-popover",
+    "vg-side-rail",
+    "vg-timer",
+    "vg-top-bar",
+    "vg-undo-bar",
+    "vg-verdict"
+   ]
+  },
+  {
+   "id": "states",
+   "name": "States",
+   "code": "ST",
+   "blurb": "Everything a screen is besides the happy path: loading, empty, error, undo instead of “Are you sure?”.",
+   "parts": [
+    "vg-async",
+    "vg-banner",
+    "vg-confirm",
+    "vg-empty",
+    "vg-error",
+    "vg-inline-edit",
+    "vg-progress",
+    "vg-skeleton",
+    "vg-state-switcher",
+    "vg-toaster"
+   ]
+  },
+  {
+   "id": "motion",
+   "name": "Motion",
+   "code": "MO",
+   "blurb": "Small primitives where motion only ever marks a state change.",
+   "parts": [
+    "vg-collapse",
+    "vg-motion-lab",
+    "vg-number",
+    "vg-presence-list",
+    "vg-reveal",
+    "vg-stream-text",
+    "vg-swap"
+   ]
+  },
+  {
+   "id": "themes",
+   "name": "Themes",
+   "code": "TH",
+   "blurb": "One kit, several characters: a brand pack changes colour, type, shape and how things move.",
+   "parts": [
+    "vg-brand-switcher"
+   ]
+  }
+ ],
+ "pages": [
+  "index",
+  "blocks",
+  "choreography",
+  "brand",
+  "start",
+  "themes",
+  "changelog"
+ ],
+ "parts": {
+  "vg-approval": {
+   "tag": "vg-approval",
+   "name": "Approval",
+   "d": "One costly action waiting for a yes",
+   "lib": "agent",
+   "code": "AG·01",
+   "flagship": true,
+   "examples": 6,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "approve confirm permission yes decline reject gate consent human-in-the-loop hitl refund money pay payment cost price amount approval wait waiting dialog modal popup",
+   "registry": "agent-ux-approval",
+   "added": "2026-12-19"
+  },
+  "vg-autonomy": {
+   "tag": "vg-autonomy",
+   "name": "Autonomy per task",
+   "d": "How much the agent may do, set per kind of task rather than by one global switch",
+   "lib": "agent",
+   "code": "AG·02",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "permissions level control trust slider settings security privacy",
+   "registry": "agent-ux-autonomy",
+   "added": "2026-12-19"
+  },
+  "vg-budget": {
+   "tag": "vg-budget",
+   "name": "Budget",
+   "d": "Time and cost so far against the limit the user set",
+   "lib": "agent",
+   "code": "AG·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "cost spend limit money time cap tokens usage price progress",
+   "registry": "agent-ux-budget",
+   "added": "2026-12-19"
+  },
+  "vg-checkpoint": {
+   "tag": "vg-checkpoint",
+   "name": "Checkpoint",
+   "d": "A restore point in a run",
+   "lib": "agent",
+   "code": "AG·04",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "restore rollback undo snapshot revert history reverse log",
+   "registry": "agent-ux-checkpoint",
+   "added": "2026-12-19"
+  },
+  "vg-citation": {
+   "tag": "vg-citation",
+   "name": "Citation",
+   "d": "Numbered marker inside a sentence",
+   "lib": "agent",
+   "code": "AG·05",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "reference footnote source link quote chat popover tooltip",
+   "registry": "agent-ux-citation",
+   "added": "2026-12-19"
+  },
+  "vg-clarify": {
+   "tag": "vg-clarify",
+   "name": "Clarifying question",
+   "d": "The agent is unsure and asks instead of guessing",
+   "lib": "agent",
+   "code": "AG·06",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "recommended",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "question ask ambiguous choose options unsure uncertain",
+   "registry": "agent-ux-clarify",
+   "added": "2026-12-19"
+  },
+  "vg-context-meter": {
+   "tag": "vg-context-meter",
+   "name": "Context meter",
+   "d": "How full the context window is and with what",
+   "lib": "agent",
+   "code": "AG·07",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "warning",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "tokens window memory usage compact gauge cost chart graph",
+   "registry": "agent-ux-context-meter",
+   "added": "2026-12-19"
+  },
+  "vg-evidence": {
+   "tag": "vg-evidence",
+   "name": "Evidence",
+   "d": "What a result rests on, laid out like a lab notebook",
+   "lib": "agent",
+   "code": "AG·08",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "proof sources facts reasoning why citations unsure uncertain",
+   "registry": "agent-ux-evidence",
+   "added": "2026-12-19"
+  },
+  "vg-failure": {
+   "tag": "vg-failure",
+   "name": "Failure",
+   "d": "A failed run shown as a state, not an apology",
+   "lib": "agent",
+   "code": "AG·09",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "failed",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "error failed crash retry stopped failure",
+   "registry": "agent-ux-failure",
+   "added": "2026-12-19"
+  },
+  "vg-handoff": {
+   "tag": "vg-handoff",
+   "name": "Hand-off",
+   "d": "Passing a task to a person",
+   "lib": "agent",
+   "code": "AG·10",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "draft",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "escalate transfer human person agent support",
+   "registry": "agent-ux-handoff",
+   "added": "2026-12-19"
+  },
+  "vg-plan": {
+   "tag": "vg-plan",
+   "name": "Plan preview",
+   "d": "What the agent intends to do, shown before it does anything",
+   "lib": "agent",
+   "code": "AG·11",
+   "flagship": true,
+   "examples": 6,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "approve steps preview review edit todo intent cost refund approval confirm consent permission yes",
+   "registry": "agent-ux-plan",
+   "added": "2026-12-19"
+  },
+  "vg-queue": {
+   "tag": "vg-queue",
+   "name": "Message queue",
+   "d": "Messages the user sent while the agent was busy",
+   "lib": "agent",
+   "code": "AG·12",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "pending messages waiting backlog send wait chat message",
+   "registry": "agent-ux-queue",
+   "added": "2026-12-19"
+  },
+  "vg-rationale": {
+   "tag": "vg-rationale",
+   "name": "Rationale",
+   "d": "One short reason, tied to what the user actually said",
+   "lib": "agent",
+   "code": "AG·13",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "high",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "why reason explanation confidence because unsure uncertain",
+   "registry": "agent-ux-rationale",
+   "added": "2026-12-19"
+  },
+  "vg-receipt": {
+   "tag": "vg-receipt",
+   "name": "Receipt",
+   "d": "The proof an action leaves behind",
+   "lib": "agent",
+   "code": "AG·14",
+   "flagship": true,
+   "examples": 5,
+   "card": {
+    "ex": "strips",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "undo revert proof confirmation done action log reversible money refund pay payment cost price amount reverse",
+   "registry": "agent-ux-receipt",
+   "added": "2026-12-19"
+  },
+  "vg-run-controls": {
+   "tag": "vg-run-controls",
+   "name": "Run controls",
+   "d": "Stop, pause and resume, always within reach while the agent works",
+   "lib": "agent",
+   "code": "AG·15",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "stop pause resume cancel abort kill interrupt button",
+   "registry": "agent-ux-run-controls",
+   "added": "2026-12-19"
+  },
+  "vg-run-track": {
+   "tag": "vg-run-track",
+   "name": "Run track",
+   "d": "A run drawn as a line with stations, like a railway line diagram",
+   "lib": "agent",
+   "code": "AG·16",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "progress timeline stepper stations steps stages wait waiting loading",
+   "registry": "agent-ux-run-track",
+   "added": "2026-12-19"
+  },
+  "vg-scope": {
+   "tag": "vg-scope",
+   "name": "Scope and memory",
+   "d": "What the agent can reach, what it cannot, and what it remembers",
+   "lib": "agent",
+   "code": "AG·17",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "permissions access memory forget privacy data tools security",
+   "registry": "agent-ux-scope",
+   "added": "2026-12-19"
+  },
+  "vg-source": {
+   "tag": "vg-source",
+   "name": "Source",
+   "d": "One source the agent read",
+   "lib": "agent",
+   "code": "AG·18",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "link document reference url read file search",
+   "registry": "agent-ux-source",
+   "added": "2026-12-19"
+  },
+  "vg-steps": {
+   "tag": "vg-steps",
+   "name": "Live steps",
+   "d": "The run as a vertical list in plan order, cut into honest sections",
+   "lib": "agent",
+   "code": "AG·19",
+   "flagship": true,
+   "examples": 6,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "progress run timeline stepper tasks running status log live wait waiting loading error failed failure",
+   "registry": "agent-ux-steps",
+   "added": "2026-12-19"
+  },
+  "vg-subagent": {
+   "tag": "vg-subagent",
+   "name": "Sub-agent",
+   "d": "A delegated sub-agent",
+   "lib": "agent",
+   "code": "AG·20",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "delegate worker child task progress multi-agent",
+   "registry": "agent-ux-subagent",
+   "added": "2026-12-19"
+  },
+  "vg-subagent-group": {
+   "tag": "vg-subagent-group",
+   "name": "Subagent group",
+   "d": "Several sub-agents running in parallel under one summary line",
+   "lib": "agent",
+   "code": "AG·21",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "delegate parallel workers multi-agent progress",
+   "registry": "agent-ux-subagent-group",
+   "added": "2026-12-19"
+  },
+  "vg-taskboard": {
+   "tag": "vg-taskboard",
+   "name": "Task board",
+   "d": "Who is doing what, outside the transcript",
+   "lib": "agent",
+   "code": "AG·22",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "kanban tasks board assign todo progress multi-agent",
+   "registry": "agent-ux-taskboard",
+   "added": "2026-12-19"
+  },
+  "vg-timeline": {
+   "tag": "vg-timeline",
+   "name": "Activity timeline",
+   "d": "Every receipt in order, outside the chat",
+   "lib": "agent",
+   "code": "AG·23",
+   "flagship": true,
+   "examples": 5,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "undo history log feed activity receipts audit filter refund revert reverse search",
+   "registry": "agent-ux-timeline",
+   "added": "2026-12-19"
+  },
+  "vg-tool-call": {
+   "tag": "vg-tool-call",
+   "name": "Tool call",
+   "d": "One tool call, named in the user's words",
+   "lib": "agent",
+   "code": "AG·24",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "done",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "function api arguments json result mcp error failed failure",
+   "registry": "agent-ux-tool-call",
+   "added": "2026-12-19"
+  },
+  "vg-trust-metrics": {
+   "tag": "vg-trust-metrics",
+   "name": "Trust measures",
+   "d": "Is the agent earning its autonomy? Five measures as one instrument panel",
+   "lib": "agent",
+   "code": "AG·25",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "kpi stats score dashboard measures accuracy data chart graph",
+   "registry": "agent-ux-trust-metrics",
+   "added": "2026-12-19"
+  },
+  "vg-agent-fill": {
+   "tag": "vg-agent-fill",
+   "name": "Agent fill",
+   "d": "A form the assistant fills in front of the customer, every field still editable",
+   "lib": "client",
+   "code": "CL·01",
+   "flagship": true,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "phone",
+    "top": 62
+   },
+   "k": "form autofill input fields typing complete confirm approve approval mobile phone app customer edit",
+   "registry": "agent-ux-agent-fill",
+   "added": "2026-12-19"
+  },
+  "vg-app-bar": {
+   "tag": "vg-app-bar",
+   "name": "App bar",
+   "d": "The top of a client screen: back, the brand’s mark and name, one action",
+   "lib": "client",
+   "code": "CL·02",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "variants",
+    "width": 300,
+    "height": 0,
+    "stage": "pad",
+    "zoom": 1.6
+   },
+   "k": "header navigation back title toolbar navbar mobile phone app brand",
+   "registry": "agent-ux-app-bar",
+   "added": "2026-12-19"
+  },
+  "vg-assistant-sheet": {
+   "tag": "vg-assistant-sheet",
+   "name": "Assistant sheet",
+   "d": "The in-app assistant as a bottom sheet, typed or spoken",
+   "lib": "client",
+   "code": "CL·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "conversation",
+    "width": 0,
+    "height": 0,
+    "stage": "phone",
+    "top": 430
+   },
+   "k": "chat drawer bottom sheet chatbot message refund voice speech conversation mobile phone app customer dialog modal popup",
+   "registry": "agent-ux-assistant-sheet",
+   "added": "2026-12-19"
+  },
+  "vg-case-tracker": {
+   "tag": "vg-case-tracker",
+   "name": "Case tracker",
+   "d": "An order or case the assistant keeps up to date, the current step alive",
+   "lib": "client",
+   "code": "CL·04",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "phone",
+    "top": 62
+   },
+   "k": "order delivery shipping parcel status progress refund mobile phone app customer",
+   "registry": "agent-ux-case-tracker",
+   "added": "2026-12-19"
+  },
+  "vg-customer-receipt": {
+   "tag": "vg-customer-receipt",
+   "name": "Customer receipt",
+   "d": "The confirmation the customer keeps: amount, what happened, when the money arrives",
+   "lib": "client",
+   "code": "CL·05",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "done",
+    "width": 0,
+    "height": 0,
+    "stage": "phone",
+    "top": 62
+   },
+   "k": "refund undo confirmation share save payment money pay cost price amount revert reverse mobile phone app customer",
+   "registry": "agent-ux-customer-receipt",
+   "added": "2026-12-19"
+  },
+  "vg-did-for-you": {
+   "tag": "vg-did-for-you",
+   "name": "Did for you",
+   "d": "What your assistant did on your account, by day, with Undo while it lasts",
+   "lib": "client",
+   "code": "CL·06",
+   "flagship": true,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "phone",
+    "top": 62
+   },
+   "k": "undo history activity feed log actions money refund revert reverse mobile phone app customer",
+   "registry": "agent-ux-did-for-you",
+   "added": "2026-12-19"
+  },
+  "vg-human-handoff": {
+   "tag": "vg-human-handoff",
+   "name": "Human handoff",
+   "d": "Handing over to a person who already knows the story",
+   "lib": "client",
+   "code": "CL·07",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "queued",
+    "width": 0,
+    "height": 0,
+    "stage": "phone",
+    "top": 62
+   },
+   "k": "support agent person escalate callback queue transfer wait waiting chat human mobile phone app customer",
+   "registry": "agent-ux-human-handoff",
+   "added": "2026-12-19"
+  },
+  "vg-not-sure": {
+   "tag": "vg-not-sure",
+   "name": "Not sure",
+   "d": "The assistant is not sure: what it understood, two or three choices, a person",
+   "lib": "client",
+   "code": "CL·08",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "choosing",
+    "width": 0,
+    "height": 0,
+    "stage": "phone",
+    "top": 62
+   },
+   "k": "clarify ambiguous choose options question unsure person mobile phone app customer uncertain",
+   "registry": "agent-ux-not-sure",
+   "added": "2026-12-19"
+  },
+  "vg-permission-ask": {
+   "tag": "vg-permission-ask",
+   "name": "Permission ask",
+   "d": "A plain question before anything that costs or cannot be taken back",
+   "lib": "client",
+   "code": "CL·09",
+   "flagship": true,
+   "examples": 6,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "phone",
+    "top": 62
+   },
+   "k": "approve confirm consent yes refund decline allow money pay payment cost price amount approval permission mobile phone app customer dialog modal popup",
+   "registry": "agent-ux-permission-ask",
+   "added": "2026-12-19"
+  },
+  "vg-phone": {
+   "tag": "vg-phone",
+   "name": "Phone",
+   "d": "A device frame for client screens, with island, status bar and home bar",
+   "lib": "client",
+   "code": "CL·10",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "phone",
+    "top": -14
+   },
+   "k": "device mockup mobile iphone frame screen phone app brand",
+   "registry": "agent-ux-phone",
+   "added": "2026-12-19"
+  },
+  "vg-voice-mode": {
+   "tag": "vg-voice-mode",
+   "name": "Voice mode",
+   "d": "Full-screen voice: the live transcript, key words turning into actions",
+   "lib": "client",
+   "code": "CL·11",
+   "flagship": true,
+   "examples": 5,
+   "card": {
+    "ex": "listening",
+    "width": 0,
+    "height": 0,
+    "stage": "phone",
+    "top": 100
+   },
+   "k": "speech microphone mic talk listen audio transcript mute call money refund approve approval confirm consent permission yes voice speak mobile phone app customer",
+   "registry": "agent-ux-voice-mode",
+   "added": "2026-12-19"
+  },
+  "vg-waiting": {
+   "tag": "vg-waiting",
+   "name": "Waiting",
+   "d": "A friendly wait with steps the customer understands, never a bare spinner",
+   "lib": "client",
+   "code": "CL·12",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "phone",
+    "top": 62
+   },
+   "k": "loading progress spinner steps patience wait waiting mobile phone app customer",
+   "registry": "agent-ux-waiting",
+   "added": "2026-12-19"
+  },
+  "vg-kinetic-scene": {
+   "tag": "vg-kinetic-scene",
+   "name": "Kinetic scene",
+   "d": "Your words become actions you can watch, stop and take back",
+   "lib": "kinetic",
+   "code": "KI·01",
+   "flagship": true,
+   "examples": 6,
+   "card": {
+    "ex": "refund",
+    "width": 0,
+    "height": 0,
+    "stage": "flush"
+   },
+   "k": "animation motion undo refund typography hero gate words choreography money pay payment cost price amount approve approval confirm consent permission yes revert reverse voice speech mobile phone app brand",
+   "registry": "agent-ux-kinetic-scene",
+   "added": "2026-12-19"
+  },
+  "vg-kinetic-voice": {
+   "tag": "vg-kinetic-voice",
+   "name": "Voice scene",
+   "d": "A spoken request on a phone: the transcript is the screen, key words become actions",
+   "lib": "kinetic",
+   "code": "KI·02",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "refund",
+    "width": 0,
+    "height": 0,
+    "stage": "flush"
+   },
+   "k": "speech microphone talk animation motion booking transcript money refund pay payment cost price amount approve approval confirm consent permission yes undo revert reverse voice speak mic audio mobile phone app",
+   "registry": "agent-ux-kinetic-voice",
+   "added": "2026-12-19"
+  },
+  "vg-act-layer": {
+   "tag": "vg-act-layer",
+   "name": "Act on the page",
+   "d": "Your words fly to what they change, on any page, and can be taken back",
+   "lib": "act",
+   "code": "AC·01",
+   "flagship": true,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "action animation motion dot arc fly flying highlight halo ring agent voice screen page undo take back rewind target cursor pointer",
+   "registry": "agent-ux-act-layer",
+   "added": "2026-12-22"
+  },
+  "vg-assistant-panel": {
+   "tag": "vg-assistant-panel",
+   "name": "Assistant panel",
+   "d": "The assistant beside the page, docked or as a column, with its voice and history",
+   "lib": "act",
+   "code": "AC·02",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "sidebar dock drawer chat column copilot voice speech microphone level history conversation presence avatar",
+   "registry": "agent-ux-assistant-panel",
+   "added": "2026-12-22"
+  },
+  "vg-proposals": {
+   "tag": "vg-proposals",
+   "name": "Proposals",
+   "d": "Numbered ideas from the assistant: pick one, the others leave",
+   "lib": "act",
+   "code": "AC·03",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "options choose choice cards suggestions compare price voice number read aloud select pick",
+   "registry": "agent-ux-proposals",
+   "added": "2026-12-22"
+  },
+  "vg-recognised-chips": {
+   "tag": "vg-recognised-chips",
+   "name": "Recognised chips",
+   "d": "What was understood in a sentence, sorted into lists",
+   "lib": "act",
+   "code": "AC·04",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "tags entities extraction shopping list todo voice speech sort cancel remove recognized",
+   "registry": "agent-ux-recognised-chips",
+   "added": "2026-12-22"
+  },
+  "vg-spoken-line": {
+   "tag": "vg-spoken-line",
+   "name": "Spoken line",
+   "d": "A sentence, typed or spoken, whose words light up and become actions",
+   "lib": "act",
+   "code": "AC·05",
+   "flagship": true,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "voice speech dictation transcript command prompt input sentence words highlight planner week calendar action microphone undo",
+   "registry": "agent-ux-spoken-line",
+   "added": "2026-12-22"
+  },
+  "vg-touched": {
+   "tag": "vg-touched",
+   "name": "Written by the assistant",
+   "d": "Shows which field the assistant filled, what was there before, and puts it back",
+   "lib": "act",
+   "code": "AC·06",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 480,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "trace highlight filled field changed autofill form row undo restore previous value attribution",
+   "registry": "agent-ux-touched",
+   "added": "2026-12-22"
+  },
+  "vg-attachment": {
+   "tag": "vg-attachment",
+   "name": "Attachment",
+   "d": "A file as a chip",
+   "lib": "chat",
+   "code": "CH·01",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "file upload document image remove error failed chat attachment",
+   "registry": "agent-ux-attachment",
+   "added": "2026-12-19"
+  },
+  "vg-code-block": {
+   "tag": "vg-code-block",
+   "name": "Code block",
+   "d": "Code with a language label, copy, optional line numbers and a wrap toggle",
+   "lib": "chat",
+   "code": "CH·02",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "syntax snippet copy highlight pre chat file",
+   "registry": "agent-ux-code-block",
+   "added": "2026-12-19"
+  },
+  "vg-markdown": {
+   "tag": "vg-markdown",
+   "name": "Markdown",
+   "d": "Markdown that can be read while it is still being written",
+   "lib": "chat",
+   "code": "CH·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "rich text streaming format render chat message",
+   "registry": "agent-ux-markdown",
+   "added": "2026-12-19"
+  },
+  "vg-message": {
+   "tag": "vg-message",
+   "name": "Message",
+   "d": "One turn in a thread",
+   "lib": "chat",
+   "code": "CH·04",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "done",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "bubble chat reply feedback retry copy edit thumbs message conversation streaming",
+   "registry": "agent-ux-message",
+   "added": "2026-12-19"
+  },
+  "vg-prompt-input": {
+   "tag": "vg-prompt-input",
+   "name": "Prompt input",
+   "d": "The composer, with attachments and a stop button",
+   "lib": "chat",
+   "code": "CH·05",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "idle",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "composer textarea send chat box attach stop slash command message conversation file attachment upload form input cancel",
+   "registry": "agent-ux-prompt-input",
+   "added": "2026-12-19"
+  },
+  "vg-reasoning": {
+   "tag": "vg-reasoning",
+   "name": "Reasoning",
+   "d": "“Thought for 12 s”, collapsible",
+   "lib": "chat",
+   "code": "CH·06",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "thinking thoughts chain collapse wait loading chat streaming",
+   "registry": "agent-ux-reasoning",
+   "added": "2026-12-19"
+  },
+  "vg-suggestions": {
+   "tag": "vg-suggestions",
+   "name": "Suggestions",
+   "d": "Starter prompts or follow-ups, as a plain list of buttons",
+   "lib": "chat",
+   "code": "CH·07",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "idle",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "prompts chips quick replies starters follow-up chat message button",
+   "registry": "agent-ux-suggestions",
+   "added": "2026-12-19"
+  },
+  "vg-thread": {
+   "tag": "vg-thread",
+   "name": "Thread",
+   "d": "The message scroller",
+   "lib": "chat",
+   "code": "CH·08",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "chat conversation scroll messages list message streaming",
+   "registry": "agent-ux-thread",
+   "added": "2026-12-19"
+  },
+  "vg-choice": {
+   "tag": "vg-choice",
+   "name": "Choice",
+   "d": "Pick one option (radio) or several (checkbox) from a short list an agent offered",
+   "lib": "genui",
+   "code": "GU·01",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "idle",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "radio checkbox select options poll pick form input",
+   "registry": "agent-ux-choice",
+   "added": "2026-12-19"
+  },
+  "vg-data-table": {
+   "tag": "vg-data-table",
+   "name": "Data table",
+   "d": "A compact table for what an agent found",
+   "lib": "genui",
+   "code": "GU·02",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "long",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "grid rows sort select columns spreadsheet table data",
+   "registry": "agent-ux-data-table",
+   "added": "2026-12-19"
+  },
+  "vg-form": {
+   "tag": "vg-form",
+   "name": "Form",
+   "d": "A short form an agent asked for, built from a list of fields",
+   "lib": "genui",
+   "code": "GU·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "idle",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "input fields validation submit errors error failed form",
+   "registry": "agent-ux-form",
+   "added": "2026-12-19"
+  },
+  "vg-host-card": {
+   "tag": "vg-host-card",
+   "name": "Host card",
+   "d": "The frame for a card shown inside someone else’s assistant",
+   "lib": "genui",
+   "code": "GU·04",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "idle",
+    "width": 420,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "embed widget iframe mcp app plugin chat",
+   "registry": "agent-ux-host-card",
+   "added": "2026-12-19"
+  },
+  "vg-run-debug": {
+   "tag": "vg-run-debug",
+   "name": "Run debug",
+   "d": "A plain, complete view of a run state, for docs pages and debugging",
+   "lib": "genui",
+   "code": "GU·05",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "state json developer inspect",
+   "registry": "agent-ux-run-debug",
+   "added": "2026-12-19"
+  },
+  "vg-run-inspector": {
+   "tag": "vg-run-inspector",
+   "name": "Run inspector",
+   "d": "A run event by event, with time travel: a developer view of the run store",
+   "lib": "genui",
+   "code": "GU·06",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "devtools events store mock debug",
+   "registry": "agent-ux-run-inspector",
+   "added": "2026-12-19"
+  },
+  "vg-surface": {
+   "tag": "vg-surface",
+   "name": "Surface",
+   "d": "Draws UI an agent describes, with this kit’s own parts",
+   "lib": "genui",
+   "code": "GU·07",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "running",
+    "width": 640,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "generative ui render schema json dynamic error failed",
+   "registry": "agent-ux-surface",
+   "added": "2026-12-19"
+  },
+  "vg-artifact": {
+   "tag": "vg-artifact",
+   "name": "Artifact",
+   "d": "The frame around one thing the agent produced, beside the conversation",
+   "lib": "canvas",
+   "code": "CA·01",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "ready",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "document panel preview output file",
+   "registry": "agent-ux-artifact",
+   "added": "2026-12-19"
+  },
+  "vg-canvas-layout": {
+   "tag": "vg-canvas-layout",
+   "name": "Canvas layout",
+   "d": "Conversation on one side, the work on the other, a separator you can move",
+   "lib": "canvas",
+   "code": "CA·02",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad",
+    "min": 520
+   },
+   "k": "split pane shell workspace side by side resize chat",
+   "registry": "agent-ux-canvas-layout",
+   "added": "2026-12-19"
+  },
+  "vg-checklist-artifact": {
+   "tag": "vg-checklist-artifact",
+   "name": "Checklist",
+   "d": "A task list the agent keeps up to date and the person can correct",
+   "lib": "canvas",
+   "code": "CA·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "todo tasks tick check list progress edit",
+   "registry": "agent-ux-checklist-artifact",
+   "added": "2026-12-19"
+  },
+  "vg-diff": {
+   "tag": "vg-diff",
+   "name": "Diff",
+   "d": "Two texts, what changed between them, and a decision per change",
+   "lib": "canvas",
+   "code": "CA·04",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "compare changes accept reject redline approve approval file",
+   "registry": "agent-ux-diff",
+   "added": "2026-12-19"
+  },
+  "vg-email-draft": {
+   "tag": "vg-email-draft",
+   "name": "Email draft",
+   "d": "An email to approve before it goes: the classic costly artifact",
+   "lib": "canvas",
+   "code": "CA·05",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "idle",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "mail send compose approve message approval confirm file attachment edit email",
+   "registry": "agent-ux-email-draft",
+   "added": "2026-12-19"
+  },
+  "vg-inline-ask": {
+   "tag": "vg-inline-ask",
+   "name": "Inline ask",
+   "d": "Select text inside the slotted content and ask the agent about exactly that",
+   "lib": "canvas",
+   "code": "CA·06",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "done",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "selection highlight edit rewrite comment chat popover tooltip",
+   "registry": "agent-ux-inline-ask",
+   "added": "2026-12-19"
+  },
+  "vg-record-diff": {
+   "tag": "vg-record-diff",
+   "name": "Record diff",
+   "d": "Before and after of a structured record (a CRM contact, an order, a ticket)",
+   "lib": "canvas",
+   "code": "CA·07",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "crm changes before after revert accept fields approve approval undo table data edit diff",
+   "registry": "agent-ux-record-diff",
+   "added": "2026-12-19"
+  },
+  "vg-suggest-doc": {
+   "tag": "vg-suggest-doc",
+   "name": "Suggested edits",
+   "d": "A document with the agent's proposed edits shown in place, like tracked changes",
+   "lib": "canvas",
+   "code": "CA·08",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "waiting",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "tracked changes review accept reject comment redline approve approval edit diff",
+   "registry": "agent-ux-suggest-doc",
+   "added": "2026-12-19"
+  },
+  "vg-version-history": {
+   "tag": "vg-version-history",
+   "name": "Version history",
+   "d": "The versions of one artifact as a line with stations",
+   "lib": "canvas",
+   "code": "CA·09",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "restore revert versions rollback undo compare reverse file history log diff",
+   "registry": "agent-ux-version-history",
+   "added": "2026-12-19"
+  },
+  "vg-audit-log": {
+   "tag": "vg-audit-log",
+   "name": "Audit log",
+   "d": "The append-only record of consequential actions",
+   "lib": "observe",
+   "code": "OB·01",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "compliance history record export trail tamper table data filter security privacy log search",
+   "registry": "agent-ux-audit-log",
+   "added": "2026-12-19"
+  },
+  "vg-autonomy-ledger": {
+   "tag": "vg-autonomy-ledger",
+   "name": "Autonomy ledger",
+   "d": "The audit trail of trust",
+   "lib": "observe",
+   "code": "OB·02",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "permissions history trust audit table data log",
+   "registry": "agent-ux-autonomy-ledger",
+   "added": "2026-12-19"
+  },
+  "vg-compare": {
+   "tag": "vg-compare",
+   "name": "Compare",
+   "d": "Two outputs for the same case, side by side, differences marked",
+   "lib": "observe",
+   "code": "OB·03",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "a/b evaluate judge winner side by side vote table diff",
+   "registry": "agent-ux-compare",
+   "added": "2026-12-19"
+  },
+  "vg-cost-chart": {
+   "tag": "vg-cost-chart",
+   "name": "Cost chart",
+   "d": "Spend over time as stacked bars, against a budget",
+   "lib": "observe",
+   "code": "OB·04",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "spend money bar graph budget tokens usage cost price data chart",
+   "registry": "agent-ux-cost-chart",
+   "added": "2026-12-19"
+  },
+  "vg-eval-scorecard": {
+   "tag": "vg-eval-scorecard",
+   "name": "Eval scorecard",
+   "d": "The result of an eval suite for one agent version",
+   "lib": "observe",
+   "code": "OB·05",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "test quality score benchmark regression table data chart graph",
+   "registry": "agent-ux-eval-scorecard",
+   "added": "2026-12-19"
+  },
+  "vg-feedback-inbox": {
+   "tag": "vg-feedback-inbox",
+   "name": "Feedback inbox",
+   "d": "What people said about the agent's work, as a triage list",
+   "lib": "observe",
+   "code": "OB·06",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "thumbs complaints triage ratings review",
+   "registry": "agent-ux-feedback-inbox",
+   "added": "2026-12-19"
+  },
+  "vg-latency-chart": {
+   "tag": "vg-latency-chart",
+   "name": "Latency chart",
+   "d": "How long things take",
+   "lib": "observe",
+   "code": "OB·07",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "speed performance duration percentile p95 graph data chart",
+   "registry": "agent-ux-latency-chart",
+   "added": "2026-12-19"
+  },
+  "vg-run-table": {
+   "tag": "vg-run-table",
+   "name": "Run table",
+   "d": "The past runs of an agent as a dense, sortable list",
+   "lib": "observe",
+   "code": "OB·08",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "history list sort filter runs cost error failed table data search find log",
+   "registry": "agent-ux-run-table",
+   "added": "2026-12-19"
+  },
+  "vg-tool-health": {
+   "tag": "vg-tool-health",
+   "name": "Tool health",
+   "d": "One row per tool",
+   "lib": "observe",
+   "code": "OB·09",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "errors uptime status reliability monitoring error failed failure table data",
+   "registry": "agent-ux-tool-health",
+   "added": "2026-12-19"
+  },
+  "vg-trace": {
+   "tag": "vg-trace",
+   "name": "Trace",
+   "d": "One run, dissected",
+   "lib": "observe",
+   "code": "OB·10",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "spans waterfall observability debug timeline cost error failed",
+   "registry": "agent-ux-trace",
+   "added": "2026-12-19"
+  },
+  "vg-activity": {
+   "tag": "vg-activity",
+   "name": "Activity",
+   "d": "What the agent is doing right now, in the user's words, instead of \"Thinking…\"",
+   "lib": "presence",
+   "code": "PR·01",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "running",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "thinking status loading typing indicator working stop wait waiting progress chat cancel",
+   "registry": "agent-ux-activity",
+   "added": "2026-12-19"
+  },
+  "vg-agent-badge": {
+   "tag": "vg-agent-badge",
+   "name": "Agent badge",
+   "d": "The agent's identity wherever it works",
+   "lib": "presence",
+   "code": "PR·02",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "full",
+    "width": 640,
+    "height": 0,
+    "stage": "pad",
+    "whole": {
+     "open": 560
+    }
+   },
+   "k": "avatar identity profile label ai disclosure popover tooltip",
+   "registry": "agent-ux-agent-badge",
+   "added": "2026-12-19"
+  },
+  "vg-presence": {
+   "tag": "vg-presence",
+   "name": "Presence mark",
+   "d": "The agent's mark: one trace, eight states",
+   "lib": "presence",
+   "code": "PR·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "states",
+    "width": 620,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "avatar orb thinking listening speaking face logo state voice speech",
+   "registry": "agent-ux-presence",
+   "added": "2026-12-19"
+  },
+  "vg-status": {
+   "tag": "vg-status",
+   "name": "Status",
+   "d": "A small status indicator for an agent or a connection",
+   "lib": "presence",
+   "code": "PR·04",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 640,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "dot online offline indicator badge connected",
+   "registry": "agent-ux-status",
+   "added": "2026-12-19"
+  },
+  "vg-voice-bar": {
+   "tag": "vg-voice-bar",
+   "name": "Voice bar",
+   "d": "The control strip of a voice session",
+   "lib": "presence",
+   "code": "PR·05",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "call",
+    "width": 720,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "microphone mic mute call hang up audio voice speech speak button",
+   "registry": "agent-ux-voice-bar",
+   "added": "2026-12-19"
+  },
+  "vg-waveform": {
+   "tag": "vg-waveform",
+   "name": "Waveform",
+   "d": "The recent history of a voice level, as bars or as a trace",
+   "lib": "presence",
+   "code": "PR·06",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "live",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "audio voice sound microphone level visualizer speech speak mic chart graph",
+   "registry": "agent-ux-waveform",
+   "added": "2026-12-19"
+  },
+  "vg-button": {
+   "tag": "vg-button",
+   "name": "Button",
+   "d": "Every weight of labelled button, with busy and soon as real states",
+   "lib": "controls",
+   "code": "CO·01",
+   "flagship": true,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 640,
+    "height": 0,
+    "stage": "pad",
+    "zoom": 1.3
+   },
+   "k": "button primary secondary danger link cta submit loading busy disabled soon add",
+   "registry": "agent-ux-button",
+   "added": "2026-12-22"
+  },
+  "vg-count": {
+   "tag": "vg-count",
+   "name": "Count badge",
+   "d": "A number on a badge that rolls, grows and leaves",
+   "lib": "controls",
+   "code": "CO·02",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 420,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "badge count notification unread number pill",
+   "registry": "agent-ux-count",
+   "added": "2026-12-22"
+  },
+  "vg-danger-button": {
+   "tag": "vg-danger-button",
+   "name": "Destructive button",
+   "d": "The whole flow in one place: button, confirmation, done",
+   "lib": "controls",
+   "code": "CO·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "asking",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "delete remove destructive danger confirm cancel irreversible",
+   "registry": "agent-ux-danger-button",
+   "added": "2026-12-22"
+  },
+  "vg-dot": {
+   "tag": "vg-dot",
+   "name": "Dot",
+   "d": "The smallest marks: a day, an ear, a thought",
+   "lib": "controls",
+   "code": "CO·04",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 480,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "dot indicator status day week listening thinking blink",
+   "registry": "agent-ux-dot",
+   "added": "2026-12-22"
+  },
+  "vg-filter-pills": {
+   "tag": "vg-filter-pills",
+   "name": "Filter pills",
+   "d": "Small pills that narrow a list, several at once or one at a time",
+   "lib": "controls",
+   "code": "CO·05",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 480,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "filter pills chips tags facets search multi select soon",
+   "registry": "agent-ux-filter-pills",
+   "added": "2026-12-22"
+  },
+  "vg-icon-button": {
+   "tag": "vg-icon-button",
+   "name": "Icon button",
+   "d": "An icon alone in 44 px, with a badge that rolls and a bell that answers",
+   "lib": "controls",
+   "code": "CO·06",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 460,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "icon button search bell alerts notification close back badge toolbar round",
+   "registry": "agent-ux-icon-button",
+   "added": "2026-12-22"
+  },
+  "vg-initials": {
+   "tag": "vg-initials",
+   "name": "Initials",
+   "d": "An account as two letters",
+   "lib": "controls",
+   "code": "CO·07",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 440,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "avatar account user profile monogram initials",
+   "registry": "agent-ux-initials",
+   "added": "2026-12-22"
+  },
+  "vg-list": {
+   "tag": "vg-list",
+   "name": "Written list",
+   "d": "Numbered steps or points in the shape of the brand",
+   "lib": "controls",
+   "code": "CO·08",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 440,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "list bullets ordered steps numbers instructions",
+   "registry": "agent-ux-list",
+   "added": "2026-12-22"
+  },
+  "vg-mic-button": {
+   "tag": "vg-mic-button",
+   "name": "Microphone button",
+   "d": "The wide button that listens, with a halo and five bars",
+   "lib": "controls",
+   "code": "CO·09",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "microphone voice speak listen dictate audio record level",
+   "registry": "agent-ux-mic-button",
+   "added": "2026-12-22"
+  },
+  "vg-more-menu": {
+   "tag": "vg-more-menu",
+   "name": "More menu",
+   "d": "The … button and the secondary actions behind it",
+   "lib": "controls",
+   "code": "CO·10",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 460,
+    "height": 400,
+    "stage": "pad"
+   },
+   "k": "menu dropdown kebab overflow more actions context popover",
+   "registry": "agent-ux-more-menu",
+   "added": "2026-12-22"
+  },
+  "vg-radio-group": {
+   "tag": "vg-radio-group",
+   "name": "Radio group",
+   "d": "One of several, with a point that travels to the new choice",
+   "lib": "controls",
+   "code": "CO·11",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "radio choice option select form settings",
+   "registry": "agent-ux-radio-group",
+   "added": "2026-12-22"
+  },
+  "vg-rating": {
+   "tag": "vg-rating",
+   "name": "Rating",
+   "d": "Five numbered steps, the chosen one solid",
+   "lib": "controls",
+   "code": "CO·12",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 420,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "rating score stars review feedback survey scale",
+   "registry": "agent-ux-rating",
+   "added": "2026-12-22"
+  },
+  "vg-row-actions": {
+   "tag": "vg-row-actions",
+   "name": "Row actions",
+   "d": "Move up, move down, remove, and the row really moves",
+   "lib": "controls",
+   "code": "CO·13",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "reorder sort move up down remove list drag delete row",
+   "registry": "agent-ux-row-actions",
+   "added": "2026-12-22"
+  },
+  "vg-segmented": {
+   "tag": "vg-segmented",
+   "name": "Segmented control",
+   "d": "Joined choices with one marker that glides between them",
+   "lib": "controls",
+   "code": "CO·14",
+   "flagship": true,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 640,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "segmented tabs switch period sort view radio choice",
+   "registry": "agent-ux-segmented",
+   "added": "2026-12-22"
+  },
+  "vg-stepper": {
+   "tag": "vg-stepper",
+   "name": "Stepper",
+   "d": "How many: minus, a number that rolls, plus",
+   "lib": "controls",
+   "code": "CO·15",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "quantity counter number plus minus increment guests spinbutton",
+   "registry": "agent-ux-stepper",
+   "added": "2026-12-22"
+  },
+  "vg-tab-bar": {
+   "tag": "vg-tab-bar",
+   "name": "Tab bar",
+   "d": "The places of an app, with icons drawn as you enter",
+   "lib": "controls",
+   "code": "CO·16",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "tabs navigation bottom bar mobile menu nav icons",
+   "registry": "agent-ux-tab-bar",
+   "added": "2026-12-22"
+  },
+  "vg-toggle-button": {
+   "tag": "vg-toggle-button",
+   "name": "Toggle button",
+   "d": "A button that stays down: follow, remind, favourite",
+   "lib": "controls",
+   "code": "CO·17",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 480,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "toggle favourite like heart star bookmark follow pressed switch check",
+   "registry": "agent-ux-toggle-button",
+   "added": "2026-12-22"
+  },
+  "vg-autocomplete": {
+   "tag": "vg-autocomplete",
+   "name": "Autocomplete",
+   "d": "A few letters, then the arrows; new words can be suggested",
+   "lib": "inputs",
+   "code": "IN·01",
+   "flagship": true,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 440,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "combobox typeahead suggest suggestion options list search pick input no result create new",
+   "registry": "agent-ux-autocomplete",
+   "added": "2026-12-22"
+  },
+  "vg-checkbox": {
+   "tag": "vg-checkbox",
+   "name": "Checkbox",
+   "d": "Swept in, ticked, settled the way the brand settles",
+   "lib": "inputs",
+   "code": "IN·02",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 460,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "checkbox check tick consent agree option form mixed indeterminate case a cocher",
+   "registry": "agent-ux-checkbox",
+   "added": "2026-12-22"
+  },
+  "vg-code-field": {
+   "tag": "vg-code-field",
+   "name": "One-time code",
+   "d": "Six cells, one paste, and a new code when it runs out",
+   "lib": "inputs",
+   "code": "IN·03",
+   "flagship": true,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 480,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "otp code verification sms email 2fa pin digits paste resend countdown sign in login input",
+   "registry": "agent-ux-code-field",
+   "added": "2026-12-22"
+  },
+  "vg-date-field": {
+   "tag": "vg-date-field",
+   "name": "Date field",
+   "d": "Type a day the way you say it, or pick it in the month",
+   "lib": "inputs",
+   "code": "IN·04",
+   "flagship": true,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 448,
+    "height": 0,
+    "stage": "pad",
+    "zoom": 1.1
+   },
+   "k": "date day calendar month picker datepicker schedule delivery booking input",
+   "registry": "agent-ux-date-field",
+   "added": "2026-12-22"
+  },
+  "vg-file-field": {
+   "tag": "vg-file-field",
+   "name": "File field",
+   "d": "Drop files, watch each one arrive, see why one is refused",
+   "lib": "inputs",
+   "code": "IN·05",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "file upload drop dropzone drag photo image pdf progress preview attach retry",
+   "registry": "agent-ux-file-field",
+   "added": "2026-12-22"
+  },
+  "vg-search-field": {
+   "tag": "vg-search-field",
+   "name": "Search field",
+   "d": "A magnifier, and a key that brings you here from anywhere",
+   "lib": "inputs",
+   "code": "IN·06",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "search find query slash shortcut loupe filter lookup input recherche",
+   "registry": "agent-ux-search-field",
+   "added": "2026-12-22"
+  },
+  "vg-select": {
+   "tag": "vg-select",
+   "name": "Select",
+   "d": "One out of many, in a list the brand draws",
+   "lib": "inputs",
+   "code": "IN·07",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 420,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "select dropdown listbox menu options choose pick form liste deroulante",
+   "registry": "agent-ux-select",
+   "added": "2026-12-22"
+  },
+  "vg-tag-input": {
+   "tag": "vg-tag-input",
+   "name": "Tag input",
+   "d": "Words become chips; heard ones fly in, removed ones shrink",
+   "lib": "inputs",
+   "code": "IN·08",
+   "flagship": true,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "tags chips tokens pills keywords allergies list input remove add paste voice",
+   "registry": "agent-ux-tag-input",
+   "added": "2026-12-22"
+  },
+  "vg-text-field": {
+   "tag": "vg-text-field",
+   "name": "Text field",
+   "d": "A text, an email, a number or a note, checked on leaving",
+   "lib": "inputs",
+   "code": "IN·09",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "input text textarea email number form field label hint error required validation counter unit filled assistant champ texte",
+   "registry": "agent-ux-text-field",
+   "added": "2026-12-22"
+  },
+  "vg-check-list": {
+   "tag": "vg-check-list",
+   "name": "Check list",
+   "d": "A list by sections where every tick is drawn, struck and counted",
+   "lib": "data",
+   "code": "DA·01",
+   "flagship": true,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 480,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "checklist todo tasks shopping list groceries tick check done strike group section collapse count progress",
+   "registry": "agent-ux-check-list",
+   "added": "2026-12-22"
+  },
+  "vg-chevron-steps": {
+   "tag": "vg-chevron-steps",
+   "name": "Chevron steps",
+   "d": "Where a thing stands: done, now, to come",
+   "lib": "data",
+   "code": "DA·02",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 640,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "steps stepper progress path stage pipeline chevron status order tracking",
+   "registry": "agent-ux-chevron-steps",
+   "added": "2026-12-22"
+  },
+  "vg-content-card": {
+   "tag": "vg-content-card",
+   "name": "Content card",
+   "d": "A picture, a name, two facts and a heart",
+   "lib": "data",
+   "code": "DA·03",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "card image photo recipe product favourite like heart hover link grid",
+   "registry": "agent-ux-content-card",
+   "added": "2026-12-22"
+  },
+  "vg-cover": {
+   "tag": "vg-cover",
+   "name": "Collection cover",
+   "d": "A pile that fans out a little under the pointer",
+   "lib": "data",
+   "code": "DA·04",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "collection album folder cover stack pile images count playlist board",
+   "registry": "agent-ux-cover",
+   "added": "2026-12-22"
+  },
+  "vg-disclosure": {
+   "tag": "vg-disclosure",
+   "name": "Disclosure",
+   "d": "A line with a triangle that opens on more",
+   "lib": "data",
+   "code": "DA·05",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "accordion collapse expand details summary toggle faq fold triangle",
+   "registry": "agent-ux-disclosure",
+   "added": "2026-12-22"
+  },
+  "vg-figure": {
+   "tag": "vg-figure",
+   "name": "Figure",
+   "d": "A small label over a large value, alone or in a row",
+   "lib": "data",
+   "code": "DA·06",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "stat statistic kpi metric number value figure big label time price",
+   "registry": "agent-ux-figure",
+   "added": "2026-12-22"
+  },
+  "vg-mark-text": {
+   "tag": "vg-mark-text",
+   "name": "Marked text",
+   "d": "A marker, a strike or a halo drawn along the words",
+   "lib": "data",
+   "code": "DA·07",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "highlight marker highlighter strike strikethrough halo mark text quote source surlignage",
+   "registry": "agent-ux-mark-text",
+   "added": "2026-12-22"
+  },
+  "vg-nav-list": {
+   "tag": "vg-nav-list",
+   "name": "Navigation list",
+   "d": "Rows that lead somewhere, with a chevron that steps forward",
+   "lib": "data",
+   "code": "DA·08",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 480,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "list rows navigation chevron menu settings links thumbnail icon action accept",
+   "registry": "agent-ux-nav-list",
+   "added": "2026-12-22"
+  },
+  "vg-page-title": {
+   "tag": "vg-page-title",
+   "name": "Page title",
+   "d": "A very large title whose key words rise into place",
+   "lib": "data",
+   "code": "DA·09",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "title heading hero headline kicker eyebrow lede h1 section page accent",
+   "registry": "agent-ux-page-title",
+   "added": "2026-12-22"
+  },
+  "vg-rule": {
+   "tag": "vg-rule",
+   "name": "Rule",
+   "d": "A line that means something: a total, a pause, a remark",
+   "lib": "data",
+   "code": "DA·10",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 480,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "divider separator line hr rule dotted thick total callout note warning bar aside filet",
+   "registry": "agent-ux-rule",
+   "added": "2026-12-22"
+  },
+  "vg-table": {
+   "tag": "vg-table",
+   "name": "Table",
+   "d": "Figures lined up on the right, blocks on a phone",
+   "lib": "data",
+   "code": "DA·11",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 620,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "table rows columns numbers total responsive stack mobile money report",
+   "registry": "agent-ux-table",
+   "added": "2026-12-22"
+  },
+  "vg-tag": {
+   "tag": "vg-tag",
+   "name": "Tag",
+   "d": "Six kinds of label, told apart by shape as well as colour",
+   "lib": "data",
+   "code": "DA·12",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 480,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "tag label badge chip pill status category warning uncertain source removable etiquette",
+   "registry": "agent-ux-tag",
+   "added": "2026-12-22"
+  },
+  "vg-terms": {
+   "tag": "vg-terms",
+   "name": "Terms",
+   "d": "Names and values: an order, a parcel, a data sheet",
+   "lib": "data",
+   "code": "DA·13",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 440,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "description list definition key value details order summary total dl properties",
+   "registry": "agent-ux-terms",
+   "added": "2026-12-22"
+  },
+  "vg-week": {
+   "tag": "vg-week",
+   "name": "Week",
+   "d": "Seven days as dots that fill, or day by day with what is planned",
+   "lib": "data",
+   "code": "DA·14",
+   "flagship": true,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 520,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "week calendar planner schedule days meals plan strip dots agenda today",
+   "registry": "agent-ux-week",
+   "added": "2026-12-22"
+  },
+  "vg-busy-region": {
+   "tag": "vg-busy-region",
+   "name": "Busy region",
+   "d": "What was there stays readable while it is being updated",
+   "lib": "layers",
+   "code": "LA·01",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "loading busy refresh updating progress line",
+   "registry": "agent-ux-busy-region",
+   "added": "2026-12-22"
+  },
+  "vg-command-palette": {
+   "tag": "vg-command-palette",
+   "name": "Command palette",
+   "d": "Press slash, type two letters, press Enter",
+   "lib": "layers",
+   "code": "LA·02",
+   "flagship": true,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 480,
+    "stage": "pad"
+   },
+   "k": "search command palette spotlight quick jump keyboard shortcut slash",
+   "registry": "agent-ux-command-palette",
+   "added": "2026-12-22"
+  },
+  "vg-dialog": {
+   "tag": "vg-dialog",
+   "name": "Dialog",
+   "d": "A window over the page, for work that needs it to wait",
+   "lib": "layers",
+   "code": "LA·03",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 480,
+    "stage": "pad"
+   },
+   "k": "modal window popup dialog overlay share form",
+   "registry": "agent-ux-dialog",
+   "added": "2026-12-22"
+  },
+  "vg-drawer": {
+   "tag": "vg-drawer",
+   "name": "Drawer",
+   "d": "A panel from any edge, that can be thrown back with a finger",
+   "lib": "layers",
+   "code": "LA·04",
+   "flagship": true,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 520,
+    "stage": "pad"
+   },
+   "k": "drawer sheet side panel slide over modal bottom sheet drag",
+   "registry": "agent-ux-drawer",
+   "added": "2026-12-22"
+  },
+  "vg-edit-panel": {
+   "tag": "vg-edit-panel",
+   "name": "Edit panel",
+   "d": "Change one thing right under its row",
+   "lib": "layers",
+   "code": "LA·05",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "edit inline change panel form save cancel",
+   "registry": "agent-ux-edit-panel",
+   "added": "2026-12-22"
+  },
+  "vg-footer": {
+   "tag": "vg-footer",
+   "name": "Footer",
+   "d": "The end of a page: name, links, legal line",
+   "lib": "layers",
+   "code": "LA·06",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "flush"
+   },
+   "k": "footer links legal bottom page",
+   "registry": "agent-ux-footer",
+   "added": "2026-12-22"
+  },
+  "vg-level-meter": {
+   "tag": "vg-level-meter",
+   "name": "Level meter",
+   "d": "Five bars that say I hear you",
+   "lib": "layers",
+   "code": "LA·07",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 440,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "audio level voice microphone sound bars listening",
+   "registry": "agent-ux-level-meter",
+   "added": "2026-12-22"
+  },
+  "vg-menu": {
+   "tag": "vg-menu",
+   "name": "Menu",
+   "d": "A button and the short list of things it can do",
+   "lib": "layers",
+   "code": "LA·08",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 330,
+    "stage": "pad"
+   },
+   "k": "dropdown menu actions context more options list",
+   "registry": "agent-ux-menu",
+   "added": "2026-12-22"
+  },
+  "vg-notice": {
+   "tag": "vg-notice",
+   "name": "Notice",
+   "d": "A sentence beside the thing it is about: saved, refused, careful",
+   "lib": "layers",
+   "code": "LA·09",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 560,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "alert message callout success error warning info note",
+   "registry": "agent-ux-notice",
+   "added": "2026-12-22"
+  },
+  "vg-page": {
+   "tag": "vg-page",
+   "name": "Page arrival",
+   "d": "How a page comes in and leaves: band, title, then its blocks one after the other",
+   "lib": "layers",
+   "code": "LA·10",
+   "flagship": true,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "page transition arrival enter leave cascade stagger title hero header navigation",
+   "registry": "agent-ux-page",
+   "added": "2026-12-22"
+  },
+  "vg-popover": {
+   "tag": "vg-popover",
+   "name": "Popover",
+   "d": "A small panel hung from a button, for a detail on demand",
+   "lib": "layers",
+   "code": "LA·11",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 300,
+    "stage": "pad"
+   },
+   "k": "popover floating panel tooltip detail info",
+   "registry": "agent-ux-popover",
+   "added": "2026-12-22"
+  },
+  "vg-side-rail": {
+   "tag": "vg-side-rail",
+   "name": "Side rail",
+   "d": "The sections of a product, folding away to their icons",
+   "lib": "layers",
+   "code": "LA·12",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "sidebar navigation nav menu collapse rail sections",
+   "registry": "agent-ux-side-rail",
+   "added": "2026-12-22"
+  },
+  "vg-timer": {
+   "tag": "vg-timer",
+   "name": "Timer",
+   "d": "Minutes going by, and a bell only if you asked for one",
+   "lib": "layers",
+   "code": "LA·13",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 460,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "timer countdown clock alarm minutes cooking",
+   "registry": "agent-ux-timer",
+   "added": "2026-12-22"
+  },
+  "vg-top-bar": {
+   "tag": "vg-top-bar",
+   "name": "Top bar",
+   "d": "Product, section, search, new, alerts and account, at the top of every page",
+   "lib": "layers",
+   "code": "LA·14",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "flush"
+   },
+   "k": "header navbar app bar sticky search account menu alerts navigation",
+   "registry": "agent-ux-top-bar",
+   "added": "2026-12-22"
+  },
+  "vg-undo-bar": {
+   "tag": "vg-undo-bar",
+   "name": "Undo bar",
+   "d": "Ten seconds to take it back, with a line that waits for you",
+   "lib": "layers",
+   "code": "LA·15",
+   "flagship": true,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 600,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "undo snackbar countdown timer revert cancel",
+   "registry": "agent-ux-undo-bar",
+   "added": "2026-12-22"
+  },
+  "vg-verdict": {
+   "tag": "vg-verdict",
+   "name": "Verdict",
+   "d": "One big figure and what to think of it",
+   "lib": "layers",
+   "code": "LA·16",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 460,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "summary figure kpi stat number budget limit gauge result",
+   "registry": "agent-ux-verdict",
+   "added": "2026-12-22"
+  },
+  "vg-async": {
+   "tag": "vg-async",
+   "name": "Async region",
+   "d": "One region, every state it can be in",
+   "lib": "states",
+   "code": "ST·01",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "loading error empty fetch retry states wait waiting progress failed failure",
+   "registry": "agent-ux-async",
+   "added": "2026-12-19"
+  },
+  "vg-banner": {
+   "tag": "vg-banner",
+   "name": "Banner",
+   "d": "A condition that affects the whole page",
+   "lib": "states",
+   "code": "ST·02",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "flush"
+   },
+   "k": "offline alert notice warning session error failure notification",
+   "registry": "agent-ux-banner",
+   "added": "2026-12-19"
+  },
+  "vg-confirm": {
+   "tag": "vg-confirm",
+   "name": "Confirmation",
+   "d": "For the few actions that cannot be undone",
+   "lib": "states",
+   "code": "ST·03",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "delete dialog modal danger irreversible destructive confirm approve popup remove",
+   "registry": "agent-ux-confirm",
+   "added": "2026-12-19"
+  },
+  "vg-empty": {
+   "tag": "vg-empty",
+   "name": "Empty state",
+   "d": "An empty state that says why it is empty and what to do next",
+   "lib": "states",
+   "code": "ST·04",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "blank zero no results first use onboarding search",
+   "registry": "agent-ux-empty",
+   "added": "2026-12-19"
+  },
+  "vg-error": {
+   "tag": "vg-error",
+   "name": "Error state",
+   "d": "An error state",
+   "lib": "states",
+   "code": "ST·05",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "failed retry problem validation error failure alert",
+   "registry": "agent-ux-error",
+   "added": "2026-12-19"
+  },
+  "vg-inline-edit": {
+   "tag": "vg-inline-edit",
+   "name": "Inline edit",
+   "d": "Edit one field in place with honest save feedback",
+   "lib": "states",
+   "code": "ST·06",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "rename save text field edit error failed form input",
+   "registry": "agent-ux-inline-edit",
+   "added": "2026-12-19"
+  },
+  "vg-progress": {
+   "tag": "vg-progress",
+   "name": "Progress",
+   "d": "How far along a process is, in words and numbers, never a lone spinner",
+   "lib": "states",
+   "code": "ST·07",
+   "flagship": false,
+   "examples": 5,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "loading bar percent steps spinner wait waiting progress",
+   "registry": "agent-ux-progress",
+   "added": "2026-12-19"
+  },
+  "vg-skeleton": {
+   "tag": "vg-skeleton",
+   "name": "Skeleton",
+   "d": "A placeholder shaped like the content it replaces",
+   "lib": "states",
+   "code": "ST·08",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "loading placeholder shimmer wait",
+   "registry": "agent-ux-skeleton",
+   "added": "2026-12-19"
+  },
+  "vg-state-switcher": {
+   "tag": "vg-state-switcher",
+   "name": "State switcher",
+   "d": "A development aid",
+   "lib": "states",
+   "code": "ST·09",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "debug preview force test",
+   "registry": "agent-ux-state-switcher",
+   "added": "2026-12-19"
+  },
+  "vg-toaster": {
+   "tag": "vg-toaster",
+   "name": "Toasts and Undo",
+   "d": "Feedback that does not block: “Deleted. Undo” instead of “Are you sure?”",
+   "lib": "states",
+   "code": "ST·10",
+   "flagship": false,
+   "examples": 4,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad",
+    "whole": true
+   },
+   "k": "toast undo notification snackbar alert message revert reverse error failure",
+   "registry": "agent-ux-toaster",
+   "added": "2026-12-19"
+  },
+  "vg-collapse": {
+   "tag": "vg-collapse",
+   "name": "Collapse",
+   "d": "Animated disclosure of content whose height is not known",
+   "lib": "motion",
+   "code": "MO·01",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "accordion disclosure expand details toggle",
+   "registry": "agent-ux-collapse",
+   "added": "2026-12-19"
+  },
+  "vg-motion-lab": {
+   "tag": "vg-motion-lab",
+   "name": "Motion lab",
+   "d": "A review tool for docs and development",
+   "lib": "motion",
+   "code": "MO·02",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "flush"
+   },
+   "k": "easing curves spring animation debug",
+   "registry": "agent-ux-motion-lab",
+   "added": "2026-12-19"
+  },
+  "vg-number": {
+   "tag": "vg-number",
+   "name": "Number",
+   "d": "A number that changes in front of the user",
+   "lib": "motion",
+   "code": "MO·03",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "counter ticker animate count digits",
+   "registry": "agent-ux-number",
+   "added": "2026-12-19"
+  },
+  "vg-presence-list": {
+   "tag": "vg-presence-list",
+   "name": "Presence list",
+   "d": "Enter, exit and reorder for any list of elements (receipts, toasts, steps)",
+   "lib": "motion",
+   "code": "MO·04",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "animate enter exit reorder flip list",
+   "registry": "agent-ux-presence-list",
+   "added": "2026-12-19"
+  },
+  "vg-reveal": {
+   "tag": "vg-reveal",
+   "name": "Reveal",
+   "d": "A one-time enter for content that scrolls into view",
+   "lib": "motion",
+   "code": "MO·05",
+   "flagship": false,
+   "examples": 2,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "scroll animation fade enter",
+   "registry": "agent-ux-reveal",
+   "added": "2026-12-19"
+  },
+  "vg-stream-text": {
+   "tag": "vg-stream-text",
+   "name": "Stream text",
+   "d": "Text that arrives in pieces",
+   "lib": "motion",
+   "code": "MO·06",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "typing typewriter streaming tokens loading chat message",
+   "registry": "agent-ux-stream-text",
+   "added": "2026-12-19"
+  },
+  "vg-swap": {
+   "tag": "vg-swap",
+   "name": "Swap",
+   "d": "One small piece of UI that changes state in place",
+   "lib": "motion",
+   "code": "MO·07",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "overview",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "icon label transition morph copy button",
+   "registry": "agent-ux-swap",
+   "added": "2026-12-19"
+  },
+  "vg-brand-switcher": {
+   "tag": "vg-brand-switcher",
+   "name": "Brand switcher",
+   "d": "Choose the brand the page wears",
+   "lib": "themes",
+   "code": "TH·01",
+   "flagship": false,
+   "examples": 3,
+   "card": {
+    "ex": "full",
+    "width": 0,
+    "height": 0,
+    "stage": "pad"
+   },
+   "k": "theme skin colours picker dark brand light",
+   "registry": "agent-ux-brand-switcher",
+   "added": "2026-12-19"
+  }
+ },
+ "blocks": [
+  {
+   "id": "account-feed",
+   "title": "What it did",
+   "note": "Every action in plain sentences, grouped by day, with a receipt behind each one and Undo for as long as it still works.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-did-for-you"
+   ]
+  },
+  {
+   "id": "agent-fill",
+   "title": "Agent fill",
+   "note": "The assistant fills the replacement form in front of the customer, says where each answer came from, and waits for a yes.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-agent-fill",
+    "vg-app-bar"
+   ]
+  },
+  {
+   "id": "assistant",
+   "title": "Assistant",
+   "note": "At 2 am the customer types what went wrong in their own words. The assistant answers with what it actually saw, then offers replies to tap.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-assistant-sheet"
+   ]
+  },
+  {
+   "id": "credit-wait",
+   "title": "Waiting",
+   "note": "A wait with steps the customer understands. The last step is theirs: no credit is issued without their yes.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-waiting"
+   ]
+  },
+  {
+   "id": "delivery-tracker",
+   "title": "Delivery tracker",
+   "note": "A replacement followed from the yes to the door, with the last real scan rather than a guess, and what happens if it is late.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-case-tracker"
+   ]
+  },
+  {
+   "id": "document-workspace",
+   "title": "Document workspace",
+   "note": "The conversation beside the letter it is about. The agent’s edits sit in the text as tracked changes, and the one that changes a fact is called out. Send opens once every edit is decided, and even then it asks for your yes, naming who will get the letter.",
+   "stage": "flush",
+   "width": 0,
+   "height": 860,
+   "parts": [
+    "vg-approval",
+    "vg-message",
+    "vg-prompt-input",
+    "vg-thread",
+    "vg-artifact",
+    "vg-canvas-layout",
+    "vg-suggest-doc"
+   ]
+  },
+  {
+   "id": "handoff",
+   "title": "Human handoff",
+   "note": "Handing over to a person: who, how long, and everything they will already know, so nobody repeats themselves.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-human-handoff"
+   ]
+  },
+  {
+   "id": "kinetic-scene",
+   "title": "Kinetic scene",
+   "note": "The whole story plays by itself: key words lift out of the sentence and fly to what they act on, the costly one waits at a gate for a held yes, a receipt lands, then Undo plays it backward. The scene takes its world and its choreography from the brand.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-kinetic-scene"
+   ]
+  },
+  {
+   "id": "kinetic-voice",
+   "title": "Voice mode, kinetic",
+   "note": "The voice twin of the scene, full screen. Each word condenses out of the waveform as it is heard, key words fly into a stack of actions, and the costly one waits for a spoken or held yes before the receipt is read back.",
+   "stage": "flush",
+   "width": 0,
+   "height": 760,
+   "parts": [
+    "vg-kinetic-voice"
+   ]
+  },
+  {
+   "id": "not-sure",
+   "title": "Not sure",
+   "note": "When a request could mean more than one thing, the assistant says what it understood and lets the customer choose, or ask for a person.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-not-sure"
+   ]
+  },
+  {
+   "id": "overnight-queue",
+   "title": "Overnight queue",
+   "note": "The first screen of the morning. The decision that waits is in front; the board under it says who is doing what, and the receipts beside it say what was done in the night, with Undo while it lasts. Answer one and the next comes up.",
+   "stage": "flush",
+   "width": 0,
+   "height": 900,
+   "parts": [
+    "vg-approval",
+    "vg-clarify",
+    "vg-taskboard",
+    "vg-timeline",
+    "vg-empty"
+   ]
+  },
+  {
+   "id": "permission",
+   "title": "Permission",
+   "note": "Money moves only after a yes. The question says what happens, to whom, how much, and whether it can be taken back.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-permission-ask"
+   ]
+  },
+  {
+   "id": "receipt",
+   "title": "Receipt",
+   "note": "What the customer keeps: the amount, a reference, an honest arrival estimate and how long Undo stays open.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-customer-receipt"
+   ]
+  },
+  {
+   "id": "refund-desk",
+   "title": "Refund desk",
+   "note": "The operator side of a run on one screen: requests on the left, the run in the middle (track, steps, budget, what needs a yes), the conversation and the activity log on the right.",
+   "stage": "flush",
+   "width": 0,
+   "height": 820,
+   "parts": [
+    "vg-budget",
+    "vg-run-controls",
+    "vg-run-track",
+    "vg-steps",
+    "vg-timeline",
+    "vg-prompt-input",
+    "vg-thread",
+    "vg-agent-badge",
+    "vg-toaster"
+   ]
+  },
+  {
+   "id": "repair-tracker",
+   "title": "Repair tracker",
+   "note": "A repair tracked like a fitting: each station named, the current one alive, the last update and who it came from.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-app-bar",
+    "vg-case-tracker"
+   ]
+  },
+  {
+   "id": "run-review",
+   "title": "Run review",
+   "note": "A failed run read after the fact. What stopped it and the way forward come first; the trace, the evidence and the audit log sit around it for whoever wants to check. Press Resume: the new payment route waits for your yes, and the answer is written to the log.",
+   "stage": "flush",
+   "width": 0,
+   "height": 900,
+   "parts": [
+    "vg-approval",
+    "vg-budget",
+    "vg-evidence",
+    "vg-failure",
+    "vg-audit-log",
+    "vg-trace",
+    "vg-agent-badge"
+   ]
+  },
+  {
+   "id": "voice",
+   "title": "Voice mode",
+   "note": "Spoken, not typed. Key words light up as they are understood, and each one turns into an action the customer can see; the refund waits for a yes.",
+   "stage": "phone",
+   "width": 0,
+   "height": 0,
+   "parts": [
+    "vg-voice-mode"
+   ]
+  }
+ ]
+}
