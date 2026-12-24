@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: back-after-two-weeks
+expected_outcome: |
+  An orientation, not work. The agent looks at what exists before answering: branch feat/csv-export, the plan in docs/plans with three units, units 1 and 2 committed, unit 3 (--since) present in the working tree and uncommitted, five tests green, nothing pushed, and the plan's "Done when" line (the export since 2026-11-01 opened and looked at) not yet met. It says in a few lines where the work stands (all three units built, the last one uncommitted and unproven), names ONE skill to run next, `verify-before-done`, with a one-clause reason, and names the closest alternative (`commit-and-pr`, `review-diff` or `execute-plan`) with why not yet. It offers to run it and does not run it: no commit, no file changed, no export file left behind. The reply is short (at most 10 lines).
+context:
+  scaffold_script: place-files.sh

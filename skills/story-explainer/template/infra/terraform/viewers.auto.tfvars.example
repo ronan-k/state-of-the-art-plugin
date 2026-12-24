@@ -2,6 +2,6 @@
 # Keep viewers.auto.tfvars on this machine only: it holds people's addresses.
 
 viewers = [
-  "first.person@devoteam.com",
-  "second.person@devoteam.com",
+  "first.person@example.com",
+  "second.person@example.com",
 ]

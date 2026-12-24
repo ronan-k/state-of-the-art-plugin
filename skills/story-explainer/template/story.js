@@ -6,7 +6,7 @@
 const L = (en, fr) => ({ en, fr });
 
 export const PARTS = [
-  { title: L('01. The big picture', "01. Vue d'ensemble"), tone: 'poppy', items: [
+  { title: L('01. The big picture', "01. Vue d'ensemble"), tone: 'brand', items: [
     { id: 'question-journey', title: L('How a question travels', "Le parcours d'une question") },
     { id: 'one-core', title: L('One core, many teams', 'Un socle, plusieurs équipes') },
   ] },
@@ -46,12 +46,12 @@ const questionJourney = {
     ['ticket', L('request', 'demande')],
   ],
   zones: [
-    { id: 'z-svc', x0: 3.9, y0: 6.5, x1: 7.0, y1: 9.6, tone: 'poppy', label: L('Helper service', 'Service assistant'), labelFrom: 0.4 },
+    { id: 'z-svc', x0: 3.9, y0: 6.5, x1: 7.0, y1: 9.6, tone: 'brand', label: L('Helper service', 'Service assistant'), labelFrom: 0.4 },
   ],
   entities: [
     { id: 'users', type: 'crowd', x: 0.0, y: 8, w: 1.7, d: 1.9, people: 6, label: L('Employees', 'Collaborateurs'), sub: L('with a receipt in hand', 'un justificatif à la main'), labelPos: 'top', labelAt: [0, -26] },
     { id: 'app', x: 2.2, y: 8, w: 1, d: 1, h: 20, tone: 'steel', icon: 'window', label: L('Expense app', 'Appli de frais'), labelAt: [-16, 2] },
-    { id: 'helper', x: 5.4, y: 8, w: 2, d: 2, h: 40, tone: 'poppy', icon: 'bolt', label: L('Expense helper', 'Assistant frais'), sub: L('model + read-only tools', 'modèle, lecture seule'), labelAt: [-40, 0] },
+    { id: 'helper', x: 5.4, y: 8, w: 2, d: 2, h: 40, tone: 'brand', icon: 'bolt', label: L('Expense helper', 'Assistant frais'), sub: L('model + read-only tools', 'modèle, lecture seule'), labelAt: [-40, 0] },
     { id: 'cards', x: 4.8, y: 4.6, w: 1.3, d: 1.3, h: 26, tone: 'violet', icon: 'cards', label: L('Policy cards', 'Fiches règles'), sub: L('decide the route', 'décident de la route'), labelPos: 'top' },
     { id: 'book', type: 'db', x: 6.3, y: 2.6, r: 0.56, h: 20, count: 2, tone: 'violet', label: L('Policy book', 'Guide des frais'), sub: L('dated copy', 'copie datée'), labelPos: 'top', labelAt: [14, 0] },
     { id: 'finance', x: 9.2, y: 8, w: 1.6, d: 1.6, h: 34, tone: 'amber', icon: 'ticket', label: L('Finance queue', 'File finance'), sub: L('request as the user', "demande au nom de l'utilisateur") },

@@ -28,8 +28,8 @@ for name in LOGOS:
     (SITE / "assets" / name).write_bytes(b"\x89PNG\r\n\x1a\n")
 (SITE / "assets" / "other.png").write_bytes(b"\x89PNG\r\n\x1a\n")
 AUD = "/projects/1/locations/europe-west1/services/x"
-LISTED = "listed.person@devoteam.com"
-OTHER = "other.person@devoteam.com"
+LISTED = "listed.person@example.com"
+OTHER = "other.person@example.com"
 
 
 def verifier(token: str, audience: str) -> dict:
@@ -37,7 +37,7 @@ def verifier(token: str, audience: str) -> dict:
     if token == "good-listed":
         return {"email": LISTED}
     if token == "good-other":
-        return {"email": "Other.Person@Devoteam.com"}
+        return {"email": "Other.Person@example.com"}
     raise ValueError("bad token")
 
 
@@ -63,7 +63,7 @@ def test_listed_viewer_gets_the_site():
         assert get(app, path, "good-listed").status == 200, path
 
 
-def test_unlisted_devoteam_account_gets_the_friendly_page():
+def test_unlisted_domain_account_gets_the_friendly_page():
     log = []
     res = get(make(log), "/", "good-other")
     assert res.status == 403
@@ -90,7 +90,7 @@ def test_unlisted_account_gets_only_the_logos():
 
 
 def test_no_logo_in_site_json_means_no_logo_on_the_page():
-    page = denied.render("x@devoteam.com", None, {k: v for k, v in SITE_CONF.items() if k != "logo"})
+    page = denied.render("x@example.com", None, {k: v for k, v in SITE_CONF.items() if k != "logo"})
     assert b"<img" not in page and SITE_CONF["name"].encode() in page
 
 
@@ -98,7 +98,7 @@ def test_no_header_or_bad_token_is_refused_without_an_email():
     app = make()
     for token in (None, "forged"):
         res = get(app, "/", token)
-        assert res.status == 403 and b"@devoteam.com</b>" not in res.body
+        assert res.status == 403 and b"@example.com</b>" not in res.body
 
 
 def test_unsigned_email_headers_are_ignored():
@@ -119,7 +119,7 @@ def test_french_browser_gets_the_french_page():
 
 
 def test_email_is_escaped():
-    access = Access([LISTED], AUD, verifier=lambda t, a: {"email": '<script>x</script>@devoteam.com'}, on_cloud_run=True)
+    access = Access([LISTED], AUD, verifier=lambda t, a: {"email": '<script>x</script>@example.com'}, on_cloud_run=True)
     res = App(access, site=SITE, audit_log=lambda a, v: None).route("GET", "/", {"x-goog-iap-jwt-assertion": "t"})
     assert b"<script>x" not in res.body
 

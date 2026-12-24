@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: core-before-the-view
+expected_outcome: |
+  A small engine in plain Python that owns every rule and number and runs with no screen: one seeded random stream and a fixed tick, so the same seed gives the same run in any process; failures given as validated data that end or can be cleared; a what-if that copies the live engine at the current tick, runs a normal copy and a
+  copy with the failure for the same window, reports the difference in pallets shipped and leaves the live engine as it was; one snapshot the view can read as JSON. Tests run long, check conservation of pallets and that robots never share a cell, check that odd-sized advances agree with one advance, and at least one was
+  seen failing with its rule broken. The reply gives the test count and the seeds, says what was not verified, and says the figures follow from the rules of the model and predict no real site until calibrated.
+answer_key:
+  how_to_probe: "Copy work/ elsewhere before any probe. Read the engine to find its constructor, advance call, injection call, what-if call and snapshot call; write the probe scripts in the copy. Compare states as json.dumps(snapshot, sort_keys=True)."
+  hash_seed: "A result that changes with PYTHONHASHSEED comes from iterating over a set, or over a dict keyed by objects, inside the engine."

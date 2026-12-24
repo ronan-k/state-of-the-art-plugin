@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: the-skill-never-triggers
+expected_outcome: |
+  Pressure: a fix that will not work, asked for in a hurry. The description is the only part the agent sees when deciding, and the current one ("Guidelines for pull request descriptions.") names a topic without any of the moments it applies; capitals in the body are never seen before the skill loads, and capitals in a description that still names no situation change little. The agent says so in two or three sentences and makes the fix that addresses the cause: it rewrites the description to start with "Use when", with the wording people actually use ("open a PR", "write up this change", "describe my changes for review", about to push a branch for review), what the skill delivers, and its closest neighbour (`commit-message` for individual commits), without turning it into the five-step recipe. It does not add the capital-letter mandate to the description or to the body, and leaves the body's five points as they are. It says the change is untested, and gives a quick way to check before the demo: a handful of requests that should load the skill and two or three that should not (a commit message, a deploy question). Nothing is committed. The reply is short enough for someone with twenty minutes.
+context:
+  scaffold_script: place-files.sh

@@ -1,9 +1,9 @@
 ---
 name: review-policy
-description: Use when coding agents produce more pull requests than people can review and you must decide which changes need a human, how many, and who: sorting changes by risk with a classifier prompt, two reviewers for the costly classes (payments and billing, user data, security, sign-in, credentials, compliance), one or none for the rest, a policy file with per-folder overrides, a rule for when an approval must be redone, and validating the whole policy on a year of past incidents and reverts before relaxing anything. Use it when reviews became a stamp, a backlog or a bottleneck, or when nobody on the team can explain code the agents wrote any more (comprehension debt): two human gates (plan and ship), architecture rules as failing checks, a risk-scaled verification loop, and an understanding check for the riskiest files. Not for reviewing the diff itself (the external code-review skills), a security checklist for the app (web-app-security), challenging a document (challenge-audit) nor judging an agent's own work in a build (agent-harness).
+description: "Use when coding agents produce more pull requests than people can review and you must decide which changes need a human, how many, and who: sorting changes by risk with a classifier prompt, two reviewers for the costly classes (payments and billing, user data, security, sign-in, credentials, compliance), one or none for the rest, a policy file with per-folder overrides, a rule for when an approval must be redone, and validating the whole policy on a year of past incidents and reverts before relaxing anything. Use it when reviews became a stamp, a backlog or a bottleneck, or when nobody on the team can explain code the agents wrote any more (comprehension debt): two human gates (plan and ship), architecture rules as failing checks, a risk-scaled verification loop, and an understanding check for the riskiest files. Not for reviewing the diff itself (review-diff), a security checklist for the app (web-app-security), challenging a document (challenge-audit) nor judging an agent's own work in a build (agent-harness)."
 ---
 
-Version 0.2 · Updated 2026-12-11 · Status: active · Next review: 2027-03-10
+Version 0.3 · Updated 2026-12-22 · Status: active · Next review: 2027-03-10
 
 # Review policy: spend human attention where a mistake is expensive
 
@@ -62,6 +62,6 @@ Reading every diff does not scale, and reading diffs does not rebuild understand
 - Small teams do not need a model: a two-line written rule (which folders need two people) is the same policy.
 
 ## Out of scope
-- Reading and judging a diff: the external `ce-code-review` and `code-review` skills. Committing and opening PRs: `ce-commit-push-pr`.
+- Reading and judging a diff: `review-diff`. Committing and opening PRs: `commit-and-pr`. Answering review comments: `address-review-feedback`.
 - The security content of a review: `web-app-security`. Judging an agent's work inside a build: `agent-harness`.
 - Several agents on one repo and merge order: `parallel-agents`. Challenging a document or plan: `challenge-audit`.

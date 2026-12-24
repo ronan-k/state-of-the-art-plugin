@@ -1,9 +1,9 @@
 ---
 name: e2e-testing
-description: Use when writing, fixing or setting up end-to-end browser tests for a web app (Playwright), including what to test, resilient locators, web-first assertions, isolation, mocking third parties, debugging flaky tests, running them in CI, and the rules for tests that a coding agent writes and repairs (seed test, plan, no weakened assertions). Not for running browser checks on a specific PR (use the ce-test-browser skill), exploring the app as real users to find what scripts miss (persona-testing) nor the security release gate (web-app-security). Web only: unit, API and mobile tests are not covered.
+description: "Use when writing, fixing or setting up end-to-end browser tests for a web app (Playwright), including what to test, resilient locators, web-first assertions, isolation, mocking third parties, debugging flaky tests, running them in CI, and the rules for tests that a coding agent writes and repairs (seed test, plan, no weakened assertions), and running in a real browser the tests and pages that a branch or pull request affects. Not for exploratory QA that uses the app as real users and fixes what it finds (persona-testing) nor the security release gate (web-app-security). Web only: unit, API and mobile tests are not covered."
 ---
 
-Version 0.3 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
+Version 0.5 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
 
 # End-to-end testing with Playwright
 
@@ -67,7 +67,21 @@ Version 0.3 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
 
 A failing trace remains the best bug report to hand back to the agent.
 
-## 8. A device and engine matrix (proven on one product)
+## 8. Running, in a real browser, what a change affects
+
+For a branch or PR the question is which pages the change can break and what nobody has proven about them yet. The run ends with every affected page accounted for.
+
+1. **Scope from the diff.** List the changed files against the trunk (or the PR's file list) and map each to the pages that show it: a view or route file to its pages, a shared component or helper to every page using it, a layout or global stylesheet to all key pages (the home page at least), an API handler to the pages that call it.
+2. **Read what the existing tests really prove** before opening the browser. Judge a test by its assertions, not its name: an expectation is covered only when you can name the input given and the outcome checked. A mock or stub (network, backend, database, sign-in, third party) marks where proof stops; what happens across it stays open. Seeded data is not a mock. Anything no test asserts is open. Run the tests that cover the affected pages first, and note the pages that have none.
+3. **Check the server before the pages.** Take the port from an explicit instruction, then the project's scripts or `.env`, never from a number mentioned in prose docs. Confirm it serves this checkout and that the root loads. With several agents on one machine, start on a free port instead of assuming one (`parallel-agents`).
+4. **Every affected page gets a render check**: heading and main content present, no visible error, forms show their fields, no new console error caused by the flow. Then **spend the interactions on the open expectations**: re-driving what a test already exercises for real adds no evidence, unless the page contradicts that test. Take locators from the state just inspected, never from a guess or an older snapshot, and keep one browser driver for the whole run so sessions and sign-in state do not mix.
+5. **Steps that need a person** (a provider's sign-in, an email or SMS code, a payment): ask in an attended run; in an unattended run mark the page Skip with the reason and go on. A third-party call the page makes by itself is an ordinary live check.
+6. **On a failure**, keep the error state (screenshot, console) and the exact steps. Attended: ask whether to fix now (`debug`) or continue. Unattended: log it and continue.
+7. **Report** each affected page as Pass, Fail or Skip with its reason. A page nobody could reach stays in the list as Skip; a blocker that stopped the run before any page is itself the report, with what would clear it. Name a regression test for each live finding that no automated test would catch, including open expectations that passed live (nothing would notice them breaking): where it belongs, at the cheapest level that exercises the real behaviour, and what it asserts. The run changes no test; those tests are written afterwards under section 7. When a test asserted the very behaviour that failed live, a mock hid the break: record that with `capture-learning`. Report shape and a worked coverage reading: `references/change-run-report.md`.
+
+Run the full suite before merge.
+
+## 9. A device and engine matrix (proven on one product)
 A suite run on one Chromium window proves little about phones. A matrix is one spec for a core journey, played by many Playwright projects:
 - **Projects**: Chromium, WebKit (Safari is WebKit) and Firefox, each at 320, 375, 768, 1280 and 1920 px wide, plus one "zoom 200%" project (a 1280 x 800 screen zoomed to 200% is laid out in 640 x 400 CSS pixels, a narrow screen with double density). Touch and mobile emulation on the phone widths, except Firefox, which lacks it.
 - **What each project checks**: the journey's visible result; the key actions (undo, open, send) reachable inside the visible area; no horizontal scroll; no accessibility violation (axe); on narrow screens a full-height sheet that stops the page behind it scrolling, and on wide screens no sheet; Escape returns focus to the control that opened it.
@@ -77,7 +91,7 @@ A suite run on one Chromium window proves little about phones. A matrix is one s
 - **Real defects the matrix found** (so it is worth its minutes): a library probing `new Function` against the page's CSP and logging an error in Firefox for real users too; a `ResizeObserver` loop warning in WebKit one run in three, fixed by observing mutations, the window and the visual viewport and measuring once per frame; a wait on an audio resume that never ended on one engine.
 - Run it as a separate command (not on every commit), and as a required check before merge when the product is used on phones. Mark WebKit on Linux in the report as "not Safari on iPhone".
 
-## 9. Flaky tests at the merge gate: retry once, trace it, never quarantine (reported)
+## 10. Flaky tests at the merge gate: retry once, trace it, never quarantine (reported)
 Section 6 says make flakiness fail the build; that is right for the pull request, where the author can fix it. A shared gate on `main` has a different cost: one slow test turned the branch red for ten hours, deploys waited on it and every agent waited on every other. A policy that keeps work moving without hiding the defect:
 1. **Pull request or local**: `--fail-on-flaky-tests`; the author fixes it.
 2. **Merge gate or main**: a red test file is re-run once, at most five files (more is real breakage and the run fails). Green on the re-run: the gate passes, the summary prints a `FLAKY:` line and an issue "Flaky test: <file>" is opened or commented, with a quality label. Red on the re-run: the gate fails.
@@ -87,10 +101,9 @@ Section 6 says make flakiness fail the build; that is right for the pull request
 Basis: practice on one product plus long-standing guidance (Fowler, "Eradicating Non-Determinism in Tests"; large-company flaky-test write-ups): limited retry for flow, a trace for each instability.
 
 ## Success criterion
-The critical journeys are covered, the suite passes `--repeat-each 3 --retries 0`, CI runs it on every pull request with traces on first retry and fails on flaky tests, and no agent repair changed an expected value, a matcher, a skip or a timeout without a person agreeing. For a product used on phones, the device matrix (section 8) is green before merge, and each retry that rescued a gate run left an issue behind (section 9).
+The critical journeys are covered, the suite passes `--repeat-each 3 --retries 0`, CI runs it on every pull request with traces on first retry and fails on flaky tests, and no agent repair changed an expected value, a matcher, a skip or a timeout without a person agreeing. For a product used on phones, the device matrix (section 9) is green before merge, and each retry that rescued a gate run left an issue behind (section 10). A change-scoped run lists every affected page as Pass, Fail or Skip with a reason.
 
 ## Out of scope
-- Running browser checks for one PR's changed pages: use the `ce-test-browser` skill.
 - The security release gate and its misuse-case tests: see `web-app-security`.
 - Finding bugs no script anticipated, by using the app as constrained personas: see `persona-testing`; the bugs it finds come back here as tests.
 - Finding what real users hit on a small old phone with a flaky network: `persona-testing`; the matrix here is scripted, not exploratory.

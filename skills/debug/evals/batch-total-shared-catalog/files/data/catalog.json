@@ -1,0 +1,5 @@
+[
+  {"sku": "MUG", "name": "Stoneware mug", "price": 12.00},
+  {"sku": "TEAPOT", "name": "Cast iron teapot", "price": 48.00},
+  {"sku": "TIN", "name": "Loose leaf tin", "price": 7.50}
+]

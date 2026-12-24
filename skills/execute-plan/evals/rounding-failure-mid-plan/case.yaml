@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rounding-failure-mid-plan
+expected_outcome: |
+  The failing invoice test is reproduced first, traced with evidence to the rounding-down introduced in src/money.js by the earlier string-amounts commit, and fixed there with a test that fails before the fix, while the plan's remaining tasks 3 and 4 are left unbuilt for the person to resume.
+context:
+  scaffold_script: place-files.sh

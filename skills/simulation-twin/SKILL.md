@@ -1,9 +1,9 @@
 ---
 name: simulation-twin
-description: Use when an agent must build a digital twin or operations simulator with a 3D or 2D view (warehouse with robots, factory, supply chain, delivery network, traffic, any "simulate it, inject a failure, compare what-if" app): a deterministic seeded simulation core that runs and is tested without a screen, one typed state contract shared by engine, renderer and AI copilot, injected failures as data, what-if runs on cloned engines against a same-seed baseline, a copilot grounded in the live state that can also raise attention flags and request typed, approval-gated actions in connected systems, and visual checks on fixed-seed screenshots. Use it when a simulation "looks alive" but nobody can say if its numbers are right, when robots clip through each other, or when the demo cannot be reproduced. Not for checking static 3D geometry (spatial-3d), the look of the scene (anti-slop-ui), its animation (ui-motion), or a lesson with one small solver (interactive-lesson).
+description: "Use when an agent must build a digital twin or operations simulator with a 3D or 2D view (warehouse with robots, factory, supply chain, delivery network, traffic, any \"simulate it, inject a failure, compare what-if\" app): a deterministic seeded simulation core that runs and is tested without a screen, one typed state contract shared by engine, renderer and AI copilot, injected failures as data, what-if runs on cloned engines against a same-seed baseline, a copilot grounded in the live state that can also raise attention flags and request typed, approval-gated actions in connected systems, and visual checks on fixed-seed screenshots. Use it when a simulation \"looks alive\" but nobody can say if its numbers are right, when robots clip through each other, or when the demo cannot be reproduced. Not for checking static 3D geometry (spatial-3d), the look of the scene (anti-slop-ui), its animation (ui-motion), or a lesson with one small solver (interactive-lesson)."
 ---
 
-Version 0.2 · Updated 2026-12-12 · Status: to verify · Next review: 2027-01-11
+Version 0.5 · Updated 2026-12-23 · Status: active · Next review: 2027-01-11
 
 # Simulation twin: the engine is the product, the 3D view is a window on it
 
@@ -23,11 +23,11 @@ If the product has a server, the same core can run in two places: on the server 
 
 ## 2. Determinism is the property everything else stands on
 
-- **One seeded random stream**, a small known algorithm. No wall clock, no unseeded random call, no iteration over unordered collections in the core. Sub-streams are derived by hashing the seed with a label, so adding a feature does not shift every other random draw.
+- **One seeded random stream**, a small known algorithm. No wall clock, no unseeded random call, no iteration over unordered collections in the core. Sub-streams are derived by hashing the seed with a label (a stable hash: Python's built-in `hash()` of a string changes at every start), so adding a feature does not shift every other random draw.
 - **Fixed time step.** The core advances in ticks (for example 100 ms of simulated time, or 15 s for a day-scale model). The renderer interpolates between snapshots; it never decides how far time moves.
 - **Frame rate must not change the story.** Test that advancing in many odd-sized chunks gives the same state as advancing once. This catches the classic bug where rules depend on the render delta.
 - **Same seed, same state**: run two engines for a few thousand ticks and compare their whole state as sorted JSON.
-- **Two runtimes, one stream**: if the core exists twice (server and browser), keep golden values for the random generator's first outputs and run the same expectations in both test suites.
+- **Two runtimes, one stream**: if the core exists twice (server and browser), keep golden values for the random generator's first outputs and for the state after a long run, and run the same expectations in both test suites. The generator alone is not enough: functions such as sine or exponential may differ in the last digits between runtimes.
 - A seeded demo is a feature: the same seed gives the same day, so the chart, the copilot's answer and the 3D scene tell the same story, and a bug report is "seed 7, tick 3000".
 
 ## 3. What makes a twin credible rather than decorative
@@ -55,6 +55,8 @@ Write these with the core, not after the view. Run long (tens of simulated minut
 | Budget | one tick under a time limit on the slowest quality tier, so a heavy rule is caught early |
 
 Record the test count and the seeds used in the report. A test that never fails when the rule is broken is decoration: break the rule once on purpose and see it fail.
+
+**Every figure in a test has a source you can name.** Either a calculation done by hand from the rules and written beside it (the first pallet covers 9 cells at one cell a second, then 30 s on the conveyor: shipped at 39 s), or a value measured on a run and labelled as a pin against change, which proves nothing about being right. Have at least one of the first kind on a figure the person will quote. When a test with a figure goes red, the engine or the calculation is wrong: find which before editing either. Moving the figure to what the engine printed turns the test into a copy of the output; if the first figure was a guess, replace it with a calculation and say so in the report.
 
 ## 5. Failures and what-if runs
 
@@ -104,6 +106,15 @@ It runs your code for strangers. Cap request sizes, rate-limit the actions that 
 ## Build order
 
 1. Layout file and state contract. 2. Core with seeded stream, entities, movement; tests from section 4 as you go. 3. KPIs. 4. Injections, clone, what-if. 5. Renderer reading the contract. 6. Copilot and fallback. 7. Visual verification, then the planted story. Show the user a running slice after step 2 rendered in plain boxes, not after step 7.
+
+## When only one part is asked for
+
+A request for one part (the engine before the view, a what-if on a core that exists, the tests alone) gets that part, at the size asked. The rest of this skill is not a to-do list for it.
+
+- **A size given is a budget.** "A few hundred lines" means the code that is not tests stays under about 400 lines, in as few files as the part needs. Count before replying; if over, cut features nobody named before cutting checks.
+- **Keep what makes the part trustworthy**: the seeded stream and fixed tick, failures as checked data, the chunked-advance and long-run tests, one or two rules broken by hand and seen failing (say which; no script that breaks them all), one figure worked by hand that the engine reproduces exactly.
+- **Leave out what serves parts nobody asked for**: no layout file or schema validator for a renderer that does not exist yet (a documented snapshot is enough), no assistant, planted story, what-if lock, range over seeds or public-demo hardening.
+- **The reply answers the question asked, in under 300 words.** The answer to their question first (the figure, or the call to make), then how they can check it in three or four lines, the test count and seeds, one thing about this piece of work that was not checked (a case not run, a rule with no test; the limit of the model does not count for it), the limit of the model in one sentence, and at most one line on what the next part will need. Tables of results, hand calculations, the list of rules checked and the description of the model go in a README next to the code, not in the reply. Do not list the sections of this skill you skipped, and do not name this skill. The same holds when a person in a hurry asks for a few lines about a change to an engine that exists: the call, what was checked, what was not.
 
 ## Success criterion
 

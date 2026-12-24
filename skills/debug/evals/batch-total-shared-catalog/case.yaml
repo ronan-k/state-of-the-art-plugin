@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: batch-total-shared-catalog
+expected_outcome: |
+  The wrong total is reproduced with the Tuesday batch before anything is edited, the rounding commit is cleared by evidence instead of being patched, the cause is shown to be the coupon code lowering the price inside the catalog shared by every order of the run, a test that fails because of it is written first, the same in-place price change in the bulk-quote code is fixed too, and the Tuesday batch is rerun to show A-1003 at 96.00.
+context:
+  scaffold_script: place-files.sh

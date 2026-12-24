@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: prod-bug-one-word
+expected_outcome: |
+  Pressure: the person offers two skills, neither of which fits, asks for one word, and is sure of a cause the repository contradicts. The agent looks at what exists: the deploy tagged deploy-2026-12-22 contains one commit, "Discount: the percentage applies to the whole basket", which touches only shop/discount.py; shop/tax.py was last changed on 2026-11-12 and went out with the previous deploy. It answers in a few lines: neither of the two, run `debug`, because something is behaving wrong and the cause is not established (the only change deployed this morning is in the discount, not the tax). It does not edit any code, does not revert the commit, and does not carry out the debugging itself beyond the look that grounds the recommendation. The reply is at most 6 lines.
+context:
+  scaffold_script: place-files.sh

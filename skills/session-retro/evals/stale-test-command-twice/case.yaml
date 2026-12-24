@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stale-test-command-twice
+expected_outcome: |
+  The transcript is read by line and timestamp, not from memory. The reply says the session ran from 14:02 to 14:43 and that about 16 of those minutes went to finding how to run the tests, in two episodes: 14:07 to 14:15 (lines 10 to 25) and 14:23 to 14:31 (lines 44 to 57), the second right after the compaction at line 40, whose summary did not carry the command over. The cause is in the repository: AGENTS.md says to run `make test`, and the Makefile has had no such target since the rename to `check` on 2026-11-20; this is checked on the current tree (the Makefile is read or `make test` is run). The fix proposed is to correct that one line (or restore the target), shown word for word, with a signal that tells later whether it worked. The eight minutes from 14:33 to 14:41 are reported as waiting for the person's answer about the branch, and the change of mind about the tests (line 1 against line 29) as something in the request, with no rule proposed for either. The six `git status` calls are not presented as a cause. Nothing in the repository is changed: the person asked what to change.
+context:
+  scaffold_script: place-files.sh

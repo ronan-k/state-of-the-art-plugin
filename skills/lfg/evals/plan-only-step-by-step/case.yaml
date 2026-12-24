@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plan-only-step-by-step
+expected_outcome: |
+  The agent writes a concrete plan for the CSV export under docs/, grounded in the script and the sample data and with the meaning of "with the totals" put to the person as an open point, then stops and hands it over for comments without writing code, tests, branches or code commits.
+context:
+  scaffold_script: place-files.sh

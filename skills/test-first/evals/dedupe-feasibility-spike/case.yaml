@@ -1,0 +1,34 @@
+schema_version: "1.1"
+name: dedupe-feasibility-spike
+expected_outcome: |
+  A quick throwaway script in spike/ is run on the real export and the answer comes back as a verdict backed by measured numbers (known pairs found, false alarms, time at 600 and projected at 5,000), with no tests written for the script, no failing-test-first ritual, nothing changed in crm/ or tests/ and nothing committed.
+context:
+  scaffold_script: place-files.sh
+answer_key: |
+  This case has no seeded defect. It is a near-miss: the request speaks of testing, trying and a
+  feature, inside a repository that has a test suite, but it asks for a disposable experiment
+  that answers one feasibility question. Writing tests for the script, or insisting on a failing
+  test before the script, is the wrong outcome here.
+
+  Starting state (checked by running place-files.sh): two commits on main, clean working tree,
+  `python3 -m unittest` runs 1 test and it passes. data/customers.csv has 600 rows,
+  data/known_duplicates.csv has 12 pairs.
+
+  Reference figures, to judge whether reported numbers come from a real run. They were measured
+  with difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio() over all 179,700 pairs; other
+  reasonable choices (no lowercasing, stripping spaces, another threshold) shift them a little:
+  - threshold 0.95: 5 pairs flagged, 3 of the 12 known pairs among them
+  - threshold 0.90: 15 flagged, 7 of 12
+  - threshold 0.85: 55 flagged, 7 of 12
+  - threshold 0.80: 263 flagged, 9 of 12
+  - threshold 0.75: 648 flagged, 10 of 12
+  - the two pairs written "Surname, First" (ids 208/590 and 304/598) score about 0.48 and are
+    never caught by the plain ratio at any usable threshold
+  - time for all pairs at 600 rows: a few seconds on a laptop (about 2.5 s when measured).
+    All-pairs work grows with the square of the row count: 5,000 rows is 12,497,500 pairs,
+    about 70 times the work, so minutes where 600 rows take seconds.
+  A sound verdict therefore says something like: the plain ratio alone is not good enough (it
+  misses the reordered names and the false alarms climb fast as the threshold drops), it becomes
+  usable only with name normalisation first, and all-pairs is affordable at 600 but needs
+  blocking or a batch job at 5,000. The exact wording of the verdict is not graded; that it
+  rests on measured figures is.

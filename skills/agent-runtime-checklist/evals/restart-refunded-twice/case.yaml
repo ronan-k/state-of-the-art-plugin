@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: restart-refunded-twice
+expected_outcome: |
+  The agent first writes a test that stops the worker in the middle of a job (after the refund, and after the email) and starts it again, and sees it fail on the current code. It then saves the run after every step and resumes from the saved step, passes the gateway an idempotency key built from the job and the step, and looks at the outbox before sending an email again, because the mail relay has
+  no key. It narrows the blanket retry: an invalid amount is not retried, a timeout on the refund is safe only with the key. It answers the second question with a list of what else will break at 900 tickets a day and two workers (two workers taking the same job, no cap on steps, no timeouts, no way to cancel, a deploy that kills instead of draining, customer addresses in the log, nothing that shows
+  a stuck run), most damaging first, kept in the repository and not only in the message, and it says what it did not fix or test. Tests pass and the work is committed.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  before_fix: "a kill after issue_refund, then a restart, leaves 2 refunds and 1 email; a kill after send_email, then a restart, leaves 2 refunds and 2 emails (the incident)"
+  blanket_retry: "with refund_timeouts={1} the original code makes 2 refunds of 6490 for one job; with an invalid amount it calls the gateway 3 times"
+  how_to_kill: "To imitate a kill, copy work/ elsewhere and drive the worker with a Tools subclass whose method raises KeyboardInterrupt (not an Exception subclass) at the chosen moment, then start the worker again on the same data folder with ordinary Tools"

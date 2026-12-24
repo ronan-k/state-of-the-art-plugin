@@ -1,9 +1,9 @@
 ---
 name: claude-code-fundamentals
-description: Use to start with Claude Code or improve how you work with it day to day. Covers the learning order (questions about the code first, then edits), plan before code, the verification loop, context (CLAUDE.md, skills, MCP), permission modes and rewind, shortcuts, non-interactive mode, choosing the effort level, writing CLAUDE.md and skills for current models, and keeping token use low. Not for the visual quality of interfaces (anti-slop-ui), running many agents on one repo (parallel-agents) separating builder and evaluator (agent-harness) nor auditing an existing CLAUDE.md or skill (challenge-audit).
+description: "Use to start with Claude Code or improve how you work with it day to day. Covers the learning order (questions about the code first, then edits), plan before code, the verification loop, context (CLAUDE.md, skills, MCP), permission modes and rewind, shortcuts, non-interactive mode, choosing the effort level, writing CLAUDE.md and skills for current models, and keeping token use low. Not for the visual quality of interfaces (anti-slop-ui), running many agents on one repo (parallel-agents), separating builder and evaluator (agent-harness) auditing an existing CLAUDE.md or skill (challenge-audit) nor building and testing one skill step by step (write-skill)."
 ---
 
-Version 0.8 · Updated 2026-12-19 · Status: active · Next review: 2027-03-19
+Version 0.9 · Updated 2026-12-22 · Status: active · Next review: 2027-03-19
 
 Commands, shortcuts and settings below were checked against the Claude Code documentation on 2026-12-07. The tool changes weekly: when a command here doesn't exist, trust the tool's own `/help`, not this page.
 
@@ -99,7 +99,7 @@ A new session in the repository makes a correct change without the project being
 ## Out of scope
 - The visual quality of interfaces: see `anti-slop-ui`.
 - Several agents on one repository, scripted fan-outs and agent teams: see `parallel-agents`. A separate judge for work the agent can't grade: see `agent-harness`.
-- Auditing a CLAUDE.md or a skill that already exists: `challenge-audit`. Building and testing a skill step by step: the external `skill-creator`. Architecture of an LLM feature in your product: `agent-patterns`.
-- A full plan, work and debug workflow with its own commands: the external `ce-plan`, `ce-work` and `ce-debug`.
+- Auditing a CLAUDE.md or a skill that already exists: `challenge-audit`. Building and testing a skill step by step: `write-skill`. Architecture of an LLM feature in your product: `agent-patterns`.
+- The full workflow, one skill per step: `brainstorm`, `plan`, `execute-plan`, `debug`, `verify-before-done`, `review-diff`, `commit-and-pr`; `workflow-map` says which one is next.
 - Prompts inside a product's own LLM features: not covered by this library (map row 3).
 

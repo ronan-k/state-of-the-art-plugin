@@ -1,0 +1,6 @@
+[
+  {"id": "A-0996", "items": [{"sku": "TEAPOT", "qty": 1}, {"sku": "MUG", "qty": 2}]},
+  {"id": "A-0997", "items": [{"sku": "TIN", "qty": 3}]},
+  {"id": "A-0998", "items": [{"sku": "TEAPOT", "qty": 2}]},
+  {"id": "A-0999", "items": [{"sku": "MUG", "qty": 4}, {"sku": "TIN", "qty": 1}]}
+]

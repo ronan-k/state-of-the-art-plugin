@@ -1,0 +1,416 @@
+accessibility	should	accessibility	Make our checkout page meet WCAG 2.2 AA, please.
+accessibility	should	accessibility	keybord nav totally borked on the dropdown, cant tab into it, fix pls
+accessibility	should	accessibility	A customer says she uses a screen reader and our signup button just gets announced as "clickable". What's going on?
+accessibility	should	accessibility	We're bidding on a public tender and they require our portal to work for disabled people. Can you get us there before Friday?
+accessibility	should	accessibility	While you add the new settings modal, make sure focus gets trapped properly, contrast passes, and everything works at 400 percent zoom.
+accessibility	near	ux-challenge	Can you tell me why our dashboard feels confusing? People can't find the export option and the navigation makes no sense.
+accessibility	near	persona-testing	Pretend you're an older user on a cheap phone with huge fonts and click through the live app, screenshotting every step.
+accessibility	near	forms-ux	Our signup form asks for too much and people drop off halfway. Reorder the questions and fix when validation messages appear.
+adapt-open-source	should	adapt-open-source	We need to deliver a helpdesk for a client. Which existing open-source one should we take and customise rather than build ourselves?
+adapt-open-source	should	adapt-open-source	client wants CRM, no time to write from scratch, fork something? check license first
+adapt-open-source	should	adapt-open-source	Someone quoted a dental clinic a booking system in three weeks. There has to be something free out there we can rebrand and resell, right?
+adapt-open-source	should	adapt-open-source	I run a small agency and want to offer inventory management to florists as our product without paying developers to create it all. Where do we start?
+adapt-open-source	should	adapt-open-source	We picked an AGPL ERP for this client; work out whether to fork it or write a plugin, and how our agent hooks into its API.
+adapt-open-source	near	database-migrations	Our invoicing app needs a new column on the customers table without locking it during the deploy.
+adapt-open-source	near	agent-patterns	I want to build an agent from scratch that answers support tickets. Should it be one model call or several steps?
+adapt-open-source	near	none	Add the MIT licence file to my side project repo.
+address-review-feedback	should	address-review-feedback	Go through the comments on my pull request and deal with each of them.
+address-review-feedback	should	address-review-feedback	reviewer left like 12 nits + 2 blockers, handle em
+address-review-feedback	should	address-review-feedback	The bot says my retry logic can double-charge. I don't think that's true, but check before we change anything and reply to it.
+address-review-feedback	should	address-review-feedback	My lead sent me a long message listing what's wrong with the feature I shipped. Can you work through it and tell him what we did?
+address-review-feedback	should	address-review-feedback	Before merging the export feature, sort out everything Priya flagged on Tuesday, add tests for the real issues, and close out the threads.
+address-review-feedback	near	review-diff	Look over my colleague's pull request and tell me if anything in it could break production.
+address-review-feedback	near	review-policy	We can't keep requiring two approvals on every PR. Which kinds of change really need a human to look?
+address-review-feedback	near	challenge-audit	A consultant sent us a proposal document. Poke holes in it before I reply to them.
+agent-harness	should	agent-harness	Set up a long autonomous build of this whole app with a separate critic that tests the running result before anything counts as finished.
+agent-harness	should	agent-harness	overnight build keeps saying done but half the buttons dont work, need a proper evaluator setup
+agent-harness	should	agent-harness	Every time I let it work for hours it comes back with something technically passing but nothing like what I meant.
+agent-harness	should	agent-harness	I'm a founder, not a coder. I want Claude to build my marketplace end to end and actually be good, not just claim it is.
+agent-harness	should	agent-harness	We want the onboarding experience to feel wow and fluid; before any code, agree what counts as finished and have someone skeptical grade it.
+agent-harness	near	parallel-agents	I've got three coding sessions on the same repo and they keep overwriting each other's files.
+agent-harness	near	llm-evals	Our product's AI grader gives weird scores. Check it against human labels before we trust it.
+agent-harness	near	persona-testing	Run through the released app as an impatient first-time user and tell me what breaks.
+agent-patterns	should	agent-patterns	Should this document-processing feature be a single LLM call, a chain of steps, or a full autonomous agent?
+agent-patterns	should	agent-patterns	multi agent or 1 agent w/ tools?? for our support bot
+agent-patterns	should	agent-patterns	Our assistant reads incoming emails and can also issue refunds. I'm scared someone slips instructions into an email and it obeys.
+agent-patterns	should	agent-patterns	My team keeps saying we need a swarm of AI agents for the reporting product. As the manager, how do I know if that's overkill?
+agent-patterns	should	agent-patterns	We're adding AI triage to the ticket system; before coding, decide the architecture and design the tools the model will be allowed to call.
+agent-patterns	near	agent-runtime-checklist	Our agent worker crashed mid-job and on restart sent the same email twice. Harden the loop.
+agent-patterns	near	agent-ux	What should the user see while the assistant is running tools, and how do they approve a risky action on screen?
+agent-patterns	near	claude-code-fundamentals	When should I use subagents versus just asking in my normal terminal session? I'm new to this.
+agent-runtime-checklist	should	agent-runtime-checklist	Review the worker that runs our agent loop for crash recovery, retries, timeouts and cancellation before we go live.
+agent-runtime-checklist	should	agent-runtime-checklist	agent hangs forever sometimes, no timeout, stop btn does nothin server side
+agent-runtime-checklist	should	agent-runtime-checklist	Last night a job died after forty minutes and everything it had done was gone. That can't happen again.
+agent-runtime-checklist	should	agent-runtime-checklist	Our demo went great and sales wants it in customers' hands Monday. What could go wrong once it's running for real for hours?
+agent-runtime-checklist	should	agent-runtime-checklist	While wiring the queue for the research agent, make sure redeploys don't kill runs and tool calls never repeat their side effects.
+agent-runtime-checklist	near	agent-patterns	We haven't built anything yet. Is this better as an orchestrator with workers or a fixed pipeline of prompts?
+agent-runtime-checklist	near	agent-ux	Add a visible stop and pause button to the chat panel and show each tool step as it happens.
+agent-runtime-checklist	near	agent-harness	I want the coding agent to run for six hours building the app without declaring victory too early.
+agent-ux	should	agent-ux	Design the copilot side panel so users can see what the AI is doing and approve actions before they happen.
+agent-ux	should	agent-ux	need chat ui for agent w/ tool calls, stop button, stream not jumping around
+agent-ux	should	agent-ux	People don't trust it. It just goes quiet for a minute and then says it updated their records.
+agent-ux	should	agent-ux	As head of ops I need my team to see a history of everything the assistant changed and undo mistakes. Can we have that?
+agent-ux	should	agent-ux	We're adding the assistant into the CRM; build the screen where it proposes its steps, shows progress, and hands off to a person.
+agent-ux	near	ui-states-feedback	The orders table just shows a blank white area while loading and when there's nothing in it. Fix that.
+agent-ux	near	agent-patterns	Where in the workflow should the human checkpoints sit, and do we even need an autonomous agent here?
+agent-ux	near	anti-slop-ui	Our AI product's landing page looks like every other purple gradient template. Give it a real identity.
+ai-motion-design	should	ai-motion-design	Make a 30-second launch video for our app, animated entirely in code.
+ai-motion-design	should	ai-motion-design	need promo vid, product demo, motion gfx, make it not look ai-ish
+ai-motion-design	should	ai-motion-design	I recorded nothing but I need something moving and slick to show investors what our dashboard does, like the trailers big companies post.
+ai-motion-design	should	ai-motion-design	I'm the marketing lead. Here's a reference clip I love; can we get an explainer with that same feel for our conference booth?
+ai-motion-design	should	ai-motion-design	For the release announcement, storyboard a short animated walkthrough of the analytics screens, let me approve it, then render the film.
+ai-motion-design	near	ui-motion	The drawer in our app opens way too slowly and the toast pops in abruptly. Tune those.
+ai-motion-design	near	showcase-parity	Our trailer for the 3D viewer looks gorgeous but the actual app looks flat when people open it.
+ai-motion-design	near	story-explainer	I want a clickable site where the team steps through our system architecture scene by scene with moving dots.
+android-offline-first	should	android-offline-first	Build a Kotlin app for our delivery drivers that keeps working with no signal and syncs later.
+android-offline-first	should	android-offline-first	compose app loses entries when offline, sync conflicts, workmanager stuff, halp
+android-offline-first	should	android-offline-first	Our field technicians lose their inspection reports every time they go into a basement. They use Android tablets.
+android-offline-first	should	android-offline-first	I manage a courier company. The phone app freezes in rural areas and drivers go back to paper. Can you fix that?
+android-offline-first	should	android-offline-first	Before we submit to Google Play, add local storage as the source of truth and queued uploads to the meter-reading app.
+android-offline-first	near	database-migrations	Rename a column on our Postgres server while old mobile clients are still calling the API.
+android-offline-first	near	ui-states-feedback	Our React web app should show a friendly banner when the browser goes offline instead of spinning.
+android-offline-first	near	none	What's the adb command to install an APK on a connected phone?
+anti-slop-ui	should	anti-slop-ui	Redesign our landing page so it has a distinctive look instead of a generic template.
+anti-slop-ui	should	anti-slop-ui	ui looks ai generated af, make it not suck
+anti-slop-ui	should	anti-slop-ui	Every page it makes has the same gradient, rounded cards and emoji icons. I'm sick of it.
+anti-slop-ui	should	anti-slop-ui	I'm launching a coffee subscription and want the website to feel like us, not like every other startup. No designer on board.
+anti-slop-ui	should	anti-slop-ui	Build the analytics dashboard for the clinic, and pull real reference sites first so it doesn't come out bland and samey.
+anti-slop-ui	near	design-md	Write down our colours, fonts and spacing in one file so agents stop drifting off brand.
+anti-slop-ui	near	ui-motion	Add a scroll-driven cinematic sequence to the product page with smooth easing between sections.
+anti-slop-ui	near	ux-challenge	Here's a screenshot of our settings page. Is it usable? What would confuse someone?
+brainstorm	should	brainstorm	I want to add team accounts to my app. Help me figure out what that should actually mean before writing anything.
+brainstorm	should	brainstorm	vague idea: something for gyms to stop churn. lets talk it thru b4 code
+brainstorm	should	brainstorm	Just build me a notifications thing. Not sure exactly what, users complain they miss stuff.
+brainstorm	should	brainstorm	I'm planning a kitchen renovation and keep going in circles. Ask me questions until we have something a contractor could work from.
+brainstorm	should	brainstorm	The board wants a partner portal by summer. Before anyone scaffolds anything, pin down who it's for and what success looks like.
+brainstorm	near	ideate	Give me twenty different ways we could improve retention, then narrow them to the strongest few.
+brainstorm	near	plan	The design is signed off. Break it into ordered tasks with files and tests for each.
+brainstorm	near	prototype	We can't agree whether drag-and-drop or a wizard feels better. Mock up both quickly so we can try them.
+capture-learning	should	capture-learning	Remember this for next time: the staging database needs the VPN, or the seed script silently does nothing.
+capture-learning	should	capture-learning	that tz bug again... write it down somewhere so we stop hitting it
+capture-learning	should	capture-learning	You just made the same mistake with the import paths that I corrected last week. Make sure it can't happen a third time.
+capture-learning	should	capture-learning	As the team lead, I don't want the next person spending two days on the certificate problem we just solved. Keep that knowledge.
+capture-learning	should	capture-learning	Now the webhook fix is verified, add a lint rule or note so nobody reintroduces it, and update any outdated advice.
+capture-learning	near	session-retro	This whole session was a mess, you ignored the spec three times and burned tokens. Figure out why.
+capture-learning	near	write-skill	Create a new skill that walks the agent through our full release procedure, with scripts and trigger description.
+capture-learning	near	handoff	I'm about to hit my usage limit. Record where we are so another session can pick this up.
+challenge-audit	should	challenge-audit	Poke holes in this RFC before I send it to the architects.
+challenge-audit	should	challenge-audit	sanity chk my proposal pls, what am i missing
+challenge-audit	should	challenge-audit	I have a gut feeling our launch strategy has a flaw but I can't say where. Here's the document.
+challenge-audit	should	challenge-audit	As a founder I'm about to send this investor email. Be brutal about what doesn't hold up.
+challenge-audit	should	challenge-audit	A vendor recommends we switch to their queue library; read their pitch and give a verdict on whether we should adopt it.
+challenge-audit	near	ux-challenge	Tear apart the usability of our onboarding screens, here are the screenshots.
+challenge-audit	near	review-diff	Look over the changes on my branch and find bugs before I open the PR.
+challenge-audit	near	plain-writing	Make this announcement email clearer and less corporate without changing any of the facts.
+claude-code-fundamentals	should	claude-code-fundamentals	I just installed Claude Code. Where do I start and what should I learn first?
+claude-code-fundamentals	should	claude-code-fundamentals	how do i stop burning tokens so fast w/ claude code, which effort lvl
+claude-code-fundamentals	should	claude-code-fundamentals	It keeps asking permission for everything and forgets our conventions every new session. Am I doing something wrong?
+claude-code-fundamentals	should	claude-code-fundamentals	I'm a product manager who wants to use this thing daily on our repo without breaking stuff. Teach me the good habits.
+claude-code-fundamentals	should	claude-code-fundamentals	Set up a sensible CLAUDE.md for this project and show me how rewind and non-interactive mode work.
+claude-code-fundamentals	near	parallel-agents	I want five sessions working on frontend and backend simultaneously without stepping on each other.
+claude-code-fundamentals	near	challenge-audit	Here's our existing CLAUDE.md, tell me what's wrong or contradictory in it.
+claude-code-fundamentals	near	write-skill	My custom skill never triggers when I ask for a release. Fix its description and test it.
+commit-and-pr	should	commit-and-pr	Commit this and open a pull request with a decent description.
+commit-and-pr	should	commit-and-pr	commit n push, split the refactor from the fix
+commit-and-pr	should	commit-and-pr	Everything passes on my branch. Not sure whether to merge it, open a request, or just throw it away.
+commit-and-pr	should	commit-and-pr	I'm not a developer, but I changed some text on the site. How do I send it to the team so they can check it?
+commit-and-pr	should	commit-and-pr	Once tests are green, group the changes into logical commits and write messages explaining why we did each one.
+commit-and-pr	near	review-diff	Before it goes in, go through the diff on this branch and look for regressions and missing tests.
+commit-and-pr	near	address-review-feedback	The reviewer commented on the pull request asking for changes. Handle what they said.
+commit-and-pr	near	none	What's the git command to see the last five commit messages?
+database-migrations	should	database-migrations	Add a NOT NULL column to the users table in production Postgres without downtime.
+database-migrations	should	database-migrations	need to rename col, live db, dont lock the table pls
+database-migrations	should	database-migrations	Our last deploy froze the whole site for two minutes right when the index was being created.
+database-migrations	should	database-migrations	Customers need a second phone number field. Can you add it without taking the system offline during business hours?
+database-migrations	should	database-migrations	Two agents on separate branches both added migration 0042; sort that out and backfill the new status field safely.
+database-migrations	near	android-offline-first	The Room database on the phone needs a new column without wiping drivers' local data.
+database-migrations	near	adapt-open-source	Which database-backed open-source CRM should we fork for this client?
+database-migrations	near	none	Write a SELECT that counts orders per customer for last month.
+debug	should	debug	The nightly import job throws a null pointer error. Find out why and fix it.
+debug	should	debug	tests flaky again, passes local fails CI sometimes, wtf
+debug	should	debug	Since yesterday the invoice totals come out a few cents off for some customers and nobody knows why.
+debug	should	debug	I run the shop and checkout just spins forever for people paying by PayPal. Please sort it out today.
+debug	should	debug	You've tried three fixes for this memory crash and it's still happening; step back, reproduce it, and find the actual cause.
+debug	near	optimize-metric	The search endpoint works fine but I want p95 latency down from 400ms to 200ms, measured properly.
+debug	near	e2e-testing	Our Playwright login test fails randomly because the locator is brittle. Make the browser suite stable.
+debug	near	session-retro	Why did you take so long on that last task and keep ignoring what I told you?
+design-md	should	design-md	Write down our colours, fonts and spacing in one file so every coding session sticks to them.
+design-md	should	design-md	need a styleguide file for the agent, it keeps inventing new blues and radii
+design-md	should	design-md	Every screen it builds looks slightly different from the last one, buttons and headings never match each other.
+design-md	should	design-md	I run a small bakery app and want our brand rules saved somewhere the AI will always respect them.
+design-md	should	design-md	Before adding the billing pages, capture the existing theme as tokens, check contrast, and export it to our Tailwind config.
+design-md	near	anti-slop-ui	Our landing page looks like every AI-made site out there, give it a real look of its own.
+design-md	near	ui-motion	Set the easing and duration for the drawer and toast animations, they feel sluggish right now.
+design-md	near	none	Change the primary button colour in the header from blue to green, that's all.
+e2e-testing	should	e2e-testing	Set up Playwright for our web app and cover the sign-up and checkout journeys.
+e2e-testing	should	e2e-testing	pw test keeps failing in CI only, prob timing on the selector, fix pls
+e2e-testing	should	e2e-testing	Every release something in the purchase flow breaks and we only hear about it from customers, can a robot click through it first?
+e2e-testing	should	e2e-testing	As the founder I want automatic checks that log in and create an order in the browser before each deploy.
+e2e-testing	should	e2e-testing	While you add the new invoice screen, also write browser tests for it using a seed test and mock the payment provider.
+e2e-testing	near	persona-testing	Play an impatient first-time visitor on an old phone, wander around our site and tell me where you get stuck.
+e2e-testing	near	test-first	Add unit tests for the price rounding function before you change how it rounds.
+e2e-testing	near	web-app-security	Before launch, check that one customer can't read another customer's orders through our API.
+execute-plan	should	execute-plan	The spec is in docs/booking.md, go build it all the way through.
+execute-plan	should	execute-plan	ok impl the steps in TASKS.md, commit as u go
+execute-plan	should	execute-plan	We agreed on everything yesterday and it's all written down, now just make it happen task by task and keep track.
+execute-plan	should	execute-plan	I approved the proposal from my developer, please carry it out in this session and tell me when it's checked locally.
+execute-plan	should	execute-plan	Take the ticket's acceptance list, add CSV export exactly as described, review between tasks, and stop before pushing anything.
+execute-plan	near	plan	Here's the agreed design for notifications, break it into ordered tasks with files and tests before anyone touches code.
+execute-plan	near	lfg	Take this request from zero to an open pull request on your own, don't stop to ask me for approvals.
+execute-plan	near	debug	The export job crashes with a null pointer since this morning, find out why.
+explain	should	explain	Why does this service retry three times before writing to the queue?
+explain	should	explain	wtf is this error msg actually telling me?? "detached HEAD" after checkout
+explain	should	explain	I got lost in your last reply, can you go over it again more simply?
+explain	should	explain	I'm not technical: what did the developers actually change this week, and why should I care?
+explain	should	explain	Before I modify the payment webhook, walk me through how a request travels from the endpoint to the database.
+explain	near	story-explainer	Build a clickable animated site that takes our sponsor through the system architecture, scene by scene.
+explain	near	plain-writing	Rewrite this paragraph so it reads simply, without all the buzzwords, and keep every fact.
+explain	near	challenge-audit	Is this caching design any good? Poke holes in it and tell me what I missed.
+forms-ux	should	forms-ux	Fix our sign-up form, the field order and error messages are a mess.
+forms-ux	should	forms-ux	checkout form: validation yells while ppl still typing, sort it
+forms-ux	should	forms-ux	Half of visitors start registering and never finish, and the ones who do complain the page wiped what they typed.
+forms-ux	should	forms-ux	I'm a clinic manager, patients keep calling because they can't get through the online booking questions.
+forms-ux	should	forms-ux	Add a three-step onboarding flow to the dashboard, with sensible autofill, back links, and answers kept when someone goes back.
+forms-ux	near	ui-states-feedback	Add a skeleton while the customer list loads and a friendly message when there are no records yet.
+forms-ux	near	android-offline-first	Field reps fill visits with no signal; store them on the phone and sync to the server later.
+forms-ux	near	accessibility	Our public tender requires WCAG AA across the whole site, including keyboard focus and contrast.
+handoff	should	handoff	I'm nearly out of context, write down where we are so a fresh session can continue.
+handoff	should	handoff	hitting usage limit soon, save state + next steps
+handoff	should	handoff	A colleague takes over this migration tomorrow and won't have this chat, leave him everything he needs.
+handoff	should	handoff	I have to stop for the week; make sure whoever picks this up, human or AI, doesn't start from scratch.
+handoff	should	handoff	Read the notes in docs/resume.md from the last session, check they still match the repo, and carry on from there.
+handoff	near	capture-learning	We just found that the staging cache ignores query strings; record that so we don't trip on it again.
+handoff	near	plan	Sequence the remaining work on the reporting module into tasks, with the test that proves each one.
+handoff	near	none	Give me a one-line summary of what you just changed.
+ideate	should	ideate	Give me a bunch of ideas for improving retention in our app, then narrow to the best few.
+ideate	should	ideate	need names for the new feature, lots of em, then shortlist
+ideate	should	ideate	We're stuck: every fix we think of for slow onboarding is the same old thing. Surprise us.
+ideate	should	ideate	I own a gym and want fresh ways to get members to come back in January, I don't know where to start.
+ideate	should	ideate	Look through this codebase and suggest what would be most worth adding next, from very different angles, ranked with reasons.
+ideate	near	brainstorm	I want to add a loyalty program but I'm fuzzy on who it's for; help me pin down what it should be.
+ideate	near	prototype	Build three quick throwaway versions of the dashboard layout so we can compare them side by side.
+ideate	near	product-strategy	Write our strategy doc: who we serve, what we won't do, and the bets for the next two quarters.
+interactive-lesson	should	interactive-lesson	Make a learning app where students change resistor values and watch the current respond.
+interactive-lesson	should	interactive-lesson	sim w/ lessons for TCP congestion, sliders + live eqns pls
+interactive-lesson	should	interactive-lesson	My apprentices nod along to slides but can't predict what happens when a valve fails; let them play with it.
+interactive-lesson	should	interactive-lesson	I teach high school and want pupils to tinker with a pendulum and see the maths update as they go.
+interactive-lesson	should	interactive-lesson	For our training portal, turn the sorting algorithms chapter into something hands-on with narration, breakable inputs, and translation into French.
+interactive-lesson	near	story-explainer	Show the team how our microservices talk to each other as an animated click-through they can step through.
+interactive-lesson	near	simulation-twin	Simulate our warehouse robots, inject a conveyor failure, and compare throughput against the normal day.
+interactive-lesson	near	explain	How does a heat pump work? Just tell me in a few paragraphs.
+lfg	should	lfg	Add dark mode to the settings page, fully hands-off, end with a PR.
+lfg	should	lfg	take it all the way: rate limiting on the public api
+lfg	should	lfg	I'm out until tonight. Take the CSV import from idea to pull request without pinging me for routine stuff.
+lfg	should	lfg	You handle everything on the referral discount, I only want to decide the things that are really mine as the owner.
+lfg	should	lfg	Pick up the autonomous run that got cut off yesterday from its last checkpoint and finish it through to the pull request.
+lfg	near	execute-plan	Implement the task file we wrote, one task at a time, and show me after each so I can check.
+lfg	near	agent-harness	Build the entire booking product overnight; you can't judge if it feels good, so add a separate skeptical grader.
+lfg	near	commit-and-pr	Commit what's here with a decent message and open the pull request.
+llm-evals	should	llm-evals	How do we measure whether our support chatbot's answers are actually good?
+llm-evals	should	llm-evals	new prompt better or not?? got nothing but vibes rn
+llm-evals	should	llm-evals	The summaries were fine last month, we swapped models, and now some customers say they miss key points.
+llm-evals	should	llm-evals	As a product manager I need proof the ticket classifier is trustworthy before we let it route real requests.
+llm-evals	should	llm-evals	Before changing the extraction prompt, pull recent production traces, label the failures, and build a test set we can rerun.
+llm-evals	near	optimize-metric	Cut the p95 latency of our search endpoint, and prove the gain beats the measurement noise.
+llm-evals	near	agent-patterns	Should this document triage be one model call, a chain, or a full autonomous agent?
+llm-evals	near	e2e-testing	Write browser tests checking the chat widget opens, sends a message and shows a reply.
+office-documents	should	office-documents	Fill in this PDF form with the data from clients.csv.
+office-documents	should	office-documents	merge these 3 pdfs n pull the tables into excel
+office-documents	should	office-documents	The totals in the budget file don't update when I change a number, it's all typed in by hand.
+office-documents	should	office-documents	I'm the office manager: update the prices in our Word contract template and keep the changes tracked so legal can see them.
+office-documents	should	office-documents	After the monthly query runs, drop the results into our existing slide template and render it to check nothing overflows.
+office-documents	near	plain-writing	Tighten the wording of this email to the board so it doesn't sound machine-written.
+office-documents	near	challenge-audit	Read my proposal deck and tell me where the argument is weak.
+office-documents	near	none	What's the keyboard shortcut to freeze the top row in Excel?
+optimize-metric	should	optimize-metric	Make the build faster; measure before and after so we know it really helped.
+optimize-metric	should	optimize-metric	bundle 2.4mb, get it under 1, one change at a time
+optimize-metric	should	optimize-metric	Our cloud bill for each request keeps creeping up and nobody knows where the money goes.
+optimize-metric	should	optimize-metric	The CEO wants signup conversion up, but I need numbers showing any change actually made a difference.
+optimize-metric	should	optimize-metric	The nightly report works but takes forty minutes; profile it, try improvements one by one, and keep only real wins.
+optimize-metric	near	debug	The page suddenly takes thirty seconds and times out since yesterday's deploy, something is broken.
+optimize-metric	near	llm-evals	Our judge says answers improved from 3.8 to 4.1, but is that quality gain real or noise?
+optimize-metric	near	persona-testing	The app feels laggy when I swipe on an old phone, go use it like a real person and measure the jank.
+parallel-agents	should	parallel-agents	I want one agent on the API, one on mobile and one on the web console, all at once. Set that up.
+parallel-agents	should	parallel-agents	2 claude sessions keep clobbering each others files + port 3000, help
+parallel-agents	should	parallel-agents	The app and the server were built side by side and now they disagree about what the order object looks like.
+parallel-agents	should	parallel-agents	I'm a founder with a deadline; can several AI coders work on this together without stepping on each other, and what would it cost?
+parallel-agents	should	parallel-agents	Before we split the checkout rewrite across worktrees, decide who owns which folders, freeze the event types and pick the merge order.
+parallel-agents	near	agent-patterns	Does our customer support feature need several agents inside the product, or is one with tools enough?
+parallel-agents	near	database-migrations	Two branches both created migration number 0042 and the table rename must not lock production; sort it out.
+parallel-agents	near	claude-code-fundamentals	I burn through tokens fast with my single coding session, how should I manage context and effort?
+persona-testing	should	persona-testing	Use our app like a brand new customer on a bad connection and report everything that blocks you.
+persona-testing	should	persona-testing	release fri, do exploratory qa w/ weird users pls
+persona-testing	should	persona-testing	All tests are green yet my mum couldn't finish ordering with the big font setting on.
+persona-testing	should	persona-testing	I manage the product and keep getting complaints from people on tiny phones that our developers can't reproduce.
+persona-testing	should	persona-testing	This branch reworked the booking calendar; click through it as different kinds of visitors, patch small breakages and list the rest.
+persona-testing	near	ux-challenge	Here's a screenshot of our settings screen, what's wrong with it from a usability point of view?
+persona-testing	near	e2e-testing	Script a Playwright run of the login flow so it's checked on every push.
+persona-testing	near	accessibility	Make the date picker work with keyboard only and meet the AA criteria for focus and labels.
+plain-writing	should	plain-writing	Make this announcement clear and short, it currently reads like marketing fluff.
+plain-writing	should	plain-writing	fix my pr description, sounds too chatgpt
+plain-writing	should	plain-writing	People reply to my messages asking what I actually want from them; it takes three paragraphs to get there.
+plain-writing	should	plain-writing	I run a charity and need this donor letter to sound like a person wrote it, with all the figures kept.
+plain-writing	should	plain-writing	After you finish the changelog entry, go over the README intro and cut the filler, hype and lists of three.
+plain-writing	near	challenge-audit	Is the argument in my funding memo convincing? Stress-test the reasoning before I send it.
+plain-writing	near	explain	I didn't understand what that log message means, can you tell me in simple terms?
+plain-writing	near	none	Translate "see you tomorrow" into French.
+plan	should	plan	The design is signed off; break it into ordered steps with files and tests before coding.
+plan	should	plan	got the ticket, sketch how ull tackle it b4 touching code
+plan	should	plan	This has about eight moving parts and last time we started typing right away and had to redo half.
+plan	should	plan	We've decided to renovate the kitchen ourselves; put the jobs in the right order with the risks for each.
+plan	should	plan	Our existing rollout document for single sign-on is too thin; flesh out interfaces, exact values and how we verify the whole thing.
+plan	near	brainstorm	I'd like some kind of community feature, not sure what yet, help me figure it out.
+plan	near	execute-plan	The task list is written and approved, start working through it now.
+plan	near	challenge-audit	Here's my migration proposal, review it critically and find the gaps.
+product-strategy	should	product-strategy	Help me write a strategy document for our new scheduling product.
+product-strategy	should	product-strategy	what shd we build next 6 months? need roadmap w/ kill criteria
+product-strategy	should	product-strategy	We ship lots of features but nobody can say what we're betting on or whether any of it is working.
+product-strategy	should	product-strategy	I'm pivoting my startup from consumers to clinics and need to rethink who it's for, what we drop and how we'll know.
+product-strategy	should	product-strategy	Before the next sprint, update the living roadmap file with our new direction so the team and agents read it first.
+product-strategy	near	ideate	Throw twenty feature ideas at me for the app, wild ones included, then filter them.
+product-strategy	near	brainstorm	Let's figure out what the shared calendar feature should do and who it's for.
+product-strategy	near	adapt-open-source	A client needs a helpdesk fast; which existing open-source platform do we build on, and what can we sell?
+prototype	should	prototype	Build me a quick throwaway version of the drag-to-reschedule calendar so I can feel whether it works before we commit
+prototype	should	prototype	spike 3 diff approaches for offline sync, quick n dirty, then lets compare whch one to keep
+prototype	should	prototype	We've argued for an hour about whether the swipe triage will feel natural and nobody can settle it by talking
+prototype	should	prototype	As the founder I don't want to pay for the whole booking flow before seeing something clickable that tells us if customers get it
+prototype	should	prototype	Before we rewrite the editor, mock up both the inline and sidebar comment styles with fake data, then we pick the winner and bin the rest
+prototype	near	ideate	Give me a ranked list of possible directions for our onboarding, I don't have anything particular in mind yet
+prototype	near	execute-plan	The design for the export feature is approved, now implement it properly in the production code with tests
+prototype	near	brainstorm	I have a fuzzy notion of a loyalty program, ask me questions until we know who it is for and what it does
+review-diff	should	review-diff	Review my branch before I open the pull request
+review-diff	should	review-diff	can u look over teh diff and tell me if anything broke
+review-diff	should	review-diff	I changed a bunch of stuff in checkout and I have a bad feeling something else stopped working, check the changes
+review-diff	should	review-diff	I'm the product manager and a contractor sent a PR touching our pricing page, can you check it is safe to take in?
+review-diff	should	review-diff	Finish wiring the CSV import, then go through everything you changed for bugs, security holes and missing tests before we land it
+review-diff	near	address-review-feedback	Sarah left eleven comments on my pull request, go through them and fix what is actually valid
+review-diff	near	review-policy	Which of our pull requests really need a human reviewer and which can merge on bot approval alone?
+review-diff	near	web-app-security	Do a full security baseline of the whole app before launch, not just what changed this week
+review-policy	should	review-policy	Define which changes need human review and who has to approve them
+review-policy	should	review-policy	too many agent PRs, we cant keep up. how do we decide wht needs a 2nd pair of eyes
+review-policy	should	review-policy	Everyone just clicks approve without reading anymore and last month a broken billing change sailed straight through
+review-policy	should	review-policy	I run a small team and nobody understands the code the bots wrote, what rules should we put in place?
+review-policy	should	review-policy	We're turning on coding agents for the whole repo next sprint, set up per-folder approval rules so payments and login always get two humans
+review-policy	near	review-diff	Here is PR 482 touching the payment retry logic, review it and tell me what could go wrong
+review-policy	near	challenge-audit	Poke holes in this RFC I wrote about moving to trunk-based development before I send it around
+review-policy	near	none	Add my colleague as a reviewer on the open pull request
+session-retro	should	session-retro	Look back at this session and figure out why it went so badly
+session-retro	should	session-retro	why did tht take 2 hrs?? u kept redoing the same stuff
+session-retro	should	session-retro	I've told you three times not to touch the generated folder and you did it again today
+session-retro	should	session-retro	As the manager paying for this, yesterday's run burned a huge number of tokens for a tiny change, what in our setup caused that?
+session-retro	should	session-retro	Before we start the next ticket, go through the last few agent transcripts and fix whatever in our instructions keeps sending it the wrong way
+session-retro	near	debug	The nightly export job crashes with a null pointer since Tuesday, find out why
+session-retro	near	capture-learning	Remember that our staging database needs the VPN on, write that down somewhere it will be picked up
+session-retro	near	claude-code-fundamentals	I'm new to this tool, how should I structure my day so sessions stay short and cheap?
+showcase-parity	should	showcase-parity	Our trailer for the 3D configurator looks way nicer than the actual app, close that gap
+showcase-parity	should	showcase-parity	live scene looks like crap vs the hero vid, fix pls
+showcase-parity	should	showcase-parity	The moment someone spins the camera around themselves it all falls apart, flat walls and empty backsides everywhere
+showcase-parity	should	showcase-parity	Investors loved the demo film but then opened the product and asked if it was the same thing, I need them to match
+showcase-parity	should	showcase-parity	We're building a three.js showroom for the launch and it must hold up from any angle with free orbit, not just the scripted flythrough
+showcase-parity	near	ai-motion-design	Make a 40 second launch video in code for our analytics product with a proper storyboard
+showcase-parity	near	spatial-3d	Check my generated bracket model for floating parts and walls too thin to print
+showcase-parity	near	anti-slop-ui	Design a landing page for our 3D studio that doesn't look like every other AI template
+simulation-twin	should	simulation-twin	Build a digital twin of our warehouse with picking robots and a 3D view
+simulation-twin	should	simulation-twin	need sim of delivery fleet, break a truck n see what happens, compare w normal day
+simulation-twin	should	simulation-twin	Our factory animation looks busy but nobody can tell whether the throughput numbers are actually right
+simulation-twin	should	simulation-twin	I'm the ops director and I want to try what happens if a loading dock closes before we spend money on it
+simulation-twin	should	simulation-twin	For the client pitch, make a traffic model where we can inject a road closure, replay it identically each time and let the assistant propose reroutes
+simulation-twin	near	spatial-3d	Turn this photo of a floor layout into a 3D building and tell me which dimensions you guessed
+simulation-twin	near	interactive-lesson	Make a little app where students drag resistor values and watch the current change, with the equation updating
+simulation-twin	near	story-explainer	Show our board how the order pipeline is architected with a click-through animated site
+spatial-3d	should	spatial-3d	Generate a 3D model of this mounting bracket from code and verify the geometry
+spatial-3d	should	spatial-3d	floorplan pic -> 3d house pls, dont invent stuff
+spatial-3d	should	spatial-3d	The furniture in the generated room floats above the floor and two walls run right through each other
+spatial-3d	should	spatial-3d	I have a sketch of my cafe layout and my address, I'd like to see it and the neighbouring buildings in three dimensions
+spatial-3d	should	spatial-3d	Our app lets users describe a garden in words and the model returns a scene, make sure what comes back is validated and sits on the ground
+spatial-3d	near	anti-slop-ui	The colours and lighting of our WebGL hero scene look generic, give it a real identity
+spatial-3d	near	simulation-twin	Simulate our factory line with failures and what-if comparisons shown in a 3D view
+spatial-3d	near	none	What file extension should I use to export a mesh for my 3D printer?
+story-explainer	should	story-explainer	Make an interactive animated site that walks people through our system architecture
+story-explainer	should	story-explainer	need clickable arch story for thursday mtg, scenes + dots moving, EN and FR
+story-explainer	should	story-explainer	Every time I present how the services talk to each other with static boxes, the sponsors glaze over and lose the thread
+story-explainer	should	story-explainer	I'm not technical and need to show the steering committee how an invoice travels through our platform, something they can step through
+story-explainer	should	story-explainer	We onboard two new devs next month, turn the repo's request flow into chapters they can click through and host it privately for the team
+story-explainer	near	explain	Why does this service retry three times before giving up? Walk me through it from the code
+story-explainer	near	ai-motion-design	Produce a short video animation of our data flowing between services for the conference opening
+story-explainer	near	interactive-lesson	Teach newcomers how TCP congestion works by letting them change the packet loss and watch
+test-first	should	test-first	Add the discount rule using TDD
+test-first	should	test-first	fix rounding bug in totals, write failing test b4 u touch the code
+test-first	should	test-first	Every time we fix this date parsing thing it quietly breaks again a few weeks later, I want the next change locked down
+test-first	should	test-first	I'm the product owner and I want proof each new pricing rule behaves as described before anyone builds it
+test-first	should	test-first	Implement the rate limiter in the API with a unit test for each limit case written ahead of the implementation, then tidy it up
+test-first	near	e2e-testing	Set up Playwright and cover the signup to first purchase journey in the browser
+test-first	near	verify-before-done	You said the tests pass, actually run them now and show me the output before I merge
+test-first	near	llm-evals	I want to know whether the new prompt for our ticket classifier is better than the old one
+ui-motion	should	ui-motion	Add a nice transition when the side drawer opens and closes
+ui-motion	should	ui-motion	modal anim feels sluggish n cheap, fix
+ui-motion	should	ui-motion	Deleting a row makes everything below jump abruptly and hovering the cards feels a bit too much
+ui-motion	should	ui-motion	Our customers say the app feels clunky when menus pop in, can you make it feel smoother and calmer?
+ui-motion	should	ui-motion	While you redo the settings page, make the tabs and toasts animate tastefully and respect people who turned motion off in their system
+ui-motion	near	ai-motion-design	Make a 20 second animated logo and promo clip for our social channels
+ui-motion	near	ui-states-feedback	Should the orders list show a skeleton or a spinner while it loads, and after how long?
+ui-motion	near	persona-testing	Measure how laggy scrolling is on an old Android phone and tell me the numbers
+ui-states-feedback	should	ui-states-feedback	Add loading, empty and error states to the orders table
+ui-states-feedback	should	ui-states-feedback	page flickrs on load n shows blank when no data, fix
+ui-states-feedback	should	ui-states-feedback	A customer with a 90 character company name and zero invoices makes the dashboard look completely broken
+ui-states-feedback	should	ui-states-feedback	I'm the founder and honestly the app feels half-baked whenever the internet is slow or something fails
+ui-states-feedback	should	ui-states-feedback	Ship the favourites button so it updates instantly, rolls back if the server refuses and offers an undo after removing something
+ui-states-feedback	near	forms-ux	Users give up on our signup because the validation yells at them while they are still typing
+ui-states-feedback	near	e2e-testing	Write browser tests that assert the empty and error views appear when the API fails
+ui-states-feedback	near	ux-challenge	Here's a screenshot of our dashboard, tell me what is confusing about it
+ux-challenge	should	ux-challenge	Audit the usability of our checkout screen
+ux-challenge	should	ux-challenge	whats wrong w this UI? screenshot attached
+ux-challenge	should	ux-challenge	People keep clicking the wrong button and then emailing support to ask where their draft went
+ux-challenge	should	ux-challenge	I'm a sales lead and prospects look lost during our demo, can you tell me what is confusing about the product?
+ux-challenge	should	ux-challenge	Here's the wireframe for the new admin flow, before the team builds it, tear it apart from a user's point of view
+ux-challenge	near	accessibility	The tender requires WCAG AA, check contrast, keyboard navigation and focus order on our portal
+ux-challenge	near	persona-testing	Have some fake first-time users on a small phone actually use the running site and report where they get stuck
+ux-challenge	near	challenge-audit	Review this product proposal and tell me what I'm missing before I send it
+verify-before-done	should	verify-before-done	Before you tell me it's fixed, actually run it and show me the proof
+verify-before-done	should	verify-before-done	u sure its deployed? check 4 real
+verify-before-done	should	verify-before-done	Last time you said everything was green and it blew up in front of the customer the next morning
+verify-before-done	should	verify-before-done	I'm about to tell the client the release is ready, confirm what has really been checked and what hasn't
+verify-before-done	should	verify-before-done	Finish the migration script and before writing the ticket update, run it and report exactly what you observed versus assumed
+verify-before-done	near	test-first	Start the new tax calculation by writing a failing test, then make it pass
+verify-before-done	near	review-diff	Read through my colleague's changes and flag any regressions
+verify-before-done	near	agent-harness	Set up a separate skeptical evaluator that clicks through the app our agent builds overnight
+voice-agent	should	voice-agent	Add a voice mode with a mic button to our assistant
+voice-agent	should	voice-agent	mic indicator dosnt light up, works in chrome only
+voice-agent	should	voice-agent	When I talk over the assistant it just keeps droning on and then says the same sentence twice
+voice-agent	should	voice-agent	Our technicians need to use the app hands-free on site, and in my demo it sat silent for five seconds after each question
+voice-agent	should	voice-agent	Before we announce spoken replies to customers, prove it works on production with a test account and handle the speech vendor being down
+voice-agent	near	agent-ux	Design the panel that shows what our agent is doing and lets users approve actions before it runs them
+voice-agent	near	llm-evals	The assistant's answers are often wrong or too long, set up a way to measure quality
+voice-agent	near	none	Transcribe this one meeting recording into a text file
+web-app-security	should	web-app-security	Harden our API to a solid security baseline before release
+web-app-security	should	web-app-security	r we safe 2 launch? keys might be in the frontend lol
+web-app-security	should	web-app-security	A user just told me that by changing the number in the URL they can see someone else's orders
+web-app-security	should	web-app-security	I'm a founder with a vibe-coded app and a paying customer asking if their data is protected, what should we check?
+web-app-security	should	web-app-security	While adding the admin area, make sure permissions are enforced on the server, database tables aren't open to anyone and the packages are real
+web-app-security	near	review-diff	Review the changes on this branch for bugs and risks before I merge it
+web-app-security	near	agent-patterns	Our agent reads incoming emails and can send money, how do we stop hidden instructions hijacking it?
+web-app-security	near	e2e-testing	Write browser tests that log in as two different users and check the main flows
+workflow-map	should	workflow-map	Which skill should I use for this?
+workflow-map	should	workflow-map	ok wht do i do next? im lost
+workflow-map	should	workflow-map	I've got half-written notes, some code already, and no idea where I am in the process anymore
+workflow-map	should	workflow-map	I'm not a developer and have a big feature request coming, where do we even begin with this toolkit?
+workflow-map	should	workflow-map	We're starting a fairly large refactor of the billing module, before doing anything tell me which step we are at and what to run
+workflow-map	near	plan	The design is agreed, break it down into ordered tasks with files and tests
+workflow-map	near	lfg	Take this ticket all the way to an open pull request, hands-off, without stopping to ask me
+workflow-map	near	none	Rename the variable usr to user in this file
+write-skill	should	write-skill	Create a new skill that teaches the agent how we do releases
+write-skill	should	write-skill	my skill never triggers, fix the desc
+write-skill	should	write-skill	I wrote instructions for our deploy steps in that folder and the agent just ignores them every single time
+write-skill	should	write-skill	As team lead I want our onboarding checklist packaged so anyone's assistant follows it the same way
+write-skill	should	write-skill	Merge our two overlapping SKILL.md files into one with reference files and check it behaves better with it than without
+write-skill	near	capture-learning	We just found that the API rejects dates without a timezone, note that so it is not forgotten
+write-skill	near	challenge-audit	Audit this existing SKILL.md and tell me what is weak in it, don't rewrite it
+write-skill	near	session-retro	The agent skipped several of our skills all afternoon and wasted time, investigate the whole session
+ui-research	should	ui-research	Before we build the filter bar for the orders table, look at how real products like Linear, Stripe and Airtable handle it and tell me which approach we should take.
+ui-research	should	ui-research	cmd+k palette - how do the good apps do it?? need 1 answer w/ proof not a list of optoins, havent built anythign yet
+ui-research	should	ui-research	Every time we add bulk actions to a table we argue for a week about checkboxes versus a floating toolbar. Settle it with evidence from products that already shipped this.
+ui-research	should	ui-research	I'm the founder, not a designer. Our notification inbox is next on the roadmap and I want it to work like the best ones out there. What should we copy and why?
+ui-research	should	ui-research	Next sprint we add a shipping step to checkout in the Next.js store. Before any code, read our current flow, compare a handful of live stores, and come back with the one layout to build.
+ui-research	near	ux-challenge	Our settings screen has been live for a year and people keep getting lost in it. Go through it and tell me what is wrong with the usability.
+ui-research	near	anti-slop-ui	The landing page looks like every other generated SaaS template. Give the whole page a look of its own, with real typography and colour choices.
+ui-research	near	ui-states-feedback	We settled on the side-panel filter design. Now add the loading skeleton, the no-results view and the error message so it holds up with real data.

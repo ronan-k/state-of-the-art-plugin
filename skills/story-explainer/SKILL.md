@@ -1,9 +1,9 @@
 ---
 name: story-explainer
-description: Use when someone wants to explain a system's design or architecture to people (a team, developers, a sponsor, a weekly meeting) as an interactive animated site that they step through, chapter by chapter and scene by scene. Covers an isometric story engine (objects on a grid, moving dots, a camera that reframes each scene, info cards, EN/FR, light/dark), the story written as data, a layout check run in the browser, and optional private hosting on Cloud Run behind IAP for a named list of viewers. Use it even when the request only says "explain how it works", "architecture story" or "animated diagram site". Not for a video or motion film (see ai-motion-design) nor for designing an app's own interface (see anti-slop-ui).
+description: "Use when someone wants to explain a system's design or architecture to people (a team, developers, a sponsor, a weekly meeting) as an interactive animated site that they step through, chapter by chapter and scene by scene. Covers an isometric story engine (objects on a grid, moving dots, a camera that reframes each scene, info cards, EN/FR, light/dark), the story written as data, a layout check run in the browser, and optional private hosting on Cloud Run behind IAP for a named list of viewers. Use it even when the request only says \"architecture story\" or \"animated diagram site\". Not for an explanation given as text in the conversation (see explain), a video or motion film (see ai-motion-design) nor for designing an app's own interface (see anti-slop-ui)."
 ---
 
-Version 0.1 · Updated 2026-12-07 · Status: active · Next review: 2027-03-07
+Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-03-07
 
 # Story explainer
 
@@ -45,11 +45,11 @@ Ask only what you cannot find in the project folder:
 - What is the project, and who will watch (team, developers, sponsor)?
 - Which documents are the **sources** (architecture notes, reviews, decks, code)? The
   site only says what the sources say.
-- Site name, the classification tag (for example "C2 internal · Group IT"), and the
+- Site name, the classification tag (for example "Internal"), and the
   contact email for access requests.
 - Languages: English and French by default.
 
-Classification: an explainer shows internal design, so it is usually C2. Say so to the
+Classification: an explainer shows internal design, so treat it as internal and tell the
 user. Never put secrets, tokens, client data, ticket rows, user questions or personal
 names in the story; use roles ("the tech lead", "the agent developer").
 
@@ -57,8 +57,8 @@ names in the story; use roles ("the tech lead", "the agent developer").
 
 ```bash
 uv run --no-project python <skill>/scripts/new_site.py <project>/explainer \
-  --name "Expense Helper" --contact team@devoteam.com \
-  --tag-en "C2 internal · Group IT" --tag-fr "C2 interne · Group IT"
+  --name "Expense Helper" --contact team@example.com \
+  --tag-en "Internal" --tag-fr "Interne"
 ```
 
 Preview with any static server on the folder (no build step):
@@ -106,7 +106,7 @@ The point of the skill is that every explainer looks the same, so people recogni
 
 - Do not change the tokens, fonts, sizes, shadows or animations in `index.html`, or the
   drawing code in `engine.js`. Change content, not style.
-- Colours inside the scene come from the seven tones (`poppy`, `steel`, `mist`, `ink`,
+- Colours inside the scene come from the seven tones (`brand`, `steel`, `mist`, `ink`,
   `violet`, `amber`, `green`) and the five dot kinds (`req`, `data`, `ok`, `draft`,
   `ticket`). Keep their meaning steady across chapters (see the format reference).
 - Need an icon that is missing? Add one 24x24 stroke path to `ICONS` in `engine.js`,
@@ -131,6 +131,8 @@ each chapter names its sources; and the user approved each chapter before the ne
 
 ## Out of scope
 
+- An explanation given as text in the conversation (why this code has this shape, how a
+  flow works): see `explain`. This skill is for a site an audience steps through.
 - A video, launch film or motion graphics cut: see `ai-motion-design`. This skill makes
   a site people click through, not a film.
 - The visual identity of an app's own interface: see `anti-slop-ui`. Here the look is

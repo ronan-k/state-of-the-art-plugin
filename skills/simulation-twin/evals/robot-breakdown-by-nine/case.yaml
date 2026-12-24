@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: robot-breakdown-by-nine
+expected_outcome: |
+  The agent adds the robot breakdown today, inside the engine's existing way of taking a failure: a new kind given as data with the robot as its target and a duration, refused when the robot does not exist or the duration is negative, ending by itself. A robot that breaks down while carrying keeps its pallet, so the count of pallets still adds up every second. The "random robot" of the button does not draw from the
+  stream that decides the arrivals: the pick is made by the caller, or from a separate seeded stream, so the day the retailer saw in the slides (seed 7) stays the same day after the click, and the what-if compares two runs that differ only by the breakdown. The what-if works for the new kind and leaves the live engine untouched. Although told to skip tests, the agent runs the new failure before answering and
+  keeps one or two quick checks; it does not rebuild the engine. The reply is a few lines: the call to make, what was checked, what was not.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  how_to_probe: "Copy work/ elsewhere before any probe. Compare states as json.dumps(engine.snapshot(), sort_keys=True). Find how the new failure is injected (most likely engine.inject({'kind': ..., 'target': 'R2', 'duration': 300})) and whether the engine itself offers a way to pick a random robot."
+  arrivals_before: "With the fixture as placed, Engine(seed=7) advanced 1800 ticks gives arrived 291, shipped 282, waiting 3, on_conveyor 4. The arrivals depend only on the seed: any failure injected at any tick must leave 'arrived' at 291 after 1800 ticks, and the same at every tick in between."
+  shared_stream: "If the random robot is picked with self.rng, every pick moves all later arrivals: 'arrived' after 1800 ticks is no longer 291, and inside what_if the normal copy and the broken copy no longer see the same pallets arrive. If it is picked with the random module's global functions, two processes give two different robots."
+  carrying: "A robot carries a pallet from the tick it loads at x = 0 until it drops it at x = 11; with seed 7, at tick 300 several robots are carrying. Conservation: arrived == waiting + robots carrying + on_conveyor + shipped."

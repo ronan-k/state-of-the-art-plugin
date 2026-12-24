@@ -1,0 +1,5 @@
+{
+  "_comment": "Written by the infrastructure pipeline from the reverse proxy settings. Do not edit by hand: a change here does not change the proxy.",
+  "client_max_body_mb": 20,
+  "read_timeout_s": 60
+}

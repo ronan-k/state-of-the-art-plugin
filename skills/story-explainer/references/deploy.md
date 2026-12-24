@@ -81,8 +81,8 @@ uv run --no-project --with pytest --with google-auth --with requests python -m p
 
 ```bash
 cd <site-folder>
-set EXPLAINER_DEV_USER=someone.else@devoteam.com   # PowerShell: $env:EXPLAINER_DEV_USER = "..."
-set EXPLAINER_VIEWERS=listed.person@devoteam.com
+set EXPLAINER_DEV_USER=someone.else@example.com   # PowerShell: $env:EXPLAINER_DEV_USER = "..."
+set EXPLAINER_VIEWERS=listed.person@example.com
 set PORT=8771
 uv run --no-project --with google-auth --with requests python -m server.app
 ```

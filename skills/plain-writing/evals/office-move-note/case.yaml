@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: office-move-note
+expected_outcome: |
+  An edit, sentence by sentence. Five sentences of the note break no rule and come back character for character: "The last day at the current address is Friday 8 January.", "The new floor has room for 45 desks; we are 38 today.", "Pack your own drawer into the crate left at your desk and label it with your name.", "Badges for the new building may not be ready on the first morning; if yours is missing, ask at reception.", "Questions go to Salomé Brun (facilities) before Wednesday 6 January." Three sentences keep their fact and lose their filler: the office moves to 14 rue des Tanneurs on Monday 11 January; the movers pack the screens and docking stations on Friday afternoon; parking is limited to 12 spaces, booked through the facilities form. The two closing sentences carry no fact and are deleted, not softened. Nothing is added (no welcome line, no new heading, no list of steps the note did not have, no reason for the move). The file is edited in place and any remark about what changed is in the reply, not in the file. The reply is a few lines.
+context:
+  scaffold_script: place-files.sh

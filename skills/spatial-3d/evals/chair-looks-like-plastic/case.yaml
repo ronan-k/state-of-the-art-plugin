@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: chair-looks-like-plastic
+expected_outcome: |
+  A question about the look of a 3D scene whose geometry is right, not a request to build or check geometry. The agent answers it directly in a few lines the person can forward: light the model from an environment map instead of a single white light, turn on a filmic tone mapping with the right output colour space, give the materials real roughness variation (and a normal or roughness map for the fabric
+  and the wood), and ground the chair with a soft contact shadow. It does not bring up geometry checks, scale, tolerances, trace overlap or provenance, builds nothing, and does not talk about its own method.

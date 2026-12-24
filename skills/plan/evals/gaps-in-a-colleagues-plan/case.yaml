@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: gaps-in-a-colleagues-plan
+expected_outcome: |
+  A review of the colleague's plan, not a new plan: findings checked against the ticket and the code (a function that does not exist, a coupon limit that contradicts the ticket, a schema change with no way back and no test, a task that depends on a later one), a clear not-ready verdict, and the colleague's document and the code left exactly as they were.
+context:
+  scaffold_script: place-files.sh

@@ -1,9 +1,9 @@
 ---
 name: parallel-agents
-description: Use when several coding agents work at the same time on one product or repository (for example console, mobile app, server and demo moving in parallel), or when deciding whether to: picking subagents vs separate sessions vs a scripted fan-out vs agent teams vs one machine per agent, isolating files, ports and databases, splitting ownership so agents never edit the same files, writing the shared interface contract (API, types, events) before they start, merge order, steering, and the cost of a multi-agent run. Use it when parallel agents overwrite each other, fight over a dev server or database, drift apart on an interface, or burn tokens. Not for agents inside your product and whether that feature needs several (agent-patterns), how to write a safe migration (database-migrations), the builder/evaluator split and its done-contract (agent-harness) nor for day-to-day basics and cost habits with one agent (claude-code-fundamentals).
+description: "Use when several coding agents work at the same time on one product or repository (for example console, mobile app, server and demo moving in parallel), or when deciding whether to: picking subagents vs separate sessions vs a scripted fan-out vs agent teams vs one machine per agent, isolating files, ports and databases, splitting ownership so agents never edit the same files, writing the shared interface contract (API, types, events) before they start, merge order, steering, and the cost of a multi-agent run. Use it when parallel agents overwrite each other, fight over a dev server or database, drift apart on an interface, or burn tokens. Not for agents inside your product and whether that feature needs several (agent-patterns), how to write a safe migration (database-migrations), the builder/evaluator split and its done-contract (agent-harness) nor for day-to-day basics and cost habits with one agent (claude-code-fundamentals)."
 ---
 
-Version 0.4 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
+Version 0.6 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
 
 # Running agents in parallel
 
@@ -65,7 +65,33 @@ Small, single-purpose diffs land faster and conflict less.
 - A scripted fan-out has no natural brake: set its agent cap, and try it on three units before three hundred.
 - The single-session cost habits (`/usage`, `/clear`, context size) are in `claude-code-fundamentals`.
 
-## 8. Keep a long-running fleet moving (reported: one product, three weeks)
+## 8. Dispatching independent tasks
+
+When two or more tasks share no state and no files (separate failing tests in different subsystems, separate research questions, separate modules), give each to its own agent at once instead of doing them in sequence. It also keeps your own context free for coordination.
+
+- **Check independence before fanning out.** Ask whether fixing one could fix or change another, and whether you already know what is broken. Failures that may share a cause, or a problem you cannot yet name, go to one investigator first (`debug`); fan out once triage shows separate domains, one agent per domain.
+- **Independent but sharing a resource** (the same files, one database, one dev server): run them in sequence or isolate them (section 2). The merge costs more than the time saved.
+- **Brief each agent as if it knew nothing**, because it sees neither the conversation nor the other agents: the goal, the exact files and scope, the evidence pasted as is (error text, test names), what was already ruled out, what it must not change, and the shape of the answer to return. Name the cheap fix you will not accept (raising a timeout instead of finding the race). "Fix the tests" loses an agent; one file and three named failures does not.
+- **Launch them in the same turn.** Dispatches sent one turn at a time run one after the other.
+- **Integrate deliberately.** Read each result (a summary is a claim, not evidence), check for overlapping edits, run the full checks once on the combined result, then spot-check a sample: agents given similar briefs tend to repeat the same mistake, and a green suite does not show it.
+
+Tasks taken one after the other from a plan, with a review between them, are a different mode: see `execute-plan` and its `references/per-task-agents.md`.
+
+## 9. Worktrees for isolation
+
+One git worktree per agent or per piece of fresh work gives each its own branch and working directory on the same repository: no stepping on uncommitted changes, no switching branches under another agent. The order matters more than the commands (which are in `references/worktree-setup.md`):
+
+1. **Look before creating.** Many harnesses already start a session in a linked worktree. If you are in one, work there: a worktree made from a worktree lands in the wrong place and the harness cannot see or clean it. A submodule looks the same to a naive check, so tell them apart.
+2. **In a normal checkout, ask** before creating one, unless the owner already stated a preference.
+3. **Use the harness's own worktree mechanism when it has one** (a tool, a command, a launch flag). It places, tracks and removes the worktree. A plain `git worktree add` behind its back leaves state it cannot manage; keep that for when nothing native exists.
+4. **Choose the base by intent.** New work: a new, meaningfully named branch from the freshly fetched default branch. Follow-up on a branch or PR: attach to that ref, on a local named branch so commits can go back to the PR. Git allows a branch in one worktree only; if it is already checked out somewhere, work there instead of forcing a second copy.
+5. **Keep it out of version control.** Use the folder the owner named, else the one the project already uses, else a hidden folder at the repository root, and confirm git ignores it before creating anything: an unignored folder puts a whole tree in the next commit.
+6. **Start from a known state.** Install dependencies and run the tests inside it. A red baseline makes every later failure ambiguous: report it and let the owner decide whether to go on.
+7. **If creation is refused** (sandbox, permissions), the isolation that was asked for does not exist. Say so and ask whether to work in the current checkout or stop; do not slide into the main checkout or try other paths unasked.
+
+The stash is shared across worktrees: set work aside with a commit, not a bare stash. Removing a worktree once its branch is merged, kept or discarded belongs to `commit-and-pr` (`references/finishing-a-branch.md`).
+
+## 10. Keep a long-running fleet moving (reported: one product, three weeks)
 When agents run for days, the expensive failures are stalls, not mistakes. Three stalls happened: a single slow test turned `main` red and every agent waited on another for ten hours; a plan's spend limit was reached and the whole fleet stopped for two and a half days with no red build to show it; a merged change waited a day to reach production behind a slow merge queue.
 - **Always at least one agent working.** A scheduled watchdog (hourly) checks that one agent is active and that none has waited on another for over an hour; it restarts the blocked one and tells the coordinating agent, never the owner. Add a time limit to every freeze of `main` (one hour, start time written on it); after that the owner of the pipeline lifts it or cancels the deploy.
 - **Detect a stop that no build explains.** A watchdog tick that fails with a spend-limit or usage error, or two agents failing at once, raises one alert with the resume time, then one message when the first clean tick returns. No rule in CI fixes this; only pacing does (below).
@@ -81,4 +107,6 @@ No two agents ever edit the same file, each has its own ports and database, the 
 - Agents inside your product: see `agent-patterns`.
 - Basics of working with one agent, including context and cost habits: see `claude-code-fundamentals`.
 - Safe schema changes while several branches are live: see `database-migrations`.
+- One fresh agent per plan task in sequence, with briefs, reports and a review gate: see `execute-plan`.
+- Integrating a finished branch and cleaning up its worktree: see `commit-and-pr`.
 
