@@ -3,7 +3,7 @@ name: blind-review
 description: Use before a choice that is hard to undo, when work goes in circles, or when you wonder how someone else would have done it: find out which expertise or problem is at stake, pick the professional team that owns it, ask a fresh agent playing a named professional, from a description with no brand and none of your choices, freeze its answer, then compare it with what you built. Variants cover a free mockup, first-time users, a panel, a duel, an adversary and a cold reader. Not for critiquing a document the reviewer is meant to read (challenge-audit), judging a build against its contract (agent-harness), agents using the running app (persona-testing) nor studying shipped products for one component (ui-research).
 ---
 
-Version 0.2 · Updated 2026-12-26 · Status: to verify · Next review: 2027-01-25
+Version 0.3 · Updated 2026-12-26 · Status: to verify · Next review: 2027-01-25
 
 # Blind review: ask before you show
 
@@ -48,7 +48,7 @@ A new conversation is not enough by itself. A subagent does not get your chat, b
 
 In order of strength:
 1. A new session started in an empty directory outside the project, with customisations off (`claude --safe-mode` in Claude Code; managed policy still applies), or a chat with no memory, project or connector.
-2. The `blind-reviewer` agent shipped with this plugin: no file tools, and project instruction files left out (`omitClaudeMd`, Claude Code 2.1.271 or later). Git status can still reach it. A plugin installed during a session offers its agents only after a reload or a new session.
+2. The `blind-reviewer` agent shipped with this plugin: no file tools, and project instruction files left out (`omitClaudeMd`, Claude Code 2.1.271 or later). **Start the session from an empty folder**: inside a repository it still receives the git status snapshot (in a trial: folder path, branch, commit titles and file names, enough to know the product). From an empty folder it saw nothing of the project. A plugin installed during a session offers its agents only after a reload or a new session.
 3. A subagent told in its prompt not to look. This is a request, not a barrier.
 
 Hosted and team workspaces may add project notes or product-named skill descriptions to **every** subagent, including built-in ones that skip instruction files. There, only option 1 is blind: hand the person the message to paste in a chat outside the project. If they prefer a quick run anyway, label the result **not blind** and give agreement with your version no weight.
