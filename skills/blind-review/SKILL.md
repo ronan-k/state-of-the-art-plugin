@@ -1,6 +1,6 @@
 ---
 name: blind-review
-description: Use before a choice that is hard to undo, when work goes in circles, or when you wonder how someone else would have done it: ask a fresh agent playing a named professional, from a description with no brand and none of your choices, freeze its answer, then compare it with what you built. Variants cover a free mockup, first-time users, a panel, a duel, an adversary and a cold reader. Not for critiquing a document the reviewer is meant to read (challenge-audit), judging a build against its contract (agent-harness), agents using the running app (persona-testing) nor studying shipped products for one component (ui-research).
+description: Use before a choice that is hard to undo, when work goes in circles, or when you wonder how someone else would have done it: find out which expertise or problem is at stake, pick the professional team that owns it, ask a fresh agent playing a named professional, from a description with no brand and none of your choices, freeze its answer, then compare it with what you built. Variants cover a free mockup, first-time users, a panel, a duel, an adversary and a cold reader. Not for critiquing a document the reviewer is meant to read (challenge-audit), judging a build against its contract (agent-harness), agents using the running app (persona-testing) nor studying shipped products for one component (ui-research).
 ---
 
 Version 0.1 · Updated 2026-12-26 · Status: to verify · Next review: 2027-01-25
@@ -10,6 +10,14 @@ Version 0.1 · Updated 2026-12-26 · Status: to verify · Next review: 2027-01-2
 A reviewer who sees your work first comments on it: it improves what is there and rarely asks whether it should be there. A reviewer who answers the problem first, without your work, shows the choices you stopped seeing.
 
 Use it before a decision that is costly to reverse, when iterations stop bringing anything new, or when the person asks what others would do. Skip it for a bug with a known cause, or when the constraints leave only one answer.
+
+## 0. Ask what is at stake, then pick the team
+
+Before writing anything, ask the person one question: **which expertise do you want, or which problem are you trying to solve?** Skip it only when the request already answers, and then say what you understood.
+
+From the answer, name the **professional team that would own this subject** in a serious company: the trade that leads, then the two to four others whose work it touches, one line each on what they would look at. Base it on the problem, not on the solution already built; search the web when the field is unfamiliar. Show the team, then go on without waiting unless the person corrects it.
+
+The lead gets the first blind review. Each other member gets one, in its own conversation, when the stakes justify the cost (the panel variant).
 
 ## 1. Write the brand-free description
 
@@ -47,7 +55,7 @@ Then **probe**, once the first answer is saved: check it, then ask what the revi
 
 ## 3. Ask, then freeze
 
-The expert is the default mission. One precise trade per reviewer ("payments fraud analyst", not "expert"), one mission per conversation.
+The expert is the default mission. One precise trade from the team per reviewer ("payments fraud analyst", not "expert"), one mission per conversation.
 
 ```
 You are [precise trade]. Work only from this brief; if something is missing, assume and say so.
@@ -104,7 +112,7 @@ Same description, different mission. Prompts are in [missions.md](missions.md).
 
 ## Success criterion
 
-The description contains none of the removed items; the probe found no knowledge of the project; the first answer was saved before the reveal; and every gap has a verdict with its reason, with what was adopted or to be tested written where the work is tracked.
+The team was derived from the stated problem or expertise; the description contains none of the removed items; the probe found no knowledge of the project; the first answer was saved before the reveal; and every gap has a verdict with its reason, with what was adopted or to be tested written where the work is tracked.
 
 ## Out of scope
 
