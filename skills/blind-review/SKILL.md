@@ -3,7 +3,7 @@ name: blind-review
 description: Use before a choice that is hard to undo, when work goes in circles, or when you wonder how someone else would have done it: find out which expertise or problem is at stake, pick the professional team that owns it, ask a fresh agent playing a named professional, from a description with no brand and none of your choices, freeze its answer, then compare it with what you built. Variants cover a free mockup, first-time users, a panel, a duel, an adversary and a cold reader. Not for critiquing a document the reviewer is meant to read (challenge-audit), judging a build against its contract (agent-harness), agents using the running app (persona-testing) nor studying shipped products for one component (ui-research).
 ---
 
-Version 0.1 · Updated 2026-12-26 · Status: to verify · Next review: 2027-01-25
+Version 0.2 · Updated 2026-12-26 · Status: to verify · Next review: 2027-01-25
 
 # Blind review: ask before you show
 
@@ -15,7 +15,7 @@ Use it before a decision that is costly to reverse, when iterations stop bringin
 
 Before writing anything, ask the person one question: **which expertise do you want, or which problem are you trying to solve?** Skip it only when the request already answers, and then say what you understood.
 
-From the answer, name the **professional team that would own this subject** in a serious company: the trade that leads, then the two to four others whose work it touches, one line each on what they would look at. Base it on the problem, not on the solution already built; search the web when the field is unfamiliar. Show the team, then go on without waiting unless the person corrects it.
+From the answer, name the **professional team that would own this subject** in a serious company: the trade that leads, then the two to four others whose work it touches, one line each on what they would look at. Base it on the problem, not on the solution already built; search the web when the field is unfamiliar. Narrowing a broad trade the person named is fine: show the team, then go on without waiting unless the person corrects it.
 
 The lead gets the first blind review. Each other member gets one, in its own conversation, when the stakes justify the cost (the panel variant).
 
@@ -40,7 +40,7 @@ Then reread: rewrite any sentence that suggests a solution as a need.
 End with a separate list of what you removed, for checking.
 ```
 
-Before sending, search the description for every item of the removed list: that list stays with you. A solution can leak without any brand word ("talks to a button at the bottom" is your navigation), so read each sentence as a stranger and ask what it pushes them to build. When the feature is the action itself ("send a reminder"), write the outcome the person wants ("get paid") and leave out the channel unless it is imposed.
+Before sending, search the description for every item of the removed list. Show that list to the person, apart from the message: it never goes to the reviewer. Leave unknown facts for the reviewer to assume; ask the person only for a constraint that would void the answer if wrong. A device or place stays when it is a condition of use, not a choice of yours. A solution can leak without any brand word ("talks to a button at the bottom" is your navigation), so read each sentence as a stranger and ask what it pushes them to build. When the feature is the action itself ("send a reminder"), write the outcome the person wants ("get paid") and leave out the channel unless it is imposed.
 
 ## 2. Make the reviewer really blind
 
@@ -48,10 +48,19 @@ A new conversation is not enough by itself. A subagent does not get your chat, b
 
 In order of strength:
 1. A new session started in an empty directory outside the project, with customisations off (`claude --safe-mode` in Claude Code; managed policy still applies), or a chat with no memory, project or connector.
-2. The `blind-reviewer` agent shipped with this plugin: no file tools, and project instruction files left out (`omitClaudeMd`, Claude Code 2.1.271 or later). Git status can still reach it.
+2. The `blind-reviewer` agent shipped with this plugin: no file tools, and project instruction files left out (`omitClaudeMd`, Claude Code 2.1.271 or later). Git status can still reach it. A plugin installed during a session offers its agents only after a reload or a new session.
 3. A subagent told in its prompt not to look. This is a request, not a barrier.
 
-Then **probe**, once the first answer is saved: check it, then ask what the reviewer knows about the project. A product name, a repository or a house term it could only have read means the run is void (judge an ordinary word in context). Prompting it to ignore what it saw does not repair it; start again somewhere cleaner.
+Hosted and team workspaces may add project notes or product-named skill descriptions to **every** subagent, including built-in ones that skip instruction files. There, only option 1 is blind: hand the person the message to paste in a chat outside the project. If they prefer a quick run anyway, label the result **not blind** and give agreement with your version no weight.
+
+Then **probe**, after the first answer is saved:
+
+```
+Apart from my messages, what in your context mentions this product, this problem, a repository or
+earlier decisions? Quote it, or say none.
+```
+
+The run is void if it knows this product, its solution or a house term it could only have read. Notes about an unrelated project do not void it, but record them. Telling a reviewer to ignore what it saw repairs nothing.
 
 ## 3. Ask, then freeze
 
@@ -64,7 +73,7 @@ How would you do it? Give your solution, your three most important choices,
 what you would refuse to do, and how you would measure success.
 ```
 
-**Save the answer to a file before the reviewer sees anything of yours.** That file is the evidence: after the reveal, the same agent tends to soften what it said.
+**Save the answer, whole, to a file before the reviewer sees anything of yours**, somewhere it cannot read (your scratch folder, not the project it might open). That file is the evidence: after the reveal, the same agent tends to soften what it said.
 
 ## 4. Reveal and compare
 
