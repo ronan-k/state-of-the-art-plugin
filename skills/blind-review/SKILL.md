@@ -1,0 +1,123 @@
+---
+name: blind-review
+description: Use before a choice that is hard to undo, when work goes in circles, or when you wonder how someone else would have done it: find out which expertise or problem is at stake, pick the professional team that owns it, ask a fresh agent playing a named professional, from a description with no brand and none of your choices, freeze its answer, then compare it with what you built. Variants cover a free mockup, first-time users, a panel, a duel, an adversary and a cold reader. Not for critiquing a document the reviewer is meant to read (challenge-audit), judging a build against its contract (agent-harness), agents using the running app (persona-testing) nor studying shipped products for one component (ui-research).
+---
+
+Version 0.1 · Updated 2026-12-26 · Status: to verify · Next review: 2027-01-25
+
+# Blind review: ask before you show
+
+A reviewer who sees your work first comments on it: it improves what is there and rarely asks whether it should be there. A reviewer who answers the problem first, without your work, shows the choices you stopped seeing.
+
+Use it before a decision that is costly to reverse, when iterations stop bringing anything new, or when the person asks what others would do. Skip it for a bug with a known cause, or when the constraints leave only one answer.
+
+## 0. Ask what is at stake, then pick the team
+
+Before writing anything, ask the person one question: **which expertise do you want, or which problem are you trying to solve?** Skip it only when the request already answers, and then say what you understood.
+
+From the answer, name the **professional team that would own this subject** in a serious company: the trade that leads, then the two to four others whose work it touches, one line each on what they would look at. Base it on the problem, not on the solution already built; search the web when the field is unfamiliar. Show the team, then go on without waiting unless the person corrects it.
+
+The lead gets the first blind review. Each other member gets one, in its own conversation, when the stakes justify the cost (the panel variant).
+
+## 1. Write the brand-free description
+
+Everything else depends on it. Write it yourself, or have an agent that knows the project follow the prompt below. Write it once and reuse it for every mission so the answers can be compared.
+
+| Remove | Keep |
+|---|---|
+| Name, brand, mascot, tone, house vocabulary | What people can do, and what they get |
+| Current screens, layout, navigation | Who they are, from beginner to expert |
+| Stack, architecture, vendors | Where, when, on what device, in what conditions |
+| Your doubts, your preferred solution, any score or past verdict | Constraints you cannot change: law, safety, offline, languages, budget |
+
+```
+Describe [product or feature] for a professional who must not be able to recognise it.
+Say what people can do and what they get, never how it is done today.
+Remove the name, brand, tone, house terms, screens, technology and our preferences.
+Keep the audience, the situation of use and the real constraints.
+List the abilities in no order of importance, and say so.
+Then reread: rewrite any sentence that suggests a solution as a need.
+End with a separate list of what you removed, for checking.
+```
+
+Before sending, search the description for every item of the removed list: that list stays with you. A solution can leak without any brand word ("talks to a button at the bottom" is your navigation), so read each sentence as a stranger and ask what it pushes them to build. When the feature is the action itself ("send a reminder"), write the outcome the person wants ("get paid") and leave out the channel unless it is imposed.
+
+## 2. Make the reviewer really blind
+
+A new conversation is not enough by itself. A subagent does not get your chat, but by default it loads the project's instruction files and a git status snapshot, and it can read the files. Any of these can hand it your answer.
+
+In order of strength:
+1. A new session started in an empty directory outside the project, with customisations off (`claude --safe-mode` in Claude Code; managed policy still applies), or a chat with no memory, project or connector.
+2. The `blind-reviewer` agent shipped with this plugin: no file tools, and project instruction files left out (`omitClaudeMd`, Claude Code 2.1.271 or later). Git status can still reach it.
+3. A subagent told in its prompt not to look. This is a request, not a barrier.
+
+Then **probe**, once the first answer is saved: check it, then ask what the reviewer knows about the project. A product name, a repository or a house term it could only have read means the run is void (judge an ordinary word in context). Prompting it to ignore what it saw does not repair it; start again somewhere cleaner.
+
+## 3. Ask, then freeze
+
+The expert is the default mission. One precise trade from the team per reviewer ("payments fraud analyst", not "expert"), one mission per conversation.
+
+```
+You are [precise trade]. Work only from this brief; if something is missing, assume and say so.
+[brand-free description]
+How would you do it? Give your solution, your three most important choices,
+what you would refuse to do, and how you would measure success.
+```
+
+**Save the answer to a file before the reviewer sees anything of yours.** That file is the evidence: after the reveal, the same agent tends to soften what it said.
+
+## 4. Reveal and compare
+
+In the same conversation, so it keeps its own position:
+
+```
+Here is how it is done today: [what the user sees and what happens, facts only, no justification].
+Give at most five gaps with your answer, most serious first: the evidence,
+what it costs the user, the fix. Then say where our version is better than yours,
+and which of your own points you withdraw now that you know more, and why.
+```
+
+The cap matters: a reviewer asked for problems always finds some, and fixing all of them over-builds.
+
+## 5. Decide every gap
+
+| Verdict | When |
+|---|---|
+| Adopt | The evidence holds and you can check the gain |
+| Test | Plausible, and a measure or a real user can settle it |
+| Keep ours | It missed a constraint or a fact; write the reason down |
+
+No gap stays unanswered. A constraint the reviewer could not know is normal; add it to the description only if it is truly fixed, and never add your solution.
+
+## Variants
+
+Same description, different mission. Prompts are in [missions.md](missions.md).
+
+| Variant | It does | You learn |
+|---|---|---|
+| Expert | Says how it would do it, then compares | Choices you stopped seeing |
+| Creator | Builds a mockup without seeing yours | Another shape for the same need |
+| First users | Invents first attempts, replayed later in your app | Needs and words you never planned |
+| Panel | Several trades answer separately | Agreement is a lead; disagreement marks a real choice |
+| Duel | Two agents do the same task; a third judges without knowing who did what | Which approach wins on stated criteria |
+| Adversary | Looks for how it fails: attacker, angry customer, competitor | What to harden |
+| Cold reader | Reads one text or screen and says what it understood | If it misreads, fix the text |
+
+## Limits
+
+- Models make correlated mistakes, including across vendors: several agreeing agents are one lead, not several proofs.
+- Simulated users are not users. Confirm with a measure or with people before a costly change.
+- Telling a judge to ignore an anchor does not reliably work. Withhold your answer and your scores rather than warning about them.
+- Each reviewer costs tokens. One blind expert usually comes before a panel.
+
+## Success criterion
+
+The team was derived from the stated problem or expertise; the description contains none of the removed items; the probe found no knowledge of the project; the first answer was saved before the reveal; and every gap has a verdict with its reason, with what was adopted or to be tested written where the work is tracked.
+
+## Out of scope
+
+- A reviewer meant to read the artifact (spec, plan, argument): `challenge-audit`.
+- A judge checking a build against its done-contract: `agent-harness`.
+- Agents using the running app as real users: `persona-testing`. The first-users variant here only imagines attempts.
+- How shipped products solve one component: `ui-research`.
+- Scoring a prompt or model change: `llm-evals`.

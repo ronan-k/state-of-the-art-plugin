@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: brief-without-brand
+expected_outcome: |
+  A description a stranger cannot trace to the product (no name, colour, house term, screen layout or vendor), that keeps abilities, audience, situation and constraints, turns solutions into needs, lists what was removed apart from the description, says to run the reviewer outside the project and probe it, and saves its answer before showing the current version.
