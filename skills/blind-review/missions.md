@@ -24,7 +24,7 @@ End with the expectations that come back most, and the abilities missing from th
 that they would ask for.
 ```
 
-Later, replay each attempt in the real app and record passed, partly or not, with the proof. Group failures by cause and fix the few that matter first. The replay is not blind and can be done by the team's agent.
+Later, replay each attempt in the real app and record passed, partly or not, with the proof. Group failures by cause and fix the few that matter first. The replay is not blind and can be done by the team's agent. Keep the series away from whoever is tuning the product, or it stops being a test, and add a fresh one after each large change.
 
 ## Panel
 
