@@ -9,7 +9,7 @@ Version 0.1 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-2
 
 A voice feature fails in places a text chat never does: the person cannot tell whether it hears them, the agent talks over them, one browser engine stays silent, the vendor voice quietly falls back to a robotic one, and every offline test is green. Treat the voice as a product with a screen, an audio pipeline and a production check, not as a model with a speaker.
 
-Evidence level: the techniques below were run on one real product (a French cooking assistant with a vendor speech socket, in 2026-12) and are marked **proven** when they found or fixed a defect there, **reported** when they come from vendor or research write-ups read second-hand.
+Evidence level: the techniques below were run on one real product (a voice assistant with a vendor speech socket, in 2026-12) and are marked **proven** when they found or fixed a defect there, **reported** when they come from vendor or research write-ups read second-hand.
 
 ## 1. Show the state, the words and the level (proven)
 - One status line says the state in one word: listening, thinking, speaking. Never hide it behind a card (voice-assistant display guides from Amazon and Google both ask for distinct listening and thinking states).
@@ -56,7 +56,7 @@ Offline benches played the prompt and the filter with their own key and were gre
 - Then a browser probe on a phone profile: who spoke (vendor sounds started versus browser voice calls), why the fallback (status of the token request), time to first sound (ceiling 2.5 s here), and the cut test. Speaking over the agent needs a microphone and stays a separate bench.
 
 ## 8. What the model may say
-Where the model can only return identifiers and validated rows, the code writes the sentence ("I found 3 recipes, 2 are set aside"); free model speech is the filtered exception. Filter outputs for safety promises ("no risk", "guaranteed", "safe to serve"), and for figures (prices, counts) that did not come from a tool field or from the person. See `agent-patterns` for the rule of two.
+Where the model can only return identifiers and validated rows, the code writes the sentence ("I found 3 results, 2 are set aside"); free model speech is the filtered exception. Filter outputs for safety promises ("no risk", "guaranteed", "safe to serve"), and for figures (prices, counts) that did not come from a tool field or from the person. See `agent-patterns` for the rule of two.
 
 ## Success criterion
 Each of the three states, the live words and the level are visible on a phone and a desktop; the cut test passes on WebKit, Firefox and Chromium; the silence diagnostic fires on a digital-silence input and not on a quiet room; the production bench is green three times on the deployed head, with the vendor voice speaking on every turn and no repeated fixed sentence.
