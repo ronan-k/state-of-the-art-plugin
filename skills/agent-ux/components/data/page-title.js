@@ -6,9 +6,9 @@ import { play, motionOff, settle, tokenMs, tokenPx, tokenEasing, arrive } from '
 
 export class VgPageTitle extends VgElement {
   static props = {
-    /** The title: "Tonight, a leek tart" */
+    /** The title: "Tomorrow, the site visit" */
     heading: String,
-    /** The words of the title that carry it: "leek tart" */
+    /** The words of the title that carry it: "site visit" */
     accent: String,
     /** The line above, in small capitals: "Tuesday 22 December" */
     kicker: String,

@@ -1,35 +1,35 @@
-<vg-example id="overview" title="The market list" note="Tick a line: the box is swept in, the words fade while a line is drawn through them, the count moves on. Finish a section and it says so." width="480" card>
-  <vg-check-list id="ck" kicker="Saturday market" label="Four dinners" clearable></vg-check-list>
+<vg-example id="overview" title="The preparation list" note="Tick a line: the box is swept in, the words fade while a line is drawn through them, the count moves on. Finish a section and it says so." width="480" card>
+  <vg-check-list id="ck" kicker="Saturday conference" label="Four sessions" clearable></vg-check-list>
   <div class="ex-bar" data-nocode>
     <button type="button" id="ck-add">The assistant adds two</button>
-    <button type="button" id="ck-point">Point at the cream</button>
+    <button type="button" id="ck-point">Point at the projector</button>
     <button type="button" id="ck-reset">Start again</button>
   </div>
   <script type="module">
     const list = document.getElementById('ck');
     const start = () => {
       list.groups = [
-        { id: 'veg', label: 'Fruit and vegetables', items: [
-          { id: 'leeks', label: 'Leeks', amount: '1,5 kg', note: 'Leek tart, soup', done: true },
-          { id: 'lemons', label: 'Lemons, unwaxed', amount: '3' },
-          { id: 'potatoes', label: 'Potatoes that hold when boiled', amount: '2 kg', note: 'Raclette', done: true },
+        { id: 'print', label: 'Printed material', items: [
+          { id: 'programmes', label: 'Programmes', amount: '150', note: 'Welcome desk', done: true },
+          { id: 'badges', label: 'Name badges', amount: '120' },
+          { id: 'posters', label: 'Posters that survive the rain', amount: '12', note: 'Entrance', done: true },
         ] },
-        { id: 'dairy', label: 'Dairy', items: [
-          { id: 'cream', label: 'Thick cream', amount: '40 cl', note: 'Leek tart' },
-          { id: 'cheese', label: 'Raclette', amount: '800 g', note: 'Raclette' },
+        { id: 'room', label: 'Room', items: [
+          { id: 'projector', label: 'Projector', amount: '1', note: 'Main hall' },
+          { id: 'mics', label: 'Microphones', amount: '2', note: 'Main hall' },
         ] },
-        { id: 'dry', label: 'Dry goods', closed: true, items: [
-          { id: 'flour', label: 'Flour', amount: '1 kg' },
-          { id: 'pickles', label: 'Pickles', amount: '1 jar' },
+        { id: 'stationery', label: 'Stationery', closed: true, items: [
+          { id: 'markers', label: 'Markers', amount: '1 box' },
+          { id: 'tape', label: 'Tape', amount: '2 rolls' },
         ] },
       ];
     };
     start();
     document.getElementById('ck-add').addEventListener('click', () => {
-      if (list.groups.some((g) => g.items.some((i) => i.id === 'pears'))) return;
-      list.groups = list.groups.map((g) => (g.id === 'veg' ? { ...g, items: [...g.items, { id: 'pears', label: 'Pears, ripe for Sunday', amount: '4', note: 'You asked for a dessert', fresh: true }, { id: 'thyme', label: 'Thyme', amount: '1 bunch', note: 'Soup', fresh: true }] } : g));
+      if (list.groups.some((g) => g.items.some((i) => i.id === 'lanyards'))) return;
+      list.groups = list.groups.map((g) => (g.id === 'print' ? { ...g, items: [...g.items, { id: 'lanyards', label: 'Lanyards, in the club colour', amount: '120', note: 'You asked for them', fresh: true }, { id: 'signs', label: 'Door signs', amount: '6', note: 'Workshops', fresh: true }] } : g));
     });
-    document.getElementById('ck-point').addEventListener('click', () => list.point('cream'));
+    document.getElementById('ck-point').addEventListener('click', () => list.point('projector'));
     document.getElementById('ck-reset').addEventListener('click', start);
   </script>
 </vg-example>

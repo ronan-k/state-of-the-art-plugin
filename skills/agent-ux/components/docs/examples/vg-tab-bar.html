@@ -7,10 +7,10 @@
     const bar = document.getElementById('tb');
     bar.items = [{ id: 'home', label: 'Today', icon: 'home' }, { id: 'week', label: 'Week', icon: 'calendar' }, { id: 'bag', label: 'Orders', icon: 'bag', count: 2, countLabel: 'to collect' }, { id: 'me', label: 'You', icon: 'user' }];
     const pages = {
-      home: ['Today', [['Leek tart', 'Forty minutes, most of them in the oven', '19:30'], ['Cream', 'The only thing missing', '40 cl']]],
-      week: ['This week', [['Wednesday', 'Leek tart', '4 people'], ['Friday', 'Raclette with Nora', '6 people']]],
-      bag: ['Orders', [['Vegetable box', 'Ready at the Saturday market', 'To collect'], ['Olive oil, 3 litres', 'Chez Mina, until 20:00', 'To collect']]],
-      me: ['You', [['Things you avoid', 'Peanuts, raw onion', '2'], ['Delivery address', '14 rue des Tanneurs, Nantes', '']]],
+      home: ['Today', [['Site visit', 'Two hours, most of them on foot', '09:30'], ['Taxi', 'The only thing missing', '08:30']]],
+      week: ['This week', [['Wednesday', 'Design review', '4 people'], ['Friday', 'Workshop with Nora', '6 people']]],
+      bag: ['Orders', [['Name badges', 'Ready at the print shop', 'To collect'], ['Printer paper, 3 boxes', 'Chez Mina, until 20:00', 'To collect']]],
+      me: ['You', [['Things you avoid', 'Night flights, ferries', '2'], ['Delivery address', '14 rue des Tanneurs, Nantes', '']]],
     };
     const show = (id) => {
       const [title, rows] = pages[id];

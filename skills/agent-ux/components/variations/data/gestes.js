@@ -38,8 +38,8 @@ const build = (list, html, base, js) => list.map(({ css, ...v }) => ({ ...v, htm
 
 /* ---------- Arrivée de page ---------- */
 const lignes = (l) => l.map(([a, b]) => `<p class="li"><span>${a}</span><b>${b}</b></p>`).join('');
-const P1 = `<h4>Semaine</h4>${lignes([['Lundi', 'Soupe'], ['Mardi', 'Gratin'], ['Mercredi', 'Riz sauté']])}`;
-const P2 = `<h4>Achats</h4>${lignes([['Courge', '1 kg'], ['Crème', '20 cl'], ['Gruyère', '120 g']])}`;
+const P1 = `<h4>Semaine</h4>${lignes([['Lundi', 'Atelier'], ['Mardi', 'Budget'], ['Mercredi', 'Point client']])}`;
+const P2 = `<h4>Achats</h4>${lignes([['Ramettes', '2'], ['Colle', '2 tubes'], ['Feutres', '1 lot']])}`;
 const NAV2 = '<button data-va="0" data-actif>Semaine</button><button data-va="1">Achats</button>';
 const PGC = `${PG}
 .pg { padding: 16px; }
@@ -80,7 +80,7 @@ const arrivee = {
     V('crans', 'Par crans', 'Mécanique : sort par à-coups, comme d’une imprimante, une ligne à la fois.', `
 .pg[data-ici] { animation: a 520ms steps(5, end) both; }
 @keyframes a { from { transform: translateY(-100%); } }`),
-    V('calme', 'Calme', 'Calme : rien ne bouge, l’une s’efface, puis l’autre se révèle. Idéal le soir, ou en cuisine.', `
+    V('calme', 'Calme', 'Calme : rien ne bouge, l’une s’efface, puis l’autre se révèle. Idéal le soir, ou en réunion.', `
 .pg[data-part] { animation: b 320ms ease-in both; }
 .pg[data-ici] { animation: a 700ms 300ms ease-out both; }
 @keyframes a { from { opacity: 0; } }
@@ -98,7 +98,7 @@ const arrivee = {
 };
 
 /* ---------- Cascade des blocs ---------- */
-const recette = (t, a, b, c) => `<div class="b t" style="--i:0"><b>${t}</b></div><div class="b m" style="--i:1"><b>${a}</b><small>préparation</small></div><div class="b n" style="--i:2"><b>${b}</b><small>cuisson</small></div><div class="b l" style="--i:3">${c}</div><div class="b k" style="--i:4">Commencer</div>`;
+const fiche = (t, a, b, c) => `<div class="b t" style="--i:0"><b>${t}</b></div><div class="b m" style="--i:1"><b>${a}</b><small>préparation</small></div><div class="b n" style="--i:2"><b>${b}</b><small>réunion</small></div><div class="b l" style="--i:3">${c}</div><div class="b k" style="--i:4">Commencer</div>`;
 const BL = `${PG}
 .vue { height: 268px; }
 .pg { display: grid; grid-template: 52px 66px 56px 46px / 1fr 1fr; gap: 8px; padding: 12px; }
@@ -111,7 +111,7 @@ const BL = `${PG}
 const blocs = {
   id: 'cascade-blocs', montre: ['clic [data-va]'], name: 'Cascade des blocs', size: 's',
   spec: 'Même montée, bloc après bloc, 55 ms d’écart, plafonnée au cinquième.',
-  trigger: '« Une autre recette »',
+  trigger: '« Une autre fiche »',
   variants: build([
     V('actuel', 'Comme décrit', 'Poli : chaque bloc monte juste après le précédent.', `
 .b { animation: a 260ms cubic-bezier(.23, 1, .32, 1) calc(var(--i) * 55ms) backwards; }
@@ -157,7 +157,7 @@ const blocs = {
 @keyframes f { from { color: transparent; } }
 .b > * { animation-name: f2; }
 @keyframes f2 { from { opacity: 0; } }`),
-  ], deux(recette('Gratin de courge', '20 min', '40 min', 'Courge, crème, gruyère'), recette('Riz sauté', '10 min', '12 min', 'Riz, œufs, petits pois'), '<button data-va="+">Une autre recette</button>'), BL, pages),
+  ], deux(fiche('Revue du budget', '20 min', '40 min', 'Chiffres, écarts, choix'), fiche('Point client', '10 min', '12 min', 'Suivi, risques, suites'), '<button data-va="+">Une autre fiche</button>'), BL, pages),
 };
 
 /* ---------- Cascade des jours ---------- */
@@ -189,7 +189,7 @@ li:nth-child(-n+3) { transform-origin: 50% 100%; }
 li:nth-child(4) { font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
 li:nth-child(4) small { color: var(--ink); }
 @keyframes a { from { transform: scaleY(0); } }`),
-    V('gare', 'Tableau de gare', 'Mécanique : les palettes claquent plusieurs fois avant de tomber sur le bon plat.', `
+    V('gare', 'Tableau de gare', 'Mécanique : les palettes claquent plusieurs fois avant de tomber sur le bon titre.', `
 .pg { perspective: 500px; }
 li { animation: a 130ms steps(4, end) calc(var(--i) * 85ms) 3 backwards; }
 @keyframes a { from { transform: rotateX(90deg); background: var(--ink); color: var(--surface); } 60% { background: var(--sunken); } to { transform: none; } }`),
@@ -202,20 +202,20 @@ li { animation: a 900ms ${SPR} backwards; }
     V('pile', 'Pile', 'Lourd : dimanche tombe au fond, les autres jours s’entassent dessus.', `
 li { transform-origin: 50% 100%; animation: a 360ms calc((6 - var(--i)) * 72ms) backwards; }
 @keyframes a { 0% { transform: translateY(-280px); animation-timing-function: cubic-bezier(.7, 0, 1, .8); } 70% { transform: none; } 82% { transform: scaleY(.7); } 100% { transform: none; } }`),
-    V('les-jours-dabord', 'Les jours d’abord', 'Calme : les sept jours sont là tout de suite, les plats se révèlent doucement à côté.', `
+    V('les-jours-dabord', 'Les jours d’abord', 'Calme : les sept jours sont là tout de suite, les tâches se révèlent doucement à côté.', `
 li b { animation: a 520ms ease-in-out calc(80ms + var(--i) * 75ms) backwards; }
 @keyframes a { from { opacity: 0; } }`),
-    V('cahier', 'Cahier', 'À la main : on trace les lignes, puis chaque plat s’écrit de gauche à droite.', `
+    V('cahier', 'Cahier', 'À la main : on trace les lignes, puis chaque tâche s’écrit de gauche à droite.', `
 li { border: 0; background: linear-gradient(var(--muted) 0 0) 0 100% / 100% 1px no-repeat; animation: l 300ms ease-out calc(var(--i) * 40ms) backwards; }
 li:last-child { background: none; }
 li > * { animation: e 260ms linear calc(340ms + var(--i) * 130ms) backwards; }
 @keyframes l { from { background-size: 0 1px; } }
 @keyframes e { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }`),
-  ], deux(`<ul>${sept(['Soupe', 'Gratin', 'Riz sauté', 'Lentilles', 'Poisson', 'Pizza', 'Poulet'])}</ul>`, `<ul>${sept(['Quiche', 'Curry', 'Omelette', 'Pâtes', 'Tajine', 'Burger', 'Raclette'])}</ul>`, '<button data-va="0" data-actif>Cette semaine</button><button data-va="1">Suivante</button>'), JR, pages),
+  ], deux(`<ul>${sept(['Budget', 'Atelier', 'Point', 'Revue', 'Client', 'Démo', 'Bilan'])}</ul>`, `<ul>${sept(['Tri', 'Accueil', 'Rétro', 'Devis', 'Sondage', 'Audit', 'Wiki'])}</ul>`, '<button data-va="0" data-actif>Cette semaine</button><button data-va="1">Suivante</button>'), JR, pages),
 };
 
 /* ---------- Titre d'accueil ---------- */
-const PLATS = ['gratin de courge', 'riz sauté', 'soupe de lentilles'];
+const SUJETS = ['revue du budget', 'point client', 'bilan du mois'];
 const TT = `
 .box { min-height: 208px; padding: 18px 16px 70px; }
 .pg { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; }
@@ -224,7 +224,7 @@ const TT = `
 .va { position: absolute; left: 16px; bottom: 14px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: var(--r); background: none; font-size: 15px; font-weight: 600; cursor: pointer; }
 .va:hover { background: var(--sunken); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }`;
-const titre = (f) => `<div class="box">${PLATS.map((p, i) => `<p class="pg"${i ? '' : ' data-ici'}><span class="av">Ce soir,</span><br>${f(p, i)}</p>`).join('')}<button class="va" data-va="+">Une autre idée</button></div>`;
+const titre = (f) => `<div class="box">${SUJETS.map((p, i) => `<p class="pg"${i ? '' : ' data-ici'}><span class="av">Aujourd’hui,</span><br>${f(p, i)}</p>`).join('')}<button class="va" data-va="+">Une autre idée</button></div>`;
 const mot = (p) => `<span class="mot">${p}</span>`;
 const lettres = (p) => { let i = 0; return `<span class="vh">${p}</span><span class="mots" aria-hidden="true">${p.split(' ').map((w) => `<span class="mot">${[...w].map((c) => `<i style="--i:${i++}">${c}</i>`).join('')}</span>`).join(' ')}</span>`; };
 const T = (id, name, idea, css, f = mot) => ({ id, name, idea, css, html: titre(f) });
@@ -233,10 +233,10 @@ const accueil = {
   spec: 'Le mot mis en avant monte après 120 ms, en 260 ms.',
   trigger: '« Une autre idée »',
   variants: build([
-    T('actuel', 'Comme décrit', 'Poli : le plat monte juste après le début de la phrase.', `
+    T('actuel', 'Comme décrit', 'Poli : le sujet monte juste après le début de la phrase.', `
 .mot { animation: a 260ms cubic-bezier(.23, 1, .32, 1) 120ms backwards; }
 @keyframes a { from { opacity: 0; transform: translateY(12px); } }`),
-    T('machine', 'Machine à écrire', 'Mécanique : le plat se tape lettre à lettre, derrière un curseur.', `
+    T('machine', 'Machine à écrire', 'Mécanique : le sujet se tape lettre à lettre, derrière un curseur.', `
 .mot { font-style: normal; }
 .mot i { font-style: normal; animation: a 1ms calc(180ms + var(--i) * 52ms) backwards; position: relative; }
 .mot i::after { content: ""; position: absolute; left: 100%; bottom: .08em; width: .08em; height: .9em; background: var(--ink); opacity: 0; animation: c 52ms calc(180ms + var(--i) * 52ms); }
@@ -245,16 +245,16 @@ const accueil = {
     T('marqueur', 'Marqueur', 'Appuyé : un coup de feutre passe derrière le mot, en deux gestes.', `
 .mot { display: inline; padding: 0 .14em; margin-left: -.14em; color: var(--ink); background: linear-gradient(color-mix(in srgb, var(--accent) 38%, transparent) 0 0) 0 70% / 100% 58% no-repeat; box-decoration-break: clone; -webkit-box-decoration-break: clone; animation: a 520ms 200ms backwards; }
 @keyframes a { 0% { background-size: 0 58%; animation-timing-function: cubic-bezier(.3, 0, .2, 1); } 55% { background-size: 62% 58%; animation-timing-function: cubic-bezier(.5, 0, .1, 1); } 100% { background-size: 100% 58%; } }`),
-    T('rouleaux', 'Machine à sous', 'Suspense : les plats défilent, ralentissent et s’arrêtent sur le bon.', `
+    T('rouleaux', 'Machine à sous', 'Suspense : les sujets défilent, ralentissent et s’arrêtent sur le bon.', `
 .fe { display: block; height: 2.3em; overflow: hidden; }
 .fe span { display: block; height: 2.3em; }
 .fe > span { height: auto; animation: a 1150ms cubic-bezier(.12, .75, .2, 1.02) backwards; }
 .fe .mot { color: var(--accent); }
-@keyframes a { from { transform: translateY(-9.2em); } }`, (p, i) => `<span class="vh">${p}</span><span class="fe" aria-hidden="true"><span><span class="mot">${p}</span>${[1, 2, 0, 1].map((k) => `<span>${PLATS[(i + k) % 3]}</span>`).join('')}</span></span>`),
-    T('pop', 'Pop-corn', 'Joueur : les lettres sautent une par une et retombent en place.', `
+@keyframes a { from { transform: translateY(-9.2em); } }`, (p, i) => `<span class="vh">${p}</span><span class="fe" aria-hidden="true"><span><span class="mot">${p}</span>${[1, 2, 0, 1].map((k) => `<span>${SUJETS[(i + k) % 3]}</span>`).join('')}</span></span>`),
+    T('pop', 'Sauterelles', 'Joueur : les lettres sautent une par une et retombent en place.', `
 .mot i { display: inline-block; font-style: normal; transform-origin: 50% 100%; animation: a 620ms ${SPR} calc(100ms + var(--i) * 26ms) backwards; }
 @keyframes a { from { opacity: 0; transform: translateY(.9em) scale(.3) rotate(24deg); } }`, lettres),
-    T('tampon', 'Tampon', 'Lourd : le plat est frappé comme un tampon, et la phrase tremble sous le coup.', `
+    T('tampon', 'Tampon', 'Lourd : le sujet est frappé comme un tampon, et la phrase tremble sous le coup.', `
 .mot { padding: .02em .22em .08em; margin-top: .12em; border: 3px solid var(--accent); border-radius: var(--r); font-size: .86em; transform: rotate(-2.5deg); animation: a 300ms 260ms backwards; }
 .av { display: inline-block; animation: s 160ms 470ms; }
 @keyframes a { 0% { opacity: 0; transform: scale(2.6) rotate(-9deg); animation-timing-function: cubic-bezier(.7, 0, 1, .6); } 70% { opacity: 1; transform: scale(.94) rotate(-2.5deg); } 100% { transform: rotate(-2.5deg); } }
@@ -325,7 +325,7 @@ const depart = {
 };
 
 /* ---------- Survol d'une carte ---------- */
-const PLAT = '<svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="s0" d="M0 0h200v110H0z"/><ellipse class="s1" cx="100" cy="62" rx="66" ry="36"/><ellipse class="s2" cx="100" cy="58" rx="50" ry="25"/><path class="s3" d="M74 58q12-14 24-3t26-5M82 68q14-8 32 0" /></svg>';
+const VUE = '<svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="s0" d="M0 0h200v110H0z"/><rect class="s1" x="52" y="18" width="96" height="100" rx="8"/><rect class="s2" x="66" y="32" width="68" height="22" rx="4"/><path class="s3" d="M68 68h64M68 82h64M68 96h38"/></svg>';
 const CA = `
 .zone { display: grid; justify-items: center; padding: 10px 0; }
 .c { position: relative; display: block; width: 206px; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
@@ -337,7 +337,7 @@ const CA = `
 .tx small { font-size: 14px; color: var(--muted); }`;
 const CRM = `
 @media (prefers-reduced-motion: reduce) { .zone *, .zone ::before, .zone ::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; } }`;
-const carteH = (plus = '', avant = '') => `<div class="zone">${avant}<button class="c">${plus}<span class="im">${PLAT}</span><span class="tx"><b>Gratin de courge</b><small>1 h, 4 personnes</small></span></button></div>`;
+const carteH = (plus = '', avant = '') => `<div class="zone">${avant}<button class="c">${plus}<span class="im">${VUE}</span><span class="tx"><b>Revue du budget</b><small>1 h, 4 personnes</small></span></button></div>`;
 const C = (id, name, idea, css, html = carteH(), js) => ({ id, name, idea, html, css: `${CA}${css}${CRM}`, ...(js && { js }) });
 const survol = {
   id: 'survol-carte', montre: ['survol .c'], name: 'Survol d’une carte', size: 's',
@@ -360,12 +360,12 @@ const survol = {
       });
       z.addEventListener('pointerleave', () => { c.style.removeProperty('--x'); c.style.removeProperty('--y'); });
     }),
-    C('fiche-derriere', 'Fiche derrière', 'Papier : une fiche glisse de sous la carte avec les ingrédients, sans rien ouvrir.', `
+    C('fiche-derriere', 'Fiche derrière', 'Papier : une fiche glisse de sous la carte avec les pièces jointes, sans rien ouvrir.', `
 .zone { grid-template: 1fr / 1fr; padding-bottom: 46px; }
 .c, .fi { grid-area: 1 / 1; }
 .c { z-index: 1; }
 .fi { align-self: end; width: 190px; height: 90px; padding: 0 12px 11px; display: grid; align-content: end; border: 1px solid var(--muted); border-radius: var(--r); background: var(--sunken); font-size: 14px; transition: transform 380ms cubic-bezier(.3, 0, .2, 1); }
-.zone:has(.c:is(:hover, :focus-visible)) .fi { transform: translateY(42px) rotate(-1.6deg); }`, carteH('', '<span class="fi">Courge, crème, gruyère</span>')),
+.zone:has(.c:is(:hover, :focus-visible)) .fi { transform: translateY(42px) rotate(-1.6deg); }`, carteH('', '<span class="fi">Tableau, devis, notes</span>')),
     C('contour', 'Contour tracé', 'Dessiné : un trait fait le tour de la carte et se referme sur lui-même.', `
 .tr { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
 .tr rect { width: 100%; height: 100%; rx: calc(var(--r) + 5px); fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 300ms ease-in, opacity 1ms 300ms; }
@@ -375,7 +375,7 @@ const survol = {
 .c { border: 2px solid var(--ink); box-shadow: 0 9px 0 var(--ink); transition: transform 300ms cubic-bezier(.5, 0, .3, 1), box-shadow 300ms cubic-bezier(.5, 0, .3, 1); }
 .c:is(:hover, :focus-visible) { transform: translateY(6px); box-shadow: 0 3px 0 var(--ink); }
 .c:active { transform: translateY(9px); box-shadow: 0 0 0 var(--ink); transition-duration: 60ms; }`),
-    C('zoom', 'On se penche', 'Calme : la carte ne bouge pas, le plat s’approche très lentement.', `
+    C('zoom', 'On se penche', 'Calme : la carte ne bouge pas, l’image s’approche très lentement.', `
 .im svg { transition: transform 2400ms cubic-bezier(.2, .6, .3, 1); }
 .c:is(:hover, :focus-visible) .im svg { transform: scale(1.34); }`),
     C('gigote', 'Gigote', 'Joueur : la carte sursaute, se dandine et se calme.', `
@@ -384,7 +384,7 @@ const survol = {
     C('volet', 'Volet', 'Sec : l’image laisse place d’un coup aux trois chiffres qui font décider.', `
 .im { position: relative; }
 .vo { position: absolute; inset: 0; display: grid; align-content: center; gap: 2px; padding: 0 14px; background: var(--ink); color: var(--surface); font-weight: 600; transform: translateY(-101%); transition: transform 80ms linear; }
-.c:is(:hover, :focus-visible) .vo { transform: none; }`, carteH().replace('</svg></span>', '</svg><span class="vo"><span>20 min aux fourneaux</span><span>6 € en tout</span><span>Tu as déjà la crème</span></span></span>')),
+.c:is(:hover, :focus-visible) .vo { transform: none; }`, carteH().replace('</svg></span>', '</svg><span class="vo"><span>20 min de préparation</span><span>6 pages en tout</span><span>Tu as déjà le tableau</span></span></span>')),
     C('viseur', 'Viseur', 'Par crans : quatre coins se resserrent autour de la carte, comme une mise au point.', `
 .vi { position: absolute; inset: -16px; pointer-events: none; opacity: 0; --l: 20px; --e: 3px; background: linear-gradient(var(--ink) 0 0) 0 0 / var(--l) var(--e), linear-gradient(var(--ink) 0 0) 0 0 / var(--e) var(--l), linear-gradient(var(--ink) 0 0) 100% 0 / var(--l) var(--e), linear-gradient(var(--ink) 0 0) 100% 0 / var(--e) var(--l), linear-gradient(var(--ink) 0 0) 0 100% / var(--l) var(--e), linear-gradient(var(--ink) 0 0) 0 100% / var(--e) var(--l), linear-gradient(var(--ink) 0 0) 100% 100% / var(--l) var(--e), linear-gradient(var(--ink) 0 0) 100% 100% / var(--e) var(--l); background-repeat: no-repeat; }
 .c:is(:hover, :focus-visible) .vi { inset: -7px; opacity: 1; animation: a 300ms steps(3, end); }
@@ -410,7 +410,7 @@ const CO = `
 :checked ~ svg .d, :checked ~ svg .h { fill: var(--accent); stroke: var(--accent); }
 :checked ~ svg .q { opacity: 1; stroke: var(--accent-ink); }`;
 const signe = (k) => (k ? `<path class="h" pathLength="1" d="${COEUR}"/>` : `<rect class="d" pathLength="1" x="3" y="3" width="18" height="18" rx="3"/><path class="q" pathLength="1" d="${COCHE}"/>`);
-const duo = (plus = '', f = signe) => `<div class="zone duo">${['Acheté', 'Favori'].map((n, k) => `<label><span class="m"><input type="checkbox">${plus}<svg viewBox="0 0 24 24" aria-hidden="true">${f(k)}</svg></span>${n}</label>`).join('')}</div>`;
+const duo = (plus = '', f = signe) => `<div class="zone duo">${['Fait', 'Favori'].map((n, k) => `<label><span class="m"><input type="checkbox">${plus}<svg viewBox="0 0 24 24" aria-hidden="true">${f(k)}</svg></span>${n}</label>`).join('')}</div>`;
 const joueUne = (root) => { const i = root.querySelectorAll('input'); const t = [setTimeout(() => { i[0].checked = true; }, 700), setTimeout(() => { i[1].checked = true; }, 1300)]; root.querySelector('.zone').addEventListener('pointerdown', () => t.forEach(clearTimeout)); return () => t.forEach(clearTimeout); };
 const K = (id, name, idea, css, html = duo()) => ({ id, name, idea, html, css: `${CO}${css}${CRM}`, js: joueUne });
 const coche = {
@@ -428,7 +428,7 @@ const coche = {
 :checked ~ svg .q { stroke: var(--accent); animation: t 340ms cubic-bezier(.5, 0, .2, 1); stroke-dasharray: 1; }
 :checked ~ svg .h { stroke: var(--accent); stroke-width: 3.4; stroke-dasharray: 1; animation: t 620ms cubic-bezier(.5, 0, .2, 1); }
 @keyframes t { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }`),
-    K('verre', 'Se remplit', 'Fluide : la couleur monte du fond comme dans un verre, puis se stabilise.', `
+    K('remplie', 'Se remplit', 'Fluide : la couleur monte du fond comme dans un tube, puis se stabilise.', `
 .p { fill: var(--accent); clip-path: inset(100% 0 0); transition: clip-path 260ms ease-in; }
 :checked ~ svg .p { clip-path: inset(0); transition: clip-path 420ms cubic-bezier(.3, 1.25, .5, 1); }
 :checked ~ svg .d, :checked ~ svg .h { fill: var(--surface); }
@@ -456,7 +456,7 @@ label:has(:checked) { animation: s 180ms 170ms; }
 .m::before { content: ""; position: absolute; left: 4px; right: 4px; bottom: -8px; height: 3px; background: var(--ink); }
 .m svg { transform: translateY(-6px); transition: transform 60ms steps(2, end); }
 :checked ~ svg { transform: translateY(4px); }`),
-    K('gelee', 'Gelée', 'Élastique : s’écrase, s’étire, tremblote et reprend sa forme.', `
+    K('rebond', 'Tremblote', 'Élastique : s’écrase, s’étire, tremblote et reprend sa forme.', `
 .m svg { transform-origin: 50% 90%; }
 :checked ~ svg { animation: g 760ms ease-out; }
 @keyframes g { 0% { transform: scale(1.35, .55); } 22% { transform: scale(.78, 1.28); } 42% { transform: scale(1.14, .86); } 62% { transform: scale(.94, 1.07); } 82% { transform: scale(1.03, .97); } 100% { transform: none; } }`),
@@ -472,7 +472,7 @@ label:has(:checked) { animation: s 180ms 170ms; }
 };
 
 /* ---------- Ligne cochée ---------- */
-const ART = [['Courge', '1 kg'], ['Crème', '20 cl'], ['Gruyère', '120 g'], ['Muscade', '2 g']];
+const ART = [['Ramettes', '2'], ['Colle', '2 tubes'], ['Feutres', '1 lot'], ['Agrafes', '1 boîte']];
 const LC = `
 .zone { width: 100%; }
 .lc { width: 100%; margin: 0; padding: 0; list-style: none; }
@@ -537,14 +537,14 @@ const ligne = {
 .lc span::after { content: ""; position: absolute; inset: calc(50% - 2px) -4px auto; height: 4px; background: var(--ink); clip-path: inset(0 100% 0 0); }
 .lc label:has(:checked) span::after { clip-path: inset(0); animation: m 360ms steps(4, end); }
 @keyframes m { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }`),
-    L('panier', 'Tombe au panier', 'Joueur : une bille quitte la case, saute dans le panier, et le compte monte. On sait toujours combien on en a.', `
+    L('boite', 'Tombe dans la boîte', 'Joueur : une bille quitte la case, saute dans la boîte, et le compte monte. On sait toujours combien on en a.', `
 .lc label { transition: color 300ms; }
 .lc label:has(:checked) { color: var(--muted); }
 .pan { position: relative; display: flex; align-items: center; justify-content: space-between; margin: 12px 0 0; padding: 8px 16px; border: 2px solid var(--ink); border-top-width: 0; border-radius: 0 0 18px 18px; font-weight: 600; }
 .pan b { display: inline-block; font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .zone { position: relative; }
 .bille { position: absolute; z-index: 2; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); pointer-events: none; }`,
-      LB().replace('</ul></div>', '</ul><p class="pan" role="status"><span>Au panier</span> <b>0</b></p></div>'), (root) => {
+      LB().replace('</ul></div>', '</ul><p class="pan" role="status"><span>Dans la boîte</span> <b>0</b></p></div>'), (root) => {
         const z = root.querySelector('.zone'), p = root.querySelector('.pan'), b = p.querySelector('b'), li = [...root.querySelectorAll('input')], calm = matchMedia('(prefers-reduced-motion: reduce)');
         const dit = () => { b.textContent = li.filter((x) => x.checked).length; if (!calm.matches) b.animate([{ transform: 'translateY(-7px) scale(1.25)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.3, 1.8, .5, 1)' }); };
         z.addEventListener('change', (e) => {
@@ -572,7 +572,7 @@ const ligne = {
 
 /* ---------- Onglet actif ---------- */
 const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d.map((x) => `<path pathLength="1" d="${x}"/>`).join('')}</svg>`;
-const ONG = [['Ce soir', ['M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0', 'M12 3v2M12 19v2M3 12h2M19 12h2']], ['Semaine', ['M4 6h16v14H4z', 'M4 11h16M9 3v5M15 3v5']], ['Fiches', ['M5 4h4v16H5zM9 4h4v16H9z', 'M14.5 5l3.8-1 3.2 15-3.8 1z']], ['Achats', ['M4 9h16l-2 11H6z', 'M8 9l4-6 4 6']]];
+const ONG = [['Aujourd’hui', ['M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0', 'M12 3v2M12 19v2M3 12h2M19 12h2']], ['Semaine', ['M4 6h16v14H4z', 'M4 11h16M9 3v5M15 3v5']], ['Fiches', ['M5 4h4v16H5zM9 4h4v16H9z', 'M14.5 5l3.8-1 3.2 15-3.8 1z']], ['Achats', ['M4 9h16v11H4z', 'M3 5h18v4H3zM10 13h4']]];
 const OC = `
 .ap { position: relative; width: 100%; height: 170px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); background: var(--sunken); }
 .ap h4 { margin: 0; padding: 18px 16px; font-size: 24px; }
@@ -581,7 +581,7 @@ const OC = `
 .on svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .on [aria-current] { font-weight: 700; }
 .on :focus-visible { outline-offset: -4px; }`;
-const barre = (plus = '') => `<div class="zone ap"><h4 role="status">Ce soir</h4><nav class="on" aria-label="Onglets">${plus}${ONG.map(([n, d], i) => `<button data-n="${i}"${i ? '' : ' aria-current="page"'}>${ic(d)}<span>${n}</span></button>`).join('')}</nav></div>`;
+const barre = (plus = '') => `<div class="zone ap"><h4 role="status">Aujourd’hui</h4><nav class="on" aria-label="Onglets">${plus}${ONG.map(([n, d], i) => `<button data-n="${i}"${i ? '' : ' aria-current="page"'}>${ic(d)}<span>${n}</span></button>`).join('')}</nav></div>`;
 const onglets = (root) => {
   const nav = root.querySelector('.on'), b = [...nav.querySelectorAll('button')], h = root.querySelector('h4');
   const go = (n) => {

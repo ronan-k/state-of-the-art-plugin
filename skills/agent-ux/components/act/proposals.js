@@ -7,7 +7,7 @@ import { pieces } from './_math.js';
 
 export class VgProposals extends VgElement {
   static props = {
-    /** The question they answer: "Dinner for six on Friday" */
+    /** The question they answer: "A room for six on Friday" */
     heading: String,
     /** The proposals: [{ id, title, lines: ['…'], mark, price }]. `mark` is the phrase to highlight in the title or a line */
     items: Array,

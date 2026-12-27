@@ -12,7 +12,7 @@ const RING_FOR = 30000; // ms
 
 export class VgTimer extends VgElement {
   static props = {
-    /** What is being timed: "Rice" */
+    /** What is being timed: "Talk" */
     label: { type: String, default: 'Timer' },
     /** Length in seconds */
     seconds: { type: Number, default: 300 },

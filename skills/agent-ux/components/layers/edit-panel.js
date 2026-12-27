@@ -9,7 +9,7 @@ export class VgEditPanel extends VgElement {
   static props = {
     /** Shown or not */
     open: { type: Boolean, reflect: true },
-    /** What is being changed: "Thursday dinner" */
+    /** What is being changed: "Thursday meeting" */
     heading: String,
     /** Label of the button that keeps the change. Empty when choosing something in the panel is enough. */
     saveLabel: String,

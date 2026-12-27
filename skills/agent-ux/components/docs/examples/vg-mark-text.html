@@ -2,7 +2,7 @@
   <div class="ex-panel">
     <div class="ex-stack-lg">
       <vg-mark-text id="mt-a" intro text="We land on Friday and need the crib set up before seven, on the garden side if you can." ></vg-mark-text>
-      <vg-mark-text id="mt-b" intro delay="500" text="Two kilos of leeks, one of carrots, no onions this time."></vg-mark-text>
+      <vg-mark-text id="mt-b" intro delay="500" text="Two hundred flyers, one banner, no posters this time."></vg-mark-text>
       <vg-mark-text id="mt-c" intro delay="900" text="Book the 7:42, not the later one."></vg-mark-text>
     </div>
   </div>
@@ -10,7 +10,7 @@
   <script type="module">
     const [a, b, c] = ['mt-a', 'mt-b', 'mt-c'].map((id) => document.getElementById(id));
     a.marks = ['on Friday', 'crib set up before seven, on the garden side'];
-    b.marks = [{ text: 'one of carrots', kind: 'struck' }];
+    b.marks = [{ text: 'one banner', kind: 'struck' }];
     c.marks = [{ text: '7:42', kind: 'halo' }];
     document.getElementById('mt-go').addEventListener('click', () => { for (const m of [a, b, c]) m.play(); });
   </script>

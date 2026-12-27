@@ -15,8 +15,8 @@
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<vg-verdict id=\"vd\" label=\"This week’s groceries\" figure=\"62 €\" tone=\"good\" verdict=\"Within your budget\" note=\"8 € less than last week\"></vg-verdict>\n<script type=\"module\">\n  document.getElementById('vd').scale = { value: 62, min: 0, max: 100, limit: 75, low: 58, high: 68, minLabel: '0 €', maxLabel: '100 €', limitLabel: 'Limit 75 €', rangeLabel: 'Likely 58 to 68 €' };\n</script>",
-   "code": "<vg-verdict id=\"vd\" label=\"This week’s groceries\" figure=\"62 €\" tone=\"good\" verdict=\"Within your budget\" note=\"8 € less than last week\"></vg-verdict>\n<script type=\"module\">\n  document.getElementById('vd').scale = { value: 62, min: 0, max: 100, limit: 75, low: 58, high: 68, minLabel: '0 €', maxLabel: '100 €', limitLabel: 'Limit 75 €', rangeLabel: 'Likely 58 to 68 €' };\n</script>",
+   "body": "<vg-verdict id=\"vd\" label=\"This month’s travel\" figure=\"62 €\" tone=\"good\" verdict=\"Within your budget\" note=\"8 € less than last week\"></vg-verdict>\n<script type=\"module\">\n  document.getElementById('vd').scale = { value: 62, min: 0, max: 100, limit: 75, low: 58, high: 68, minLabel: '0 €', maxLabel: '100 €', limitLabel: 'Limit 75 €', rangeLabel: 'Likely 58 to 68 €' };\n</script>",
+   "code": "<vg-verdict id=\"vd\" label=\"This month’s travel\" figure=\"62 €\" tone=\"good\" verdict=\"Within your budget\" note=\"8 € less than last week\"></vg-verdict>\n<script type=\"module\">\n  document.getElementById('vd').scale = { value: 62, min: 0, max: 100, limit: 75, low: 58, high: 68, minLabel: '0 €', maxLabel: '100 €', limitLabel: 'Limit 75 €', rangeLabel: 'Likely 58 to 68 €' };\n</script>",
    "react": ""
   },
   {
@@ -62,7 +62,7 @@
    "attr": "label",
    "type": "String",
    "reflect": false,
-   "doc": "What is measured: \"This week's groceries\""
+   "doc": "What is measured: \"This month's travel\""
   },
   {
    "name": "figure",

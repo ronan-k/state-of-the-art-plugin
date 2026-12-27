@@ -4,8 +4,8 @@ const calme = (s) => `
 const SR = `
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }`;
 
-const champs = (p, { erreur = 'Il manque la fin de l’adresse, par exemple .fr', ia = 'Rempli par l’assistant', vide = 'Gratin de courgettes' } = {}) => `<div class="f">
-  <div class="c"><label for="${p}-nom">Nom de la recette</label><input id="${p}-nom" placeholder="${vide}" autocomplete="off"></div>
+const champs = (p, { erreur = 'Il manque la fin de l’adresse, par exemple .fr', ia = 'Rempli par l’assistant', vide = 'Bilan trimestriel' } = {}) => `<div class="f">
+  <div class="c"><label for="${p}-nom">Nom de la fiche</label><input id="${p}-nom" placeholder="${vide}" autocomplete="off"></div>
   <div class="c"><label for="${p}-mail">Envoyer à</label><input id="${p}-mail" type="email" value="lea@exemple" autocomplete="off" aria-invalid="true" aria-describedby="${p}-err"><p class="e" id="${p}-err">${erreur}</p></div>
   <div class="c" data-ia><label for="${p}-duree">Durée</label><input id="${p}-duree" value="35 min" autocomplete="off" aria-describedby="${p}-ia"><p class="a" id="${p}-ia">${ia}</p></div>
 </div>`;
@@ -124,7 +124,7 @@ p { grid-column: 2; margin: 0; display: none; padding-bottom: 7px; font-size: 14
     {
       id: 'phrase', name: 'Phrase à trous', idea: 'On complète une phrase au lieu d’un formulaire : on comprend à quoi sert chaque réponse.',
       html: `<div class="f">
-  <span>Garder</span> <span class="c"><input aria-label="Nom de la recette" placeholder="quelle recette ?" size="14" autocomplete="off"></span>
+  <span>Garder</span> <span class="c"><input aria-label="Nom de la fiche" placeholder="quelle fiche ?" size="14" autocomplete="off"></span>
   <span>prête en</span> <span class="c" data-ia><input aria-label="Durée, remplie par l’assistant" value="35 min" size="6" autocomplete="off"></span>
   <span>et l’envoyer à</span> <span class="c"><input type="email" aria-label="Adresse e-mail" value="lea@exemple" size="12" autocomplete="off" aria-invalid="true" aria-describedby="ch5-err"></span>
   <p class="e" id="ch5-err">L’adresse n’est pas finie : ajoute .fr ou .com</p>
@@ -182,7 +182,7 @@ p { grid-area: 1 / 2; display: flex; align-items: center; min-height: 32px; marg
   ],
 };
 
-const NOTE = 'Moins de sel la prochaine fois.';
+const NOTE = 'Moins de détails la prochaine fois.';
 const zone = {
   id: 'zone', name: 'Zone de texte', size: 'm',
   spec: 'Zone encadrée de plusieurs lignes, que l’on agrandit par le coin.',
@@ -217,7 +217,7 @@ textarea:focus { outline: 0; }${calme('.f')}`,
     {
       id: 'carnet', name: 'Carnet', idea: 'Du papier réglé, et une bande qui suit la ligne où tu écris.',
       html: `<div class="f"><label for="zo2">Ta note</label><div class="p"><i class="b" aria-hidden="true"></i><textarea id="zo2" rows="5">${NOTE}
-Ajouter un citron.</textarea><div class="m" aria-hidden="true"></div></div></div>`,
+Ajouter un exemple.</textarea><div class="m" aria-hidden="true"></div></div></div>`,
       css: `
 .f { width: 100%; }
 label { display: block; padding-bottom: 6px; font-size: 19px; font-weight: 700; border-bottom: 2.5px solid var(--ink); }
@@ -301,7 +301,7 @@ textarea:focus { outline: 3px solid var(--accent); outline-offset: -3px; }
     },
     {
       id: 'amorces', name: 'Amorces', idea: 'Des débuts de note à toucher : le mot quitte sa case et s’envole dans le texte.',
-      html: `<div class="f"><textarea aria-label="Ta note" placeholder="Touche une amorce, ou écris"></textarea><div class="k"><button>Moins de sel</button><button>Doubler la sauce</button><button>Cuire 5 min de plus</button><button>Plaît aux enfants</button></div></div>`,
+      html: `<div class="f"><textarea aria-label="Ta note" placeholder="Touche une amorce, ou écris"></textarea><div class="k"><button>Plus court</button><button>Ajouter un résumé</button><button>Prévoir 5 min de plus</button><button>Plaît aux enfants</button></div></div>`,
       css: `
 .f { width: 100%; }
 textarea { display: block; width: 100%; height: 104px; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: var(--r) var(--r) 0 0; background: var(--surface); line-height: 1.5; resize: none; }
@@ -366,7 +366,7 @@ textarea:focus { outline: 3px solid var(--accent); outline-offset: -3px; }
     },
     {
       id: 'affiche', name: 'Gros puis petit', idea: 'Trois mots s’écrivent en très gros ; plus on écrit, plus le texte se resserre pour tenir.',
-      html: `<div class="f"><textarea aria-label="Ta note" placeholder="Une note ?">Plus de citron.</textarea></div>`,
+      html: `<div class="f"><textarea aria-label="Ta note" placeholder="Une note ?">Plus d’exemples.</textarea></div>`,
       css: `
 .f { position: relative; width: 100%; }
 textarea { display: block; width: 100%; height: 190px; padding: 0; border: 0; background: none; font-size: 44px; font-weight: 700; line-height: 1.12; letter-spacing: -.02em; resize: none; caret-color: var(--accent); transition: font-size 200ms var(--ease); }
@@ -758,7 +758,7 @@ input:focus { outline: 3px solid var(--accent); outline-offset: 0; border-color:
       },
     },
     {
-      id: 'ephemeride', name: 'Éphéméride', idea: 'Le bloc du calendrier de cuisine : on arrache la feuille pour passer au lendemain.',
+      id: 'ephemeride', name: 'Éphéméride', idea: 'Le bloc du calendrier mural : on arrache la feuille pour passer au lendemain.',
       html: `<div class="f"><button data-d="-1" aria-label="Jour précédent">←</button><div class="b" role="spinbutton" tabindex="0" aria-label="Jour" aria-valuenow="0"><div class="p"></div></div><button data-d="1" aria-label="Jour suivant">→</button></div>`,
       css: `
 .f { display: flex; align-items: center; gap: 12px; }
@@ -839,7 +839,7 @@ p { margin: 0; font-size: 14px; color: var(--muted); }
     },
     {
       id: 'tambours', name: 'Tambours', idea: 'Deux colonnes qu’on fait défiler du pouce ; elles s’arrêtent net sur une valeur.',
-      html: `<div class="f"><div class="t" tabindex="0" role="listbox" aria-label="Jour"></div><div class="t" tabindex="0" role="listbox" aria-label="Repas"></div><output class="sr" aria-live="polite"></output></div>`,
+      html: `<div class="f"><div class="t" tabindex="0" role="listbox" aria-label="Jour"></div><div class="t" tabindex="0" role="listbox" aria-label="Créneau"></div><output class="sr" aria-live="polite"></output></div>`,
       css: `
 .f { position: relative; display: grid; grid-template-columns: 2.2fr 1fr; width: 100%; height: 220px; }
 .f::before { content: ""; position: absolute; inset: 88px 0 auto; height: 44px; border-block: 2px solid var(--ink); pointer-events: none; }
@@ -920,7 +920,7 @@ input:focus, select:focus { outline: 3px solid var(--accent); outline-offset: 0;
     },
     {
       id: 'pas', name: 'Moins et plus', idea: 'Deux grosses touches de chaque côté ; le chiffre roule vers le haut ou vers le bas.',
-      html: `<div class="f"><button data-d="-50" aria-label="50 g de moins">−</button><div class="v" role="spinbutton" tabindex="0" aria-label="Farine, en grammes" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="250"><span class="n"><b>250</b></span> g</div><button data-d="50" aria-label="50 g de plus">+</button></div>`,
+      html: `<div class="f"><button data-d="-50" aria-label="50 g de moins">−</button><div class="v" role="spinbutton" tabindex="0" aria-label="Poids du colis, en grammes" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="250"><span class="n"><b>250</b></span> g</div><button data-d="50" aria-label="50 g de plus">+</button></div>`,
       css: `
 .f { display: grid; grid-template-columns: 64px 1fr 64px; width: 100%; max-width: 320px; height: 64px; border: 1.5px solid var(--ink); border-radius: calc(var(--r) * 2); overflow: hidden; }
 button { border: 0; background: var(--ink); color: var(--surface); font-size: 27px; cursor: pointer; transition: background-color 200ms; }
@@ -954,7 +954,7 @@ button:focus-visible, .v:focus-visible { outline-offset: -5px; outline-color: va
     },
     {
       id: 'regle', name: 'Règle', idea: 'On fait défiler une règle graduée sous une aiguille fixe : rapide pour les grandes quantités.',
-      html: `<div class="f"><output></output><div class="r"><div class="g" aria-hidden="true"></div><input type="range" min="0" max="1000" step="10" value="250" aria-label="Farine, en grammes"></div></div>`,
+      html: `<div class="f"><output></output><div class="r"><div class="g" aria-hidden="true"></div><input type="range" min="0" max="1000" step="10" value="250" aria-label="Poids du colis, en grammes"></div></div>`,
       css: `
 .f { width: 100%; text-align: center; }
 output { display: block; font-size: 38px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -982,7 +982,7 @@ output { display: block; font-size: 38px; font-weight: 700; letter-spacing: -.02
     },
     {
       id: 'tirer', name: 'Chiffre à tirer', idea: 'Le nombre est la commande : on le tire à droite ou à gauche, ou on clique pour l’écrire.',
-      html: `<div class="f"><span class="q"><input type="number" inputmode="decimal" min="0" max="2000" value="250" aria-label="Farine, en grammes"></span><button class="u" aria-label="Unité : grammes. Changer">g</button><p>Tire le nombre, ou clique pour l’écrire</p></div>`,
+      html: `<div class="f"><span class="q"><input type="number" inputmode="decimal" min="0" max="2000" value="250" aria-label="Poids du colis, en grammes"></span><button class="u" aria-label="Unité : grammes. Changer">g</button><p>Tire le nombre, ou clique pour l’écrire</p></div>`,
       css: `
 .f { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 8px; width: 100%; }
 .q { position: relative; transition: transform 300ms cubic-bezier(.3, 1.8, .5, 1); }
@@ -1011,12 +1011,12 @@ p { flex-basis: 100%; margin: 6px 0 0; text-align: center; font-size: 14px; colo
         const fin = () => { if (x0 === undefined) return; x0 = undefined; delete f.dataset.tire; if (!bouge) { q.focus(); q.select(); } };
         q.addEventListener('pointerup', fin); q.addEventListener('pointercancel', fin);
         q.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') q.blur(); });
-        u.addEventListener('click', () => { k = (k + 1) % U.length; u.textContent = U[k][0]; u.setAttribute('aria-label', `Unité : ${U[k][1]}. Changer`); q.setAttribute('aria-label', `Farine, en ${U[k][1]}`); });
+        u.addEventListener('click', () => { k = (k + 1) % U.length; u.textContent = U[k][0]; u.setAttribute('aria-label', `Unité : ${U[k][1]}. Changer`); q.setAttribute('aria-label', `Poids du colis, en ${U[k][1]}`); });
       },
     },
     {
-      id: 'convertit', name: 'Unité qui convertit', idea: 'Changer d’unité recalcule la quantité sous tes yeux : 250 g deviennent 2 verres.',
-      html: `<div class="f"><input type="number" inputmode="decimal" min="0" step="any" value="250" aria-label="Quantité de farine"><div class="u" role="radiogroup" aria-label="Unité"><i aria-hidden="true"></i><button role="radio" aria-checked="true" data-g="1">g</button><button role="radio" aria-checked="false" tabindex="-1" data-g="1000">kg</button><button role="radio" aria-checked="false" tabindex="-1" data-g="125">verres</button><button role="radio" aria-checked="false" tabindex="-1" data-g="10">c. à s.</button></div></div>`,
+      id: 'convertit', name: 'Unité qui convertit', idea: 'Changer d’unité recalcule la quantité sous tes yeux : 250 g deviennent 2 sachets.',
+      html: `<div class="f"><input type="number" inputmode="decimal" min="0" step="any" value="250" aria-label="Poids du colis"><div class="u" role="radiogroup" aria-label="Unité"><i aria-hidden="true"></i><button role="radio" aria-checked="true" data-g="1">g</button><button role="radio" aria-checked="false" tabindex="-1" data-g="1000">kg</button><button role="radio" aria-checked="false" tabindex="-1" data-g="125">sachets</button><button role="radio" aria-checked="false" tabindex="-1" data-g="10">lots</button></div></div>`,
       css: `
 .f { width: 100%; padding: 4px; border-radius: calc(var(--r) * 2 + 4px); background: var(--sunken); }
 input { width: 100%; height: 76px; padding: 0 14px; border: 0; border-radius: inherit; background: none; font-size: 42px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; appearance: textfield; }
@@ -1087,7 +1087,7 @@ output { display: block; margin: 8px 0 12px; text-align: center; font-size: 28px
     },
     {
       id: 'seul', name: 'Un seul champ', idea: 'On écrit « 250 g » d’un trait ; l’unité reconnue se détache en étiquette. Le plus rapide au clavier.',
-      html: `<div class="f"><label for="no6">Farine</label><div class="c"><input id="no6" value="250 g" autocomplete="off" aria-describedby="no6-u"><span class="u" id="no6-u" aria-live="polite"></span></div></div>`,
+      html: `<div class="f"><label for="no6">Poids du colis</label><div class="c"><input id="no6" value="250 g" autocomplete="off" aria-describedby="no6-u"><span class="u" id="no6-u" aria-live="polite"></span></div></div>`,
       css: `
 .f { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; width: 100%; }
 label { font-size: 18px; font-weight: 700; }
@@ -1101,7 +1101,7 @@ input:focus { outline: 0; }
 @keyframes detache { from { transform: translateX(-90px) scaleX(.6); opacity: 0; } }${calme('.f')}`,
       js(root) {
         const q = root.querySelector('input'), u = root.querySelector('.u');
-        const U = [[/^(g|gr|grammes?)$/, 'grammes'], [/^(kg|kilos?)$/, 'kilos'], [/^cl$/, 'centilitres'], [/^ml$/, 'millilitres'], [/^(l|litres?)$/, 'litres'], [/^(cs|càs|c\. ?à ?s\.?|cuill?[eè]res?)$/, 'cuillères'], [/^(p|pi[eè]ces?)$/, 'pièces']];
+        const U = [[/^(g|gr|grammes?)$/, 'grammes'], [/^(kg|kilos?)$/, 'kilos'], [/^cl$/, 'centilitres'], [/^ml$/, 'millilitres'], [/^(l|litres?)$/, 'litres'], [/^(lots?)$/, 'lots'], [/^(p|pi[eè]ces?)$/, 'pièces']];
         let vu;
         const suit = () => {
           const m = q.value.trim().toLowerCase().match(/^(\d+(?:[.,/]\d+)?)\s*(.*)$/);
@@ -1114,8 +1114,8 @@ input:focus { outline: 0; }
       },
     },
     {
-      id: 'verre', name: 'Verre doseur', idea: 'Pour les liquides : on tire le niveau dans le verre, et la quantité se lit sur la graduation.',
-      html: `<div class="f"><div class="v"><i></i><input type="range" min="0" max="50" value="25" aria-label="Lait, en centilitres" aria-orientation="vertical"><span class="g" aria-hidden="true"><b>50</b><b>40</b><b>30</b><b>20</b><b>10</b></span></div><p><output>25</output> cl<small></small></p></div>`,
+      id: 'jauge', name: 'Jauge', idea: 'Pour les volumes : on tire le niveau dans la jauge, et la quantité se lit sur la graduation.',
+      html: `<div class="f"><div class="v"><i></i><input type="range" min="0" max="50" value="25" aria-label="Encre, en centilitres" aria-orientation="vertical"><span class="g" aria-hidden="true"><b>50</b><b>40</b><b>30</b><b>20</b><b>10</b></span></div><p><output>25</output> cl<small></small></p></div>`,
       css: `
 .f { display: flex; align-items: center; justify-content: center; gap: 28px; width: 100%; }
 .v { position: relative; width: 128px; height: 200px; border: 3px solid var(--ink); border-top: 0; border-radius: 4px 4px 18px 18px; overflow: hidden; }
@@ -1136,7 +1136,7 @@ output { font-size: 46px; font-weight: 700; letter-spacing: -.03em; font-variant
 small { display: block; font-size: 14px; color: var(--muted); }${calme('.f')}`,
       js(root) {
         const v = root.querySelector('.v'), q = root.querySelector('input'), o = root.querySelector('output'), s = root.querySelector('small');
-        const suit = () => { const n = +q.value; v.style.setProperty('--p', n * 2); o.textContent = n; s.textContent = n < 4 ? 'quelques gouttes' : `environ ${n < 19 ? 'un petit' : n < 32 ? 'un grand' : 'deux'} verre${n < 32 ? '' : 's'}`; q.setAttribute('aria-valuetext', `${n} centilitres`); };
+        const suit = () => { const n = +q.value; v.style.setProperty('--p', n * 2); o.textContent = n; s.textContent = n < 4 ? 'presque vide' : `environ ${n < 19 ? 'un petit' : n < 32 ? 'un grand' : 'deux'} flacon${n < 32 ? '' : 's'}`; q.setAttribute('aria-valuetext', `${n} centilitres`); };
         q.addEventListener('pointerdown', () => { v.dataset.tire = ''; });
         q.addEventListener('pointerup', () => { delete v.dataset.tire; });
         q.addEventListener('input', suit);
@@ -1146,8 +1146,8 @@ small { display: block; font-size: 14px; color: var(--muted); }${calme('.f')}`,
   ],
 };
 
-const RAYONS = ['Légumes', 'Frais', 'Épicerie', 'Boulangerie', 'Surgelés', 'Boissons'];
-const menuHtml = (p, { plus = '', avant = '' } = {}) => `<div class="m">${avant}<button class="b" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${p}-l" aria-label="Rayon"><span class="v">Épicerie</span><i class="c" aria-hidden="true"></i></button>${plus}<div class="l"><ul id="${p}-l" role="listbox" aria-label="Rayon">${RAYONS.map((r, i) => `<li role="option" id="${p}-${i}" aria-selected="${i === 2}">${r}</li>`).join('')}</ul></div></div>`;
+const RAYONS = ['Papeterie', 'Impression', 'Mobilier', 'Informatique', 'Entretien', 'Accueil'];
+const menuHtml = (p, { plus = '', avant = '' } = {}) => `<div class="m">${avant}<button class="b" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${p}-l" aria-label="Catégorie"><span class="v">Mobilier</span><i class="c" aria-hidden="true"></i></button>${plus}<div class="l"><ul id="${p}-l" role="listbox" aria-label="Catégorie">${RAYONS.map((r, i) => `<li role="option" id="${p}-${i}" aria-selected="${i === 2}">${r}</li>`).join('')}</ul></div></div>`;
 // Focus stays on the button: arrows, Home, End, first letter, Enter, Escape.
 function menuJs(root) {
   const m = root.querySelector('.m'), b = m.querySelector('.b'), v = m.querySelector('.v'), l = m.querySelector('.l'), o = [...m.querySelectorAll('[role=option]')];
@@ -1198,7 +1198,7 @@ const liste = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'La liste du navigateur.',
-      html: `<div class="f"><label for="li0">Rayon</label><select id="li0">${RAYONS.map((r, i) => `<option${i === 2 ? ' selected' : ''}>${r}</option>`).join('')}</select></div>`,
+      html: `<div class="f"><label for="li0">Catégorie</label><select id="li0">${RAYONS.map((r, i) => `<option${i === 2 ? ' selected' : ''}>${r}</option>`).join('')}</select></div>`,
       css: `
 .f { display: grid; gap: 4px; width: 100%; }
 label { font-size: 14px; font-weight: 600; }
@@ -1238,7 +1238,7 @@ li[aria-selected=true] { font-weight: 700; }${calme('.m')}`,
     },
     {
       id: 'tambour', name: 'Tambour', idea: 'Rien ne s’ouvre : la valeur tourne sur place, à la molette, aux flèches ou en touchant.',
-      html: `<div class="m"><div class="t" role="spinbutton" tabindex="0" aria-label="Rayon" aria-valuemin="1" aria-valuemax="6" aria-valuenow="3" aria-valuetext="Épicerie">${RAYONS.map((r) => `<span aria-hidden="true">${r}</span>`).join('')}</div><div class="k"><button aria-label="Rayon précédent"><i></i></button><button aria-label="Rayon suivant"><i></i></button></div></div>`,
+      html: `<div class="m"><div class="t" role="spinbutton" tabindex="0" aria-label="Catégorie" aria-valuemin="1" aria-valuemax="6" aria-valuenow="3" aria-valuetext="Mobilier">${RAYONS.map((r) => `<span aria-hidden="true">${r}</span>`).join('')}</div><div class="k"><button aria-label="Catégorie précédente"><i></i></button><button aria-label="Catégorie suivante"><i></i></button></div></div>`,
       css: `
 .m { display: flex; width: 280px; max-width: 100%; height: 132px; border: 1.5px solid var(--ink); border-radius: calc(var(--r) * 2); overflow: hidden; }
 .t { position: relative; flex: 1; perspective: 1200px; overflow: hidden; cursor: ns-resize; }
@@ -1271,7 +1271,7 @@ li[aria-selected=true] { font-weight: 700; }${calme('.m')}`,
     },
     {
       id: 'visible', name: 'Tout visible', idea: 'Six choix tiennent sans rien ouvrir : un toucher au lieu de deux, et le choix s’élargit.',
-      html: `<fieldset class="m"><legend>Rayon</legend>${RAYONS.map((r, i) => `<label><input type="radio" name="li4"${i === 2 ? ' checked' : ''}><span>${r}</span></label>`).join('')}</fieldset>`,
+      html: `<fieldset class="m"><legend>Catégorie</legend>${RAYONS.map((r, i) => `<label><input type="radio" name="li4"${i === 2 ? ' checked' : ''}><span>${r}</span></label>`).join('')}</fieldset>`,
       css: `
 .m { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin: 0; padding: 0; border: 0; }
 legend { padding: 0 0 8px; font-weight: 600; }
@@ -1283,7 +1283,7 @@ input:checked + span { padding: 0 24px; border-color: var(--ink); background: va
 input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }${calme('.m')}`,
     },
     {
-      id: 'plan', name: 'Plan du magasin', idea: 'La liste a la forme du magasin : on retrouve un rayon par sa place, pas en lisant.',
+      id: 'plan', name: 'Plan de la réserve', idea: 'La liste a la forme de la réserve : on retrouve une catégorie par sa place, pas en lisant.',
       html: `<div class="m"><fieldset class="p"><legend>Où ça se trouve ?</legend>${RAYONS.map((r, i) => `<label class="z${i}"><input type="radio" name="li5"${i === 2 ? ' checked' : ''}><span>${r}</span></label>`).join('')}<i aria-hidden="true">Entrée</i></fieldset></div>`,
       css: `
 .m { width: 100%; }
@@ -1319,7 +1319,7 @@ li[aria-selected=true]::after { border: 7px solid var(--accent); }${calme('.m')}
     },
     {
       id: 'phrase', name: 'Dans la phrase', idea: 'Le choix est un mot de la phrase ; les autres mots se rangent dessous, en grand, sans aucune boîte.',
-      html: menuHtml('li7', { avant: '<span class="a">Ranger la farine au rayon </span>' }), js: menuJs,
+      html: menuHtml('li7', { avant: '<span class="a">Ranger le papier dans la catégorie </span>' }), js: menuJs,
       css: `
 .m { position: relative; width: 100%; height: 290px; font-size: 25px; font-weight: 600; letter-spacing: -.01em; line-height: 1.5; }
 .b { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 2px; border: 0; border-bottom: 4px solid var(--accent); background: none; font-size: 25px; font-weight: 700; letter-spacing: inherit; cursor: pointer; }
@@ -1375,7 +1375,7 @@ const fichier = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Le bouton du navigateur.',
-      html: `<div class="f"><label for="fi0">Photo de la recette</label><input id="fi0" type="file" accept="image/*"></div>`,
+      html: `<div class="f"><label for="fi0">Photo de la fiche</label><input id="fi0" type="file" accept="image/*"></div>`,
       css: `
 .f { display: grid; gap: 6px; width: 100%; }
 label { font-size: 14px; font-weight: 600; }
@@ -1384,7 +1384,7 @@ input::file-selector-button { min-height: 34px; margin-right: 12px; padding: 0 1
     },
     {
       id: 'depot', name: 'Zone de dépôt', idea: 'Une grande cible ; quand un fichier passe au-dessus, le pointillé se met à marcher.',
-      html: `<div class="f"><svg aria-hidden="true"><rect x="2" y="2" width="100%" height="100%" rx="10"/></svg><div class="v"><b>Dépose une photo ici</b><span>ou touche pour en choisir une</span></div><div class="p"><b class="nom"></b><span class="taille"></span></div><input type="file" accept="image/*" aria-label="Photo de la recette"><button class="x">Retirer</button><span class="sr" role="status"></span></div>`,
+      html: `<div class="f"><svg aria-hidden="true"><rect x="2" y="2" width="100%" height="100%" rx="10"/></svg><div class="v"><b>Dépose une photo ici</b><span>ou touche pour en choisir une</span></div><div class="p"><b class="nom"></b><span class="taille"></span></div><input type="file" accept="image/*" aria-label="Photo de la fiche"><button class="x">Retirer</button><span class="sr" role="status"></span></div>`,
       js: fichierJs,
       css: `
 .f { position: relative; display: grid; place-items: center; width: 100%; height: 180px; text-align: center; transition: transform 260ms cubic-bezier(.3, 1.6, .5, 1); }
@@ -1407,7 +1407,7 @@ rect { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 9 
     },
     {
       id: 'cadre', name: 'Cadre photo', idea: 'La place de la photo est déjà là, au bon format ; l’image s’y révèle de bas en haut.',
-      html: `<div class="f"><div class="c"><span class="plus" aria-hidden="true"></span><b>Ajouter la photo</b><img alt="Aperçu de la photo" hidden><input type="file" accept="image/*" aria-label="Photo de la recette"></div><div class="k"><span class="nom">Format 4:3, comme sur la fiche</span><button class="x">Retirer</button></div><span class="sr" role="status"></span></div>`,
+      html: `<div class="f"><div class="c"><span class="plus" aria-hidden="true"></span><b>Ajouter la photo</b><img alt="Aperçu de la photo" hidden><input type="file" accept="image/*" aria-label="Photo de la fiche"></div><div class="k"><span class="nom">Format 4:3, comme sur la fiche</span><button class="x">Retirer</button></div><span class="sr" role="status"></span></div>`,
       js: fichierJs,
       css: `
 .f { --p: 0; width: 100%; max-width: 300px; }
@@ -1426,7 +1426,7 @@ img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover
     },
     {
       id: 'rangee', name: 'Rangée', idea: 'Une ligne comme les autres dans la fiche ; le fichier prend la place du libellé, le trait du bas compte.',
-      html: `<div class="f"><div class="r"><span class="v">Photo</span><span class="nom"></span><span class="taille"></span><b class="a">Choisir</b><input type="file" accept="image/*" aria-label="Choisir la photo de la recette"></div><button class="x" aria-label="Retirer la photo">✕</button><span class="sr" role="status"></span></div>`,
+      html: `<div class="f"><div class="r"><span class="v">Photo</span><span class="nom"></span><span class="taille"></span><b class="a">Choisir</b><input type="file" accept="image/*" aria-label="Choisir la photo de la fiche"></div><button class="x" aria-label="Retirer la photo">✕</button><span class="sr" role="status"></span></div>`,
       js: fichierJs,
       css: `
 .f { --p: 0; position: relative; display: flex; width: 100%; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -1485,7 +1485,7 @@ i { display: none; }
     },
     {
       id: 'fente', name: 'Fente', idea: 'Le fichier est une feuille : la machine l’avale, puis tamponne « Reçu ». On voit qu’il est bien parti.',
-      html: `<div class="f"><div class="g"><div class="p"><b class="nom">Ta photo ici</b><span class="taille">ou touche la feuille</span></div></div><div class="m"><i></i><strong>Reçu</strong><button class="x">Encore une</button></div><input type="file" accept="image/*" aria-label="Photo de la recette"><span class="sr" role="status"></span></div>`,
+      html: `<div class="f"><div class="g"><div class="p"><b class="nom">Ta photo ici</b><span class="taille">ou touche la feuille</span></div></div><div class="m"><i></i><strong>Reçu</strong><button class="x">Encore une</button></div><input type="file" accept="image/*" aria-label="Photo de la fiche"><span class="sr" role="status"></span></div>`,
       js: fichierJs,
       css: `
 .f { --p: 0; position: relative; width: 250px; height: 220px; }
@@ -1552,8 +1552,8 @@ i { display: none; }
   ],
 };
 
-const COURSES = [['Courgettes', '1 kg'], ['Crème fraîche', '20 cl'], ['Comté râpé', '100 g']];
-const cases = (plus = '') => `<div class="l" role="group" aria-label="Achats">${COURSES.map(([n, q], i) => `<label class="r"><input type="checkbox"${i === 0 ? ' checked' : ''}><span class="c" aria-hidden="true">${plus}</span><span class="t">${n}</span><span class="q">${q}</span></label>`).join('')}</div>`;
+const FOURNITURES = [['Marqueurs', '1 lot'], ['Colle en tube', '2 tubes'], ['Papier A4', '2 ramettes']];
+const cases = (plus = '') => `<div class="l" role="group" aria-label="Commandes">${FOURNITURES.map(([n, q], i) => `<label class="r"><input type="checkbox"${i === 0 ? ' checked' : ''}><span class="c" aria-hidden="true">${plus}</span><span class="t">${n}</span><span class="q">${q}</span></label>`).join('')}</div>`;
 // The real checkbox covers the row, invisible: keyboard, label and form keep working.
 const COCHE = `
 .l { width: 100%; }
@@ -1663,7 +1663,7 @@ input:checked ~ .t { background-size: 100% 2.5px; translate: -40px; }
     },
     {
       id: 'ensemble', name: 'Avec le reste à prendre', idea: 'Une case commande toute la liste et dit combien il en reste ; un trait avance à chaque article.',
-      html: `<div class="l" role="group" aria-label="Achats"><label class="r h"><input type="checkbox"><span class="c" aria-hidden="true"></span><b class="t" aria-live="polite"></b></label><i class="p" aria-hidden="true"></i>${COURSES.map(([n, q], i) => `<label class="r"><input type="checkbox"${i === 0 ? ' checked' : ''}><span class="c" aria-hidden="true"></span><span class="t">${n}</span><span class="q">${q}</span></label>`).join('')}</div>`,
+      html: `<div class="l" role="group" aria-label="Commandes"><label class="r h"><input type="checkbox"><span class="c" aria-hidden="true"></span><b class="t" aria-live="polite"></b></label><i class="p" aria-hidden="true"></i>${FOURNITURES.map(([n, q], i) => `<label class="r"><input type="checkbox"${i === 0 ? ' checked' : ''}><span class="c" aria-hidden="true"></span><span class="t">${n}</span><span class="q">${q}</span></label>`).join('')}</div>`,
       css: `${COCHE}
 .c { flex: none; position: relative; width: 24px; height: 24px; border: 2px solid var(--ink); border-radius: 4px; }
 .c::before { content: ""; position: absolute; inset: 3px; background: var(--ink); clip-path: inset(50% 100% 50% 0); transition: clip-path 200ms var(--ease); }
@@ -1708,7 +1708,7 @@ input:checked ~ :is(.t, .q) { color: var(--muted); transition: color 260ms; }
 // Common to every search field: "/" focuses it, Escape clears then leaves, ✕ clears, .r lists the results, .n counts them.
 function chercheJs(root) {
   const z = root.querySelector('.z'), q = root.querySelector('input:not([type=radio])'), x = root.querySelector('.x'), r = root.querySelector('.r'), n = root.querySelector('.n');
-  const TOUT = [['Gratin de courgettes', '35 min', 'Recettes'], ['Soupe de courge', '40 min', 'Recettes'], ['Curry de pois chiches', '25 min', 'Recettes'], ['Tarte aux poireaux', '50 min', 'Recettes'], ['Couscous du dimanche', '1 h 20', 'Recettes'], ['Courgettes, 1 kg', 'Légumes', 'Achats'], ['Crème fraîche', 'Frais', 'Achats'], ['Citrons', 'Légumes', 'Achats'], ['Camille', 'Groupe famille', 'Proches'], ['Léa', 'Groupe famille', 'Proches']];
+  const TOUT = [['Bilan trimestriel', '35 min', 'Fiches'], ['Charte d’équipe', '40 min', 'Fiches'], ['Guide d’accueil', '25 min', 'Fiches'], ['Revue de projet', '50 min', 'Fiches'], ['Séminaire annuel', '1 h 20', 'Fiches'], ['Marqueurs, 1 lot', 'Papeterie', 'Commandes'], ['Colle en tube', 'Impression', 'Commandes'], ['Classeurs', 'Papeterie', 'Commandes'], ['Camille', 'Groupe projet', 'Équipe'], ['Léa', 'Groupe projet', 'Équipe']];
   const net = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   let k = -1, vu = [];
   const suit = () => {
@@ -1762,7 +1762,7 @@ kbd { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5
     },
     {
       id: 'loupe', name: 'Loupe qui s’étire', idea: 'Une icône au repos : le manche de la loupe se couche, puis s’allonge et devient la ligne où l’on écrit.',
-      html: `<div class="z"><button class="o" aria-label="Chercher (touche /)"><i class="a"></i></button><i class="b" aria-hidden="true"></i><input aria-label="Chercher" placeholder="Une recette, un article…" autocomplete="off"><span class="n" role="status"></span></div>`,
+      html: `<div class="z"><button class="o" aria-label="Chercher (touche /)"><i class="a"></i></button><i class="b" aria-hidden="true"></i><input aria-label="Chercher" placeholder="Une fiche, un article…" autocomplete="off"><span class="n" role="status"></span></div>`,
       js: chercheJs,
       css: `
 .z { position: relative; width: 100%; height: 60px; }
@@ -1780,7 +1780,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
     },
     {
       id: 'touche', name: 'Touche enfoncée', idea: 'La touche / a une vraie épaisseur : elle s’enfonce sous le doigt, puis devient le bouton pour effacer.',
-      html: `<div class="z"><input aria-label="Chercher" placeholder="Chercher une recette" autocomplete="off"><button class="x o" aria-label="Chercher, ou effacer"><span></span></button></div>`,
+      html: `<div class="z"><input aria-label="Chercher" placeholder="Chercher une fiche" autocomplete="off"><button class="x o" aria-label="Chercher, ou effacer"><span></span></button></div>`,
       js: chercheJs,
       css: `
 .z { display: flex; align-items: center; gap: 14px; width: 100%; }
@@ -1798,7 +1798,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
     },
     {
       id: 'question', name: 'Question ouverte', idea: 'Très grand, sans cadre ; des exemples défilent pour montrer tout ce qu’on peut demander.',
-      html: `<div class="z"><div class="e" aria-hidden="true"><span>Un dîner en 20 min</span><span>Avec trois courgettes</span><span>Le gratin de Léa</span></div><input aria-label="Chercher une recette, un ingrédient ou une personne" autocomplete="off"><span class="n" role="status"></span></div>`,
+      html: `<div class="z"><div class="e" aria-hidden="true"><span>Un point en 20 min</span><span>Avec trois marqueurs</span><span>Le bilan de Léa</span></div><input aria-label="Chercher une fiche, un élément ou une personne" autocomplete="off"><span class="n" role="status"></span></div>`,
       js: chercheJs,
       css: `
 .z { position: relative; width: 100%; padding-bottom: 26px; }
@@ -1817,7 +1817,7 @@ input:focus { outline: 0; border-color: var(--accent); }
     },
     {
       id: 'portee', name: 'Avec sa portée', idea: 'On dit d’abord où chercher ; l’onglet choisi fait corps avec le champ.',
-      html: `<div class="z"><div class="g" role="radiogroup" aria-label="Où chercher">${['Recettes', 'Achats', 'Proches'].map((t, i) => `<label><input type="radio" name="re4" value="${t}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</div><div class="c">${LOUPE}<input aria-label="Chercher" placeholder="Tape un mot" autocomplete="off"><span class="n" role="status"></span></div></div>`,
+      html: `<div class="z"><div class="g" role="radiogroup" aria-label="Où chercher">${['Fiches', 'Commandes', 'Équipe'].map((t, i) => `<label><input type="radio" name="re4" value="${t}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</div><div class="c">${LOUPE}<input aria-label="Chercher" placeholder="Tape un mot" autocomplete="off"><span class="n" role="status"></span></div></div>`,
       js: chercheJs,
       css: `
 .z { width: 100%; }
@@ -1849,7 +1849,7 @@ input { flex: 1; min-width: 90px; height: 44px; padding: 0 0 0 4px; border: 0; b
       js(root) {
         const c = root.querySelector('.c'), q = root.querySelector('input'), n = root.querySelector('.n');
         const mots = [];
-        const dit = () => { n.textContent = mots.length ? `Recettes : ${mots.join(' et ')}` : 'Entrée valide un mot, Retour arrière retire le dernier'; q.placeholder = mots.length ? 'et aussi…' : 'végétarien'; };
+        const dit = () => { n.textContent = mots.length ? `Fiches : ${mots.join(' et ')}` : 'Entrée valide un mot, Retour arrière retire le dernier'; q.placeholder = mots.length ? 'et aussi…' : 'végétarien'; };
         const retire = (b) => { const i = mots.indexOf(b.textContent); if (i < 0) return; mots.splice(i, 1); b.dataset.part = ''; b.onanimationend = () => b.remove(); dit(); q.focus(); };
         const ajoute = (t) => {
           t = t.trim().replace(/,$/, '');
@@ -1872,7 +1872,7 @@ input { flex: 1; min-width: 90px; height: 44px; padding: 0 0 0 4px; border: 0; b
           e.preventDefault(); q.focus();
         };
         document.addEventListener('keydown', barre);
-        ajoute('moins de 30 min'); ajoute('courgettes');
+        ajoute('moins de 30 min'); ajoute('marqueurs');
         return () => document.removeEventListener('keydown', barre);
       },
     },
@@ -1918,11 +1918,11 @@ input::placeholder { color: var(--muted); opacity: 1; }
   ],
 };
 
-const autoHtml = (p, { attr = '', avant = '' } = {}) => `<div class="a"${attr}>${avant}<label for="${p}">Ingrédient</label><div class="c"><input id="${p}" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="${p}-l" autocomplete="off" value="cr"></div><ul id="${p}-l" role="listbox" aria-label="Propositions"></ul><p class="s" role="status"></p></div>`;
+const autoHtml = (p, { attr = '', avant = '' } = {}) => `<div class="a"${attr}>${avant}<label for="${p}">Article</label><div class="c"><input id="${p}" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="${p}-l" autocomplete="off" value="cr"></div><ul id="${p}-l" role="listbox" aria-label="Propositions"></ul><p class="s" role="status"></p></div>`;
 // One list, drawn differently by each variation. Arrows, Enter and Escape work; focus stays in the field.
 function autoJs(root) {
   const a = root.querySelector('.a'), q = root.querySelector('input'), l = root.querySelector('[role=listbox]'), s = root.querySelector('.s');
-  const TOUT = [['Crème fraîche', 'Frais', '20 cl'], ['Crème de coco', 'Épicerie', '40 cl'], ['Cresson', 'Légumes', '1 botte'], ['Crevettes', 'Poissonnerie', '300 g'], ['Ail', 'Légumes', '1 tête'], ['Céleri', 'Légumes', '1 pièce'], ['Comté', 'Frais', '150 g'], ['Courgettes', 'Légumes', '1 kg'], ['Lait de coco', 'Épicerie', '40 cl'], ['Concentré de tomates', 'Épicerie', '1 tube'], ['Citrons', 'Légumes', '2 pièces'], ['Pois chiches', 'Épicerie', '400 g']];
+  const TOUT = [['Craie blanche', 'Impression', '1 boîte'], ['Craie de couleur', 'Mobilier', '1 boîte'], ['Crayons', 'Papeterie', '1 lot'], ['Crochets', 'Accueil', '1 sachet'], ['Adaptateurs', 'Papeterie', '2 pièces'], ['Câbles', 'Papeterie', '1 pièce'], ['Cartouches', 'Impression', '2 pièces'], ['Colle', 'Papeterie', '1 tube'], ['Ruban adhésif', 'Mobilier', '1 rouleau'], ['Cahiers', 'Mobilier', '1 lot'], ['Classeurs', 'Papeterie', '2 pièces'], ['Trombones', 'Mobilier', '2 boîtes']];
   const net = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   let vus = [], i = 0;
   const vise = (n) => {
@@ -1937,7 +1937,7 @@ function autoJs(root) {
   const ouvre = (y) => { a.toggleAttribute('data-ouvert', y); q.setAttribute('aria-expanded', y); };
   const choisir = (e) => {
     if (!e) { s.textContent = `« ${q.value.trim()} » est proposé. Il sera ajouté après relecture.`; ouvre(false); return; }
-    q.value = e[0]; s.textContent = `${e[0]}, ${e[2]}, rayon ${e[1].toLowerCase()}`; ouvre(false);
+    q.value = e[0]; s.textContent = `${e[0]}, ${e[2]}, catégorie ${e[1].toLowerCase()}`; ouvre(false);
   };
   const ligne = (role, id, ...dedans) => { const x = document.createElement('li'); if (role) x.setAttribute('role', role); if (id) x.id = id; x.append(...dedans); return x; };
   const suit = () => {
@@ -2001,7 +2001,7 @@ small { font-size: 14px; color: var(--muted); }
     },
     {
       id: 'suite', name: 'Suite en gris', idea: 'Aucune liste : la fin du mot s’écrit en gris derrière le curseur, flèche droite pour accepter.',
-      html: `<div class="a"><label for="au1">Ingrédient</label><div class="c"><span class="g" aria-hidden="true"><i></i><b></b></span><input id="au1" autocomplete="off" value="cr" aria-describedby="au1-s"></div><div class="k"><button class="ok">Accepter →</button><button class="autre">Un autre ↓</button></div><p class="s" id="au1-s" role="status"></p></div>`,
+      html: `<div class="a"><label for="au1">Article</label><div class="c"><span class="g" aria-hidden="true"><i></i><b></b></span><input id="au1" autocomplete="off" value="cr" aria-describedby="au1-s"></div><div class="k"><button class="ok">Accepter →</button><button class="autre">Un autre ↓</button></div><p class="s" id="au1-s" role="status"></p></div>`,
       css: `
 .a { width: 100%; }
 label { font-size: 15px; color: var(--muted); }
@@ -2021,7 +2021,7 @@ input:focus { outline: 0; }
 @keyframes coule { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }${calme('.a')}`,
       js(root) {
         const q = root.querySelector('input'), i = root.querySelector('.g i'), b = root.querySelector('.g b'), s = root.querySelector('.s'), ok = root.querySelector('.ok'), autre = root.querySelector('.autre');
-        const TOUT = ['Crème fraîche', 'Crème de coco', 'Cresson', 'Crevettes', 'Ail', 'Céleri', 'Comté', 'Courgettes', 'Citrons', 'Pois chiches'];
+        const TOUT = ['Craie blanche', 'Craie de couleur', 'Crayons', 'Crochets', 'Adaptateurs', 'Câbles', 'Cartouches', 'Colle', 'Classeurs', 'Trombones'];
         const net = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
         let vus = [], k = 0;
         const peint = () => {
@@ -2069,7 +2069,7 @@ mark { color: inherit; font-weight: 700; background: linear-gradient(color-mix(i
 @keyframes trace { from { background-size: 0 100%; } }${calme('.a')}`,
     },
     {
-      id: 'rayons', name: 'Rangé par rayon', idea: 'Les réponses sont classées comme au magasin : crème fraîche et crème de coco ne se confondent plus.',
+      id: 'categories', name: 'Rangé par catégorie', idea: 'Les réponses sont classées comme dans la réserve : craie blanche et craie de couleur ne se confondent plus.',
       html: autoHtml('au3', { attr: ' data-groupe' }), js: autoJs,
       css: `
 .a { width: 100%; min-height: 340px; }
@@ -2096,7 +2096,7 @@ small { display: none; }
     },
     {
       id: 'bouchees', name: 'En bouchées', idea: 'Les réponses sont de gros boutons côte à côte, à portée de pouce ; on en prend plusieurs de suite.',
-      html: `<div class="a"><div class="b" role="group" aria-label="Déjà ajoutés"></div><div class="p" role="group" aria-label="Propositions"></div><label><span class="sr">Ingrédient</span><input autocomplete="off" value="cr" placeholder="Ingrédient suivant"></label><p class="sr" role="status"></p></div>`,
+      html: `<div class="a"><div class="b" role="group" aria-label="Déjà ajoutés"></div><div class="p" role="group" aria-label="Propositions"></div><label><span class="sr">Article</span><input autocomplete="off" value="cr" placeholder="Article suivant"></label><p class="sr" role="status"></p></div>`,
       css: `
 .a { display: flex; flex-direction: column; justify-content: end; gap: 10px; width: 100%; min-height: 260px; }
 .b { display: flex; flex-wrap: wrap; gap: 4px 14px; min-height: 44px; align-items: center; font-weight: 700; font-size: 18px; }
@@ -2114,7 +2114,7 @@ input:focus { outline: 3px solid var(--accent); outline-offset: 0; }
 @keyframes arrive { from { transform: translateY(60px); opacity: 0; } }${SR}${calme('.a')}`,
       js(root) {
         const b = root.querySelector('.b'), p = root.querySelector('.p'), q = root.querySelector('input'), s = root.querySelector('[role=status]');
-        const TOUT = ['Crème fraîche', 'Crème de coco', 'Cresson', 'Crevettes', 'Ail', 'Céleri', 'Comté', 'Courgettes', 'Citrons', 'Pois chiches'];
+        const TOUT = ['Craie blanche', 'Craie de couleur', 'Crayons', 'Crochets', 'Adaptateurs', 'Câbles', 'Cartouches', 'Colle', 'Classeurs', 'Trombones'];
         const net = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(), pris = new Set();
         const bouton = (t, f) => { const x = document.createElement('button'); x.textContent = t; x.addEventListener('click', f); return x; };
         const ajoute = (m) => {
@@ -2161,7 +2161,7 @@ mark { background: none; color: inherit; font-weight: 700; }
     },
     {
       id: 'carte', name: 'Une seule réponse', idea: 'La meilleure réponse en très grand, les autres en file : on valide sans lire une liste.',
-      html: `<div class="a"><label for="au6">Ingrédient</label><input id="au6" autocomplete="off" value="cr"><div class="v" aria-live="polite"></div><div class="k"><button class="non">Pas celui-là</button><button class="oui">Ajouter</button></div></div>`,
+      html: `<div class="a"><label for="au6">Article</label><input id="au6" autocomplete="off" value="cr"><div class="v" aria-live="polite"></div><div class="k"><button class="non">Pas celui-là</button><button class="oui">Ajouter</button></div></div>`,
       css: `
 .a { width: 100%; max-width: 360px; }
 label { font-size: 14px; color: var(--muted); }
@@ -2180,7 +2180,7 @@ input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 2px 0 var(-
 .k button:disabled { opacity: .5; cursor: not-allowed; }${calme('.a')}`,
       js(root) {
         const q = root.querySelector('input'), v = root.querySelector('.v'), non = root.querySelector('.non'), oui = root.querySelector('.oui');
-        const TOUT = [['Crème fraîche', 'Frais'], ['Crème de coco', 'Épicerie'], ['Cresson', 'Légumes'], ['Crevettes', 'Poissonnerie'], ['Comté', 'Frais'], ['Courgettes', 'Légumes'], ['Citrons', 'Légumes'], ['Ail', 'Légumes'], ['Pois chiches', 'Épicerie']];
+        const TOUT = [['Craie blanche', 'Impression'], ['Craie de couleur', 'Mobilier'], ['Crayons', 'Papeterie'], ['Crochets', 'Accueil'], ['Cartouches', 'Impression'], ['Colle', 'Papeterie'], ['Classeurs', 'Papeterie'], ['Adaptateurs', 'Papeterie'], ['Trombones', 'Mobilier']];
         const net = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
         let file = [];
         const carte = ([a, b]) => { const d = document.createElement('div'), g = document.createElement('b'), s = document.createElement('small'); g.textContent = a; s.textContent = b; d.append(s, g); return d; };
@@ -2202,7 +2202,7 @@ input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 2px 0 var(-
         });
         oui.addEventListener('click', () => {
           const d = [...v.querySelectorAll('div:not([data-part])')].at(-1);
-          d.dataset.pris = ''; d.querySelector('small').textContent = file.length ? 'Ajouté à la recette' : 'Proposé, en attente de relecture';
+          d.dataset.pris = ''; d.querySelector('small').textContent = file.length ? 'Ajouté à la fiche' : 'Proposé, en attente de relecture';
           non.disabled = oui.disabled = true;
         });
         q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !oui.disabled) { e.preventDefault(); oui.click(); } if (e.key === 'ArrowDown' && !non.disabled) { e.preventDefault(); non.click(); } });
@@ -2210,8 +2210,8 @@ input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 2px 0 var(-
       },
     },
     {
-      id: 'mur', name: 'Mur de mots', idea: 'Tout le placard est affiché ; taper éteint ce qui ne va pas, et le bon mot saute aux yeux.',
-      html: `<div class="a"><input aria-label="Ingrédient" autocomplete="off" placeholder="Tape pour éteindre" value="c"><div class="m" role="group" aria-label="Placard"></div><p role="status"></p></div>`,
+      id: 'mur', name: 'Mur de mots', idea: 'Toute l’armoire est affichée ; taper éteint ce qui ne va pas, et le bon mot saute aux yeux.',
+      html: `<div class="a"><input aria-label="Article" autocomplete="off" placeholder="Tape pour éteindre" value="c"><div class="m" role="group" aria-label="Armoire"></div><p role="status"></p></div>`,
       css: `
 .a { width: 100%; }
 input { width: 100%; height: 48px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: var(--r); background: none; font-size: 17px; }
@@ -2227,7 +2227,7 @@ p { margin: 0; min-height: 1.4em; font-size: 14px; color: var(--muted); }
       js(root) {
         const q = root.querySelector('input'), m = root.querySelector('.m'), s = root.querySelector('p');
         const net = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-        const mots = ['Ail', 'Citron', 'Comté', 'Courgettes', 'Crème', 'Farine', 'Lentilles', 'Œufs', 'Oignons', 'Pois chiches', 'Riz', 'Semoule', 'Tomates'].map((t) => {
+        const mots = ['Agrafes', 'Classeurs', 'Cartouches', 'Colle', 'Craie', 'Feutres', 'Lampes', 'Étiquettes', 'Enveloppes', 'Trombones', 'Ruban', 'Stylos', 'Toner'].map((t) => {
           const b = document.createElement('button');
           b.textContent = t; b.setAttribute('aria-pressed', 'false');
           b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); suit(); });

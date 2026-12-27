@@ -1,6 +1,6 @@
 // act(source, targets, options): the assistant does something on the page, and you see it done.
 //
-//   const run = act(word, { target: cell, label: 'Dinner on Friday', apply: () => fill(cell), undo: () => empty(cell) });
+//   const run = act(word, { target: cell, label: 'Review on Friday', apply: () => fill(cell), undo: () => empty(cell) });
 //   await run.finished;
 //   run.takeBack();
 //

@@ -37,7 +37,7 @@ def verifier(token: str, audience: str) -> dict:
     if token == "good-listed":
         return {"email": LISTED}
     if token == "good-other":
-        return {"email": "Other.Person@example.com"}
+        return {"email": "Other.Person@Example.com"}
     raise ValueError("bad token")
 
 
@@ -63,7 +63,7 @@ def test_listed_viewer_gets_the_site():
         assert get(app, path, "good-listed").status == 200, path
 
 
-def test_unlisted_example_account_gets_the_friendly_page():
+def test_unlisted_domain_account_gets_the_friendly_page():
     log = []
     res = get(make(log), "/", "good-other")
     assert res.status == 403

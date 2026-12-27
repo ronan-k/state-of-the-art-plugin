@@ -1,19 +1,19 @@
 <vg-example id="overview" title="A few letters, then the arrows" note="The bar follows the arrow keys and the mouse. What matched is marked. A word nobody has yet can be suggested." width="440" card>
   <div style="min-height: 440px">
-    <vg-autocomplete id="ac" label="Ingredient" name="ingredient" value="le" placeholder="Leek, lentils, lemon" allow-new></vg-autocomplete>
+    <vg-autocomplete id="ac" label="Item" name="item" value="le" placeholder="Lectern, leaflets, lens" allow-new></vg-autocomplete>
     <p class="ex-ev" id="ac-ev" data-nocode data-nocard style="margin-top: 12px">Type “le”, press the down arrow, then Enter.</p>
   </div>
   <script type="module">
     const field = document.getElementById('ac');
     const ev = document.getElementById('ac-ev');
     field.options = [
-      { id: 'lemon', label: 'Lemon', detail: 'Fruit', meta: 'in season' },
-      { id: 'leek', label: 'Leek', detail: 'Vegetables', meta: 'in season' },
-      { id: 'lentils', label: 'Green lentils', detail: 'Dry goods' },
-      { id: 'lettuce', label: 'Lettuce', detail: 'Vegetables' },
-      { id: 'apple', label: 'Apple', detail: 'Fruit', meta: 'in season' },
-      { id: 'creme', label: 'Crème fraîche', detail: 'Dairy' },
-      { id: 'pickle', label: 'Pickled ginger', detail: 'Jars' },
+      { id: 'lens', label: 'Lens', detail: 'Camera', meta: 'in stock' },
+      { id: 'lectern', label: 'Lectern', detail: 'Furniture', meta: 'in stock' },
+      { id: 'leaflets', label: 'Folded leaflets', detail: 'Print' },
+      { id: 'letterhead', label: 'Letterhead', detail: 'Stationery' },
+      { id: 'laptop', label: 'Laptop', detail: 'Equipment', meta: 'in stock' },
+      { id: 'creme', label: 'Crème card stock', detail: 'Print' },
+      { id: 'lanyard', label: 'Printed lanyard', detail: 'Events' },
     ];
     field.addEventListener('vg-pick', (e) => { ev.textContent = `vg-pick: ${e.detail.label}`; });
     field.addEventListener('vg-suggest-new', (e) => { ev.textContent = `vg-suggest-new: ${e.detail.value}`; });
@@ -24,11 +24,11 @@
 
 <vg-example id="empty" title="Nothing by that name" note="The list says so, and offers to suggest it." width="440">
   <div style="min-height: 180px">
-    <vg-autocomplete id="ac-none" label="Ingredient" name="ingredient" value="salsify" allow-new></vg-autocomplete>
+    <vg-autocomplete id="ac-none" label="Item" name="item" value="gazebo" allow-new></vg-autocomplete>
   </div>
   <script type="module">
     const field = document.getElementById('ac-none');
-    field.options = ['Leek', 'Lemon', 'Lentils'];
+    field.options = ['Lectern', 'Lens', 'Leaflets'];
     queueMicrotask(() => field.show());
   </script>
 </vg-example>

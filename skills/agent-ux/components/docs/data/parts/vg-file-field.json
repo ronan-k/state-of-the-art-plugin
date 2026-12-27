@@ -41,8 +41,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<div class=\"ex-panel\">\n  <vg-file-field label=\"Import recipes\" hint=\"An export from another app\" button=\"Choose the export\" accept=\".json,.csv\" optional></vg-file-field>\n</div>",
-   "code": "<div class=\"ex-panel\">\n  <vg-file-field label=\"Import recipes\" hint=\"An export from another app\" button=\"Choose the export\" accept=\".json,.csv\" optional></vg-file-field>\n</div>",
+   "body": "<div class=\"ex-panel\">\n  <vg-file-field label=\"Import projects\" hint=\"An export from another app\" button=\"Choose the export\" accept=\".json,.csv\" optional></vg-file-field>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <vg-file-field label=\"Import projects\" hint=\"An export from another app\" button=\"Choose the export\" accept=\".json,.csv\" optional></vg-file-field>\n</div>",
    "react": ""
   }
  ],

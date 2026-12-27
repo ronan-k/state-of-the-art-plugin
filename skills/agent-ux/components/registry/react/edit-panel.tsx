@@ -7,7 +7,7 @@ import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";
 export interface VgEditPanelOwn {
   /** Shown or not */
   open?: boolean;
-  /** What is being changed: "Thursday dinner" */
+  /** What is being changed: "Thursday meeting" */
   heading?: string;
   /** Label of the button that keeps the change. Empty when choosing something in the panel is enough. */
   saveLabel?: string;

@@ -28,8 +28,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<vg-stepper label=\"Flour\" unit=\"cups\" unit-one=\"cup\" value=\"1.5\" min=\"0\" max=\"6\" step=\"0.5\"></vg-stepper>",
-   "code": "<vg-stepper label=\"Flour\" unit=\"cups\" unit-one=\"cup\" value=\"1.5\" min=\"0\" max=\"6\" step=\"0.5\"></vg-stepper>",
+   "body": "<vg-stepper label=\"Leave\" unit=\"days\" unit-one=\"day\" value=\"1.5\" min=\"0\" max=\"6\" step=\"0.5\"></vg-stepper>",
+   "code": "<vg-stepper label=\"Leave\" unit=\"days\" unit-one=\"day\" value=\"1.5\" min=\"0\" max=\"6\" step=\"0.5\"></vg-stepper>",
    "react": ""
   },
   {

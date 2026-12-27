@@ -34,7 +34,7 @@ test('a pasted sentence gives its code', () => {
 });
 
 test('options are found without case or accents, and disabled ones are stepped over', () => {
-  const found = L.filterOptions(['Crème', 'Leek', 'Lentils'], 'creme');
+  const found = L.filterOptions(['Crème', 'Lens', 'Lectern'], 'creme');
   assert.deepEqual(found.map((o) => o.label), ['Crème']);
   assert.equal(L.splitMatch('Crème', 'creme').join(''), 'Crème');
   const items = [{ label: 'a' }, { label: 'b', disabled: true }, { label: 'c' }];

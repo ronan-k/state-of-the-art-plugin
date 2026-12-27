@@ -8,7 +8,7 @@ const ICO = {
   jour: svg('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>'),
   semaine: svg('<rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>'),
   livre: svg('<path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h10.5"/>'),
-  panier: svg('<path d="M4 9h16l-1.7 10.5H5.7z"/><path d="m8.5 9 3-5.5M15.5 9l-3-5.5"/>'),
+  carton: svg('<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>'),
   micro: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>'),
   haut: svg('<path d="M12 19V5M6 11l6-6 6 6"/>', 18),
   bas: svg('<path d="M12 5v14M6 13l6 6 6-6"/>', 18),
@@ -108,7 +108,7 @@ export default {
         },
         {
           id: 'reponse', name: 'Qui répond', idea: 'Il se resserre en rond, travaille, puis dit que c’est fait. Le résultat reste dans le bouton.',
-          html: `<button class="b"><span>Ajouter aux achats</span></button><span class="s" role="status"></span>`,
+          html: `<button class="b"><span>Ajouter aux fournitures</span></button><span class="s" role="status"></span>`,
           css: `
 .b { position: relative; min-width: 48px; width: 196px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: var(--accent); color: var(--accent-ink); font-weight: 600; white-space: nowrap; overflow: hidden; cursor: pointer; transition: width 320ms var(--ease), background-color 200ms; }
 .b span { transition: opacity 90ms; }
@@ -127,14 +127,14 @@ export default {
               b.dataset.e = 'travail';
               timer = setTimeout(() => {
                 b.dataset.e = 'fait'; t.textContent = '✓ 9 articles ajoutés'; s.textContent = '9 articles ajoutés';
-                timer = setTimeout(() => { delete b.dataset.e; t.textContent = 'Ajouter aux achats'; s.textContent = ''; }, 2200);
+                timer = setTimeout(() => { delete b.dataset.e; t.textContent = 'Ajouter aux fournitures'; s.textContent = ''; }, 2200);
               }, 1100);
             });
             return () => clearTimeout(timer);
           },
         },
         {
-          id: 'glisser', name: 'À glisser', idea: 'On pousse le rond jusqu’au bout : impossible à lancer par erreur, les mains mouillées.',
+          id: 'glisser', name: 'À glisser', idea: 'On pousse le rond jusqu’au bout : impossible à lancer par erreur, même d’un pouce distrait.',
           html: `<div class="g"><span class="l">Glisse pour commencer</span><input type="range" min="0" max="100" value="0" aria-label="Glisse jusqu’au bout pour commencer"></div>`,
           css: `
 .g { --p: 0; position: relative; width: min(100%, 250px); height: 56px; border-radius: 28px; background: linear-gradient(90deg, var(--accent) calc(28px + (100% - 56px) * var(--p)), var(--sunken) 0); border: 1.5px solid var(--accent); }
@@ -205,7 +205,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'rouleau', name: 'Rouleau', idea: 'Le mot tourne et montre ce qui va s’ouvrir, avant qu’on appuie.',
-          html: `<button class="b"><span class="r"><span>Modifier</span><span aria-hidden="true">4 étapes, 9 ingrédients</span></span></button>`,
+          html: `<button class="b"><span class="r"><span>Modifier</span><span aria-hidden="true">4 étapes, 9 items</span></span></button>`,
           css: `${CADRE}
 .b { width: 206px; padding: 0; overflow: hidden; }
 .r { display: block; height: 42px; overflow: hidden; }
@@ -256,7 +256,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Un bouton, une question à la même place, deux réponses.',
-          html: `<div class="d"><div data-v="un"><button class="b" data-go="deux" data-f>Supprimer la recette</button></div><div data-v="deux" hidden><p>Supprimer « Tarte aux poireaux » ?</p><button class="b plein" data-go="trois">Supprimer</button> <button class="b neutre" data-go="un" data-f>Annuler</button></div><div data-v="trois" hidden><p role="status">Recette supprimée.</p><button class="b neutre" data-go="un" data-f>Recommencer</button></div></div>`,
+          html: `<div class="d"><div data-v="un"><button class="b" data-go="deux" data-f>Supprimer la fiche</button></div><div data-v="deux" hidden><p>Supprimer « Bilan trimestriel » ?</p><button class="b plein" data-go="trois">Supprimer</button> <button class="b neutre" data-go="un" data-f>Annuler</button></div><div data-v="trois" hidden><p role="status">Fiche supprimée.</p><button class="b neutre" data-go="un" data-f>Recommencer</button></div></div>`,
           css: `${CADRE}
 .d { width: 100%; min-height: 92px; display: grid; place-items: center; text-align: center; }
 .d p { margin: 0 0 10px; font-weight: 600; }
@@ -296,7 +296,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
               o.setAttribute('aria-hidden', e !== 'ouvert');
             };
             g.addEventListener('click', () => (d.dataset.e ? set('', 'Supprimer', '') : set('ouvert', 'Garder', 'Supprimer pour de bon ?')));
-            o.addEventListener('click', () => { set('fait', 'Supprimée. Recommencer', 'Recette supprimée'); g.focus(); });
+            o.addEventListener('click', () => { set('fait', 'Supprimée. Recommencer', 'Fiche supprimée'); g.focus(); });
           },
         },
         {
@@ -319,7 +319,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
               if (b.dataset.e) return;
               b.dataset.e = 'tient';
               timer = setTimeout(() => {
-                b.dataset.e = 'fait'; t.textContent = 'Supprimée'; s.textContent = 'Recette supprimée';
+                b.dataset.e = 'fait'; t.textContent = 'Supprimée'; s.textContent = 'Fiche supprimée';
                 timer = setTimeout(() => { delete b.dataset.e; t.textContent = 'Maintenir pour supprimer'; s.textContent = ''; }, 1800);
               }, 1100);
             };
@@ -334,7 +334,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'annulable', name: 'Fait, mais annulable', idea: 'Pas de question : c’est supprimé tout de suite, et six secondes pour revenir en arrière.',
-          html: `<div class="d"><button class="b">Supprimer</button><div class="u" hidden><span role="status">Recette supprimée</span><button class="a">Annuler</button><i></i></div></div>`,
+          html: `<div class="d"><button class="b">Supprimer</button><div class="u" hidden><span role="status">Fiche supprimée</span><button class="a">Annuler</button><i></i></div></div>`,
           css: `${CADRE}
 .d { width: 100%; max-width: 300px; min-height: 56px; display: grid; align-items: center; justify-items: center; }
 .b { border-color: var(--alert); color: var(--alert); }
@@ -358,7 +358,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'rature', name: 'Rature', idea: 'Le nom est d’abord rayé sous tes yeux. On voit ce qui va partir, puis on confirme.',
-          html: `<div class="l"><strong><span>Tarte aux poireaux</span></strong><button class="b x">Rayer</button><button class="b k" hidden>Garder</button></div><span class="lu" role="status"></span>`,
+          html: `<div class="l"><strong><span>Bilan trimestriel</span></strong><button class="b x">Rayer</button><button class="b k" hidden>Garder</button></div><span class="lu" role="status"></span>`,
           css: `${CADRE}
 .l { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 320px; min-height: 64px; border-block: 1.5px solid var(--line); }
 .l strong { flex: 1; font-size: 15px; line-height: 1.35; }
@@ -374,14 +374,14 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             const l = root.querySelector('.l'), x = root.querySelector('.x'), k = root.querySelector('.k'), s = root.querySelector('.lu');
             x.addEventListener('click', () => {
               if (!l.dataset.e) { l.dataset.e = 'raye'; x.textContent = 'Jeter'; k.textContent = 'Garder'; k.hidden = false; s.textContent = 'Rayée. Jeter ou garder ?'; return; }
-              l.dataset.e = 'parti'; x.hidden = true; k.textContent = 'Recommencer'; s.textContent = 'Recette supprimée'; k.focus();
+              l.dataset.e = 'parti'; x.hidden = true; k.textContent = 'Recommencer'; s.textContent = 'Fiche supprimée'; k.focus();
             });
             k.addEventListener('click', () => { delete l.dataset.e; x.textContent = 'Rayer'; x.hidden = false; k.hidden = true; s.textContent = ''; x.focus(); });
           },
         },
         {
           id: 'mot', name: 'Écrire le mot', idea: 'Pour ce qui ne se rattrape pas : chaque lettre juste débloque un peu plus le bouton.',
-          html: `<form class="f"><label for="m">Écris <b>tarte</b> pour supprimer</label><div><input id="m" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="5"><button class="b" disabled><i></i><span>Supprimer</span></button></div><p role="status"></p></form>`,
+          html: `<form class="f"><label for="m">Écris <b>bilan</b> pour supprimer</label><div><input id="m" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="5"><button class="b" disabled><i></i><span>Supprimer</span></button></div><p role="status"></p></form>`,
           css: `
 .f { width: 100%; max-width: 310px; } .f label { display: block; margin-bottom: 8px; font-size: 15px; }
 .f div { display: flex; gap: 8px; } .f p { margin: 6px 0 0; min-height: 20px; font-size: 14px; color: var(--muted); }
@@ -398,21 +398,21 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             i.addEventListener('input', () => {
               const v = i.value.toLowerCase();
               let n = 0;
-              while (n < 5 && v[n] === 'tarte'[n]) n += 1;
+              while (n < 5 && v[n] === 'bilan'[n]) n += 1;
               b.style.setProperty('--p', n / 5);
-              b.disabled = v !== 'tarte';
+              b.disabled = v !== 'bilan';
               s.textContent = v.length > n ? 'Ce n’est pas le bon mot.' : '';
             });
             f.addEventListener('submit', (e) => {
               e.preventDefault();
               if (b.disabled) return;
-              i.value = ''; b.disabled = true; b.style.setProperty('--p', 0); s.textContent = 'Recette supprimée.'; i.focus();
+              i.value = ''; b.disabled = true; b.style.setProperty('--p', 0); s.textContent = 'Fiche supprimée.'; i.focus();
             });
           },
         },
         {
           id: 'avec', name: 'Ce qui part avec', idea: 'Le bouton se déplie et liste ce qui disparaît aussi. On décide en connaissance de cause.',
-          html: `<div class="c"><button class="t" aria-expanded="false"><span>Supprimer la recette</span><i></i></button><div class="p"><div class="q" inert><ul><li>2 repas de cette semaine</li><li>5 articles des achats</li><li>Le partage avec Léa</li></ul><button class="o">Tout supprimer</button></div></div></div><span class="lu" role="status"></span>`,
+          html: `<div class="c"><button class="t" aria-expanded="false"><span>Supprimer la fiche</span><i></i></button><div class="p"><div class="q" inert><ul><li>2 créneaux de cette semaine</li><li>5 articles des fournitures</li><li>Le partage avec Léa</li></ul><button class="o">Tout supprimer</button></div></div></div><span class="lu" role="status"></span>`,
           css: `
 .c { width: 100%; max-width: 280px; border: 1.5px solid var(--alert); border-radius: var(--r); overflow: hidden; }
 .t { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; padding: 0 16px; border: 0; background: none; color: var(--alert); font-weight: 600; cursor: pointer; }
@@ -429,13 +429,13 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           js(root) {
             const c = root.querySelector('.c'), t = root.querySelector('.t'), q = root.querySelector('.q'), n = t.querySelector('span'), s = root.querySelector('.lu');
             const open = (on) => { c.toggleAttribute('data-o', on); q.inert = !on; t.setAttribute('aria-expanded', on); };
-            t.addEventListener('click', () => { const on = !c.hasAttribute('data-o'); open(on); n.textContent = on ? 'Finalement, non' : 'Supprimer la recette'; s.textContent = ''; });
-            root.querySelector('.o').addEventListener('click', () => { t.focus(); open(false); n.textContent = 'Supprimée. Recommencer'; s.textContent = 'Recette et 8 éléments supprimés'; });
+            t.addEventListener('click', () => { const on = !c.hasAttribute('data-o'); open(on); n.textContent = on ? 'Finalement, non' : 'Supprimer la fiche'; s.textContent = ''; });
+            root.querySelector('.o').addEventListener('click', () => { t.focus(); open(false); n.textContent = 'Supprimée. Recommencer'; s.textContent = 'Fiche et 8 éléments supprimés'; });
           },
         },
         {
           id: 'capot', name: 'Sous capot', idea: 'Un capot à soulever, puis le bouton. Il se referme seul si on hésite.',
-          html: `<div class="m"><button class="o" tabindex="-1">Supprimer</button><button class="k"><b>Soulever</b><small>pour supprimer</small></button></div><p class="s" role="status">La recette est là.</p>`,
+          html: `<div class="m"><button class="o" tabindex="-1">Supprimer</button><button class="k"><b>Soulever</b><small>pour supprimer</small></button></div><p class="s" role="status">La fiche est là.</p>`,
           css: `
 .m { position: relative; width: 200px; height: 64px; margin-top: 26px; perspective: 500px; border-radius: calc(var(--r) + 4px); background: var(--sunken); border: 1.5px solid var(--ink); }
 .m button { position: absolute; cursor: pointer; font-weight: 700; }
@@ -451,11 +451,11 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             let timer;
             const close = () => { clearTimeout(timer); const had = root.activeElement === o; delete m.dataset.o; o.tabIndex = -1; k.tabIndex = 0; if (had) k.focus(); };
             k.addEventListener('click', () => {
-              if ('o' in m.dataset) { close(); s.textContent = 'La recette est là.'; return; }
+              if ('o' in m.dataset) { close(); s.textContent = 'La fiche est là.'; return; }
               m.dataset.o = ''; o.tabIndex = 0; k.tabIndex = -1; o.focus(); s.textContent = 'Encore un appui.';
               timer = setTimeout(() => { close(); s.textContent = 'Refermé, rien n’est supprimé.'; }, 5000);
             });
-            o.addEventListener('click', () => { if (!('o' in m.dataset)) return; close(); s.textContent = 'Recette supprimée.'; });
+            o.addEventListener('click', () => { if (!('o' in m.dataset)) return; close(); s.textContent = 'Fiche supprimée.'; });
             return () => clearTimeout(timer);
           },
         },
@@ -468,7 +468,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Un souligné épais, une teinte au survol.',
-          html: `<button class="b">Voir les recettes</button>`,
+          html: `<button class="b">Voir les fiches</button>`,
           css: `
 .b { min-height: 44px; padding: 0 4px; border: 0; border-radius: var(--r); background: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 5px; cursor: pointer; transition: transform 140ms var(--ease), background-color 140ms; }
 @media (hover: hover) { .b:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); } }
@@ -476,7 +476,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'repasse', name: 'Repassé', idea: 'Un court trait amorce le mot ; au passage, on le repasse jusqu’au bout. Discret, mais vivant.',
-          html: `<button class="b"><span>Voir les recettes</span></button>`,
+          html: `<button class="b"><span>Voir les fiches</span></button>`,
           css: `
 .b { min-height: 44px; padding: 0 4px; border: 0; background: none; font-weight: 600; cursor: pointer; }
 .b span { position: relative; display: block; padding: 5px 0; overflow: hidden; }
@@ -486,7 +486,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'fleche', name: 'Flèche longue', idea: 'La flèche s’allonge au lieu de se déplacer. Dit clairement qu’on change de page.',
-          html: `<button class="b">Voir les recettes<i></i></button>`,
+          html: `<button class="b">Voir les fiches<i></i></button>`,
           css: `
 .b { display: inline-flex; align-items: center; gap: 10px; width: 206px; min-height: 44px; padding: 0 4px; border: 0; background: none; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .b i { position: relative; width: 18px; height: 2px; background: currentColor; transition: width 320ms cubic-bezier(.3, 1.5, .5, 1); }
@@ -496,7 +496,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'crochets', name: 'Crochets', idea: 'Deux crochets s’écartent, puis se referment sur le mot à l’appui. Sans souligné.',
-          html: `<button class="b">Voir les recettes</button>`,
+          html: `<button class="b">Voir les fiches</button>`,
           css: `
 .b { position: relative; min-height: 44px; margin: 0 12px; padding: 0 14px; border: 0; background: none; font-weight: 600; cursor: pointer; }
 .b::before, .b::after { content: ""; position: absolute; top: 11px; bottom: 11px; width: 6px; border: 2px solid currentColor; transition: translate 200ms cubic-bezier(.3, 1.8, .5, 1), top 200ms, bottom 200ms; }
@@ -506,7 +506,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'compte', name: 'Avec le nombre', idea: 'Le nombre est au bout du mot : on sait ce qu’il y a derrière avant d’y aller.',
-          html: `<button class="b"><span>Voir les recettes</span><b><i>48</i><i aria-hidden="true">→</i></b></button>`,
+          html: `<button class="b"><span>Voir les fiches</span><b><i>48</i><i aria-hidden="true">→</i></b></button>`,
           css: `
 .b { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer; font-weight: 600; }
 .b span { border-bottom: 1.5px solid var(--line); transition: border-color 200ms; }
@@ -517,7 +517,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'vague', name: 'Vague', idea: 'Le trait ondule sous le mot tant qu’on est dessus, et s’aplatit à l’appui.',
-          html: `<button class="b"><span>Voir les recettes</span><svg viewBox="0 0 140 10" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 5q5-5 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>`,
+          html: `<button class="b"><span>Voir les fiches</span><svg viewBox="0 0 140 10" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 5q5-5 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>`,
           css: `
 .b { width: min-content; white-space: nowrap; min-height: 48px; padding: 0 4px; border: 0; background: none; font-weight: 600; cursor: pointer; }
 .b path { vector-effect: non-scaling-stroke; }
@@ -529,7 +529,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'marqueur', name: 'Marqueur', idea: 'Deux coups de surligneur, un aller et un retour, couvrent le mot. Se voit de loin sans devenir un bouton.',
-          html: `<button class="b"><span>Voir les recettes</span></button>`,
+          html: `<button class="b"><span>Voir les fiches</span></button>`,
           css: `
 .b { position: relative; min-height: 44px; padding: 0 8px; border: 0; background: none; font-weight: 600; cursor: pointer; }
 .b::before, .b::after { content: ""; position: absolute; inset: 9px 0 8px; background: color-mix(in srgb, var(--accent) 30%, transparent); }
@@ -541,11 +541,11 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 .b:active::before, .b:active::after { inset-block: 15px 8px; }${CALME('.b')}`,
         },
         {
-          id: 'assiettes', name: 'Avec un avant-goût', idea: 'Trois petites assiettes devant le mot s’écartent à l’approche : on voit déjà ce qu’il y a derrière.',
-          html: `<button class="b"><i></i><i></i><i></i><span>Voir les recettes</span></button>`,
+          id: 'vignettes', name: 'Avec un aperçu', idea: 'Trois petites vignettes devant le mot s’écartent à l’approche : on voit déjà ce qu’il y a derrière.',
+          html: `<button class="b"><i></i><i></i><i></i><span>Voir les fiches</span></button>`,
           css: `
 .b { display: flex; align-items: center; min-height: 48px; padding: 0 6px 0 0; border: 0; border-radius: var(--r); background: none; font-weight: 600; cursor: pointer; }
-.b i { flex: none; width: 28px; height: 28px; margin-right: -4px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 4px var(--surface); transition: transform 320ms cubic-bezier(.3, 1.5, .5, 1); }
+.b i { flex: none; width: 28px; height: 28px; margin-right: -4px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--accent); box-shadow: inset 0 0 0 4px var(--surface); transition: transform 320ms cubic-bezier(.3, 1.5, .5, 1); }
 .b i { position: relative; z-index: 1; } .b i:nth-child(1) { z-index: 3; transform: translateX(26px); } .b i:nth-child(2) { z-index: 2; background: var(--warn); transform: translateX(13px); transition-delay: 30ms; } .b i:nth-child(3) { background: var(--ok); }
 .b span { margin-left: 16px; text-decoration: underline 1.5px; text-underline-offset: 6px; }
 .b:hover i, .b:focus-visible i { transform: none; } .b:hover span { text-decoration-thickness: 3px; }
@@ -646,7 +646,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           js(root) { const b = root.querySelector('.b'); b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')); },
         },
         {
-          id: 'corne', name: 'Coin corné', idea: 'On corne la page : le coin se plie et reste plié. Sobre, et parlant pour un livre de recettes.',
+          id: 'corne', name: 'Coin corné', idea: 'On corne la page : le coin se plie et reste plié. Sobre, et parlant pour un recueil de fiches.',
           html: `<button class="b" aria-pressed="false"><span>Favori</span></button>`,
           css: `
 .b { min-height: 50px; padding: 0; border: 0; background: none; font-weight: 600; cursor: pointer; }
@@ -752,7 +752,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 .g label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }${LU}${CALME('.g')}`,
         },
         {
-          id: 'cadran', name: 'Cadran', idea: 'Un bouton de four à trois crans. Le pointeur dépasse un peu avant de se caler.',
+          id: 'cadran', name: 'Cadran', idea: 'Un gros bouton rotatif à trois crans. Le pointeur dépasse un peu avant de se caler.',
           html: `<fieldset class="g"><legend class="lu">Période</legend><i></i><label><input type="radio" name="p">Jour</label><label><input type="radio" name="p" checked>Semaine</label><label><input type="radio" name="p">Mois</label></fieldset>`,
           css: `
 .g { position: relative; width: 250px; height: 150px; margin: 0; padding: 0; border: 0; }
@@ -767,7 +767,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'classeur', name: 'Classeur', idea: 'L’onglet choisi se lève et ne fait qu’un avec la page dessous : on voit ce qu’il commande.',
-          html: `<div class="k"><fieldset class="g"><legend class="lu">Période</legend><label><input type="radio" name="p" value="Mardi : tarte aux poireaux"><span>Jour</span></label><label><input type="radio" name="p" value="5 repas prévus sur 7" checked><span>Semaine</span></label><label><input type="radio" name="p" value="22 repas en décembre"><span>Mois</span></label></fieldset><p aria-live="polite"><span>5 repas prévus sur 7</span></p></div>`,
+          html: `<div class="k"><fieldset class="g"><legend class="lu">Période</legend><label><input type="radio" name="p" value="Mardi : point d’équipe"><span>Jour</span></label><label><input type="radio" name="p" value="5 créneaux prévus sur 7" checked><span>Semaine</span></label><label><input type="radio" name="p" value="22 réunions en décembre"><span>Mois</span></label></fieldset><p aria-live="polite"><span>5 créneaux prévus sur 7</span></p></div>`,
           css: `
 .k { width: 100%; max-width: 290px; padding-top: 6px; }
 .g { display: flex; align-items: flex-end; gap: 4px; margin: 0; padding: 0 8px; border: 0; }
@@ -845,7 +845,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Des pilules qui s’inversent quand on les choisit.',
-          html: `<div class="f" role="group" aria-label="Filtres"><button aria-pressed="false">Végétarien</button><button aria-pressed="true">Rapide</button><button aria-pressed="false">Sans four</button><button aria-pressed="false">De saison</button><button disabled>Épicé, à venir</button></div>`,
+          html: `<div class="f" role="group" aria-label="Filtres"><button aria-pressed="false">Interne</button><button aria-pressed="true">Rapide</button><button aria-pressed="false">Sans budget</button><button aria-pressed="false">Ce mois-ci</button><button disabled>Archivé, à venir</button></div>`,
           css: `
 .f { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 320px; }
 .f button { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 99px; background: none; font-size: 15px; font-weight: 500; cursor: pointer; transition: transform 140ms var(--ease), background-color 140ms; }
@@ -857,7 +857,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'devant', name: 'Passent devant', idea: 'Les filtres choisis se rangent en tête ; les autres se poussent. Les actifs restent toujours en vue.',
-          html: `<div class="f" role="group" aria-label="Filtres"><button aria-pressed="false">Végétarien</button><button aria-pressed="false">Rapide</button><button aria-pressed="false">Sans four</button><button aria-pressed="false">De saison</button><button disabled>Épicé, à venir</button></div>`,
+          html: `<div class="f" role="group" aria-label="Filtres"><button aria-pressed="false">Interne</button><button aria-pressed="false">Rapide</button><button aria-pressed="false">Sans budget</button><button aria-pressed="false">Ce mois-ci</button><button disabled>Archivé, à venir</button></div>`,
           css: `
 .f { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 310px; }
 .f button { min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r); background: color-mix(in srgb, var(--ink) 9%, var(--surface)); font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 200ms, color 200ms; }
@@ -884,7 +884,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'croix', name: 'Avec sa croix', idea: 'Une croix s’ouvre dans la pastille active, et « Tout effacer » n’apparaît que s’il sert.',
-          html: `<div class="f" role="group" aria-label="Filtres"><button aria-pressed="false">Végétarien<i></i></button><button aria-pressed="true">Rapide<i></i></button><button aria-pressed="false">Sans four<i></i></button><button aria-pressed="false">De saison<i></i></button><button disabled>Épicé, à venir</button><button class="v">Tout effacer</button></div>`,
+          html: `<div class="f" role="group" aria-label="Filtres"><button aria-pressed="false">Interne<i></i></button><button aria-pressed="true">Rapide<i></i></button><button aria-pressed="false">Sans budget<i></i></button><button aria-pressed="false">Ce mois-ci<i></i></button><button disabled>Archivé, à venir</button><button class="v">Tout effacer</button></div>`,
           css: `
 .f { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 330px; }
 .f button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 99px; background: none; font-size: 15px; font-weight: 500; cursor: pointer; transition: border-color 160ms, background-color 160ms; }
@@ -908,8 +908,8 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           },
         },
         {
-          id: 'compte', name: 'Combien il en reste', idea: 'Chaque filtre dit combien de recettes il laisse : sa jauge, pleine d’abord, se vide jusqu’à cette part. Jamais de liste vide par surprise.',
-          html: `<div class="k"><p role="status"><b>48</b> recettes</p><div class="f" role="group" aria-label="Filtres"><button aria-pressed="false" data-m="0">Végétarien<small></small></button><button aria-pressed="false" data-m="1">Rapide<small></small></button><button aria-pressed="false" data-m="2">Sans four<small></small></button><button aria-pressed="false" data-m="3">De saison<small></small></button><button disabled>Épicé, à venir</button></div></div>`,
+          id: 'compte', name: 'Combien il en reste', idea: 'Chaque filtre dit combien de fiches il laisse : sa jauge, pleine d’abord, se vide jusqu’à cette part. Jamais de liste vide par surprise.',
+          html: `<div class="k"><p role="status"><b>48</b> fiches</p><div class="f" role="group" aria-label="Filtres"><button aria-pressed="false" data-m="0">Interne<small></small></button><button aria-pressed="false" data-m="1">Rapide<small></small></button><button aria-pressed="false" data-m="2">Sans budget<small></small></button><button aria-pressed="false" data-m="3">Ce mois-ci<small></small></button><button disabled>Archivé, à venir</button></div></div>`,
           css: `
 .k { width: 100%; max-width: 320px; } .k p { margin: 0 0 12px; font-size: 16px; } .k b { font-size: 34px; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .f { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
@@ -921,7 +921,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 .f button:active:enabled { translate: 0 1px; }
 .f button:disabled { border-bottom-style: dashed; color: var(--muted); font-weight: 500; cursor: not-allowed; }${CALME('.k')}`,
           js(root) {
-            // 48 recipes, each a set of the four filters; the counts are really counted.
+            // 48 sheets, each a set of the four filters; the counts are really counted.
             const all = Array.from({ length: 48 }, (_, i) => [i % 2 === 0, i % 3 !== 0, i % 4 === 1 || i % 5 === 0, i % 5 < 3]);
             const f = root.querySelector('.f'), b = root.querySelector('b'), bs = [...f.querySelectorAll('[data-m]')];
             let shown = 48, raf;
@@ -941,7 +941,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'composte', name: 'Composté', idea: 'Un ticket qu’on poinçonne : choisi, il a un vrai trou. Se voit même en noir et blanc.',
-          html: `<div class="f" role="group" aria-label="Filtres"><button aria-pressed="false"><span>Végétarien</span></button><button aria-pressed="true"><span>Rapide</span></button><button aria-pressed="false"><span>Sans four</span></button><button aria-pressed="false"><span>De saison</span></button><button disabled><span>Épicé, à venir</span></button></div>`,
+          html: `<div class="f" role="group" aria-label="Filtres"><button aria-pressed="false"><span>Interne</span></button><button aria-pressed="true"><span>Rapide</span></button><button aria-pressed="false"><span>Sans budget</span></button><button aria-pressed="false"><span>Ce mois-ci</span></button><button disabled><span>Archivé, à venir</span></button></div>`,
           css: `
 .f { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 300px; }
 .f button { min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; }
@@ -954,7 +954,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'phrase', name: 'En phrase', idea: 'Les filtres écrivent une phrase. On relit ce qu’on cherche au lieu de décoder des couleurs.',
-          html: `<p class="f">Je cherche une recette <button aria-pressed="false">végétarienne</button> <button aria-pressed="true">rapide</button> <button aria-pressed="false">sans four</button> et <button aria-pressed="false">de saison</button>. <button disabled>Épicée, à venir</button></p>`,
+          html: `<p class="f">Je cherche une fiche <button aria-pressed="false">interne</button> <button aria-pressed="true">rapide</button> <button aria-pressed="false">sans budget</button> et <button aria-pressed="false">de ce mois</button>. <button disabled>Archivée, à venir</button></p>`,
           css: `
 .f { margin: 0; max-width: 320px; font-size: 21px; line-height: 46px; }
 .f button { position: relative; min-height: 44px; padding: 0 2px; border: 0; background: none; line-height: 1.2; font-weight: 500; color: var(--muted); cursor: pointer; transition: color 200ms; }
@@ -969,7 +969,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'soudees', name: 'Soudées', idea: 'Deux filtres voisins actifs fondent en une seule forme : on voit qu’ils s’additionnent.',
-          html: `<div class="f" role="group" aria-label="Filtres"><button aria-pressed="false">Végétarien</button><button aria-pressed="true">Rapide</button><button aria-pressed="true">Sans four</button><button aria-pressed="false">De saison</button><button disabled>Épicé, à venir</button></div>`,
+          html: `<div class="f" role="group" aria-label="Filtres"><button aria-pressed="false">Interne</button><button aria-pressed="true">Rapide</button><button aria-pressed="true">Sans budget</button><button aria-pressed="false">Ce mois-ci</button><button disabled>Archivé, à venir</button></div>`,
           css: `
 .f { display: grid; width: 190px; }
 .f button { position: relative; min-height: 44px; border: 0; border-radius: 22px; background: none; font-size: 15px; font-weight: 600; cursor: pointer; transition: color 200ms; }
@@ -983,8 +983,8 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           js(root) { root.querySelector('.f').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }); },
         },
         {
-          id: 'pions', name: 'Pions', idea: 'On pose un jeton sur chaque critère voulu ; il tombe et rebondit. Grandes cibles, bien pour les doigts mouillés.',
-          html: `<div class="f" role="group" aria-label="Filtres"><button aria-pressed="false"><i></i>Végé</button><button aria-pressed="true"><i></i>Rapide</button><button aria-pressed="false"><i></i>Sans four</button><button aria-pressed="false"><i></i>De saison</button></div><button class="n" disabled>Épicé, à venir</button>`,
+          id: 'pions', name: 'Pions', idea: 'On pose un jeton sur chaque critère voulu ; il tombe et rebondit. Grandes cibles, bien pour le tactile.',
+          html: `<div class="f" role="group" aria-label="Filtres"><button aria-pressed="false"><i></i>Interne</button><button aria-pressed="true"><i></i>Rapide</button><button aria-pressed="false"><i></i>Sans budget</button><button aria-pressed="false"><i></i>Ce mois-ci</button></div><button class="n" disabled>Archivé, à venir</button>`,
           css: `
 .f { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 316px; }
 .f button { display: grid; justify-items: center; align-content: start; gap: 8px; min-height: 96px; padding: 8px 0 0; border: 0; border-radius: var(--r); background: none; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -1202,7 +1202,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           },
         },
         {
-          id: 'table', name: 'Autour de la table', idea: 'On voit les convives : une chaise arrive, les autres se serrent. Le nombre devient une image.',
+          id: 'table', name: 'Autour de la table', idea: 'On voit les participants : une chaise arrive, les autres se serrent. Le nombre devient une image.',
           html: `<div class="q" role="group" aria-label="Personnes"><div class="t"><output>4</output></div><button aria-label="Une de moins">−</button><button aria-label="Une de plus">+</button></div>`,
           css: `
 .q { display: grid; grid-template-columns: 48px 48px; justify-content: center; gap: 10px 14px; }
@@ -1281,7 +1281,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'effet', name: 'Avec ce que ça change', idea: 'Le nombre recalcule les quantités sous tes yeux : on voit pourquoi on appuie.',
-          html: `<div class="q"><div role="group" aria-label="Personnes"><button aria-label="Une de moins">−</button><p>Pour <output>4</output></p><button aria-label="Une de plus">+</button></div><dl><dt>Pâtes</dt><dd data-g="100" data-u="g"></dd><dt>Œufs</dt><dd data-g="1" data-u=""></dd><dt>Crème</dt><dd data-g="5" data-u="cl"></dd></dl></div>`,
+          html: `<div class="q"><div role="group" aria-label="Personnes"><button aria-label="Une de moins">−</button><p>Pour <output>4</output></p><button aria-label="Une de plus">+</button></div><dl><dt>Feuilles</dt><dd data-g="10" data-u=""></dd><dt>Stylos</dt><dd data-g="1" data-u=""></dd><dt>Ruban</dt><dd data-g="5" data-u="m"></dd></dl></div>`,
           css: `
 .q { width: 206px; } .q div { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--ink); padding-bottom: 4px; } .q p { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .q button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r); background: none; font-size: 26px; cursor: pointer; } .q button:hover:enabled { background: color-mix(in srgb, var(--ink) 9%, transparent); } .q button:active:enabled { background: var(--ink); color: var(--surface); } .q button:disabled { opacity: .55; cursor: not-allowed; }
@@ -1306,26 +1306,26 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
     },
     {
       id: 'ajouter', name: 'Ajouter à une liste', size: 'm',
-      spec: 'Contour, texte précédé d’un +. Dans les éditeurs : ingrédients, étapes.',
-      trigger: 'ajoute deux ingrédients',
+      spec: 'Contour, texte précédé d’un +. Dans les éditeurs : items, étapes.',
+      trigger: 'ajoute deux items',
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Un bouton sous la liste, une ligne de plus à chaque appui.',
-          html: `<div class="k"><ul><li>4 poireaux</li><li>20 cl de crème</li></ul><button class="b">+ Ajouter un ingrédient</button></div>`,
+          html: `<div class="k"><ul><li>4 badges</li><li>2 écrans</li></ul><button class="b">+ Ajouter un item</button></div>`,
           css: `${CADRE}
 .k { width: 100%; max-width: 290px; } .k ul { margin: 0 0 12px; padding: 0; list-style: none; } .k li { padding: 9px 0; border-bottom: 1px solid var(--line); }
 .b { transition: transform 140ms var(--ease), background-color 140ms; }
 @media (hover: hover) { .b:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); } }
 .b:active { transform: scale(.97); }${CALME('.k')}`,
           js(root) {
-            const next = ['3 œufs', '1 pâte brisée', '50 g de comté', '1 pincée de muscade'];
+            const next = ['3 feutres', '1 projecteur', '50 étiquettes', '1 rallonge vidéo'];
             const ul = root.querySelector('ul');
             root.querySelector('.b').addEventListener('click', () => { const li = document.createElement('li'); li.textContent = next[(ul.children.length - 2) % next.length]; ul.append(li); });
           },
         },
         {
           id: 'champ', name: 'Devient un champ', idea: 'Le bouton se transforme en champ : on écrit, Entrée ajoute, et on enchaîne sans reprendre la souris.',
-          html: `<div class="k"><ul><li>4 poireaux</li><li>20 cl de crème</li></ul><form class="f"><button type="button" class="o"><i></i><span>Ingrédient</span></button><input aria-label="Nouvel ingrédient" placeholder="3 œufs" tabindex="-1"><button class="v" tabindex="-1">Ajouter</button></form></div>`,
+          html: `<div class="k"><ul><li>4 badges</li><li>2 écrans</li></ul><form class="f"><button type="button" class="o"><i></i><span>Item</span></button><input aria-label="Nouvel item" placeholder="3 feutres" tabindex="-1"><button class="v" tabindex="-1">Ajouter</button></form></div>`,
           css: `
 .k { width: 100%; max-width: 290px; } .k ul { margin: 0 0 12px; padding: 0; list-style: none; } .k li { padding: 9px 0; border-bottom: 1px solid var(--line); } .k li[data-n] { animation: tape 240ms var(--ease); }
 .f { position: relative; width: 148px; height: 48px; border: 1.5px solid var(--ink); border-radius: var(--r); overflow: hidden; transition: width 320ms var(--ease); }
@@ -1341,8 +1341,8 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 @keyframes tape { from { transform: translateY(12px); opacity: 0; } }${CALME('.k')}`,
           js(root) {
             const f = root.querySelector('.f'), o = root.querySelector('.o'), i = root.querySelector('input'), v = root.querySelector('.v'), ul = root.querySelector('ul');
-            const open = (on) => { f.toggleAttribute('data-o', on); i.tabIndex = v.tabIndex = on ? 0 : -1; o.setAttribute('aria-label', on ? 'Fermer' : 'Ajouter un ingrédient'); i.value = ''; (on ? i : o).focus(); };
-            o.setAttribute('aria-label', 'Ajouter un ingrédient');
+            const open = (on) => { f.toggleAttribute('data-o', on); i.tabIndex = v.tabIndex = on ? 0 : -1; o.setAttribute('aria-label', on ? 'Fermer' : 'Ajouter un item'); i.value = ''; (on ? i : o).focus(); };
+            o.setAttribute('aria-label', 'Ajouter un item');
             o.addEventListener('click', () => open(!f.hasAttribute('data-o')));
             i.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
             f.addEventListener('submit', (e) => {
@@ -1355,7 +1355,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'entre', name: 'Entre deux lignes', idea: 'On ajoute à l’endroit voulu : les lignes s’écartent là où l’on pose le doigt.',
-          html: `<ul class="k"><li>4 poireaux<button aria-label="Ajouter après 4 poireaux"></button></li><li>20 cl de crème<button aria-label="Ajouter après 20 cl de crème"></button></li><li>3 œufs<button aria-label="Ajouter après 3 œufs"></button></li></ul>`,
+          html: `<ul class="k"><li>4 badges<button aria-label="Ajouter après 4 badges"></button></li><li>2 écrans<button aria-label="Ajouter après 2 écrans"></button></li><li>3 feutres<button aria-label="Ajouter après 3 feutres"></button></li></ul>`,
           css: `
 .k { width: 100%; max-width: 290px; margin: 0; padding: 0 0 16px; list-style: none; }
 .k li { position: relative; display: flex; align-items: center; height: 50px; padding-right: 54px; border-bottom: 1.5px solid var(--line); }
@@ -1367,7 +1367,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 .k button:active::before { scale: .9; }
 @keyframes ecarte { from { height: 0; opacity: 0; } }${CALME('.k')}`,
           js(root) {
-            const next = ['1 pâte brisée', '50 g de comté', '1 oignon', '1 pincée de muscade'];
+            const next = ['1 projecteur', '50 étiquettes', '1 paperboard', '1 rallonge vidéo'];
             const k = root.querySelector('.k');
             let n = 0;
             k.addEventListener('click', (e) => {
@@ -1394,8 +1394,8 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 @keyframes glisse { from { transform: translateY(-22px); opacity: 0; } }${CALME('.k')}`,
           js(root) {
             const k = root.querySelector('.k');
-            const line = (v = '') => { const l = document.createElement('label'), i = document.createElement('input'); i.value = v; i.placeholder = 'Ingrédient suivant'; i.setAttribute('aria-label', 'Ingrédient'); l.append(i); k.append(l); };
-            line('4 poireaux'); line('20 cl de crème'); line();
+            const line = (v = '') => { const l = document.createElement('label'), i = document.createElement('input'); i.value = v; i.placeholder = 'Item suivant'; i.setAttribute('aria-label', 'Item'); l.append(i); k.append(l); };
+            line('4 badges'); line('2 écrans'); line();
             k.addEventListener('input', () => { if (k.lastElementChild.firstElementChild.value.trim()) line(); });
             k.addEventListener('keydown', (e) => {
               const l = e.target.closest('label');
@@ -1406,7 +1406,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'suggere', name: 'Souvent avec', idea: 'Trois ajouts probables sont déjà là. On en touche un, il vole à sa place dans la liste.',
-          html: `<div class="k"><ul><li>4 poireaux</li><li>20 cl de crème</li></ul><p id="s">Souvent avec</p><div role="group" aria-labelledby="s"></div></div>`,
+          html: `<div class="k"><ul><li>4 badges</li><li>2 écrans</li></ul><p id="s">Souvent avec</p><div role="group" aria-labelledby="s"></div></div>`,
           css: `
 .k { width: 100%; max-width: 300px; } .k ul { margin: 0; padding: 0; list-style: none; } .k li { padding: 9px 0; border-bottom: 1px solid var(--line); font-weight: 600; } .k li span { display: inline-block; margin: 0 -8px; padding: 0 8px; border-radius: 6px; background: var(--surface); }
 .k p { margin: 16px 0 8px; font-size: 14px; color: var(--muted); } .k div { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; }
@@ -1414,7 +1414,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 .k button { animation: vient 260ms var(--ease); }
 @keyframes vient { from { scale: .6; opacity: 0; } }${CALME('.k')}`,
           js(root) {
-            const next = ['3 œufs', '50 g de comté', 'Muscade', '1 oignon', 'Lardons', 'Thym', 'Moutarde', 'Ciboulette'];
+            const next = ['3 feutres', '50 étiquettes', 'Paperboard', '1 projecteur', 'Rallonge', 'Adaptateur', 'Carnets', 'Marqueurs'];
             const g = root.querySelector('.k div'), ul = root.querySelector('ul');
             const give = () => { const t = next.shift(); if (!t) return null; const b = document.createElement('button'); b.textContent = t; b.setAttribute('aria-label', `Ajouter ${t}`); return b; };
             g.append(give(), give(), give());
@@ -1433,8 +1433,8 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           },
         },
         {
-          id: 'sortes', name: 'Trois sortes', idea: 'Le + s’ouvre en éventail : ingrédient, étape ou note. Un seul bouton pour tout l’éditeur.',
-          html: `<div class="k"><p role="status">2 ingrédients, 3 étapes, 0 note</p><div class="m"><button class="x" aria-expanded="false" aria-label="Ajouter"><i></i></button><div inert><button>Ingrédient</button><button>Étape</button><button>Note</button></div></div></div>`,
+          id: 'sortes', name: 'Trois sortes', idea: 'Le + s’ouvre en éventail : item, étape ou note. Un seul bouton pour tout l’éditeur.',
+          html: `<div class="k"><p role="status">2 items, 3 étapes, 0 note</p><div class="m"><button class="x" aria-expanded="false" aria-label="Ajouter"><i></i></button><div inert><button>Item</button><button>Étape</button><button>Note</button></div></div></div>`,
           css: `
 .k { width: 100%; max-width: 300px; } .k p { margin: 0 0 18px; font-size: 15px; font-variant-numeric: tabular-nums; }
 .m { position: relative; height: 152px; }
@@ -1448,12 +1448,12 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             const open = (on) => { m.toggleAttribute('data-o', on); d.inert = !on; x.setAttribute('aria-expanded', on); x.setAttribute('aria-label', on ? 'Fermer' : 'Ajouter'); };
             x.addEventListener('click', () => open(!m.hasAttribute('data-o')));
             m.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.hasAttribute('data-o')) { x.focus(); open(false); } });
-            [...d.children].forEach((b, i) => b.addEventListener('click', () => { n[i] += 1; p.textContent = `${n[0]} ingrédients, ${n[1]} étapes, ${n[2]} note${n[2] > 1 ? 's' : ''}`; x.focus({ focusVisible: false }); open(false); }));
+            [...d.children].forEach((b, i) => b.addEventListener('click', () => { n[i] += 1; p.textContent = `${n[0]} items, ${n[1]} étapes, ${n[2]} note${n[2] > 1 ? 's' : ''}`; x.focus({ focusVisible: false }); open(false); }));
           },
         },
         {
           id: 'pied', name: 'Pied de liste', idea: 'Le bouton est la dernière rangée du bloc : large, toujours collé à la liste, et il compte.',
-          html: `<div class="k"><ul><li>4 poireaux</li><li>20 cl de crème</li></ul><button><i></i>Ajouter<output>2</output></button></div>`,
+          html: `<div class="k"><ul><li>4 badges</li><li>2 écrans</li></ul><button><i></i>Ajouter<output>2</output></button></div>`,
           css: `
 .k { width: 100%; max-width: 290px; border: 1.5px solid var(--ink); border-radius: var(--r); overflow: hidden; }
 .k ul { margin: 0; padding: 0; list-style: none; } .k li { display: grid; grid-template-rows: 1fr; border-bottom: 1px solid var(--line); line-height: 24px; padding: 10px 16px; } .k li[data-n] { overflow: hidden; animation: pousse 300ms cubic-bezier(.5, 0, .2, 1); }
@@ -1463,21 +1463,21 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 .k button:active { padding-left: 22px; }
 @keyframes pousse { from { line-height: 0; padding-block: 0; color: transparent; } }${CALME('.k')}`,
           js(root) {
-            const next = ['3 œufs', '1 pâte brisée', '50 g de comté', '1 pincée de muscade'];
+            const next = ['3 feutres', '1 projecteur', '50 étiquettes', '1 rallonge vidéo'];
             const ul = root.querySelector('ul'), b = root.querySelector('button'), o = root.querySelector('output');
             b.addEventListener('click', () => { const n = ul.children.length, li = document.createElement('li'); li.dataset.n = ''; li.textContent = next[(n - 2) % next.length]; ul.append(li); o.value = n + 1; b.style.setProperty('--q', `${(n - 1) * 90}deg`); });
           },
         },
         {
           id: 'tirer', name: 'Tirer pour ouvrir', idea: 'On tire la poignée vers le bas : la place se crée sous le doigt. Un simple appui marche aussi.',
-          html: `<div class="k"><ul><li>4 poireaux</li><li>20 cl de crème</li></ul><div class="t"><span aria-hidden="true">Tire encore</span></div><button aria-label="Ajouter un ingrédient"><i></i></button></div>`,
+          html: `<div class="k"><ul><li>4 badges</li><li>2 écrans</li></ul><div class="t"><span aria-hidden="true">Tire encore</span></div><button aria-label="Ajouter un item"><i></i></button></div>`,
           css: `
 .k { width: 100%; max-width: 290px; min-height: 200px; } .k ul { margin: 0; padding: 0; list-style: none; } .k li { height: 46px; line-height: 45px; border-bottom: 1px solid var(--line); }
 .t { height: var(--h, 0px); overflow: hidden; display: grid; place-items: center; font-size: 14px; color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 7px, var(--sunken) 7px 14px); } .t[data-ok] { color: var(--ink); font-weight: 700; background: color-mix(in srgb, var(--accent) 24%, transparent); }
 .k button { display: grid; place-items: center; width: 100%; height: 46px; padding: 0; border: 0; border-top: 3px solid var(--ink); background: none; cursor: ns-resize; touch-action: none; }
 .k i { width: 54px; height: 24px; margin-top: -20px; border-radius: 0 0 12px 12px; background: linear-gradient(var(--surface), var(--surface)) 50% / 14px 2px no-repeat, linear-gradient(var(--surface), var(--surface)) 50% / 2px 14px no-repeat, var(--ink); transition: height 200ms var(--ease); } .k button:hover i { height: 30px; margin-top: -14px; }`,
           js(root) {
-            const next = ['3 œufs', '1 pâte brisée', '50 g de comté', '1 pincée de muscade'];
+            const next = ['3 feutres', '1 projecteur', '50 étiquettes', '1 rallonge vidéo'];
             const ul = root.querySelector('ul'), t = root.querySelector('.t'), b = root.querySelector('button'), s = t.firstElementChild;
             const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
             let from = null, h = 0, dragged = false;
@@ -1503,7 +1503,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Trois petits boutons sur chaque rangée.',
-          html: `<ol class="l"><li><span>Laver le riz</span></li><li><span>Cuire 12 min</span></li><li><span>Dresser</span></li></ol>`,
+          html: `<ol class="l"><li><span>Réserver la salle</span></li><li><span>Répéter 12 min</span></li><li><span>Ouvrir la séance</span></li></ol>`,
           css: `
 .l { width: 100%; max-width: 310px; margin: 0; padding: 0; list-style: none; } .l li { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); } .l span { flex: 1; }
 .l button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r); background: none; font-size: 18px; cursor: pointer; transition: transform 140ms var(--ease), background-color 140ms; }
@@ -1526,7 +1526,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'barre', name: 'Une barre pour tous', idea: 'On touche une ligne, les trois actions s’affichent une fois, en bas, en toutes lettres. La liste respire.',
-          html: `<div class="k"><fieldset class="l"><legend class="lu">Étapes</legend><label><input type="radio" name="e" checked><span>Laver le riz</span></label><label><input type="radio" name="e"><span>Cuire 12 min</span></label><label><input type="radio" name="e"><span>Dresser</span></label></fieldset><div class="t"><button data-d="-1">Monter</button><button data-d="1">Descendre</button><button data-d="0">Retirer</button></div></div>`,
+          html: `<div class="k"><fieldset class="l"><legend class="lu">Étapes</legend><label><input type="radio" name="e" checked><span>Réserver la salle</span></label><label><input type="radio" name="e"><span>Répéter 12 min</span></label><label><input type="radio" name="e"><span>Ouvrir la séance</span></label></fieldset><div class="t"><button data-d="-1">Monter</button><button data-d="1">Descendre</button><button data-d="0">Retirer</button></div></div>`,
           css: `
 .k { width: 100%; max-width: 300px; } .l { margin: 0; padding: 0; border: 0; }
 .l label { position: relative; display: flex; align-items: center; height: 46px; padding: 0 14px; cursor: pointer; border-radius: var(--r); transition: background-color 160ms; } .l input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
@@ -1549,7 +1549,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'poignee', name: 'Poignée', idea: 'On attrape la ligne et on la pose où l’on veut ; les autres s’écartent. Les flèches du clavier marchent aussi.',
-          html: `<ol class="l"><li><button class="g" aria-label="Déplacer : Laver le riz"></button><span>Laver le riz</span><button class="x" aria-label="Retirer : Laver le riz">×</button></li><li><button class="g" aria-label="Déplacer : Cuire 12 min"></button><span>Cuire 12 min</span><button class="x" aria-label="Retirer : Cuire 12 min">×</button></li><li><button class="g" aria-label="Déplacer : Dresser"></button><span>Dresser</span><button class="x" aria-label="Retirer : Dresser">×</button></li></ol>`,
+          html: `<ol class="l"><li><button class="g" aria-label="Déplacer : Réserver la salle"></button><span>Réserver la salle</span><button class="x" aria-label="Retirer : Réserver la salle">×</button></li><li><button class="g" aria-label="Déplacer : Répéter 12 min"></button><span>Répéter 12 min</span><button class="x" aria-label="Retirer : Répéter 12 min">×</button></li><li><button class="g" aria-label="Déplacer : Ouvrir la séance"></button><span>Ouvrir la séance</span><button class="x" aria-label="Retirer : Ouvrir la séance">×</button></li></ol>`,
           css: `
 .l { width: 100%; max-width: 300px; margin: 0; padding: 0; list-style: none; }
 .l li { display: flex; align-items: center; height: 50px; margin-bottom: 6px; border: 1.5px solid var(--line); border-radius: var(--r); background: var(--surface); } .l span { flex: 1; }
@@ -1587,7 +1587,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'numero', name: 'Par son numéro', idea: 'On choisit la place dans une liste de numéros : la ligne sort du rang, longe les autres et se range. De 8 à 2 en un geste.',
-          html: `<ol class="l"><li><select aria-label="Place de : Laver le riz"></select><span>Laver le riz</span></li><li><select aria-label="Place de : Cuire 12 min"></select><span>Cuire 12 min</span></li><li><select aria-label="Place de : Ciseler l’aneth"></select><span>Ciseler l’aneth</span></li><li><select aria-label="Place de : Dresser"></select><span>Dresser</span></li></ol>`,
+          html: `<ol class="l"><li><select aria-label="Place de : Réserver la salle"></select><span>Réserver la salle</span></li><li><select aria-label="Place de : Répéter 12 min"></select><span>Répéter 12 min</span></li><li><select aria-label="Place de : Imprimer les badges"></select><span>Imprimer les badges</span></li><li><select aria-label="Place de : Ouvrir la séance"></select><span>Ouvrir la séance</span></li></ol>`,
           css: `
 .l { width: 100%; max-width: 290px; margin: 0; padding: 0; list-style: none; } .l li { display: flex; align-items: center; gap: 14px; height: 54px; background: var(--surface); } .l li + li { border-top: 1px solid var(--line); }
 .l select { appearance: none; width: 46px; height: 46px; padding: 0; border: 0; border-radius: var(--r); background: linear-gradient(var(--ink), var(--ink)) 50% 88% / 20px 2px no-repeat; text-align: center; text-align-last: center; font-size: 26px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; } .l select:hover { background-color: color-mix(in srgb, var(--ink) 9%, transparent); } .l option { font-size: 16px; background: var(--surface); color: var(--ink); }
@@ -1608,7 +1608,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'tiroir', name: 'Tiroir de ligne', idea: 'Au repos, un seul « … ». La ligne glisse et découvre ses actions, écrites en grand.',
-          html: `<ol class="l"><li><div><span>Laver le riz</span></div></li><li><div><span>Cuire 12 min</span></div></li><li><div><span>Dresser</span></div></li></ol>`,
+          html: `<ol class="l"><li><div><span>Réserver la salle</span></div></li><li><div><span>Répéter 12 min</span></div></li><li><div><span>Ouvrir la séance</span></div></li></ol>`,
           css: `
 .l { width: 100%; max-width: 300px; margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); } .l li { position: relative; height: 52px; overflow: hidden; } .l li + li { border-top: 1px solid var(--line); }
 .l div { position: absolute; z-index: 1; inset: 0; display: flex; align-items: center; background: var(--surface); transition: transform 320ms cubic-bezier(.5, 0, .1, 1); } .l span { flex: 1; }
@@ -1653,7 +1653,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 @keyframes fente { from { transform: scaleX(0); } }${CALME('.k')}`,
           js(root) {
             const l = root.querySelector('.l'), s = root.querySelector('p'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let names = ['Laver le riz', 'Cuire 12 min', 'Dresser'], held = null;
+            let names = ['Réserver la salle', 'Répéter 12 min', 'Ouvrir la séance'], held = null;
             const mk = (c, t, f) => { const b = document.createElement('button'); b.className = c; b.innerHTML = '<span></span>'; b.firstElementChild.textContent = t; b.addEventListener('click', f); return b; };
             const draw = (focus, kb) => {
               const old = new Map([...l.querySelectorAll('.e')].map((b) => [b.textContent, b.getBoundingClientRect().y]));
@@ -1670,7 +1670,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'mode', name: 'Mode rangement', idea: 'La liste reste une liste ; « Ranger » fait sortir les boutons, « Terminé » les rentre.',
-          html: `<div class="k"><header><b>Étapes</b><button class="m" aria-pressed="false">Ranger</button></header><ol><li><button class="x" data-d="0"></button><span>Laver le riz</span><button class="h" data-d="-1"></button><button class="h" data-d="1"></button></li><li><button class="x" data-d="0"></button><span>Cuire 12 min</span><button class="h" data-d="-1"></button><button class="h" data-d="1"></button></li><li><button class="x" data-d="0"></button><span>Dresser</span><button class="h" data-d="-1"></button><button class="h" data-d="1"></button></li></ol></div>`,
+          html: `<div class="k"><header><b>Étapes</b><button class="m" aria-pressed="false">Ranger</button></header><ol><li><button class="x" data-d="0"></button><span>Réserver la salle</span><button class="h" data-d="-1"></button><button class="h" data-d="1"></button></li><li><button class="x" data-d="0"></button><span>Répéter 12 min</span><button class="h" data-d="-1"></button><button class="h" data-d="1"></button></li><li><button class="x" data-d="0"></button><span>Ouvrir la séance</span><button class="h" data-d="-1"></button><button class="h" data-d="1"></button></li></ol></div>`,
           css: `
 .k { width: 100%; max-width: 300px; overflow: hidden; } .k header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--ink); } .k ol { margin: 0; padding: 0; list-style: none; }
 .k button { padding: 0; border: 0; background: none; cursor: pointer; } .m { min-height: 44px; min-width: 84px; padding: 0 8px !important; text-align: right; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; } .k button:focus-visible { outline-offset: -4px; }
@@ -1707,7 +1707,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 @keyframes creux { from { transform: translateX(-14px); opacity: 0; } } @keyframes plein { from { transform: scale(.94); } }${CALME('.l')}`,
           js(root) {
             const l = root.querySelector('.l');
-            for (const n of ['Laver le riz', 'Cuire 12 min', 'Dresser']) {
+            for (const n of ['Réserver la salle', 'Répéter 12 min', 'Ouvrir la séance']) {
               const li = document.createElement('li');
               li.dataset.n = n; li.innerHTML = '<button class="u">↑</button><span></span><button class="x"></button>';
               li.children[0].setAttribute('aria-label', `Faire passer avant : ${n}`);
@@ -1841,8 +1841,8 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 .n label:has(:checked) { font-weight: 800; font-size: 18px; } .n label:active i { translate: 0 4px; } .n label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }${LU}${CALME('.n')}`,
         },
         {
-          id: 'tarte', name: 'Parts de tarte', idea: 'Cinq parts, on en prend trois. Elles s’écartent en sortant : la note a le goût de l’app.',
-          html: `<fieldset class="n"><legend class="lu">Note en parts de tarte</legend><output>3</output></fieldset>`,
+          id: 'disque', name: 'Parts de disque', idea: 'Cinq parts, on en prend trois. Elles s’écartent en sortant : la note prend la forme d’un graphique.',
+          html: `<fieldset class="n"><legend class="lu">Note en parts de disque</legend><output>3</output></fieldset>`,
           css: `
 .n { position: relative; width: 176px; height: 176px; margin: 0; padding: 0; border: 0; } .n label { position: absolute; inset: 0; pointer-events: none; } .n input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; left: 50%; top: 50%; }
 .n svg { width: 100%; height: 100%; overflow: visible; } .n path { pointer-events: auto; cursor: pointer; fill: color-mix(in srgb, var(--ink) 10%, var(--surface)); stroke: var(--surface); stroke-width: 3; transition: translate 320ms cubic-bezier(.3, 1.7, .5, 1) calc(var(--i) * 40ms), fill 160ms calc(var(--i) * 40ms); }
@@ -1923,7 +1923,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             const b = root.querySelector('.b'), t = b.querySelector('span'), p = root.querySelector('p');
             let since = 0, timer;
             const start = () => { if (since) return; since = performance.now(); b.dataset.t = ''; t.textContent = 'Lâche pour envoyer'; p.textContent = 'J’écoute…'; clearTimeout(timer); };
-            const stop = () => { if (!since) return; const long = performance.now() - since > 500; since = 0; delete b.dataset.t; t.textContent = 'Tenir pour parler'; p.textContent = long ? 'Envoyé : « ajoute des œufs »' : 'Trop court, garde le doigt appuyé.'; timer = setTimeout(() => { p.textContent = ''; }, 3000); };
+            const stop = () => { if (!since) return; const long = performance.now() - since > 500; since = 0; delete b.dataset.t; t.textContent = 'Tenir pour parler'; p.textContent = long ? 'Envoyé : « ajoute des badges »' : 'Trop court, garde le doigt appuyé.'; timer = setTimeout(() => { p.textContent = ''; }, 3000); };
             b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); start(); }); for (const x of ['pointerup', 'pointercancel', 'blur', 'keyup']) b.addEventListener(x, stop);
             b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); start(); } }); b.addEventListener('contextmenu', (e) => e.preventDefault());
             return () => clearTimeout(timer);
@@ -1931,18 +1931,18 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'mots', name: 'Les mots s’écrivent', idea: 'Le bouton devient la phrase entendue, mot à mot. On corrige avant d’envoyer.',
-          html: `<button class="b" aria-pressed="false"><i></i><span>Dicter un repas</span></button>`,
+          html: `<button class="b" aria-pressed="false"><i></i><span>Dicter un créneau</span></button>`,
           css: `
 .b { display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 12px; width: 100%; max-width: 300px; min-height: 76px; padding: 12px 4px; border: 0; border-block: 1.5px solid var(--ink); background: none; text-align: left; font-size: 18px; font-weight: 600; line-height: 1.4; cursor: pointer; }
 .b i { width: 14px; height: 14px; margin: auto; border-radius: 50%; background: var(--alert); transition: border-radius 200ms, scale 200ms; } .b[aria-pressed=true] i { border-radius: 2px; scale: 1.15; } .b:active { background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .b b { display: inline-block; white-space: pre; animation: mot 220ms var(--ease); } .b[aria-pressed=true] span::after { content: ""; display: inline-block; width: 2px; height: 1.1em; vertical-align: -.2em; background: var(--ink); animation: clig 900ms steps(2) infinite; }
 @keyframes mot { from { transform: translateY(.5em); opacity: 0; } } @keyframes clig { to { opacity: 0; } }${CALME('.b')}`,
           js(root) {
-            const words = 'Mardi soir, une tarte aux poireaux pour quatre'.split(' '), b = root.querySelector('.b'), s = b.querySelector('span');
+            const words = 'Mardi matin, une réunion produit pour quatre'.split(' '), b = root.querySelector('.b'), s = b.querySelector('span');
             let timer, k = 0;
             const stop = () => { clearInterval(timer); b.setAttribute('aria-pressed', false); };
             b.addEventListener('click', () => {
-              if (b.getAttribute('aria-pressed') === 'true') { stop(); if (!k) s.textContent = 'Dicter un repas'; return; }
+              if (b.getAttribute('aria-pressed') === 'true') { stop(); if (!k) s.textContent = 'Dicter un créneau'; return; }
               b.setAttribute('aria-pressed', true); s.textContent = ''; k = 0;
               timer = setInterval(() => { const w = document.createElement('b'); w.textContent = `${words[k]} `; s.append(w); k += 1; if (k === words.length) stop(); }, 330);
             });
@@ -1950,7 +1950,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           },
         },
         {
-          id: 'rond', name: 'Rond qui respire', idea: 'Un gros rond dont l’anneau grossit avec la voix. Se vise sans regarder, les mains dans la farine.',
+          id: 'rond', name: 'Rond qui respire', idea: 'Un gros rond dont l’anneau grossit avec la voix. Se vise sans regarder, les mains pleines.',
           html: `<div class="k"><button class="b" aria-pressed="false" aria-label="Dicter">${ICO.micro}</button><p aria-hidden="true">Touche et parle</p></div>`,
           css: `
 .k { display: grid; justify-items: center; gap: 22px; padding-top: 14px; } .k p { margin: 0; font-size: 15px; font-weight: 600; }
@@ -2028,7 +2028,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Quatre icônes, seul l’onglet actif porte son nom.',
-          html: `<nav class="t" aria-label="Pages"><button aria-current="page">${ICO.jour}<span>Aujourd’hui</span></button><button>${ICO.semaine}<span>Semaine</span></button><button>${ICO.livre}<span>Bibliothèque</span></button><button>${ICO.panier}<span>Achats</span></button></nav>`,
+          html: `<nav class="t" aria-label="Pages"><button aria-current="page">${ICO.jour}<span>Aujourd’hui</span></button><button>${ICO.semaine}<span>Semaine</span></button><button>${ICO.livre}<span>Bibliothèque</span></button><button>${ICO.carton}<span>Fournitures</span></button></nav>`,
           css: `
 .t { display: flex; justify-content: space-between; width: 100%; max-width: 330px; border-top: 1.5px solid var(--line); }
 .t button { display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 56px; height: 60px; padding: 0; border: 0; border-radius: var(--r); background: none; font-size: 13px; font-weight: 600; cursor: pointer; }
@@ -2038,7 +2038,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'pilule', name: 'Pilule voyageuse', idea: 'Une pilule passe d’un onglet à l’autre et s’ouvre sur le nom. On voit le trajet.',
-          html: `<nav class="t" aria-label="Pages"><i></i><button aria-current="page" aria-label="Aujourd’hui">${ICO.jour}<span>Aujourd’hui</span></button><button aria-label="Semaine">${ICO.semaine}<span>Semaine</span></button><button aria-label="Bibliothèque">${ICO.livre}<span>Bibliothèque</span></button><button aria-label="Achats">${ICO.panier}<span>Achats</span></button></nav>`,
+          html: `<nav class="t" aria-label="Pages"><i></i><button aria-current="page" aria-label="Aujourd’hui">${ICO.jour}<span>Aujourd’hui</span></button><button aria-label="Semaine">${ICO.semaine}<span>Semaine</span></button><button aria-label="Bibliothèque">${ICO.livre}<span>Bibliothèque</span></button><button aria-label="Fournitures">${ICO.carton}<span>Fournitures</span></button></nav>`,
           css: `
 .t { --n: 0; position: relative; display: grid; grid-template-columns: 132px 52px 52px 52px; width: 300px; padding: 6px; border-radius: 32px; background: color-mix(in srgb, var(--ink) 9%, transparent); transition: grid-template-columns 360ms cubic-bezier(.3, 1.15, .4, 1); }
 .t > i { position: absolute; left: 6px; top: 6px; width: 132px; height: 50px; border-radius: 25px; background: var(--ink); transform: translateX(calc(var(--n) * 52px)); transition: transform 360ms cubic-bezier(.3, 1.15, .4, 1); }
@@ -2056,7 +2056,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'trait', name: 'Trait en haut', idea: 'Tous les noms restent lisibles ; le trait se ramasse en un point, file le long du bord et se rouvre à l’arrivée. Le plus sûr.',
-          html: `<nav class="t" aria-label="Pages"><i></i><button aria-current="page">${ICO.jour}<span>Aujourd’hui</span></button><button>${ICO.semaine}<span>Semaine</span></button><button>${ICO.livre}<span>Bibliothèque</span></button><button>${ICO.panier}<span>Achats</span></button></nav>`,
+          html: `<nav class="t" aria-label="Pages"><i></i><button aria-current="page">${ICO.jour}<span>Aujourd’hui</span></button><button>${ICO.semaine}<span>Semaine</span></button><button>${ICO.livre}<span>Bibliothèque</span></button><button>${ICO.carton}<span>Fournitures</span></button></nav>`,
           css: `
 .t { --n: 0; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 340px; border-top: 1.5px solid var(--ink); }
 .t > i { position: absolute; left: 0; top: -1.5px; width: 25%; height: 5px; background: linear-gradient(var(--accent), var(--accent)) 50% / 70% 100% no-repeat; transform: translateX(calc(var(--n) * 100%)); transition: transform 300ms cubic-bezier(.7, 0, .3, 1); }
@@ -2065,7 +2065,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'bosse', name: 'Pastille qui sort', idea: 'L’icône active sort de la barre dans un disque ; l’ancienne replonge. Se voit du coin de l’œil.',
-          html: `<nav class="t" aria-label="Pages"><i></i><button aria-current="page">${ICO.jour}<span>Aujourd’hui</span></button><button>${ICO.semaine}<span>Semaine</span></button><button>${ICO.livre}<span>Bibliothèque</span></button><button>${ICO.panier}<span>Achats</span></button></nav>`,
+          html: `<nav class="t" aria-label="Pages"><i></i><button aria-current="page">${ICO.jour}<span>Aujourd’hui</span></button><button>${ICO.semaine}<span>Semaine</span></button><button>${ICO.livre}<span>Bibliothèque</span></button><button>${ICO.carton}<span>Fournitures</span></button></nav>`,
           css: `
 .t { --n: 0; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 340px; margin-top: 26px; background: var(--ink); color: var(--surface); }
 .t > i { position: absolute; left: calc(12.5% - 30px + var(--n) * 25%); top: -24px; width: 60px; height: 60px; border: 6px solid var(--surface); border-radius: 50%; background: var(--accent); transition: left 340ms cubic-bezier(.4, 0, .2, 1); } .t > i[data-s] { animation: plonge 340ms ease-in-out; }
@@ -2076,7 +2076,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'mots', name: 'Grands mots', idea: 'Aucune icône : les noms défilent en grand et l’actif vient se caler à gauche. Sert aussi de titre.',
-          html: `<nav class="t" aria-label="Pages"><button aria-current="page">Aujourd’hui</button><button>Semaine</button><button>Bibliothèque</button><button>Achats</button></nav>`,
+          html: `<nav class="t" aria-label="Pages"><button aria-current="page">Aujourd’hui</button><button>Semaine</button><button>Bibliothèque</button><button>Fournitures</button></nav>`,
           css: `
 .t { position: relative; display: flex; gap: 20px; width: 100%; max-width: 340px; padding: 4px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; -webkit-mask: linear-gradient(90deg, black 82%, transparent); mask: linear-gradient(90deg, black 82%, transparent); } .t::after { content: ""; flex: 0 0 240px; }
 .t button { flex: none; min-height: 52px; padding: 0; border: 0; background: none; font-size: 25px; font-weight: 700; letter-spacing: -.03em; color: var(--muted); cursor: pointer; transition: color 260ms; } .t button:hover, .t [aria-current] { color: var(--ink); } .t button:active { translate: -4px 0; }
@@ -2084,8 +2084,8 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           js(root) { const t = root.querySelector('.t'); t.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; t.querySelector('[aria-current]').removeAttribute('aria-current'); b.setAttribute('aria-current', 'page'); t.scrollLeft = b.offsetLeft - 4; }); },
         },
         {
-          id: 'chiffres', name: 'Avec des nouvelles', idea: 'Un chiffre utile remplace l’icône : 5 repas prévus, 9 achats. On sait s’il faut y aller.',
-          html: `<nav class="t" aria-label="Pages"><button aria-current="page"><b>22</b><span>Aujourd’hui</span></button><button><b>5/7</b><span>Semaine</span></button><button><b>48</b><span>Bibliothèque</span></button><button><b>9</b><span>Achats</span></button></nav>`,
+          id: 'chiffres', name: 'Avec des nouvelles', idea: 'Un chiffre utile remplace l’icône : 5 créneaux prévus, 9 commandes. On sait s’il faut y aller.',
+          html: `<nav class="t" aria-label="Pages"><button aria-current="page"><b>22</b><span>Aujourd’hui</span></button><button><b>5/7</b><span>Semaine</span></button><button><b>48</b><span>Bibliothèque</span></button><button><b>9</b><span>Fournitures</span></button></nav>`,
           css: `
 .t { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 344px; border-block: 1.5px solid var(--ink); } .t button { display: grid; justify-items: center; align-content: center; gap: 2px; height: 72px; padding: 0; border: 0; background: none; font-size: 13px; letter-spacing: -.01em; cursor: pointer; } .t button + button { border-left: 1px solid var(--line); } .t button:focus-visible { outline-offset: -5px; }
 .t b { font-size: 24px; line-height: 28px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .t button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); } .t [aria-current], .t [aria-current]:hover { background: var(--ink); color: var(--surface); } .t [aria-current] b { font-weight: 800; animation: volet 300ms ease-out; }
@@ -2094,14 +2094,14 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'intercalaires', name: 'Intercalaires', idea: 'Les onglets tiennent à la page : l’actif descend d’elle. Plus aucun doute sur l’endroit où l’on est.',
-          html: `<div class="k"><section aria-live="polite"><h4>Aujourd’hui</h4><p>Tarte aux poireaux, 19 h 30</p></section><nav class="t" aria-label="Pages"><button aria-current="page" aria-label="Aujourd’hui">${ICO.jour}</button><button aria-label="Semaine">${ICO.semaine}</button><button aria-label="Bibliothèque">${ICO.livre}</button><button aria-label="Achats">${ICO.panier}</button></nav></div>`,
+          html: `<div class="k"><section aria-live="polite"><h4>Aujourd’hui</h4><p>Point d’équipe, 9 h 30</p></section><nav class="t" aria-label="Pages"><button aria-current="page" aria-label="Aujourd’hui">${ICO.jour}</button><button aria-label="Semaine">${ICO.semaine}</button><button aria-label="Bibliothèque">${ICO.livre}</button><button aria-label="Fournitures">${ICO.carton}</button></nav></div>`,
           css: `
 .k { width: 100%; max-width: 320px; } .k section { height: 92px; padding: 16px; border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--surface); overflow: hidden; } .k h4 { margin: 0; font-size: 20px; } .k p { margin: 2px 0 0; font-size: 15px; color: var(--muted); }
 .t { display: flex; gap: 4px; padding: 0 12px; height: 62px; } .t button { flex: 1; display: grid; place-items: center; height: 44px; padding: 0; border: 1.5px solid var(--ink); border-top: 0; border-radius: 0 0 var(--r) var(--r); background: var(--sunken); cursor: pointer; transition: height 260ms cubic-bezier(.3, 1.7, .5, 1); } .t button:hover { height: 49px; } .t button:active { height: 46px; } .t button:focus-visible { outline-offset: -5px; }
 .t [aria-current], .t [aria-current]:hover { height: 59px; margin-top: -1.5px; background: var(--surface); position: relative; } .t [aria-current] svg { stroke-width: 2.4; }${CALME('.k')}`,
           js(root) {
             const t = root.querySelector('.t'), s = root.querySelector('section'), bs = [...t.children];
-            const says = ['Tarte aux poireaux, 19 h 30', '5 repas prévus sur 7', '48 recettes', '9 articles à prendre'];
+            const says = ['Point d’équipe, 9 h 30', '5 créneaux prévus sur 7', '48 fiches', '9 articles à commander'];
             let was = 0;
             t.addEventListener('click', (e) => {
               const b = e.target.closest('button'), n = bs.indexOf(b);
@@ -2115,7 +2115,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'plie', name: 'Barre pliée', idea: 'Un seul bouton dit où l’on est ; il se déplie en quatre lignes sous le pouce. Rend toute la hauteur à la page.',
-          html: `<div class="k"><nav aria-label="Pages"><div class="p" inert><button aria-current="page">${ICO.jour}Aujourd’hui</button><button>${ICO.semaine}Semaine</button><button>${ICO.livre}Bibliothèque</button><button>${ICO.panier}Achats</button></div><button class="o" aria-expanded="false"><span>Aujourd’hui</span><i></i></button></nav></div>`,
+          html: `<div class="k"><nav aria-label="Pages"><div class="p" inert><button aria-current="page">${ICO.jour}Aujourd’hui</button><button>${ICO.semaine}Semaine</button><button>${ICO.livre}Bibliothèque</button><button>${ICO.carton}Fournitures</button></div><button class="o" aria-expanded="false"><span>Aujourd’hui</span><i></i></button></nav></div>`,
           css: `
 .k { position: relative; width: 230px; height: 262px; } .k nav { position: absolute; inset: auto 0 0; border-radius: 27px; background: var(--ink); color: var(--surface); overflow: hidden; }
 .k button { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: none; font-weight: 600; cursor: pointer; } .k button:focus-visible { outline-color: var(--surface); outline-offset: -5px; }
@@ -2138,7 +2138,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Un lien ← à gauche, un × à droite.',
-          html: `<div class="k"><div class="p"><button class="r">← Semaine</button><button class="x" aria-label="Fermer">×</button><h4>Tarte aux poireaux</h4></div><button class="o" hidden>Rouvrir</button></div>`,
+          html: `<div class="k"><div class="p"><button class="r">← Semaine</button><button class="x" aria-label="Fermer">×</button><h4>Bilan d’équipe</h4></div><button class="o" hidden>Rouvrir</button></div>`,
           css: `
 .k { width: 100%; max-width: 310px; height: 150px; display: grid; } .p { display: grid; grid-template-columns: 1fr 44px; align-content: start; padding: 8px; border: 1.5px solid var(--ink); border-radius: var(--r); } .p h4 { margin: 14px 8px; font-size: 20px; }
 .k button { min-height: 44px; padding: 0 8px; border: 0; border-radius: var(--r); background: none; font-weight: 600; cursor: pointer; justify-self: start; } .k .x { width: 44px; padding: 0; font-size: 22px; font-weight: 400; } .k .o { place-self: center; text-decoration: underline; } @media (hover: hover) { .k button:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); } } .k button:active { transform: scale(.97); }${CACHE}`,
@@ -2146,12 +2146,12 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             const p = root.querySelector('.p'), o = root.querySelector('.o'), r = root.querySelector('.r'), h = root.querySelector('h4');
             r.addEventListener('click', () => { r.style.visibility = 'hidden'; h.textContent = 'Semaine'; root.querySelector('.x').focus({ focusVisible: false }); });
             root.querySelector('.x').addEventListener('click', () => { p.hidden = true; o.hidden = false; o.focus({ focusVisible: false }); });
-            o.addEventListener('click', () => { p.hidden = false; o.hidden = true; r.style.visibility = ''; h.textContent = 'Tarte aux poireaux'; r.focus({ focusVisible: false }); });
+            o.addEventListener('click', () => { p.hidden = false; o.hidden = true; r.style.visibility = ''; h.textContent = 'Bilan d’équipe'; r.focus({ focusVisible: false }); });
           },
         },
         {
           id: 'mots', name: 'En toutes lettres', idea: 'Deux vrais mots, au pied du panneau. Le panneau se replie comme une lettre.',
-          html: `<div class="k"><div class="p"><h4>Tarte aux poireaux</h4><footer><button class="r">Retour à la semaine</button><button class="x">Fermer</button></footer></div><button class="o" hidden>Rouvrir</button></div>`,
+          html: `<div class="k"><div class="p"><h4>Bilan d’équipe</h4><footer><button class="r">Retour à la semaine</button><button class="x">Fermer</button></footer></div><button class="o" hidden>Rouvrir</button></div>`,
           css: `
 .k { width: 100%; max-width: 310px; height: 150px; display: grid; perspective: 700px; } .p { display: grid; grid-template-rows: 1fr auto; border-top: 3px solid var(--ink); background: var(--sunken); transform-origin: 50% 0; } .p[data-s] { animation: plie 280ms ease-in forwards; } .p h4 { margin: 16px; font-size: 20px; } .p footer { display: flex; justify-content: space-between; border-top: 1px solid var(--line); }
 .k button { min-height: 50px; padding: 0 16px; border: 0; background: none; font-weight: 600; cursor: pointer; } .k button:focus-visible { outline-offset: -4px; } .k button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; } .k button:active { background: var(--ink); color: var(--surface); } .k .o { place-self: center; text-decoration: underline; }
@@ -2161,13 +2161,13 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             let timer;
             r.addEventListener('click', () => { r.style.visibility = 'hidden'; h.textContent = 'Semaine'; root.querySelector('.x').focus({ focusVisible: false }); });
             root.querySelector('.x').addEventListener('click', () => { p.dataset.s = ''; clearTimeout(timer); timer = setTimeout(() => { p.hidden = true; o.hidden = false; o.focus({ focusVisible: false }); }, 280); });
-            o.addEventListener('click', () => { delete p.dataset.s; p.hidden = false; o.hidden = true; r.style.visibility = ''; h.textContent = 'Tarte aux poireaux'; r.focus({ focusVisible: false }); });
+            o.addEventListener('click', () => { delete p.dataset.s; p.hidden = false; o.hidden = true; r.style.visibility = ''; h.textContent = 'Bilan d’équipe'; r.focus({ focusVisible: false }); });
             return () => clearTimeout(timer);
           },
         },
         {
           id: 'seul', name: 'Un seul bouton', idea: 'La flèche devient croix quand il n’y a plus rien derrière. Toujours au même endroit, toujours le bon geste.',
-          html: `<div class="k"><div class="p"><button class="x" aria-label="Retour à la semaine"><i></i><i></i><i></i></button><h4>Tarte aux poireaux</h4></div><button class="o" hidden>Rouvrir</button></div>`,
+          html: `<div class="k"><div class="p"><button class="x" aria-label="Retour à la semaine"><i></i><i></i><i></i></button><h4>Bilan d’équipe</h4></div><button class="o" hidden>Rouvrir</button></div>`,
           css: `
 .k { width: 100%; max-width: 310px; height: 130px; display: grid; } .p { display: flex; align-items: center; gap: 14px; align-self: center; padding: 12px; border-radius: calc(var(--r) + 6px); background: color-mix(in srgb, var(--ink) 8%, var(--surface)); overflow: hidden; } .p h4 { margin: 0; font-size: 20px; }
 .x { position: relative; flex: none; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--surface); cursor: pointer; } .x:active { scale: .92; } .x i { position: absolute; left: 16px; top: 25px; width: 20px; height: 2.5px; background: currentColor; transition: transform 380ms cubic-bezier(.4, 0, .1, 1.2), opacity 160ms; }
@@ -2177,12 +2177,12 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             const p = root.querySelector('.p'), o = root.querySelector('.o'), x = root.querySelector('.x'), h = root.querySelector('h4'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
             const say = (t, d) => { h.textContent = t; if (!calm) h.animate([{ transform: `translateX(${d}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2, 1, .3, 1)' }); };
             x.addEventListener('click', () => { if ('f' in p.dataset) { p.hidden = true; o.hidden = false; o.focus({ focusVisible: false }); return; } p.dataset.f = ''; x.setAttribute('aria-label', 'Fermer'); say('Semaine', -30); });
-            o.addEventListener('click', () => { delete p.dataset.f; p.hidden = false; o.hidden = true; x.setAttribute('aria-label', 'Retour à la semaine'); say('Tarte aux poireaux', 30); x.focus({ focusVisible: false }); });
+            o.addEventListener('click', () => { delete p.dataset.f; p.hidden = false; o.hidden = true; x.setAttribute('aria-label', 'Retour à la semaine'); say('Bilan d’équipe', 30); x.focus({ focusVisible: false }); });
           },
         },
         {
           id: 'poignee', name: 'Tirer vers le bas', idea: 'On attrape le haut du panneau et on le baisse ; lâché trop tôt, il remonte. Un appui le ferme aussi.',
-          html: `<div class="k"><div class="p"><button class="x" aria-label="Fermer"><i></i></button><button class="r">← Semaine</button><h4>Tarte aux poireaux</h4></div><button class="o" hidden>Rouvrir</button></div>`,
+          html: `<div class="k"><div class="p"><button class="x" aria-label="Fermer"><i></i></button><button class="r">← Semaine</button><h4>Bilan d’équipe</h4></div><button class="o" hidden>Rouvrir</button></div>`,
           css: `
 .k { position: relative; width: 100%; max-width: 310px; height: 190px; display: grid; overflow: hidden; background: var(--sunken); border-radius: var(--r); } .p { position: absolute; inset: 24px 0 0; padding: 0 12px; border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 18px 18px 0 0; background: var(--surface); transform: translateY(var(--y, 0px)); transition: transform 320ms cubic-bezier(.3, 1.2, .4, 1); } .p[data-g] { transition: none; } .p h4 { margin: 6px 8px; font-size: 20px; }
 .x { display: grid; place-items: center; width: 100%; height: 44px; padding: 0; border: 0; background: none; cursor: ns-resize; touch-action: none; border-radius: 16px; } .x:focus-visible { outline-offset: -5px; } .x i { width: 48px; height: 5px; border-radius: 3px; background: var(--ink); transition: width 200ms; } .x:hover i { width: 76px; }
@@ -2198,13 +2198,13 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             x.addEventListener('pointerup', () => end(true)); x.addEventListener('pointercancel', () => end(false));
             x.addEventListener('click', () => { if (moved) { moved = false; return; } close(); });
             r.addEventListener('click', () => { r.style.visibility = 'hidden'; h.textContent = 'Semaine'; x.focus({ focusVisible: false }); });
-            o.addEventListener('click', () => { o.hidden = true; p.hidden = false; p.inert = false; r.style.visibility = ''; h.textContent = 'Tarte aux poireaux'; p.getBoundingClientRect(); set(0); x.focus({ focusVisible: false }); });
+            o.addEventListener('click', () => { o.hidden = true; p.hidden = false; p.inert = false; r.style.visibility = ''; h.textContent = 'Bilan d’équipe'; p.getBoundingClientRect(); set(0); x.focus({ focusVisible: false }); });
             return () => clearTimeout(timer);
           },
         },
         {
           id: 'pouce', name: 'Sous le pouce', idea: 'Retour et fermer sont en bas, là où est le pouce. Le panneau rentre dans la croix.',
-          html: `<div class="k"><div class="p"><h4>Tarte aux poireaux</h4></div><div class="b"><button class="r" aria-label="Retour à la semaine">${ICO.gauche}</button><button class="x" aria-label="Fermer"><i></i></button></div></div>`,
+          html: `<div class="k"><div class="p"><h4>Bilan d’équipe</h4></div><div class="b"><button class="r" aria-label="Retour à la semaine">${ICO.gauche}</button><button class="x" aria-label="Fermer"><i></i></button></div></div>`,
           css: `
 .k { position: relative; width: 100%; max-width: 300px; height: 190px; } .p { position: absolute; inset: 0; padding: 18px; border-radius: 18px; background: color-mix(in srgb, var(--accent) 20%, var(--surface)); clip-path: circle(102% at calc(50% + 31px) calc(100% - 38px)); transition: clip-path 340ms cubic-bezier(.4, 0, .3, 1), visibility 0s; } .p h4 { margin: 0; font-size: 22px; }
 .k[data-f] .p { clip-path: circle(0 at calc(50% + 31px) calc(100% - 38px)); visibility: hidden; transition: clip-path 340ms cubic-bezier(.4, 0, .3, 1), visibility 0s 340ms; }
@@ -2214,12 +2214,12 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             const k = root.querySelector('.k'), x = root.querySelector('.x'), r = root.querySelector('.r'), h = root.querySelector('h4');
             const gone = (on) => { r.toggleAttribute('data-n', on); };
             r.addEventListener('click', () => { gone(true); h.textContent = 'Semaine'; x.focus({ focusVisible: false }); });
-            x.addEventListener('click', () => { const on = !k.hasAttribute('data-f'); k.toggleAttribute('data-f', on); gone(on); x.setAttribute('aria-label', on ? 'Rouvrir' : 'Fermer'); if (!on) h.textContent = 'Tarte aux poireaux'; });
+            x.addEventListener('click', () => { const on = !k.hasAttribute('data-f'); k.toggleAttribute('data-f', on); gone(on); x.setAttribute('aria-label', on ? 'Rouvrir' : 'Fermer'); if (!on) h.textContent = 'Bilan d’équipe'; });
           },
         },
         {
           id: 'fil', name: 'Chemin', idea: 'Le chemin complet remplace la flèche : on remonte d’un ou de deux niveaux d’un coup.',
-          html: `<div class="k"><nav aria-label="Chemin"><button>Semaine</button><button>Mardi</button><button aria-current="page">Tarte</button></nav><h4>Tarte aux poireaux</h4><button class="x">Fermer</button></div>`,
+          html: `<div class="k"><nav aria-label="Chemin"><button>Semaine</button><button>Mardi</button><button aria-current="page">Bilan</button></nav><h4>Bilan d’équipe</h4><button class="x">Fermer</button></div>`,
           css: `
 .k { position: relative; width: 100%; max-width: 310px; height: 142px; border-bottom: 3px solid var(--ink); overflow: hidden; } .k button { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; cursor: pointer; } .k button:focus-visible { outline-offset: -3px; }
 .k nav { display: flex; } .k nav button { position: relative; padding: 0 12px 0 22px; min-width: 60px; background: color-mix(in srgb, var(--ink) 10%, var(--surface)); clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%, 11px 50%); margin-left: -7px; font-size: 15px; transition: translate 280ms cubic-bezier(.5, 0, .2, 1), opacity 200ms, visibility 280ms, background-color 160ms; } .k nav button:first-child { margin: 0; padding-left: 14px; clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%); } .k nav button:hover { background: color-mix(in srgb, var(--ink) 20%, var(--surface)); } .k nav [aria-current] { background: var(--ink) !important; color: var(--surface); } .k nav button[data-n] { translate: -46px 0; opacity: 0; visibility: hidden; }
@@ -2228,7 +2228,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             const k = root.querySelector('.k'), bs = [...root.querySelectorAll('nav button')], h = root.querySelector('h4'), x = root.querySelector('.x'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
             const go = (n) => {
               bs.forEach((b, i) => { b.toggleAttribute('data-n', i > n); if (i === n) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-              h.textContent = ['Semaine du 21', 'Mardi 22', 'Tarte aux poireaux'][n] || 'Fermé'; x.textContent = n < 0 ? 'Rouvrir' : 'Fermer';
+              h.textContent = ['Semaine du 21', 'Mardi 22', 'Bilan d’équipe'][n] || 'Fermé'; x.textContent = n < 0 ? 'Rouvrir' : 'Fermer';
               if (!calm) h.animate([{ transform: `translateX(${n === 2 ? 60 : -60}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2, 1, .3, 1)' });
             };
             bs.forEach((b, i) => b.addEventListener('click', () => { if (!b.hasAttribute('aria-current')) go(i); }));
@@ -2237,22 +2237,22 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'tranche', name: 'La page d’avant dépasse', idea: 'La page précédente reste visible sur le bord : on la touche pour y revenir. Fermer, c’est tourner la page du dessus.',
-          html: `<div class="k"><button class="a"><span>Semaine</span></button><div class="p"><h4>Tarte aux poireaux</h4><p>35 min, 4 personnes</p><button class="x">Fermer</button></div></div>`,
+          html: `<div class="k"><button class="a"><span>Semaine</span></button><div class="p"><h4>Bilan d’équipe</h4><p>35 min, 4 personnes</p><button class="x">Fermer</button></div></div>`,
           css: `
 .k { position: relative; width: 100%; max-width: 310px; height: 170px; overflow: hidden; border: 1.5px solid var(--ink); border-radius: var(--r); } .k button { border: 0; cursor: pointer; font-weight: 600; } .k button:focus-visible { outline-offset: -5px; }
 .a { position: absolute; inset: 0; padding: 0; background: color-mix(in srgb, var(--ink) 11%, var(--surface)); text-align: left; } .a span { position: absolute; left: 24px; top: 50%; white-space: nowrap; font-size: 15px; transform: translate(-50%, -50%) rotate(-90deg); transition: transform 380ms cubic-bezier(.5, 0, .2, 1), left 380ms cubic-bezier(.5, 0, .2, 1), font-size 380ms; } .k[data-r] .a span { left: 60px; font-size: 22px; transform: translate(-50%, -50%); }
 .p { position: absolute; inset: 0 0 0 48px; padding: 14px 16px; background: var(--surface); border-left: 1.5px solid var(--ink); transform: perspective(700px) rotateY(0deg); transform-origin: 0 50%; transition: transform 380ms cubic-bezier(.5, 0, .2, 1), visibility 0s; } .a:hover + .p { transform: translateX(10px); } .k[data-r] .p { transform: translateX(105%); visibility: hidden; transition: transform 380ms cubic-bezier(.5, 0, .2, 1), visibility 0s 380ms; } .k[data-f] .p { transform: perspective(700px) rotateY(-96deg); } .p h4 { margin: 0; font-size: 20px; } .p p { margin: 2px 0 14px; color: var(--muted); font-size: 15px; } .x { min-height: 44px; padding: 0 16px; border-radius: var(--r); background: color-mix(in srgb, var(--ink) 9%, transparent); } .x:active { background: var(--ink); color: var(--surface); }${CALME('.k')}`,
           js(root) {
             const k = root.querySelector('.k'), a = root.querySelector('.a'), s = a.firstElementChild;
-            const go = (r, f) => { k.toggleAttribute('data-r', r); k.toggleAttribute('data-f', f); a.setAttribute('aria-label', r ? 'Semaine, ouvrir la tarte' : 'Retour à la semaine'); };
+            const go = (r, f) => { k.toggleAttribute('data-r', r); k.toggleAttribute('data-f', f); a.setAttribute('aria-label', r ? 'Semaine, ouvrir le bilan' : 'Retour à la semaine'); };
             go(false, false); s.setAttribute('aria-hidden', 'true');
             a.addEventListener('click', () => go(!k.hasAttribute('data-r'), false));
             root.querySelector('.x').addEventListener('click', (e) => { a.focus({ focusVisible: e.detail === 0 }); go(true, true); });
           },
         },
         {
-          id: 'echap', name: 'Touche Échap', idea: 'La croix dit son raccourci, et la touche marche vraiment. Pour ceux qui cuisinent devant un ordinateur.',
-          html: `<div class="k" tabindex="-1"><div class="p"><header><button class="r" aria-label="Retour à la semaine"><kbd>←</kbd></button><button class="x"><span>Fermer</span><kbd>Échap</kbd></button></header><h4>Tarte aux poireaux</h4></div><button class="o" hidden>Rouvrir</button></div>`,
+          id: 'echap', name: 'Touche Échap', idea: 'La croix dit son raccourci, et la touche marche vraiment. Pour ceux qui travaillent devant un ordinateur.',
+          html: `<div class="k" tabindex="-1"><div class="p"><header><button class="r" aria-label="Retour à la semaine"><kbd>←</kbd></button><button class="x"><span>Fermer</span><kbd>Échap</kbd></button></header><h4>Bilan d’équipe</h4></div><button class="o" hidden>Rouvrir</button></div>`,
           css: `
 .k { width: 100%; max-width: 310px; height: 142px; display: grid; outline: 0; } .p { border: 1.5px dashed var(--muted); border-radius: var(--r); padding: 8px 12px; } .p[data-s] { animation: coupe 160ms steps(4) forwards; } .p header { display: flex; justify-content: space-between; } .p h4 { margin: 12px 0; font-size: 20px; } .k button { display: flex; align-items: center; gap: 10px; min-height: 48px; min-width: 44px; padding: 0; border: 0; background: none; font-weight: 600; cursor: pointer; } .k .o { place-self: center; text-decoration: underline; }
 .k kbd { display: grid; place-items: center; min-width: 34px; height: 32px; padding: 0 9px; border: 1.5px solid var(--ink); border-bottom-width: 5px; border-radius: 5px; font: inherit; font-size: 13px; } .k button:active kbd, .k [data-a] kbd { translate: 0 3px; border-bottom-width: 1.5px; height: 28.5px; margin-bottom: 3.5px; background: var(--ink); color: var(--surface); }
@@ -2266,7 +2266,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             r.addEventListener('click', back); x.addEventListener('click', close);
             k.addEventListener('keydown', (e) => { if (p.hidden || 's' in p.dataset) return; if (e.key === 'Escape') press(x, close); if (e.key === 'ArrowLeft' && r.style.visibility !== 'hidden') press(r, back); });
             k.addEventListener('pointerenter', () => { if (root.activeElement === null && document.activeElement === document.body) k.focus({ preventScroll: true }); });
-            o.addEventListener('click', () => { delete p.dataset.s; p.hidden = false; o.hidden = true; r.style.visibility = ''; h.textContent = 'Tarte aux poireaux'; x.focus({ focusVisible: false }); });
+            o.addEventListener('click', () => { delete p.dataset.s; p.hidden = false; o.hidden = true; r.style.visibility = ''; h.textContent = 'Bilan d’équipe'; x.focus({ focusVisible: false }); });
             return () => clearTimeout(timer);
           },
         },
@@ -2428,7 +2428,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             b.addEventListener('click', () => {
               const d = c.value.toLowerCase();
               b.disabled = c.disabled = true; b.dataset.t = '';
-              ['Je regarde les placards…', 'Il manque 9 articles…', 'Je les mets aux achats…', `C’est prêt pour ${d}`].forEach((t, i, a) => timers.push(setTimeout(() => { say(t); s.textContent = t; if (i === a.length - 1) { delete b.dataset.t; c.disabled = false; c.value = ''; } }, i * 850)));
+              ['Je vérifie le stock…', 'Il manque 9 articles…', 'Je les mets aux fournitures…', `C’est prêt pour ${d}`].forEach((t, i, a) => timers.push(setTimeout(() => { say(t); s.textContent = t; if (i === a.length - 1) { delete b.dataset.t; c.disabled = false; c.value = ''; } }, i * 850)));
             });
             return () => timers.forEach(clearTimeout);
           },

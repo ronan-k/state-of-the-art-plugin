@@ -11,7 +11,7 @@ const message = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Trois encadrés, un par rôle.',
-      html: `<div class="l"><p class="ok" role="status">9 articles ajoutés aux achats.</p><p class="non" role="alert">La photo n’a pas pu être lue.</p><p>La semaine prochaine est encore vide.</p></div>`,
+      html: `<div class="l"><p class="ok" role="status">9 fiches ajoutées au planning.</p><p class="non" role="alert">La photo n’a pas pu être lue.</p><p>La semaine prochaine est encore vide.</p></div>`,
       css: `
 .l { display: grid; gap: 10px; width: 100%; }
 p { margin: 0; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: var(--r); }
@@ -20,7 +20,7 @@ p { margin: 0; padding: 11px 14px; border: 1.5px solid var(--line); border-radiu
     },
     {
       id: 'verdict', name: 'Verdict d’abord', idea: 'Un seul mot en très grand dit le résultat ; le détail se lit après, si on veut.',
-      html: `<div class="l"><p class="ok" role="status"><b>Ajouté.</b> 9 articles aux achats</p><p class="non" role="alert"><b>Raté.</b> La photo est trop sombre</p><p><b>Vide.</b> Rien de prévu la semaine prochaine</p></div>`,
+      html: `<div class="l"><p class="ok" role="status"><b>Ajouté.</b> 9 fiches au planning</p><p class="non" role="alert"><b>Raté.</b> La photo est trop sombre</p><p><b>Vide.</b> Rien de prévu la semaine prochaine</p></div>`,
       css: `
 .l { display: grid; gap: 14px; width: 100%; }
 p { margin: 0; overflow: hidden; }
@@ -33,7 +33,7 @@ p:nth-child(3) b { animation-delay: 220ms; }
     },
     {
       id: 'point', name: 'Point qui parle', idea: 'Un point s’ouvre, dit sa phrase, puis se referme ; on le touche pour la relire.',
-      html: `<div class="l"><button class="ok" aria-expanded="true"><i aria-hidden="true"></i><span><em role="status">9 articles ajoutés</em></span></button><button class="non" aria-expanded="true"><i aria-hidden="true"></i><span><em role="alert">Photo illisible</em></span></button><button aria-expanded="true"><i aria-hidden="true"></i><span><em>Semaine encore vide</em></span></button></div>`,
+      html: `<div class="l"><button class="ok" aria-expanded="true"><i aria-hidden="true"></i><span><em role="status">9 fiches ajoutées</em></span></button><button class="non" aria-expanded="true"><i aria-hidden="true"></i><span><em role="alert">Photo illisible</em></span></button><button aria-expanded="true"><i aria-hidden="true"></i><span><em>Semaine encore vide</em></span></button></div>`,
       css: `
 .l { display: grid; justify-items: start; gap: 8px; width: 100%; }
 button { display: flex; align-items: center; min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: var(--ink); color: var(--surface); font-weight: 600; cursor: pointer; }
@@ -64,7 +64,7 @@ button:nth-child(3) { animation-delay: 180ms; }
     },
     {
       id: 'ticket', name: 'Ticket', idea: 'Les messages sortent d’une fente comme un ticket de caisse, ligne après ligne, et restent dans l’ordre.',
-      html: `<div class="l"><i class="f" aria-hidden="true"></i><div class="g"><ol><li class="ok"><span>Achats</span><b>9 ajoutés</b></li><li class="non"><span>Photo</span><b>illisible</b></li><li><span>Semaine 53</span><b>vide</b></li></ol></div></div>`,
+      html: `<div class="l"><i class="f" aria-hidden="true"></i><div class="g"><ol><li class="ok"><span>Planning</span><b>9 ajoutées</b></li><li class="non"><span>Photo</span><b>illisible</b></li><li><span>Semaine 53</span><b>vide</b></li></ol></div></div>`,
       css: `
 .l { width: 280px; max-width: 100%; }
 .f { display: block; height: 12px; border-radius: 6px; background: var(--ink); }
@@ -79,7 +79,7 @@ li + li { border-top: 1.5px dashed var(--line); }
     },
     {
       id: 'pile', name: 'Pile', idea: 'Le plus récent devant, les autres dépassent derrière : on touche pour étaler, on ferme un par un.',
-      html: `<div class="l"><div class="m non" role="alert"><b>La photo n’a pas pu être lue</b><button class="x" aria-label="Fermer">✕</button></div><div class="m ok" role="status"><b>9 articles ajoutés</b><button class="x" aria-label="Fermer">✕</button></div><div class="m"><b>La semaine prochaine est vide</b><button class="x" aria-label="Fermer">✕</button></div></div><button class="e" aria-expanded="false">Tout voir</button>`,
+      html: `<div class="l"><div class="m non" role="alert"><b>La photo n’a pas pu être lue</b><button class="x" aria-label="Fermer">✕</button></div><div class="m ok" role="status"><b>9 fiches ajoutées</b><button class="x" aria-label="Fermer">✕</button></div><div class="m"><b>La semaine prochaine est vide</b><button class="x" aria-label="Fermer">✕</button></div></div><button class="e" aria-expanded="false">Tout voir</button>`,
       css: `
 .l { position: relative; width: 100%; height: 186px; clip-path: inset(-20px -400px -2px); }
 .m { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 6px 0 16px; border: 1.5px solid var(--ink); border-radius: calc(var(--r) * 2); background: var(--surface); transform-origin: 50% 100%; transform: translateY(calc(var(--k) * -11px)) scale(calc(1 - var(--k) * .055)); transition: transform 380ms var(--ease), opacity 200ms; animation: pose 420ms var(--ease) backwards; }
@@ -109,7 +109,7 @@ li + li { border-top: 1.5px dashed var(--line); }
     },
     {
       id: 'surplace', name: 'Là où on a appuyé', idea: 'La réponse prend la place du bouton pressé : les yeux n’ont pas à la chercher ailleurs.',
-      html: `<div class="l"><button data-c="ok"><span>Ajouter aux achats</span><b role="status"></b></button><button data-c="non"><span>Lire la photo</span><b role="status"></b></button><button data-c="neutre"><span>Copier le lien</span><b role="status"></b></button></div>`,
+      html: `<div class="l"><button data-c="ok"><span>Ajouter au planning</span><b role="status"></b></button><button data-c="non"><span>Lire la photo</span><b role="status"></b></button><button data-c="neutre"><span>Copier le lien</span><b role="status"></b></button></div>`,
       css: `
 .l { display: grid; gap: 10px; width: 100%; max-width: 300px; }
 button { position: relative; display: grid; height: 50px; padding: 0; border: 1.5px solid var(--ink); border-radius: var(--r); background: none; font-weight: 600; overflow: hidden; perspective: 400px; cursor: pointer; }
@@ -122,7 +122,7 @@ b { background: var(--ink); color: var(--surface); transform: translateY(100%); 
 [data-c=non][data-dit] { animation: non 360ms 200ms; }
 @keyframes non { 25% { translate: -7px; } 50% { translate: 6px; } 75% { translate: -3px; } }${calme('.l')}`,
       js(root) {
-        const M = { ok: '✓ 9 articles ajoutés', non: 'Trop sombre, reprends-la', neutre: 'Déjà copié' }, ts = new Map();
+        const M = { ok: '✓ 9 fiches ajoutées', non: 'Trop sombre, reprends-la', neutre: 'Déjà copié' }, ts = new Map();
         root.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
           clearTimeout(ts.get(b));
           b.dataset.dit = ''; b.querySelector('b').textContent = M[b.dataset.c];
@@ -133,7 +133,7 @@ b { background: var(--ink); color: var(--surface); transform: translateY(100%); 
     },
     {
       id: 'plein', name: 'Bandeau dessiné', idea: 'Pleine couleur, et un signe qui se dessine : le résultat se voit sans lire, même de loin.',
-      html: `<div class="l"><p class="ok" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M7 21l9 9L34 10"/></svg>9 articles ajoutés</p><p class="non" role="alert"><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M9 9l22 22"/><path pathLength="1" d="M31 9L9 31"/></svg>Photo illisible</p><p><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M7 20h26"/></svg>Semaine encore vide</p></div>`,
+      html: `<div class="l"><p class="ok" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M7 21l9 9L34 10"/></svg>9 fiches ajoutées</p><p class="non" role="alert"><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M9 9l22 22"/><path pathLength="1" d="M31 9L9 31"/></svg>Photo illisible</p><p><svg viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M7 20h26"/></svg>Semaine encore vide</p></div>`,
       css: `
 .l { display: grid; gap: 6px; width: 100%; }
 p { display: flex; align-items: center; gap: 14px; margin: 0; min-height: 62px; padding: 0 18px; background: var(--ink); color: var(--surface); font-size: 18px; font-weight: 700; animation: ouvre 340ms var(--ease) backwards; }
@@ -149,7 +149,7 @@ path + path { animation-delay: 480ms; }
     },
     {
       id: 'suite', name: 'Avec la suite', idea: 'Chaque message porte le geste d’après : voir, réessayer ou préparer. Plus de cul-de-sac.',
-      html: `<div class="l"><div class="m ok"><span role="status">9 articles ajoutés</span><button data-v="Liste ouverte">Voir</button></div><div class="m non"><span role="status">Photo illisible</span><button data-r>Réessayer</button></div><div class="m"><span role="status">Semaine 53 vide</span><button data-v="Brouillon lancé">Préparer</button></div></div>`,
+      html: `<div class="l"><div class="m ok"><span role="status">9 fiches ajoutées</span><button data-v="Liste ouverte">Voir</button></div><div class="m non"><span role="status">Photo illisible</span><button data-r>Réessayer</button></div><div class="m"><span role="status">Semaine 53 vide</span><button data-v="Brouillon lancé">Préparer</button></div></div>`,
       css: `
 .l { width: 100%; }
 .m { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; border-bottom: 1px solid var(--line); animation: glisse 360ms var(--ease) backwards; }
@@ -170,7 +170,7 @@ button:disabled { background: var(--sunken); color: var(--ink); cursor: default;
         const r = root.querySelector('[data-r]'), m = r.parentNode, s = m.querySelector('span');
         r.addEventListener('click', () => {
           m.dataset.travail = ''; r.disabled = true; s.textContent = 'Nouvelle lecture…';
-          timer = setTimeout(() => { delete m.dataset.travail; m.className = 'm ok'; s.textContent = '6 articles lus'; r.textContent = '✓'; }, 1500);
+          timer = setTimeout(() => { delete m.dataset.travail; m.className = 'm ok'; s.textContent = '6 fiches lues'; r.textContent = '✓'; }, 1500);
         });
         return () => clearTimeout(timer);
       },
@@ -185,14 +185,14 @@ const avertissement = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Un encadré avec sa barre.',
-      html: `<div class="w" role="note"><b>Contient des noix</b><p>Léa y est allergique.</p></div>`,
+      html: `<div class="w" role="note"><b>Contient des données privées</b><p>Léa n’y a pas accès.</p></div>`,
       css: `
 .w { width: 100%; padding: 12px 16px; border: 1.5px solid var(--line); border-left: 4px solid var(--warn); border-radius: var(--r); }
 p { margin: 2px 0 0; }`,
     },
     {
-      id: 'pendu', name: 'Étiquette pendue', idea: 'Une étiquette accrochée à la recette, qui se balance à l’arrivée : on la remarque sans rouge ni cri.',
-      html: `<div class="w" role="note"><div class="e"><b>Noix</b><p>Pas pour Léa</p></div></div>`,
+      id: 'pendu', name: 'Étiquette pendue', idea: 'Une étiquette accrochée à la fiche, qui se balance à l’arrivée : on la remarque sans rouge ni cri.',
+      html: `<div class="w" role="note"><div class="e"><b>Privé</b><p>Pas pour Léa</p></div></div>`,
       css: `
 .w { width: 100%; border-top: 3px solid var(--ink); display: grid; justify-items: center; }
 .e { position: relative; margin-top: 34px; padding: 34px 26px 16px; text-align: center; background: var(--warn); color: var(--surface); clip-path: polygon(26% 0, 74% 0, 100% 24%, 100% 100%, 0 100%, 0 24%); }
@@ -207,7 +207,7 @@ p { margin: 2px 0 0; }`,
     },
     {
       id: 'ruban', name: 'Ruban de chantier', idea: 'Une bande rayée se déroule en travers : réservée à ce qui doit vraiment arrêter.',
-      html: `<div class="w" role="note"><i aria-hidden="true"></i><div><b>Stop : contient des noix</b><p>Léa mange avec vous samedi.</p></div><i aria-hidden="true"></i></div>`,
+      html: `<div class="w" role="note"><i aria-hidden="true"></i><div><b>Stop : contient des données privées</b><p>Léa suit la réunion de samedi.</p></div><i aria-hidden="true"></i></div>`,
       css: `
 .w { width: 100%; }
 i { display: block; height: 18px; background: repeating-linear-gradient(-45deg, var(--ink) 0 14px, var(--warn) 14px 28px); animation: deroule 620ms cubic-bezier(.6, 0, .2, 1) backwards; }
@@ -221,8 +221,8 @@ p { margin: 2px 0 0; }
 @keyframes parait { from { opacity: 0; } }${calme('.w')}`,
     },
     {
-      id: 'dansletexte', name: 'Dans la recette', idea: 'Le mot à risque est surligné là où on le lit ; on le touche pour savoir pourquoi.',
-      html: `<div class="w"><p>Ajouter 60 g de <button aria-expanded="false" aria-controls="av3">noix</button> concassées et une pincée de sel.</p><div class="d" id="av3" inert><div><span role="note">Léa y est allergique. Les graines de courge vont aussi.</span></div></div></div>`,
+      id: 'dansletexte', name: 'Dans la fiche', idea: 'Le mot à risque est surligné là où on le lit ; on le touche pour savoir pourquoi.',
+      html: `<div class="w"><p>Joindre le fichier des <button aria-expanded="false" aria-controls="av3">salaires</button> à la note de synthèse.</p><div class="d" id="av3" inert><div><span role="note">Léa n’y a pas accès. La version anonyme convient aussi.</span></div></div></div>`,
       css: `
 .w { width: 100%; font-size: 20px; line-height: 1.6; }
 p { margin: 0; }
@@ -239,7 +239,7 @@ button { min-height: 44px; padding: 0 6px; margin: -8px 0; border: 0; font-weigh
     },
     {
       id: 'vu', name: 'À lever', idea: 'Le bouton reste fermé tant qu’on n’a pas dit « J’ai vu » : impossible de passer à côté.',
-      html: `<div class="w"><label><input type="checkbox"><span class="c" aria-hidden="true"></span><span><b>Il y a des noix dedans</b><small>J’ai vu, Léa aura autre chose</small></span></label><button disabled>Commencer</button></div>`,
+      html: `<div class="w"><label><input type="checkbox"><span class="c" aria-hidden="true"></span><span><b>Il y a des données privées</b><small>J’ai vu, Léa aura une autre version</small></span></label><button disabled>Commencer</button></div>`,
       css: `
 .w { width: 100%; border: 2px solid var(--warn); border-radius: calc(var(--r) * 2); overflow: hidden; transition: border-color 240ms; }
 label { position: relative; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 10px 16px; cursor: pointer; }
@@ -264,7 +264,7 @@ button:enabled::before { transform: translateX(101%); }
     },
     {
       id: 'echange', name: 'Avec la solution', idea: 'L’avertissement propose tout de suite le remplacement ; un toucher et le problème disparaît.',
-      html: `<div class="w"><p role="status">Léa ne peut pas en manger</p><div class="s"><b class="a">60 g de noix</b><b class="b">60 g de graines de courge</b></div><button aria-pressed="false">Remplacer</button></div>`,
+      html: `<div class="w"><p role="status">Léa ne peut pas l’ouvrir</p><div class="s"><b class="a">Version complète</b><b class="b">Version sans salaires</b></div><button aria-pressed="false">Remplacer</button></div>`,
       css: `
 .w { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; width: 100%; padding: 16px 18px; background: var(--sunken); border-radius: calc(var(--r) * 2); }
 p { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; color: var(--warn); font-weight: 600; transition: color 200ms; }
@@ -278,12 +278,12 @@ button { min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border
 button:active { transform: scale(.96); }${calme('.w')}`,
       js(root) {
         const w = root.querySelector('.w'), b = root.querySelector('button'), p = root.querySelector('p');
-        b.addEventListener('click', () => { const y = w.toggleAttribute('data-ok'); b.setAttribute('aria-pressed', y); b.textContent = y ? 'Remettre' : 'Remplacer'; p.textContent = y ? 'Tout le monde peut en manger' : 'Léa ne peut pas en manger'; });
+        b.addEventListener('click', () => { const y = w.toggleAttribute('data-ok'); b.setAttribute('aria-pressed', y); b.textContent = y ? 'Remettre' : 'Remplacer'; p.textContent = y ? 'Tout le monde peut l’ouvrir' : 'Léa ne peut pas l’ouvrir'; });
       },
     },
     {
       id: 'crans', name: 'Trois crans', idea: 'Dit à quel point c’est grave : à surveiller, à éviter ou interdit. Les crans se lèvent un à un.',
-      html: `<div class="w" role="note"><div class="n" aria-hidden="true"><i></i><i></i><i></i></div><div><b>À éviter pour Léa</b><p>Traces de noix possibles, niveau 2 sur 3</p></div></div>`,
+      html: `<div class="w" role="note"><div class="n" aria-hidden="true"><i></i><i></i><i></i></div><div><b>À ne pas envoyer à Léa</b><p>Données privées possibles, niveau 2 sur 3</p></div></div>`,
       css: `
 .w { display: flex; align-items: center; gap: 20px; width: 100%; }
 .n { display: flex; align-items: end; gap: 5px; height: 58px; }
@@ -298,7 +298,7 @@ p { margin: 1px 0 0; color: var(--muted); }
     },
     {
       id: 'trace', name: 'Triangle tracé', idea: 'Le triangle se dessine d’un trait, puis le point tombe : sobre, reconnu partout.',
-      html: `<div class="w" role="note"><svg viewBox="0 0 64 58" aria-hidden="true"><path pathLength="1" d="M32 5L60 53H4Z"/><path class="t" d="M32 21v15"/><circle cx="32" cy="44" r="3.2"/></svg><p><b>Contient des noix.</b> Léa y est allergique, prévois une autre assiette.</p></div>`,
+      html: `<div class="w" role="note"><svg viewBox="0 0 64 58" aria-hidden="true"><path pathLength="1" d="M32 5L60 53H4Z"/><path class="t" d="M32 21v15"/><circle cx="32" cy="44" r="3.2"/></svg><p><b>Contient des données privées.</b> Léa n’y a pas accès, prévois une autre version.</p></div>`,
       css: `
 .w { display: grid; justify-items: center; gap: 12px; width: 100%; text-align: center; }
 svg { width: 76px; fill: none; stroke: var(--warn); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; overflow: visible; }
@@ -319,7 +319,7 @@ const resume = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Un grand chiffre, un verdict.',
-      html: `<div class="b"><span>Courses de la semaine</span><b>64 €</b><p>Dans le budget de 80 €</p></div>`,
+      html: `<div class="b"><span>Fournitures de la semaine</span><b>64 €</b><p>Dans le budget de 80 €</p></div>`,
       css: `
 .b { width: 100%; padding: 14px 18px; border: 1.5px solid var(--line); border-top: 4px solid var(--ink); border-radius: var(--r); }
 span { font-size: 14px; color: var(--muted); }
@@ -353,7 +353,7 @@ p { display: inline-block; margin: 12px 0 0; padding: 5px 16px; background: var(
 @keyframes avance { from { width: 26%; } }${calme('.b')}`,
     },
     {
-      id: 'phrase', name: 'En une phrase', idea: 'Le verdict s’écrit comme on le dirait à table, avec les chiffres en gros dans la phrase.',
+      id: 'phrase', name: 'En une phrase', idea: 'Le verdict s’écrit comme on le dirait en réunion, avec les chiffres en gros dans la phrase.',
       html: `<p class="b"><span>Cette semaine</span> <span>coûte <b>64 €</b>,</span> <span>soit <b>16 €</b></span> <span>de moins que prévu.</span></p>`,
       css: `
 .b { width: 100%; margin: 0; font-size: 25px; line-height: 1.4; letter-spacing: -.015em; color: var(--muted); }
@@ -398,8 +398,8 @@ b { font-size: 46px; line-height: 1.1; color: var(--ink); letter-spacing: -.04em
       },
     },
     {
-      id: 'addition', name: 'L’addition', idea: 'On voit d’où vient le total : chaque ligne s’ajoute, le total grimpe, puis le trait le souligne.',
-      html: `<div class="b"><dl><div><dt>Légumes</dt><dd>18 €</dd></div><div><dt>Frais</dt><dd>24 €</dd></div><div><dt>Épicerie</dt><dd>22 €</dd></div></dl><div class="t"><span>Total</span><b aria-label="64 euros">64 €</b></div><p>16 € sous le budget</p></div>`,
+      id: 'addition', name: 'Le total', idea: 'On voit d’où vient le total : chaque ligne s’ajoute, le total grimpe, puis le trait le souligne.',
+      html: `<div class="b"><dl><div><dt>Papeterie</dt><dd>18 €</dd></div><div><dt>Impression</dt><dd>24 €</dd></div><div><dt>Matériel</dt><dd>22 €</dd></div></dl><div class="t"><span>Total</span><b aria-label="64 euros">64 €</b></div><p>16 € sous le budget</p></div>`,
       css: `
 .b { width: 100%; max-width: 300px; font-variant-numeric: tabular-nums; }
 dl { margin: 0; }
@@ -489,7 +489,7 @@ const confirmation = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Une question, deux boutons.',
-      html: `<div class="c"><button class="s">Supprimer la fiche</button><div class="q"><p>Supprimer « Soupe de potiron » ?</p><button class="oui">Supprimer</button> <button class="non">Garder</button></div><span role="status"></span></div>`,
+      html: `<div class="c"><button class="s">Supprimer la fiche</button><div class="q"><p>Supprimer « Fiche d’accueil » ?</p><button class="oui">Supprimer</button> <button class="non">Garder</button></div><span role="status"></span></div>`,
       js: confirmeJs,
       css: `
 .c { width: 100%; min-height: 84px; }${BOUTONS}
@@ -551,7 +551,7 @@ button[data-fait] { background: var(--alert); color: var(--alert-ink); }
     },
     {
       id: 'glisse', name: 'Ligne à tirer', idea: 'On pousse la fiche hors de la liste ; passé la moitié, elle part. Au clavier, un bouton fait pareil.',
-      html: `<div class="c"><div class="f" aria-hidden="true">Relâche pour supprimer</div><div class="l"><b>Soupe de potiron</b><button>Retirer</button></div><span class="sr" role="status"></span></div>`,
+      html: `<div class="c"><div class="f" aria-hidden="true">Relâche pour supprimer</div><div class="l"><b>Fiche d’accueil</b><button>Retirer</button></div><span class="sr" role="status"></span></div>`,
       css: `
 .c { position: relative; width: 100%; height: 68px; overflow: hidden; }
 .f { position: absolute; inset: 0; display: flex; align-items: center; justify-content: end; padding: 0 18px; background: var(--sunken); color: var(--muted); font-weight: 600; transition: background-color 140ms, color 140ms; }
@@ -575,7 +575,7 @@ button { min-height: 44px; padding: 0 12px; border: 0; background: none; text-de
     },
     {
       id: 'verso', name: 'Au verso', idea: 'La fiche se retourne et pose la question au dos : on ne perd jamais de vue ce qu’on supprime.',
-      html: `<div class="c"><div class="k"><div class="r"><b>Soupe de potiron</b><button class="s">Supprimer</button></div><div class="q"><b>On la jette ?</b><div><button class="non">Non</button> <button class="oui">Oui</button></div></div></div><span class="d" role="status"></span></div>`,
+      html: `<div class="c"><div class="k"><div class="r"><b>Fiche d’accueil</b><button class="s">Supprimer</button></div><div class="q"><b>On la jette ?</b><div><button class="non">Non</button> <button class="oui">Oui</button></div></div></div><span class="d" role="status"></span></div>`,
       js: confirmeJs,
       css: `
 .c { position: relative; width: 100%; max-width: 360px; height: 104px; perspective: 900px; }${BOUTONS}
@@ -619,7 +619,7 @@ p { min-height: 1.5em; margin: 0; font-size: 15px; color: var(--muted); }
     },
     {
       id: 'mot', name: 'Mot à recopier', idea: 'Pour ce qui est grave : on recopie le nom de la fiche, et les lettres s’allument une à une.',
-      html: `<div class="c"><label for="cf6">Écris <b class="m" aria-label="potiron">${[...'potiron'].map((l) => `<i aria-hidden="true">${l}</i>`).join('')}</b> pour supprimer</label><div class="g"><input id="cf6" autocomplete="off" autocapitalize="none" spellcheck="false"><button disabled>Supprimer</button></div><p class="sr" role="status"></p></div>`,
+      html: `<div class="c"><label for="cf6">Écris <b class="m" aria-label="accueil">${[...'accueil'].map((l) => `<i aria-hidden="true">${l}</i>`).join('')}</b> pour supprimer</label><div class="g"><input id="cf6" autocomplete="off" autocapitalize="none" spellcheck="false"><button disabled>Supprimer</button></div><p class="sr" role="status"></p></div>`,
       css: `
 .c { width: 100%; }
 label { display: block; font-weight: 600; }
@@ -641,7 +641,7 @@ button:enabled { background: var(--alert); border-color: var(--alert); color: va
           let n = 0;
           while (n < l.length && t[n] === l[n].textContent) n++;
           l.forEach((x, i) => x.toggleAttribute('data-on', i < n));
-          b.disabled = t !== 'potiron';
+          b.disabled = t !== 'accueil';
         };
         const jette = () => { if (b.disabled) return; b.disabled = true; b.textContent = 'Supprimée'; s.textContent = 'Fiche supprimée'; q.value = ''; suit(); timer = setTimeout(() => { b.textContent = 'Supprimer'; s.textContent = ''; }, 2200); };
         q.addEventListener('input', suit);
@@ -652,7 +652,7 @@ button:enabled { background: var(--alert); border-color: var(--alert); color: va
     },
     {
       id: 'perte', name: 'Ce qui part avec', idea: 'La question montre ce qu’on va perdre, ligne par ligne, avant de laisser choisir.',
-      html: `<div class="c"><div class="h"><b>Soupe de potiron</b><button class="s">Supprimer</button></div><div class="q"><div class="z"><p>Partiront aussi :</p><ul><li>3 notes de cuisson</li><li>1 photo</li><li>le dîner de samedi</li></ul><button class="oui">Tout supprimer</button> <button class="non">Garder</button></div></div><span class="d" role="status"></span></div>`,
+      html: `<div class="c"><div class="h"><b>Fiche d’accueil</b><button class="s">Supprimer</button></div><div class="q"><div class="z"><p>Partiront aussi :</p><ul><li>3 commentaires</li><li>1 pièce jointe</li><li>le créneau de samedi</li></ul><button class="oui">Tout supprimer</button> <button class="non">Garder</button></div></div><span class="d" role="status"></span></div>`,
       js: confirmeJs,
       css: `
 .c { position: relative; width: 100%; border-block: 2px solid var(--ink); }${BOUTONS}
@@ -685,19 +685,19 @@ function annulJs(root) {
   const retire = () => {
     clearTimeout(timer);
     debut = Date.now();
-    va('delai', 'Soupe de potiron retirée');
+    va('delai', 'Fiche d’accueil retirée');
     // The clock decides, the drawing only shows it: an app that shortens animations must not shorten the time to undo.
     timer = setTimeout(() => { va('fini', 'Retirée pour de bon'); revient(); }, 10000);
     if (k) { const dit = () => { k.textContent = Math.max(1, Math.ceil(10 - (Date.now() - debut) / 1000)); }; dit(); tic = setInterval(dit, 200); }
   };
   const revient = () => { timer = setTimeout(() => va('repos', ''), 1500); };
   n.addEventListener('click', () => { if (a.dataset.e !== 'delai') return; clearTimeout(timer); va('annule', 'Elle est de retour'); revient(); });
-  // For the demonstration only, the dish comes back after the end so that it can be removed again.
+  // For the demonstration only, the card comes back after the end so that it can be removed again.
   r.addEventListener('click', () => { retire(); n.focus({ focusVisible: false }); });
   retire();
   return () => { clearTimeout(timer); clearInterval(tic); };
 }
-const annulHtml = (barre) => `<div class="a"><div class="i"><b>Soupe de potiron</b><button class="r">Retirer</button></div>${barre}</div>`;
+const annulHtml = (barre) => `<div class="a"><div class="i"><b>Fiche d’accueil</b><button class="r">Retirer</button></div>${barre}</div>`;
 const PLAT = `
 .a { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; width: 100%; min-height: 64px; }
 .a > * { grid-area: 1 / 1; }
@@ -779,7 +779,7 @@ i::before { content: ""; position: absolute; left: -9px; top: 50%; width: 18px; 
     },
     {
       id: 'place', name: 'Place gardée', idea: 'Aucune barre : la ligne reste en pointillé dans la liste, prête à revenir, puis la liste se referme.',
-      html: `<div class="a"><div class="v">Curry de pois chiches</div><div class="g"><div><div class="x"><b>Soupe de potiron</b><button class="r">Retirer</button><button class="n">Remettre</button><i class="t" aria-hidden="true"></i></div></div></div><div class="v">Tarte aux poireaux</div><span class="m sr" role="status"></span></div>`,
+      html: `<div class="a"><div class="v">Guide des congés</div><div class="g"><div><div class="x"><b>Fiche d’accueil</b><button class="r">Retirer</button><button class="n">Remettre</button><i class="t" aria-hidden="true"></i></div></div></div><div class="v">Charte d’équipe</div><span class="m sr" role="status"></span></div>`,
       js: annulJs,
       css: `
 .a { width: 100%; }
@@ -822,7 +822,7 @@ ${[...Array(10)].map((_, k) => `.a[data-e=delai] .d i:nth-child(${k + 1}) { anim
     },
     {
       id: 'retrecit', name: 'Se resserre', idea: 'La barre rapetisse avec le temps et finit en simple flèche de retour : elle libère l’écran d’elle-même.',
-      html: annulHtml(`<div class="u"><button class="n" aria-label="Annuler, remettre la soupe de potiron"><span class="f" aria-hidden="true">↶</span><b>Annuler</b><span class="m"></span></button><span class="dit" role="status"></span></div>`),
+      html: annulHtml(`<div class="u"><button class="n" aria-label="Annuler, remettre la fiche d’accueil"><span class="f" aria-hidden="true">↶</span><b>Annuler</b><span class="m"></span></button><span class="dit" role="status"></span></div>`),
       js: annulJs,
       css: `${PLAT}
 .u { display: grid; justify-items: center; }
@@ -838,7 +838,7 @@ ${[...Array(10)].map((_, k) => `.a[data-e=delai] .d i:nth-child(${k + 1}) { anim
 @keyframes delai { from { width: 100%; } to { width: 56px; } }`,
     },
     {
-      id: 'plusieurs', name: 'Plusieurs à la suite', idea: 'On retire trois plats d’affilée : une seule barre les compte et peut tout remettre d’un coup.',
+      id: 'plusieurs', name: 'Plusieurs à la suite', idea: 'On retire trois fiches d’affilée : une seule barre les compte et peut tout remettre d’un coup.',
       html: `<div class="a"><div class="l"></div><div class="u" inert><b class="m" role="status"></b><button class="n">Tout remettre</button><i class="t" aria-hidden="true"></i></div></div>`,
       css: `
 .a { position: relative; width: 100%; height: 232px; overflow: hidden; }
@@ -861,17 +861,17 @@ ${[...Array(10)].map((_, k) => `.a[data-e=delai] .d i:nth-child(${k + 1}) { anim
         const l = root.querySelector('.l'), u = root.querySelector('.u'), m = root.querySelector('.m'), n = root.querySelector('.n'), t = root.querySelector('.t');
         const hors = () => [...l.querySelectorAll('[data-hors]')];
         const relance = () => { delete t.dataset.va; delete m.dataset.neuf; t.offsetWidth; t.dataset.va = ''; m.dataset.neuf = ''; };
-        const suit = () => { const k = hors().length; u.toggleAttribute('data-la', k > 0); u.inert = !k; if (k) { m.textContent = `${k} plat${k > 1 ? 's' : ''} retiré${k > 1 ? 's' : ''}`; relance(); } };
+        const suit = () => { const k = hors().length; u.toggleAttribute('data-la', k > 0); u.inert = !k; if (k) { m.textContent = `${k} fiche${k > 1 ? 's' : ''} retirée${k > 1 ? 's' : ''}`; relance(); } };
         const remet = (x) => { delete x.dataset.hors; x.inert = false; };
         const retire = (x) => { x.dataset.hors = ''; x.inert = true; suit(); };
-        ['Curry de pois chiches', 'Soupe de potiron', 'Tarte aux poireaux', 'Gratin de courgettes'].forEach((p) => {
+        ['Guide des congés', 'Fiche d’accueil', 'Charte d’équipe', 'Plan de lancement'].forEach((p) => {
           const x = document.createElement('div'), d = document.createElement('div'), b = document.createElement('button');
           x.className = 'x'; b.textContent = '✕'; b.setAttribute('aria-label', `Retirer ${p}`);
           b.addEventListener('click', () => { const s = [...l.querySelectorAll('.x:not([data-hors]) button')].find((y) => y !== b) || n; retire(x); s.focus({ focusVisible: false }); });
           d.append(p, b); x.append(d); l.append(x);
         });
         n.addEventListener('click', () => { hors().forEach(remet); suit(); l.querySelector('button').focus({ focusVisible: false }); });
-        // For the demonstration, the dishes come back once the delay is over.
+        // For the demonstration, the cards come back once the delay is over.
         let timer;
         t.addEventListener('animationend', () => { u.removeAttribute('data-la'); u.inert = true; timer = setTimeout(() => { hors().forEach(remet); suit(); }, 1500); });
         retire(l.children[1]);
@@ -947,7 +947,7 @@ i[data-neuf] { animation: coupe 380ms 60ms backwards; }
 .g[data-plein] b { color: var(--alert); }${calme('.g')}`,
     },
     {
-      id: 'bocal', name: 'Bocal', idea: 'Le quota est un bocal : chaque photo fait monter le niveau, qui clapote avant de se calmer.',
+      id: 'reservoir', name: 'Réservoir', idea: 'Le quota est un réservoir : chaque photo fait monter le niveau, qui clapote avant de se calmer.',
       html: jaugeHtml(`<div class="b" aria-hidden="true"><div class="l"><i></i></div></div><p><b><span class="n">14</span>/20</b>photos lues</p>`), js: jaugeJs,
       css: `${PLUS}
 .g { display: flex; align-items: center; gap: 22px; }
@@ -998,7 +998,7 @@ p b { font-size: 38px; line-height: 1; letter-spacing: -.03em; font-variant-nume
 .g p { margin: 2px 0 0; }${calme('.g')}`,
     },
     {
-      id: 'grains', name: 'Grains', idea: 'Vingt cases comme une plaque à biscuits : chaque photo laisse tomber un grain à sa place.',
+      id: 'grains', name: 'Grains', idea: 'Vingt cases comme un casier : chaque photo laisse tomber un grain à sa place.',
       html: jaugeHtml(`<div class="cr" aria-hidden="true">${'<i></i>'.repeat(20)}</div><p><b class="n">14</b> / 20</p>`), js: jaugeJs,
       css: `${PLUS}
 .g { display: flex; align-items: end; gap: 20px; }
@@ -1019,7 +1019,7 @@ p b { font-size: 34px; letter-spacing: -.02em; }
 // Waits 6 s (--p from 0 to 1, data-e "va"), then says it is done (data-e "fait") with a button to run it again.
 function chargeJs(root) {
   const g = root.querySelector('.g'), t = root.querySelector('.texte'), n = root.querySelector('.n'), r = root.querySelector('.r'), es = [...root.querySelectorAll('.et > *')];
-  const M = ['Lecture de la page', 'Tri des ingrédients', 'Calcul des quantités'];
+  const M = ['Lecture de la page', 'Tri des éléments', 'Calcul des totaux'];
   let id;
   const lance = () => {
     const t0 = performance.now();
@@ -1033,7 +1033,7 @@ function chargeJs(root) {
       es.forEach((e, i) => { e.toggleAttribute('data-fait', i < Math.floor(p * es.length)); e.toggleAttribute('data-ici', i === Math.floor(p * es.length)); });
       if (p < 1) { id = requestAnimationFrame(pas); return; }
       g.dataset.e = 'fait'; g.setAttribute('aria-busy', 'false'); r.hidden = false;
-      if (t) t.textContent = 'Recette prête';
+      if (t) t.textContent = 'Fiche prête';
     };
     id = requestAnimationFrame(pas);
   };
@@ -1054,7 +1054,7 @@ const chargement = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Un trait qui va et vient au-dessus du contenu atténué.',
-      html: chargeHtml(`<i aria-hidden="true"></i><p class="c">Gratin de courgettes<br>4 personnes, 35 min</p>`), js: chargeJs,
+      html: chargeHtml(`<i aria-hidden="true"></i><p class="c">Plan de lancement<br>4 personnes, 35 min</p>`), js: chargeJs,
       css: `${PIED}
 i { display: block; height: 3px; background: var(--line); overflow: hidden; }
 i::before { content: ""; display: block; width: 35%; height: 100%; background: var(--accent); animation: va 1.1s ease-in-out infinite alternate; }
@@ -1067,7 +1067,7 @@ i::before { content: ""; display: block; width: 35%; height: 100%; background: v
     },
     {
       id: 'etapes', name: 'Étapes dites', idea: 'Dit ce qui se passe : trois étapes se cochent l’une après l’autre, l’attente paraît plus courte.',
-      html: `<div class="g" aria-busy="true"><ol class="et"><li>Lire la page</li><li>Trier les ingrédients</li><li>Calculer les quantités</li></ol><div class="pied"><span class="texte sr" role="status"></span><button class="r" hidden>Refaire</button></div></div>`,
+      html: `<div class="g" aria-busy="true"><ol class="et"><li>Lire la page</li><li>Trier les éléments</li><li>Calculer les totaux</li></ol><div class="pied"><span class="texte sr" role="status"></span><button class="r" hidden>Refaire</button></div></div>`,
       js: chargeJs,
       css: `${PIED}
 .et { margin: 0; padding: 0; list-style: none; font-size: 18px; }
@@ -1084,13 +1084,12 @@ li[data-fait]::after { border-color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { li::before { animation: none !important; } }`,
     },
     {
-      id: 'fremit', name: 'Frémissement', idea: 'Une casserole sur le feu : les bulles montent, le couvercle danse, puis il se pose.',
+      id: 'boite', name: 'Boîte qui s’agite', idea: 'Une boîte ouverte : des jetons montent, le couvercle danse, puis il se pose.',
       html: chargeHtml(`<div class="k" aria-hidden="true"><b></b><div>${'<i></i>'.repeat(7)}</div></div>`), js: chargeJs,
       css: `${PIED}
 .pied { justify-content: center; gap: 16px; }
 .k { position: relative; width: 150px; height: 118px; margin: 0 auto 6px; }
-.k div { position: absolute; inset: 34px 0 0; border: 4px solid var(--ink); border-top: 0; border-radius: 4px 4px 20px 20px; overflow: hidden; background: linear-gradient(transparent 34%, color-mix(in srgb, var(--accent) 34%, transparent) 0); }
-.k::before { content: ""; position: absolute; left: -17px; right: -17px; top: 46px; height: 9px; border-radius: 5px; background: linear-gradient(90deg, var(--ink) 17px, transparent 0 calc(100% - 17px), var(--ink) 0); }
+.k div { position: absolute; inset: 34px 0 0; border: 4px solid var(--ink); border-top: 0; border-radius: 4px; overflow: hidden; background: linear-gradient(transparent 34%, color-mix(in srgb, var(--accent) 34%, transparent) 0); }
 i { position: absolute; bottom: -12px; left: calc(var(--x) * 1%); width: var(--t); height: var(--t); border-radius: 50%; background: var(--accent); animation: bulle var(--d) linear infinite; animation-delay: var(--w); }
 i:nth-child(1) { --x: 10; --t: 10px; --d: 1.1s; --w: 0s; } i:nth-child(2) { --x: 26; --t: 15px; --d: 1.5s; --w: -.6s; } i:nth-child(3) { --x: 42; --t: 8px; --d: .9s; --w: -.3s; } i:nth-child(4) { --x: 54; --t: 13px; --d: 1.3s; --w: -.9s; } i:nth-child(5) { --x: 68; --t: 9px; --d: 1s; --w: -.5s; } i:nth-child(6) { --x: 80; --t: 14px; --d: 1.4s; --w: -.2s; } i:nth-child(7) { --x: 34; --t: 11px; --d: 1.2s; --w: -.8s; }
 b { position: absolute; left: -6px; right: -6px; top: 24px; height: 10px; border-radius: 6px 6px 0 0; background: var(--ink); transform: translateY(-26px) rotate(-9deg); animation: danse 260ms ease-in-out infinite alternate; }
@@ -1114,11 +1113,11 @@ path { vector-effect: non-scaling-stroke; transition: stroke 240ms; }
         let id;
         const trace = (h, d, tete) => { let s = ''; for (let x = 0; x <= 300; x += 5) { const k = Math.max(0, 1 - Math.abs(x - tete) / 95); s += `${x ? 'L' : 'M'}${x} ${(20 + Math.sin(x / 11 - d) * h * k * k).toFixed(1)}`; } c.setAttribute('d', s); };
         const lance = () => {
-          const t0 = performance.now(); g.dataset.e = 'va'; g.setAttribute('aria-busy', 'true'); r.hidden = true; t.textContent = 'Lecture de la recette…';
+          const t0 = performance.now(); g.dataset.e = 'va'; g.setAttribute('aria-busy', 'true'); r.hidden = true; t.textContent = 'Lecture de la fiche…';
           const pas = (x) => {
             const s = Math.max(0, (x - t0) / 1000);
             if (s < 6) trace(calme ? 8 : 19, calme ? 0 : s * 11, calme ? 50 + s * 34 : 150 - Math.cos(s * 2.1) * 150);
-            else { const f = s - 6; trace(19 * Math.exp(-f * 6) * Math.cos(f * 26), 66, 150); if (g.dataset.e !== 'fait') { g.dataset.e = 'fait'; g.setAttribute('aria-busy', 'false'); r.hidden = false; t.textContent = 'Recette prête'; } if (f > 1) { trace(0, 0, 0); return; } }
+            else { const f = s - 6; trace(19 * Math.exp(-f * 6) * Math.cos(f * 26), 66, 150); if (g.dataset.e !== 'fait') { g.dataset.e = 'fait'; g.setAttribute('aria-busy', 'false'); r.hidden = false; t.textContent = 'Fiche prête'; } if (f > 1) { trace(0, 0, 0); return; } }
             id = requestAnimationFrame(pas);
           };
           id = requestAnimationFrame(pas);
@@ -1143,7 +1142,7 @@ path { vector-effect: non-scaling-stroke; transition: stroke 240ms; }
     },
     {
       id: 'contour', name: 'Autour de la fiche', idea: 'Le trait fait le tour de la carte qui se prépare ; quand la boucle est fermée, elle est à toi.',
-      html: chargeHtml(`<div class="k"><svg aria-hidden="true"><rect x="3" y="3" rx="10" pathLength="1"/></svg><b>Gratin de courgettes</b><span>4 personnes, 35 min</span></div>`), js: chargeJs,
+      html: chargeHtml(`<div class="k"><svg aria-hidden="true"><rect x="3" y="3" rx="10" pathLength="1"/></svg><b>Plan de lancement</b><span>4 personnes, 35 min</span></div>`), js: chargeJs,
       css: `${PIED}
 .k { position: relative; display: grid; align-content: center; justify-items: center; height: 116px; background: var(--sunken); border-radius: 13px; transition: background-color 300ms; }
 .k b { font-size: 20px; }
@@ -1156,7 +1155,7 @@ rect { width: calc(100% - 6px); height: calc(100% - 6px); stroke-dasharray: var(
     },
     {
       id: 'revele', name: 'Page qui se lit', idea: 'Une ligne descend la fiche et laisse derrière elle le vrai contenu : on commence à lire avant la fin.',
-      html: chargeHtml(`<div class="k"><ul><li>1 kg de courgettes</li><li>20 cl de crème</li><li>100 g de comté</li><li>1 gousse d’ail</li></ul><i aria-hidden="true"></i></div>`), js: chargeJs,
+      html: chargeHtml(`<div class="k"><ul><li>Objectif du trimestre</li><li>Budget validé</li><li>Équipe désignée</li><li>Date de lancement</li></ul><i aria-hidden="true"></i></div>`), js: chargeJs,
       css: `${PIED}
 .k { position: relative; }
 ul { margin: 0; padding: 0; list-style: none; font-size: 17px; clip-path: inset(0 0 calc(100% - var(--p) * 100%) 0); }
@@ -1166,7 +1165,7 @@ i { position: absolute; left: 0; right: 0; top: calc(var(--p) * 100%); height: 4
 .g[data-e=fait] i { opacity: 0; scale: 0 1; }`,
     },
     {
-      id: 'pourcent', name: 'Grand chiffre', idea: 'Le pourcentage occupe toute la place et s’alourdit en avançant : visible depuis l’autre bout de la cuisine.',
+      id: 'pourcent', name: 'Grand chiffre', idea: 'Le pourcentage occupe toute la place et s’alourdit en avançant : visible depuis l’autre bout de la pièce.',
       html: chargeHtml(`<div class="k" aria-hidden="true"><b class="n">0</b><em>%</em></div>`), js: chargeJs,
       css: `${PIED}
 .pied { justify-content: center; gap: 16px; }
@@ -1299,7 +1298,7 @@ span { display: inline-block; font-size: calc(15px + var(--f) * 21px); font-weig
       js(root) {
         const n = root.querySelector('.n'), p = root.querySelector('p'), b = root.querySelector('.b');
         // Each word comes with its loudness; the real ones come from the transcription.
-        const M = [['ajoute', 0.3], ['des', 0], ['courgettes', 0.9], ['et', 0], ['beaucoup', 1], ['de', 0], ['crème', 0.6]];
+        const M = [['ajoute', 0.3], ['des', 0], ['marqueurs', 0.9], ['et', 0], ['beaucoup', 1], ['de', 0], ['cahiers', 0.6]];
         let id, k = 0;
         const pas = () => {
           if (k > M.length + 3) { k = 0; p.replaceChildren(); }

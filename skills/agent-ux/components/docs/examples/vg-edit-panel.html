@@ -1,17 +1,17 @@
 <vg-example id="overview" title="Change one thing, in place" note="It fades in under its row, takes focus, and gives it back. Nothing covers the page." width="560" card>
   <div class="ex-stack">
-    <div class="ex-row-center"><p><strong>Thursday</strong><br><span id="ep-meal">Mushroom risotto</span></p><button type="button" class="ex-btn" id="ep-open">Change</button></div>
-    <vg-edit-panel id="ep" heading="Thursday dinner" save-label="Keep this" open>
-      <p><label><input type="radio" name="ep-m" value="Mushroom risotto" checked> Mushroom risotto, 35 min</label></p>
-      <p><label><input type="radio" name="ep-m" value="Lentil salad"> Lentil salad, 20 min</label></p>
-      <p><label><input type="radio" name="ep-m" value="Leek soup"> Leek soup, 30 min</label></p>
+    <div class="ex-row-center"><p><strong>Thursday</strong><br><span id="ep-plan">Budget review</span></p><button type="button" class="ex-btn" id="ep-open">Change</button></div>
+    <vg-edit-panel id="ep" heading="Thursday meeting" save-label="Keep this" open>
+      <p><label><input type="radio" name="ep-m" value="Budget review" checked> Budget review, 35 min</label></p>
+      <p><label><input type="radio" name="ep-m" value="Supplier call"> Supplier call, 20 min</label></p>
+      <p><label><input type="radio" name="ep-m" value="Team training"> Team training, 30 min</label></p>
     </vg-edit-panel>
   </div>
   <script type="module">
     const panel = document.getElementById('ep');
     document.getElementById('ep-open').addEventListener('click', () => { panel.open = true; });
     panel.addEventListener('vg-save', () => {
-      document.getElementById('ep-meal').textContent = panel.querySelector(':checked').value;
+      document.getElementById('ep-plan').textContent = panel.querySelector(':checked').value;
     });
   </script>
 </vg-example>

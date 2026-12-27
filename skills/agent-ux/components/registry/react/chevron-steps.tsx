@@ -13,7 +13,7 @@ export interface VgChevronStepsLabels {
 }
 
 export interface VgChevronStepsOwn {
-  /** What moves along: "Recipe card". Empty: "Progress", in the language of the page. */
+  /** What moves along: "Report". Empty: "Progress", in the language of the page. */
   label?: string;
   steps?: Array<string | { id: string; label: string }>;
   /** Id or position (from 0) of the step it is at; "done" when all are behind. Default "0". */

@@ -15,8 +15,8 @@
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule kind=\"thick\" label=\"Total, 84,00 €\"></vg-rule>\n    <vg-rule label=\"Delivered\"></vg-rule>\n    <vg-rule kind=\"dotted\" label=\"Next step\"></vg-rule>\n    <vg-rule kind=\"bar\" tone=\"warn\" label=\"Contains nuts\">The filling is made on the same bench as the praline.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"ok\" label=\"Refund sent\">It reaches your card in 3 to 5 days.</vg-rule>\n  </div>\n</div>",
-   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule kind=\"thick\" label=\"Total, 84,00 €\"></vg-rule>\n    <vg-rule label=\"Delivered\"></vg-rule>\n    <vg-rule kind=\"dotted\" label=\"Next step\"></vg-rule>\n    <vg-rule kind=\"bar\" tone=\"warn\" label=\"Contains nuts\">The filling is made on the same bench as the praline.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"ok\" label=\"Refund sent\">It reaches your card in 3 to 5 days.</vg-rule>\n  </div>\n</div>",
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule kind=\"thick\" label=\"Total, 84,00 €\"></vg-rule>\n    <vg-rule label=\"Delivered\"></vg-rule>\n    <vg-rule kind=\"dotted\" label=\"Next step\"></vg-rule>\n    <vg-rule kind=\"bar\" tone=\"warn\" label=\"Fragile\">The parcel is packed on the same bench as the glassware.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"ok\" label=\"Refund sent\">It reaches your card in 3 to 5 days.</vg-rule>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule kind=\"thick\" label=\"Total, 84,00 €\"></vg-rule>\n    <vg-rule label=\"Delivered\"></vg-rule>\n    <vg-rule kind=\"dotted\" label=\"Next step\"></vg-rule>\n    <vg-rule kind=\"bar\" tone=\"warn\" label=\"Fragile\">The parcel is packed on the same bench as the glassware.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"ok\" label=\"Refund sent\">It reaches your card in 3 to 5 days.</vg-rule>\n  </div>\n</div>",
    "react": ""
   },
   {
@@ -28,8 +28,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule kind=\"bar\" tone=\"alert\" label=\"Recalled\">Do not eat batch 48213. Bring it back for a refund.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"warn\">The oven has to be hot before the dough goes in.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"info\">Leeks keep a week, unwashed.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"ok\">Saved on every device.</vg-rule>\n  </div>\n</div>",
-   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule kind=\"bar\" tone=\"alert\" label=\"Recalled\">Do not eat batch 48213. Bring it back for a refund.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"warn\">The oven has to be hot before the dough goes in.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"info\">Leeks keep a week, unwashed.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"ok\">Saved on every device.</vg-rule>\n  </div>\n</div>",
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule kind=\"bar\" tone=\"alert\" label=\"Recalled\">Do not use batch 48213. Bring it back for a refund.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"warn\">The form has to be signed before the goods leave.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"info\">Quotes stay valid for a week.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"ok\">Saved on every device.</vg-rule>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-rule kind=\"bar\" tone=\"alert\" label=\"Recalled\">Do not use batch 48213. Bring it back for a refund.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"warn\">The form has to be signed before the goods leave.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"info\">Quotes stay valid for a week.</vg-rule>\n    <vg-rule kind=\"bar\" tone=\"ok\">Saved on every device.</vg-rule>\n  </div>\n</div>",
    "react": ""
   },
   {

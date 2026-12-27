@@ -18,7 +18,7 @@ export interface VgVerdictScale {
 }
 
 export interface VgVerdictOwn {
-  /** What is measured: "This week's groceries" */
+  /** What is measured: "This month's travel" */
   label?: string;
   /** The figure, already formatted: "62 €", "4 min 12" */
   figure?: string;

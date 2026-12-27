@@ -7,10 +7,10 @@
     .bk dt { font-size: var(--vg-text-xs); color: var(--vg-fg-2); }
     .bk dd { margin: 0; font-size: var(--vg-text-lg); font-weight: 600; }
   </style>
-  <blockquote class="lt" id="lt"><cite>Nora, 09:12</cite>Hi, can we move the tasting to Thursday 15 at 16:30? We will be nine in the end, and Paul is allergic to walnuts.</blockquote>
+  <blockquote class="lt" id="lt"><cite>Nora, 09:12</cite>Hi, can we move the site visit to Thursday 15 at 16:30? We will be nine in the end, and Paul needs step-free access.</blockquote>
   <dl class="bk">
     <div><dt>Day</dt><dd id="bk-day">Tuesday 13</dd></div><div><dt>Time</dt><dd id="bk-time">11:00</dd></div>
-    <div><dt>Guests</dt><dd id="bk-n">6</dd></div><div><dt>Allergies</dt><dd id="bk-al">None</dd></div>
+    <div><dt>Guests</dt><dd id="bk-n">6</dd></div><div><dt>Access</dt><dd id="bk-al">None</dd></div>
   </dl>
   <div class="ex-bar">
     <button type="button" id="lt-go">Update the booking</button>
@@ -42,7 +42,7 @@
         change('bk-day', 'Thursday 15', 'Thursday 15', 'Thursday 15'),
         change('bk-time', '16:30', '16:30', 'at 16:30'),
         change('bk-n', 'nine', '9', 'nine guests'),
-        change('bk-al', 'allergic to walnuts', 'Walnuts', 'walnut allergy'),
+        change('bk-al', 'step-free access', 'Step-free', 'step-free access'),
       ], { unsay: 'The booking is as it was.' });
       back.disabled = false;
       await run.finished;
@@ -68,17 +68,17 @@
     .sh li { display: flex; justify-content: space-between; gap: var(--vg-s-5); padding: var(--vg-s-4) var(--vg-s-6); border-bottom: var(--vg-border); }
     .sh b { font-weight: 600; }
   </style>
-  <p>“Take <b id="be-w">two jars of honey</b> instead of one.”</p>
-  <ul class="sh" id="be" tabindex="0" aria-label="Shopping list"></ul>
+  <p>“Take <b id="be-w">two boxes of envelopes</b> instead of one.”</p>
+  <ul class="sh" id="be" tabindex="0" aria-label="Supply list"></ul>
   <div class="ex-bar"><button type="button" id="be-go">Do it</button><button type="button" id="be-back">Take it back</button></div>
   <script type="module">
     import { act } from '../act/index.js';
     const list = document.getElementById('be');
-    list.innerHTML = ['Milk', 'Eggs', 'Flour', 'Butter', 'Lemons', 'Basil', 'Rice', 'Olives', 'Tomatoes', 'Coffee', 'Honey', 'Oats', 'Yoghurt', 'Apples'].map((n) => `<li>${n} <b>1</b></li>`).join('');
-    const honey = list.children[10];
-    const set = (n) => { honey.querySelector('b').textContent = n; };
+    list.innerHTML = ['Paper', 'Pens', 'Folders', 'Toner', 'Staples', 'Labels', 'Markers', 'Binders', 'Tape', 'Batteries', 'Envelopes', 'Notepads', 'Scissors', 'Clips'].map((n) => `<li>${n} <b>1</b></li>`).join('');
+    const envelopes = list.children[10];
+    const set = (n) => { envelopes.querySelector('b').textContent = n; };
     let run;
-    document.getElementById('be-go').onclick = () => { list.scrollTop = 0; set(1); run = act(document.getElementById('be-w'), { target: honey, label: 'Two jars of honey', apply: () => set(2), undo: () => set(1) }); };
+    document.getElementById('be-go').onclick = () => { list.scrollTop = 0; set(1); run = act(document.getElementById('be-w'), { target: envelopes, label: 'Two boxes of envelopes', apply: () => set(2), undo: () => set(1) }); };
     document.getElementById('be-back').onclick = () => run?.takeBack();
     setTimeout(() => document.getElementById('be-go').click(), 600);
   </script>

@@ -32,8 +32,8 @@ The top of a page. The accented words rise a beat after the rest, on a stroke of
 
 | Prop | Type | Default | What it is |
 |---|---|---|---|
-| `heading` | string |  | The title: "Tonight, a leek tart" |
-| `accent` | string |  | The words of the title that carry it: "leek tart" |
+| `heading` | string |  | The title: "Tomorrow, the site visit" |
+| `accent` | string |  | The words of the title that carry it: "site visit" |
 | `kicker` | string |  | The line above, in small capitals: "Tuesday 22 December" |
 | `lede` | string |  | One line under the title |
 | `size` | string | `page` | page \| section |
@@ -241,7 +241,7 @@ The cover of a collection: one to four pictures, its name, how many. Two sheets 
 |---|---|---|---|
 | `heading` | string |  | Name of the collection |
 | `count` | number |  | How many are in it |
-| `unit` | string |  | What they are: "recipe" gives "1 recipe", "12 recipes". Empty: "item", in the language of the page. |
+| `unit` | string |  | What they are: "report" gives "1 report", "12 reports". Empty: "item", in the language of the page. |
 | `units` | string |  | The plural, when it is not the word with an s |
 | `images` | array |  | Up to four picture addresses |
 | `href` | string |  | Where it leads. Without it the cover is a button. |
@@ -267,7 +267,7 @@ Seven days, as a strip or as rows. Give only the days that have something. A day
 | `layout` | string | `strip` | strip \| rows |
 | `start` | string |  | First day shown, as 2026-12-21. Empty: the first day in `days`, or this week. |
 | `days` | array |  | [{ date, items?: [{ id, label, detail?, slot?, href? }], note? }]: only the days that have something |
-| `slots` | array |  | ["Lunch", "Dinner"]: the places in a day, one column each in rows. An item says which with `slot`. |
+| `slots` | array |  | ["Morning", "Afternoon"]: the places in a day, one column each in rows. An item says which with `slot`. |
 | `value` | string |  | The chosen day in the strip, as 2026-12-24 |
 | `today` | string |  | The day marked as today, for examples and tests. Empty: the real one. |
 | `locale` | string |  | Language of the day names: "en-GB". Empty: the closest `lang`, else the page's. |
@@ -296,7 +296,7 @@ Where something stands. Under 520 px only the step it is at keeps its words; the
 
 | Prop | Type | Default | What it is |
 |---|---|---|---|
-| `label` | string |  | What moves along: "Recipe card". Empty: "Progress", in the language of the page. |
+| `label` | string |  | What moves along: "Report". Empty: "Progress", in the language of the page. |
 | `steps` | array |  | [{ id, label }] or plain strings |
 | `current` | string | `0` | Id or position (from 0) of the step it is at; "done" when all are behind |
 | `pickable` | boolean |  | Steps already done can be gone back to |

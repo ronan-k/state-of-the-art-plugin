@@ -56,7 +56,7 @@ export type VgCheckListProps = VgHostProps<VgCheckListOwn, VgCheckListElement>;
 
 /** The `<vg-check-list>` element, for a ref: `useRef<VgCheckListElement>(null)`. Its methods exist once the element is defined. */
 export interface VgCheckListElement extends HTMLElement {
-  /** Tick or untick a line the way a person would: `check('leeks')`, `check('leeks', false)`. */
+  /** Tick or untick a line the way a person would: `check('badges')`, `check('badges', false)`. */
   check(id: string, done?: boolean): void;
   /** Point at a line: its section opens, it comes into view and takes a tint that fades. */
   point(id: string): void;

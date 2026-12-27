@@ -5,10 +5,10 @@ const calme = (s) => `
 @media (prefers-reduced-motion: reduce) { ${s}, ${s}::before, ${s}::after, ${s} *, ${s} *::before, ${s} *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; transition-delay: 0s !important; } }`;
 const m = (c, n) => `color-mix(in srgb, var(--${c}) ${n}%, var(--surface))`;
 
-const TARTE = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" style="fill:${m('warn', 60)}"/><circle cx="50" cy="50" r="40" style="fill:${m('warn', 26)}"/>${[[50, 26], [71, 38], [71, 62], [50, 74], [29, 62], [29, 38], [50, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" style="fill:${m('alert', 78)}"/><circle cx="${x}" cy="${y}" r="5" style="fill:${m('alert', 45)}"/>`).join('')}<path d="M36 46q8-10 16-2-8 9-16 2zM58 66q3-11 13-9-2 11-13 9zM56 28q9-7 14 1-8 6-14-1z" style="fill:var(--ok)"/></svg>`;
+const JETON = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" style="fill:${m('warn', 60)}"/><circle cx="50" cy="50" r="40" style="fill:${m('warn', 26)}"/><rect x="31" y="23" width="38" height="54" rx="5" style="fill:var(--surface)"/><path d="M39 37h22M39 50h22M39 63h13" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round"/><circle cx="66" cy="72" r="10" style="fill:var(--ok)"/></svg>`;
 
-const COURSES = ['250 g de farine', '3 œufs', 'Crème fraîche'];
-const mots = (dans = (t) => t) => `<ul class="l">${COURSES.map((t, i) => `<li><label><input type="checkbox"${i ? '' : ' checked'}><span data-t="${t}">${dans(t)}</span></label></li>`).join('')}</ul>`;
+const LIGNES = ['2 ramettes de papier', '3 classeurs', 'Feutres effaçables'];
+const mots = (dans = (t) => t) => `<ul class="l">${LIGNES.map((t, i) => `<li><label><input type="checkbox"${i ? '' : ' checked'}><span data-t="${t}">${dans(t)}</span></label></li>`).join('')}</ul>`;
 const MOTS = `
 .l { margin: 0; padding: 0; list-style: none; font-size: 18px; }
 .l label { position: relative; display: flex; align-items: center; min-height: 44px; }
@@ -16,13 +16,13 @@ const MOTS = `
 .l span { position: relative; white-space: nowrap; }
 .l input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 4px; }`;
 
-const SIX = [['cat', 'Plat'], ['info', 'Pour 4'], ['av', 'Contient des noix'], ['inc', 'Peut-être du lait'], ['st', 'Brouillon'], ['src', 'Carnet de Mamie']];
+const SIX = [['cat', 'Guide'], ['info', 'Pour 4'], ['av', 'Données privées'], ['inc', 'Peut-être périmé'], ['st', 'Brouillon'], ['src', 'Carnet d’Alex']];
 const six = (dans = (t) => t) => `<ul class="e">${SIX.map(([c, t], i) => `<li class="${c}" style="--i:${i}">${dans(t, c, i)}</li>`).join('')}</ul>`;
 const E = `
 .e { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 14px; }`;
 
-const EVITE = ['Noix', 'Gluten', 'Coriandre', 'Porc'];
-const puces = (dans, d) => `<div class="p"><ul data-liste data-d="${d}" tabindex="-1" aria-label="Ce que j’évite">${EVITE.map((n) => `<li data-nom="${n}">${dans(n)}</li>`).join('')}</ul><p role="status"></p></div>`;
+const EVITE = ['Alertes', 'Brouillons', 'Archives', 'Doublons'];
+const puces = (dans, d) => `<div class="p"><ul data-liste data-d="${d}" tabindex="-1" aria-label="Ce que je masque">${EVITE.map((n) => `<li data-nom="${n}">${dans(n)}</li>`).join('')}</ul><p role="status"></p></div>`;
 const croix = (n) => `<button data-x aria-label="Retirer ${n}">×</button>`;
 const P = `
 .p { width: 100%; min-height: 150px; }
@@ -55,12 +55,12 @@ export default {
   items: [
     {
       id: 'titre-page', name: 'Titre de page', size: 'm',
-      spec: 'Très grand, le plat du soir à l’accent. Le contenu monte de 12 px en 260 ms ; le mot mis en avant monte 120 ms plus tard.',
+      spec: 'Très grand, le sujet du jour à l’accent. Le contenu monte de 12 px en 260 ms ; le mot mis en avant monte 120 ms plus tard.',
       trigger: 'Rejouer',
       variants: [
         {
-          id: 'actuel', name: 'Comme décrit', idea: 'Tout monte un peu, le nom du plat arrive en dernier.',
-          html: `<div class="t"><p>Jeudi 3 décembre</p><h1>Ce soir, <em>gratin de courge</em></h1></div>`,
+          id: 'actuel', name: 'Comme décrit', idea: 'Tout monte un peu, le nom du sujet arrive en dernier.',
+          html: `<div class="t"><p>Jeudi 3 décembre</p><h1>Aujourd’hui, <em>revue du budget</em></h1></div>`,
           css: `
 .t { width: 100%; animation: monte 260ms var(--ease) both; }
 .t p { margin: 0 0 6px; color: var(--muted); }
@@ -70,7 +70,7 @@ export default {
         },
         {
           id: 'rideau', name: 'Lignes levées', idea: 'Chaque ligne sort de derrière un bord net : rien ne flotte, la lecture commence tout de suite.',
-          html: `<h1 class="t"><span><b>Gratin</b></span> <span><b>de courge</b></span> <span class="m"><b>jeudi, 20 h</b></span></h1>`,
+          html: `<h1 class="t"><span><b>Revue</b></span> <span><b>du budget</b></span> <span class="m"><b>jeudi, 14 h</b></span></h1>`,
           css: `
 .t { width: 100%; margin: 0; font-size: 54px; line-height: 1; letter-spacing: -.03em; }
 .t span { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.06em; }
@@ -81,8 +81,8 @@ export default {
 @keyframes leve { from { transform: translateY(115%); } }${calme('.t')}`,
         },
         {
-          id: 'largeur', name: 'Pleine largeur', idea: 'Le nom du plat remplit toujours la largeur, court ou long : aucun titre ne paraît perdu.',
-          html: `<div class="t"><p><span>Ce soir</span><span>35 min</span></p><h1><span>Gratin de courge</span></h1></div>`,
+          id: 'largeur', name: 'Pleine largeur', idea: 'Le nom du sujet remplit toujours la largeur, court ou long : aucun titre ne paraît perdu.',
+          html: `<div class="t"><p><span>Aujourd’hui</span><span>35 min</span></p><h1><span>Revue du budget</span></h1></div>`,
           css: `
 .t { width: 100%; contain: inline-size; }
 .t p { display: flex; justify-content: space-between; margin: 0 0 4px; font-weight: 600; }
@@ -100,7 +100,7 @@ export default {
         },
         {
           id: 'ephemeride', name: 'Éphéméride', idea: 'La date devient un objet qu’on repère de loin ; la page de la veille se détache.',
-          html: `<div class="t"><div class="j"><small>jeudi</small><b>3</b><i aria-hidden="true"><small>mercredi</small><b>2</b></i></div><h1>Gratin de courge</h1></div>`,
+          html: `<div class="t"><div class="j"><small>jeudi</small><b>3</b><i aria-hidden="true"><small>mercredi</small><b>2</b></i></div><h1>Revue du budget</h1></div>`,
           css: `
 .t { display: grid; grid-template-columns: 104px 1fr; gap: 20px; align-items: center; width: 100%; }
 .t h1 { margin: 0; font-size: 32px; line-height: 1.08; letter-spacing: -.02em; }
@@ -113,7 +113,7 @@ export default {
         },
         {
           id: 'affiche', name: 'Affiche', idea: 'Un aplat de couleur se déroule, puis le titre s’y pose : la page a tout de suite un visage.',
-          html: `<div class="t"><h1>Gratin<br>de courge</h1><p><span>Ce soir</span><span>4 personnes</span><span>35 min</span></p></div>`,
+          html: `<div class="t"><h1>Revue<br>du budget</h1><p><span>Aujourd’hui</span><span>4 personnes</span><span>35 min</span></p></div>`,
           css: `
 .t { display: grid; align-content: space-between; gap: 40px; width: 100%; padding: 18px; background: var(--accent); color: var(--accent-ink); animation: deroule 520ms cubic-bezier(.7, 0, .2, 1) both; }
 .t h1 { margin: 0; font-size: 46px; line-height: .98; letter-spacing: -.03em; animation: fondu 200ms 460ms both; }
@@ -122,8 +122,8 @@ export default {
 @keyframes fondu { from { opacity: 0; } }${calme('.t')}`,
         },
         {
-          id: 'assiette', name: 'Assiette qui roule', idea: 'Le plat arrive en roulant et s’arrête contre son nom : on voit ce qu’on mange avant de lire.',
-          html: `<div class="t"><h1>Tarte aux tomates</h1><p>Ce soir, prête en 50 min</p>${TARTE}</div>`,
+          id: 'jeton', name: 'Jeton qui roule', idea: 'Un jeton arrive en roulant et s’arrête contre le titre : on voit de quoi il s’agit avant de lire.',
+          html: `<div class="t"><h1>Bilan du trimestre</h1><p>Aujourd’hui, prêt en 50 min</p>${JETON}</div>`,
           css: `
 .t { position: relative; width: 100%; min-height: 168px; padding: 26px calc(min(38%, 168px) + 14px) 0 0; overflow: hidden; }
 .t h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.02; letter-spacing: -.02em; }
@@ -133,7 +133,7 @@ export default {
         },
         {
           id: 'marches', name: 'Mot à mot', idea: 'Les mots tombent en place d’un coup sec, en escalier, comme si on les disait.',
-          html: `<h1 class="t"><span>Jeudi,</span> <span>gratin</span> <span>de courge.</span></h1>`,
+          html: `<h1 class="t"><span>Jeudi,</span> <span>revue</span> <span>du budget.</span></h1>`,
           css: `
 .t { width: 100%; margin: 0; font-size: 40px; line-height: 1.12; font-weight: 500; letter-spacing: -.02em; }
 .t span { display: block; animation: pose 1ms calc(var(--n) * 190ms) both; }
@@ -144,7 +144,7 @@ export default {
         },
         {
           id: 'repli', name: 'Qui se range', idea: 'Très grand en haut de page, il se range en une ligne quand on défile : on sait toujours où on est.',
-          html: `<div class="t"><header><h1>Gratin de courge</h1><span>35 min</span></header><div class="d" tabindex="0" role="region" aria-label="Recette, à faire défiler"><p>Coupe la courge en tranches fines.</p><p>Fais fondre les poireaux dix minutes.</p><p>Alterne les couches dans le plat.</p><p>Verse la crème, sale, poivre.</p><p>Enfourne à 190 degrés.</p><p>Laisse reposer avant de servir.</p></div></div>`,
+          html: `<div class="t"><header><h1>Revue du budget</h1><span>35 min</span></header><div class="d" tabindex="0" role="region" aria-label="Fiche, à faire défiler"><p>Rassemble les dépenses du mois.</p><p>Compare-les au budget prévu.</p><p>Note les écarts de plus de dix pour cent.</p><p>Prépare une explication courte.</p><p>Partage le tableau à l’équipe.</p><p>Laisse une journée pour les retours.</p></div></div>`,
           css: `
 .t { --p: 0; position: relative; width: 100%; height: 250px; border: 1.5px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .t header { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: end; justify-content: space-between; gap: 12px; height: calc(128px - 76px * var(--p)); padding: 12px 16px; background: var(--surface); border-bottom: calc(1px + 2px * var(--p)) solid var(--ink); }
@@ -159,8 +159,8 @@ export default {
           },
         },
         {
-          id: 'soirs', name: 'D’un soir à l’autre', idea: 'Le titre sert aussi à changer de jour : il arrive du côté où l’on va.',
-          html: `<div class="t"><div class="n"><button data-s="-1" aria-label="Soir précédent">←</button><span>Jeudi</span><button data-s="1" aria-label="Soir suivant">→</button></div><div class="f" aria-live="polite"><h1>Gratin de courge</h1></div></div>`,
+          id: 'jours', name: 'D’un jour à l’autre', idea: 'Le titre sert aussi à changer de jour : il arrive du côté où l’on va.',
+          html: `<div class="t"><div class="n"><button data-s="-1" aria-label="Jour précédent">←</button><span>Jeudi</span><button data-s="1" aria-label="Jour suivant">→</button></div><div class="f" aria-live="polite"><h1>Revue du budget</h1></div></div>`,
           css: `
 .t { width: 100%; }
 .n { display: flex; align-items: center; gap: 4px; margin-left: -12px; font-weight: 600; }
@@ -170,7 +170,7 @@ export default {
 .f { overflow: hidden; min-height: 96px; }
 .f h1 { margin: 0; font-size: 42px; line-height: 1.1; letter-spacing: -.02em; }`,
           js(root) {
-            const s = [['Lundi', 'Soupe de lentilles'], ['Mardi', 'Pâtes au citron'], ['Mercredi', 'Curry de pois chiches'], ['Jeudi', 'Gratin de courge'], ['Vendredi', 'Cabillaud au four'], ['Samedi', 'Tarte aux tomates'], ['Dimanche', 'Poulet rôti']];
+            const s = [['Lundi', 'Point client'], ['Mardi', 'Tri des demandes'], ['Mercredi', 'Atelier d’équipe'], ['Jeudi', 'Revue du budget'], ['Vendredi', 'Démo produit'], ['Samedi', 'Bilan du trimestre'], ['Dimanche', 'Journée libre']];
             const j = root.querySelector('.n span'), h = root.querySelector('h1');
             const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
             let i = 3;
@@ -192,7 +192,7 @@ export default {
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Surtitre discret, titre dessous, une montée courte.',
-          html: `<div class="s"><p>Avant ce soir</p><h2>Il manque trois choses</h2></div>`,
+          html: `<div class="s"><p>Avant demain</p><h2>Il manque trois choses</h2></div>`,
           css: `
 .s { width: 100%; animation: monte 260ms var(--ease) both; }
 .s p { margin: 0 0 2px; font-size: 18px; font-variant-caps: all-small-caps; letter-spacing: .03em; color: var(--muted); }
@@ -201,7 +201,7 @@ export default {
         },
         {
           id: 'compte', name: 'Avec son compte', idea: 'Le nombre est aussi grand que le titre : on sait combien avant de lire la liste.',
-          html: `<div class="s"><h2>À acheter<small>avant ce soir</small></h2><b>9</b></div>`,
+          html: `<div class="s"><h2>À commander<small>avant demain</small></h2><b>9</b></div>`,
           css: `
 .s { display: flex; align-items: end; justify-content: space-between; gap: 16px; width: 100%; padding-top: 12px; border-top: 4px solid var(--ink); }
 .s h2 { margin: 0; font-size: 24px; line-height: 1.15; }
@@ -219,7 +219,7 @@ export default {
         },
         {
           id: 'intercalaire', name: 'Intercalaire', idea: 'Le surtitre est l’onglet d’un classeur : la section a un bord, on voit où elle commence.',
-          html: `<div class="s"><p><span>Avant ce soir</span></p><h2>Il manque trois choses</h2></div>`,
+          html: `<div class="s"><p><span>Avant demain</span></p><h2>Il manque trois choses</h2></div>`,
           css: `
 .s { width: 100%; }
 .s p { margin: 0 0 0 16px; overflow: hidden; line-height: 0; }
@@ -229,7 +229,7 @@ export default {
         },
         {
           id: 'marge', name: 'Dans la marge', idea: 'Le surtitre passe à gauche dans sa propre colonne : les titres s’alignent tous sur le même axe.',
-          html: `<div class="s"><p>Avant<br>ce soir</p><h2>Il manque trois choses</h2></div>`,
+          html: `<div class="s"><p>Avant<br>demain</p><h2>Il manque trois choses</h2></div>`,
           css: `
 .s { position: relative; display: grid; grid-template-columns: 76px 1fr; gap: 28px; width: 100%; padding: 4px 0; }
 .s::before { content: ""; position: absolute; left: 90px; top: 0; bottom: 0; width: 1.5px; background: var(--ink); transform-origin: 0 0; animation: descend 420ms var(--ease) both; }
@@ -241,7 +241,7 @@ export default {
         },
         {
           id: 'phrase', name: 'Une seule phrase', idea: 'Plus de petit texte au-dessus du grand : les deux se lisent d’une traite.',
-          html: `<h2 class="s"><span>Avant ce soir,</span> il manque trois choses.</h2>`,
+          html: `<h2 class="s"><span>Avant demain,</span> il manque trois choses.</h2>`,
           css: `
 .s { width: 100%; margin: 0; font-size: 28px; line-height: 1.18; font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
 .s span { color: var(--muted); animation: eteint 900ms 300ms ease-in-out both; }
@@ -249,7 +249,7 @@ export default {
         },
         {
           id: 'trait', name: 'Trait qui pousse', idea: 'Le trait s’allonge et pousse le surtitre jusqu’au bord : la section occupe sa largeur.',
-          html: `<div class="s"><p><i></i>avant ce soir</p><h2>Il manque trois choses</h2></div>`,
+          html: `<div class="s"><p><i></i>avant demain</p><h2>Il manque trois choses</h2></div>`,
           css: `
 .s { width: 100%; }
 .s p { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 14px; font-weight: 600; white-space: nowrap; }
@@ -259,7 +259,7 @@ export default {
         },
         {
           id: 'colle', name: 'Étiquette collée', idea: 'Le surtitre est plaqué de travers sur le titre : une rubrique qui a du caractère.',
-          html: `<div class="s"><h2>Il manque trois choses</h2><p>avant ce soir</p></div>`,
+          html: `<div class="s"><h2>Il manque trois choses</h2><p>avant demain</p></div>`,
           css: `
 .s { position: relative; width: 100%; padding-top: 24px; }
 .s h2 { margin: 0; font-size: 38px; line-height: 1; letter-spacing: -.03em; }
@@ -268,7 +268,7 @@ export default {
         },
         {
           id: 'ouvre', name: 'Titre qui range', idea: 'Tout le titre est un bouton : on range la section et il garde l’essentiel à droite.',
-          html: `<div class="s"><h2><button aria-expanded="true"><span>Avant ce soir</span><small>3 à acheter</small></button></h2><div class="c"><ul><li>Poireaux</li><li>Crème fraîche</li><li>Gruyère râpé</li></ul></div></div>`,
+          html: `<div class="s"><h2><button aria-expanded="true"><span>Avant demain</span><small>3 à commander</small></button></h2><div class="c"><ul><li>Cahiers</li><li>Feutres effaçables</li><li>Ramettes de papier</li></ul></div></div>`,
           css: `
 .s { width: 100%; }
 .s h2 { margin: 0; overflow: hidden; border-bottom: 1.5px solid var(--ink); }
@@ -291,7 +291,7 @@ export default {
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Trois traits, trois rôles : plein, pointillé, épais.',
-          html: `<dl class="f"><div><dt>Poireaux</dt><dd>2,10 €</dd></div><div><dt>Gruyère</dt><dd>3,40 €</dd></div><div class="p"><dt>Sel, déjà là</dt><dd>0 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
+          html: `<dl class="f"><div><dt>Cahiers</dt><dd>2,10 €</dd></div><div><dt>Feutres</dt><dd>3,40 €</dd></div><div class="p"><dt>Colle, en stock</dt><dd>0 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
           css: `
 .f { width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
 .f div { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--line); }
@@ -301,8 +301,8 @@ export default {
 .f .t { border-top: 3px solid var(--ink); font-weight: 700; }`,
         },
         {
-          id: 'crayon', name: 'Au crayon', idea: 'Des traits tirés à la main, un peu tremblés : la liste ressemble à un carnet de cuisine.',
-          html: `<dl class="f"><div><dt>Poireaux</dt><dd>2,10 €</dd></div><div><svg viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 3q40-3 90 0t110-.5 96 1"/></svg><dt>Gruyère</dt><dd>3,40 €</dd></div><div class="p"><svg viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 4q60-4 120-1t172-1"/></svg><dt>Sel, déjà là</dt><dd>0 €</dd></div><div class="t"><svg viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 3q90-3 294 0Q160 3 8 8q140-3 270-1"/></svg><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
+          id: 'crayon', name: 'Au crayon', idea: 'Des traits tirés à la main, un peu tremblés : la liste ressemble à un carnet de notes.',
+          html: `<dl class="f"><div><dt>Cahiers</dt><dd>2,10 €</dd></div><div><svg viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 3q40-3 90 0t110-.5 96 1"/></svg><dt>Feutres</dt><dd>3,40 €</dd></div><div class="p"><svg viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 4q60-4 120-1t172-1"/></svg><dt>Colle, en stock</dt><dd>0 €</dd></div><div class="t"><svg viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 3q90-3 294 0Q160 3 8 8q140-3 270-1"/></svg><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
           css: `
 .f { width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
 .f div { position: relative; display: flex; justify-content: space-between; padding: 10px 0; }
@@ -317,8 +317,8 @@ export default {
 @keyframes tire { from { stroke-dashoffset: 1; } }${calme('.f')}`,
         },
         {
-          id: 'ticket', name: 'Ticket de caisse', idea: 'Le pointillé se détache vraiment : deux encoches, un bord déchiré. Le ticket sort par à-coups.',
-          html: `<div class="k"><dl class="f"><div><dt>Poireaux</dt><dd>2,10 €</dd></div><div><dt>Gruyère</dt><dd>3,40 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl></div>`,
+          id: 'ticket', name: 'Reçu imprimé', idea: 'Le pointillé se détache vraiment : deux encoches, un bord déchiré. Le ticket sort par à-coups.',
+          html: `<div class="k"><dl class="f"><div><dt>Cahiers</dt><dd>2,10 €</dd></div><div><dt>Feutres</dt><dd>3,40 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl></div>`,
           css: `
 .k { width: min(100%, 240px); overflow: hidden; border-top: 4px solid var(--ink); }
 .f { margin: 0; padding: 10px 0 18px; background: var(--sunken); font-variant-numeric: tabular-nums; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 95% 100%, 90% calc(100% - 7px), 85% 100%, 80% calc(100% - 7px), 75% 100%, 70% calc(100% - 7px), 65% 100%, 60% calc(100% - 7px), 55% 100%, 50% calc(100% - 7px), 45% 100%, 40% calc(100% - 7px), 35% 100%, 30% calc(100% - 7px), 25% 100%, 20% calc(100% - 7px), 15% 100%, 10% calc(100% - 7px), 5% 100%, 0 calc(100% - 7px)); animation: imprime 700ms steps(7) both; }
@@ -332,7 +332,7 @@ export default {
         },
         {
           id: 'conduite', name: 'Points de conduite', idea: 'Le prix part du nom et déroule des points derrière lui, au lieu d’un trait entre les lignes : l’œil ne se trompe plus de ligne.',
-          html: `<dl class="f"><div><dt>Poireaux</dt><dd>2,10 €</dd></div><div><dt>Gruyère</dt><dd>3,40 €</dd></div><div><dt>Sel, déjà là</dt><dd>0 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
+          html: `<dl class="f"><div><dt>Cahiers</dt><dd>2,10 €</dd></div><div><dt>Feutres</dt><dd>3,40 €</dd></div><div><dt>Colle, en stock</dt><dd>0 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
           css: `
 .f { width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
 .f div { display: flex; align-items: baseline; padding: 6px 0; }
@@ -348,7 +348,7 @@ export default {
         },
         {
           id: 'double', name: 'Double trait', idea: 'Le total est pris entre deux traits venus des deux côtés : la somme est fermée, comme dans un livre de comptes.',
-          html: `<dl class="f"><div><dt>Poireaux</dt><dd>2,10 €</dd></div><div><dt>Gruyère</dt><dd>3,40 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
+          html: `<dl class="f"><div><dt>Cahiers</dt><dd>2,10 €</dd></div><div><dt>Feutres</dt><dd>3,40 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
           css: `
 .f { width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
 .f div { display: grid; grid-template-columns: 1fr 84px; padding: 7px 0; }
@@ -361,7 +361,7 @@ export default {
         },
         {
           id: 'colonne', name: 'Un trait debout', idea: 'Un seul trait, vertical, entre les noms et les prix : la colonne des prix se lit d’une traite jusqu’au total.',
-          html: `<dl class="f"><div><dt>Poireaux</dt><dd>2,10 €</dd></div><div><dt>Gruyère</dt><dd>3,40 €</dd></div><div class="p"><dt>Sel, déjà là</dt><dd>0 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
+          html: `<dl class="f"><div><dt>Cahiers</dt><dd>2,10 €</dd></div><div><dt>Feutres</dt><dd>3,40 €</dd></div><div class="p"><dt>Colle, en stock</dt><dd>0 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
           css: `
 .f { position: relative; width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
 .f::before { content: ""; position: absolute; left: 58%; top: 0; bottom: 0; width: 2.5px; background: var(--ink); transform-origin: 50% 0; animation: pousse 620ms cubic-bezier(.5, 0, .1, 1) both; }
@@ -375,7 +375,7 @@ export default {
         },
         {
           id: 'mesure', name: 'Trait qui mesure', idea: 'La longueur du trait dit la part de chaque article dans le total.',
-          html: `<dl class="f"><div style="--v:38%"><dt>Poireaux</dt><dd>2,10 €</dd></div><div style="--v:62%"><dt>Gruyère</dt><dd>3,40 €</dd></div><div style="--v:0%"><dt>Sel, déjà là</dt><dd>0 €</dd></div><div class="t" style="--v:100%"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
+          html: `<dl class="f"><div style="--v:38%"><dt>Cahiers</dt><dd>2,10 €</dd></div><div style="--v:62%"><dt>Feutres</dt><dd>3,40 €</dd></div><div style="--v:0%"><dt>Colle, en stock</dt><dd>0 €</dd></div><div class="t" style="--v:100%"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
           css: `
 .f { width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
 .f div { position: relative; display: flex; justify-content: space-between; padding: 8px 0 11px; border-bottom: 1px solid var(--line); }
@@ -387,7 +387,7 @@ export default {
         },
         {
           id: 'ecarts', name: 'Sans trait', idea: 'Aucun filet : les lignes s’écartent en blocs et le total est le seul plein. Très calme.',
-          html: `<dl class="f"><div><dt>Poireaux</dt><dd>2,10 €</dd></div><div><dt>Gruyère</dt><dd>3,40 €</dd></div><div class="p"><dt>Sel, déjà là</dt><dd>0 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
+          html: `<dl class="f"><div><dt>Cahiers</dt><dd>2,10 €</dd></div><div><dt>Feutres</dt><dd>3,40 €</dd></div><div class="p"><dt>Colle, en stock</dt><dd>0 €</dd></div><div class="t"><dt>Total</dt><dd>5,50 €</dd></div></dl>`,
           css: `
 .f { display: grid; gap: 5px; width: 100%; margin: 0; font-variant-numeric: tabular-nums; animation: ecarte 420ms var(--ease) both; }
 .f div { display: flex; justify-content: space-between; padding: 9px 12px; background: var(--sunken); }
@@ -489,7 +489,7 @@ export default {
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Un coup de marqueur sur le premier mot, un halo autour du second.',
-          html: `<p class="h">Le <mark>basilic</mark> est à finir avant <b>vendredi</b> : pense aux pâtes.</p>`,
+          html: `<p class="h">Le <mark>devis</mark> est à signer avant <b>vendredi</b> : joins le plan.</p>`,
           css: `
 .h { margin: 0; font-size: 18px; line-height: 1.7; }
 .h mark { padding: 0 3px; color: inherit; background: linear-gradient(${m('warn', 34)}, ${m('warn', 34)}) no-repeat 0 60% / 100% 70%; animation: trace 280ms 200ms var(--ease) both; }
@@ -499,7 +499,7 @@ export default {
         },
         {
           id: 'vague', name: 'Vague', idea: 'Un trait s’ouvre sous le mot, puis se met à onduler : visible sans toucher à la lecture.',
-          html: `<p class="h">Le <mark>basilic<svg viewBox="0 0 96 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 4q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg></mark> est à finir avant <mark>vendredi<svg viewBox="0 0 96 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 4q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg></mark> : pense aux pâtes.</p>`,
+          html: `<p class="h">Le <mark>devis<svg viewBox="0 0 96 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 4q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg></mark> est à signer avant <mark>vendredi<svg viewBox="0 0 96 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 4q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg></mark> : joins le plan.</p>`,
           css: `
 .h { margin: 0; font-size: 18px; line-height: 1.8; }
 .h mark { position: relative; display: inline-block; background: none; color: inherit; font-weight: 600; }
@@ -509,8 +509,8 @@ export default {
 @keyframes ondule { 0% { transform: scale(0, 0); } 22% { transform: scale(1, 0); } 40% { transform: scaleY(1.7); } 60% { transform: scaleY(-1.2); } 80% { transform: scaleY(1.25); } 100% { transform: none; } }${calme('.h')}`,
         },
         {
-          id: 'entoure', name: 'Entouré', idea: 'Le mot est entouré au stylo, comme sur une liste collée au frigo.',
-          html: `<p class="h">Le <mark>basilic<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M62 4C30-1 3 8 3 21s26 17 50 16 45-8 44-19S70 2 38 5"/></svg></mark> est à finir avant vendredi : pense aux pâtes.</p>`,
+          id: 'entoure', name: 'Entouré', idea: 'Le mot est entouré au stylo, comme sur un mot épinglé au tableau.',
+          html: `<p class="h">Le <mark>devis<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M62 4C30-1 3 8 3 21s26 17 50 16 45-8 44-19S70 2 38 5"/></svg></mark> est à signer avant vendredi : joins le plan.</p>`,
           css: `
 .h { margin: 0; font-size: 18px; line-height: 1.9; }
 .h mark { position: relative; display: inline-block; margin: 0 6px; background: none; color: inherit; font-weight: 600; }
@@ -520,7 +520,7 @@ export default {
         },
         {
           id: 'crochets', name: 'Crochets', idea: 'Deux crochets se referment sur le mot : précis, sans couleur de fond.',
-          html: `<p class="h">Le basilic est à finir avant <mark>vendredi</mark> : pense aux pâtes.</p>`,
+          html: `<p class="h">Le devis est à signer avant <mark>vendredi</mark> : joins le plan.</p>`,
           css: `
 .h { margin: 0; font-size: 18px; line-height: 1.8; }
 .h mark { position: relative; display: inline-block; padding: 0 9px; background: none; color: inherit; font-weight: 700; line-height: 1.4; }
@@ -531,7 +531,7 @@ export default {
         },
         {
           id: 'recule', name: 'Le reste recule', idea: 'Rien n’est ajouté au mot : c’est la phrase autour qui s’éteint.',
-          html: `<p class="h">Le <mark>basilic</mark> est à finir avant <mark>vendredi</mark> : pense aux pâtes.</p>`,
+          html: `<p class="h">Le <mark>devis</mark> est à signer avant <mark>vendredi</mark> : joins le plan.</p>`,
           css: `
 .h { margin: 0; font-size: 21px; line-height: 1.5; font-weight: 600; letter-spacing: -.01em; color: var(--muted); animation: recule 800ms 350ms ease-in-out both; }
 .h mark { background: none; color: var(--ink); font-weight: 750; }
@@ -539,7 +539,7 @@ export default {
         },
         {
           id: 'renverse', name: 'Renversé', idea: 'Le mot passe en négatif, d’un volet qui monte : c’est la marque la plus forte.',
-          html: `<p class="h">Le <mark data-t="basilic">basilic</mark> est à finir avant <mark data-t="vendredi">vendredi</mark> : pense aux pâtes.</p>`,
+          html: `<p class="h">Le <mark data-t="devis">devis</mark> est à signer avant <mark data-t="vendredi">vendredi</mark> : joins le plan.</p>`,
           css: `
 .h { margin: 0; font-size: 18px; line-height: 1.8; }
 .h mark { position: relative; display: inline-block; padding: 0 7px; background: none; color: inherit; line-height: 1.45; }
@@ -549,7 +549,7 @@ export default {
         },
         {
           id: 'marge', name: 'Note en marge', idea: 'Une accolade et une note à côté : la phrase dit quoi, la marge dit pourquoi.',
-          html: `<div class="h"><p>Le basilic est à finir avant vendredi.</p><svg viewBox="0 0 14 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 2q6 0 6 8v12q0 8 5 8-5 0-5 8v12q0 8-6 8"/></svg><small>noté lundi, 2 bottes</small></div>`,
+          html: `<div class="h"><p>Le devis est à signer avant vendredi.</p><svg viewBox="0 0 14 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 2q6 0 6 8v12q0 8 5 8-5 0-5 8v12q0 8-6 8"/></svg><small>noté lundi, 2 copies</small></div>`,
           css: `
 .h { display: grid; grid-template-columns: 1fr 14px 78px; gap: 10px; align-items: center; width: 100%; }
 .h p { margin: 0; font-size: 18px; line-height: 1.5; }
@@ -561,7 +561,7 @@ export default {
         },
         {
           id: 'explique', name: 'Mot qui explique', idea: 'On touche le mot et la réponse s’ouvre juste dessous, sans fenêtre ni changement de page.',
-          html: `<div class="h"><p>Le <button aria-expanded="false">basilic</button> est à finir avant vendredi.</p><div class="q"><p>Deux bottes, dans le bac du bas. Encore bon trois jours.</p></div></div>`,
+          html: `<div class="h"><p>Le <button aria-expanded="false">devis</button> est à signer avant vendredi.</p><div class="q"><p>Deux copies, dans le dossier partagé. Encore valable trois jours.</p></div></div>`,
           css: `
 .h { width: 100%; font-size: 18px; line-height: 1.7; }
 .h p { margin: 0; }
@@ -607,7 +607,7 @@ export default {
 @keyframes tourne { from { transform: rotate(-180deg) scale(0); } }${calme('.e')}`,
         },
         {
-          id: 'bocal', name: 'Étiquettes de bocal', idea: 'Découpées et percées comme au marché ; elles se balancent sur leur œillet quand on passe.',
+          id: 'bagage', name: 'Étiquettes de bagage', idea: 'Découpées et percées comme à la gare ; elles se balancent sur leur œillet quand on passe.',
           html: six(),
           css: `${E}
 .e { gap: 14px 12px; }
@@ -623,7 +623,7 @@ export default {
         },
         {
           id: 'casier', name: 'Deux cases', idea: 'L’étiquette dit d’abord ce qu’elle est, puis sa valeur : plus besoin d’apprendre un code couleur.',
-          html: `<dl class="e">${[['Type', 'plat'], ['Pour', '4 personnes'], ['Attention', 'noix', 'av'], ['À vérifier', 'lait ?', 'inc'], ['État', 'brouillon'], ['Source', 'carnet de Mamie']].map(([k, v, c = 'n'], i) => `<div class="${c}" style="--i:${i}"><dt>${k}</dt><dd><span>${v}</span></dd></div>`).join('')}</dl>`,
+          html: `<dl class="e">${[['Type', 'guide'], ['Pour', '4 personnes'], ['Attention', 'privé', 'av'], ['À vérifier', 'date ?', 'inc'], ['État', 'brouillon'], ['Source', 'carnet d’Alex']].map(([k, v, c = 'n'], i) => `<div class="${c}" style="--i:${i}"><dt>${k}</dt><dd><span>${v}</span></dd></div>`).join('')}</dl>`,
           css: `
 .e { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; font-size: 14px; }
 .e div { display: flex; border: 1.5px solid var(--ink); border-radius: var(--r); overflow: hidden; }
@@ -676,8 +676,8 @@ export default {
 @keyframes frappe { from { transform: scale(1.8); opacity: 0; } }${calme('.e')}`,
         },
         {
-          id: 'phrase', name: 'En toutes lettres', idea: 'Une phrase remplace six étiquettes ; seul ce qui compte pour ta santé est marqué.',
-          html: `<p class="e"><span>Un plat pour quatre,</span> <span>du carnet de Mamie,</span> <span>encore en brouillon.</span> <span class="av">Contient des noix,</span> <span class="inc">peut-être du lait.</span></p>`,
+          id: 'phrase', name: 'En toutes lettres', idea: 'Une phrase remplace six étiquettes ; seul ce qui compte pour ta sécurité est marqué.',
+          html: `<p class="e"><span>Un guide pour quatre,</span> <span>du carnet d’Alex,</span> <span>encore en brouillon.</span> <span class="av">Contient des données privées,</span> <span class="inc">peut-être périmé.</span></p>`,
           css: `
 .e { max-width: 340px; margin: 0; font-size: 19px; line-height: 1.5; }
 .e span { animation: dit 500ms both; }
@@ -737,7 +737,7 @@ export default {
         },
         {
           id: 'revient', name: 'Avec retour', idea: 'Le mot retiré reste trois secondes en pointillé : on le touche encore et il revient.',
-          html: `<div class="p"><ul tabindex="-1" aria-label="Ce que j’évite">${EVITE.map((n) => `<li><button aria-label="Retirer ${n}"><span>${n}</span><i aria-hidden="true">×</i></button></li>`).join('')}</ul><p role="status"></p></div>`,
+          html: `<div class="p"><ul tabindex="-1" aria-label="Ce que je masque">${EVITE.map((n) => `<li><button aria-label="Retirer ${n}"><span>${n}</span><i aria-hidden="true">×</i></button></li>`).join('')}</ul><p role="status"></p></div>`,
           css: `${P}
 .p li button { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: var(--r); }
 .p i { font-style: normal; font-size: 19px; }
@@ -809,7 +809,7 @@ export default {
         },
         {
           id: 'point', name: 'Point qui devient croix', idea: 'Au repos, un simple point devant le mot ; il s’ouvre en croix quand on approche, et le mot éclate comme une bulle. La liste reste calme.',
-          html: `<div class="p"><ul data-liste data-d="200" tabindex="-1" aria-label="Ce que j’évite">${EVITE.map((n) => `<li data-nom="${n}"><button data-x aria-label="Retirer ${n}"><i></i>${n}</button></li>`).join('')}</ul><p role="status"></p></div>`,
+          html: `<div class="p"><ul data-liste data-d="200" tabindex="-1" aria-label="Ce que je masque">${EVITE.map((n) => `<li data-nom="${n}"><button data-x aria-label="Retirer ${n}"><i></i>${n}</button></li>`).join('')}</ul><p role="status"></p></div>`,
           css: `${P}
 .p ul { gap: 0 14px; }
 .p button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px; font-size: 18px; }
@@ -832,9 +832,9 @@ export default {
 .p .f button[data-part] { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: nowrap; color: var(--alert); text-decoration: line-through 3px var(--alert); }${calme('.p')}`,
           js(root) {
             const f = root.querySelector('.f'), s = root.querySelector('[role=status]');
-            let l = ['les noix', 'le gluten', 'la coriandre', 'le porc'];
+            let l = ['les alertes', 'les brouillons', 'les archives', 'les doublons'];
             const draw = () => {
-              f.textContent = l.length ? 'J’évite ' : 'Je mange de tout.';
+              f.textContent = l.length ? 'Je masque ' : 'J’affiche tout.';
               l.forEach((n, i) => {
                 if (i) f.append(i === l.length - 1 ? ' et ' : ', ');
                 const b = f.ownerDocument.createElement('button');
@@ -860,7 +860,7 @@ export default {
         },
         {
           id: 'modifier', name: 'Un seul crayon', idea: 'Aucune croix tant qu’on ne modifie pas, puis un trait raye le mot avant qu’il parte : pas d’erreur en faisant défiler.',
-          html: `<div class="p"><ul data-liste data-d="180" tabindex="-1" aria-label="Ce que j’évite">${EVITE.map((n) => `<li data-nom="${n}"><span>${n}</span>${croix(n)}</li>`).join('')}</ul><div><button class="m">Modifier</button></div><p role="status"></p></div>`,
+          html: `<div class="p"><ul data-liste data-d="180" tabindex="-1" aria-label="Ce que je masque">${EVITE.map((n) => `<li data-nom="${n}"><span>${n}</span>${croix(n)}</li>`).join('')}</ul><div><button class="m">Modifier</button></div><p role="status"></p></div>`,
           css: `${P}
 .p li { display: flex; align-items: center; height: 44px; border-bottom: 1.5px solid var(--line); }
 .p span { padding: 0 8px; }
@@ -896,14 +896,14 @@ export default {
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Une barre à gauche, le texte à côté.',
-          html: `<p class="a"><strong>Contient des noix.</strong> Vérifie aussi l’étiquette du pesto.</p>`,
+          html: `<p class="a"><strong>Contient des données privées.</strong> Vérifie aussi la pièce jointe.</p>`,
           css: `
 .a { width: 100%; margin: 0; padding: 8px 0 8px 16px; border-left: 4px solid var(--warn); line-height: 1.5; animation: monte 260ms var(--ease) both; }
 @keyframes monte { from { opacity: 0; transform: translateY(12px); } }${calme('.a')}`,
         },
         {
           id: 'panneau', name: 'Panneau', idea: 'Un vrai triangle de route, qui oscille une fois : compris avant d’être lu.',
-          html: `<div class="a"><svg viewBox="0 0 60 54" aria-hidden="true"><path d="M30 5L55 48H5z"/><path d="M30 19v13M30 40v1" class="s"/></svg><p><strong>Contient des noix</strong>Vérifie aussi l’étiquette du pesto.</p></div>`,
+          html: `<div class="a"><svg viewBox="0 0 60 54" aria-hidden="true"><path d="M30 5L55 48H5z"/><path d="M30 19v13M30 40v1" class="s"/></svg><p><strong>Contient des données privées</strong>Vérifie aussi la pièce jointe.</p></div>`,
           css: `
 .a { display: flex; align-items: center; gap: 18px; width: 100%; }
 .a svg { flex: none; width: 64px; overflow: visible; transform-origin: 50% 0; animation: oscille 1s 150ms ease-out both; }
@@ -915,7 +915,7 @@ export default {
         },
         {
           id: 'geant', name: 'Le mot en énorme', idea: 'Un seul mot, en très grand sur un bloc plein : compris d’un coup d’œil, même le téléphone posé loin.',
-          html: `<div class="a"><strong>Noix</strong><p>dans le pesto. Vérifie aussi son étiquette.</p></div>`,
+          html: `<div class="a"><strong>Privé</strong><p>dans la pièce jointe. Vérifie aussi ses droits.</p></div>`,
           css: `
 .a { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 14px; width: 100%; padding: 12px 16px 14px; overflow: hidden; background: var(--warn); color: var(--surface); animation: tombe 160ms steps(3, end) both; }
 .a strong { font-size: 68px; line-height: .86; font-weight: 800; letter-spacing: -.05em; animation: cran 200ms 160ms steps(4, end) both; }
@@ -924,8 +924,8 @@ export default {
 @keyframes cran { from { transform: translateX(-110%); } }${calme('.a')}`,
         },
         {
-          id: 'source', name: 'Sur l’ingrédient', idea: 'L’avertissement va se poser sur la ligne coupable : on sait quoi remplacer.',
-          html: `<ul class="a"><li>400 g de pâtes</li><li class="n"><span>4 cuillères de pesto</span><em>contient des noix</em></li><li>2 courgettes</li></ul>`,
+          id: 'source', name: 'Sur l’élément', idea: 'L’avertissement va se poser sur la ligne coupable : on sait quoi remplacer.',
+          html: `<ul class="a"><li>Compte rendu</li><li class="n"><span>Liste des salaires</span><em>données privées</em></li><li>2 schémas</li></ul>`,
           css: `
 .a { width: 100%; margin: 0; padding: 0; list-style: none; }
 .a li { padding: 11px 12px; border-bottom: 1px solid var(--line); }
@@ -937,7 +937,7 @@ export default {
         },
         {
           id: 'lu', name: 'À lire d’abord', idea: 'Il demande un « Compris », puis se range en une ligne : lu une fois, il ne gêne plus.',
-          html: `<div class="a"><div class="g"><div><p><strong>Cette recette contient des noix.</strong> Vérifie aussi l’étiquette du pesto.</p><button class="o">Compris</button></div></div><button class="r" hidden><span>Noix : lu</span><u>Relire</u></button></div>`,
+          html: `<div class="a"><div class="g"><div><p><strong>Cette fiche contient des données privées.</strong> Vérifie aussi la pièce jointe.</p><button class="o">Compris</button></div></div><button class="r" hidden><span>Privé : lu</span><u>Relire</u></button></div>`,
           css: `
 .a { width: 100%; background: ${m('warn', 15)}; }
 .g { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 320ms cubic-bezier(.7, 0, .2, 1); }
@@ -957,7 +957,7 @@ export default {
         },
         {
           id: 'ligne', name: 'Une ligne d’abord', idea: 'L’essentiel tient sur une ligne ; le détail se lit seulement si on le demande.',
-          html: `<details class="a"><summary><b>!</b><span>Contient des noix</span><u>Détails</u></summary><p>Le pesto en contient souvent, même au basilic. Regarde la liste sur le pot, ou prends des graines de tournesol.</p></details>`,
+          html: `<details class="a"><summary><b>!</b><span>Données privées</span><u>Détails</u></summary><p>La pièce jointe en contient souvent, même sans titre clair. Regarde ses colonnes, ou envoie une version anonyme.</p></details>`,
           css: `
 .a { width: 100%; border-block: 1.5px solid var(--warn); }
 .a summary { display: flex; align-items: center; gap: 12px; min-height: 48px; list-style: none; cursor: pointer; }
@@ -970,8 +970,8 @@ export default {
 @keyframes lit { from { opacity: 0; transform: translateY(-8px); } }${calme('.a')}`,
         },
         {
-          id: 'table', name: 'Tour de table', idea: 'Tout le monde est autour de la table, et l’assiette de Léa se met à part : on voit qui, avant de lire quoi.',
-          html: `<div class="a"><ul>${['Camille', 'Léa', 'Paul', 'Zoé'].map((n, i) => `<li style="--i:${i}"${i === 1 ? ' class="non"' : ''}><i aria-hidden="true">${n[0]}</i>${n}</li>`).join('')}</ul><p><strong>Pas pour Léa.</strong> Le pesto contient des noix.</p></div>`,
+          id: 'table', name: 'Tour de table', idea: 'Tout le monde est autour de la table, et la pastille de Léa se met à part : on voit qui, avant de lire quoi.',
+          html: `<div class="a"><ul>${['Camille', 'Léa', 'Paul', 'Zoé'].map((n, i) => `<li style="--i:${i}"${i === 1 ? ' class="non"' : ''}><i aria-hidden="true">${n[0]}</i>${n}</li>`).join('')}</ul><p><strong>Pas pour Léa.</strong> La pièce jointe est privée.</p></div>`,
           css: `
 .a { width: 100%; max-width: 330px; }
 .a ul { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 12px 0 0; list-style: none; border-bottom: 2.5px solid var(--ink); }
@@ -985,7 +985,7 @@ ${calme('.a')}`,
         },
         {
           id: 'pour-qui', name: 'Pour qui, et quoi faire', idea: 'Il nomme la personne concernée et propose la solution : un geste, et l’alerte est réglée.',
-          html: `<div class="a"><b aria-hidden="true">L</b><div><p role="status"><strong>Léa ne mange pas de noix.</strong> Le pesto en contient.</p><button>Mettre des graines de tournesol</button></div></div>`,
+          html: `<div class="a"><b aria-hidden="true">L</b><div><p role="status"><strong>Léa n’a pas accès.</strong> La pièce jointe est privée.</p><button>Envoyer une copie anonyme</button></div></div>`,
           css: `
 .a { --c: var(--warn); display: grid; grid-template-columns: 48px 1fr; gap: 16px; width: 100%; }
 .a b { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--c); font-size: 20px; animation: non 420ms 250ms both; transition: border-color 300ms; }
@@ -1003,8 +1003,8 @@ ${calme('.a')}`,
             const t = [p.innerHTML, b.textContent];
             b.addEventListener('click', () => {
               const ok = a.toggleAttribute('data-ok');
-              p.innerHTML = ok ? '<strong>Léa peut en manger.</strong> Le pesto est remplacé par des graines de tournesol.' : t[0];
-              b.textContent = ok ? 'Remettre le pesto' : t[1];
+              p.innerHTML = ok ? '<strong>Léa peut la lire.</strong> La pièce jointe est remplacée par une copie anonyme.' : t[0];
+              b.textContent = ok ? 'Remettre l’original' : t[1];
             });
           },
         },

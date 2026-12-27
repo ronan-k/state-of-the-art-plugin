@@ -940,7 +940,7 @@
  "vg-timer": {
   "name": "Timer",
   "d": "Minutes going by, and a bell only if you asked for one",
-  "k": "timer countdown clock alarm minutes cooking",
+  "k": "timer countdown clock alarm minutes focus",
   "values": {
    "state": [
     "idle",
@@ -1004,7 +1004,7 @@
   "name": "Check list",
   "d": "A list by sections where every tick is drawn, struck and counted",
   "flagship": true,
-  "k": "checklist todo tasks shopping list groceries tick check done strike group section collapse count progress"
+  "k": "checklist todo tasks shopping list supplies tick check done strike group section collapse count progress"
  },
  "vg-nav-list": {
   "name": "Navigation list",
@@ -1029,7 +1029,7 @@
  "vg-content-card": {
   "name": "Content card",
   "d": "A picture, a name, two facts and a heart",
-  "k": "card image photo recipe product favourite like heart hover link grid"
+  "k": "card image photo article product favourite like heart hover link grid"
  },
  "vg-cover": {
   "name": "Collection cover",
@@ -1040,7 +1040,7 @@
   "name": "Week",
   "d": "Seven days as dots that fill, or day by day with what is planned",
   "flagship": true,
-  "k": "week calendar planner schedule days meals plan strip dots agenda today"
+  "k": "week calendar planner schedule days events plan strip dots agenda today"
  },
  "vg-chevron-steps": {
   "name": "Chevron steps",

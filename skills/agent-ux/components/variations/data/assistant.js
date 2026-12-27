@@ -8,11 +8,11 @@ const BT = `.bt { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--m
 .bt:active { transform: scale(.97); }
 .bt:disabled { opacity: .55; cursor: not-allowed; }`;
 
-const PHRASE = `<p class="p"><span class="sr">Tu as dit : </span>Mets la <em class="m1">soupe</em> <em class="m2">jeudi</em>, pour <em class="m3">quatre</em></p>`;
+const PHRASE = `<p class="p"><span class="sr">Tu as dit : </span>Mets la <em class="m1">revue</em> <em class="m2">jeudi</em>, pour <em class="m3">quatre</em></p>`;
 const PHRASE_CSS = `.z { container-type: inline-size; position: relative; width: 100%; max-width: 480px; }
 .p { margin: 0 0 18px; font-size: clamp(17px, 5.2cqi, 24px); font-weight: 600; line-height: 1.3; }
 .p em { font-style: normal; border-radius: 3px; }`;
-const JOURS = [['Lundi', 'Pâtes au pesto', '2 pers.'], ['Mardi', 'Omelette', '2 pers.'], ['Mercredi', 'Riz sauté', '2 pers.'], null, ['Vendredi', 'Tarte aux poireaux', '2 pers.'], ['Samedi', 'Crêpes', '5 pers.'], ['Dimanche', 'Poulet rôti', '5 pers.']];
+const JOURS = [['Lundi', 'Point client', '2 pers.'], ['Mardi', 'Démo', '2 pers.'], ['Mercredi', 'Tri des idées', '2 pers.'], null, ['Vendredi', 'Bilan du sprint', '2 pers.'], ['Samedi', 'Formation', '5 pers.'], ['Dimanche', 'Astreinte', '5 pers.']];
 const semaine = (jeudi) => `<ol class="s">
 ${JOURS.map((j) => (j ? `  <li><b>${j[0]}</b><span>${j[1]}</span><i>${j[2]}</i></li>` : `  ${jeudi}`)).join('\n')}
 </ol>`;
@@ -34,12 +34,12 @@ function depuisLeMot(root) {
   z.classList.add('go');
 }
 
-// A short shopping list; the assistant points at a line (montre), and a tap points at another one.
+// A short supplies list; the assistant points at a line (montre), and a tap points at another one.
 const LISTE = `<div class="z">
-<button class="o"><span>Carottes</span><i>1 kg</i></button>
-<button class="o"><span>Pain</span><i>1</i></button>
-<button class="o"><span>Crème</span><i>20 cl</i></button>
-<button class="o"><span>Citrons</span><i>3</i></button>
+<button class="o"><span>Badges</span><i>40</i></button>
+<button class="o"><span>Toner</span><i>1</i></button>
+<button class="o"><span>Cahiers</span><i>5</i></button>
+<button class="o"><span>Marqueurs</span><i>4</i></button>
 </div>`;
 const LISTE_CSS = `.z { position: relative; width: 100%; max-width: 320px; }
 .o { position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%; height: 48px; padding: 0 10px; border: 0; border-bottom: 1px solid var(--line); background: none; font-size: 16px; text-align: left; cursor: pointer; }
@@ -70,9 +70,9 @@ function prend(root) {
 }
 
 const TROIS = `<div class="z">
-<button class="o"><strong>Soupe de courge</strong> <span>35 min, tout est chez toi</span></button>
-<button class="o"><strong>Omelette aux herbes</strong> <span>15 min, ciboulette à acheter</span></button>
-<button class="o"><strong>Riz sauté</strong> <span>20 min, avec les restes</span></button>
+<button class="o"><strong>Revue de projet</strong> <span>35 min, tout le monde est libre</span></button>
+<button class="o"><strong>Démo du produit</strong> <span>15 min, salle à réserver</span></button>
+<button class="o"><strong>Tri des idées</strong> <span>20 min, avec les points restants</span></button>
 </div>`;
 // Reads the three proposals one after the other; a tap reads that one and stops the round.
 function lit(root) {
@@ -94,9 +94,9 @@ function lit(root) {
 }
 
 const CHOIX = `<div class="z">
-<button class="o" data-n="Soupe de courge"><strong>Soupe de courge</strong><span>35 min</span></button>
-<button class="o" data-n="Omelette aux herbes"><strong>Omelette aux herbes</strong><span>15 min</span></button>
-<button class="o" data-n="Riz sauté"><strong>Riz sauté</strong><span>20 min</span></button>
+<button class="o" data-n="Revue de projet"><strong>Revue de projet</strong><span>35 min</span></button>
+<button class="o" data-n="Démo du produit"><strong>Démo du produit</strong><span>15 min</span></button>
+<button class="o" data-n="Tri des idées"><strong>Tri des idées</strong><span>20 min</span></button>
 <p class="n"><span role="status"></span><button class="bt" hidden>Changer</button></p>
 </div>`;
 const CHOIX_CSS = `.z { position: relative; width: 100%; max-width: 330px; }
@@ -133,10 +133,10 @@ function choisit(root) {
 
 // The assistant panel over a small page. The markup is the same for every card; place and motion change.
 const panneauHtml = (haut = '') => `<div class="z">
-<div class="g"><h4>Ta semaine</h4><p>Mercredi <b>Riz sauté</b></p><p>Jeudi <b>Rien</b></p><p>Vendredi <b>Tarte</b></p><p>Samedi <b>Crêpes</b></p></div>
+<div class="g"><h4>Ta semaine</h4><p>Mercredi <b>Tri des idées</b></p><p>Jeudi <b>Rien</b></p><p>Vendredi <b>Bilan</b></p><p>Samedi <b>Formation</b></p></div>
 <button class="ouvre" aria-label="Ouvrir l’assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg></button>
 <section class="p" aria-label="Assistant">${haut}<header><b>Assistant</b><button class="fermer" aria-label="Fermer l’assistant">×</button></header>
-<div class="h" aria-live="polite"><p class="moi">Une idée pour jeudi ?</p><p>Une soupe de courge ? Tout est chez toi.</p></div>
+<div class="h" aria-live="polite"><p class="moi">Une idée pour jeudi ?</p><p>Une revue de projet ? Tout le monde est libre.</p></div>
 <form class="i"><input aria-label="Ta demande" placeholder="Dis ou écris…"></form></section>
 </div>`;
 const PANNEAU_CSS = `.z { position: relative; width: 100%; max-width: 380px; height: 300px; border: 1.5px solid var(--line); border-radius: var(--r); overflow: hidden; }
@@ -240,7 +240,7 @@ export default {
           id: 'actuel', name: 'Comme décrit', idea: 'Un point vole en arc du mot jusqu’au jour, puis un cadre s’efface.',
           html: `<div class="z">
 ${PHRASE}
-${semaine(`<li class="c"><b>Jeudi</b><span class="q"><span class="av" aria-hidden="true">Rien de prévu</span><span class="ap">Soupe de courge</span><u data-de=".m1"></u></span><i><span class="ap">4 pers.</span><u data-de=".m3"></u></i></li>`)}
+${semaine(`<li class="c"><b>Jeudi</b><span class="q"><span class="av" aria-hidden="true">Rien de prévu</span><span class="ap">Revue de projet</span><u data-de=".m1"></u></span><i><span class="ap">4 pers.</span><u data-de=".m3"></u></i></li>`)}
 </div>`,
           css: `
 ${PHRASE_CSS}
@@ -272,7 +272,7 @@ ${CALME}
           id: 'voyage', name: 'Le mot voyage', idea: 'Le mot lui-même quitte la phrase et devient le contenu du jour : rien à deviner.',
           html: `<div class="z">
 ${PHRASE}
-${semaine(`<li class="c"><b><span data-de=".m2">Jeudi</span></b><span><span class="mot" data-de=".m1">Soupe</span> <span class="suite">de courge</span></span><i><span data-de=".m3">4</span> <span class="suite">pers.</span></i></li>`)}
+${semaine(`<li class="c"><b><span data-de=".m2">Jeudi</span></b><span><span class="mot" data-de=".m1">Revue</span> <span class="suite">de projet</span></span><i><span data-de=".m3">4</span> <span class="suite">pers.</span></i></li>`)}
 </div>`,
           css: `
 ${PHRASE_CSS}
@@ -301,11 +301,11 @@ ${CALME}`,
         {
           id: 'fil', name: 'Fil tiré', idea: 'Un trait relie chaque mot à ce qu’il a changé, et il reste : on peut vérifier après coup.',
           html: `<div class="z">
-<p class="p"><span class="sr">Tu as dit : </span><span>Mets la <em>soupe</em></span> <span><em>jeudi</em>,</span> <span>pour <em>quatre</em></span></p>
+<p class="p"><span class="sr">Tu as dit : </span><span>Mets la <em>revue</em></span> <span><em>jeudi</em>,</span> <span>pour <em>quatre</em></span></p>
 <ol class="s">
-  <li><b>Lun</b><span>Pâtes</span></li><li><b>Mar</b><span>Omelette</span></li><li><b>Mer</b><span>Riz sauté</span></li>
-  <li class="c"><b>Jeu</b><span>Soupe de courge<small>pour 4</small></span></li>
-  <li><b>Ven</b><span>Tarte</span></li><li><b>Sam</b><span>Crêpes</span></li><li><b>Dim</b><span>Poulet rôti</span></li>
+  <li><b>Lun</b><span>Client</span></li><li><b>Mar</b><span>Démo</span></li><li><b>Mer</b><span>Tri des idées</span></li>
+  <li class="c"><b>Jeu</b><span>Revue de projet<small>pour 4</small></span></li>
+  <li><b>Ven</b><span>Bilan</span></li><li><b>Sam</b><span>Formation</span></li><li><b>Dim</b><span>Astreinte</span></li>
 </ol>
 <svg aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1"/></svg>
 </div>`,
@@ -348,8 +348,8 @@ ${CALME}`,
         {
           id: 'cran', name: 'Cran par cran', idea: 'Le cadre de la phrase descend jour après jour et s’arrête net : on le suit sans effort.',
           html: `<div class="z">
-<p class="p"><span class="sr">Tu as dit : </span>Mets la soupe <em>jeudi</em>, pour quatre</p>
-${semaine(`<li class="c"><b>Jeudi</b><span>Soupe de courge</span><i>4 pers.</i></li>`)}
+<p class="p"><span class="sr">Tu as dit : </span>Mets la revue <em>jeudi</em>, pour quatre</p>
+${semaine(`<li class="c"><b>Jeudi</b><span>Revue de projet</span><i>4 pers.</i></li>`)}
 <div class="f" aria-hidden="true"></div>
 </div>`,
           css: `
@@ -378,9 +378,9 @@ ${CALME}`,
           html: `<div class="z">
 ${PHRASE}
 <ol class="t">
-  <li><b>Lun</b>Pâtes au pesto</li><li><b>Mar</b>Omelette</li><li><b>Mer</b>Riz sauté</li>
-  <li class="trou"><div class="c" data-de=".p"><b>Jeu</b><span>Soupe de courge</span> <span>pour 4</span></div></li>
-  <li><b>Ven</b>Tarte aux poireaux</li><li><b>Sam</b>Crêpes</li><li><b>Dim</b>Poulet rôti</li>
+  <li><b>Lun</b>Point client</li><li><b>Mar</b>Démo</li><li><b>Mer</b>Tri des idées</li>
+  <li class="trou"><div class="c" data-de=".p"><b>Jeu</b><span>Revue de projet</span> <span>pour 4</span></div></li>
+  <li><b>Ven</b>Bilan du sprint</li><li><b>Sam</b>Formation</li><li><b>Dim</b>Astreinte</li>
 </ol>
 </div>`,
           css: `
@@ -411,7 +411,7 @@ ${CALME}`,
 ${PHRASE}
 <ol class="k">
   <li><b>L</b><i></i></li><li><b>M</b><i></i></li><li><b>M</b><i></i></li>
-  <li class="c"><b>Jeudi</b><div class="e">Soupe<small>pour 4</small></div><div class="o" data-de=".m1" aria-hidden="true"></div></li>
+  <li class="c"><b>Jeudi</b><div class="e">Revue<small>pour 4</small></div><div class="o" data-de=".m1" aria-hidden="true"></div></li>
   <li><b>V</b><i></i></li><li><b>S</b><i></i></li><li><b>D</b><i></i></li>
 </ol>
 </div>`,
@@ -444,15 +444,15 @@ ${CALME}`,
         {
           id: 'ouvre', name: 'Le jour s’ouvre', idea: 'Le trait sous « jeudi » tombe dans la semaine et ouvre la journée en grand. Les autres jours s’ouvrent aussi.',
           html: `<div class="z">
-<p class="p"><span class="sr">Tu as dit : </span>Mets la soupe <em>jeudi</em>, pour quatre</p>
+<p class="p"><span class="sr">Tu as dit : </span>Mets la revue <em>jeudi</em>, pour quatre</p>
 <div class="a">
-  <button aria-label="Lundi" data-t="Pâtes au pesto" data-n="2 personnes"><b>L</b></button>
-  <button aria-label="Mardi" data-t="Omelette" data-n="2 personnes"><b>M</b></button>
-  <button aria-label="Mercredi" data-t="Riz sauté" data-n="2 personnes"><b>M</b></button>
-  <button aria-label="Jeudi" data-t="Soupe de courge" data-n="4 personnes" data-dit="« soupe jeudi »"><b>J</b></button>
-  <button aria-label="Vendredi" data-t="Tarte aux poireaux" data-n="2 personnes"><b>V</b></button>
-  <button aria-label="Samedi" data-t="Crêpes" data-n="5 personnes"><b>S</b></button>
-  <button aria-label="Dimanche" data-t="Poulet rôti" data-n="5 personnes"><b>D</b></button>
+  <button aria-label="Lundi" data-t="Point client" data-n="2 personnes"><b>L</b></button>
+  <button aria-label="Mardi" data-t="Démo" data-n="2 personnes"><b>M</b></button>
+  <button aria-label="Mercredi" data-t="Tri des idées" data-n="2 personnes"><b>M</b></button>
+  <button aria-label="Jeudi" data-t="Revue de projet" data-n="4 personnes" data-dit="« revue jeudi »"><b>J</b></button>
+  <button aria-label="Vendredi" data-t="Bilan du sprint" data-n="2 personnes"><b>V</b></button>
+  <button aria-label="Samedi" data-t="Formation" data-n="5 personnes"><b>S</b></button>
+  <button aria-label="Dimanche" data-t="Astreinte" data-n="5 personnes"><b>D</b></button>
 </div>
 <p class="sr" role="status"></p>
 </div>`,
@@ -513,15 +513,15 @@ ${CALME}`,
         {
           id: 'direct', name: 'En direct', idea: 'L’écran réagit pendant que tu parles : plusieurs jours possibles, puis un seul.',
           html: `<div class="z">
-<p class="p"><span class="sr">Tu as dit : </span><span>Mets la</span> <span>soupe</span> <span>jeudi,</span> <span>pour quatre</span></p>
+<p class="p"><span class="sr">Tu as dit : </span><span>Mets la</span> <span>revue</span> <span>jeudi,</span> <span>pour quatre</span></p>
 <ol class="s">
-  <li><b>Lun</b><span class="h" aria-hidden="true">soupe ?</span></li>
-  <li><b>Mar</b><span>Omelette</span></li>
-  <li><b>Mer</b><span>Riz sauté</span></li>
-  <li class="c"><b>Jeu</b><span class="h" aria-hidden="true">soupe ?</span><strong>Soupe de courge <span class="n"><i></i><i></i><i></i><i></i> <span>4</span></span></strong></li>
-  <li><b>Ven</b><span>Tarte</span></li>
-  <li><b>Sam</b><span class="h" aria-hidden="true">soupe ?</span></li>
-  <li><b>Dim</b><span class="h" aria-hidden="true">soupe ?</span></li>
+  <li><b>Lun</b><span class="h" aria-hidden="true">revue ?</span></li>
+  <li><b>Mar</b><span>Démo</span></li>
+  <li><b>Mer</b><span>Tri des idées</span></li>
+  <li class="c"><b>Jeu</b><span class="h" aria-hidden="true">revue ?</span><strong>Revue de projet <span class="n"><i></i><i></i><i></i><i></i> <span>4</span></span></strong></li>
+  <li><b>Ven</b><span>Bilan</span></li>
+  <li><b>Sam</b><span class="h" aria-hidden="true">revue ?</span></li>
+  <li><b>Dim</b><span class="h" aria-hidden="true">revue ?</span></li>
 </ol>
 </div>`,
           css: `
@@ -553,9 +553,9 @@ ${CALME}`,
           html: `<div class="z">
 ${PHRASE}
 <ol class="g">
-  <li data-t="Lun Pâtes     2"></li><li data-t="Mar Omelette  2"></li><li data-t="Mer Riz       2"></li>
-  <li class="c" data-t="Jeu Soupe     4"></li>
-  <li data-t="Ven Tarte     2"></li><li data-t="Sam Crêpes    5"></li><li data-t="Dim Poulet    5"></li>
+  <li data-t="Lun Client    2"></li><li data-t="Mar Démo      2"></li><li data-t="Mer Tri       2"></li>
+  <li class="c" data-t="Jeu Revue     4"></li>
+  <li data-t="Ven Bilan     2"></li><li data-t="Sam Formation 5"></li><li data-t="Dim Astreinte 5"></li>
 </ol>
 </div>`,
           css: `
@@ -575,8 +575,8 @@ ${CALME}`,
           js(root) {
             const lettre = (t) => Object.assign(document.createElement('span'), { textContent: t, ariaHidden: 'true' });
             for (const li of root.querySelectorAll('.g li')) li.append(Object.assign(document.createElement('div'), { className: 'sr', textContent: li.dataset.t.replace(/ +/g, ' ') }), ...li.dataset.t.split('').map(lettre));
-            const but = 'Jeu Soupe     4', cases = [...root.querySelectorAll('.c span')], mots = root.querySelectorAll('em');
-            // Ce que chaque groupe de cases doit à la phrase : le jour, le plat, le nombre.
+            const but = 'Jeu Revue     4', cases = [...root.querySelectorAll('.c span')], mots = root.querySelectorAll('em');
+            // Ce que chaque groupe de cases doit à la phrase : le jour, le titre, le nombre.
             const mot = (i) => (i < 3 ? 1 : i < 13 ? 0 : 2);
             const pose = (i) => { cases[i].textContent = but[i]; cases[i].className = 'ok'; mots[mot(i)].classList.add('vu'); };
             if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cases.forEach((_, i) => pose(i)); return () => {}; }
@@ -607,11 +607,11 @@ ${CALME}`,
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Les puces partent des mots et se rangent dessous.',
           html: `<div class="z">
-<p class="p">J’ai six <em class="m1">œufs</em>, du <em class="m2">riz</em> et trois <em class="m3">courgettes</em></p>
+<p class="p">J’ai six <em class="m1">cahiers</em>, du <em class="m2">toner</em> et trois <em class="m3">marqueurs</em></p>
 <ul class="l" aria-label="Ce que tu as">
-  <li data-de=".m1">6 œufs<button aria-label="Retirer œufs">×</button></li>
-  <li data-de=".m2">riz<button aria-label="Retirer riz">×</button></li>
-  <li data-de=".m3">3 courgettes<button aria-label="Retirer courgettes">×</button></li>
+  <li data-de=".m1">6 cahiers<button aria-label="Retirer cahiers">×</button></li>
+  <li data-de=".m2">toner<button aria-label="Retirer toner">×</button></li>
+  <li data-de=".m3">3 marqueurs<button aria-label="Retirer marqueurs">×</button></li>
 </ul>
 </div>`,
           css: `
@@ -647,8 +647,8 @@ ${CALME}`,
         {
           id: 'surplace', name: 'Dans la phrase', idea: 'Aucune liste : les mots compris s’allument là où tu les as dits. Touche pour en refuser un.',
           html: `<div class="z">
-<p class="p">J’ai <button aria-pressed="true">six œufs</button>, du <button aria-pressed="true">riz</button> et <button aria-pressed="true">trois courgettes</button></p>
-<p class="n" role="status">3 ingrédients compris</p>
+<p class="p">J’ai <button aria-pressed="true">six cahiers</button>, du <button aria-pressed="true">toner</button> et <button aria-pressed="true">trois marqueurs</button></p>
+<p class="n" role="status">3 articles compris</p>
 </div>`,
           css: `
 .z { width: 100%; max-width: 380px; }
@@ -664,19 +664,19 @@ ${CALME}`,
             mots.forEach((b) => b.addEventListener('click', () => {
               b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
               const k = mots.filter((x) => x.getAttribute('aria-pressed') === 'true').length;
-              n.textContent = k === 0 ? 'Aucun ingrédient gardé' : `${k} ingrédient${k > 1 ? 's' : ''} compris`;
+              n.textContent = k === 0 ? 'Aucun article gardé' : `${k} article${k > 1 ? 's' : ''} compris`;
             }));
           },
         },
         {
           id: 'ticket', name: 'Ticket', idea: 'La machine avale ta phrase et la ressort en liste, ligne par ligne, quantités à droite.',
           html: `<div class="z">
-<div class="q"><p class="p">« J’ai six œufs, du riz et trois courgettes »</p><p class="p x" aria-hidden="true">« J’ai six œufs, du riz et trois courgettes »</p></div>
+<div class="q"><p class="p">« J’ai six cahiers, du toner et trois marqueurs »</p><p class="p x" aria-hidden="true">« J’ai six cahiers, du toner et trois marqueurs »</p></div>
 <div class="f"></div>
 <div class="v"><ul class="l">
-  <li><button aria-pressed="false"><span>Œufs</span><b>6</b></button></li>
-  <li><button aria-pressed="false"><span>Riz</span><b>à préciser</b></button></li>
-  <li><button aria-pressed="false"><span>Courgettes</span><b>3</b></button></li>
+  <li><button aria-pressed="false"><span>Cahiers</span><b>6</b></button></li>
+  <li><button aria-pressed="false"><span>Toner</span><b>à préciser</b></button></li>
+  <li><button aria-pressed="false"><span>Marqueurs</span><b>3</b></button></li>
   <li class="t"><span>Touche une ligne pour la barrer</span></li>
 </ul></div>
 </div>`,
@@ -700,13 +700,13 @@ ${CALME}`,
           js(root) { root.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'))); },
         },
         {
-          id: 'rayons', name: 'Par rayon', idea: 'Chaque mot se décroche de la phrase et tombe dans son rayon. Mal rangé ? Touche-le, il saute dans le suivant.',
+          id: 'categories', name: 'Par catégorie', idea: 'Chaque mot se décroche de la phrase et tombe dans sa catégorie. Mal rangé ? Touche-le, il saute dans le suivant.',
           html: `<div class="z">
-<p class="p">J’ai six <em>œufs</em>, du <em>riz</em> et trois <em>courgettes</em></p>
+<p class="p">J’ai six <em>cahiers</em>, du <em>toner</em> et trois <em>marqueurs</em></p>
 <div class="r">
-  <section><div class="b"><button>œufs</button></div><h4>Frais</h4></section>
-  <section><div class="b"><button>riz</button></div><h4>Placard</h4></section>
-  <section><div class="b"><button>courgettes</button></div><h4>Légumes</h4></section>
+  <section><div class="b"><button>cahiers</button></div><h4>Papeterie</h4></section>
+  <section><div class="b"><button>toner</button></div><h4>Impression</h4></section>
+  <section><div class="b"><button>marqueurs</button></div><h4>Tableau</h4></section>
 </div>
 <p class="sr" role="status"></p>
 </div>`,
@@ -727,7 +727,7 @@ ${CALME}`,
           js(root) {
             const bacs = [...root.querySelectorAll('.b')], dit = root.querySelector('[role=status]');
             const mots = root.querySelectorAll('em');
-            // Un bloc part toujours d’où il était : du mot dit la première fois, de son rayon ensuite.
+            // Un bloc part toujours d’où il était : du mot dit la première fois, de sa catégorie ensuite.
             const part = (b, a) => {
               const c = b.getBoundingClientRect();
               b.style.setProperty('--dx', `${a.left + a.width / 2 - c.left - c.width / 2}px`);
@@ -750,7 +750,7 @@ ${CALME}`,
         {
           id: 'une', name: 'Une à la fois', idea: 'Le mot sort de la phrase et devient une grande carte, tu gardes ou tu jettes : fait pour vérifier d’un pouce.',
           html: `<div class="z">
-<p class="p">« J’ai six <em>œufs</em>, du <em>riz</em> et trois <em>courgettes</em> »</p>
+<p class="p">« J’ai six <em>cahiers</em>, du <em>toner</em> et trois <em>marqueurs</em> »</p>
 <div class="s"><div class="k"><strong></strong><span></span></div></div>
 <div class="a"><button class="bt non">Non</button><button class="bt oui">Garder</button></div>
 <p class="n" role="status"></p>
@@ -775,7 +775,7 @@ ${BT}
 .bt.oui { background: var(--accent); }
 ${CALME}`,
           js(root) {
-            const q = (s) => root.querySelector(s), mots = [['Œufs', '6'], ['Riz', 'quantité non dite'], ['Courgettes', '3']];
+            const q = (s) => root.querySelector(s), mots = [['Cahiers', '6'], ['Toner', 'quantité non dite'], ['Marqueurs', '3']];
             const k = q('.k'), n = q('.n');
             let i = 0, t, garde = [];
             const dits = root.querySelectorAll('em');
@@ -810,11 +810,11 @@ ${CALME}`,
         {
           id: 'tuiles', name: 'Tuiles à compter', idea: 'Le nombre dit s’égrène en grand : un, deux, trois… six. Puis − et + corrigent d’un geste.',
           html: `<div class="z">
-<p class="p">J’ai <em>six œufs</em>, du <em>riz</em> et <em>trois courgettes</em></p>
+<p class="p">J’ai <em>six cahiers</em>, du <em>toner</em> et <em>trois marqueurs</em></p>
 <ul class="t">
-  <li><output>6</output><span>œufs</span><div><button aria-label="Moins d’œufs">−</button><button aria-label="Plus d’œufs">+</button></div></li>
-  <li><output>1</output><span>paquet de riz</span><div><button aria-label="Moins de riz">−</button><button aria-label="Plus de riz">+</button></div></li>
-  <li><output>3</output><span>courgettes</span><div><button aria-label="Moins de courgettes">−</button><button aria-label="Plus de courgettes">+</button></div></li>
+  <li><output>6</output><span>cahiers</span><div><button aria-label="Moins de cahiers">−</button><button aria-label="Plus de cahiers">+</button></div></li>
+  <li><output>1</output><span>cartouche de toner</span><div><button aria-label="Moins de toner">−</button><button aria-label="Plus de toner">+</button></div></li>
+  <li><output>3</output><span>marqueurs</span><div><button aria-label="Moins de marqueurs">−</button><button aria-label="Plus de marqueurs">+</button></div></li>
 </ul>
 </div>`,
           css: `
@@ -870,11 +870,11 @@ ${CALME}`,
         {
           id: 'doute', name: 'Sûr ou pas sûr', idea: 'Ce qui est certain est plein ; ce qui est mal entendu reste ouvert et te demande de trancher.',
           html: `<div class="z">
-<p class="p">J’ai six œufs, du <u>r…</u> et trois courgettes</p>
+<p class="p">J’ai six cahiers, du <u>s…</u> et trois marqueurs</p>
 <ul class="l">
-  <li class="s">6 œufs</li>
-  <li class="d"><button>riz</button><i>ou</i><button>radis</button></li>
-  <li class="s">3 courgettes</li>
+  <li class="s">6 cahiers</li>
+  <li class="d"><button>scotch</button><i>ou</i><button>savon</button></li>
+  <li class="s">3 marqueurs</li>
 </ul>
 <p class="n" role="status">Un mot à préciser</p>
 </div>`,
@@ -903,14 +903,14 @@ ${CALME}`,
               const ouvert = d.classList.contains('ok');
               d.classList.toggle('ok', !ouvert);
               [...d.children].forEach((x) => { x.style.display = ouvert || x === b ? '' : 'none'; });
-              root.querySelector('u').textContent = ouvert ? 'r…' : b.textContent;
+              root.querySelector('u').textContent = ouvert ? 's…' : b.textContent;
               n.textContent = ouvert ? 'Un mot à préciser' : `${b.textContent} : noté. Touche pour rouvrir`;
             }));
           },
         },
         {
-          id: 'idee', name: 'Et déjà un plat', idea: 'Les mots compris donnent tout de suite un plat ; retire un ingrédient, l’idée change avec.',
-          html: `<div class="z"><p class="p">J’ai six œufs, du riz et trois courgettes</p><div class="c" role="group" aria-label="Ce que j’ai compris"><button aria-pressed="true" data-k="o">6 œufs</button><button aria-pressed="true" data-k="r">riz</button><button aria-pressed="true" data-k="c">3 courgettes</button></div><div class="r" role="status"><small>Tu peux faire</small><strong>Riz sauté aux courgettes</strong></div></div>`,
+          id: 'idee', name: 'Et déjà une tâche', idea: 'Les mots compris donnent tout de suite une tâche ; retire un article, l’idée change avec.',
+          html: `<div class="z"><p class="p">J’ai six cahiers, du toner et trois marqueurs</p><div class="c" role="group" aria-label="Ce que j’ai compris"><button aria-pressed="true" data-k="o">6 cahiers</button><button aria-pressed="true" data-k="r">toner</button><button aria-pressed="true" data-k="c">3 marqueurs</button></div><div class="r" role="status"><small>Tu peux faire</small><strong>Atelier complet en équipe</strong></div></div>`,
           css: `
 .z { width: 100%; max-width: 380px; }
 .p { margin: 0 0 14px; font-size: 17px; }
@@ -926,13 +926,13 @@ ${CALME}`,
 @keyframes releve { from { transform: translateY(70px); } }
 ${CALME}`,
           js(root) {
-            const plats = { orc: 'Riz sauté aux courgettes', rc: 'Risotto de courgettes', oc: 'Omelette aux courgettes', or: 'Riz sauté aux œufs', o: 'Œufs mollets', r: 'Riz au lait', c: 'Soupe de courgettes' };
+            const taches = { orc: 'Atelier complet en équipe', rc: 'Affiches à imprimer', oc: 'Atelier de croquis', or: 'Livrets de formation', o: 'Prise de notes', r: 'Impression du planning', c: 'Schéma au tableau' };
             const b = [...root.querySelectorAll('.c button')], r = root.querySelector('.r'), t = root.querySelector('strong'), s = root.querySelector('small');
             b.forEach((x) => x.addEventListener('click', () => {
               x.setAttribute('aria-pressed', x.getAttribute('aria-pressed') !== 'true');
               const k = b.filter((y) => y.getAttribute('aria-pressed') === 'true').map((y) => y.dataset.k).join('');
               s.textContent = k ? 'Tu peux faire' : 'Plus rien';
-              t.textContent = plats[k] || 'Dis-moi ce que tu as';
+              t.textContent = taches[k] || 'Dis-moi ce que tu as';
               r.removeAttribute('data-neuf');
               void r.offsetWidth;
               r.setAttribute('data-neuf', '');
@@ -949,7 +949,7 @@ ${CALME}`,
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Les ajouts rétrécissent et s’en vont l’un après l’autre.',
           html: `<div class="z">
-<ul class="l"><li>crème</li><li>pain</li><li>citrons</li></ul>
+<ul class="l"><li>cahiers</li><li>toner</li><li>marqueurs</li></ul>
 <div class="a"><span role="status">3 articles ajoutés</span><button class="bt">Annuler</button></div>
 </div>`,
           css: `
@@ -969,8 +969,8 @@ ${CALME}`,
         {
           id: 'rembobine', name: 'Rembobinage', idea: 'Tout repart en sens inverse jusqu’aux mots d’origine : on voit ce qui a été défait.',
           html: `<div class="z">
-<p class="p">Ajoute <em class="m1">crème</em>, <em class="m2">pain</em> et <em class="m3">citrons</em></p>
-<ul class="l"><li data-de=".m1">Crème</li><li data-de=".m2">Pain</li><li data-de=".m3">Citrons</li></ul>
+<p class="p">Ajoute <em class="m1">cahiers</em>, <em class="m2">toner</em> et <em class="m3">marqueurs</em></p>
+<ul class="l"><li data-de=".m1">Cahiers</li><li data-de=".m2">Toner</li><li data-de=".m3">Marqueurs</li></ul>
 <button class="bt"><span aria-hidden="true">↺</span> <span>Annuler</span></button><span class="sr" role="status"></span>
 </div>`,
           css: `
@@ -1006,14 +1006,14 @@ ${CALME}`,
               mesure();
               const non = z.toggleAttribute('data-annule');
               b.lastChild.textContent = non ? 'Refaire' : 'Annuler';
-              s.textContent = non ? 'Rien n’a été ajouté' : 'Crème, pain et citrons ajoutés';
+              s.textContent = non ? 'Rien n’a été ajouté' : 'Cahiers, toner et marqueurs ajoutés';
             });
           },
         },
         {
           id: 'delai', name: 'Temps qui reste', idea: 'Le bouton lui-même se vide en 10 secondes : on sait jusqu’à quand on peut changer d’avis.',
           html: `<div class="z">
-<p class="t" role="status">Soupe de courge mise jeudi</p>
+<p class="t" role="status">Revue de projet mise jeudi</p>
 <button class="b"><i></i><span>Annuler</span><b>10 s</b></button>
 </div>`,
           css: `
@@ -1030,7 +1030,7 @@ ${CALME}`,
             const b = root.querySelector('.b'), t = root.querySelector('.t'), mot = b.querySelector('span'), temps = b.querySelector('b');
             let n, tic;
             const lance = () => {
-              n = 10; b.classList.remove('non'); t.textContent = 'Soupe de courge mise jeudi'; mot.textContent = 'Annuler'; temps.textContent = '10 s';
+              n = 10; b.classList.remove('non'); t.textContent = 'Revue de projet mise jeudi'; mot.textContent = 'Annuler'; temps.textContent = '10 s';
               const passe = () => {
                 b.style.setProperty('--p', Math.max(0, n - 1) / 10);
                 temps.textContent = `${n} s`;
@@ -1044,7 +1044,7 @@ ${CALME}`,
             };
             b.addEventListener('click', () => {
               if (!tic) { lance(); return; }
-              clearInterval(tic); tic = 0; b.classList.add('non'); b.style.setProperty('--p', 0); t.textContent = 'Jeudi est de nouveau libre'; mot.textContent = 'Remettre la soupe'; temps.textContent = '';
+              clearInterval(tic); tic = 0; b.classList.add('non'); b.style.setProperty('--p', 0); t.textContent = 'Jeudi est de nouveau libre'; mot.textContent = 'Remettre la revue'; temps.textContent = '';
             });
             lance();
             return () => clearInterval(tic);
@@ -1054,7 +1054,7 @@ ${CALME}`,
           id: 'gomme', name: 'Coup de gomme', idea: 'Une gomme frotte la ligne et rend la case blanche ; « Remettre » réécrit le texte.',
           html: `<div class="z">
 <p class="j">Jeudi</p>
-<div class="c"><span class="v">Libre</span><span class="n">Soupe de courge, pour 4</span><i></i></div>
+<div class="c"><span class="v">Libre</span><span class="n">Revue de projet, pour 4</span><i></i></div>
 <button class="bt">Effacer</button><span class="sr" role="status"></span>
 </div>`,
           css: `
@@ -1078,14 +1078,14 @@ ${SR}
 ${CALME}`,
           js(root) {
             const c = root.querySelector('.c'), b = root.querySelector('.bt');
-            b.addEventListener('click', () => { const non = c.classList.toggle('fait'); c.classList.toggle('remis', !non); b.textContent = non ? 'Remettre' : 'Effacer'; root.querySelector('[role=status]').textContent = non ? 'Jeudi est libre' : 'Soupe de courge remise jeudi'; });
+            b.addEventListener('click', () => { const non = c.classList.toggle('fait'); c.classList.toggle('remis', !non); b.textContent = non ? 'Remettre' : 'Effacer'; root.querySelector('[role=status]').textContent = non ? 'Jeudi est libre' : 'Revue de projet remise jeudi'; });
           },
         },
         {
           id: 'versions', name: 'Avant ou après', idea: 'Les deux versions restent visibles ; le noir coule de l’une dans l’autre quand tu changes d’avis.',
-          html: `<fieldset class="z"><legend>Jeudi soir</legend>
-<label><input type="radio" name="v"><span><small>Avant</small>Restes<em>2 pers.</em></span></label>
-<label><input type="radio" name="v" checked><span><small>Après</small>Soupe de courge<em>4 pers.</em></span></label>
+          html: `<fieldset class="z"><legend>Jeudi matin</legend>
+<label><input type="radio" name="v"><span><small>Avant</small>Temps libre<em>2 pers.</em></span></label>
+<label><input type="radio" name="v" checked><span><small>Après</small>Revue de projet<em>4 pers.</em></span></label>
 </fieldset>`,
           css: `
 .z { display: flex; gap: 8px; width: 100%; max-width: 370px; margin: 0; padding: 0; border: 0; }
@@ -1104,7 +1104,7 @@ ${CALME}`,
         {
           id: 'tirer', name: 'Tirer pour défaire', idea: 'Attrape la ligne et tire-la vers la gauche ; à mi-chemin elle lâche. Entrée fait la même chose.',
           html: `<div class="z">
-<div class="v"><span class="d" aria-hidden="true">Défaire</span><button class="r"><b>Jeu</b><span>Soupe de courge</span><i aria-hidden="true">‹‹</i></button></div>
+<div class="v"><span class="d" aria-hidden="true">Défaire</span><button class="r"><b>Jeu</b><span>Revue de projet</span><i aria-hidden="true">‹‹</i></button></div>
 <p class="n"><span role="status">Tire la ligne vers la gauche</span> <button class="bt" hidden>Remettre</button></p>
 </div>`,
           css: `
@@ -1125,7 +1125,7 @@ ${CALME}`,
             let x0 = null, dx = 0;
             const defait = (oui) => {
               v.classList.toggle('parti', oui); b.hidden = !oui; r.style.removeProperty('--x');
-              s.textContent = oui ? 'Jeudi est libre' : 'Soupe de courge remise jeudi';
+              s.textContent = oui ? 'Jeudi est libre' : 'Revue de projet remise jeudi';
               (oui ? b : r).focus({ preventScroll: true });
             };
             r.addEventListener('pointerdown', (e) => { x0 = e.clientX; dx = 0; r.setPointerCapture(e.pointerId); r.classList.add('tire'); });
@@ -1142,9 +1142,9 @@ ${CALME}`,
           id: 'tri', name: 'À la carte', idea: 'Garde une partie de ce que l’assistant a fait et n’annule que le reste.',
           html: `<div class="z">
 <p class="h">L’assistant a fait 3 choses</p>
-<label><input type="checkbox" checked><span>Soupe de courge jeudi</span></label>
+<label><input type="checkbox" checked><span>Revue de projet jeudi</span></label>
 <label><input type="checkbox" checked><span>Pour quatre personnes</span></label>
-<label><input type="checkbox" checked><span>Crème ajoutée aux achats</span></label>
+<label><input type="checkbox" checked><span>Salle ajoutée aux réservations</span></label>
 <button class="bt">Tout garder</button><p class="n" role="status"></p>
 </div>`,
           css: `
@@ -1171,7 +1171,7 @@ ${CALME}`,
         {
           id: 'temps', name: 'Remonter le temps', idea: 'Un curseur sur les étapes : tu recules jusqu’au moment où c’était bon.',
           html: `<div class="z">
-<div class="e"><p><small>Jeudi</small><b></b></p><p><small>Personnes</small><b></b></p><p><small>Achats</small><b></b></p></div>
+<div class="e"><p><small>Jeudi</small><b></b></p><p><small>Personnes</small><b></b></p><p><small>Réservation</small><b></b></p></div>
 <input type="range" min="0" max="3" value="3" aria-label="Étape à laquelle revenir">
 <p class="n" role="status"></p>
 </div>`,
@@ -1189,7 +1189,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 36px; bor
 @keyframes change { from { opacity: 0; transform: translateX(var(--sens)); } }
 ${CALME}`,
           js(root) {
-            const etats = [['Restes', '2', '—', 'Avant ta demande'], ['Soupe de courge', '2', '—', 'Après « mets la soupe jeudi »'], ['Soupe de courge', '4', '—', 'Après « pour quatre »'], ['Soupe de courge', '4', '+ crème', 'Maintenant']];
+            const etats = [['Temps libre', '2', '—', 'Avant ta demande'], ['Revue de projet', '2', '—', 'Après « mets la revue jeudi »'], ['Revue de projet', '4', '—', 'Après « pour quatre »'], ['Revue de projet', '4', '+ salle', 'Maintenant']];
             const r = root.querySelector('input'), b = root.querySelectorAll('b'), n = root.querySelector('.n');
             let avant = 3;
             const peint = () => {
@@ -1211,7 +1211,7 @@ ${CALME}`,
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Le champ se teinte, puis redevient comme les autres.',
-          html: `<div class="z"><label>Plat<input value="Soupe de courge"></label><label class="c">Personnes<input value="4" inputmode="numeric"></label></div>`,
+          html: `<div class="z"><label>Sujet<input value="Revue de projet"></label><label class="c">Personnes<input value="4" inputmode="numeric"></label></div>`,
           css: `
 .z { display: grid; gap: 14px; width: 100%; max-width: 320px; }
 label { display: grid; gap: 5px; font-size: 14px; color: var(--muted); }
@@ -1224,7 +1224,7 @@ ${CALME}
         {
           id: 'frappe', name: 'Écrit sous tes yeux', idea: 'Le texte s’écrit lettre à lettre, puis le curseur de l’assistant signe et s’en va.',
           html: `<div class="z"><label for="note">Note pour jeudi</label>
-<div class="f"><input id="note" value="Sans crème pour Léa"><i aria-hidden="true"></i></div>
+<div class="f"><input id="note" value="Sans visio pour Léa"><i aria-hidden="true"></i></div>
 <p class="n">Écrit par l’assistant</p></div>`,
           css: `
 .z { width: 100%; max-width: 330px; }
@@ -1290,8 +1290,8 @@ ${CALME}`,
         },
         {
           id: 'ancienne', name: 'Valeur barrée', idea: 'L’ancienne valeur recule d’un pas, barrée, et reste à portée de doigt pour revenir.',
-          html: `<div class="z"><span class="t">Jeudi soir</span>
-<div class="f"><button class="a"><span class="sr">Remettre : </span><s>Restes</s></button><strong role="status">Soupe de courge</strong></div></div>`,
+          html: `<div class="z"><span class="t">Jeudi matin</span>
+<div class="f"><button class="a"><span class="sr">Remettre : </span><s>Temps libre</s></button><strong role="status">Revue de projet</strong></div></div>`,
           css: `
 .z { width: 100%; max-width: 330px; }
 .t { font-size: 14px; color: var(--muted); }
@@ -1319,7 +1319,7 @@ ${CALME}`,
         },
         {
           id: 'crayon', name: 'Trait de crayon', idea: 'Un trait à la main souligne ce qui a changé et reste jusqu’à ta prochaine visite.',
-          html: `<div class="z"><p>Soupe de courge pour <span class="c">quatre<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8C14 3 22 11 34 7S56 3 66 8 88 9 98 4M96 10C70 8 40 11 14 12"/></svg></span>, <span class="c d">jeudi<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 6C20 10 34 3 50 7S80 10 97 5"/></svg></span> soir.</p></div>`,
+          html: `<div class="z"><p>Revue de projet pour <span class="c">quatre<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8C14 3 22 11 34 7S56 3 66 8 88 9 98 4M96 10C70 8 40 11 14 12"/></svg></span>, <span class="c d">jeudi<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 6C20 10 34 3 50 7S80 10 97 5"/></svg></span> matin.</p></div>`,
           css: `
 .z { width: 100%; max-width: 320px; }
 p { margin: 0; font-size: 25px; font-weight: 600; line-height: 1.6; }
@@ -1382,7 +1382,7 @@ ${CALME}`,
         },
         {
           id: 'relire', name: 'À relire', idea: 'Le contour se dessine en pointillé et ne se ferme que quand tu as validé.',
-          html: `<div class="z"><label for="pl">Plat de jeudi</label><div class="f"><input id="pl" value="Soupe de courge"><svg aria-hidden="true"><rect x="1.5" y="1.5" rx="5"/><rect x="1.5" y="1.5" rx="5" pathLength="1"/></svg><button aria-label="Valider">✓</button></div><p role="status">Proposé par l’assistant</p></div>`,
+          html: `<div class="z"><label for="pl">Sujet de jeudi</label><div class="f"><input id="pl" value="Revue de projet"><svg aria-hidden="true"><rect x="1.5" y="1.5" rx="5"/><rect x="1.5" y="1.5" rx="5" pathLength="1"/></svg><button aria-label="Valider">✓</button></div><p role="status">Proposé par l’assistant</p></div>`,
           css: `
 .z { width: 100%; max-width: 330px; }
 label { font-size: 14px; color: var(--muted); }
@@ -1511,10 +1511,10 @@ ${CALME}`,
         {
           id: 'tire', name: 'Fiche tirée', idea: 'La ligne sort du rang comme une fiche d’un classeur et dit pourquoi on la montre.',
           html: `<div class="z">
-<button class="o"><span>Carottes</span><i>1 kg</i><em>Pour la soupe de jeudi</em></button>
-<button class="o"><span>Pain</span><i>1</i><em>Il n’en reste plus</em></button>
-<button class="o"><span>Crème</span><i>20 cl</i><em>À finir avant jeudi</em></button>
-<button class="o"><span>Citrons</span><i>3</i><em>Pour le poulet de dimanche</em></button>
+<button class="o"><span>Badges</span><i>40</i><em>Pour la revue de jeudi</em></button>
+<button class="o"><span>Toner</span><i>1</i><em>Il n’en reste plus</em></button>
+<button class="o"><span>Cahiers</span><i>5</i><em>À commander avant jeudi</em></button>
+<button class="o"><span>Marqueurs</span><i>4</i><em>Pour la formation de samedi</em></button>
 </div>`,
           css: `
 .z { position: relative; width: 100%; max-width: 320px; padding-right: 26px; }
@@ -1549,8 +1549,8 @@ ${CALME}`,
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Trois cartes empilées qui montent, ligne après ligne.',
           html: `<div class="z">
-<button class="o"><b>1</b><strong>Soupe de courge</strong><span><mark>Tout est chez toi</mark></span><span>35 min, pour 4</span></button>
-<button class="o"><b>2</b><strong>Omelette aux herbes</strong><span>Il manque la ciboulette</span><span>15 min, pour 4</span></button>
+<button class="o"><b>1</b><strong>Revue de projet</strong><span><mark>Tout le monde est libre</mark></span><span>35 min, pour 4</span></button>
+<button class="o"><b>2</b><strong>Démo du produit</strong><span>Il manque une salle</span><span>15 min, pour 4</span></button>
 </div>`,
           css: `
 .z { display: grid; gap: 10px; width: 100%; max-width: 330px; }
@@ -1572,9 +1572,9 @@ ${CALME}`,
         {
           id: 'main', name: 'Main de cartes', idea: 'Distribuées en éventail depuis le bas : trois choix d’un seul coup d’œil. Touche pour sortir une carte.',
           html: `<div class="z">
-<button class="o"><b>35<small>min</small></b><strong>Soupe de courge</strong></button>
-<button class="o"><b>15<small>min</small></b><strong>Omelette aux herbes</strong></button>
-<button class="o"><b>20<small>min</small></b><strong>Riz sauté</strong></button>
+<button class="o"><b>35<small>min</small></b><strong>Revue de projet</strong></button>
+<button class="o"><b>15<small>min</small></b><strong>Démo du produit</strong></button>
+<button class="o"><b>20<small>min</small></b><strong>Tri des idées</strong></button>
 </div>`,
           css: `
 .z { display: flex; justify-content: center; width: 100%; height: 216px; padding-top: 28px; }
@@ -1589,11 +1589,11 @@ ${CALME}`,
           js: prend,
         },
         {
-          id: 'carte', name: 'Carte du restaurant', idea: 'Une seule feuille, des pointillés jusqu’à la durée : se lit comme un menu.',
+          id: 'carte', name: 'Ordre du jour', idea: 'Une seule feuille, des pointillés jusqu’à la durée : se lit comme un sommaire.',
           html: `<div class="z"><h4>Pour jeudi</h4>
-<button class="o"><strong>Soupe de courge</strong><i></i><span>35 min</span></button>
-<button class="o"><strong>Omelette aux herbes</strong><i></i><span>15 min</span></button>
-<button class="o"><strong>Riz sauté</strong><i></i><span>20 min</span></button>
+<button class="o"><strong>Revue de projet</strong><i></i><span>35 min</span></button>
+<button class="o"><strong>Démo du produit</strong><i></i><span>15 min</span></button>
+<button class="o"><strong>Tri des idées</strong><i></i><span>20 min</span></button>
 </div>`,
           css: `
 .z { width: 100%; max-width: 340px; padding: 18px 20px 14px; border: 1.5px solid var(--ink); outline: 1.5px solid var(--ink); outline-offset: -6px; }
@@ -1614,9 +1614,9 @@ ${CALME}`,
         {
           id: 'echelle', name: 'À l’échelle du temps', idea: 'La longueur, c’est la durée : le plus rapide saute aux yeux sans lire.',
           html: `<div class="z">
-<button class="o" style="--t:15"><strong>Omelette aux herbes</strong><span><b>15</b></span></button>
-<button class="o" style="--t:20"><strong>Riz sauté</strong><span><b>20</b></span></button>
-<button class="o" style="--t:35"><strong>Soupe de courge</strong><span><b>35 min</b></span></button>
+<button class="o" style="--t:15"><strong>Démo du produit</strong><span><b>15</b></span></button>
+<button class="o" style="--t:20"><strong>Tri des idées</strong><span><b>20</b></span></button>
+<button class="o" style="--t:35"><strong>Revue de projet</strong><span><b>35 min</b></span></button>
 </div>`,
           css: `
 .z { display: grid; gap: 4px; width: 100%; max-width: 350px; }
@@ -1634,9 +1634,9 @@ ${CALME}`,
         {
           id: 'mots', name: 'Trois grands mots', idea: 'Rien que les noms, énormes. Le détail s’ouvre sous celui qu’on touche.',
           html: `<div class="z">
-<button class="o"><strong>Soupe</strong><span><em>De courge, 35 min, tout est chez toi</em></span></button>
-<button class="o"><strong>Omelette</strong><span><em>Aux herbes, 15 min, ciboulette à acheter</em></span></button>
-<button class="o"><strong>Riz sauté</strong><span><em>20 min, avec les restes de mardi</em></span></button>
+<button class="o"><strong>Revue</strong><span><em>De projet, 35 min, tout le monde est libre</em></span></button>
+<button class="o"><strong>Démo</strong><span><em>Du produit, 15 min, salle à réserver</em></span></button>
+<button class="o"><strong>Tri des idées</strong><span><em>20 min, avec les points de mardi</em></span></button>
 </div>`,
           css: `
 .z { width: 100%; max-width: 340px; min-height: 216px; }
@@ -1654,9 +1654,9 @@ ${CALME}`,
         {
           id: 'tableau', name: 'Côte à côte', idea: 'Un petit tableau : pour chaque critère, la meilleure case est pleine. On compare au lieu de lire.',
           html: `<div class="z">
-<span></span><button class="o">Soupe</button><button class="o">Ome&shy;lette</button><button class="o">Riz</button>
+<span></span><button class="o">Revue</button><button class="o">Démo</button><button class="o">Tri</button>
 <b>Durée</b><i>35</i><i class="m">15 min</i><i>20</i>
-<b>À acheter</b><i class="m">rien</i><i>1</i><i>2</i>
+<b>À réserver</b><i class="m">rien</i><i>1</i><i>2</i>
 <b>Dernière fois</b><i>8 j</i><i>3 j</i><i class="m">1 mois</i>
 </div>`,
           css: `
@@ -1680,9 +1680,9 @@ ${CALME}`,
         {
           id: 'file', name: 'File qui défile', idea: 'Une proposition à la fois, la suivante dépasse : on fait glisser du pouce.',
           html: `<div class="z" tabindex="0" role="group" aria-label="Trois propositions, à faire défiler">
-<button class="o"><b>1 / 3</b><strong>Soupe de courge</strong><span>35 min, tout est chez toi</span></button>
-<button class="o"><b>2 / 3</b><strong>Omelette aux herbes</strong><span>15 min, ciboulette à acheter</span></button>
-<button class="o"><b>3 / 3</b><strong>Riz sauté</strong><span>20 min, avec les restes</span></button>
+<button class="o"><b>1 / 3</b><strong>Revue de projet</strong><span>35 min, tout le monde est libre</span></button>
+<button class="o"><b>2 / 3</b><strong>Démo du produit</strong><span>15 min, salle à réserver</span></button>
+<button class="o"><b>3 / 3</b><strong>Tri des idées</strong><span>20 min, avec les points restants</span></button>
 </div>`,
           css: `
 .z { display: flex; gap: 10px; width: 100%; padding: 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
@@ -1699,9 +1699,9 @@ ${CALME}`,
         {
           id: 'volets', name: 'Trois portes', idea: 'Trois battants s’ouvrent de gauche à droite, avec la durée en très grand.',
           html: `<div class="z">
-<button class="o"><b>35</b><small>min</small><strong>Soupe de courge</strong></button>
-<button class="o"><b>15</b><small>min</small><strong>Omelette aux herbes</strong></button>
-<button class="o"><b>20</b><small>min</small><strong>Riz sauté</strong></button>
+<button class="o"><b>35</b><small>min</small><strong>Revue de projet</strong></button>
+<button class="o"><b>15</b><small>min</small><strong>Démo du produit</strong></button>
+<button class="o"><b>20</b><small>min</small><strong>Tri des idées</strong></button>
 </div>`,
           css: `
 .z { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: 100%; max-width: 380px; perspective: 700px; }
@@ -1777,9 +1777,9 @@ ${CALME}`,
         {
           id: 'prompteur', name: 'Prompteur', idea: 'Le texte défile et la carte lue passe toujours au même endroit : l’œil ne bouge pas.',
           html: `<div class="z"><div class="f">
-<button class="o"><strong>Soupe de courge</strong><span>35 min, tout est chez toi</span></button>
-<button class="o"><strong>Omelette aux herbes</strong><span>15 min, ciboulette à acheter</span></button>
-<button class="o"><strong>Riz sauté</strong><span>20 min, avec les restes</span></button>
+<button class="o"><strong>Revue de projet</strong><span>35 min, tout le monde est libre</span></button>
+<button class="o"><strong>Démo du produit</strong><span>15 min, salle à réserver</span></button>
+<button class="o"><strong>Tri des idées</strong><span>20 min, avec les points restants</span></button>
 </div></div>`,
           css: `
 .z { position: relative; width: 100%; max-width: 350px; height: 226px; border-block: 1.5px solid var(--ink); overflow: hidden; }
@@ -1794,9 +1794,9 @@ ${CALME}`,
         {
           id: 'onde', name: 'Trait qui parle', idea: 'Le filet sous la carte se met à onduler comme une voix, puis redevient droit.',
           html: `<div class="z">
-<button class="o"><strong>Soupe de courge</strong><span>35 min</span><svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button>
-<button class="o"><strong>Omelette aux herbes</strong><span>15 min</span><svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button>
-<button class="o"><strong>Riz sauté</strong><span>20 min</span><svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button>
+<button class="o"><strong>Revue de projet</strong><span>35 min</span><svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button>
+<button class="o"><strong>Démo du produit</strong><span>15 min</span><svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button>
+<button class="o"><strong>Tri des idées</strong><span>20 min</span><svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button>
 </div>`,
           css: `
 .z { display: grid; width: 100%; max-width: 330px; }
@@ -1839,7 +1839,7 @@ path { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-sca
         },
         {
           id: 'pages', name: 'Une à l’écran', idea: 'Une seule proposition, en grand ; la barre du haut se remplit au rythme de la voix, puis la suivante glisse.',
-          html: `<div class="z"><div class="g" role="group" aria-label="Propositions">${['Soupe de courge', 'Omelette aux herbes', 'Riz sauté'].map((n, i) => `<button class="o" aria-label="${i + 1}, ${n}"><i></i></button>`).join('')}</div><div class="s">${[['Soupe de courge', '35 min, tout est chez toi'], ['Omelette aux herbes', '15 min, ciboulette à acheter'], ['Riz sauté', '20 min, avec les restes']].map(([n, d]) => `<article><strong>${n}</strong><span>${d}</span></article>`).join('')}</div></div>`,
+          html: `<div class="z"><div class="g" role="group" aria-label="Propositions">${['Revue de projet', 'Démo du produit', 'Tri des idées'].map((n, i) => `<button class="o" aria-label="${i + 1}, ${n}"><i></i></button>`).join('')}</div><div class="s">${[['Revue de projet', '35 min, tout le monde est libre'], ['Démo du produit', '15 min, salle à réserver'], ['Tri des idées', '20 min, avec les points restants']].map(([n, d]) => `<article><strong>${n}</strong><span>${d}</span></article>`).join('')}</div></div>`,
           css: `
 .z { width: 100%; max-width: 340px; overflow: hidden; border-radius: var(--r); background: var(--sunken); }
 .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 16px; }
@@ -1872,9 +1872,9 @@ ${CALME}`,
         {
           id: 'numero', name: 'Grand numéro', idea: 'Le chiffre lu tourne en très grand à gauche : on répond « la deux » sans hésiter.',
           html: `<div class="z"><div class="g" aria-hidden="true"><div><i>1</i><i>2</i><i>3</i></div></div><div class="d">
-<button class="o"><strong>Soupe de courge</strong><span>35 min</span></button>
-<button class="o"><strong>Omelette aux herbes</strong><span>15 min</span></button>
-<button class="o"><strong>Riz sauté</strong><span>20 min</span></button>
+<button class="o"><strong>Revue de projet</strong><span>35 min</span></button>
+<button class="o"><strong>Démo du produit</strong><span>15 min</span></button>
+<button class="o"><strong>Tri des idées</strong><span>20 min</span></button>
 </div></div>`,
           css: `
 .z { display: grid; grid-template-columns: 104px 1fr; gap: 16px; width: 100%; max-width: 360px; }
@@ -1910,10 +1910,10 @@ ${CALME}`,
         {
           id: 'semaine', name: 'Range-la jeudi', idea: 'La carte choisie part se ranger dans sa case : le choix et son effet en un seul geste.',
           html: `<div class="z">
-<div class="c"><button class="o" data-n="Soupe de courge"><strong>Soupe de courge</strong><span>35 min</span></button>
-<button class="o" data-n="Omelette aux herbes"><strong>Omelette</strong><span>15 min</span></button>
-<button class="o" data-n="Riz sauté"><strong>Riz sauté</strong><span>20 min</span></button></div>
-<div class="w"><p><b>Mer</b>Pâtes</p><p class="j"><b>Jeu</b><span class="but"></span></p><p><b>Ven</b>Tarte</p></div>
+<div class="c"><button class="o" data-n="Revue de projet"><strong>Revue de projet</strong><span>35 min</span></button>
+<button class="o" data-n="Démo du produit"><strong>Démo</strong><span>15 min</span></button>
+<button class="o" data-n="Tri des idées"><strong>Tri des idées</strong><span>20 min</span></button></div>
+<div class="w"><p><b>Mer</b>Client</p><p class="j"><b>Jeu</b><span class="but"></span></p><p><b>Ven</b>Bilan</p></div>
 <p class="n"><span role="status"></span><button class="bt" hidden>Changer</button></p>
 </div>`,
           css: `
@@ -1939,10 +1939,10 @@ ${CALME}`,
         },
         {
           id: 'portee', name: 'Les autres à portée', idea: 'La carte choisie s’ouvre, les autres se plient en une ligne : on peut encore changer d’avis.',
-          html: `<fieldset class="z"><legend>Jeudi soir</legend>
-<label><input type="radio" name="p"><b>Soupe de courge</b><span><em>35 min, pour 4. Tout est déjà chez toi.</em></span></label>
-<label><input type="radio" name="p" checked><b>Omelette aux herbes</b><span><em>15 min, pour 4. Ciboulette ajoutée aux achats.</em></span></label>
-<label><input type="radio" name="p"><b>Riz sauté</b><span><em>20 min, pour 4. Finit les restes de mardi.</em></span></label>
+          html: `<fieldset class="z"><legend>Jeudi matin</legend>
+<label><input type="radio" name="p"><b>Revue de projet</b><span><em>35 min, pour 4. Tout le monde est libre.</em></span></label>
+<label><input type="radio" name="p" checked><b>Démo du produit</b><span><em>15 min, pour 4. Salle ajoutée aux réservations.</em></span></label>
+<label><input type="radio" name="p"><b>Tri des idées</b><span><em>20 min, pour 4. Termine les points de mardi.</em></span></label>
 </fieldset>`,
           css: `
 .z { display: grid; gap: 4px; width: 100%; max-width: 330px; margin: 0; padding: 0; border: 0; }
@@ -1962,8 +1962,8 @@ ${CALME}`,
         {
           id: 'dos', name: 'Au dos', idea: 'La carte se retourne : la suite est écrite derrière, sans quitter la liste.',
           html: `<div class="z">
-<div class="k"><button class="f"><strong>Soupe de courge</strong><span>35 min</span></button><div class="d"><b>Soupe de courge</b><button class="g">Commencer</button><button class="r">Pas celle-ci</button></div></div>
-<div class="k"><button class="f"><strong>Omelette aux herbes</strong><span>15 min</span></button><div class="d"><b>Omelette aux herbes</b><button class="g">Commencer</button><button class="r">Pas celle-ci</button></div></div>
+<div class="k"><button class="f"><strong>Revue de projet</strong><span>35 min</span></button><div class="d"><b>Revue de projet</b><button class="g">Commencer</button><button class="r">Pas celle-ci</button></div></div>
+<div class="k"><button class="f"><strong>Démo du produit</strong><span>15 min</span></button><div class="d"><b>Démo du produit</b><button class="g">Commencer</button><button class="r">Pas celle-ci</button></div></div>
 <p class="n" role="status"></p></div>`,
           css: `
 .z { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 340px; perspective: 800px; }
@@ -2008,9 +2008,9 @@ ${CALME}`,
         {
           id: 'ecarter', name: 'Écarte les autres', idea: 'On barre ce dont on n’a pas envie ; la dernière debout gagne. Plus facile que choisir.',
           html: `<div class="z">
-<div class="o"><div><strong>Soupe de courge</strong><button aria-label="Écarter soupe de courge">✕</button></div></div>
-<div class="o"><div><strong>Omelette aux herbes</strong><button aria-label="Écarter omelette aux herbes">✕</button></div></div>
-<div class="o"><div><strong>Riz sauté</strong><button aria-label="Écarter riz sauté">✕</button></div></div>
+<div class="o"><div><strong>Revue de projet</strong><button aria-label="Écarter revue de projet">✕</button></div></div>
+<div class="o"><div><strong>Démo du produit</strong><button aria-label="Écarter démo du produit">✕</button></div></div>
+<div class="o"><div><strong>Tri des idées</strong><button aria-label="Écarter tri des idées">✕</button></div></div>
 <p class="n"><span role="status">Écarte ce qui ne te dit rien</span><button class="bt" hidden>Revoir</button></p></div>`,
           css: `
 .z { width: 100%; max-width: 330px; }
@@ -2044,11 +2044,11 @@ ${CALME}`,
           },
         },
         {
-          id: 'appui', name: 'Appui maintenu', idea: 'Des touches épaisses : tu gardes le doigt dessus et la carte se remplit. Pas de choix par erreur en cuisinant.',
+          id: 'appui', name: 'Appui maintenu', idea: 'Des touches épaisses : tu gardes le doigt dessus et la carte se remplit. Pas de choix par erreur en marchant.',
           html: `<div class="z">
-<button class="o"><strong>Soupe de courge</strong><span>35 min</span></button>
-<button class="o"><strong>Omelette aux herbes</strong><span>15 min</span></button>
-<button class="o"><strong>Riz sauté</strong><span>20 min</span></button>
+<button class="o"><strong>Revue de projet</strong><span>35 min</span></button>
+<button class="o"><strong>Démo du produit</strong><span>15 min</span></button>
+<button class="o"><strong>Tri des idées</strong><span>20 min</span></button>
 <p class="n" role="status">Garde appuyé pour choisir</p></div>`,
           css: `
 .z { display: grid; gap: 8px; width: 100%; max-width: 330px; }
@@ -2082,7 +2082,7 @@ ${CALME}`,
         {
           id: 'titre', name: 'Devient le titre', idea: 'Le nom choisi grandit et prend la page entière : plus de carte, une décision.',
           html: `<div class="z">
-<div class="c"><button class="o" data-n="Soupe de courge">Soupe de courge</button><button class="o" data-n="Omelette aux herbes">Omelette aux herbes</button><button class="o" data-n="Riz sauté">Riz sauté</button></div>
+<div class="c"><button class="o" data-n="Revue de projet">Revue de projet</button><button class="o" data-n="Démo du produit">Démo du produit</button><button class="o" data-n="Tri des idées">Tri des idées</button></div>
 <h3><small>Jeudi, ce sera</small><span class="but"></span></h3>
 <p class="n"><span class="sr" role="status"></span><button class="bt" hidden>Changer</button></p></div>`,
           css: `
@@ -2207,7 +2207,7 @@ ${PANNEAU_CSS}
 .z[data-o] .g { transform: translateY(-208px); }
 .ouvre { z-index: 2; transition: transform 480ms cubic-bezier(.6, 0, .15, 1); }
 .z[data-o] .ouvre { transform: translateY(-208px); visibility: hidden; transition: transform 480ms cubic-bezier(.6, 0, .15, 1), visibility 0s 480ms; }
-.g::after { content: "Jeudi : soupe de courge"; position: absolute; inset: auto 0 0; padding: 0 16px 34px; font-size: 18px; font-weight: 700; opacity: 0; transition: opacity 120ms; }
+.g::after { content: "Jeudi : revue de projet"; position: absolute; inset: auto 0 0; padding: 0 16px 34px; font-size: 18px; font-weight: 700; opacity: 0; transition: opacity 120ms; }
 .z[data-o] .g::after { opacity: 1; transition: opacity 200ms 280ms; }
 .h { font-size: 18px; } .h .moi { background: var(--surface); color: var(--ink); font-size: 15px; }
 .p input { border-color: var(--surface); } .p input::placeholder { color: inherit; opacity: 1; }
@@ -2394,7 +2394,7 @@ ${CALME}`,
           js: ecoute,
         },
         {
-          id: 'remplit', name: 'Micro qui se remplit', idea: 'Un gros micro : le niveau monte dedans comme dans un verre doseur.',
+          id: 'remplit', name: 'Micro qui se remplit', idea: 'Un gros micro : le niveau monte dedans comme dans une jauge.',
           html: `<div class="z"><button class="m"><span class="c"><i></i></span><span class="p"></span><span class="t">Parler</span></button></div>`,
           css: `
 .m { display: grid; justify-items: center; padding: 6px 20px; border: 0; background: none; font-weight: 600; cursor: pointer; border-radius: var(--r); }
@@ -2421,7 +2421,7 @@ p:empty::before { content: "Dis ce qu’il te faut"; font-size: 17px; font-weigh
 ${CALME}`,
           js(root) {
             const p = root.querySelector('p'), m = root.querySelector('.m');
-            const dit = [['Mets', 0.2], ['la', 0], ['soupe', 0.8], ['jeudi,', 1], ['pour', 0.1], ['quatre', 0.75]];
+            const dit = [['Mets', 0.2], ['la', 0], ['revue', 0.8], ['jeudi,', 1], ['pour', 0.1], ['quatre', 0.75]];
             let tic, i = 0;
             const arret = () => { clearInterval(tic); tic = 0; m.setAttribute('aria-pressed', false); m.textContent = 'Redire'; };
             const parle = () => {
@@ -2525,33 +2525,33 @@ ${CALME}`,
           js: postures,
         },
         {
-          id: 'marmite', name: 'Marmite', idea: 'Fermée au repos, elle lève son couvercle pour écouter, mijote pour réfléchir et claque pour parler.',
-          html: `<div class="z"><div class="a"><svg viewBox="0 0 120 110" aria-hidden="true"><g class="v"><path d="M46 28c-5-6 5-10 0-17M60 26c-5-6 5-10 0-17M74 28c-5-6 5-10 0-17"/></g><g class="c"><path d="M28 46a32 17 0 0 1 64 0z"/><circle cx="60" cy="25" r="5"/></g><path class="k" d="M24 50h72v32a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16z"/><path class="n" d="M24 60H14v12h10M96 60h10v12H96"/></svg></div>${POSTURES}</div>`,
+          id: 'boite', name: 'Boîte', idea: 'Fermée au repos, elle lève son couvercle pour écouter, tressaute pour réfléchir et claque pour parler.',
+          html: `<div class="z"><div class="a"><svg viewBox="0 0 120 110" aria-hidden="true"><g class="v"><path d="M46 28v-12M60 26v-14M74 28v-12"/></g><g class="c"><path d="M24 34h72v12H24z"/><path d="M50 28h20v6H50z"/></g><path class="k" d="M28 50h64v48H28z"/><path class="n" d="M48 66h24"/></svg></div>${POSTURES}</div>`,
           css: `
 ${POSTURES_CSS}
 svg { width: 126px; height: 116px; overflow: visible; }
-.k, .c { fill: var(--ink); } .n { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.k, .c { fill: var(--ink); } .n { fill: none; stroke: var(--surface); stroke-width: 6; stroke-linecap: round; }
 .c { transform-origin: 92px 46px; transition: transform 260ms cubic-bezier(.3, 1.6, .5, 1); }
 .v path { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; opacity: 0; }
 [data-p=ecoute] .c { transform: rotate(26deg); }
-[data-p=reflexion] .c { animation: mijote 380ms linear infinite; }
-[data-p=reflexion] .v path { opacity: 1; animation: fume 1.5s linear infinite; } .v path:nth-child(2) { animation-delay: -.5s !important; } .v path:nth-child(3) { animation-delay: -1s !important; }
+[data-p=reflexion] .c { animation: tressaute 380ms linear infinite; }
+[data-p=reflexion] .v path { opacity: 1; animation: monte 1.5s linear infinite; } .v path:nth-child(2) { animation-delay: -.5s !important; } .v path:nth-child(3) { animation-delay: -1s !important; }
 [data-p=parole] .c { animation: claque 340ms ease-in-out infinite alternate; }
-@keyframes mijote { 0%, 100% { transform: none; } 25% { transform: translateY(-3px) rotate(-2deg); } 60% { transform: translateY(-1px) rotate(2deg); } }
-@keyframes fume { from { transform: translateY(10px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-14px); opacity: 0; } }
+@keyframes tressaute { 0%, 100% { transform: none; } 25% { transform: translateY(-3px) rotate(-2deg); } 60% { transform: translateY(-1px) rotate(2deg); } }
+@keyframes monte { from { transform: translateY(10px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-14px); opacity: 0; } }
 @keyframes claque { from { transform: translateY(0); } to { transform: translateY(-13px) rotate(5deg); } }
 ${CALME}
 @media (prefers-reduced-motion: reduce) { [data-p=reflexion] .v path { animation: none; } [data-p=parole] .c { animation: none; transform: translateY(-11px); } }`,
           js: postures,
         },
         {
-          id: 'toque', name: 'Toque', idea: 'La toque dort à plat, se dresse pour écouter, gonfle en réfléchissant et salue en parlant.',
+          id: 'pile', name: 'Pile de fiches', idea: 'La pile dort à plat, se dresse pour écouter, gonfle en réfléchissant et salue en parlant.',
           html: `<div class="z"><div class="a"><div class="q"><div class="b"><i></i><i></i><i></i></div><div class="r"></div></div></div>${POSTURES}</div>`,
           css: `
 ${POSTURES_CSS}
 .q { display: grid; justify-items: center; transform-origin: 50% 100%; transition: transform 320ms cubic-bezier(.3, 1.6, .5, 1); }
 .b { position: relative; width: 110px; height: 72px; margin-bottom: -12px; transform-origin: 50% 100%; transform: scaleY(.55); transition: transform 320ms cubic-bezier(.3, 1.6, .5, 1); }
-.b i { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); }
+.b i { position: absolute; width: 56px; height: 56px; border: 2px solid var(--surface); border-radius: 6px; background: var(--accent); }
 .b i:nth-child(1) { left: 0; top: 14px; } .b i:nth-child(2) { left: 27px; top: 0; } .b i:nth-child(3) { right: 0; top: 14px; }
 .b::after { content: ""; position: absolute; inset: 34px 20px 0; background: var(--accent); }
 .r { position: relative; width: 78px; height: 30px; border-radius: 3px; background: var(--ink); }
@@ -2631,7 +2631,7 @@ ${CALME}`,
           js: postures,
         },
         {
-          id: 'four', name: 'Bouton de four', idea: 'Éteint, il pointe en bas ; il tourne d’un cran pour écouter, fait le tour pour chercher, oscille pour parler.',
+          id: 'molette', name: 'Molette', idea: 'Éteint, il pointe en bas ; il tourne d’un cran pour écouter, fait le tour pour chercher, oscille pour parler.',
           html: `<div class="z"><div class="a"><div class="q"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>${POSTURES}</div>`,
           css: `
 ${POSTURES_CSS}
@@ -2693,7 +2693,7 @@ ${SR}
 ${CALME}`,
           js(root) {
             const ol = root.querySelector('ol'), b = root.querySelector('.bt'), s = root.querySelector('[role=status]');
-            const mots = ['Je lis tes recettes', 'Je regarde le frigo', 'Je compose jeudi'];
+            const mots = ['Je lis tes fiches', 'Je regarde le stock', 'Je compose jeudi'];
             let i = 0, t = 0;
             const fin = (cls, dit) => { clearTimeout(t); t = 0; if (cls) ol.lastElementChild?.classList.add(cls); b.textContent = 'Recommencer'; s.textContent = dit; };
             const suite = () => {
@@ -2720,7 +2720,7 @@ ${CALME}`,
         },
         {
           id: 'compte', name: 'Compteur', idea: 'Un vrai nombre qui avance : on sait si c’est presque fini.',
-          html: `<div class="z" role="progressbar" aria-label="Recettes lues" aria-valuemin="0" aria-valuemax="64"><p><b>0</b> <span>sur 64 recettes lues</span></p><div class="j"><i></i></div></div>`,
+          html: `<div class="z" role="progressbar" aria-label="Fiches lues" aria-valuemin="0" aria-valuemax="64"><p><b>0</b> <span>sur 64 fiches lues</span></p><div class="j"><i></i></div></div>`,
           css: `
 .z { width: 100%; max-width: 220px; }
 p { margin: 0 0 12px; font-size: 15px; }
@@ -2736,7 +2736,7 @@ b { display: block; font-size: 64px; line-height: 1; letter-spacing: -.04em; fon
               b.textContent = n;
               z.setAttribute('aria-valuenow', n);
               z.style.setProperty('--p', n / 64);
-              if (n < 64) t = setTimeout(suite, 90 + ((n * 37) % 180)); else s.textContent = 'recettes lues, c’est fini';
+              if (n < 64) t = setTimeout(suite, 90 + ((n * 37) % 180)); else s.textContent = 'fiches lues, c’est fini';
             };
             t = setTimeout(suite, 400);
             return () => clearTimeout(t);
@@ -2769,15 +2769,14 @@ ${CALME}`,
           },
         },
         {
-          id: 'cuillere', name: 'Ça tourne en cuisine', idea: 'Une cuillère fait le tour de la casserole, vue de dessus, sans se presser.',
-          html: `<div class="z" role="status"><div class="c" aria-hidden="true"><div class="r"></div><div class="t"><i></i></div></div><span>Ça mijote…</span></div>`,
+          id: 'repere', name: 'Ça tourne à l’atelier', idea: 'Un repère fait le tour d’un cadran, vu de face, sans se presser.',
+          html: `<div class="z" role="status"><div class="c" aria-hidden="true"><div class="r"></div><div class="t"><i></i></div></div><span>Ça avance…</span></div>`,
           css: `
 .z { display: grid; justify-items: center; gap: 14px; font-size: 15px; }
 .c { position: relative; width: 104px; height: 104px; border: 5px solid var(--ink); border-radius: 50%; }
-.c::before { content: ""; position: absolute; left: 100%; top: 50%; width: 44px; height: 12px; margin: -6px 0 0 3px; border-radius: 0 6px 6px 0; background: var(--ink); }
 .r { position: absolute; inset: 7px; border-radius: 50%; background: conic-gradient(from 90deg, color-mix(in srgb, var(--accent) 22%, transparent), var(--accent)); animation: tourne 2.4s cubic-bezier(.45, .1, .55, .9) infinite; }
 .t { position: absolute; inset: 7px; animation: tourne 2.4s cubic-bezier(.45, .1, .55, .9) infinite; }
-.t i { position: absolute; right: 5px; top: 50%; width: 22px; height: 30px; margin-top: -15px; border-radius: 50%; background: var(--surface); border: 3px solid var(--ink); }
+.t i { position: absolute; right: 5px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 4px; background: var(--surface); border: 3px solid var(--ink); }
 @keyframes tourne { to { transform: rotate(1turn); } }
 ${CALME}`,
         },
@@ -2795,13 +2794,13 @@ p { margin: 0; padding: 0 16px; text-align: center; }
 @keyframes pose { from { opacity: 0; transform: translateY(6px); } }
 ${CALME}`,
           js(root) {
-            const t = setTimeout(() => { root.querySelector('.z').classList.add('pret'); root.querySelector('p').textContent = 'Soupe de courge, 35 min'; }, 5100);
+            const t = setTimeout(() => { root.querySelector('.z').classList.add('pret'); root.querySelector('p').textContent = 'Revue de projet, 35 min'; }, 5100);
             return () => clearTimeout(t);
           },
         },
         {
-          id: 'fiches', name: 'Fiches feuilletées', idea: 'Il feuillette tes recettes une à une, on lit les noms au passage.',
-          html: `<div class="z" role="status" aria-label="L’assistant feuillette tes recettes"><div class="f" aria-hidden="true"><i>Tarte</i><i>Curry</i><i>Crêpes</i><i>Soupe</i></div></div>`,
+          id: 'fiches', name: 'Fiches feuilletées', idea: 'Il feuillette tes fiches une à une, on lit les noms au passage.',
+          html: `<div class="z" role="status" aria-label="L’assistant feuillette tes fiches"><div class="f" aria-hidden="true"><i>Bilan</i><i>Budget</i><i>Démo</i><i>Revue</i></div></div>`,
           css: `
 .z { display: grid; place-items: center; width: 100%; height: 148px; perspective: 600px; }
 .f { position: relative; width: 150px; height: 96px; transform-style: preserve-3d; }

@@ -15,8 +15,8 @@
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<div class=\"ex-panel\">\n  <vg-disclosure heading=\"What we avoid\" detail=\"4 things\" open>Peanuts, shellfish, raw onion, and coriander when Jo is here.</vg-disclosure>\n  <vg-disclosure heading=\"Cravings\" detail=\"2 this week\">Something with chestnuts. A soup that is not orange.</vg-disclosure>\n  <vg-disclosure heading=\"Why it works\" detail=\"1 min read\">Salting the leeks first draws their water out, so the base stays crisp.</vg-disclosure>\n</div>",
-   "code": "<div class=\"ex-panel\">\n  <vg-disclosure heading=\"What we avoid\" detail=\"4 things\" open>Peanuts, shellfish, raw onion, and coriander when Jo is here.</vg-disclosure>\n  <vg-disclosure heading=\"Cravings\" detail=\"2 this week\">Something with chestnuts. A soup that is not orange.</vg-disclosure>\n  <vg-disclosure heading=\"Why it works\" detail=\"1 min read\">Salting the leeks first draws their water out, so the base stays crisp.</vg-disclosure>\n</div>",
+   "body": "<div class=\"ex-panel\">\n  <vg-disclosure heading=\"What to avoid on this trip\" detail=\"4 things\" open>Night flights, tight connections, far-off hotels, and early starts when Jo is travelling.</vg-disclosure>\n  <vg-disclosure heading=\"Requests\" detail=\"2 this week\">A window seat on the way back. A room that is not over the bar.</vg-disclosure>\n  <vg-disclosure heading=\"Why it works\" detail=\"1 min read\">Booking the train first fixes the arrival time, so the rest of the day falls into place.</vg-disclosure>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <vg-disclosure heading=\"What to avoid on this trip\" detail=\"4 things\" open>Night flights, tight connections, far-off hotels, and early starts when Jo is travelling.</vg-disclosure>\n  <vg-disclosure heading=\"Requests\" detail=\"2 this week\">A window seat on the way back. A room that is not over the bar.</vg-disclosure>\n  <vg-disclosure heading=\"Why it works\" detail=\"1 min read\">Booking the train first fixes the arrival time, so the rest of the day falls into place.</vg-disclosure>\n</div>",
    "react": ""
   },
   {
@@ -28,8 +28,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<vg-disclosure heading=\"Budget of the week\" detail=\"about 62 €\" framed open>\n  <p style=\"margin: 0\">Between 58 and 66 € for four dinners, 9 € under your limit. The cheese is a third of it.</p>\n</vg-disclosure>",
-   "code": "<vg-disclosure heading=\"Budget of the week\" detail=\"about 62 €\" framed open>\n  <p style=\"margin: 0\">Between 58 and 66 € for four dinners, 9 € under your limit. The cheese is a third of it.</p>\n</vg-disclosure>",
+   "body": "<vg-disclosure heading=\"Budget of the trip\" detail=\"about 620 €\" framed open>\n  <p style=\"margin: 0\">Between 580 and 660 € for three nights, 90 € under your limit. The hotel is a third of it.</p>\n</vg-disclosure>",
+   "code": "<vg-disclosure heading=\"Budget of the trip\" detail=\"about 620 €\" framed open>\n  <p style=\"margin: 0\">Between 580 and 660 € for three nights, 90 € under your limit. The hotel is a third of it.</p>\n</vg-disclosure>",
    "react": ""
   },
   {
@@ -41,8 +41,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<div class=\"ex-panel\">\n  <vg-disclosure heading=\"Everything that was changed in this card since the last time you opened it\" detail=\"11 changes\">The oven time, twice.</vg-disclosure>\n</div>",
-   "code": "<div class=\"ex-panel\">\n  <vg-disclosure heading=\"Everything that was changed in this card since the last time you opened it\" detail=\"11 changes\">The oven time, twice.</vg-disclosure>\n</div>",
+   "body": "<div class=\"ex-panel\">\n  <vg-disclosure heading=\"Everything that was changed in this card since the last time you opened it\" detail=\"11 changes\">The departure time, twice.</vg-disclosure>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <vg-disclosure heading=\"Everything that was changed in this card since the last time you opened it\" detail=\"11 changes\">The departure time, twice.</vg-disclosure>\n</div>",
    "react": ""
   }
  ],

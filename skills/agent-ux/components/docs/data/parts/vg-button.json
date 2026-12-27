@@ -61,14 +61,14 @@
   {
    "id": "far",
    "title": "Read from a distance",
-   "note": "Large, full width: 54 px high in the default brand, for a kitchen counter or a workshop.",
+   "note": "Large, full width: 54 px high in the default brand, for a warehouse bench or a workshop.",
    "stage": "pad",
    "width": 0,
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<div class=\"ex-narrow ex-stack\"><vg-button size=\"lg\" wide variant=\"primary\">Next: fold in the flour</vg-button><vg-button size=\"lg\" wide>Go back one step</vg-button></div>",
-   "code": "<div class=\"ex-narrow ex-stack\"><vg-button size=\"lg\" wide variant=\"primary\">Next: fold in the flour</vg-button><vg-button size=\"lg\" wide>Go back one step</vg-button></div>",
+   "body": "<div class=\"ex-narrow ex-stack\"><vg-button size=\"lg\" wide variant=\"primary\">Next: seal the carton</vg-button><vg-button size=\"lg\" wide>Go back one step</vg-button></div>",
+   "code": "<div class=\"ex-narrow ex-stack\"><vg-button size=\"lg\" wide variant=\"primary\">Next: seal the carton</vg-button><vg-button size=\"lg\" wide>Go back one step</vg-button></div>",
    "react": ""
   }
  ],

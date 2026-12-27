@@ -3,7 +3,7 @@ const rm = (c) => `\n@media (prefers-reduced-motion: reduce) { ${c}, ${c}::befor
 
 // ---- Ruban des sept jours
 const JOURS = [['L', 'Lundi', 35], ['M', 'Mardi', 50], ['M', 'Mercredi', 0], ['J', 'Jeudi', 40], ['V', 'Vendredi', 20], ['S', 'Samedi', 0], ['D', 'Dimanche', 0]];
-const jours = (f, extra = '') => `<div class="w" role="group" aria-label="Dîners prévus cette semaine">
+const jours = (f, extra = '') => `<div class="w" role="group" aria-label="Réunions prévues cette semaine">
 ${JOURS.map((d, i) => `  <button class="d" style="--i:${i}" aria-pressed="${!!d[2]}" aria-label="${d[1]}"${i === 3 ? ' aria-current="date"' : ''}>${f(d, i)}</button>`).join('\n')}${extra}
 </div>`;
 const W = `
@@ -19,7 +19,7 @@ const bascule = (root) => {
 
 const ruban = {
   id: 'ruban', name: 'Ruban des sept jours', size: 'm',
-  spec: 'Un cercle de 12 px par jour : vide, ou rempli à l’accent quand un dîner est prévu. Les pleins rebondissent l’un après l’autre.',
+  spec: 'Un cercle de 12 px par jour : vide, ou rempli à l’accent quand une réunion est prévue. Les pleins rebondissent l’un après l’autre.',
   trigger: 'touche un jour pour le remplir ou le vider',
   variants: [
     {
@@ -32,7 +32,7 @@ const ruban = {
       js: bascule,
     },
     {
-      id: 'assiettes', name: 'Assiettes', idea: 'Une place vide en pointillé, puis une assiette posée qui vacille avant de se caler.',
+      id: 'pions', name: 'Pions', idea: 'Une place vide en pointillé, puis un pion posé qui vacille avant de se caler.',
       html: jours((d) => `<i></i><span>${d[0]}</span>`),
       css: `${W}
 .d i { position: relative; width: 34px; height: 34px; border: 1.5px dashed var(--muted); border-radius: 50%; }
@@ -42,7 +42,7 @@ const ruban = {
       js: bascule,
     },
     {
-      id: 'temps', name: 'Temps de cuisine', idea: 'La hauteur dit combien de temps on cuisine : la soirée chargée saute aux yeux.',
+      id: 'temps', name: 'Temps de réunion', idea: 'La hauteur dit combien de temps on passe en réunion : la journée chargée saute aux yeux.',
       html: jours((d) => `<small>${d[2] || 30}</small><i style="--h:${(d[2] || 30) * 1.5}px"></i><span>${d[0]}</span>`),
       css: `${W}
 .d { height: 140px; align-content: end; gap: 5px; }
@@ -98,8 +98,8 @@ const ruban = {
       js: bascule,
     },
     {
-      id: 'midi-soir', name: 'Midi et soir', idea: 'Deux moitiés par jour : celle du haut pour midi, celle du bas pour le soir.',
-      html: jours((d) => `<i></i><i></i><span>${d[0]}</span>`).replace(/ aria-pressed="(true|false)" aria-label="(\w+)"/g, (_, on, j) => { const n = on === 'true' ? (j === 'Mardi' ? 2 : 1) : 0; return ` data-n="${n}" data-j="${j}" aria-label="${j} : ${['rien de prévu', 'soir prévu', 'midi et soir prévus'][n]}"`; }),
+      id: 'demi-journees', name: 'Matin et après-midi', idea: 'Deux moitiés par jour : celle du haut pour le matin, celle du bas pour l’après-midi.',
+      html: jours((d) => `<i></i><i></i><span>${d[0]}</span>`).replace(/ aria-pressed="(true|false)" aria-label="(\w+)"/g, (_, on, j) => { const n = on === 'true' ? (j === 'Mardi' ? 2 : 1) : 0; return ` data-n="${n}" data-j="${j}" aria-label="${j} : ${['rien de prévu', 'après-midi prévu', 'matin et après-midi prévus'][n]}"`; }),
       css: `${W}
 .d { gap: 3px; }
 .d i { position: relative; width: 34px; height: 16px; border-radius: 17px 17px 0 0; background: var(--sunken); box-shadow: inset 0 0 0 1.5px var(--line); overflow: hidden; }
@@ -108,7 +108,7 @@ const ruban = {
 .d i + i::before { transform: translateY(-101%); }
 .d[data-n="2"] i::before, .d[data-n="1"] i + i::before { transform: none; }${rm('.w')}`,
       js(root) {
-        const said = ['rien de prévu', 'soir prévu', 'midi et soir prévus'];
+        const said = ['rien de prévu', 'après-midi prévu', 'matin et après-midi prévus'];
         root.querySelectorAll('.d').forEach((b) => b.addEventListener('click', () => {
           b.dataset.n = (Number(b.dataset.n) + 1) % 3;
           b.setAttribute('aria-label', `${b.dataset.j} : ${said[b.dataset.n]}`);
@@ -130,8 +130,8 @@ const ruban = {
       js: bascule,
     },
     {
-      id: 'ronde', name: 'Table ronde', idea: 'La semaine en cercle, le total au milieu : chaque dîner prévu sort du total et rejoint sa place.',
-      html: jours((d) => `<span>${d[0]}</span>`, '\n  <p><b>4</b> dîners<br>prévus</p>').replace(/--i:(\d)/g, '--i:$1;--a:$1'),
+      id: 'ronde', name: 'Table ronde', idea: 'La semaine en cercle, le total au milieu : chaque réunion prévue sort du total et rejoint sa place.',
+      html: jours((d) => `<span>${d[0]}</span>`, '\n  <p><b>4</b> réunions<br>prévues</p>').replace(/--i:(\d)/g, '--i:$1;--a:$1'),
       css: `
 .w { position: relative; width: 236px; height: 236px; }
 .d { position: absolute; left: 94px; top: 94px; width: 48px; height: 48px; padding: 0; border: 1.5px dashed var(--muted); border-radius: 50%; background: var(--surface); font-weight: 600; cursor: pointer; transform: rotate(calc(var(--a) * 51.43deg)) translateY(-92px) rotate(calc(var(--a) * -51.43deg)); transition: background-color 180ms, color 180ms; animation: sort 560ms cubic-bezier(.3, 1.3, .5, 1) calc(var(--i) * 40ms) backwards; }
@@ -270,7 +270,7 @@ const ecouter = {
 .b span { font-size: 18px; }${rm('.b')}`,
       js(root) {
         const b = root.querySelector('.b'), t = b.querySelector('span');
-        const says = ['étape suivante', 'minuteur neuf minutes', 'répète la quantité'];
+        const says = ['étape suivante', 'minuteur neuf minutes', 'répète la consigne'];
         let timer, k = 0;
         const write = (n) => {
           const s = says[k % says.length];
@@ -288,7 +288,7 @@ const ecouter = {
       },
     },
     {
-      id: 'plein', name: 'Tout le panneau', idea: 'Le point envahit la surface : visible depuis l’autre bout de la cuisine.',
+      id: 'plein', name: 'Tout le panneau', idea: 'Le point envahit la surface : visible depuis l’autre bout de la pièce.',
       html: '<button class="b"><i></i><span>Micro coupé</span></button>',
       css: `
 .b { position: relative; display: flex; align-items: end; width: 100%; height: 116px; padding: 14px 16px; border: 1.5px solid var(--ink); border-radius: var(--r); background: none; font-size: 24px; font-weight: 700; overflow: hidden; cursor: pointer; }
@@ -310,14 +310,14 @@ const reflexion = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Un point clignote après la phrase.',
-      html: '<p class="a" role="status">Cherche un dîner <i></i></p>',
+      html: '<p class="a" role="status">Cherche un créneau <i></i></p>',
       css: `${A}
 .a i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: bat 900ms ease-in-out infinite; }
 @keyframes bat { 50% { opacity: .25; } }${rm('.a')}`,
     },
     {
-      id: 'saute', name: 'Saute-mouton', idea: 'Le dernier point saute par-dessus les autres : ça avance, sans jamais presser.',
-      html: '<p class="a" role="status">Cherche un dîner <span aria-hidden="true"><i></i><i></i><i></i></span></p>',
+      id: 'saute', name: 'Saut par-dessus', idea: 'Le dernier point saute par-dessus les autres : ça avance, sans jamais presser.',
+      html: '<p class="a" role="status">Cherche un créneau <span aria-hidden="true"><i></i><i></i><i></i></span></p>',
       css: `${A}
 .a span { display: flex; gap: 5px; }
 .a i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: recule 820ms ease-in-out infinite; }
@@ -327,7 +327,7 @@ const reflexion = {
     },
     {
       id: 'orbite', name: 'Orbite', idea: 'Une petite bille tourne autour du point, vite puis lentement : discret, mais jamais figé.',
-      html: '<p class="a" role="status"><i></i> Cherche un dîner</p>',
+      html: '<p class="a" role="status"><i></i> Cherche un créneau</p>',
       css: `${A}
 .a i { position: relative; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line); animation: tour 1.3s cubic-bezier(.6, .1, .3, .9) infinite; }
 .a i::before, .a i::after { content: ""; position: absolute; border-radius: 50%; }
@@ -336,16 +336,16 @@ const reflexion = {
 @keyframes tour { to { rotate: 1turn; } }${rm('.a')}`,
     },
     {
-      id: 'pate', name: 'Pâte', idea: 'Une boule qu’on pétrit : le mouvement est lent et mou, il fait patienter sans tension.',
-      html: '<p class="a" role="status"><i></i> Cherche un dîner</p>',
+      id: 'molle', name: 'Forme molle', idea: 'Une forme qu’on malaxe : le mouvement est lent et mou, il fait patienter sans tension.',
+      html: '<p class="a" role="status"><i></i> Cherche un créneau</p>',
       css: `${A}
 .a { gap: 14px; }
-.a i { width: 34px; height: 30px; background: var(--accent); border-radius: 50%; animation: petrit 2.6s ease-in-out infinite; }
-@keyframes petrit { 0%, 100% { border-radius: 58% 42% 45% 55% / 52% 60% 40% 48%; transform: none; } 25% { border-radius: 40% 60% 62% 38% / 60% 42% 58% 40%; transform: scale(1.16, .8) translateY(3px); } 50% { border-radius: 62% 38% 40% 60% / 42% 55% 45% 58%; transform: scale(.86, 1.12) rotate(14deg); } 75% { border-radius: 45% 55% 55% 45% / 58% 45% 55% 42%; transform: scale(1.12, .86) rotate(-6deg) translateY(2px); } }${rm('.a')}`,
+.a i { width: 34px; height: 30px; background: var(--accent); border-radius: 50%; animation: malaxe 2.6s ease-in-out infinite; }
+@keyframes malaxe { 0%, 100% { border-radius: 58% 42% 45% 55% / 52% 60% 40% 48%; transform: none; } 25% { border-radius: 40% 60% 62% 38% / 60% 42% 58% 40%; transform: scale(1.16, .8) translateY(3px); } 50% { border-radius: 62% 38% 40% 60% / 42% 55% 45% 58%; transform: scale(.86, 1.12) rotate(14deg); } 75% { border-radius: 45% 55% 55% 45% / 58% 45% 55% 42%; transform: scale(1.12, .86) rotate(-6deg) translateY(2px); } }${rm('.a')}`,
     },
     {
       id: 'crayon', name: 'Coup de crayon', idea: 'Un gribouillis se trace sous la phrase puis s’efface : quelqu’un prend des notes.',
-      html: '<p class="a" role="status">Cherche un dîner<svg viewBox="0 0 150 14" aria-hidden="true"><path pathLength="1" d="M2 9c8-9 12-9 14-3s6 6 11-1 9-6 12 0 8 5 13-1 8-5 12 1 8 5 12-1 9-5 12 0 8 6 13 0 8-6 12-1 8 6 13 0 9-5 20-1"/></svg></p>',
+      html: '<p class="a" role="status">Cherche un créneau<svg viewBox="0 0 150 14" aria-hidden="true"><path pathLength="1" d="M2 9c8-9 12-9 14-3s6 6 11-1 9-6 12 0 8 5 13-1 8-5 12 1 8 5 12-1 9-5 12 0 8 6 13 0 8-6 12-1 8 6 13 0 9-5 20-1"/></svg></p>',
       css: `
 .a { display: inline-grid; gap: 4px; margin: 0; font-size: 18px; font-weight: 600; }
 .a svg { width: 150px; height: 14px; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
@@ -354,7 +354,7 @@ const reflexion = {
     },
     {
       id: 'dit', name: 'Ce qu’il fait', idea: 'Pas de point : la phrase change et raconte chaque vérification en cours.',
-      html: '<div class="a" role="status" aria-label="L’assistant cherche un dîner"><span aria-hidden="true"><b>Lit tes placards</b><b>Écarte les noix</b><b>Compare 12 recettes</b><b>Lit tes placards</b></span></div>',
+      html: '<div class="a" role="status" aria-label="L’assistant cherche un créneau"><span aria-hidden="true"><b>Lit ton agenda</b><b>Écarte les doublons</b><b>Compare 12 fiches</b><b>Lit ton agenda</b></span></div>',
       css: `
 .a { height: 34px; overflow: hidden; }
 .a span { display: grid; animation: defile 6s cubic-bezier(.7, 0, .2, 1) infinite; }
@@ -362,8 +362,8 @@ const reflexion = {
 @keyframes defile { 0%, 26% { transform: none; } 33%, 59% { transform: translateY(-34px); } 66%, 93% { transform: translateY(-68px); } 100% { transform: translateY(-102px); } }${rm('.a')}`,
     },
     {
-      id: 'fouet', name: 'Fouet', idea: 'Un fouet bat dans son bol : l’attente appartient à la cuisine.',
-      html: '<p class="a" role="status"><svg viewBox="0 0 64 60" aria-hidden="true"><g><path d="M32 4v18"/><path class="f" d="M32 21c-9 6-9 18 0 22 9-4 9-16 0-22zM32 21v22"/></g><path class="o" d="M6 34h52c0 13-9 21-19 21H25C15 55 6 47 6 34z"/></svg>Cherche un dîner</p>',
+      id: 'metronome', name: 'Métronome', idea: 'Un métronome bat la mesure : l’attente a son rythme.',
+      html: '<p class="a" role="status"><svg viewBox="0 0 64 60" aria-hidden="true"><g><path d="M32 42V5"/><path class="f" d="M26 12h12v8H26z"/></g><path class="o" d="M16 36h32l8 20H8z"/></svg>Cherche un créneau</p>',
       css: `${A}
 .a { gap: 14px; }
 .a svg { width: 64px; height: 60px; fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -375,7 +375,7 @@ const reflexion = {
     },
     {
       id: 'grille', name: 'Neuf cases', idea: 'Un carré de neuf points s’allume en spirale, net et sec, comme un petit écran.',
-      html: '<p class="a" role="status"><span aria-hidden="true"><i style="--o:0"></i><i style="--o:1"></i><i style="--o:2"></i><i style="--o:7"></i><i style="--o:8"></i><i style="--o:3"></i><i style="--o:6"></i><i style="--o:5"></i><i style="--o:4"></i></span> Cherche un dîner</p>',
+      html: '<p class="a" role="status"><span aria-hidden="true"><i style="--o:0"></i><i style="--o:1"></i><i style="--o:2"></i><i style="--o:7"></i><i style="--o:8"></i><i style="--o:3"></i><i style="--o:6"></i><i style="--o:5"></i><i style="--o:4"></i></span> Cherche un créneau</p>',
       css: `${A}
 .a { gap: 14px; }
 .a span { display: grid; grid-template-columns: repeat(3, 7px); gap: 3px; }
@@ -384,7 +384,7 @@ const reflexion = {
     },
     {
       id: 'goutte', name: 'Goutte', idea: 'Une goutte se forme, tombe et s’étale : un rythme de robinet, lent et régulier.',
-      html: '<p class="a" role="status"><i></i>Cherche un dîner</p>',
+      html: '<p class="a" role="status"><i></i>Cherche un créneau</p>',
       css: `
 .a { display: grid; justify-items: center; gap: 12px; margin: 0; }
 .a i { position: relative; width: 60px; height: 58px; border-top: 2px solid var(--ink); }
@@ -464,7 +464,7 @@ const alertes = {
       js: alerte,
     },
     {
-      id: 'allume', name: 'Tout le bouton', idea: 'Sans alerte, la case n’est qu’un contour ; à la première, elle s’allume tout entière et se voit depuis la cuisine.',
+      id: 'allume', name: 'Tout le bouton', idea: 'Sans alerte, la case n’est qu’un contour ; à la première, elle s’allume tout entière et se voit de loin.',
       html: `<button class="c" aria-label="Alertes : 3">${CLOCHE}<b>3</b></button>`,
       css: `${C}
 .c { display: flex; align-items: center; justify-content: center; gap: 8px; width: 104px; height: 56px; overflow: hidden; border: 2px solid var(--alert); color: var(--alert-ink); }
@@ -528,7 +528,7 @@ const alertes = {
     },
     {
       id: 'annonce', name: 'Annonce puis chiffre', idea: 'L’alerte dit d’abord de quoi il s’agit, puis se range en chiffre.',
-      html: `<button class="c v" aria-label="Alertes : 3">${CLOCHE}<em>Léa partage un curry</em><span>3</span></button>`,
+      html: `<button class="c v" aria-label="Alertes : 3">${CLOCHE}<em>Léa partage une fiche</em><span>3</span></button>`,
       css: `${C}
 .c { width: 224px; justify-items: start; padding-left: 8px; }
 .c span { position: absolute; left: 28px; top: 4px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 10px; background: var(--alert); color: var(--alert-ink); font-size: 13px; font-weight: 700; }
@@ -537,7 +537,7 @@ const alertes = {
 @keyframes annonce { 0%, 100% { clip-path: inset(0 100% 60% 0 round 18px); } 14%, 80% { clip-path: inset(0 0 0 0 round 0 18px 18px 18px); } }${rm('.c')}`,
       js(root) {
         const b = root.querySelector('.c'), t = b.querySelector('em'), c = b.querySelector('span');
-        const news = ['Paul a pris le lait', 'Le poisson est à finir', 'Léa partage un curry'];
+        const news = ['Paul a pris une tâche', 'Le devis est à finir', 'Léa partage une fiche'];
         let n = 3;
         b.addEventListener('click', () => {
           t.textContent = news[n % 3];
@@ -578,7 +578,7 @@ const alertes = {
 };
 
 // ---- Compteur neutre
-const LIENS = [['Recettes', 48, 2], ['Achats', 12, 5], ['Messages', 3, 1]];
+const LIENS = [['Fiches', 48, 2], ['Commandes', 12, 5], ['Messages', 3, 1]];
 const liens = (f) => `<div class="m">
 ${LIENS.map((l, i) => `  <button class="l"${i ? '' : ' aria-current="page"'}>${f(l)}</button>`).join('\n')}
 </div>`;
@@ -613,7 +613,7 @@ const neutre = {
       js: choix,
     },
     {
-      id: 'carte', name: 'Carte de restaurant', idea: 'Des points relient le nom au nombre, et défilent vers lui au survol.',
+      id: 'carte', name: 'Sommaire', idea: 'Des points relient le nom au nombre, et défilent vers lui au survol.',
       html: liens((l) => `${l[0]}<i></i><span>${l[1]}</span>`),
       css: `${M}
 .l { padding: 0 2px; }
@@ -626,7 +626,7 @@ const neutre = {
       js: choix,
     },
     {
-      id: 'phrase', name: 'Le nombre d’abord', idea: '« 48 recettes » se lit comme une phrase, et les nombres s’alignent en colonne.',
+      id: 'phrase', name: 'Le nombre d’abord', idea: '« 48 fiches » se lit comme une phrase, et les nombres s’alignent en colonne.',
       html: liens((l) => `<b>${l[1]}</b><span>${l[0].toLowerCase()}</span>`),
       css: `${M}
 .l { gap: 8px; padding: 0; }
@@ -704,7 +704,7 @@ const neutre = {
     },
     {
       id: 'dernier', name: 'Et le dernier', idea: 'Sous chaque nom, la dernière chose arrivée : on sait ce que compte le nombre avant d’ouvrir.',
-      html: liens((l) => `<b>${l[0]}</b><span>${l[1]}</span><small>${{ Recettes: 'Gratin de courge, hier', Achats: 'Crème, ce matin', Messages: 'Léa, il y a 5 min' }[l[0]]}</small>`),
+      html: liens((l) => `<b>${l[0]}</b><span>${l[1]}</span><small>${{ Fiches: 'Plan de lancement, hier', Commandes: 'Cahiers, ce matin', Messages: 'Léa, il y a 5 min' }[l[0]]}</small>`),
       css: `${M}
 .l { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-content: center; min-height: 64px; padding: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
 .l b { font-weight: 500; transition: font-weight 160ms; }
@@ -722,7 +722,7 @@ const neutre = {
 };
 
 // ---- Initiale de compte
-const biscuit = Array.from({ length: 168 }, (_, i) => { const a = (i / 168) * 2 * Math.PI, r = 25 + 2 * Math.cos(14 * a); return `${i ? 'L' : 'M'}${(28 + r * Math.cos(a)).toFixed(1)} ${(28 + r * Math.sin(a)).toFixed(1)}`; }).join('');
+const dents = Array.from({ length: 168 }, (_, i) => { const a = (i / 168) * 2 * Math.PI, r = 25 + 2 * Math.cos(14 * a); return `${i ? 'L' : 'M'}${(28 + r * Math.cos(a)).toFixed(1)} ${(28 + r * Math.sin(a)).toFixed(1)}`; }).join('');
 const initiale = {
   id: 'initiale', name: 'Initiale de compte', size: 's',
   spec: 'Un rond bordé de 36 px avec deux lettres, dans l’en-tête. Aucun mouvement.',
@@ -747,8 +747,8 @@ const initiale = {
 .c:hover span, .c:focus-visible span, .c:active span { grid-template-columns: 1fr; }${rm('.c')}`,
     },
     {
-      id: 'biscuit', name: 'Biscuit', idea: 'Un bord dentelé de petit-beurre qui roule sous les lettres, sans les faire tourner.',
-      html: `<button class="c" aria-label="Compte de Camille Moreau"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="${biscuit}z"/></svg><span>CM</span></button>`,
+      id: 'dentele', name: 'Bord dentelé', idea: 'Un bord en dents de scie douces qui roule sous les lettres, sans les faire tourner.',
+      html: `<button class="c" aria-label="Compte de Camille Moreau"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="${dents}z"/></svg><span>CM</span></button>`,
       css: `
 .c { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--accent-ink); cursor: pointer; }
 .c > * { grid-area: 1 / 1; }
@@ -758,7 +758,7 @@ const initiale = {
 .c:active svg { scale: .92; }${rm('.c')}`,
     },
     {
-      id: 'monogramme', name: 'Monogramme', idea: 'Sans cadre : deux grandes lettres croisées, brodées comme sur un torchon, qui se séparent.',
+      id: 'monogramme', name: 'Monogramme', idea: 'Sans cadre : deux grandes lettres croisées, brodées comme sur une chemise, qui se séparent.',
       html: '<button class="c" aria-label="Compte de Camille Moreau"><b>C</b><b>M</b></button>',
       css: `
 .c { display: flex; align-items: center; min-width: 64px; height: 56px; padding: 0 8px; border: 0; background: none; cursor: pointer; }
@@ -780,8 +780,8 @@ const initiale = {
 .c:hover b:last-child, .c:focus-visible b:last-child { transform: translate(-5px, 5px); }${rm('.c')}`,
     },
     {
-      id: 'couverts', name: 'Mon couvert', idea: 'Une assiette à son nom, fourchette et couteau de part et d’autre qui s’écartent.',
-      html: '<button class="c" aria-label="Compte de Camille Moreau"><svg viewBox="0 0 88 56" aria-hidden="true"><path class="g" d="M8 8v10a5 5 0 0 0 10 0V8M13 8v40"/><circle cx="44" cy="28" r="22"/><path class="d" d="M75 48V8c6 3 7 14 5 22h-5"/></svg><span>CM</span></button>',
+      id: 'crochets', name: 'Entre crochets', idea: 'Un rond à son nom, deux crochets de part et d’autre qui s’écartent.',
+      html: '<button class="c" aria-label="Compte de Camille Moreau"><svg viewBox="0 0 88 56" aria-hidden="true"><path class="g" d="M16 8H8v40h8"/><circle cx="44" cy="28" r="22"/><path class="d" d="M72 8h8v40h-8"/></svg><span>CM</span></button>',
       css: `
 .c { display: grid; place-items: center; width: 92px; height: 60px; padding: 0; border: 0; border-radius: var(--r); background: none; cursor: pointer; }
 .c > * { grid-area: 1 / 1; }
@@ -792,7 +792,7 @@ const initiale = {
 .c:hover .d, .c:focus-visible .d { transform: translateX(3px) rotate(14deg); }${rm('.c')}`,
     },
     {
-      id: 'proches', name: 'Avec les tiens', idea: 'Ceux de la maison se tiennent derrière toi : on voit d’un coup que le compte est partagé, et avec qui.',
+      id: 'equipe', name: 'Avec les tiens', idea: 'Ceux de l’équipe se tiennent derrière toi : on voit d’un coup que le compte est partagé, et avec qui.',
       html: '<button class="c" aria-label="Compte de Camille Moreau, partagé avec Léa, Paul et Zoé"><b>CM</b><i>L</i><i>P</i><i>Z</i></button>',
       css: `
 .c { position: relative; width: 118px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: none; cursor: pointer; }
@@ -833,7 +833,7 @@ const initiale = {
 
 // ---- Bouton radio
 const QUI = [['Moi seul', 'Personne d’autre ne la voit.'], ['Mes contacts', 'Léa, Paul et 3 autres la verront.'], ['Tout le monde', 'Elle aura une page publique.']];
-const radios = (f, after = '') => `<fieldset class="g"><legend>Qui voit cette recette ?</legend><div class="x">
+const radios = (f, after = '') => `<fieldset class="g"><legend>Qui voit cette fiche ?</legend><div class="x">
 ${QUI.map((q, i) => `  <label class="o"><input type="radio" name="qui"${i ? '' : ' checked'}>${f(q, i)}</label>`).join('\n')}${after}
 </div></fieldset>`;
 const G = `
@@ -954,9 +954,9 @@ const radio = {
 };
 
 // ---- Puce et numéro d'étape
-const PAS = [['Fais revenir l’oignon', 5], ['Verse le riz, remue', 3], ['Ajoute le bouillon', 18]];
+const PAS = [['Relis le brief', 5], ['Note les points, trie', 3], ['Rédige la synthèse', 18]];
 const etapes = (f, u = (q, n) => `${q} ${n}`) => `<div class="p">
-  <ul><li>${u('300 g', 'de riz rond')}</li><li>${u('1', 'oignon')}</li></ul>
+  <ul><li>${u('2', 'pages de notes')}</li><li>${u('1', 'modèle')}</li></ul>
   <ol>
 ${PAS.map((p, i) => `    <li><button aria-pressed="false">${f(p, i + 1)}<span>${p[0]}</span></button></li>`).join('\n')}
   </ol>
@@ -970,7 +970,7 @@ const P = `
 .p [aria-pressed=true] span { color: var(--muted); text-decoration: line-through; }`;
 const numero = {
   id: 'etape', name: 'Puce et numéro d’étape', size: 'm',
-  spec: 'Un point standard devant les ingrédients, un chiffre gras à l’accent devant les étapes. Aucun mouvement.',
+  spec: 'Un point standard devant les éléments, un chiffre gras à l’accent devant les étapes. Aucun mouvement.',
   trigger: 'touche une étape pour la marquer faite, puis encore pour revenir',
   variants: [
     {
@@ -994,7 +994,7 @@ const numero = {
       js: bascule,
     },
     {
-      id: 'fil', name: 'Fil', idea: 'Un seul fil relie ingrédients et étapes, et se colore à mesure qu’on avance.',
+      id: 'fil', name: 'Fil', idea: 'Un seul fil relie éléments et étapes, et se colore à mesure qu’on avance.',
       html: etapes((p, n) => `<b>${n}</b>`),
       css: `${P}
 .p ul { margin: 0; }
@@ -1049,7 +1049,7 @@ const numero = {
       js: bascule,
     },
     {
-      id: 'minutes', name: 'En minutes', idea: 'La marque donne la durée, un point par minute ; devant l’ingrédient, sa quantité.',
+      id: 'minutes', name: 'En minutes', idea: 'La marque donne la durée, un point par minute ; devant l’élément, sa quantité.',
       html: etapes((p) => `<b>${p[1]} min<i>${'<u></u>'.repeat(p[1])}</i></b>`, (q, n) => `<b>${q}</b>${n}`),
       css: `${P}
 .p ul li b { width: 66px; margin-right: 14px; text-align: right; }
@@ -1087,7 +1087,7 @@ const ICO = {
   Dupliquer: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>',
   Supprimer: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></svg>',
 };
-const fiche = (f = (a) => a, p = '<i></i><i></i><i></i>') => `<div class="k"><strong>Risotto aux cèpes</strong><button class="t" aria-expanded="false" aria-label="Plus d’actions">${p}</button>
+const fiche = (f = (a) => a, p = '<i></i><i></i><i></i>') => `<div class="k"><strong>Plan de lancement</strong><button class="t" aria-expanded="false" aria-label="Plus d’actions">${p}</button>
   <div class="n">${Object.keys(ICO).map((a) => `<button data-a="${a}">${f(a)}</button>`).join('')}</div>
   <p class="s" role="status"></p></div>`;
 const K = `
@@ -1238,9 +1238,9 @@ const suspension = {
       js: menu,
     },
     {
-      id: 'dos', name: 'Au dos de la fiche', idea: 'La fiche se retourne : devant la recette, derrière ce qu’on peut en faire.',
-      html: `<div class="k"><div class="f"><div class="r"><strong>Risotto aux cèpes</strong><span>40 min, 4 personnes</span><button class="t" aria-expanded="false" aria-label="Plus d’actions"><i></i><i></i><i></i></button><p class="s" role="status"></p></div>
-  <div class="v">${Object.keys(ICO).map((a) => `<button data-a="${a}">${a}</button>`).join('')}<button>← La recette</button></div></div></div>`,
+      id: 'dos', name: 'Au dos de la fiche', idea: 'La fiche se retourne : devant la fiche, derrière ce qu’on peut en faire.',
+      html: `<div class="k"><div class="f"><div class="r"><strong>Plan de lancement</strong><span>40 min, 4 personnes</span><button class="t" aria-expanded="false" aria-label="Plus d’actions"><i></i><i></i><i></i></button><p class="s" role="status"></p></div>
+  <div class="v">${Object.keys(ICO).map((a) => `<button data-a="${a}">${a}</button>`).join('')}<button>← La fiche</button></div></div></div>`,
       css: `
 .k { width: min(100%, 280px); height: 200px; perspective: 900px; }
 .f { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 560ms cubic-bezier(.5, 0, .2, 1); }

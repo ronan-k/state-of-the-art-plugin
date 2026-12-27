@@ -1,4 +1,4 @@
-<vg-example id="overview" title="Four figures of a recipe" note="Small label, large value. Change the number of people: the values that move take their place from the right side." width="560" card>
+<vg-example id="overview" title="Four figures of an event" note="Small label, large value. Change the number of people: the values that move take their place from the right side." width="560" card>
   <vg-figure id="fg" framed></vg-figure>
   <div class="ex-bar" data-nocode>
     <button type="button" id="fg-less">Fewer people</button>
@@ -10,8 +10,8 @@
     const show = () => {
       fig.items = [
         { label: 'People', value: String(people) },
-        { label: 'Preparation', value: String(12 + people * 2), unit: 'min' },
-        { label: 'Oven', value: '35', unit: 'min' },
+        { label: 'Set-up', value: String(12 + people * 2), unit: 'min' },
+        { label: 'Session', value: '35', unit: 'min' },
         { label: 'About', value: (people * 2.35).toFixed(2).replace('.', ','), unit: '€', note: '2,35 € each' },
       ];
     };

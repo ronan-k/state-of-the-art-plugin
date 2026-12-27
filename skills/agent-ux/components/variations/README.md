@@ -1,6 +1,6 @@
 # Variations: ordinary interface elements, many ways
 
-120 elements of an everyday app (buttons, fields, lists, messages, drawers, waiting states, an assistant that acts, whole page layouts), 986 versions that differ in form and motion, not in colour. The examples come from a meal-planning app and their text is in French. Open `variations/index.html` to see them live, pick, and download the code; or take one version with `node tools/variations-get.mjs <section>/<element> <version>`. Index: [`../../components-variations.md`](../../components-variations.md).
+120 elements of an everyday app (buttons, fields, lists, messages, drawers, waiting states, an assistant that acts, whole page layouts), 986 versions that differ in form and motion, not in colour. The examples come from a team-workspace app ("Équipe") and their text is in French. Open `variations/index.html` to see them live, pick, and download the code; or take one version with `node tools/variations-get.mjs <section>/<element> <version>`. Index: [`../../components-variations.md`](../../components-variations.md).
 
 ## Data contract (`data/<section>.js`)
 
@@ -23,7 +23,7 @@ export default {
 
 - The FIRST variant is always `actuel`: the inventory followed to the letter (sizes, durations, curve).
 - Then at least 6 variations, each a different idea: another shape, structure, place of the information or way of moving. Never the same thing with another radius or duration.
-- `html` holds the element alone, with real French content from a meal-planning app (recettes, semaine, achats, proches). `css` is plain CSS with short class names. `js` is optional, receives the shadow root, and returns a cleanup when it starts timers.
+- `html` holds the element alone, with real French content from a team-workspace app (fiches, semaine, fournitures, proches). `css` is plain CSS with short class names. `js` is optional, receives the shadow root, and returns a cleanup when it starts timers.
 - Each variant lives in its own shadow root and must work alone when copied: no imports, no kit parts, no images or fonts from elsewhere, no `:host`, `<script>` or inline handlers, no `document.querySelector` or `getElementById` (use `root.querySelector`), keyframes and classes local. The shadow root has `box-sizing: border-box`, inherited font and `color: var(--ink)` already.
 - Colours are roles only, never a raw colour: `--accent --accent-ink --ink --muted --line --surface --sunken --alert --alert-ink --ok --warn`. Tints: `color-mix(in srgb, var(--accent) 12%, transparent)`. Radius: `var(--r)` unless the shape is the idea. Curve: `var(--ease)` or your own. Font: inherited. Any accent can be chosen by the owner, so never use `--accent` for small text: use `--ink`.
 - Works in light and dark, with the keyboard (real `<button>`, `<input>`, visible focus), targets 44px or more, text 13px or more, contrast 4.5:1. Honour `prefers-reduced-motion`.

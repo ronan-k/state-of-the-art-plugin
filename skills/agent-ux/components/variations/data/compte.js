@@ -1,6 +1,22 @@
 // The people around you and your own settings: contacts, groups, preferences, sign-in. Same frame and drawings as dispositions.js.
 // Nothing here is real: no e-mail leaves, no code is checked anywhere but in the card.
-import { T, tel, fix, plat } from './dispositions.js';
+import { T, tel, fix } from './dispositions.js';
+
+// Neutral workspace drawings (documents, boxes, calendar), coloured by the frame's .d classes.
+const FORMES = {
+  doc: '<path class="dw" d="M10 4h20l8 8v32H10z"/><path class="da" d="M30 4l8 8h-8z"/><path class="de" d="M15 18h18v3H15zM15 26h18v3H15zM15 34h12v3H15z"/>',
+  boite: '<path class="dh" d="M6 16h36v26H6z"/><path class="dg" d="M4 8h40v10H4z"/><path class="de" d="M18 24h12v4H18z"/>',
+  agenda: '<rect class="dw" x="6" y="9" width="36" height="33" rx="4"/><path class="da" d="M6 13q0-4 4-4h28q4 0 4 4v6H6z"/><path class="de" d="M13 4h4v9h-4zM31 4h4v9h-4zM13 25h6v5h-6zM22 25h6v5h-6zM31 25h5v5h-5zM13 33h6v5h-6z"/>',
+  dossier: '<path class="dg" d="M4 10h15l4 5h21v5H4z"/><path class="dh" d="M4 18h40v24H4z"/><path class="dw" d="M14 26h20v8H14z"/>',
+  graphe: '<rect class="dw" x="4" y="6" width="40" height="36" rx="4"/><path class="da" d="M11 26h6v11h-6zM21 18h6v19h-6zM31 12h6v25h-6z"/>',
+  note: '<path class="dh" d="M7 7h34v24L31 42H7z"/><path class="dg" d="M31 42V31h10z"/><path class="de" d="M13 15h22v3H13zM13 23h22v3H13z"/>',
+  bulle: '<path class="da" d="M4 8h40v26H22l-10 9v-9H4z"/><path class="dw" d="M11 16h26v3H11zM11 23h18v3H11z"/>',
+  coche: '<circle class="dj" cx="24" cy="24" r="20"/><path class="dw" d="M12 25l5-5 5 5 10-11 5 5-15 16z"/>',
+  rouleau: '<circle class="db" cx="24" cy="24" r="20"/><circle class="dw" cx="24" cy="24" r="9"/><circle class="de" cx="24" cy="24" r="4"/>',
+  crayon: '<path class="dg" d="M8 32L32 8l8 8-24 24z"/><path class="dh" d="M8 32l8 8-11 3z"/><path class="de" d="M32 8l3-3q2-2 4 0l4 4q2 2 0 4l-3 3z"/>',
+};
+const PLAT_F = { guide: 'doc', bilan: 'graphe', charte: 'dossier', budget: 'note', notes: 'bulle', revue: 'agenda', suivi: 'coche', synthese: 'doc' };
+const plat = (id) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${FORMES[PLAT_F[id]]}</svg>`;
 
 const B = `${T}
 [hidden] { display: none !important; }
@@ -60,7 +76,7 @@ input { flex: 1; min-width: 0; height: 44px; padding: 0 10px; border: 1px solid 
     },
     {
       id: 'un-champ', name: 'Un seul champ', idea: 'Le même champ cherche et invite. Tout le monde est dans une seule liste, avec sa réponse au bout de la ligne.',
-      html: fix(`<h2>Tes proches</h2><form novalidate><input aria-label="Un prénom ou une adresse e-mail" placeholder="Un prénom ou un e-mail" autocomplete="off"><button hidden>Inviter</button></form><p class="e" role="status"></p><ul></ul><button class="li">Copier mon lien d’invitation</button>`),
+      html: fix(`<h2>Ton équipe</h2><form novalidate><input aria-label="Un prénom ou une adresse e-mail" placeholder="Un prénom ou un e-mail" autocomplete="off"><button hidden>Inviter</button></form><p class="e" role="status"></p><ul></ul><button class="li">Copier mon lien d’invitation</button>`),
       css: `${B}
 .fix { padding: 22px 0 0; }
 h2 { padding: 0 20px; font-size: 28px; letter-spacing: -.02em; }
@@ -193,7 +209,7 @@ form button { padding: 0 14px; font-weight: 700; }
     },
     {
       id: 'portraits', name: 'Portraits', idea: 'Une page de visages, sans boutons. On en touche un, le bas de l’écran monte avec tout ce qu’on peut faire.',
-      html: fix(`<h2>Autour de ta table</h2><div class="g"></div><p class="e" role="status"></p><section inert><button class="x" aria-label="Fermer">×</button><h3></h3><p class="q"></p><form novalidate hidden><input type="email" aria-label="Adresse e-mail" placeholder="Son e-mail" autocomplete="off"></form><div class="a"></div></section>`),
+      html: fix(`<h2>Autour de toi</h2><div class="g"></div><p class="e" role="status"></p><section inert><button class="x" aria-label="Fermer">×</button><h3></h3><p class="q"></p><form novalidate hidden><input type="email" aria-label="Adresse e-mail" placeholder="Son e-mail" autocomplete="off"></form><div class="a"></div></section>`),
       css: `${B}
 .fix { padding: 24px 20px 0; }
 h2 { font-size: 28px; font-weight: 500; letter-spacing: -.02em; }
@@ -223,7 +239,7 @@ input { width: 100%; height: 50px; margin-bottom: 12px; padding: 0 18px; border:
         const el = (t, x, c) => { const n = root.ownerDocument.createElement(t); n.textContent = x || ''; if (c) n.className = c; return n; };
         const f = root.querySelector('.fix'), g = root.querySelector('.g'), s = root.querySelector('section'), e = root.querySelector('.e'), h = root.querySelector('h3'), q = root.querySelector('.q'), a = root.querySelector('.a'), fo = root.querySelector('form'), i = root.querySelector('input');
         const gens = [['Paul', 'recue'], ['Léa', 'contact'], ['Karim', 'contact'], ['Jeanne', 'contact'], ['Inès', 'envoyee'], ['Hugo', 'idee'], ['Nora', 'idee']].map(([n, k]) => ({ n, k }));
-        const dit = { recue: 'Aimerait voir ce que tu cuisines. Vous êtes tous les deux dans Dîners du jeudi.', contact: 'Voit tes recettes partagées, et toi les siennes.', envoyee: 'N’a pas encore répondu à ta demande d’hier.', idee: 'Cuisine souvent avec Karim. Tu le connais peut-être.' };
+        const dit = { recue: 'Aimerait voir sur quoi tu travailles. Vous êtes tous les deux dans Points du jeudi.', contact: 'Voit tes fiches partagées, et toi les siennes.', envoyee: 'N’a pas encore répondu à ta demande d’hier.', idee: 'Travaille souvent avec Karim. Tu le connais peut-être.' };
         const actes = { recue: [['Pas maintenant', ''], ['Accepter', 'contact', 1]], contact: [['Retirer', 'idee']], envoyee: [['Annuler la demande', 'idee']], idee: [['Proposer', 'envoyee', 1]] };
         let b = null;
         const ferme = () => { if (!b) return; f.classList.remove('ouvert'); s.inert = true; b.setAttribute('aria-expanded', false); b.focus({ preventScroll: true }); b = null; };
@@ -259,8 +275,8 @@ input { width: 100%; height: 50px; margin-bottom: 12px; padding: 0 18px; border:
       },
     },
     {
-      id: 'repertoire', name: 'Répertoire', idea: 'Un vrai carnet d’adresses : une page par personne, avec son plat. On prend un onglet, la page tourne.',
-      html: fix(`<div class="c">${[['Hugo', 'idee', 'omelette', 'hugo@exemple.fr', 'Fait l’omelette comme personne.'], ['Inès', 'envoyee', 'soupe', 'ines@exemple.fr', 'Toujours une soupe d’avance.'], ['Jeanne', 'contact', 'tarte', 'jeanne@exemple.fr', 'Double toujours le citron.'], ['Karim', 'contact', 'pates', 'karim@exemple.fr', 'Reçoit le jeudi soir.'], ['Léa', 'contact', 'curry', 'lea@exemple.fr', 'Sale moins que toi.'], ['Nora', 'idee', 'salade', 'nora@exemple.fr', 'Voisine de Karim.'], ['Paul', 'recue', 'gratin', 'paul@exemple.fr', 'Rencontré chez Karim.']].map(([n, k, d, m, t]) => `<section data-n="${n}" data-k="${k}" hidden><div class="im">${plat(d)}</div><h2>${n}</h2><p class="m">${m}</p><p>${t}</p><p class="et"></p><div class="a"></div></section>`).join('')}<section data-n="+" hidden><h2>À inviter</h2><form novalidate><label>Son e-mail<input type="email" autocomplete="off"></label><button class="go">Inviter</button></form><p class="et" role="status">On garde une page pour cette personne.</p><button class="li">Copier mon lien</button></section></div><nav aria-label="Pages du carnet">${['Hugo', 'Inès', 'Jeanne', 'Karim', 'Léa', 'Nora', 'Paul', '+'].map((n) => `<button data-n="${n}" aria-label="${n === '+' ? 'Ajouter' : n}">${n[0]}</button>`).join('')}</nav>`),
+      id: 'repertoire', name: 'Répertoire', idea: 'Un vrai carnet d’adresses : une page par personne, avec son dossier. On prend un onglet, la page tourne.',
+      html: fix(`<div class="c">${[['Hugo', 'idee', 'budget', 'hugo@exemple.fr', 'Suit le budget comme personne.'], ['Inès', 'envoyee', 'charte', 'ines@exemple.fr', 'Toujours une charte d’avance.'], ['Jeanne', 'contact', 'revue', 'jeanne@exemple.fr', 'Double toujours les vérifications.'], ['Karim', 'contact', 'notes', 'karim@exemple.fr', 'Disponible le jeudi soir.'], ['Léa', 'contact', 'guide', 'lea@exemple.fr', 'Écrit plus court que toi.'], ['Nora', 'idee', 'synthese', 'nora@exemple.fr', 'Bureau à côté de Karim.'], ['Paul', 'recue', 'bilan', 'paul@exemple.fr', 'Rencontré avec Karim.']].map(([n, k, d, m, t]) => `<section data-n="${n}" data-k="${k}" hidden><div class="im">${plat(d)}</div><h2>${n}</h2><p class="m">${m}</p><p>${t}</p><p class="et"></p><div class="a"></div></section>`).join('')}<section data-n="+" hidden><h2>À inviter</h2><form novalidate><label>Son e-mail<input type="email" autocomplete="off"></label><button class="go">Inviter</button></form><p class="et" role="status">On garde une page pour cette personne.</p><button class="li">Copier mon lien</button></section></div><nav aria-label="Pages du carnet">${['Hugo', 'Inès', 'Jeanne', 'Karim', 'Léa', 'Nora', 'Paul', '+'].map((n) => `<button data-n="${n}" aria-label="${n === '+' ? 'Ajouter' : n}">${n[0]}</button>`).join('')}</nav>`),
       css: `${B}
 .fix { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); padding: 16px 0 16px 16px; flex-direction: row; }
 .c { position: relative; flex: 1; perspective: 1300px; }
@@ -321,7 +337,7 @@ form .go { width: 100%; margin-top: 16px; line-height: 1.2; }
     },
     {
       id: 'languettes', name: 'Petite annonce', idea: 'Ton invitation est une affiche. On arrache une languette et on la donne : les trous disent qui est déjà venu.',
-      html: fix(`<div class="af"><div class="im">${plat('curry')}</div><h2>Viens cuisiner avec moi</h2><p>Camille, 41 recettes à partager</p></div><div class="la"></div><p class="e" role="status"></p><div class="bas"><div class="r"><p><b>Paul</b> a pris une languette et attend ta réponse.</p><button class="non">Non</button><button class="oui">Oui</button></div><div class="r"><p><b>Hugo</b> et <b>Nora</b> cuisinent avec Karim.</p><button class="hn">Leur en donner</button></div><form novalidate><input type="email" aria-label="Adresse e-mail" placeholder="Ou envoie-la par e-mail" autocomplete="off"><button>Envoyer</button></form></div>`),
+      html: fix(`<div class="af"><div class="im">${plat('guide')}</div><h2>Viens travailler avec moi</h2><p>Camille, 41 fiches à partager</p></div><div class="la"></div><p class="e" role="status"></p><div class="bas"><div class="r"><p><b>Paul</b> a pris une languette et attend ta réponse.</p><button class="non">Non</button><button class="oui">Oui</button></div><div class="r"><p><b>Hugo</b> et <b>Nora</b> travaillent avec Karim.</p><button class="hn">Leur en donner</button></div><form novalidate><input type="email" aria-label="Adresse e-mail" placeholder="Ou envoie-la par e-mail" autocomplete="off"><button>Envoyer</button></form></div>`),
       css: `${B}
 .fix { background: color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 30%, var(--surface)); }
 .af { position: relative; margin: 18px 16px 0; padding: 22px 16px 24px; border: 1.5px solid var(--ink); border-bottom: 0; background: var(--surface); }
@@ -390,8 +406,8 @@ input { flex: 1; min-width: 0; height: 44px; padding: 0 2px; border: 0; border-b
       },
     },
     {
-      id: 'en-commun', name: 'En commun', idea: 'Chaque personne est mesurée en repas partagés. Avant de répondre à Paul, tu sais déjà ce qui vous relie.',
-      html: fix(`<h2>Vos repas en commun</h2><fieldset><legend class="sr">Ranger par</legend>${[['nombre', 'Le plus'], ['date', 'Récent'], ['regler', 'À régler']].map(([v, t], i) => `<label><input type="radio" name="co-tri" value="${v}"${i ? '' : ' checked'}>${t}</label>`).join('')}</fieldset><ul>${[['Léa', 12, 1, 'contact', 'Curry, gratin, soupe. Hier soir.'], ['Karim', 8, 6, 'contact', 'Pâtes au citron, tarte. Jeudi dernier.'], ['Paul', 5, 6, 'recue', 'Cinq jeudis chez Karim. Le dernier il y a 6 jours.'], ['Jeanne', 4, 20, 'contact', 'Tarte aux poireaux. Il y a 20 jours.'], ['Inès', 2, 13, 'envoyee', 'Deux jeudis chez Karim.'], ['Hugo', 1, 41, 'idee', 'Une seule fois, en novembre.']].map(([n, c, j, k, d]) => `<li data-n="${n}" data-c="${c}" data-j="${j}" data-k="${k}"><button class="t" aria-expanded="false"><b>${n}</b><span class="ba" aria-hidden="true"><i style="--l:${c / 12}"></i></span><em>${c}</em>${POINTE}</button><div class="dd"><div><p>${d}</p><div class="a"></div></div></div></li>`).join('')}</ul><div class="bas"><form novalidate><input type="email" aria-label="Adresse e-mail" placeholder="Son e-mail" autocomplete="off"><button>Envoyer</button></form><button class="li">Copier mon lien</button><p class="e" role="status"></p></div>`),
+      id: 'en-commun', name: 'En commun', idea: 'Chaque personne est mesurée en réunions partagées. Avant de répondre à Paul, tu sais déjà ce qui vous relie.',
+      html: fix(`<h2>Vos réunions en commun</h2><fieldset><legend class="sr">Ranger par</legend>${[['nombre', 'Le plus'], ['date', 'Récent'], ['regler', 'À régler']].map(([v, t], i) => `<label><input type="radio" name="co-tri" value="${v}"${i ? '' : ' checked'}>${t}</label>`).join('')}</fieldset><ul>${[['Léa', 12, 1, 'contact', 'Guide, bilan, charte. Hier soir.'], ['Karim', 8, 6, 'contact', 'Notes de réunion, revue. Jeudi dernier.'], ['Paul', 5, 6, 'recue', 'Cinq jeudis chez Karim. Le dernier il y a 6 jours.'], ['Jeanne', 4, 20, 'contact', 'Revue de projet. Il y a 20 jours.'], ['Inès', 2, 13, 'envoyee', 'Deux jeudis avec Karim.'], ['Hugo', 1, 41, 'idee', 'Une seule fois, en novembre.']].map(([n, c, j, k, d]) => `<li data-n="${n}" data-c="${c}" data-j="${j}" data-k="${k}"><button class="t" aria-expanded="false"><b>${n}</b><span class="ba" aria-hidden="true"><i style="--l:${c / 12}"></i></span><em>${c}</em>${POINTE}</button><div class="dd"><div><p>${d}</p><div class="a"></div></div></div></li>`).join('')}</ul><div class="bas"><form novalidate><input type="email" aria-label="Adresse e-mail" placeholder="Son e-mail" autocomplete="off"><button>Envoyer</button></form><button class="li">Copier mon lien</button><p class="e" role="status"></p></div>`),
       css: `${B}
 .fix { padding: 20px 20px 8px; }
 h2 { font-size: 25px; letter-spacing: -.02em; }
@@ -429,7 +445,7 @@ form button { min-width: 44px; font-weight: 700; }
       js(root) {
         const u = root.querySelector('ul'), e = root.querySelector('.e'), i = root.querySelector('[type=email]');
         const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const actes = { recue: [['Refuser', 'idee', 'ne verra pas tes recettes.'], ['Accepter', 'contact', 'est dans tes contacts.']], contact: [['Retirer', 'idee', 'n’est plus dans tes contacts.']], envoyee: [['Annuler la demande', 'idee', 'ne verra plus ta demande.']], idee: [['Demander en contact', 'envoyee', 'a reçu ta demande.']] };
+        const actes = { recue: [['Refuser', 'idee', 'ne verra pas tes fiches.'], ['Accepter', 'contact', 'est dans tes contacts.']], contact: [['Retirer', 'idee', 'n’est plus dans tes contacts.']], envoyee: [['Annuler la demande', 'idee', 'ne verra plus ta demande.']], idee: [['Demander en contact', 'envoyee', 'a reçu ta demande.']] };
         const pose = (li, foc) => {
           li.querySelector('.a').replaceChildren(...actes[li.dataset.k].map(([t, va, dit]) => { const b = root.ownerDocument.createElement('button'); b.textContent = t; b.className = va === 'idee' ? '' : 'f'; b.addEventListener('click', () => { li.dataset.k = va; if (!calme) li.querySelector('.ba i').animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 340, easing: 'cubic-bezier(.4, 0, .1, 1)' }); e.textContent = `${li.dataset.n} ${dit}`; pose(li, true); }); return b; }));
           if (foc) li.querySelector('.a button:last-child').focus({ preventScroll: true });
@@ -456,7 +472,7 @@ form button { min-width: 44px; font-weight: 700; }
           li.querySelector('b').textContent = nom.length > 7 ? `${nom.slice(0, 6)}…` : nom;
           li.querySelector('em').textContent = 0;
           li.querySelector('.ba i').style.setProperty('--l', 0.03);
-          li.querySelector('.dd p').textContent = `${m}. Pas encore de repas ensemble.`;
+          li.querySelector('.dd p').textContent = `${m}. Pas encore de réunion ensemble.`;
           branche(li);
           u.append(li);
           u.scrollTop = u.scrollHeight;
@@ -498,7 +514,7 @@ form button { padding: 0 14px; background: var(--ink); color: var(--surface); fo
 @keyframes frappe { from { transform: scale(1.6); } }`,
       js(root) {
         const f = root.querySelector('.fix'), ro = root.querySelector('.ro'), m = root.querySelector('.m'), k = root.querySelector('.k'), h = root.querySelector('h2'), q = root.querySelector('.q'), e = root.querySelector('.e'), fo = root.querySelector('form'), i = root.querySelector('input'), non = root.querySelector('.non'), oui = root.querySelector('.oui');
-        const file = [['Paul', 'veut voir tes recettes. Tu l’as croisé cinq fois chez Karim.', 'Te demande'], ['Hugo', 'cuisine avec Karim. Tu lui proposes ?', 'Suggestion'], ['Nora', 'habite à côté de Karim. Tu lui proposes ?', 'Suggestion']];
+        const file = [['Paul', 'veut voir tes fiches. Tu l’as croisé cinq fois avec Karim.', 'Te demande'], ['Hugo', 'travaille avec Karim. Tu lui proposes ?', 'Suggestion'], ['Nora', 'a son bureau à côté de Karim. Tu lui proposes ?', 'Suggestion']];
         let n = 0, dernier = null;
         const rond = (nom, att, neuf) => { const b = root.ownerDocument.createElement('button'); b.textContent = nom[0].toUpperCase(); b.className = `${att ? 'att' : ''}${neuf ? ' n' : ''}`; b.setAttribute('aria-label', nom); b.addEventListener('click', () => { e.textContent = att ? `${nom} n’a pas encore répondu.` : `${nom} est dans tes contacts.`; }); ro.prepend(b); return b; };
         [['Inès', 1], ['Jeanne'], ['Karim'], ['Léa']].forEach(([x, a]) => rond(x, a));
@@ -582,7 +598,7 @@ section p { margin: 4px 0 10px; color: var(--muted); }
           s.append(h, p, a);
           return s;
         };
-        l.append(carte('Famille', ['Léa', 'Jeanne', 'Mamie'], true), carte('Dîners du jeudi', ['Karim', 'Paul', 'Inès'], false));
+        l.append(carte('Projet', ['Léa', 'Jeanne', 'Sacha'], true), carte('Points du jeudi', ['Karim', 'Paul', 'Inès'], false));
         root.querySelector('.cr').addEventListener('submit', (v) => { v.preventDefault(); const i = v.target.querySelector('input'), n = i.value.trim(); if (!n) { e.textContent = 'Donne-lui un nom.'; i.focus(); return; } l.prepend(carte(n, [], true)); i.value = ''; e.textContent = `« ${n} » est créé.`; });
       },
     },
@@ -624,7 +640,7 @@ section[data-on] { background: var(--sunken); }
 .cr :focus-visible { outline-offset: -5px; }
 .cr button { padding: 0 20px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }`,
       js(root) {
-        const l = root.querySelector('.l'), e = root.querySelector('.e'), tous = ['Léa', 'Jeanne', 'Mamie', 'Karim', 'Paul', 'Inès'];
+        const l = root.querySelector('.l'), e = root.querySelector('.e'), tous = ['Léa', 'Jeanne', 'Sacha', 'Karim', 'Paul', 'Inès'];
         const el = (t, x, c) => { const n = root.ownerDocument.createElement(t); n.textContent = x || ''; if (c) n.className = c; return n; };
         const bouton = (t, fait, c) => { const b = el('button', t, c); b.addEventListener('click', fait); return b; };
         const ouvre = (s) => l.querySelectorAll('section').forEach((x) => { x.toggleAttribute('data-on', x === s); x.querySelector('.t').setAttribute('aria-expanded', x === s); });
@@ -653,13 +669,13 @@ section[data-on] { background: var(--sunken); }
           s.append(t, d);
           return s;
         };
-        l.append(groupe('Famille', ['Léa', 'Jeanne', 'Mamie'], true), groupe('Dîners du jeudi', ['Karim', 'Paul', 'Inès'], false));
+        l.append(groupe('Projet', ['Léa', 'Jeanne', 'Sacha'], true), groupe('Points du jeudi', ['Karim', 'Paul', 'Inès'], false));
         ouvre(null);
         root.querySelector('.cr').addEventListener('submit', (v) => { v.preventDefault(); const i = v.target.querySelector('input'), n = i.value.trim(); if (!n) { e.textContent = 'Donne-lui un nom.'; i.focus({ preventScroll: true }); return; } const s = groupe(n, [], true); l.append(s); void s.offsetHeight; ouvre(s); l.scrollTop = l.scrollHeight; i.value = ''; e.textContent = `« ${n} » est créé. Qui en fait partie ?`; });
       },
     },
     {
-      id: 'tables', name: 'Tables rondes', idea: 'Chaque groupe est une table vue d’en haut. On touche la chaise vide, quelqu’un s’assoit et les autres se poussent.',
+      id: 'tables', name: 'Tables rondes', idea: 'Chaque groupe est une table de réunion vue d’en haut. On touche la chaise vide, quelqu’un s’assoit et les autres se poussent.',
       html: fix('<div class="z"><div class="ta"><input aria-label="Nom du groupe" autocomplete="off" maxlength="16"><span></span></div><div class="ch"></div></div><p class="e" role="status"></p><div class="ac"></div><div class="v"></div>'),
       css: `${B}
 .fix { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
@@ -685,14 +701,14 @@ section[data-on] { background: var(--sunken); }
         const ta = root.querySelector('.ta'), nom = ta.querySelector('input'), ns = ta.querySelector('span'), ch = root.querySelector('.ch'), e = root.querySelector('.e'), ac = root.querySelector('.ac'), v = root.querySelector('.v');
         const el = (t, x, c) => { const n = root.ownerDocument.createElement(t); n.textContent = x || ''; if (c) n.className = c; return n; };
         const bouton = (t, fait, c) => { const b = el('button', t, c); b.addEventListener('click', fait); return b; };
-        const tous = ['Léa', 'Jeanne', 'Mamie', 'Karim', 'Paul', 'Inès'];
-        let g = [{ n: 'Famille', chef: true, l: ['Léa', 'Jeanne', 'Mamie'] }, { n: 'Jeudis', chef: false, l: ['Karim', 'Paul', 'Inès'] }], s = g[0];
-        const place = () => { const b = [...ch.children].filter((x) => !x.classList.contains('sort')); b.forEach((x, i) => x.style.setProperty('--a', `${180 + (360 / b.length) * i}deg`)); ns.textContent = `${s.l.length + 1} assiette${s.l.length ? 's' : ''}`; };
-        const chaise = (n, a) => { const b = bouton(n, () => { e.textContent = s.chef ? `${n} mange avec vous.` : `Seul Karim peut faire lever ${n}.`; ac.replaceChildren(...(s.chef ? [bouton(`Faire lever ${n}`, () => { s.l.splice(s.l.indexOf(n), 1); b.classList.add('sort'); b.tabIndex = -1; b.setAttribute('aria-hidden', true); setTimeout(() => b.remove(), 520); place(); e.textContent = `${n} a quitté la table.`; repos(); ac.firstChild.focus({ preventScroll: true }); })] : []), bouton('Fermer', () => { repos(); b.focus({ preventScroll: true }); })); }); if (a) b.style.setProperty('--a', a); return b; };
+        const tous = ['Léa', 'Jeanne', 'Sacha', 'Karim', 'Paul', 'Inès'];
+        let g = [{ n: 'Projet', chef: true, l: ['Léa', 'Jeanne', 'Sacha'] }, { n: 'Jeudis', chef: false, l: ['Karim', 'Paul', 'Inès'] }], s = g[0];
+        const place = () => { const b = [...ch.children].filter((x) => !x.classList.contains('sort')); b.forEach((x, i) => x.style.setProperty('--a', `${180 + (360 / b.length) * i}deg`)); ns.textContent = `${s.l.length + 1} place${s.l.length ? 's' : ''}`; };
+        const chaise = (n, a) => { const b = bouton(n, () => { e.textContent = s.chef ? `${n} est avec vous.` : `Seul Karim peut faire lever ${n}.`; ac.replaceChildren(...(s.chef ? [bouton(`Faire lever ${n}`, () => { s.l.splice(s.l.indexOf(n), 1); b.classList.add('sort'); b.tabIndex = -1; b.setAttribute('aria-hidden', true); setTimeout(() => b.remove(), 520); place(); e.textContent = `${n} a quitté la réunion.`; repos(); ac.firstChild.focus({ preventScroll: true }); })] : []), bouton('Fermer', () => { repos(); b.focus({ preventScroll: true }); })); }); if (a) b.style.setProperty('--a', a); return b; };
         const repos = () => {
-          ac.replaceChildren(bouton(s.chef ? 'Débarrasser la table' : 'Quitter la table', () => {
+          ac.replaceChildren(bouton(s.chef ? 'Fermer la réunion' : 'Quitter la réunion', () => {
             e.textContent = s.chef ? `Supprimer ${s.n} pour tout le monde ?` : `Quitter ${s.n} ?`;
-            ac.replaceChildren(bouton('Non', () => { e.textContent = 'Personne ne bouge.'; repos(); }), bouton(s.chef ? 'Oui, supprimer' : 'Oui, quitter', () => { const mort = s; g = g.filter((x) => x !== mort); if (!g.length) g = [{ n: 'Ma table', chef: true, l: [] }]; va(g[0]); e.textContent = mort.chef ? `« ${mort.n} » n’existe plus.` : `Tu as quitté ${mort.n}.`; }, 'sur'));
+            ac.replaceChildren(bouton('Non', () => { e.textContent = 'Personne ne bouge.'; repos(); }), bouton(s.chef ? 'Oui, supprimer' : 'Oui, quitter', () => { const mort = s; g = g.filter((x) => x !== mort); if (!g.length) g = [{ n: 'Ma réunion', chef: true, l: [] }]; va(g[0]); e.textContent = mort.chef ? `« ${mort.n} » n’existe plus.` : `Tu as quitté ${mort.n}.`; }, 'sur'));
             ac.firstChild.focus({ preventScroll: true });
           }));
         };
@@ -713,7 +729,7 @@ section[data-on] { background: var(--sunken); }
           void ch.offsetWidth;
           place();
           e.textContent = x.l.length ? 'La chaise vide attend quelqu’un.' : 'Nouvelle table. Donne-lui un nom.';
-          v.replaceChildren(...g.map((y) => { const b = bouton(y.n, () => va(y)); b.setAttribute('aria-pressed', y === s); return b; }), bouton('+', () => { if (g.length > 3) { e.textContent = 'Quatre tables, c’est déjà beaucoup.'; return; } const y = { n: 'Ma table', chef: true, l: [] }; g.push(y); va(y); nom.focus({ preventScroll: true }); nom.select(); }));
+          v.replaceChildren(...g.map((y) => { const b = bouton(y.n, () => va(y)); b.setAttribute('aria-pressed', y === s); return b; }), bouton('+', () => { if (g.length > 3) { e.textContent = 'Quatre tables, c’est déjà beaucoup.'; return; } const y = { n: 'Ma réunion', chef: true, l: [] }; g.push(y); va(y); nom.focus({ preventScroll: true }); nom.select(); }));
           v.lastChild.setAttribute('aria-label', 'Nouveau groupe');
           repos();
         };
@@ -800,7 +816,7 @@ li button { min-width: 44px; font-size: 14px; text-align: right; text-decoration
         c.append(pa);
         neuve.dataset.c = 2;
         neuve.append(bouton('+ Nouveau', () => { tire(neuve); i.focus({ preventScroll: true }); }, 'o'), c);
-        const un = chemise('Famille', ['Léa', 'Jeanne', 'Mamie'], true);
+        const un = chemise('Projet', ['Léa', 'Jeanne', 'Sacha'], true);
         k.append(un, chemise('Le jeudi', ['Karim', 'Paul', 'Inès'], false), neuve);
         tire(un);
         e.textContent = 'Tire un onglet.';
@@ -845,8 +861,8 @@ td:last-child { text-align: center; color: var(--muted); font-size: 14px; font-v
         const tr = root.querySelector('thead tr'), tb = root.querySelector('tbody'), e = root.querySelector('.e'), a = root.querySelector('.a');
         const el = (t, x, c) => { const n = root.ownerDocument.createElement(t); n.textContent = x || ''; if (c) n.className = c; return n; };
         const bouton = (t, fait, c) => { const b = el('button', t, c); b.type = 'button'; b.addEventListener('click', fait); return b; };
-        const gens = ['Léa', 'Jeanne', 'Mamie', 'Karim', 'Paul', 'Inès'];
-        let g = [{ n: 'Famille', chef: true, l: new Set(['Léa', 'Jeanne', 'Mamie']) }, { n: 'Dîners du jeudi', chef: false, l: new Set(['Karim', 'Paul', 'Inès']) }], s = g[0];
+        const gens = ['Léa', 'Jeanne', 'Sacha', 'Karim', 'Paul', 'Inès'];
+        let g = [{ n: 'Projet', chef: true, l: new Set(['Léa', 'Jeanne', 'Sacha']) }, { n: 'Points du jeudi', chef: false, l: new Set(['Karim', 'Paul', 'Inès']) }], s = g[0];
         const compte = (x) => { const n = x.l.size; e.textContent = n ? `${x.n} : ${n} personne${n > 1 ? 's' : ''} et toi.` : `${x.n} : toi, pour l’instant. Coche des cases.`; };
         const outils = () => {
           if (!s) { a.replaceChildren(); return; }
@@ -914,10 +930,10 @@ td:last-child { text-align: center; color: var(--muted); font-size: 14px; font-v
         const c = root.querySelectorAll('.c'), t = root.querySelectorAll('.t'), z = [0, 1, 2, 3].map((n) => root.querySelector(`.q${n}`)), e = root.querySelector('.e'), a = root.querySelector('.a');
         const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const bouton = (x, fait, k) => { const b = root.ownerDocument.createElement('button'); b.textContent = x; if (k) b.className = k; b.addEventListener('click', fait); return b; };
-        let g = [{ n: 'Famille', chef: true, l: new Set(['Léa', 'Jeanne', 'Mamie']) }, { n: 'Dîners du jeudi', chef: true, l: new Set(['Léa', 'Karim', 'Paul']) }], vue = [g[0], g[1]];
+        let g = [{ n: 'Projet', chef: true, l: new Set(['Léa', 'Jeanne', 'Sacha']) }, { n: 'Points du jeudi', chef: true, l: new Set(['Léa', 'Karim', 'Paul']) }], vue = [g[0], g[1]];
         const zone = (n) => { const [x, y] = vue.map((v) => !!v && v.l.has(n)); return x && y ? 2 : x ? 0 : y ? 1 : 3; };
         const ou = () => [`dans ${vue[0]?.n}`, `dans ${vue[1]?.n}`, 'dans les deux', 'dehors'];
-        const p = ['Léa', 'Jeanne', 'Mamie', 'Karim', 'Paul', 'Inès'].map((n) => {
+        const p = ['Léa', 'Jeanne', 'Sacha', 'Karim', 'Paul', 'Inès'].map((n) => {
           const b = bouton(n, () => {
             let k = zone(n);
             const suite = [2, 3, 1, 0];
@@ -971,8 +987,8 @@ td:last-child { text-align: center; color: var(--muted); font-size: 14px; font-v
       },
     },
     {
-      id: 'prochain', name: 'Prochain repas', idea: 'Un groupe sert à manger ensemble : la page montre quand, quoi et qui n’a pas répondu. Les réglages passent derrière.',
-      html: fix(`<h2>Vos prochains repas</h2><div class="l">${[['Famille', 'Dimanche', 'gratin', 'Gratin dauphinois', ['Léa', 'Jeanne', 'Mamie'], 'Mamie', 1], ['Dîners du jeudi', 'Le 31', 'pates', 'Pâtes chez Karim', ['Karim', 'Paul', 'Inès'], 'Inès', 0]].map(([n, j, d, t, g, m, c]) => `<section data-chef="${c}" data-m="${m}" data-g="${g}"><div class="im">${plat(d)}</div><div class="tx"><h3>${j}</h3><p class="n">${n}</p><p>${t}</p></div><p class="r"></p><div class="a"></div></section>`).join('')}</div><p class="e" role="status"></p><form class="cr" novalidate><input aria-label="Nom du nouveau groupe" placeholder="Un nouveau groupe" autocomplete="off"><button>Créer</button></form>`),
+      id: 'prochain', name: 'Prochaine réunion', idea: 'Un groupe sert à se réunir : la page montre quand, quoi et qui n’a pas répondu. Les réglages passent derrière.',
+      html: fix(`<h2>Vos prochaines réunions</h2><div class="l">${[['Projet', 'Lundi', 'bilan', 'Bilan trimestriel', ['Léa', 'Jeanne', 'Sacha'], 'Sacha', 1], ['Points du jeudi', 'Le 31', 'notes', 'Notes de Karim', ['Karim', 'Paul', 'Inès'], 'Inès', 0]].map(([n, j, d, t, g, m, c]) => `<section data-chef="${c}" data-m="${m}" data-g="${g}"><div class="im">${plat(d)}</div><div class="tx"><h3>${j}</h3><p class="n">${n}</p><p>${t}</p></div><p class="r"></p><div class="a"></div></section>`).join('')}</div><p class="e" role="status"></p><form class="cr" novalidate><input aria-label="Nom du nouveau groupe" placeholder="Un nouveau groupe" autocomplete="off"><button>Créer</button></form>`),
       css: `${B}
 .fix { padding: 20px 0 0; }
 h2 { padding: 0 20px 12px; font-size: 25px; letter-spacing: -.02em; }
@@ -1017,8 +1033,8 @@ h3 { font-size: 34px; line-height: 1; letter-spacing: -.035em; }
           const regle = () => {
             const verbe = chef ? 'Supprimer' : 'Quitter';
             const f = bouton('×', () => repos(true), 'ic');
-            f.setAttribute('aria-label', 'Revenir au repas');
-            a.replaceChildren(...(chef ? [bouton('Renommer', () => champ('Nom du groupe', n.textContent, (v) => { n.textContent = v; e.textContent = 'Nom changé.'; }))] : []), bouton(verbe, () => { r.textContent = chef ? `Supprimer ${n.textContent} ? Le repas est annulé pour tout le monde.` : `Quitter ${n.textContent} ? Tu ne viens plus au repas.`; a.replaceChildren(bouton('Garder', () => { dit(); repos(true); }), bouton(`Oui, ${verbe.toLowerCase()}`, () => { s.remove(); e.textContent = chef ? `« ${n.textContent} » n’existe plus.` : `Tu as quitté ${n.textContent}.`; root.querySelector('.cr input').focus({ preventScroll: true }); }, 'sur')); a.firstChild.focus({ preventScroll: true }); }, 'su'), f);
+            f.setAttribute('aria-label', 'Revenir à la réunion');
+            a.replaceChildren(...(chef ? [bouton('Renommer', () => champ('Nom du groupe', n.textContent, (v) => { n.textContent = v; e.textContent = 'Nom changé.'; }))] : []), bouton(verbe, () => { r.textContent = chef ? `Supprimer ${n.textContent} ? La réunion est annulée pour tout le monde.` : `Quitter ${n.textContent} ? Tu ne viens plus à la réunion.`; a.replaceChildren(bouton('Garder', () => { dit(); repos(true); }), bouton(`Oui, ${verbe.toLowerCase()}`, () => { s.remove(); e.textContent = chef ? `« ${n.textContent} » n’existe plus.` : `Tu as quitté ${n.textContent}.`; root.querySelector('.cr input').focus({ preventScroll: true }); }, 'sur')); a.firstChild.focus({ preventScroll: true }); }, 'su'), f);
             a.firstChild.focus({ preventScroll: true });
           };
           dit();
@@ -1031,7 +1047,7 @@ h3 { font-size: 34px; line-height: 1; letter-spacing: -.035em; }
           if (!n) { e.textContent = 'Donne-lui un nom.'; i.focus({ preventScroll: true }); return; }
           const s = el('section', '', 'vi'), im = el('div', '?', 'im'), tx = el('div', '', 'tx');
           im.setAttribute('aria-hidden', true);
-          tx.append(el('h3', 'Quand ?'), el('p', n, 'n'), el('p', 'Aucun repas prévu'));
+          tx.append(el('h3', 'Quand ?'), el('p', n, 'n'), el('p', 'Aucune réunion prévue'));
           s.dataset.chef = 1;
           s.append(im, tx, el('p', '', 'r'), el('div', '', 'a'));
           branche(s);
@@ -1044,7 +1060,7 @@ h3 { font-size: 34px; line-height: 1; letter-spacing: -.035em; }
     },
     {
       id: 'les-gens', name: 'Les gens d’abord', idea: 'On touche les visages, le groupe se forme et trouve son nom tout seul. S’il existe déjà, la page le reconnaît.',
-      html: fix(`<h2>Avec qui ?</h2><div class="g">${['Léa', 'Jeanne', 'Mamie', 'Karim', 'Paul', 'Inès'].map((n) => `<button aria-pressed="false" data-n="${n}"><i aria-hidden="true">${n[0]}</i>${n}</button>`).join('')}</div><div class="f"><p class="k"></p><input aria-label="Nom du groupe" autocomplete="off" maxlength="22"><div class="a"></div></div><div class="dd"><h3>Tes groupes</h3><div class="l"></div></div>`),
+      html: fix(`<h2>Avec qui ?</h2><div class="g">${['Léa', 'Jeanne', 'Sacha', 'Karim', 'Paul', 'Inès'].map((n) => `<button aria-pressed="false" data-n="${n}"><i aria-hidden="true">${n[0]}</i>${n}</button>`).join('')}</div><div class="f"><p class="k"></p><input aria-label="Nom du groupe" autocomplete="off" maxlength="22"><div class="a"></div></div><div class="dd"><h3>Tes groupes</h3><div class="l"></div></div>`),
       css: `${B}
 .fix { padding: 24px 20px 14px; }
 h2 { font-size: 34px; font-weight: 500; letter-spacing: -.03em; }
@@ -1070,7 +1086,7 @@ h3 { font-size: 15px; font-weight: 500; color: var(--muted); }
         const bouton = (t, fait, c) => { const b = root.ownerDocument.createElement('button'); b.textContent = t; if (c) b.className = c; b.addEventListener('click', fait); return b; };
         const liste = (x) => (x.length > 1 ? `${x.slice(0, -1).join(', ')} et ${x.at(-1)}` : x[0] || '');
         const cle = (x) => [...x].sort().join();
-        let g = [{ n: 'Famille', chef: true, l: ['Léa', 'Jeanne', 'Mamie'] }, { n: 'Dîners du jeudi', chef: false, l: ['Karim', 'Paul', 'Inès'] }], edite = null, dernier = '';
+        let g = [{ n: 'Projet', chef: true, l: ['Léa', 'Jeanne', 'Sacha'] }, { n: 'Points du jeudi', chef: false, l: ['Karim', 'Paul', 'Inès'] }], edite = null, dernier = '';
         const pris = () => v.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.n);
         const met = (x) => v.forEach((b) => b.setAttribute('aria-pressed', x.includes(b.dataset.n)));
         const fin = (t) => { edite = null; met([]); peint(); k.textContent = t; };
@@ -1103,20 +1119,20 @@ h3 { font-size: 15px; font-weight: 500; color: var(--muted); }
   ],
 };
 
-const PAGES = ['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Achats'];
+const PAGES = ['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Commandes'];
 const LANGUES = ['Français', 'English'];
-const MAGASINS = ['Supermarché', 'Magasin bio', 'Marché'];
-const UNITES = ['Grammes', 'Tasses'];
+const MAGASINS = ['Papeterie', 'Grossiste', 'En ligne'];
+const UNITES = ['Heures', 'Jours'];
 const JOURS = ['Chaque jour', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 const jours = (k) => JOURS.map((j, i) => `<option${i === k ? ' selected' : ''}>${j}</option>`).join('');
 
 const preferences = {
   id: 'preferences', name: 'Préférences', size: 'm', trigger: 'change la langue, les unités, puis l’heure d’un rappel',
-  spec: 'Groupes de boutons radio : page de départ, langue, enseigne, unités. Cases de rappels avec heure et jour. Mentions « Bientôt ».',
+  spec: 'Groupes de boutons radio : page de départ, langue, fournisseur, unités. Cases de rappels avec heure et jour. Mentions « Bientôt ».',
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Quatre groupes de boutons radio, puis les rappels à cocher.',
-      html: tel(`<div class="p"><h2>Préférences</h2>${[['Page de départ', PAGES], ['Langue', [...LANGUES, 'Español']], ['Enseigne', MAGASINS], ['Unités', ['Grammes et litres', 'Tasses et cuillères']]].map(([t, o], g) => `<fieldset><legend>${t}</legend>${o.map((x, i) => `<label><input type="radio" name="co-p${g}"${i ? '' : ' checked'}${x === 'Español' ? ' disabled' : ''}>${x}${x === 'Español' ? '<small>Bientôt</small>' : ''}</label>`).join('')}</fieldset>`).join('')}<fieldset><legend>Rappels</legend>${[['Faire les courses', 6, '10:00', 1], ['Préparer le dîner', 0, '18:00', 0]].map(([t, j, h, c]) => `<label><input type="checkbox"${c ? ' checked' : ''}>${t}</label><div class="r"><select aria-label="Jour : ${t}"${c ? '' : ' disabled'}>${jours(j)}</select><input type="time" value="${h}" aria-label="Heure : ${t}"${c ? '' : ' disabled'}></div>`).join('')}<label><input type="checkbox" disabled>Par SMS<small>Bientôt</small></label></fieldset><p class="e" role="status"></p></div>`),
+      html: tel(`<div class="p"><h2>Préférences</h2>${[['Page de départ', PAGES], ['Langue', [...LANGUES, 'Español']], ['Fournisseur', MAGASINS], ['Unités', ['Heures et minutes', 'Jours et demi-journées']]].map(([t, o], g) => `<fieldset><legend>${t}</legend>${o.map((x, i) => `<label><input type="radio" name="co-p${g}"${i ? '' : ' checked'}${x === 'Español' ? ' disabled' : ''}>${x}${x === 'Español' ? '<small>Bientôt</small>' : ''}</label>`).join('')}</fieldset>`).join('')}<fieldset><legend>Rappels</legend>${[['Commander les fournitures', 6, '10:00', 1], ['Préparer le point', 0, '18:00', 0]].map(([t, j, h, c]) => `<label><input type="checkbox"${c ? ' checked' : ''}>${t}</label><div class="r"><select aria-label="Jour : ${t}"${c ? '' : ' disabled'}>${jours(j)}</select><input type="time" value="${h}" aria-label="Heure : ${t}"${c ? '' : ' disabled'}></div>`).join('')}<label><input type="checkbox" disabled>Par SMS<small>Bientôt</small></label></fieldset><p class="e" role="status"></p></div>`),
       css: `${B}
 .p { padding: 18px 20px; }
 h2 { font-size: 28px; letter-spacing: -.015em; }
@@ -1140,7 +1156,7 @@ select, [type=time] { flex: 1; min-width: 0; height: 44px; padding: 0 8px; borde
     },
     {
       id: 'sans-ouvrir', name: 'Tout sous les yeux', idea: 'Toutes les réponses possibles tiennent sur un écran, sans rien ouvrir. Un trait glisse sous le mot choisi.',
-      html: fix(`<h2>Préférences</h2>${[['Page de départ', PAGES], ['Langue', [...LANGUES, 'Español']], ['Magasin', MAGASINS], ['Unités', UNITES]].map(([t, o], g) => `<fieldset><legend>${t}</legend>${o.map((x, i) => `<label><input type="radio" name="co-s${g}"${i ? '' : ' checked'}${x === 'Español' ? ' disabled' : ''}><span>${x}${x === 'Español' ? ', bientôt' : ''}</span></label>`).join('')}<i aria-hidden="true"></i></fieldset>`).join('')}<fieldset class="ra"><legend>Rappels</legend>${[['Courses', 6, '10:00', 1], ['Dîner', 0, '18:00', 0]].map(([t, j, h, c]) => `<div class="r"><label><input type="checkbox" role="switch" aria-label="Rappel : ${t}"${c ? ' checked' : ''}><b>${t}</b></label><select aria-label="Jour : ${t}">${jours(j)}</select><input type="time" value="${h}" aria-label="Heure : ${t}"></div>`).join('')}</fieldset><p class="e" role="status">Tout s’enregistre au fur et à mesure.</p>`),
+      html: fix(`<h2>Préférences</h2>${[['Page de départ', PAGES], ['Langue', [...LANGUES, 'Español']], ['Fournisseur', MAGASINS], ['Unités', UNITES]].map(([t, o], g) => `<fieldset><legend>${t}</legend>${o.map((x, i) => `<label><input type="radio" name="co-s${g}"${i ? '' : ' checked'}${x === 'Español' ? ' disabled' : ''}><span>${x}${x === 'Español' ? ', bientôt' : ''}</span></label>`).join('')}<i aria-hidden="true"></i></fieldset>`).join('')}<fieldset class="ra"><legend>Rappels</legend>${[['Commandes', 6, '10:00', 1], ['Point', 0, '18:00', 0]].map(([t, j, h, c]) => `<div class="r"><label><input type="checkbox" role="switch" aria-label="Rappel : ${t}"${c ? ' checked' : ''}><b>${t}</b></label><select aria-label="Jour : ${t}">${jours(j)}</select><input type="time" value="${h}" aria-label="Heure : ${t}"></div>`).join('')}</fieldset><p class="e" role="status">Tout s’enregistre au fur et à mesure.</p>`),
       css: `${B}
 .fix { padding: 20px 18px 12px; }
 h2 { font-size: 27px; letter-spacing: -.02em; margin-bottom: 4px; }
@@ -1181,7 +1197,7 @@ select, [type=time] { min-width: 0; width: 100%; height: 44px; padding: 0 2px; b
     },
     {
       id: 'apercu', name: 'On voit l’effet', idea: 'Un petit écran en haut montre ce que chaque réglage change vraiment : les mots, les quantités, le rappel.',
-      html: fix(`<div class="ec"><div class="no"><b></b><span></span></div><h2></h2><div class="ca"><div class="im">${plat('curry')}</div><p class="q1"></p><p class="q2"></p></div><p class="ma"></p><div class="on" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div><div class="l">${['Il s’ouvre sur', 'Il parle', 'Tu achètes au', 'Il compte en'].map((t) => `<button class="s"><span>${t}</span><b></b></button>`).join('')}<div class="r"><label><input type="checkbox" checked>Rappel</label><select aria-label="Jour du rappel">${jours(6)}</select><input type="time" value="10:00" aria-label="Heure du rappel"></div><p class="so">Bientôt : le rappel par SMS</p></div>`),
+      html: fix(`<div class="ec"><div class="no"><b></b><span></span></div><h2></h2><div class="ca"><div class="im">${plat('guide')}</div><p class="q1"></p><p class="q2"></p></div><p class="ma"></p><div class="on" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div><div class="l">${['Il s’ouvre sur', 'Il parle', 'Tu commandes via', 'Il compte en'].map((t) => `<button class="s"><span>${t}</span><b></b></button>`).join('')}<div class="r"><label><input type="checkbox" checked>Rappel</label><select aria-label="Jour du rappel">${jours(6)}</select><input type="time" value="10:00" aria-label="Heure du rappel"></div><p class="so">Bientôt : le rappel par SMS</p></div>`),
       css: `${B}
 .fix { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
 .ec { position: relative; flex: none; height: 312px; margin: 16px 16px 0; padding: 66px 16px 0; border: 2.500px solid var(--ink); border-bottom: 0; border-radius: 26px 26px 0 0; background: var(--surface); overflow: hidden; }
@@ -1209,8 +1225,8 @@ select, [type=time] { min-width: 0; height: 44px; padding: 0; border: 0; backgro
 @keyframes marque { from, 35% { background: color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 38%, transparent); } }`,
       js(root) {
         const $ = (s) => root.querySelector(s);
-        const o = [['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Achats'], ['français', 'anglais'], ['supermarché', 'magasin bio', 'marché'], ['grammes', 'tasses']], n = [0, 0, 0, 0];
-        const mots = [{ p: o[0], q: [['400 g de pois chiches', '20 cl de lait de coco'], ['2 tasses de pois chiches', '1 petite tasse de coco']], m: ['Au supermarché : 8 €', 'Au magasin bio : 11 €', 'Au marché : 9 €'], t: 'Ta liste est prête', a: 'à' }, { p: ['Today', 'Week', 'Library', 'Shopping'], q: [['400 g chickpeas', '200 ml coconut milk'], ['2 cups chickpeas', '¾ cup coconut milk']], m: ['Supermarket: €8', 'Organic shop: €11', 'Market: €9'], t: 'Your list is ready', a: 'at' }];
+        const o = [['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Commandes'], ['français', 'anglais'], ['papeterie', 'grossiste', 'site en ligne'], ['heures', 'jours']], n = [0, 0, 0, 0];
+        const mots = [{ p: o[0], q: [['16 heures de travail', '4 heures de relecture'], ['2 jours de travail', 'une demi-journée de relecture']], m: ['À la papeterie : 8 €', 'Chez le grossiste : 11 €', 'En ligne : 9 €'], t: 'Ta liste est prête', a: 'à' }, { p: ['Today', 'Week', 'Library', 'Orders'], q: [['16 hours of work', '4 hours of review'], ['2 days of work', 'half a day of review']], m: ['Stationer: €8', 'Wholesaler: €11', 'Online: €9'], t: 'Your list is ready', a: 'at' }];
         const jours = ['Every day', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
         const b = [...root.querySelectorAll('.s b')], on = [...root.querySelectorAll('.on span')], s = $('select'), h = $('[type=time]'), c = $('[type=checkbox]');
         const met = (x, t, doux) => { if (x.textContent === t) return; x.textContent = t; if (doux) return; x.classList.remove('flou'); void x.offsetWidth; x.classList.add('flou'); };
@@ -1234,7 +1250,7 @@ select, [type=time] { min-width: 0; height: 44px; padding: 0; border: 0; backgro
     },
     {
       id: 'semaine', name: 'Semaine de rappels', idea: 'Les rappels sont la vraie affaire de la page : on les pose dans la semaine, au jour et à l’heure voulus.',
-      html: fix(`<h2>Quand te prévenir ?</h2><fieldset><legend class="sr">Rappel à poser</legend>${['Courses', 'Dîner'].map((t, i) => `<label><input type="radio" name="co-quoi" value="${i}"${i ? '' : ' checked'}><i class="m${i}" aria-hidden="true"></i>${t}</label>`).join('')}</fieldset><div class="g"><span></span>${[8, 10, 12, 18, 20].map((h) => `<span>${h} h</span>`).join('')}${JOURS.slice(1).map((j) => `<b><span aria-hidden="true">${j.slice(0, 3)}</span></b>${[8, 10, 12, 18, 20].map((h) => `<button data-j="${j.toLowerCase()}" data-h="${h}"></button>`).join('')}`).join('')}</div><p class="e" role="status"></p><div class="c">${['S’ouvre sur', 'Parle', 'Achète au', 'Compte en'].map((t) => `<button><span>${t}</span><b></b></button>`).join('')}</div>`),
+      html: fix(`<h2>Quand te prévenir ?</h2><fieldset><legend class="sr">Rappel à poser</legend>${['Commandes', 'Point'].map((t, i) => `<label><input type="radio" name="co-quoi" value="${i}"${i ? '' : ' checked'}><i class="m${i}" aria-hidden="true"></i>${t}</label>`).join('')}</fieldset><div class="g"><span></span>${[8, 10, 12, 18, 20].map((h) => `<span>${h} h</span>`).join('')}${JOURS.slice(1).map((j) => `<b><span aria-hidden="true">${j.slice(0, 3)}</span></b>${[8, 10, 12, 18, 20].map((h) => `<button data-j="${j.toLowerCase()}" data-h="${h}"></button>`).join('')}`).join('')}</div><p class="e" role="status"></p><div class="c">${['S’ouvre sur', 'Parle', 'Achète au', 'Compte en'].map((t) => `<button><span>${t}</span><b></b></button>`).join('')}</div>`),
       css: `${B}
 .fix { padding: 16px 16px 0; }
 h2 { font-size: 25px; letter-spacing: -.02em; }
@@ -1265,22 +1281,22 @@ i { width: 16px; height: 16px; background: var(--accent); border-radius: 50%; }
 .c span { display: block; font-size: 14px; color: var(--muted); }
 @keyframes pose { from { transform: scale(0); } }`,
       js(root) {
-        const e = root.querySelector('.e'), g = [...root.querySelectorAll('.g button')], nom = ['Courses', 'Dîner'];
+        const e = root.querySelector('.e'), g = [...root.querySelectorAll('.g button')], nom = ['Commandes', 'Point'];
         const pris = new Map(g.map((b) => [b, new Set()]));
         const nomme = (b) => b.setAttribute('aria-label', `${b.dataset.j}, ${b.dataset.h} h${[...pris.get(b)].map((k) => `, ${nom[k]}`).join('')}`);
         const pose = (b, k) => { const s = pris.get(b); if (s.has(k)) { s.delete(k); b.querySelector(`.m${k}`).remove(); } else { s.add(k); const i = root.ownerDocument.createElement('i'); i.className = `m${k}`; b.append(i); } nomme(b); return s.has(k); };
-        g.forEach((b) => { nomme(b); b.addEventListener('click', () => { const k = +root.querySelector(':checked').value, la = pose(b, k), n = g.filter((x) => pris.get(x).has(k)).length; e.textContent = la ? `${nom[k]} : rappel le ${b.dataset.j} à ${b.dataset.h} h.` : n ? `Rappel retiré. Il en reste ${n} pour ${k ? 'le dîner' : 'les courses'}.` : `Plus aucun rappel pour ${k ? 'le dîner' : 'les courses'}.`; }); });
+        g.forEach((b) => { nomme(b); b.addEventListener('click', () => { const k = +root.querySelector(':checked').value, la = pose(b, k), n = g.filter((x) => pris.get(x).has(k)).length; e.textContent = la ? `${nom[k]} : rappel le ${b.dataset.j} à ${b.dataset.h} h.` : n ? `Rappel retiré. Il en reste ${n} pour ${k ? 'le point' : 'les commandes'}.` : `Plus aucun rappel pour ${k ? 'le point' : 'les commandes'}.`; }); });
         const cherche = (j, h) => g.find((b) => b.dataset.j === j && +b.dataset.h === h);
         pose(cherche('samedi', 10), 0);
         ['lundi', 'mardi', 'jeudi'].forEach((j) => pose(cherche(j, 18), 1));
         e.textContent = 'Touche une case pour poser ou retirer. Par SMS : bientôt.';
-        const o = [['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Achats'], ['français', 'English'], ['supermarché', 'magasin bio', 'marché'], ['grammes', 'tasses']];
+        const o = [['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Commandes'], ['français', 'English'], ['papeterie', 'grossiste', 'site en ligne'], ['heures', 'jours']];
         root.querySelectorAll('.c button').forEach((b, i) => { let n = 0; const x = b.querySelector('b'); x.textContent = o[i][0]; b.addEventListener('click', () => { n = (n + 1) % o[i].length; x.textContent = o[i][n]; }); });
       },
     },
     {
-      id: 'cuisiniere', name: 'Cuisinière', idea: 'Quatre gros boutons à tourner comme sur les feux, et un minuteur de four pour les rappels.',
-      html: fix(`<div class="fo"><p class="h" role="status"><span class="j"></span><b></b><span class="n"></span></p><div class="co"><button class="pr">Courses</button><button class="jo">Jour</button><button class="mo" aria-label="Une demi-heure plus tôt">−</button><button class="pl" aria-label="Une demi-heure plus tard">+</button><button class="ma" aria-pressed="true">Marche</button></div></div><div class="f">${[['Départ', 4], ['Langue', 2], ['Magasin', 3], ['Mesures', 2]].map(([t, n], g) => `<div><span>${t}</span><button data-g="${g}">${Array.from({ length: n }, (_, i) => `<i style="--a:${n === 2 ? i * 120 - 60 : (i / (n - 1)) * 216 - 108}deg"></i>`).join('')}<em></em></button><b></b></div>`).join('')}</div><p class="so">Bientôt : le rappel par SMS</p>`),
+      id: 'pupitre', name: 'Pupitre', idea: 'Quatre gros boutons à tourner comme sur un pupitre, et un minuteur pour les rappels.',
+      html: fix(`<div class="fo"><p class="h" role="status"><span class="j"></span><b></b><span class="n"></span></p><div class="co"><button class="pr">Commandes</button><button class="jo">Jour</button><button class="mo" aria-label="Une demi-heure plus tôt">−</button><button class="pl" aria-label="Une demi-heure plus tard">+</button><button class="ma" aria-pressed="true">Marche</button></div></div><div class="f">${[['Départ', 4], ['Langue', 2], ['Fournisseur', 3], ['Mesures', 2]].map(([t, n], g) => `<div><span>${t}</span><button data-g="${g}">${Array.from({ length: n }, (_, i) => `<i style="--a:${n === 2 ? i * 120 - 60 : (i / (n - 1)) * 216 - 108}deg"></i>`).join('')}<em></em></button><b></b></div>`).join('')}</div><p class="so">Bientôt : le rappel par SMS</p>`),
       css: `${B}
 .fix { background: color-mix(in srgb, var(--muted) 18%, var(--surface)); }
 .fo { padding: 14px 16px 14px; border-bottom: 2px solid var(--ink); }
@@ -1306,7 +1322,7 @@ em::before { content: ""; position: absolute; left: 50%; top: -3px; width: 24px;
 .f button:active em { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
 .so { padding-bottom: 8px; text-align: center; font-size: 14px; }`,
       js(root) {
-        const o = [['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Achats'], ['Français', 'English'], ['Supermarché', 'Magasin bio', 'Marché'], ['Grammes', 'Tasses']], quoi = ['Page de départ', 'Langue', 'Magasin', 'Mesures'];
+        const o = [['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Commandes'], ['Français', 'English'], ['Papeterie', 'Grossiste', 'En ligne'], ['Heures', 'Jours']], quoi = ['Page de départ', 'Langue', 'Fournisseur', 'Mesures'];
         root.querySelectorAll('.f button').forEach((b, g) => {
           const i = [...b.querySelectorAll('i')], t = b.nextElementSibling;
           let n = 0;
@@ -1316,7 +1332,7 @@ em::before { content: ""; position: absolute; left: 50%; top: -3px; width: 24px;
           va(0);
         });
         const h = root.querySelector('.h'), j = ['Chaque jour', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
-        const p = [{ t: 'Courses', j: 6, m: 600, on: true }, { t: 'Dîner', j: 0, m: 1080, on: false }];
+        const p = [{ t: 'Commandes', j: 6, m: 600, on: true }, { t: 'Point', j: 0, m: 1080, on: false }];
         let k = 0;
         const peint = () => {
           const x = p[k];
@@ -1367,7 +1383,7 @@ h2 { padding: 16px 18px 14px; min-height: 100px; font-size: 32px; line-height: 1
 @keyframes tape { from { transform: translateX(60px); } }`,
       js(root) {
         const av = [...root.querySelectorAll('.av i')], h = root.querySelector('h2'), r = root.querySelector('.r'), re = root.querySelector('.re');
-        const q = [['Tu veux tomber sur quoi en ouvrant ?', ['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Achats'], 'Ouvre sur'], ['On se parle en quelle langue ?', ['Français', 'English', 'Español'], 'Langue'], ['Tu fais tes courses où ?', ['Supermarché', 'Magasin bio', 'Marché'], 'Courses'], ['Tu mesures comment ?', ['Grammes', 'Tasses'], 'Mesures'], ['On te rappelle les courses ?', ['Le samedi', 'Le dimanche', 'Non merci'], 'Rappel']];
+        const q = [['Tu veux tomber sur quoi en ouvrant ?', ['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Commandes'], 'Ouvre sur'], ['On se parle en quelle langue ?', ['Français', 'English', 'Español'], 'Langue'], ['Tu commandes où ?', ['Papeterie', 'Grossiste', 'En ligne'], 'Fournisseur'], ['Tu mesures comment ?', ['Heures', 'Jours'], 'Mesures'], ['On te rappelle les commandes ?', ['Le samedi', 'Le dimanche', 'Non merci'], 'Rappel']];
         const rep = [0, 0, 0, 0, 0], jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
         let n = 0, max = 0, heure = '10:00', jour = 5;
         const el = (t, x) => { const k = root.ownerDocument.createElement(t); k.textContent = x || ''; return k; };
@@ -1411,7 +1427,7 @@ h2 { padding: 16px 18px 14px; min-height: 100px; font-size: 32px; line-height: 1
     },
     {
       id: 'journee', name: 'Du matin au soir', idea: 'Chaque réglage est rangé au moment de la journée où il sert. La page descend du matin clair au soir sombre.',
-      html: fix('<h2 class="sr">Préférences</h2><section><b class="t">Le matin</b><p>Tu ouvres sur <button data-g="0"></button>, en <button data-g="1"></button>.</p></section><section><b class="t"><button class="mn" aria-label="Rappel des courses une demi-heure plus tôt">−</button><time></time><button class="pn" aria-label="Rappel des courses une demi-heure plus tard">+</button></b><p>Le <button data-g="2"></button>, on te rappelle les courses au <button data-g="3"></button>.</p></section><section><b class="t"><button class="mn" aria-label="Rappel du dîner une demi-heure plus tôt">−</button><time></time><button class="pn" aria-label="Rappel du dîner une demi-heure plus tard">+</button></b><p>Tu cuisines, tout est en <button data-g="4"></button>. Un rappel avant ? <button data-g="5"></button></p></section><section><b class="t">La nuit</b><p>Rien ne sonne. Bientôt : un mot du soir pour préparer demain.</p></section>'),
+      html: fix('<h2 class="sr">Préférences</h2><section><b class="t">Le matin</b><p>Tu ouvres sur <button data-g="0"></button>, en <button data-g="1"></button>.</p></section><section><b class="t"><button class="mn" aria-label="Rappel des commandes une demi-heure plus tôt">−</button><time></time><button class="pn" aria-label="Rappel des commandes une demi-heure plus tard">+</button></b><p>Le <button data-g="2"></button>, on te rappelle les commandes au <button data-g="3"></button>.</p></section><section><b class="t"><button class="mn" aria-label="Rappel du point une demi-heure plus tôt">−</button><time></time><button class="pn" aria-label="Rappel du point une demi-heure plus tard">+</button></b><p>Tu travailles, tout est en <button data-g="4"></button>. Un rappel avant ? <button data-g="5"></button></p></section><section><b class="t">La nuit</b><p>Rien ne sonne. Bientôt : un mot du soir pour préparer demain.</p></section>'),
       css: `${B}
 section { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 10px 22px; }
 section:nth-of-type(1) { background: color-mix(in srgb, oklch(from var(--warn) .9 .08 h) 26%, var(--surface)); }
@@ -1429,8 +1445,8 @@ p button span { display: inline-block; text-decoration: underline 2px; text-unde
 [data-off] time { opacity: .6; text-decoration: line-through 2px; }
 @keyframes vient { from { opacity: 0; transform: translateY(6px); } }`,
       js(root) {
-        const o = [['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Achats'], ['français', 'anglais'], ['samedi', 'dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi'], ['supermarché', 'magasin bio', 'marché'], ['grammes', 'tasses'], ['Oui', 'Non']], n = [0, 0, 0, 0, 0, 0];
-        const s = [...root.querySelectorAll('section')], quoi = ['Page de départ', 'Langue', 'Jour des courses', 'Magasin', 'Unités', 'Rappel du dîner'];
+        const o = [['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Commandes'], ['français', 'anglais'], ['samedi', 'dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi'], ['papeterie', 'grossiste', 'site en ligne'], ['heures', 'jours'], ['Oui', 'Non']], n = [0, 0, 0, 0, 0, 0];
+        const s = [...root.querySelectorAll('section')], quoi = ['Page de départ', 'Langue', 'Jour des commandes', 'Fournisseur', 'Unités', 'Rappel du point'];
         root.querySelectorAll('[data-g]').forEach((b) => {
           const g = +b.dataset.g;
           const met = () => { const x = root.ownerDocument.createElement('span'); x.textContent = o[g][n[g]]; b.replaceChildren(x); b.setAttribute('aria-label', `${quoi[g]} : ${o[g][n[g]]}. Changer`); if (g === 5) s[2].toggleAttribute('data-off', !!n[5]); };
@@ -1451,7 +1467,7 @@ p button span { display: inline-block; text-decoration: underline 2px; text-unde
     },
     {
       id: 'formulaire', name: 'Rayer l’inutile', idea: 'Un vrai papier à remplir : on touche ce qu’on garde, le stylo raye le reste, et un coup de tampon enregistre.',
-      html: fix(`<div class="pa"><h2>Mes préférences</h2><p class="i">Rayer les mentions inutiles</p>${[['J’ouvre l’app sur', PAGES], ['Je lis en', [...LANGUES, 'Español, bientôt']], ['J’achète au', ['supermarché', 'magasin bio', 'marché']], ['Je mesure en', ['grammes', 'tasses']]].map(([t, o], g) => `<fieldset><legend>${t}</legend>${o.map((x, i) => `<label style="--r:${[-2, 1.5, -1, 2][(i + g) % 4]}deg"><input type="radio" name="co-f${g}"${i ? '' : ' checked'}${/bientôt/.test(x) ? ' disabled' : ''}><span>${x}</span></label>`).join('')}</fieldset>`).join('')}<fieldset class="ra"><legend>Me rappeler</legend>${[['courses', 6, '10:00', 1], ['dîner', 0, '18:00', 0]].map(([t, j, h, c]) => `<div class="r"><label><input type="checkbox"${c ? ' checked' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4.500c4 6 9 10 14.500 15.500"/><path pathLength="1" d="M19.500 3.500C14 9 9 13 4 20.500"/></svg>${t}</label><select aria-label="Jour, ${t}">${jours(j)}</select><input type="time" value="${h}" aria-label="Heure, ${t}"></div>`).join('')}</fieldset><p class="ta" aria-hidden="true">Enregistré<br>23 déc.</p></div><button class="go">Tamponner</button><p class="sr" role="status"></p>`),
+      html: fix(`<div class="pa"><h2>Mes préférences</h2><p class="i">Rayer les mentions inutiles</p>${[['J’ouvre l’app sur', PAGES], ['Je lis en', [...LANGUES, 'Español, bientôt']], ['Je commande via', ['papeterie', 'grossiste', 'site en ligne']], ['Je mesure en', ['heures', 'jours']]].map(([t, o], g) => `<fieldset><legend>${t}</legend>${o.map((x, i) => `<label style="--r:${[-2, 1.5, -1, 2][(i + g) % 4]}deg"><input type="radio" name="co-f${g}"${i ? '' : ' checked'}${/bientôt/.test(x) ? ' disabled' : ''}><span>${x}</span></label>`).join('')}</fieldset>`).join('')}<fieldset class="ra"><legend>Me rappeler</legend>${[['commandes', 6, '10:00', 1], ['point', 0, '18:00', 0]].map(([t, j, h, c]) => `<div class="r"><label><input type="checkbox"${c ? ' checked' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4.500c4 6 9 10 14.500 15.500"/><path pathLength="1" d="M19.500 3.500C14 9 9 13 4 20.500"/></svg>${t}</label><select aria-label="Jour, ${t}">${jours(j)}</select><input type="time" value="${h}" aria-label="Heure, ${t}"></div>`).join('')}</fieldset><p class="ta" aria-hidden="true">Enregistré<br>23 déc.</p></div><button class="go">Tamponner</button><p class="sr" role="status"></p>`),
       css: `${B}
 .fix { padding: 14px; background: color-mix(in srgb, var(--ink) 14%, var(--surface)); }
 .pa { position: relative; flex: 1; padding: 14px 12px 0; border: 1px solid var(--ink); background: var(--surface); }
@@ -1577,7 +1593,7 @@ ${PIED}
           c.readOnly = true;
           su.hidden = true;
           tr.setAttribute('d', 'M5 12.500l5 5 9-11');
-          e.textContent = 'Bonjour Camille. Ce soir, c’est curry.';
+          e.textContent = 'Bonjour Camille. Ce soir, le guide t’attend.';
         };
         fo.addEventListener('submit', (v) => {
           v.preventDefault();
@@ -1590,7 +1606,7 @@ ${PIED}
           su.hidden = false;
           c.value = '';
           compte();
-          e.textContent = 'Le code vient de partir. Il marche dix minutes.';
+          e.textContent = 'Le code vient de partir. Il fonctionne dix minutes.';
           setTimeout(() => c.focus({ preventScroll: true }), 30);
         });
         m.addEventListener('input', () => f.classList.remove('non'));
@@ -1667,8 +1683,8 @@ ${PIED}
       },
     },
     {
-      id: 'verrous', name: 'Six verrous', idea: 'La cuisine est derrière la porte. Chaque chiffre tire un verrou ; le bon code ouvre, un mauvais les referme tous.',
-      html: fix(`<div class="mu"><div class="in"><div class="im">${plat('curry')}</div><b>Bonjour Camille</b><span>Le curry t’attend</span></div><div class="po"><div class="pa"></div><div class="pa"></div><div class="ve">${'<i><b></b></i>'.repeat(6)}</div><span class="pg"></span></div></div><div class="b"><form class="f1" novalidate><label>Qui est là ?<input type="email" placeholder="Ton e-mail" autocomplete="off"></label><button class="go">Frapper</button></form><form class="f2" novalidate hidden><label>Six chiffres, six verrous<input inputmode="numeric" maxlength="6" autocomplete="off"></label><button type="button" class="nv"></button></form><p class="e" role="status"></p><div class="ps" hidden>${ESSAI}<button type="button" class="ch">Changer d’adresse</button></div>${LEGAL}</div>`),
+      id: 'verrous', name: 'Six verrous', idea: 'L’atelier est derrière la porte. Chaque chiffre tire un verrou ; le bon code ouvre, un mauvais les referme tous.',
+      html: fix(`<div class="mu"><div class="in"><div class="im">${plat('guide')}</div><b>Bonjour Camille</b><span>Le guide t’attend</span></div><div class="po"><div class="pa"></div><div class="pa"></div><div class="ve">${'<i><b></b></i>'.repeat(6)}</div><span class="pg"></span></div></div><div class="b"><form class="f1" novalidate><label>Qui est là ?<input type="email" placeholder="Ton e-mail" autocomplete="off"></label><button class="go">Frapper</button></form><form class="f2" novalidate hidden><label>Six chiffres, six verrous<input inputmode="numeric" maxlength="6" autocomplete="off"></label><button type="button" class="nv"></button></form><p class="e" role="status"></p><div class="ps" hidden>${ESSAI}<button type="button" class="ch">Changer d’adresse</button></div>${LEGAL}</div>`),
       css: `${B}
 .mu { position: relative; flex: none; height: 352px; overflow: hidden; padding: 22px 0 0; background: color-mix(in srgb, var(--accent) 22%, var(--surface)); border-bottom: 3px solid var(--ink); perspective: 900px; }
 .in, .po { position: absolute; left: 50%; bottom: 0; width: 206px; height: 318px; margin-left: -103px; border: 3px solid var(--ink); border-bottom: 0; }
@@ -1728,7 +1744,7 @@ ${PIED}
     },
     {
       id: 'carte-postale', name: 'Carte postale', idea: 'On écrit son adresse sur la carte, le tampon l’envoie. Le code se met dans les cases du code postal.',
-      html: fix(`<h2>Un mot pour entrer</h2><div class="ca"><div class="ti"><div class="im">${plat('tarte')}</div></div><svg class="ob" viewBox="0 0 120 70" aria-hidden="true"><circle cx="36" cy="35" r="29"/><circle cx="36" cy="35" r="20"/><path d="M66 18q9-7 18 0t18 0 18 0M66 30q9-7 18 0t18 0 18 0M66 42q9-7 18 0t18 0 18 0M66 54q9-7 18 0t18 0 18 0"/><text x="36" y="39" text-anchor="middle">23 DÉC</text></svg><p class="mo">Chère cuisine,<br>c’est moi.</p><form novalidate><label class="la">Mon adresse<input class="m" type="email" placeholder="toi@exemple.fr" autocomplete="off"></label><label class="lc">Mon code<span class="cs" aria-hidden="true">${'<i></i>'.repeat(6)}</span><input class="c" inputmode="numeric" maxlength="6" autocomplete="off" disabled></label></form></div><p class="e" role="status"></p><button class="go"></button><div class="s" hidden>${ESSAI}<div><button class="nv"></button><button class="ch">Changer d’adresse</button></div></div>${LEGAL}`),
+      html: fix(`<h2>Un mot pour entrer</h2><div class="ca"><div class="ti"><div class="im">${plat('revue')}</div></div><svg class="ob" viewBox="0 0 120 70" aria-hidden="true"><circle cx="36" cy="35" r="29"/><circle cx="36" cy="35" r="20"/><path d="M66 18q9-7 18 0t18 0 18 0M66 30q9-7 18 0t18 0 18 0M66 42q9-7 18 0t18 0 18 0M66 54q9-7 18 0t18 0 18 0"/><text x="36" y="39" text-anchor="middle">23 DÉC</text></svg><p class="mo">Cher atelier,<br>c’est moi.</p><form novalidate><label class="la">Mon adresse<input class="m" type="email" placeholder="toi@exemple.fr" autocomplete="off"></label><label class="lc">Mon code<span class="cs" aria-hidden="true">${'<i></i>'.repeat(6)}</span><input class="c" inputmode="numeric" maxlength="6" autocomplete="off" disabled></label></form></div><p class="e" role="status"></p><button class="go"></button><div class="s" hidden>${ESSAI}<div><button class="nv"></button><button class="ch">Changer d’adresse</button></div></div>${LEGAL}`),
       css: `${B}
 .fix { padding: 22px 16px 4px; background: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
 h2 { font-size: 30px; letter-spacing: -.03em; margin-bottom: 16px; }
@@ -1867,7 +1883,7 @@ ${PIED}
     },
     {
       id: 'trois-temps', name: 'Trois temps', idea: 'Tout le chemin est visible dès l’arrivée : où tu en es, combien de temps le code vit, combien d’essais il reste.',
-      html: fix(`<h2>Connexion</h2><p class="so">Trois étapes, moins d’une minute.</p><ol><li data-on><b class="no">1</b><h3>Ton adresse</h3><p class="r">Elle sert seulement à te reconnaître.</p><div class="dd"><form novalidate><input class="m" type="email" aria-label="Adresse e-mail" autocomplete="off"><button class="go">Envoyer</button></form></div></li><li><b class="no">2</b><h3>Le code</h3><p class="r">Six chiffres, valables 10 minutes.</p><div class="dd"><form novalidate><input class="c" inputmode="numeric" maxlength="7" aria-label="Code à six chiffres" autocomplete="off"><button class="go">Vérifier</button></form><dl><div><dt>Valable encore</dt><dd class="v"></dd></div><div><dt>Essais restants</dt><dd class="x"></dd></div></dl><div class="s"><button class="nv"></button><button class="ch">Changer d’adresse</button></div>${ESSAI}</div></li><li><b class="no">3</b><h3>Ta cuisine</h3><p class="r">Tu restes connectée 30 jours.</p></li></ol><p class="e" role="status"></p>${LEGAL}`),
+      html: fix(`<h2>Connexion</h2><p class="so">Trois étapes, moins d’une minute.</p><ol><li data-on><b class="no">1</b><h3>Ton adresse</h3><p class="r">Elle sert seulement à te reconnaître.</p><div class="dd"><form novalidate><input class="m" type="email" aria-label="Adresse e-mail" autocomplete="off"><button class="go">Envoyer</button></form></div></li><li><b class="no">2</b><h3>Le code</h3><p class="r">Six chiffres, valables 10 minutes.</p><div class="dd"><form novalidate><input class="c" inputmode="numeric" maxlength="7" aria-label="Code à six chiffres" autocomplete="off"><button class="go">Vérifier</button></form><dl><div><dt>Valable encore</dt><dd class="v"></dd></div><div><dt>Essais restants</dt><dd class="x"></dd></div></dl><div class="s"><button class="nv"></button><button class="ch">Changer d’adresse</button></div>${ESSAI}</div></li><li><b class="no">3</b><h3>Ton atelier</h3><p class="r">Tu restes connectée 30 jours.</p></li></ol><p class="e" role="status"></p>${LEGAL}`),
       css: `${B}
 .fix { padding: 22px 20px 4px; }
 h2 { font-size: 28px; letter-spacing: -.02em; }
@@ -1943,8 +1959,8 @@ ${PIED}
       },
     },
     {
-      id: 'qui-cuisine', name: 'Qui cuisine ?', idea: 'Sur la tablette de la maison, on touche son prénom et le code part. L’adresse ne s’écrit que la première fois.',
-      html: fix(`<div class="l"><h2>Qui cuisine ?</h2>${[['Camille', 'c…@exemple.fr'], ['Léa', 'l…@exemple.fr'], ['Jeanne', 'j…@exemple.fr']].map(([n, a]) => `<button class="q" data-n="${n}" data-a="${a}" aria-expanded="false"><b>${n}</b><span>${a}</span></button>`).join('')}<button class="q au" data-n="" aria-expanded="false"><b>Quelqu’un d’autre</b><span>avec son e-mail</span></button></div><div class="dd"><form class="f1" novalidate hidden><input type="email" aria-label="Adresse e-mail" placeholder="Ton e-mail" autocomplete="off"><button>Recevoir un code</button></form><form class="f2" novalidate hidden><input inputmode="numeric" maxlength="6" aria-label="Code à six chiffres" placeholder="Code" autocomplete="off"><button>Entrer</button></form><p class="e" role="status"></p><div class="s" hidden><button class="nv"></button><button class="ch">Changer</button></div>${ESSAI}</div>${LEGAL}`),
+      id: 'qui-est-la', name: 'Qui est là ?', idea: 'Sur la tablette du bureau, on touche son prénom et le code part. L’adresse ne s’écrit que la première fois.',
+      html: fix(`<div class="l"><h2>Qui est là ?</h2>${[['Camille', 'c…@exemple.fr'], ['Léa', 'l…@exemple.fr'], ['Jeanne', 'j…@exemple.fr']].map(([n, a]) => `<button class="q" data-n="${n}" data-a="${a}" aria-expanded="false"><b>${n}</b><span>${a}</span></button>`).join('')}<button class="q au" data-n="" aria-expanded="false"><b>Quelqu’un d’autre</b><span>avec son e-mail</span></button></div><div class="dd"><form class="f1" novalidate hidden><input type="email" aria-label="Adresse e-mail" placeholder="Ton e-mail" autocomplete="off"><button>Recevoir un code</button></form><form class="f2" novalidate hidden><input inputmode="numeric" maxlength="6" aria-label="Code à six chiffres" placeholder="Code" autocomplete="off"><button>Entrer</button></form><p class="e" role="status"></p><div class="s" hidden><button class="nv"></button><button class="ch">Changer</button></div>${ESSAI}</div>${LEGAL}`),
       css: `${B}
 .fix { background: var(--surface); }
 .l { flex: none; }
@@ -1982,7 +1998,7 @@ ${PIED}`,
         let t, qui = '', b = null;
         const compte = () => { let n = 30; clearInterval(t); const dit = () => { nv.disabled = n > 0; nv.textContent = n > 0 ? `Nouveau code dans ${n} s` : 'Nouveau code'; }; dit(); t = setInterval(() => { n--; dit(); if (!n) clearInterval(t); }, 1000); };
         const envoie = (a) => { f1.hidden = true; f2.hidden = false; es.hidden = false; nv.hidden = false; c.value = ''; compte(); e.textContent = `Un code est parti chez ${a}.`; c.focus({ preventScroll: true }); };
-        const revient = () => { clearInterval(t); f.classList.remove('pris', 'ok'); q.forEach((x) => x.setAttribute('aria-expanded', false)); h.textContent = 'Qui cuisine ?'; if (b) b.focus({ preventScroll: true }); b = null; };
+        const revient = () => { clearInterval(t); f.classList.remove('pris', 'ok'); q.forEach((x) => x.setAttribute('aria-expanded', false)); h.textContent = 'Qui est là ?'; if (b) b.focus({ preventScroll: true }); b = null; };
         q.forEach((x) => x.addEventListener('click', () => {
           if (b) { revient(); return; }
           b = x;
@@ -2009,7 +2025,7 @@ ${PIED}`,
           s.hidden = true;
           f.classList.add('ok');
           h.textContent = 'C’est ouvert';
-          e.textContent = qui ? `Bonjour ${qui}. Ce soir, c’est curry.` : 'Bienvenue. Ce soir, c’est curry.';
+          e.textContent = qui ? `Bonjour ${qui}. Ce soir, le guide t’attend.` : 'Bienvenue. Ce soir, le guide t’attend.';
         });
         nv.addEventListener('click', () => { compte(); c.value = ''; e.textContent = 'Un nouveau code est parti.'; c.focus({ preventScroll: true }); });
         root.querySelector('.ch').addEventListener('click', revient);
@@ -2020,4 +2036,4 @@ ${PIED}`,
   ],
 };
 
-export default { id: 'compte', label: 'Pages : proches et compte', items: [contacts, groupes, preferences, connexion] };
+export default { id: 'compte', label: 'Pages : équipe et compte', items: [contacts, groupes, preferences, connexion] };

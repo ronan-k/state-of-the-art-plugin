@@ -1,12 +1,12 @@
 <vg-example id="overview" title="Three ideas, pick one" note="They arrive one after the other, the deciding words are marked. Pick one: the others leave and it takes their place. Keys 1, 2 and 3 work too." card width="560">
-  <vg-proposals id="pr" heading="Dinner for six on Friday"></vg-proposals>
-  <div class="ex-bar" data-nocode><p class="ex-ev" id="pr-ev">Choose a dinner to see the event.</p></div>
+  <vg-proposals id="pr" heading="A room for six on Friday"></vg-proposals>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="pr-ev">Choose a room to see the event.</p></div>
   <script type="module">
     const el = document.getElementById('pr');
     el.items = [
-      { id: 'lasagne', title: 'Lasagne and a green salad', lines: ['Ready the day before', 'You already have the pasta'], mark: 'the day before', price: '24 €' },
-      { id: 'curry', title: 'Chickpea curry', lines: ['One pot, 40 minutes', 'Fine for Paul, no walnuts'], mark: '40 minutes', price: '15 €' },
-      { id: 'mina', title: 'Order from Chez Mina', lines: ['Delivered at 20:00', 'Nothing to wash'], mark: 'Nothing to wash', price: '96 €' },
+      { id: 'studio', title: 'The studio on the second floor', lines: ['Free the whole day', 'The screen is already there'], mark: 'the whole day', price: '24 €' },
+      { id: 'library', title: 'The library room', lines: ['Quiet, until 17:00', 'Step-free for Paul'], mark: 'until 17:00', price: '15 €' },
+      { id: 'mina', title: 'Hire at Chez Mina', lines: ['Ready at 09:00', 'Nothing to set up'], mark: 'Nothing to set up', price: '96 €' },
     ];
   </script>
   <script type="module" data-nocode>

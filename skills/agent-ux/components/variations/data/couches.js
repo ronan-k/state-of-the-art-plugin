@@ -22,7 +22,7 @@ const IC = {
   jour: svg('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>'),
   semaine: svg('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
   biblio: svg('<path d="M5 4h4v16H5zM9 4h4v16H9zM14.5 5l3.8-1 3.2 15-3.8 1z"/>'),
-  achats: svg('<path d="M4 9h16l-2 11H6zM8 9l4-6 4 6"/>'),
+  achats: svg('<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>'),
   loupe: svg('<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>'),
   cloche: svg('<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10.5 21h3"/>'),
   plus: svg('<path d="M12 5v14M5 12h14"/>'),
@@ -140,7 +140,7 @@ const palette = (root) => {
 };
 
 /* ---------- En-tête ---------- */
-const JOURS = [['Lundi', 'Soupe de poireaux'], ['Mardi', 'Gratin de courge'], ['Mercredi', 'Riz sauté aux légumes'], ['Jeudi', 'Salade de lentilles'], ['Vendredi', 'Poisson au four'], ['Samedi', 'Pizza maison'], ['Dimanche', 'Poulet rôti']];
+const JOURS = [['Lundi', 'Point d’équipe'], ['Mardi', 'Atelier produit'], ['Mercredi', 'Revue des tickets'], ['Jeudi', 'Entretiens clients'], ['Vendredi', 'Démo du projet'], ['Samedi', 'Astreinte légère'], ['Dimanche', 'Bilan de sprint']];
 const LISTE = `<ul class="c">${JOURS.map(([j, r]) => `<li data-j="${j}"><small>${j}</small><b>${r}</b></li>`).join('')}</ul>`;
 const LCSS = `
 .c li { height: 78px; padding: 16px 14px; border-top: 1px solid var(--line); }
@@ -165,7 +165,7 @@ const entete = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Tout reste visible, toujours au même endroit.',
-      html: `<div class="box s1" tabindex="0" role="region" aria-label="Semaine, page qui défile"><div class="e"><b>Repas<small>Semaine</small></b>${loupe}${plus}${alertes}${compte}</div>${LISTE}</div>`,
+      html: `<div class="box s1" tabindex="0" role="region" aria-label="Semaine, page qui défile"><div class="e"><b>Équipe<small>Semaine</small></b>${loupe}${plus}${alertes}${compte}</div>${LISTE}</div>`,
       css: `${BASE}${LCSS}${ICB}${LEA}
 .s1 { overflow: auto; }
 .e { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; height: 57px; padding: 0 6px 0 14px; background: var(--surface); border-bottom: 1px solid var(--line); }
@@ -174,7 +174,7 @@ const entete = {
 .c li:first-child { border: 0; }`,
     },
     {
-      id: 'retrecit', name: 'Grand puis petit', idea: 'Un grand titre à l’arrivée, qui rétrécit sous le doigt pour rendre la place aux repas.',
+      id: 'retrecit', name: 'Grand puis petit', idea: 'Un grand titre à l’arrivée, qui rétrécit sous le doigt pour rendre la place aux créneaux.',
       html: scroller(`<div class="e"><h4>Ta semaine</h4>${loupe}${plus}</div>`),
       css: `${BASE}${LCSS}${ICB}
 .s { padding-top: 124px; }
@@ -298,7 +298,7 @@ const entete = {
     },
     {
       id: 'deux-etages', name: 'Deux étages', idea: 'Le nom part avec la page, seule la recherche reste : le plus utile, le moins haut.',
-      html: `<div class="box s1" tabindex="0" role="region" aria-label="Semaine, page qui défile"><div class="n"><b>Repas</b>${alertes}${compte}</div><label class="e">${IC.loupe}<input type="search" placeholder="Une recette, un article" aria-label="Chercher"><kbd>/</kbd></label>${LISTE}</div>`,
+      html: `<div class="box s1" tabindex="0" role="region" aria-label="Semaine, page qui défile"><div class="n"><b>Équipe</b>${alertes}${compte}</div><label class="e">${IC.loupe}<input type="search" placeholder="Une fiche, un article" aria-label="Chercher"><kbd>/</kbd></label>${LISTE}</div>`,
       css: `${BASE}${LCSS}${ICB}${LEA}
 .s1 { overflow: auto; }
 .n { display: flex; align-items: center; height: 60px; padding: 0 8px 0 14px; }
@@ -314,7 +314,7 @@ const entete = {
 };
 
 /* ---------- Rail ---------- */
-const LIEUX = [['jour', 'Aujourd’hui'], ['semaine', 'Semaine'], ['biblio', 'Bibliothèque'], ['achats', 'Achats']];
+const LIEUX = [['jour', 'Aujourd’hui'], ['semaine', 'Semaine'], ['biblio', 'Bibliothèque'], ['achats', 'Fournitures']];
 const nav = LIEUX.map(([i, l], n) => `<button class="i" style="--i:${n}"${n === 1 ? ' aria-current="page"' : ''}>${IC[i]}<span>${l}</span></button>`).join('');
 const NAVCSS = `
 .i { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 14px; border: 0; background: none; text-align: left; white-space: nowrap; cursor: pointer; }
@@ -481,7 +481,7 @@ const rail = {
 };
 
 /* ---------- Tiroir ---------- */
-const ING = [['Courge', '1 kg'], ['Crème', '20 cl'], ['Gruyère', '120 g'], ['Muscade', '2 g']];
+const ING = [['Badges', '6'], ['Projecteur', '1'], ['Feutres', '12'], ['Carnets', '8']];
 const ing = `<ul class="g">${ING.map(([n, q], i) => `<li style="--i:${i}"><label><input type="checkbox"><span>${n}</span><b>${q}</b></label></li>`).join('')}</ul>`;
 const GCSS = `
 .g label { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--line); cursor: pointer; }
@@ -490,19 +490,19 @@ const GCSS = `
 .g input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
 .g label:has(:checked) span { text-decoration: line-through; color: var(--muted); }
 .t { display: flex; align-items: center; justify-content: space-between; }`;
-const etape = (btn = '<button class="k ouvre">Ingrédients</button>') => `<div class="fond"><small>Étape 2 sur 6</small><p class="gd">Coupe la courge en dés et fais-la revenir dix minutes.</p>${btn}</div>`;
+const etape = (btn = '<button class="k ouvre">Items</button>') => `<div class="fond"><small>Étape 2 sur 6</small><p class="gd">Installe le projecteur et teste le son avant la séance.</p>${btn}</div>`;
 const ECSS = `
 .fond { position: absolute; inset: 0; padding: 18px 16px; background: var(--surface); }
 .fond small { font-size: 14px; color: var(--muted); }
 .fond .gd { margin: 6px 0 16px; font-size: 22px; line-height: 1.25; font-weight: 600; }`;
 const tiroir = {
   id: 'tiroir', name: 'Tiroir', size: 'm',
-  spec: 'Les ingrédients pendant la recette. Il glisse depuis le bord en 220 ms, avec un voile.',
-  trigger: 'ouvre avec « Ingrédients », coche une ligne, ferme avec Échap',
+  spec: 'Les items pendant la préparation. Il glisse depuis le bord en 220 ms, avec un voile.',
+  trigger: 'ouvre avec « Items », coche une ligne, ferme avec Échap',
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Descend du haut de l’écran sur un voile.',
-      html: `<div class="box">${etape()}<div class="voile"></div><div class="p" role="dialog" aria-label="Ingrédients" tabindex="-1"><div class="t"><h4>Ingrédients</h4><button class="f" aria-label="Fermer">×</button></div>${ing}</div></div>`,
+      html: `<div class="box">${etape()}<div class="voile"></div><div class="p" role="dialog" aria-label="Items" tabindex="-1"><div class="t"><h4>Items</h4><button class="f" aria-label="Fermer">×</button></div>${ing}</div></div>`,
       css: `${BASE}${ECSS}${VOILE}${GCSS}
 .p { position: absolute; inset: 0 0 auto; padding: 8px 14px 10px; background: var(--surface); border-bottom: 1px solid var(--line); transform: translateY(-101%); transition: transform 220ms var(--ease); }
 .box[data-on] .p { transform: none; }${RM}`,
@@ -510,7 +510,7 @@ const tiroir = {
     },
     {
       id: 'trois-hauteurs', name: 'Trois hauteurs', idea: 'Monte du bas et s’arrête où tu veux : un aperçu, la moitié, tout.',
-      html: `<div class="box">${etape('')}<div class="p" role="region" aria-label="Ingrédients"><button class="h" aria-label="Ingrédients : changer la hauteur"><i></i><b>4 ingrédients</b></button><div class="z">${ing}</div></div></div>`,
+      html: `<div class="box">${etape('')}<div class="p" role="region" aria-label="Items"><button class="h" aria-label="Items : changer la hauteur"><i></i><b>4 items</b></button><div class="z">${ing}</div></div></div>`,
       css: `${BASE}${ECSS}${GCSS}
 .p { --y: 330px; position: absolute; inset: 0 0 auto; height: 330px; background: var(--sunken); border-top: 1px solid var(--muted); border-radius: 20px 20px 0 0; transform: translateY(var(--y)); transition: transform 440ms cubic-bezier(.2, .9, .25, 1.06); }
 .p[data-tire] { transition: none; }
@@ -552,7 +552,7 @@ const tiroir = {
     },
     {
       id: 'ticket', name: 'Ticket', idea: 'S’imprime ligne par ligne depuis le haut, comme un ticket de caisse.',
-      html: `<div class="box">${etape()}<div class="p" role="dialog" aria-label="Ingrédients" tabindex="-1"><div class="t"><h4>À sortir</h4><button class="f" aria-label="Fermer">×</button></div>${ing}</div></div>`,
+      html: `<div class="box">${etape()}<div class="p" role="dialog" aria-label="Items" tabindex="-1"><div class="t"><h4>À sortir</h4><button class="f" aria-label="Fermer">×</button></div>${ing}</div></div>`,
       css: `${BASE}${ECSS}${GCSS}
 .p { position: absolute; top: 0; right: 14px; width: 212px; padding: 6px 14px 22px; background: var(--ink); color: var(--surface); clip-path: polygon(0 0, 100% 0, 100% 96%, 93.75% 100%, 87.5% 96%, 81.25% 100%, 75% 96%, 68.75% 100%, 62.5% 96%, 56.25% 100%, 50% 96%, 43.75% 100%, 37.5% 96%, 31.25% 100%, 25% 96%, 18.75% 100%, 12.5% 96%, 6.25% 100%, 0 96%); transform: translateY(-101%); transition: transform 160ms ease-in; }
 .box[data-on] .p { transform: none; transition: transform 640ms steps(7, end); }
@@ -564,7 +564,7 @@ const tiroir = {
     },
     {
       id: 'a-cote', name: 'À côté', idea: 'Pas de voile : l’étape se serre à gauche et reste lisible pendant que tu coches.',
-      html: `<div class="box">${etape()}<div class="p" role="region" aria-label="Ingrédients" tabindex="-1">${ing}<button class="f mot">Fermer</button></div></div>`,
+      html: `<div class="box">${etape()}<div class="p" role="region" aria-label="Items" tabindex="-1">${ing}<button class="f mot">Fermer</button></div></div>`,
       css: `${BASE}${ECSS}${GCSS}
 .fond { right: 0; left: 0; transition: right 340ms cubic-bezier(.45, 0, .15, 1); }
 .fond .gd { font-size: 19px; }
@@ -578,7 +578,7 @@ const tiroir = {
     },
     {
       id: 'meuble', name: 'Vrai tiroir', idea: 'Une façade avec sa poignée : on la tire, elle pèse, et le contenu ballotte à l’arrêt.',
-      html: `<div class="box">${etape('')}<div class="p"><button class="ouvre"><i></i>Ingrédients</button><div class="z" data-inerte>${ing}</div></div></div>`,
+      html: `<div class="box">${etape('')}<div class="p"><button class="ouvre"><i></i>Items</button><div class="z" data-inerte>${ing}</div></div></div>`,
       css: `${BASE}${ECSS}${GCSS}
 .box { height: 380px; }
 .fond .gd { font-size: 18px; }
@@ -592,8 +592,8 @@ const tiroir = {
       js: couche,
     },
     {
-      id: 'trois-tiroirs', name: 'Trois fiches', idea: 'Ingrédients, ustensiles et notes empilés comme des fiches : on relève celle qu’on veut.',
-      html: `<div class="box">${etape('')}${[['Ingrédients', 'Courge 1 kg, crème 20 cl, gruyère 120 g, muscade 2 g.'], ['Ustensiles', 'Un couteau solide, une poêle large, un plat à gratin.'], ['Mes notes', 'La dernière fois, dix minutes de plus au four.']].map(([t, x], i) => `<section class="p" style="--j:${i}"><button class="o" aria-expanded="false">${t}</button><p>${x}</p></section>`).join('')}</div>`,
+      id: 'trois-tiroirs', name: 'Trois fiches', idea: 'Items, outils et notes empilés comme des fiches : on relève celle qu’on veut.',
+      html: `<div class="box">${etape('')}${[['Items', '6 badges, 1 projecteur, 12 feutres, 8 carnets.'], ['Outils', 'Un paperboard, une rallonge, un adaptateur vidéo.'], ['Mes notes', 'La dernière fois, dix minutes de plus pour les questions.']].map(([t, x], i) => `<section class="p" style="--j:${i}"><button class="o" aria-expanded="false">${t}</button><p>${x}</p></section>`).join('')}</div>`,
       css: `${BASE}${ECSS}
 .fond .gd { font-size: 19px; }
 .box { height: 380px; }
@@ -616,8 +616,8 @@ const tiroir = {
       },
     },
     {
-      id: 'battants', name: 'Deux battants', idea: 'Deux portes de placard se referment net : ce qu’on mange à gauche, ce qu’on sort à droite.',
-      html: `<div class="box">${etape()}<div class="p" role="dialog" aria-label="Ingrédients et ustensiles" tabindex="-1"><div class="v a"><h4>Ingrédients</h4><p>Courge<br>Crème<br>Gruyère<br>Muscade</p></div><div class="v b"><h4>Ustensiles</h4><p>Couteau<br>Poêle<br>Plat à gratin</p></div><button class="f">×<span>Fermer</span></button></div></div>`,
+      id: 'battants', name: 'Deux battants', idea: 'Deux portes de placard se referment net : ce qu’on distribue à gauche, ce qu’on branche à droite.',
+      html: `<div class="box">${etape()}<div class="p" role="dialog" aria-label="Items et outils" tabindex="-1"><div class="v a"><h4>Items</h4><p>Badges<br>Projecteur<br>Feutres<br>Carnets</p></div><div class="v b"><h4>Outils</h4><p>Paperboard<br>Rallonge<br>Adaptateur</p></div><button class="f">×<span>Fermer</span></button></div></div>`,
       css: `${BASE}${ECSS}
 .p { position: absolute; inset: 0; }
 .v { position: absolute; top: 0; bottom: 0; width: 50%; padding: 22px 16px; background: var(--ink); color: var(--surface); transition: transform 170ms cubic-bezier(.5, 0, 1, .8); }
@@ -632,8 +632,8 @@ const tiroir = {
       js: couche,
     },
     {
-      id: 'bande', name: 'Bande basse', idea: 'Les ingrédients arrivent de la droite comme sur un tapis de caisse ; la recette reste entière au-dessus.',
-      html: `<div class="box">${etape()}<div class="p" role="region" aria-label="Ingrédients" tabindex="-1"><div class="r">${ING.map(([n, q], i) => `<label style="--i:${i}"><input type="checkbox"><b>${n}</b><span>${q}</span></label>`).join('')}</div></div></div>`,
+      id: 'bande', name: 'Bande basse', idea: 'Les items arrivent de la droite comme sur un tapis roulant ; l’étape reste entière au-dessus.',
+      html: `<div class="box">${etape()}<div class="p" role="region" aria-label="Items" tabindex="-1"><div class="r">${ING.map(([n, q], i) => `<label style="--i:${i}"><input type="checkbox"><b>${n}</b><span>${q}</span></label>`).join('')}</div></div></div>`,
       css: `${BASE}${ECSS}
 .p { position: absolute; inset: auto 0 0; background: var(--sunken); clip-path: inset(0 0 0 100%); transition: clip-path 260ms cubic-bezier(.5, 0, .8, .5); }
 .box[data-on] .p { clip-path: inset(0); transition: clip-path 260ms cubic-bezier(.2, .7, .3, 1); }
@@ -657,7 +657,7 @@ const FCSS = `
 .q input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
 .t { display: flex; align-items: center; justify-content: space-between; }
 .p .k { width: 100%; margin-top: 8px; }`;
-const fiche = (b = '<button class="k ouvre">Partager</button>') => `<div class="fond"><div class="t">${b}</div><h4>Gratin de courge</h4><p class="valeur">Visible par mes contacts</p><p class="x">Pour 4 personnes. Préparation 20 min, cuisson 40 min.</p><p class="x">Coupe la courge en dés. Fais-la revenir dix minutes, puis ajoute la crème et la muscade.</p></div>`;
+const fiche = (b = '<button class="k ouvre">Partager</button>') => `<div class="fond"><div class="t">${b}</div><h4>Guide d’accueil</h4><p class="valeur">Visible par mes contacts</p><p class="x">Pour 4 personnes. Préparation 20 min, relecture 40 min.</p><p class="x">Présente l’équipe et les outils. Garde dix minutes pour les questions, puis ouvre les accès.</p></div>`;
 const FFCSS = `
 .box { height: 350px; }
 .fond { position: absolute; inset: 0; padding: 12px 16px; background: var(--surface); }
@@ -669,7 +669,7 @@ const dedans = `<div class="t"><h4>Partager</h4><button class="f" aria-label="Fe
 const dlg = (x = dedans) => `<div class="p" role="dialog" aria-label="Partager" tabindex="-1">${x}</div>`;
 const fenetre = {
   id: 'fenetre', name: 'Fenêtre centrée', size: 'm',
-  spec: 'Le partage d’une recette : titre, fermer, niveaux en boutons radio, copier le lien. Au centre, sur un voile sombre.',
+  spec: 'Le partage d’une fiche : titre, fermer, niveaux en boutons radio, copier le lien. Au centre, sur un voile sombre.',
   trigger: 'ouvre avec « Partager », ferme avec Échap ou à côté',
   variants: [
     {
@@ -736,7 +736,7 @@ const fenetre = {
     },
     {
       id: 'question', name: 'Une seule question', idea: 'Pas de bouton à valider : une bande traverse l’écran et chaque réponse suffit.',
-      html: `<div class="box">${fiche()}<div class="voile"></div>${dlg(`<h4>Qui peut voir cette recette ?</h4><div class="rep"><button data-pose="Visible par moi seul">Moi</button><button data-pose="Visible par mes contacts">Mes contacts</button><button data-pose="Visible par tout le monde">Tous</button></div>`)}</div>`,
+      html: `<div class="box">${fiche()}<div class="voile"></div>${dlg(`<h4>Qui peut voir cette fiche ?</h4><div class="rep"><button data-pose="Visible par moi seul">Moi</button><button data-pose="Visible par mes contacts">Mes contacts</button><button data-pose="Visible par tout le monde">Tous</button></div>`)}</div>`,
       css: `${BASE}${FFCSS}${VOILE}
 .p { position: absolute; inset: 84px 0 auto; padding: 24px 16px 18px; background: var(--ink); color: var(--surface); clip-path: inset(50% 0 50% 0); transition: clip-path 180ms ease-in; }
 .p h4 { font-size: 26px; letter-spacing: -.01em; margin-bottom: 18px; }
@@ -750,7 +750,7 @@ const fenetre = {
     },
     {
       id: 'deux-temps', name: 'En deux temps', idea: 'La question d’abord, seule ; les réponses se déroulent dessous, puis l’envoi : la fenêtre change de taille.',
-      html: `<div class="box">${fiche()}<div class="voile"></div>${dlg(`<div class="rang"><div class="pas"><h4>Avec qui ?</h4><button class="ch" data-q="Léa et Karim">Léa et Karim</button><button class="ch" data-q="La coloc">La coloc</button><button class="ch" data-q="Mes contacts">Mes contacts</button></div><div class="pas"><button class="ret">← Avec qui</button><h4 class="qui">La coloc</h4><button class="k plein env">Envoyer</button></div></div>`)}</div>`,
+      html: `<div class="box">${fiche()}<div class="voile"></div>${dlg(`<div class="rang"><div class="pas"><h4>Avec qui ?</h4><button class="ch" data-q="Léa et Karim">Léa et Karim</button><button class="ch" data-q="La direction">La direction</button><button class="ch" data-q="Mes contacts">Mes contacts</button></div><div class="pas"><button class="ret">← Avec qui</button><h4 class="qui">La direction</h4><button class="k plein env">Envoyer</button></div></div>`)}</div>`,
       css: `${BASE}${FFCSS}${VOILE}
 .p { position: absolute; left: 50%; top: 50%; width: 270px; height: 236px; margin-left: -135px; border-radius: calc(var(--r) * 2); background: var(--surface); translate: 0 -50%; overflow: hidden; opacity: 0; transition: opacity 60ms 160ms, height 200ms cubic-bezier(.5, 0, .3, 1); }
 .box:not([data-on]) .p { height: 60px; }
@@ -804,10 +804,10 @@ const fenetre = {
 };
 
 /* ---------- Palette ---------- */
-const RES = [['Gratin de courge', 'Recette', '1 h, pour 4 personnes'], ['Gratin dauphinois', 'Recette', '1 h 20, pour 6 personnes'], ['Mardi soir', 'Semaine', 'Gratin de courge, prévu pour 4'], ['Courge butternut', 'Achats', '1 kg, rayon légumes'], ['Courses du samedi', 'Achats', '12 articles, 4 cochés'], ['Crumble aux pommes', 'Recette', '45 min, pour 6 personnes']];
+const RES = [['Guide d’accueil', 'Fiche', '1 h, pour 4 personnes'], ['Guide des outils', 'Fiche', '1 h 20, pour 6 personnes'], ['Mardi matin', 'Planning', 'Guide d’accueil, prévu pour 4'], ['Guides imprimés', 'Fournitures', '10 exemplaires, en stock'], ['Commande du samedi', 'Fournitures', '12 articles, 4 cochés'], ['Guider une démo', 'Fiche', '45 min, pour 6 personnes']];
 const opt = ([n, k, plusd], i) => `<li class="o" role="option" id="o${i}" data-nom="${n}" data-plus="${plusd}"><b>${n}</b><small>${k}</small></li>`;
 const opts = RES.map(opt).join('');
-const champ = (ph = 'Recette, jour, article') => `<input class="q" type="text" role="combobox" aria-expanded="true" aria-controls="res" aria-autocomplete="list" aria-label="Chercher partout" placeholder="${ph}" autocomplete="off" spellcheck="false">`;
+const champ = (ph = 'Fiche, jour, article') => `<input class="q" type="text" role="combobox" aria-expanded="true" aria-controls="res" aria-autocomplete="list" aria-label="Chercher partout" placeholder="${ph}" autocomplete="off" spellcheck="false">`;
 const liste = (x = opts) => `<ul class="res" id="res" role="listbox" aria-label="Résultats">${x}</ul><p class="rien" role="status" hidden>Aucun résultat</p>`;
 const barre = '<button class="ouvre bar"><span>Chercher</span><kbd>/</kbd></button>';
 const cherche = (b = barre) => `<div class="fond">${b}<h4>Ta semaine</h4><p class="dit" role="status">Rien d’ouvert</p><ul class="sem">${SEM}</ul></div>`;
@@ -825,7 +825,7 @@ kbd { min-width: 26px; padding: 1px 0; border: 1px solid var(--muted); border-ra
 const palet = {
   id: 'palette', name: 'Palette de recherche', size: 'm',
   spec: 'S’ouvre par le champ d’en-tête ou « / » : voile, champ, résultats avec indice à droite, « Voir tous les résultats ».',
-  trigger: 'ouvre, tape « courge », flèches, Entrée ; Échap ferme',
+  trigger: 'ouvre, tape « guide », flèches, Entrée ; Échap ferme',
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Une fenêtre au milieu, la liste sous le champ.',
@@ -853,8 +853,8 @@ const palet = {
       js: palette,
     },
     {
-      id: 'en-grand', name: 'En très grand', idea: 'Tout l’écran, un mot énorme : on lit ce qu’on tape à deux mètres du plan de travail.',
-      html: `<div class="box">${cherche()}<div class="p" role="dialog" aria-label="Recherche rapide">${champ('courge…')}${liste()}<button class="f" aria-label="Fermer">×</button></div></div>`,
+      id: 'en-grand', name: 'En très grand', idea: 'Tout l’écran, un mot énorme : on lit ce qu’on tape à deux mètres du bureau.',
+      html: `<div class="box">${cherche()}<div class="p" role="dialog" aria-label="Recherche rapide">${champ('guide…')}${liste()}<button class="f" aria-label="Fermer">×</button></div></div>`,
       css: `${BASE}${PALCSS}
 .p { position: absolute; inset: 0; padding: 16px; background: var(--accent); color: var(--accent-ink); clip-path: inset(0 0 100% 0); transition: clip-path 120ms steps(3, jump-start); }
 .box[data-on] .p { clip-path: inset(0); }
@@ -909,7 +909,7 @@ const palet = {
     },
     {
       id: 'ligne', name: 'Qui complète', idea: 'Une ligne en bas finit ton mot à ta place ; Tab accepte, Entrée ouvre.',
-      html: `<div class="box">${cherche()}<div class="p" role="dialog" aria-label="Recherche rapide">${liste()}<div class="lg"><span aria-hidden="true">›</span><span class="dq"><span class="suite" aria-hidden="true"></span>${champ('gra, cou, mar…')}</span><kbd>Tab</kbd></div></div></div>`,
+      html: `<div class="box">${cherche()}<div class="p" role="dialog" aria-label="Recherche rapide">${liste()}<div class="lg"><span aria-hidden="true">›</span><span class="dq"><span class="suite" aria-hidden="true"></span>${champ('gui, com, mar…')}</span><kbd>Tab</kbd></div></div></div>`,
       css: `${BASE}${PALCSS}
 .p { position: absolute; inset: auto 0 0; background: var(--ink); color: var(--surface); transform: translateY(101%); transition: transform 140ms steps(4, end); }
 .box[data-on] .p { transform: none; }
@@ -944,7 +944,7 @@ const palet = {
     },
     {
       id: 'tout-visible', name: 'Tout reste là', idea: 'Une page passe d’un bord à l’autre, puis plus rien ne saute : chaque réponse garde sa place, les autres pâlissent.',
-      html: `<div class="box">${cherche()}<div class="p" role="dialog" aria-label="Recherche rapide">${champ()}<div class="res" id="res" role="listbox" aria-label="Résultats">${['Recette', 'Semaine', 'Achats'].map((k) => `<div role="group" aria-label="${k}"><h5>${k === 'Recette' ? 'Recettes' : k}</h5>${RES.map((r, i) => (r[1] === k ? opt(r, i).replaceAll('li', 'div').replace(/<small>.*<\/small>/, '') : '')).join('')}</div>`).join('')}</div><p class="rien" role="status" hidden>Aucun résultat</p><button class="f" aria-label="Fermer">×</button></div></div>`,
+      html: `<div class="box">${cherche()}<div class="p" role="dialog" aria-label="Recherche rapide">${champ()}<div class="res" id="res" role="listbox" aria-label="Résultats">${['Fiche', 'Planning', 'Fournitures'].map((k) => `<div role="group" aria-label="${k}"><h5>${k === 'Fiche' ? 'Fiches' : k}</h5>${RES.map((r, i) => (r[1] === k ? opt(r, i).replaceAll('li', 'div').replace(/<small>.*<\/small>/, '') : '')).join('')}</div>`).join('')}</div><p class="rien" role="status" hidden>Aucun résultat</p><button class="f" aria-label="Fermer">×</button></div></div>`,
       css: `${BASE}${PALCSS}
 .p { position: absolute; inset: 0; padding: 6px 0; background: var(--surface); clip-path: inset(0 100% 0 0); transition: clip-path 280ms cubic-bezier(.5, 0, .2, 1); }
 .box[data-on] .p { clip-path: inset(0); }
@@ -964,9 +964,9 @@ h5 { grid-row: span 3; margin: 0; padding: 12px 0 0 14px; font-size: 14px; font-
 };
 
 /* ---------- Menu ---------- */
-const NEU = [['texte', 'Texte', 'Coller une recette écrite'], ['lien', 'Lien', 'Lire une page du web'], ['micro', 'Dictée', 'La raconter à voix haute'], ['page', 'Page vide', 'Tout écrire soi-même']];
+const NEU = [['texte', 'Texte', 'Coller une fiche écrite'], ['lien', 'Lien', 'Lire une page du web'], ['micro', 'Dictée', 'La raconter à voix haute'], ['page', 'Page vide', 'Tout écrire soi-même']];
 const mi = NEU.map(([i, n], k) => `<button class="o" role="menuitem" data-nom="${n}" style="--i:${k}">${IC[i]}<span>${n}</span></button>`).join('');
-const etabli = (b = '<button class="k ouvre" aria-haspopup="menu">+ Nouveau</button>') => `<div class="fond"><h4>Mes recettes</h4><p>Dernier ajout : <b class="dit" role="status">aucun</b></p></div><div class="anc">${b}`;
+const etabli = (b = '<button class="k ouvre" aria-haspopup="menu">+ Nouveau</button>') => `<div class="fond"><h4>Mes fiches</h4><p>Dernier ajout : <b class="dit" role="status">aucun</b></p></div><div class="anc">${b}`;
 const mbox = (b, inner = mi) => `<div class="box">${etabli(b)}<div class="p" role="menu" aria-label="Nouveau" tabindex="-1">${inner}</div></div></div>`;
 const MCSS = `
 .box { height: 330px; }
@@ -1106,9 +1106,9 @@ const menud = {
 };
 
 /* ---------- Panneau flottant ---------- */
-const IDE = [['Riz sauté', '20 min'], ['Omelette aux herbes', '10 min'], ['Soupe de lentilles', '35 min']];
+const IDE = [['Point rapide', '20 min'], ['Démo aux clients', '10 min'], ['Séance d’idées', '35 min']];
 const idees = IDE.map(([n, d], i) => `<button class="o" data-pose="${n}" style="--i:${i}"><b>${n}</b><small>${d}</small></button>`).join('');
-const planning = (apres = '') => `<div class="fond"><div class="l"><small>Lundi</small><b>Soupe de poireaux</b></div><div class="l moi"><small>Mardi</small><b class="valeur">Gratin de courge</b><button class="k ouvre">Changer</button></div>${apres}<div class="l"><small>Mercredi</small><b>Curry de pois chiches</b></div><div class="l"><small>Jeudi</small><b>Salade de lentilles</b></div><div class="l"><small>Vendredi</small><b>Poisson au four</b></div></div>`;
+const planning = (apres = '') => `<div class="fond"><div class="l"><small>Lundi</small><b>Point d’équipe</b></div><div class="l moi"><small>Mardi</small><b class="valeur">Atelier produit</b><button class="k ouvre">Changer</button></div>${apres}<div class="l"><small>Mercredi</small><b>Revue des tickets</b></div><div class="l"><small>Jeudi</small><b>Entretiens clients</b></div><div class="l"><small>Vendredi</small><b>Démo du projet</b></div></div>`;
 const LPCSS = `
 .fond { position: absolute; inset: 0; }
 .l { position: relative; display: grid; align-content: center; height: 62px; padding: 0 100px 0 14px; border-bottom: 1px solid var(--line); }
@@ -1118,10 +1118,10 @@ const LPCSS = `
 .o b { font-weight: 600; }
 .o small { font-size: 14px; color: var(--muted); white-space: nowrap; }
 .o:hover { background: var(--sunken); }`;
-const pan = (x = `<h4>Mardi, plutôt…</h4>${idees}`) => `<div class="p" role="dialog" aria-label="Changer le repas de mardi" tabindex="-1">${x}</div>`;
+const pan = (x = `<h4>Mardi, plutôt…</h4>${idees}`) => `<div class="p" role="dialog" aria-label="Changer le créneau de mardi" tabindex="-1">${x}</div>`;
 const panneau = {
   id: 'panneau', name: 'Panneau flottant', size: 'm',
-  spec: '« Changer » un repas ouvre un panneau avec des idées, en fondu de 160 ms.',
+  spec: '« Changer » un créneau ouvre un panneau avec des idées, en fondu de 160 ms.',
   trigger: 'ouvre avec « Changer », choisis une idée, Échap ferme',
   variants: [
     {
@@ -1150,7 +1150,7 @@ const panneau = {
     },
     {
       id: 'dans-la-liste', name: 'Dans la liste', idea: 'Les jours s’écartent pour lui faire place : rien n’est jamais caché.',
-      html: `<div class="box">${planning(`<div class="p" role="region" aria-label="Changer le repas de mardi" tabindex="-1"><div class="z">${idees}</div></div>`)}</div>`,
+      html: `<div class="box">${planning(`<div class="p" role="region" aria-label="Changer le créneau de mardi" tabindex="-1"><div class="z">${idees}</div></div>`)}</div>`,
       css: `${BASE}${LPCSS}
 .p { display: grid; grid-template-rows: 0fr; background: var(--sunken); transition: grid-template-rows 320ms cubic-bezier(.4, 0, .1, 1); }
 .box[data-on] .p { grid-template-rows: 1fr; }
@@ -1269,7 +1269,7 @@ const panneau = {
     },
     {
       id: 'reglette', name: 'Réglette', idea: 'La ligne laisse place aux trois idées, au même endroit : le choix le plus court possible.',
-      html: `<div class="box">${planning()}${pan(`${[['Riz', 'Riz sauté'], ['Œufs', 'Omelette aux herbes'], ['Soupe', 'Soupe de lentilles']].map(([c, n]) => `<button class="o" data-pose="${n}" aria-label="${n}">${c}</button>`).join('')}<button class="f" aria-label="Fermer">×</button>`)}</div>`,
+      html: `<div class="box">${planning()}${pan(`${[['Point', 'Point rapide'], ['Démo', 'Démo aux clients'], ['Idées', 'Séance d’idées']].map(([c, n]) => `<button class="o" data-pose="${n}" aria-label="${n}">${c}</button>`).join('')}<button class="f" aria-label="Fermer">×</button>`)}</div>`,
       css: `${BASE}${LPCSS}
 .p { position: absolute; inset: 62px 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr 48px; height: 62px; background: var(--accent); color: var(--accent-ink); clip-path: inset(0 0 0 100%); transition: clip-path 110ms steps(3, end); }
 .box[data-on] .p { clip-path: inset(0); transition: clip-path 180ms steps(4, end); }
@@ -1283,7 +1283,7 @@ const panneau = {
 };
 
 /* ---------- Bandeau ---------- */
-const accueil = '<div class="fond"><h4>Ce soir, gratin de courge</h4><p>40 min de cuisson, pour 4 personnes.</p><button class="k ouvre">Revoir le bandeau</button></div>';
+const accueil = '<div class="fond"><h4>Demain, guide d’accueil</h4><p>40 min de lecture, pour 4 personnes.</p><button class="k ouvre">Revoir le bandeau</button></div>';
 const BCSS = `
 .box { height: 280px; }
 .fond { position: absolute; inset: 74px 0 0; padding: 14px 16px; }
@@ -1297,7 +1297,7 @@ const bandeau = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Une bande en haut de page, un mot pour la fermer.',
-      html: `<div class="box">${ban('<p>Bienvenue, Léa. Commence par choisir tes repas.</p><button class="f mot">Fermer</button>')}${accueil}</div>`,
+      html: `<div class="box">${ban('<p>Bienvenue, Léa. Commence par choisir tes créneaux.</p><button class="f mot">Fermer</button>')}${accueil}</div>`,
       css: `${BASE}${BCSS}
 .p { display: flex; align-items: center; gap: 10px; padding: 10px 6px 10px 16px; background: var(--sunken); border-bottom: 1px solid var(--line); }
 .p p { flex: 1; }
@@ -1307,7 +1307,7 @@ const bandeau = {
     },
     {
       id: 'pousse', name: 'Qui pousse', idea: 'Lourd : il descend, bouscule toute la page, et elle remonte quand il part.',
-      html: `<div class="box"><div class="tout">${ban('<b>Bienvenue, Léa</b><button class="f" aria-label="Fermer">×</button><p>Choisis trois repas, la liste d’achats se fait toute seule.</p>')}${accueil}</div></div>`,
+      html: `<div class="box"><div class="tout">${ban('<b>Bienvenue, Léa</b><button class="f" aria-label="Fermer">×</button><p>Choisis trois créneaux, la liste de fournitures se fait toute seule.</p>')}${accueil}</div></div>`,
       css: `${BASE}${BCSS}
 .tout { position: absolute; inset: 0; transform: translateY(-112px); transition: transform 300ms cubic-bezier(.6, 0, .2, 1); }
 .box[data-on] .tout { transform: none; animation: d 620ms; }
@@ -1323,7 +1323,7 @@ const bandeau = {
     },
     {
       id: 'depeche', name: 'Dépêche', idea: 'Une seule ligne inversée qui s’écrit par saccades : lue en deux secondes.',
-      html: `<div class="box">${ban('<p>Léa, il manque 3 repas</p><button class="f" aria-label="Fermer">×</button>')}${accueil}</div>`,
+      html: `<div class="box">${ban('<p>Léa, il manque 3 créneaux</p><button class="f" aria-label="Fermer">×</button>')}${accueil}</div>`,
       css: `${BASE}${BCSS}
 .p { display: flex; align-items: center; height: 46px; padding: 0 2px 0 16px; background: var(--ink); color: var(--surface); clip-path: inset(0 0 100%); transition: clip-path 100ms steps(2, end); }
 .box[data-on] .p { clip-path: inset(0); }
@@ -1335,7 +1335,7 @@ const bandeau = {
     },
     {
       id: 'languette', name: 'Laisse une trace', idea: 'Fermé, il se réduit à une petite languette : le message n’est jamais perdu.',
-      html: `<div class="box"><div class="fond"><h4>Ce soir, gratin de courge</h4><p>40 min de cuisson, pour 4 personnes.</p></div><div class="gl">${ban('<p><b>Bienvenue, Léa.</b> Tes repas de la semaine t’attendent.</p>')}<button class="ouvre"><span class="a">Bienvenue</span><span class="b">Ranger</span></button></div></div>`,
+      html: `<div class="box"><div class="fond"><h4>Demain, guide d’accueil</h4><p>40 min de lecture, pour 4 personnes.</p></div><div class="gl">${ban('<p><b>Bienvenue, Léa.</b> Tes créneaux de la semaine t’attendent.</p>')}<button class="ouvre"><span class="a">Bienvenue</span><span class="b">Ranger</span></button></div></div>`,
       css: `${BASE}${BCSS}
 .fond { inset: 124px 0 auto; }
 .gl { position: absolute; inset: 0 14px auto; transform: translateY(-78px); transition: transform 640ms ${SPR}; }
@@ -1349,7 +1349,7 @@ const bandeau = {
     },
     {
       id: 'trois-pas', name: 'Trois pas', idea: 'Un chemin se trace d’un pas à l’autre ; on coche, et quand tout est fait le bandeau s’en va de lui-même.',
-      html: `<div class="box">${ban(`<div class="r">${['Choisir', 'Acheter', 'Inviter'].map((x, i) => `<label style="--i:${i}"><input type="checkbox"><i></i>${x}</label>`).join('')}</div><button class="f" aria-label="Fermer">×</button>`)}${accueil}</div>`,
+      html: `<div class="box">${ban(`<div class="r">${['Choisir', 'Commander', 'Inviter'].map((x, i) => `<label style="--i:${i}"><input type="checkbox"><i></i>${x}</label>`).join('')}</div><button class="f" aria-label="Fermer">×</button>`)}${accueil}</div>`,
       css: `${BASE}${BCSS}
 .p { display: flex; align-items: center; padding: 8px 2px 8px 10px; border-bottom: 2px solid var(--ink); clip-path: inset(0 0 100% 0); transition: clip-path 200ms ease-in; }
 .box[data-on] .p { clip-path: inset(0); transition: none; }
@@ -1383,7 +1383,7 @@ const bandeau = {
     },
     {
       id: 'store', name: 'Store', idea: 'Un store se déroule ; on tire le cordon et il remonte en s’enroulant.',
-      html: `<div class="box">${accueil}${ban('<div class="to"><p>Bienvenue, Léa.</p><small>Choisis tes repas, on fait la liste.</small></div><button class="f" aria-label="Remonter le store"><i></i></button>')}</div>`,
+      html: `<div class="box">${accueil}${ban('<div class="to"><p>Bienvenue, Léa.</p><small>Choisis tes créneaux, on fait la liste.</small></div><button class="f" aria-label="Remonter le store"><i></i></button>')}</div>`,
       css: `${BASE}${BCSS}
 .fond { inset: 130px 0 auto; }
 .p { position: absolute; inset: 0 0 auto; transform: translateY(-104px); transition: transform 340ms cubic-bezier(.5, -.5, .3, 1); }
@@ -1399,7 +1399,7 @@ const bandeau = {
     },
     {
       id: 'en-bas', name: 'Sous le pouce', idea: 'Il monte du bas, avec deux grands boutons : la page reste entière et la réponse est à portée de main.',
-      html: `<div class="box">${accueil}${ban('<b>Bienvenue, Léa</b><p>Choisis trois repas, la liste suit.</p><div class="r"><button class="f">Plus tard</button><button class="f oui">Choisir</button></div>')}</div>`,
+      html: `<div class="box">${accueil}${ban('<b>Bienvenue, Léa</b><p>Choisis trois créneaux, la liste suit.</p><div class="r"><button class="f">Plus tard</button><button class="f oui">Choisir</button></div>')}</div>`,
       css: `${BASE}${BCSS}
 .fond { inset: 0 0 auto; }
 .fond p { margin-bottom: 14px; }
@@ -1438,7 +1438,7 @@ const lien = (n) => `<button class="a">${n}</button>`;
 const LK = `
 .a { min-height: 44px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
 .a:hover { text-decoration: underline 2px; text-underline-offset: 4px; }`;
-const fin = '<div class="fin"><b>Poulet rôti</b><p>Dimanche, pour 4 personnes.</p></div>';
+const fin = '<div class="fin"><b>Bilan de sprint</b><p>Dimanche, pour 4 personnes.</p></div>';
 const FINCSS = `
 .box { height: 300px; }
 .fin { padding: 18px 16px; }
@@ -1468,7 +1468,7 @@ const pied = {
     },
     {
       id: 'rangees', name: 'Rangées à ouvrir', idea: 'Trois sujets fermés, un seul ouvert à la fois : tout y est sans tout montrer.',
-      html: `<div class="box"><div class="fin"><b>Poulet rôti</b></div><div class="pi">${[['L’app', ['Nouveautés', 'Installer']], ['Aide', ['Contact', 'Signaler']], ['Règles', ['Conditions', 'Confidentialité']]].map(([t, l]) => `<section><button class="o" aria-expanded="false">${t}<i></i></button><div class="v"><div>${l.map(lien).join('')}</div></div></section>`).join('')}</div></div>`,
+      html: `<div class="box"><div class="fin"><b>Bilan de sprint</b></div><div class="pi">${[['L’app', ['Nouveautés', 'Installer']], ['Aide', ['Contact', 'Signaler']], ['Règles', ['Conditions', 'Confidentialité']]].map(([t, l]) => `<section><button class="o" aria-expanded="false">${t}<i></i></button><div class="v"><div>${l.map(lien).join('')}</div></div></section>`).join('')}</div></div>`,
       css: `${BASE}${FINCSS}${LK}
 .pi { position: absolute; inset: auto 0 0; padding: 0 16px 8px; background: var(--sunken); border-top: 3px solid var(--ink); }
 section + section { border-top: 1px solid var(--line); }
@@ -1502,7 +1502,7 @@ section + section { border-top: 1px solid var(--line); }
     },
     {
       id: 'signature', name: 'Signature', idea: 'Le nom de l’app en énorme, posé sur le bord : une fin de page qu’on retient.',
-      html: `<div class="box"><div class="s" tabindex="0" role="region" aria-label="Fin de page"><div class="hau"><button class="k ouvre">Aller en bas</button>${fin}</div><div class="pi"><div class="ls">${LEG.map(lien).join('')}</div><div class="nom" aria-label="Repas">${[...'repas'].map((l, i) => `<span style="--i:${i}" aria-hidden="true">${l}</span>`).join('')}</div></div></div></div>`,
+      html: `<div class="box"><div class="s" tabindex="0" role="region" aria-label="Fin de page"><div class="hau"><button class="k ouvre">Aller en bas</button>${fin}</div><div class="pi"><div class="ls">${LEG.map(lien).join('')}</div><div class="nom" aria-label="Équipe">${[...'équipe'].map((l, i) => `<span style="--i:${i}" aria-hidden="true">${l}</span>`).join('')}</div></div></div></div>`,
       css: `${BASE}${LCSS}${FINCSS}${LK}
 .hau { height: 250px; padding: 14px 0; }
 .hau .k { margin: 0 16px; }
@@ -1516,7 +1516,7 @@ section + section { border-top: 1px solid var(--line); }
     },
     {
       id: 'une-ligne', name: 'Une ligne', idea: 'Une seule ligne toujours là ; le reste monte au-dessus quand on le demande.',
-      html: `<div class="box">${fin}<div class="p" tabindex="-1" role="region" aria-label="Liens légaux">${LEG.map(lien).join('')}</div><button class="ouvre">Repas, 2026<span>À propos <i></i></span></button></div>`,
+      html: `<div class="box">${fin}<div class="p" tabindex="-1" role="region" aria-label="Liens légaux">${LEG.map(lien).join('')}</div><button class="ouvre">Équipe, 2026<span>À propos <i></i></span></button></div>`,
       css: `${BASE}${FINCSS}${LK}
 .ouvre { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 16px; border: 0; border-top: 1px solid var(--line); background: var(--surface); cursor: pointer; }
 .ouvre span { font-weight: 600; }
@@ -1546,7 +1546,7 @@ section + section { border-top: 1px solid var(--line); }
     },
     {
       id: 'recu', name: 'Reçu', idea: 'La semaine résumée comme un reçu : le bas de page rend compte au lieu de lister des liens.',
-      html: `<div class="box"><div class="fin"><button class="k ouvre">Voir le reçu</button></div><div class="p" tabindex="-1" role="region" aria-label="Résumé de la semaine"><dl><div><dt>Repas prévus</dt><dd>7</dd></div><div><dt>Articles achetés</dt><dd>23</dd></div><div><dt>Restes utilisés</dt><dd>3</dd></div></dl><div class="ls">${LEG.slice(0, 3).map(lien).join('')}</div></div></div>`,
+      html: `<div class="box"><div class="fin"><button class="k ouvre">Voir le reçu</button></div><div class="p" tabindex="-1" role="region" aria-label="Résumé de la semaine"><dl><div><dt>Réunions prévues</dt><dd>7</dd></div><div><dt>Articles commandés</dt><dd>23</dd></div><div><dt>Salles libérées</dt><dd>3</dd></div></dl><div class="ls">${LEG.slice(0, 3).map(lien).join('')}</div></div></div>`,
       css: `${BASE}${FINCSS}${LK}
 .box { background: var(--sunken); }
 .p { position: absolute; inset: auto 20px 0; padding: 20px 16px 4px; background: var(--surface); clip-path: polygon(0 8px, 5% 0, 10% 8px, 15% 0, 20% 8px, 25% 0, 30% 8px, 35% 0, 40% 8px, 45% 0, 50% 8px, 55% 0, 60% 8px, 65% 0, 70% 8px, 75% 0, 80% 8px, 85% 0, 90% 8px, 95% 0, 100% 8px, 100% 100%, 0 100%); transform: translateY(101%); transition: transform 160ms ease-in; }
@@ -1560,7 +1560,7 @@ dd { order: 2; margin: 0; font-size: 20px; font-weight: 700; }
     },
     {
       id: 'en-phrase', name: 'En une phrase', idea: 'Les liens sont dans une phrase qu’on lit vraiment ; chaque mot se souligne sous la souris.',
-      html: `<div class="box">${fin}<p class="pi">Tes recettes restent <button class="a">à toi</button>. On suit <button class="a">ces règles</button>, et on répond à <button class="a">tous les messages</button>.</p></div>`,
+      html: `<div class="box">${fin}<p class="pi">Tes fiches restent <button class="a">à toi</button>. On suit <button class="a">ces règles</button>, et on répond à <button class="a">tous les messages</button>.</p></div>`,
       css: `${BASE}${FINCSS}
 .box .pi { position: absolute; inset: auto 16px 10px; padding-top: 14px; font-size: 22px; line-height: 44px; font-weight: 300; }
 .a { height: 44px; padding: 0 1px; border: 0; background: linear-gradient(var(--ink) 0 0) 0 78% / 100% 1.5px no-repeat, linear-gradient(var(--accent) 0 0) 0 80% / 0 5px no-repeat; font-weight: 600; cursor: pointer; transition: background-size 380ms var(--ease); }

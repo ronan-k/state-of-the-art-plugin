@@ -7,7 +7,7 @@ import { word } from './_words.js';
 
 export class VgChevronSteps extends VgElement {
   static props = {
-    /** What moves along: "Recipe card". Empty: "Progress", in the language of the page. */
+    /** What moves along: "Report". Empty: "Progress", in the language of the page. */
     label: String,
     /** [{ id, label }] or plain strings */
     steps: Array,

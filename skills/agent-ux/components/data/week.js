@@ -20,7 +20,7 @@ export class VgWeek extends VgElement {
     start: String,
     /** [{ date, items?: [{ id, label, detail?, slot?, href? }], note? }]: only the days that have something */
     days: Array,
-    /** ["Lunch", "Dinner"]: the places in a day, one column each in rows. An item says which with `slot`. */
+    /** ["Morning", "Afternoon"]: the places in a day, one column each in rows. An item says which with `slot`. */
     slots: Array,
     /** The chosen day in the strip, as 2026-12-24 */
     value: String,
@@ -73,7 +73,7 @@ export class VgWeek extends VgElement {
     .nt { grid-column: 1 / -1; font-size: var(--vg-text-sm); color: var(--vg-fg-2); }
     .wash { position: absolute; inset: 0; background: var(--vg-ink-soft); opacity: 0; pointer-events: none; }
     .dr > :not(.wash) { position: relative; }
-    /* Phone: the meals under each other, each with its action at the end of the line */
+    /* Phone: the entries under each other, each with its action at the end of the line */
     @container (max-width: 460px) {
       .plan { grid-template-columns: 1fr; }
       .dr { gap: var(--vg-s-4); }

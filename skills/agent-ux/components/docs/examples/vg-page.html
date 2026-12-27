@@ -1,9 +1,9 @@
 <vg-example id="overview" title="A page arrives" note="The band is drawn, the title takes its place, the blocks follow; from the fifth on they come together. Leaving takes 120 ms." card>
-  <vg-page id="pg" eyebrow="Thursday 3 December" heading="Tonight, mushroom risotto" accent="mushroom risotto" lead="Thirty-five minutes, two pans, and you have everything but the parmesan.">
-    <button slot="actions" type="button" class="ex-btn">Start cooking</button>
+  <vg-page id="pg" eyebrow="Thursday 3 December" heading="Tomorrow, the site visit" accent="site visit" lead="Two hours, two buildings, and everything is booked but the taxi.">
+    <button slot="actions" type="button" class="ex-btn">Open the plan</button>
     <a slot="actions" class="ex-btn" href="#other">Something else</a>
-    <vg-notice heading="One thing to buy" message="Parmesan, about 60 g."></vg-notice>
-    <vg-verdict label="This week’s groceries" figure="62 €" tone="good" verdict="Within your budget" note="8 € less than last week"></vg-verdict>
+    <vg-notice heading="One thing to book" message="A taxi, for 08:30."></vg-notice>
+    <vg-verdict label="This month’s travel" figure="62 €" tone="good" verdict="Within your budget" note="8 € less than last week"></vg-verdict>
   </vg-page>
   <div class="ex-bar" data-nocode>
     <button type="button" id="pg-again">Arrive again</button>
@@ -43,11 +43,11 @@
 <vg-example id="many" title="Seven days in a row" note="A long page: the first five blocks follow each other, the others come with the fifth.">
   <vg-page id="mny" eyebrow="Week 49" heading="Your week"></vg-page>
   <script type="module">
-    const days = [['Monday', 'Leek and potato soup'], ['Tuesday', 'Nothing planned'], ['Wednesday', 'Lentil salad, poached egg'], ['Thursday', 'Mushroom risotto'], ['Friday', 'Dinner at Noé’s'], ['Saturday', 'Roast chicken'], ['Sunday', 'Leftovers, on purpose']];
-    document.getElementById('mny').append(...days.map(([day, meal]) => {
+    const days = [['Monday', 'Client onboarding'], ['Tuesday', 'Nothing planned'], ['Wednesday', 'Budget review, second draft'], ['Thursday', 'Warehouse visit'], ['Friday', 'Drinks at Noé’s'], ['Saturday', 'Trade fair'], ['Sunday', 'Nothing, on purpose']];
+    document.getElementById('mny').append(...days.map(([day, plan]) => {
       const el = document.createElement('vg-notice');
       el.heading = day;
-      el.message = meal;
+      el.message = plan;
       return el;
     }));
     document.getElementById('mny').arrive();

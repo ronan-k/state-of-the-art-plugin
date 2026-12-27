@@ -5,9 +5,9 @@
 import { VgHost, type VgHostProps } from "./ux-react";
 
 export interface VgPageTitleOwn {
-  /** The title: "Tonight, a leek tart" */
+  /** The title: "Tomorrow, the site visit" */
   heading?: string;
-  /** The words of the title that carry it: "leek tart" */
+  /** The words of the title that carry it: "site visit" */
   accent?: string;
   /** The line above, in small capitals: "Tuesday 22 December" */
   kicker?: string;

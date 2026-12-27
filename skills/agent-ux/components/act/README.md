@@ -6,7 +6,7 @@ lands on changes at that moment. It works on any element of any page, for someth
 ```html
 <script type="module">
   import { act } from './act/index.js';
-  const run = act(word, { target: cell, label: 'Dinner on Friday', apply: () => fill(cell), undo: () => empty(cell) });
+  const run = act(word, { target: cell, label: 'Review on Friday', apply: () => fill(cell), undo: () => empty(cell) });
   await run.finished;
   run.takeBack();
 </script>

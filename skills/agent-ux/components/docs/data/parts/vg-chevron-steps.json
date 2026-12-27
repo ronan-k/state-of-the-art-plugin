@@ -28,8 +28,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<div class=\"ex-stack-lg\">\n  <vg-chevron-steps label=\"Recipe card\" current=\"1\" steps='[\"Draft\",\"Read by someone else\",\"Published\"]'></vg-chevron-steps>\n  <vg-chevron-steps label=\"Parcel\" current=\"done\" steps='[\"Packed\",\"On its way\",\"Delivered\"]'></vg-chevron-steps>\n</div>",
-   "code": "<div class=\"ex-stack-lg\">\n  <vg-chevron-steps label=\"Recipe card\" current=\"1\" steps='[\"Draft\",\"Read by someone else\",\"Published\"]'></vg-chevron-steps>\n  <vg-chevron-steps label=\"Parcel\" current=\"done\" steps='[\"Packed\",\"On its way\",\"Delivered\"]'></vg-chevron-steps>\n</div>",
+   "body": "<div class=\"ex-stack-lg\">\n  <vg-chevron-steps label=\"Report\" current=\"1\" steps='[\"Draft\",\"Read by someone else\",\"Published\"]'></vg-chevron-steps>\n  <vg-chevron-steps label=\"Parcel\" current=\"done\" steps='[\"Packed\",\"On its way\",\"Delivered\"]'></vg-chevron-steps>\n</div>",
+   "code": "<div class=\"ex-stack-lg\">\n  <vg-chevron-steps label=\"Report\" current=\"1\" steps='[\"Draft\",\"Read by someone else\",\"Published\"]'></vg-chevron-steps>\n  <vg-chevron-steps label=\"Parcel\" current=\"done\" steps='[\"Packed\",\"On its way\",\"Delivered\"]'></vg-chevron-steps>\n</div>",
    "react": ""
   }
  ],
@@ -49,7 +49,7 @@
    "attr": "label",
    "type": "String",
    "reflect": false,
-   "doc": "What moves along: \"Recipe card\". Empty: \"Progress\", in the language of the page."
+   "doc": "What moves along: \"Report\". Empty: \"Progress\", in the language of the page."
   },
   {
    "name": "steps",
@@ -99,7 +99,7 @@
    {
     "kind": "table",
     "topic": "props",
-    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>What moves along: &quot;Recipe card&quot;. Empty: &quot;Progress&quot;, in the language of the page.</td></tr><tr><td><code>steps</code></td><td>array</td><td></td><td>[{ id, label }] or plain strings</td></tr><tr><td><code>current</code></td><td>string</td><td><code>0</code></td><td>Id or position (from 0) of the step it is at; &quot;done&quot; when all are behind</td></tr><tr><td><code>pickable</code></td><td>boolean</td><td></td><td>Steps already done can be gone back to</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ progress?: string, done?: string, current?: string, todo?: string, allDone?: string, at?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>What moves along: &quot;Report&quot;. Empty: &quot;Progress&quot;, in the language of the page.</td></tr><tr><td><code>steps</code></td><td>array</td><td></td><td>[{ id, label }] or plain strings</td></tr><tr><td><code>current</code></td><td>string</td><td><code>0</code></td><td>Id or position (from 0) of the step it is at; &quot;done&quot; when all are behind</td></tr><tr><td><code>pickable</code></td><td>boolean</td><td></td><td>Steps already done can be gone back to</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ progress?: string, done?: string, current?: string, todo?: string, allDone?: string, at?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
    },
    {
     "kind": "table",

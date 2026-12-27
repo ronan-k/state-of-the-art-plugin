@@ -12,7 +12,7 @@ export interface VgProposalsItem {
 }
 
 export interface VgProposalsOwn {
-  /** The question they answer: "Dinner for six on Friday" */
+  /** The question they answer: "A room for six on Friday" */
   heading?: string;
   /** The proposals */
   items?: VgProposalsItem[];

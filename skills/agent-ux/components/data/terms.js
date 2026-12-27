@@ -1,4 +1,4 @@
-// <vg-terms> — a list of names and what they are: an order, a parcel, a recipe card. The brand decides how the two sides
+// <vg-terms> — a list of names and what they are: an order, a parcel, a contract. The brand decides how the two sides
 // meet: a column, dotted leaders, a ruled ledger.
 import { VgElement, define, html, css, nextId } from '../core/element.js';
 import { frameStyles, frameTop } from './_frame.js';

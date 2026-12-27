@@ -8,15 +8,15 @@
  "examples": [
   {
    "id": "overview",
-   "title": "Eighteen minutes of rice",
+   "title": "Eighteen minutes of rehearsal",
    "note": "The gauge fills as time goes. It rings only if you pressed Start, thirty seconds at most.",
    "stage": "pad",
    "width": 460,
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<vg-timer id=\"tm\" label=\"Rice, first stir\" seconds=\"1080\"></vg-timer>\n<script type=\"module\" data-nocode>\n  // The gallery card shows it under way.\n  if (document.documentElement.classList.contains('fr-fit-card')) { const t = document.getElementById('tm'); t.seconds = 1080; t.state = 'running'; }\n</script>",
-   "code": "<vg-timer id=\"tm\" label=\"Rice, first stir\" seconds=\"1080\"></vg-timer>",
+   "body": "<vg-timer id=\"tm\" label=\"Rehearsal, first run\" seconds=\"1080\"></vg-timer>\n<script type=\"module\" data-nocode>\n  // The gallery card shows it under way.\n  if (document.documentElement.classList.contains('fr-fit-card')) { const t = document.getElementById('tm'); t.seconds = 1080; t.state = 'running'; }\n</script>",
+   "code": "<vg-timer id=\"tm\" label=\"Rehearsal, first run\" seconds=\"1080\"></vg-timer>",
    "react": ""
   },
   {
@@ -28,8 +28,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<vg-timer id=\"td\" label=\"Tea\" seconds=\"3\"></vg-timer>\n<p class=\"ex-ev\" id=\"td-ev\" data-nocode>Press Start.</p>\n<script type=\"module\" data-nocode>\n  const t = document.getElementById('td');\n  for (const n of ['vg-start', 'vg-pause', 'vg-done', 'vg-stop']) t.addEventListener(n, (e) => { document.getElementById('td-ev').textContent = `${n} ${JSON.stringify(e.detail)}`; });\n</script>",
-   "code": "<vg-timer id=\"td\" label=\"Tea\" seconds=\"3\"></vg-timer>",
+   "body": "<vg-timer id=\"td\" label=\"Break\" seconds=\"3\"></vg-timer>\n<p class=\"ex-ev\" id=\"td-ev\" data-nocode>Press Start.</p>\n<script type=\"module\" data-nocode>\n  const t = document.getElementById('td');\n  for (const n of ['vg-start', 'vg-pause', 'vg-done', 'vg-stop']) t.addEventListener(n, (e) => { document.getElementById('td-ev').textContent = `${n} ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-timer id=\"td\" label=\"Break\" seconds=\"3\"></vg-timer>",
    "react": ""
   },
   {
@@ -41,8 +41,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<div class=\"ex-stack\">\n  <vg-timer compact label=\"Rice\" seconds=\"1080\" state=\"running\"></vg-timer>\n  <vg-timer compact label=\"Stock\" seconds=\"2400\" state=\"running\"></vg-timer>\n  <vg-timer compact label=\"Parmesan crisps in the lower oven\" seconds=\"420\"></vg-timer>\n</div>",
-   "code": "<div class=\"ex-stack\">\n  <vg-timer compact label=\"Rice\" seconds=\"1080\" state=\"running\"></vg-timer>\n  <vg-timer compact label=\"Stock\" seconds=\"2400\" state=\"running\"></vg-timer>\n  <vg-timer compact label=\"Parmesan crisps in the lower oven\" seconds=\"420\"></vg-timer>\n</div>",
+   "body": "<div class=\"ex-stack\">\n  <vg-timer compact label=\"Talk\" seconds=\"1080\" state=\"running\"></vg-timer>\n  <vg-timer compact label=\"Workshop\" seconds=\"2400\" state=\"running\"></vg-timer>\n  <vg-timer compact label=\"Questions after the second panel in room B\" seconds=\"420\"></vg-timer>\n</div>",
+   "code": "<div class=\"ex-stack\">\n  <vg-timer compact label=\"Talk\" seconds=\"1080\" state=\"running\"></vg-timer>\n  <vg-timer compact label=\"Workshop\" seconds=\"2400\" state=\"running\"></vg-timer>\n  <vg-timer compact label=\"Questions after the second panel in room B\" seconds=\"420\"></vg-timer>\n</div>",
    "react": ""
   }
  ],
@@ -52,7 +52,7 @@
   "height": 0,
   "stage": "pad"
  },
- "k": "timer countdown clock alarm minutes cooking",
+ "k": "timer countdown clock alarm minutes focus",
  "registry": "agent-ux-timer",
  "file": "layers/timer.js",
  "module": "layers/index.js",
@@ -63,7 +63,7 @@
    "type": "String",
    "default": "'Timer'",
    "reflect": false,
-   "doc": "What is being timed: \"Rice\""
+   "doc": "What is being timed: \"Talk\""
   },
   {
    "name": "seconds",

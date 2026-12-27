@@ -4,7 +4,7 @@
 import { VgHost, type VgHostProps, type VgEventHandler } from "./ux-react";
 
 export interface VgTimerOwn {
-  /** What is being timed: "Rice". Default "Timer". */
+  /** What is being timed: "Talk". Default "Timer". */
   label?: string;
   /** Length in seconds. Default 300. */
   seconds?: number;

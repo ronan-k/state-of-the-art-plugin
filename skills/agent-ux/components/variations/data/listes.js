@@ -5,23 +5,21 @@ const calme = (s) => `
 @media (prefers-reduced-motion: reduce) { ${s}, ${s}::before, ${s}::after, ${s} *, ${s} *::before, ${s} *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; transition-delay: 0s !important; } }`;
 const m = (c, n) => `color-mix(in srgb, var(--${c}) ${n}%, var(--surface))`;
 
-// Dishes, drawn flat in role colours. scene() fills a 4:3 picture, rond() is the plate alone.
+// Simple shapes, drawn flat in role colours. scene() fills a 4:3 picture, rond() is the shape alone.
 const f = (c, n = 100) => `style="fill:${n === 100 ? `var(--${c})` : m(c, n)}"`;
 const s = (c, w, n = 100) => `style="fill:none;stroke:${n === 100 ? `var(--${c})` : m(c, n)};stroke-width:${w};stroke-linecap:round"`;
-const cercles = (l, r, st) => l.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" ${st}/>`).join('');
-const feuille = (x, y, a) => `<path d="M${x - 8} ${y}q8-9 16 0-8 9-16 0z" transform="rotate(${a} ${x} ${y})" ${f('ok')}/>`;
-const T7 = [[80, 36], [101, 48], [101, 72], [80, 84], [59, 72], [59, 48], [80, 60]];
-const PLATS = {
-  tarte: ['accent', `<circle cx="80" cy="60" r="48" ${f('warn', 60)}/><circle cx="80" cy="60" r="40" ${f('warn', 26)}/>${cercles(T7, 10, f('alert', 78))}${cercles(T7, 5, f('alert', 45))}${feuille(68, 57, 20)}${feuille(94, 78, -40)}${feuille(90, 40, 10)}`],
-  soupe: ['warn', `<circle cx="80" cy="60" r="48" ${f('accent')}/><circle cx="80" cy="60" r="40" ${f('warn', 72)}/><path d="M56 62c4-22 38-26 46-6 6 16-14 28-26 20-9-6-3-19 7-16" ${s('surface', 5)}/>${cercles([[62, 82], [98, 82], [104, 70], [70, 36]], 3, f('ok'))}`],
-  poisson: ['alert', `<circle cx="80" cy="60" r="48" ${f('surface')}/><circle cx="80" cy="60" r="47" ${s('line', 2)}/><path d="M46 58c12-20 42-20 58-2l16-13v30l-16-13c-16 20-46 18-58-2z" ${f('accent', 72)}/><path d="M64 45q9 13 0 27M78 44q8 14 0 28" ${s('surface', 2.5)}/><circle cx="55" cy="56" r="2.6" ${f('surface')}/>${cercles([[72, 90], [92, 86]], 9, f('warn', 62))}${cercles([[72, 90], [92, 86]], 6, f('warn', 28))}${feuille(98, 32, 30)}`],
-  curry: ['ok', `<circle cx="80" cy="60" r="48" ${f('ink', 82)}/><circle cx="80" cy="60" r="41" ${f('warn', 66)}/>${cercles([[62, 44], [78, 38], [97, 46], [104, 63], [92, 80], [73, 84], [57, 72], [72, 60], [88, 62]], 6.5, f('warn', 28))}${feuille(80, 50, 30)}${feuille(64, 58, -50)}${feuille(96, 71, 80)}`],
-  pates: ['accent', `<circle cx="80" cy="60" r="48" ${f('surface')}/><circle cx="80" cy="60" r="47" ${s('line', 2)}/><path d="M50 62c0-34 60-34 60 0s-52 32-52 4 44-24 44-2-36 20-36 2 28-14 28 0-20 10-20 0" ${s('warn', 5, 58)}/>${cercles([[62, 42], [100, 80], [78, 62]], 7, f('alert', 74))}${feuille(98, 46, 40)}${feuille(66, 80, -20)}`],
+const bloc = (x, y, w, h, st, r = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" ${st}/>`;
+const DESSINS = {
+  calendrier: ['accent', `${bloc(36, 22, 88, 80, f('surface'), 10)}${bloc(36, 22, 88, 22, f('accent', 72), 10)}${bloc(54, 14, 6, 18, f('ink', 82), 3)}${bloc(100, 14, 6, 18, f('ink', 82), 3)}${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => bloc(46 + (i % 4) * 18, 54 + Math.floor(i / 4) * 20, 12, 12, f(i === 5 ? 'alert' : 'accent', i === 5 ? 78 : 26))).join('')}`],
+  boite: ['warn', `<path d="M80 18l46 22-46 22-46-22z" ${f('warn', 34)}/><path d="M34 40l46 22v44L34 84z" ${f('warn', 72)}/><path d="M126 40L80 62v44l46-22z" ${f('warn', 56)}/><path d="M57 29l46 22v16" ${s('surface', 6)}/>`],
+  document: ['alert', `<path d="M48 16h46l20 20v68H48z" ${f('surface')}/><path d="M94 16v20h20" ${f('alert', 45)}/><path d="M60 50h40M60 64h40M60 78h40M60 92h24" ${s('line', 5)}/>`],
+  dossier: ['ok', `${bloc(36, 24, 38, 18, f('ok', 78), 6)}${bloc(36, 34, 88, 66, f('ok', 78), 8)}${bloc(46, 42, 68, 30, f('surface'))}${bloc(36, 54, 88, 46, f('ok', 55), 8)}`],
+  tableau: ['accent', `${bloc(34, 26, 92, 70, f('surface'), 8)}${[[42, 34, 'accent'], [42, 52, 'accent'], [70, 34, 'warn'], [98, 34, 'ok'], [98, 52, 'ok'], [98, 70, 'ok']].map(([x, y, c]) => bloc(x, y, 20, 13, f(c, 62), 3)).join('')}`],
 };
-const rond = (n) => `<svg viewBox="30 10 100 100" aria-hidden="true" style="display:block;width:100%;height:100%">${PLATS[n][1]}</svg>`;
-const scene = (n) => `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:block;width:100%;height:100%"><path d="M0 0h160v120H0z" ${f(PLATS[n][0], 20)}/>${PLATS[n][1]}</svg>`;
+const rond = (n) => `<svg viewBox="30 10 100 100" aria-hidden="true" style="display:block;width:100%;height:100%">${DESSINS[n][1]}</svg>`;
+const scene = (n) => `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:block;width:100%;height:100%"><path d="M0 0h160v120H0z" ${f(DESSINS[n][0], 20)}/>${DESSINS[n][1]}</svg>`;
 
-const ING = [['400 g', 'courge'], ['2', 'poireaux'], ['20 cl', 'crème'], ['80 g', 'gruyère']];
+const ING = [['24', 'classeurs'], ['2', 'écrans'], ['6', 'câbles'], ['80', 'étiquettes']];
 const cases = (dans) => `<ul class="l">${ING.map(([q, n], i) => `<li style="--i:${i}"><label><input type="checkbox">${dans(q, n)}</label></li>`).join('')}</ul>`;
 const L = `
 .l { width: 100%; max-width: 420px; margin: 0; padding: 0; list-style: none; }
@@ -29,14 +27,14 @@ const L = `
 .l input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .l label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: -1px; }`;
 
-const LIENS = [['9 articles à acheter', 'poireaux, crème, gruyère'], ['2 recettes à relire', 'gratin et curry'], ['Demande de Léa', 'plus de plats sans noix']];
+const LIENS = [['9 articles à commander', 'classeurs, câbles, étiquettes'], ['2 fiches à relire', 'accueil et budget'], ['Demande de Léa', 'plus de créneaux sans réunion']];
 const liens = (dans) => `<ul class="n">${LIENS.map(([t, d], i) => `<li><button style="--i:${i}">${dans(t, d, i)}</button></li>`).join('')}</ul>`;
 const N = `
 .n { position: relative; width: 100%; max-width: 420px; margin: 0; padding: 0; list-style: none; }
 .n button { position: relative; width: 100%; min-height: 52px; border: 0; background: none; text-align: left; cursor: pointer; }`;
 
-const STOCK = [['Crème fraîche', 'à finir jeudi'], ['Poireaux', '3 pièces'], ['Gruyère râpé', '80 g']];
-const stock = (dans, d = 0) => `<div class="a"><ul data-liste data-d="${d}" tabindex="-1" aria-label="Chez moi">${STOCK.map(([n, q]) => `<li data-nom="${n}">${dans(n, q)}</li>`).join('')}</ul><p role="status"></p></div>`;
+const STOCK = [['Toner noir', 'à remplacer jeudi'], ['Classeurs', '3 pièces'], ['Étiquettes', '80 feuilles']];
+const stock = (dans, d = 0) => `<div class="a"><ul data-liste data-d="${d}" tabindex="-1" aria-label="En stock">${STOCK.map(([n, q]) => `<li data-nom="${n}">${dans(n, q)}</li>`).join('')}</ul><p role="status"></p></div>`;
 const S = `
 .a { width: 100%; max-width: 440px; min-height: 210px; }
 .a ul { margin: 0; padding: 0; list-style: none; outline: 0; }
@@ -58,8 +56,8 @@ function retire(root) {
   return () => timers.forEach(clearTimeout);
 }
 
-const TAB = [['Curry de pois chiches', 'Plat', '25', '6,20'], ['Soupe de courge', 'Entrée', '35', '4,10'], ['Tarte aux tomates', 'Plat', '50', '7,80'], ['Cabillaud au citron', 'Poisson', '20', '14,50']];
-const TETES = ['Recette', 'Catégorie', 'Durée', 'Prix'];
+const TAB = [['Bilan trimestriel', 'Rapport', '25', '6,20'], ['Guide d’accueil', 'Guide', '35', '4,10'], ['Plan de lancement', 'Projet', '50', '7,80'], ['Audit du matériel', 'Contrôle', '20', '14,50']];
+const TETES = ['Fiche', 'Catégorie', 'Durée', 'Prix'];
 const tableau = ({ tete = (t) => t, nom = (t) => t, val = (t) => t } = {}) => `<div class="t"><table role="table"><thead role="rowgroup"><tr role="row">${TETES.map((t, i) => `<th role="columnheader" scope="col">${tete(t, i)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${TAB.map((r, i) => `<tr role="row" style="--i:${i}"><th role="rowheader" scope="row">${nom(r[0], i)}</th><td role="cell" data-l="Catégorie">${val(r[1], r)}</td><td role="cell" data-l="Durée" class="n">${val(`${r[2]} min`, r)}</td><td role="cell" data-l="Prix" class="n">${val(`${r[3]} €`, r)}</td></tr>`).join('')}</tbody></table></div>`;
 // The corner of the block can be pulled, to see it switch to stacked blocks.
 const T = `
@@ -68,8 +66,8 @@ const T = `
 .t th { text-align: left; font-weight: 600; }
 .t .n, .t thead th:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }`;
 
-const REP = [['Préparation', '20', 'min'], ['Repos', '30', 'min'], ['Cuisson', '35', 'min'], ['Prix', '8,40', '€']];
-const INFOS = [['Personnes', '4'], ['Saison', 'automne'], ['Difficulté', 'facile'], ['Se garde', '3 jours'], ['Source', 'Mamie']];
+const REP = [['Préparation', '20', 'min'], ['Relecture', '30', 'min'], ['Validation', '35', 'min'], ['Prix', '8,40', '€']];
+const INFOS = [['Personnes', '4'], ['Période', 'automne'], ['Difficulté', 'facile'], ['Valable', '3 jours'], ['Source', 'Léa']];
 
 const ETAPES = ['Brouillon', 'Relecture', 'Publiée'];
 const etapes = (dans = (t) => `<span>${t}</span>`, avant = '', apres = '') => `<div class="c" style="--n:1">${avant}<ol>${ETAPES.map((t, i) => `<li data-e="${['fait', 'cours', 'avenir'][i]}" style="--i:${i}"><button${i === 1 ? ' aria-current="step"' : ''}>${dans(t, i)}</button></li>`).join('')}</ol>${apres}</div>`;
@@ -91,7 +89,7 @@ function avance(root) {
   }));
 }
 
-const REGIME = ['Noix', 'Coriandre', 'Porc'];
+const REGIME = ['Appels', 'Vendredis', 'E-mails'];
 const choix = `<div class="b">${REGIME.map((t, i) => `<label style="--i:${i}"><input type="checkbox"${i < 2 ? ' checked' : ''}> ${t}</label>`).join('')}</div>`;
 const deplie = (dans, corps = choix) => `<div class="d"><button aria-expanded="false">${dans}</button><div class="p"><div>${corps}</div></div></div>`;
 const D = `
@@ -187,7 +185,7 @@ export default {
 .l :checked ~ span { color: var(--muted); }${calme('.l')}`,
         },
         {
-          id: 'tire', name: 'À tirer', idea: 'On tire la ligne vers la droite comme on fait glisser un article dans le panier ; un appui marche aussi.',
+          id: 'tire', name: 'À tirer', idea: 'On tire la ligne vers la droite comme on range un article dans un carton ; un appui marche aussi.',
           html: cases((q, n) => `<span class="s"><b>${q}</b> ${n}</span>`),
           css: `${L}
 .l li { border-bottom: 1px solid var(--line); overflow: hidden; }
@@ -249,7 +247,7 @@ export default {
           },
         },
         {
-          id: 'carnet', name: 'Carnet', idea: 'Case et coche dessinées à la main, la coche déborde : c’est la liste de courses du frigo.',
+          id: 'carnet', name: 'Carnet', idea: 'Case et coche dessinées à la main, la coche déborde : c’est la liste de fournitures scotchée au mur.',
           html: cases((q, n) => `<svg viewBox="0 0 34 30" aria-hidden="true"><path d="M5 8q9-3 19-1 1 9 0 18-10 2-19 0-1-9 0-17z"/><path class="v" pathLength="1" d="M8 15q4 3 6 8Q20 9 33 1"/></svg><span>${n}, ${q}</span>`),
           css: `${L}
 .l { padding: 0 0 0 14px; border-left: 1.5px solid ${m('alert', 55)}; }
@@ -357,7 +355,7 @@ export default {
         },
         {
           id: 'grands', name: 'Grands mots', idea: 'Trois grands mots sans décor ; celui qu’on vise reste, les autres s’effacent. Un menu qui a de la voix.',
-          html: `<ul class="n">${[['Achats', '9'], ['À relire', '2'], ['Demandes', '1']].map(([t, n]) => `<li><button aria-label="${t}, ${n}">${t}<sup>${n}</sup></button></li>`).join('')}</ul>`,
+          html: `<ul class="n">${[['Commandes', '9'], ['À relire', '2'], ['Demandes', '1']].map(([t, n]) => `<li><button aria-label="${t}, ${n}">${t}<sup>${n}</sup></button></li>`).join('')}</ul>`,
           css: `${N}
 .n button { min-height: 56px; padding: 0; font-size: 38px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; transition: color 200ms, transform 320ms var(--ease); }
 .n sup { margin-left: 6px; font-size: 16px; font-weight: 600; letter-spacing: 0; color: ${A}; vertical-align: 18px; line-height: 0; }
@@ -428,7 +426,7 @@ export default {
         },
         {
           id: 'tiroir', name: 'Tiroir', idea: 'Les actions sont rangées derrière la ligne : on la pousse, ou on touche « … ». La liste au repos est nette.',
-          html: stock((n, q) => `<div class="o"><button data-r>Racheter</button><button data-x>Retirer</button></div><div class="s"><span>${n}<small>${q}</small></span><button class="p" aria-expanded="false" aria-label="Actions pour ${n}">…</button></div>`, 240),
+          html: stock((n, q) => `<div class="o"><button data-r>Recommander</button><button data-x>Retirer</button></div><div class="s"><span>${n}<small>${q}</small></span><button class="p" aria-expanded="false" aria-label="Actions pour ${n}">…</button></div>`, 240),
           css: `${S}
 .a li { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
 .o { position: absolute; inset: 0 0 0 auto; display: flex; visibility: hidden; transition: visibility 300ms; }
@@ -458,7 +456,7 @@ export default {
               if (!b || x.hasAttribute('data-part')) return;
               if (b.matches('.p')) { met(x, !x.hasAttribute('data-ouvert')); return; }
               const v = x.nextElementSibling || x.previousElementSibling;
-              if (b.matches('[data-r]')) { met(x, false); st.textContent = `${x.dataset.nom} : ajouté aux achats`; x.querySelector('.p').focus({ preventScroll: true }); return; }
+              if (b.matches('[data-r]')) { met(x, false); st.textContent = `${x.dataset.nom} : ajouté aux commandes`; x.querySelector('.p').focus({ preventScroll: true }); return; }
               x.setAttribute('data-part', '');
               st.textContent = `Retiré : ${x.dataset.nom}`;
               (v?.querySelector('.p') || l).focus({ preventScroll: true });
@@ -500,7 +498,7 @@ export default {
         },
         {
           id: 'combien', name: 'Moins, plus', idea: 'On règle ce qu’il reste au lieu de tout retirer ; à zéro, la ligne passe en « fini ».',
-          html: `<div class="a"><ul aria-label="Chez moi">${[['Œufs', 3], ['Poireaux', 2], ['Yaourts', 1]].map(([n, q]) => `<li data-nom="${n}"><span>${n}<small></small></span><div><button data-p="-1" aria-label="Un de moins : ${n}">−</button><b><i>${q}</i></b><button data-p="1" aria-label="Un de plus : ${n}">+</button></div></li>`).join('')}</ul><p role="status"></p></div>`,
+          html: `<div class="a"><ul aria-label="En stock">${[['Stylos', 3], ['Classeurs', 2], ['Toners', 1]].map(([n, q]) => `<li data-nom="${n}"><span>${n}<small></small></span><div><button data-p="-1" aria-label="Un de moins : ${n}">−</button><b><i>${q}</i></b><button data-p="1" aria-label="Un de plus : ${n}">+</button></div></li>`).join('')}</ul><p role="status"></p></div>`,
           css: `${S}
 .a li { display: flex; align-items: center; justify-content: space-between; min-height: 60px; border-bottom: 1px solid var(--line); }
 .a div { display: flex; align-items: center; }
@@ -519,7 +517,7 @@ export default {
               const li = b.closest('li'), i = li.querySelector('i'), d = +b.dataset.p, n = Math.max(0, +i.textContent + d);
               i.textContent = n;
               li.toggleAttribute('data-fini', !n);
-              li.querySelector('small').textContent = n ? '' : 'fini, à racheter';
+              li.querySelector('small').textContent = n ? '' : 'épuisé, à recommander';
               li.querySelector('[data-p="-1"]').disabled = !n;
               if (!n) li.querySelector('[data-p="1"]').focus({ preventScroll: true });
               st.textContent = `${li.dataset.nom} : ${n}`;
@@ -560,7 +558,7 @@ export default {
         },
         {
           id: 'ensemble', name: 'Une barre pour toutes', idea: 'On désigne les lignes, puis une seule barre agit sur toutes : idéal pour ranger d’un coup.',
-          html: `<div class="a"><ul aria-label="Chez moi">${STOCK.map(([n, q]) => `<li data-nom="${n}"><button aria-pressed="false"><span>${n}</span><small>${q}</small></button></li>`).join('')}</ul><div class="z"><b role="status"></b><button data-go>Retirer</button></div></div>`,
+          html: `<div class="a"><ul aria-label="En stock">${STOCK.map(([n, q]) => `<li data-nom="${n}"><button aria-pressed="false"><span>${n}</span><small>${q}</small></button></li>`).join('')}</ul><div class="z"><b role="status"></b><button data-go>Retirer</button></div></div>`,
           css: `${S}
 .a { position: relative; height: 232px; overflow: hidden; }
 .a li + li { margin-top: 4px; }
@@ -583,7 +581,7 @@ export default {
         },
         {
           id: 'etat', name: 'Le bouton devient l’état', idea: 'Le bouton se vide et dit où en est la ligne ; on le touche encore pour revenir en arrière.',
-          html: `<div class="a"><ul aria-label="Recettes">${[['Curry de pois chiches', '25 min'], ['Soupe de courge', '35 min'], ['Tarte aux tomates', '50 min']].map(([n, q]) => `<li><span>${n}<small>${q}</small></span><button aria-pressed="false" aria-label="${n} : ajouter à la semaine"><i>+</i><b>Ajouter</b></button></li>`).join('')}</ul></div>`,
+          html: `<div class="a"><ul aria-label="Fiches">${[['Bilan trimestriel', '25 min'], ['Guide d’accueil', '35 min'], ['Plan de lancement', '50 min']].map(([n, q]) => `<li><span>${n}<small>${q}</small></span><button aria-pressed="false" aria-label="${n} : ajouter au planning"><i>+</i><b>Ajouter</b></button></li>`).join('')}</ul></div>`,
           css: `${S}
 .a li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; }
 .a button { display: flex; align-items: center; justify-content: flex-end; gap: 8px; width: 132px; padding: 0 14px; border: 0; border-radius: 22px; background: linear-gradient(var(--accent), var(--accent)) no-repeat 100% 0 / 100% 100%; color: var(--accent-ink); font-weight: 600; transition: background-size 320ms var(--ease), color 200ms; }
@@ -598,7 +596,7 @@ export default {
               const on = b.getAttribute('aria-pressed') !== 'true';
               b.setAttribute('aria-pressed', on);
               b.querySelector('i').textContent = on ? '✓' : '+';
-              b.querySelector('b').textContent = on ? 'Au menu' : 'Ajouter';
+              b.querySelector('b').textContent = on ? 'Au planning' : 'Ajouter';
             });
           },
         },
@@ -738,7 +736,7 @@ export default {
         },
         {
           id: 'fixe', name: 'Nom qui reste', idea: 'Étroit, il ne se casse pas en blocs : le nom reste en place et les colonnes défilent d’un cran à la fois.',
-          html: `<div class="t"><div class="v" tabindex="0" role="region" aria-label="Recettes, à faire défiler"><table><thead><tr><th scope="col">Recette</th>${['Durée', 'Prix', 'Personnes', 'Catégorie', 'Dernière fois'].map((x) => `<td>${x}</td>`).join('')}</tr></thead><tbody>${TAB.map(([n, c, d, p], i) => `<tr><th scope="row">${n}</th><td>${d} min</td><td>${p} €</td><td>${[4, 6, 4, 2][i]}</td><td>${c}</td><td>${['lundi', '12 nov.', 'en août', 'hier'][i]}</td></tr>`).join('')}</tbody></table></div></div>`,
+          html: `<div class="t"><div class="v" tabindex="0" role="region" aria-label="Fiches, à faire défiler"><table><thead><tr><th scope="col">Fiche</th>${['Durée', 'Prix', 'Personnes', 'Catégorie', 'Dernière fois'].map((x) => `<td>${x}</td>`).join('')}</tr></thead><tbody>${TAB.map(([n, c, d, p], i) => `<tr><th scope="row">${n}</th><td>${d} min</td><td>${p} €</td><td>${[4, 6, 4, 2][i]}</td><td>${c}</td><td>${['lundi', '12 nov.', 'en août', 'hier'][i]}</td></tr>`).join('')}</tbody></table></div></div>`,
           css: `
 .t { width: 100%; min-width: 240px; max-width: 100%; overflow: hidden; resize: horizontal; padding-bottom: 14px; }
 .v { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 136px; border: 1.5px solid var(--ink); border-radius: var(--r); }
@@ -750,8 +748,8 @@ export default {
 .t tbody tr:nth-child(even) :is(th, td) { background: var(--sunken); }`,
         },
         {
-          id: 'fiches', name: 'Fiches à feuilleter', idea: 'Large, une grille de fiches ; étroit, une pile qu’on feuillette du pouce, une recette à la fois.',
-          html: `<div class="t"><ul tabindex="0" aria-label="Recettes, à feuilleter">${TAB.map(([n, c, d, p], i) => `<li><i>${rond(['curry', 'soupe', 'tarte', 'poisson'][i])}</i><b>${n}</b><small>${c}</small><span>${d} min</span><span>${p} €</span></li>`).join('')}</ul></div>`,
+          id: 'fiches', name: 'Fiches à feuilleter', idea: 'Large, une grille de fiches ; étroit, une pile qu’on feuillette du pouce, une fiche à la fois.',
+          html: `<div class="t"><ul tabindex="0" aria-label="Fiches, à feuilleter">${TAB.map(([n, c, d, p], i) => `<li><i>${rond(['dossier', 'boite', 'calendrier', 'document'][i])}</i><b>${n}</b><small>${c}</small><span>${d} min</span><span>${p} €</span></li>`).join('')}</ul></div>`,
           css: `
 .t { container-type: inline-size; width: 100%; min-width: 240px; max-width: 100%; overflow: hidden; resize: horizontal; padding-bottom: 14px; }
 .t ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -789,8 +787,8 @@ export default {
           js: ouvre,
         },
         {
-          id: 'comparer', name: 'Face à face', idea: 'Les recettes côte à côte, un cadre glisse sur celle qu’on préfère ; étroit, il n’en montre qu’une.',
-          html: `<div class="t"><div class="g" style="--c:0"><i aria-hidden="true"></i><span></span>${['Curry', 'Soupe', 'Tarte'].map((x, i) => `<button aria-pressed="${!i}" data-c="${i}">${x}</button>`).join('')}${[['Durée', '25 min', '35 min', '50 min'], ['Prix', '6,20 €', '4,10 €', '7,80 €'], ['À acheter', '2', '0', '4'], ['Se garde', '3 jours', '4 jours', '1 jour']].map(([k, ...v]) => `<b>${k}</b>${v.map((x, i) => `<span data-c="${i}"${i ? '' : ' data-on'}>${x}</span>`).join('')}`).join('')}</div></div>`,
+          id: 'comparer', name: 'Face à face', idea: 'Les fiches côte à côte, un cadre glisse sur celle qu’on préfère ; étroit, il n’en montre qu’une.',
+          html: `<div class="t"><div class="g" style="--c:0"><i aria-hidden="true"></i><span></span>${['Bilan', 'Guide', 'Plan'].map((x, i) => `<button aria-pressed="${!i}" data-c="${i}">${x}</button>`).join('')}${[['Durée', '25 min', '35 min', '50 min'], ['Prix', '6,20 €', '4,10 €', '7,80 €'], ['À commander', '2', '0', '4'], ['Valable', '3 jours', '4 jours', '1 jour']].map(([k, ...v]) => `<b>${k}</b>${v.map((x, i) => `<span data-c="${i}"${i ? '' : ' data-on'}>${x}</span>`).join('')}`).join('')}</div></div>`,
           css: `
 .t { container-type: inline-size; width: 100%; min-width: 240px; max-width: 100%; overflow: auto; resize: horizontal; padding: 2px 2px 14px; }
 .g { --l: 92px; position: relative; display: grid; grid-template-columns: var(--l) repeat(3, 1fr); align-items: center; font-variant-numeric: tabular-nums; }
@@ -823,7 +821,7 @@ export default {
     },
     {
       id: 'reperes', name: 'Repères chiffrés', size: 'm',
-      spec: 'Préparation, repos, cuisson, prix : un petit libellé au-dessus d’une grande valeur. Aucun mouvement.',
+      spec: 'Préparation, relecture, validation, prix : un petit libellé au-dessus d’une grande valeur. Aucun mouvement.',
       trigger: 'Rejouer, ou les boutons quand il y en a',
       variants: [
         {
@@ -836,7 +834,7 @@ export default {
         },
         {
           id: 'frise', name: 'Frise', idea: 'Le temps est une seule bande à l’échelle : on voit que les trois quarts se passent sans toi.',
-          html: `<div class="r"><p><b>1 h 25</b><span>8,40 €</span></p><ol><li style="--v:20"><i></i>Préparation<b>20 min</b></li><li style="--v:30"><i></i>Repos<b>30 min</b></li><li style="--v:35"><i></i>Cuisson<b>35 min</b></li></ol></div>`,
+          html: `<div class="r"><p><b>1 h 25</b><span>8,40 €</span></p><ol><li style="--v:20"><i></i>Préparation<b>20 min</b></li><li style="--v:30"><i></i>Relecture<b>30 min</b></li><li style="--v:35"><i></i>Validation<b>35 min</b></li></ol></div>`,
           css: `
 .r { width: 100%; font-variant-numeric: tabular-nums; }
 .r p { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 10px; font-size: 18px; }
@@ -850,8 +848,8 @@ export default {
 @keyframes file { from { transform: scaleX(0); } }${calme('.r')}`,
         },
         {
-          id: 'cadrans', name: 'Cadrans', idea: 'Chaque durée est un quartier d’horloge : on lit le temps comme au mur de la cuisine.',
-          html: `<div class="r">${[['Préparation', 20], ['Repos', 30], ['Cuisson', 35]].map(([k, v], i) => `<div style="--i:${i}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><circle class="v" cx="32" cy="32" r="13" pathLength="60" style="--v:${v}"/><path d="M32 2v5M62 32h-5M32 62v-5M2 32h5"/></svg><b>${v} min</b><span>${k}</span></div>`).join('')}<p>8,40 € pour quatre</p></div>`,
+          id: 'cadrans', name: 'Cadrans', idea: 'Chaque durée est un quartier d’horloge : on lit le temps comme à l’horloge de l’atelier.',
+          html: `<div class="r">${[['Préparation', 20], ['Relecture', 30], ['Validation', 35]].map(([k, v], i) => `<div style="--i:${i}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><circle class="v" cx="32" cy="32" r="13" pathLength="60" style="--v:${v}"/><path d="M32 2v5M62 32h-5M32 62v-5M2 32h5"/></svg><b>${v} min</b><span>${k}</span></div>`).join('')}<p>8,40 € pour quatre</p></div>`,
           css: `
 .r { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 400px; text-align: center; font-variant-numeric: tabular-nums; }
 .r svg { display: block; width: 72px; margin: 0 auto 6px; fill: none; stroke: var(--ink); stroke-width: 2; }
@@ -862,8 +860,8 @@ export default {
 @keyframes tourne { from { stroke-dasharray: 0 60; } }${calme('.r')}`,
         },
         {
-          id: 'vraitemps', name: 'Ton temps à toi', idea: 'Il sépare le temps où tu travailles du temps où ça se fait seul : la vraie question du soir.',
-          html: `<p class="r"><b>20 min</b> avec toi,<br><span>puis 65 min sans toi.</span><small>30 de repos, 35 de cuisson. Environ 8,40 €.</small></p>`,
+          id: 'vraitemps', name: 'Ton temps à toi', idea: 'Il sépare le temps où tu travailles du temps où ça se fait seul : la vraie question avant de s’y mettre.',
+          html: `<p class="r"><b>20 min</b> avec toi,<br><span>puis 65 min sans toi.</span><small>30 de relecture, 35 de validation. Environ 8,40 €.</small></p>`,
           css: `
 .r { width: 100%; margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 .r b { display: inline-block; padding: 0 8px; margin-left: -8px; background: var(--accent); color: var(--accent-ink); animation: serre 420ms cubic-bezier(.3, 1.4, .5, 1) both; transform-origin: 0 50%; }
@@ -887,8 +885,8 @@ export default {
 @keyframes roule { from { transform: translateY(-378px); } }${calme('.r')}`,
         },
         {
-          id: 'heure', name: 'À table à…', idea: 'Au lieu de durées, des heures : on règle quand on commence et tout se recale.',
-          html: `<div class="r"><div class="h"><button data-d="-15" aria-label="Commencer 15 minutes plus tôt">−</button><p>Si je commence à <b>19:00</b></p><button data-d="15" aria-label="Commencer 15 minutes plus tard">+</button></div><ol><li><b data-m="20"></b> au repos</li><li><b data-m="50"></b> au four</li><li><b data-m="85"></b> à table</li></ol><small>8,40 € pour quatre</small></div>`,
+          id: 'heure', name: 'Terminé à…', idea: 'Au lieu de durées, des heures : on règle quand on commence et tout se recale.',
+          html: `<div class="r"><div class="h"><button data-d="-15" aria-label="Commencer 15 minutes plus tôt">−</button><p>Si je commence à <b>19:00</b></p><button data-d="15" aria-label="Commencer 15 minutes plus tard">+</button></div><ol><li><b data-m="20"></b> en relecture</li><li><b data-m="50"></b> en validation</li><li><b data-m="85"></b> terminé</li></ol><small>8,40 € pour quatre</small></div>`,
           css: `
 .r { width: 100%; max-width: 420px; font-variant-numeric: tabular-nums; }
 .h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -919,7 +917,7 @@ export default {
         },
         {
           id: 'colonnes', name: 'Colonnes', idea: 'La hauteur dit la durée, le prix a sa propre place : la plus longue étape saute aux yeux.',
-          html: `<div class="r">${[['Préparation', 20], ['Repos', 30], ['Cuisson', 35]].map(([k, v], i) => `<div style="--v:${v};--i:${i}"><b>${v}</b><i></i><span>${k}</span></div>`).join('')}<p><b>8,40 €</b>pour quatre</p></div>`,
+          html: `<div class="r">${[['Préparation', 20], ['Relecture', 30], ['Validation', 35]].map(([k, v], i) => `<div style="--v:${v};--i:${i}"><b>${v}</b><i></i><span>${k}</span></div>`).join('')}<p><b>8,40 €</b>pour quatre</p></div>`,
           css: `
 .r { display: grid; grid-template-columns: repeat(3, minmax(0, 88px)) 1fr; gap: 8px; align-items: end; width: 100%; font-variant-numeric: tabular-nums; }
 .r div { display: flex; flex-direction: column; font-size: 14px; }
@@ -933,7 +931,7 @@ export default {
 @keyframes porte { from { transform: translateY(calc(var(--v) * 3px)); } }${calme('.r')}`,
         },
         {
-          id: 'unseul', name: 'Un seul en grand', idea: 'Un chiffre énorme, lisible du plan de travail ; on touche un mot pour changer de valeur.',
+          id: 'unseul', name: 'Un seul en grand', idea: 'Un chiffre énorme, lisible de l’autre bout du bureau ; on touche un mot pour changer de valeur.',
           html: `<div class="r"><p aria-live="polite"><span><b>20</b> min</span></p><div>${REP.map(([k, v, u], i) => `<button aria-pressed="${!i}" data-v="${v}" data-u="${u}">${k}</button>`).join('')}</div></div>`,
           css: `
 .r { width: 100%; }
@@ -976,7 +974,7 @@ export default {
         },
         {
           id: 'axe', name: 'Sur un axe', idea: 'Valeurs et termes se rejoignent de part et d’autre d’un axe : plus de vide à traverser des yeux.',
-          html: `<dl class="v">${[['personnes', '4'], ['jours au frais', '3'], ['de difficulté', 'peu'], ['saison', 'automne'], ['source', 'Mamie']].map(([k, v], i) => `<div style="--i:${i}"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
+          html: `<dl class="v">${[['personnes', '4'], ['jours de validité', '3'], ['de difficulté', 'peu'], ['période', 'automne'], ['source', 'Léa']].map(([k, v], i) => `<div style="--i:${i}"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
           css: `
 .v { position: relative; width: 100%; max-width: 380px; margin: 0; }
 .v::before { content: ""; position: absolute; left: 50%; top: 4px; bottom: 4px; width: 2px; background: var(--accent); transform-origin: 50% 0; animation: axe 520ms var(--ease) both; }
@@ -988,8 +986,8 @@ export default {
 @keyframes d { from { transform: translateX(-13px); opacity: 0; } }${calme('.v')}`,
         },
         {
-          id: 'carreaux', name: 'Carreaux', idea: 'Un damier de carreaux de cuisine : chaque information a sa case, on y revient sans relire.',
-          html: `<dl class="v">${[...INFOS, ['Four', '190°']].map(([k, v], i) => `<div style="--i:${(i % 3) + Math.floor(i / 3)}"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
+          id: 'carreaux', name: 'Carreaux', idea: 'Un damier de carreaux : chaque information a sa case, on y revient sans relire.',
+          html: `<dl class="v">${[...INFOS, ['Salle', 'B12']].map(([k, v], i) => `<div style="--i:${(i % 3) + Math.floor(i / 3)}"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
           css: `
 .v { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 420px; margin: 0; border: 1.5px solid var(--ink); perspective: 700px; }
 .v div { display: flex; flex-direction: column; justify-content: space-between; min-height: 88px; padding: 9px 10px; animation: pose 420ms calc(var(--i) * 80ms) cubic-bezier(.3, 1.2, .5, 1) both; }
@@ -1039,7 +1037,7 @@ export default {
         },
         {
           id: 'signes', name: 'Dessins au trait', idea: 'Un petit dessin remplace le terme : on reconnaît avant de lire, même dans une autre langue.',
-          html: `<dl class="v">${[['Personnes', '4', 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-9 15-9 16 0'], ['Saison', 'automne', 'M12 21V10M12 13C4 13 4 5 5 3c8 0 8 6 7 10zM12 16c7 0 8-5 7-8-6 0-7 4-7 8z'], ['Se garde', '3 jours', 'M6 2h12v20H6zM6 10h12M9 5v2M9 13v4'], ['Four', '190°', 'M3 4h18v17H3zM3 9h18M7 6.500h2M12 6.500h2M7 13h10v5H7z']].map(([k, v, d], i) => `<div style="--i:${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="${d}"/></svg><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl>`,
+          html: `<dl class="v">${[['Personnes', '4', 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-9 15-9 16 0'], ['Période', 'automne', 'M12 21V10M12 13C4 13 4 5 5 3c8 0 8 6 7 10zM12 16c7 0 8-5 7-8-6 0-7 4-7 8z'], ['Valable', '3 jours', 'M6 2h9l4 4v16H5V2zM14 2v5h5M9 12h6M9 16h6'], ['Salle', 'B12', 'M5 21V3h14v18M3 21h18M15 12v1']].map(([k, v, d], i) => `<div style="--i:${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="${d}"/></svg><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl>`,
           css: `
 .v { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 440px; margin: 0; text-align: center; }
 .v svg { width: 40px; height: 40px; fill: none; stroke: ${A}; stroke-width: 1.6; stroke-linejoin: round; }
@@ -1050,7 +1048,7 @@ export default {
         },
         {
           id: 'bande', name: 'Une bande', idea: 'Tout tient sur une seule ligne qui défile sous le titre : la fiche commence plus haut.',
-          html: `<dl class="v" tabindex="0" aria-label="Informations, à faire défiler">${[...INFOS, ['Four', '190°'], ['Note', '4 sur 5']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
+          html: `<dl class="v" tabindex="0" aria-label="Informations, à faire défiler">${[...INFOS, ['Salle', 'B12'], ['Note', '4 sur 5']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
           css: `
 .v { display: flex; width: 100%; margin: 0; overflow-x: auto; scroll-snap-type: x proximity; border-block: 1.5px solid var(--ink); animation: file 700ms cubic-bezier(.1, .9, .2, 1) both; }
 .v:focus-visible { outline-offset: -3px; }
@@ -1061,7 +1059,7 @@ export default {
 @keyframes file { from { text-indent: 90px; opacity: 0; } }${calme('.v')}`,
         },
         {
-          id: 'encore', name: 'L’essentiel d’abord', idea: 'Deux valeurs en grand, le reste derrière « 3 de plus » : on n’affiche que ce qui sert ce soir.',
+          id: 'encore', name: 'L’essentiel d’abord', idea: 'Deux valeurs en grand, le reste derrière « 3 de plus » : on n’affiche que ce qui sert aujourd’hui.',
           html: `<div class="v"><dl class="g">${INFOS.slice(0, 2).map(([k, v]) => `<div><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl><button aria-expanded="false"><span>3 de plus</span></button><div class="p"><dl>${INFOS.slice(2).map(([k, v], i) => `<div style="--i:${i}"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></div>`,
           css: `
 .v { width: 100%; max-width: 420px; }
@@ -1083,7 +1081,7 @@ export default {
         },
         {
           id: 'echelles', name: 'Chacune son échelle', idea: 'Chaque valeur est placée sur sa mesure : « facile » ou « trois jours » veut enfin dire quelque chose.',
-          html: `<dl class="v">${[['Difficulté', 'facile', 3, 0, 1], ['Saison', 'sept. à nov.', 12, 8, 3], ['Se garde', '3 jours', 7, 0, 3], ['Personnes', '4', 8, 0, 4]].map(([k, v, n, a, l], i) => `<div style="--i:${i}"><dt>${k}</dt><dd>${v}</dd><i aria-hidden="true">${Array.from({ length: n }, (_, j) => `<b${j >= a && j < a + l ? ` class="o" style="--j:${j - a}"` : ''}></b>`).join('')}</i></div>`).join('')}</dl>`,
+          html: `<dl class="v">${[['Difficulté', 'facile', 3, 0, 1], ['Période', 'sept. à nov.', 12, 8, 3], ['Valable', '3 jours', 7, 0, 3], ['Personnes', '4', 8, 0, 4]].map(([k, v, n, a, l], i) => `<div style="--i:${i}"><dt>${k}</dt><dd>${v}</dd><i aria-hidden="true">${Array.from({ length: n }, (_, j) => `<b${j >= a && j < a + l ? ` class="o" style="--j:${j - a}"` : ''}></b>`).join('')}</i></div>`).join('')}</dl>`,
           css: `
 .v { display: grid; gap: 14px; width: 100%; max-width: 420px; margin: 0; }
 .v div { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
@@ -1098,13 +1096,13 @@ export default {
       ],
     },
     {
-      id: 'carte-recette', name: 'Carte de recette', size: 'm',
+      id: 'carte-fiche', name: 'Carte de fiche', size: 'm',
       spec: 'Image 4:3, titre, détails. Au survol, la carte monte de 2 px et son contour prend l’accent, en 140 ms.',
       trigger: 'survole ou touche la carte',
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'L’image au-dessus, le texte dessous, une montée discrète.',
-          html: `<article class="k"><div>${scene('tarte')}</div><h3><button>Tarte aux tomates</button></h3><p>50 min, 7,80 €</p></article>`,
+          html: `<article class="k"><div>${scene('calendrier')}</div><h3><button>Plan de lancement</button></h3><p>50 min, 7,80 €</p></article>`,
           css: `
 .k { position: relative; width: min(100%, 270px); border: 1.5px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--surface); transition: transform 140ms var(--ease), border-color 140ms; }
 .k div { aspect-ratio: 4 / 3; }
@@ -1117,8 +1115,8 @@ export default {
 .k:hover { transform: translateY(-2px); border-color: var(--accent); }${calme('.k')}`,
         },
         {
-          id: 'deborde', name: 'Assiette qui dépasse', idea: 'Le plat sort du cadre et tourne quand on approche : l’assiette compte plus que la boîte.',
-          html: `<article class="k"><div>${rond('curry')}</div><h3><button>Curry de pois chiches</button></h3><p>25 min</p></article>`,
+          id: 'deborde', name: 'Dessin qui dépasse', idea: 'La forme sort du cadre et tourne quand on approche : le dessin compte plus que la boîte.',
+          html: `<article class="k"><div>${rond('dossier')}</div><h3><button>Bilan trimestriel</button></h3><p>25 min</p></article>`,
           css: `
 .k { position: relative; width: min(100%, 270px); margin-top: 60px; padding: 104px 18px 18px; border-radius: calc(var(--r) + 6px); background: var(--sunken); text-align: center; }
 .k div { position: absolute; left: calc(50% - 78px); top: -60px; width: 156px; height: 156px; transition: transform 700ms cubic-bezier(.2, 1.2, .3, 1); }
@@ -1133,7 +1131,7 @@ export default {
         },
         {
           id: 'allongee', name: 'Allongée', idea: 'Une carte basse : six tiennent sur un écran de téléphone. L’image s’élargit sous le doigt.',
-          html: `<div class="k">${[['soupe', 'Soupe de courge', '35 min, 4,10 €'], ['poisson', 'Cabillaud au citron', '20 min, 14,50 €']].map(([d, t, p]) => `<button><i>${scene(d)}</i><span><b>${t}</b><small>${p}</small></span></button>`).join('')}</div>`,
+          html: `<div class="k">${[['boite', 'Guide d’accueil', '35 min, 4,10 €'], ['document', 'Audit du matériel', '20 min, 14,50 €']].map(([d, t, p]) => `<button><i>${scene(d)}</i><span><b>${t}</b><small>${p}</small></span></button>`).join('')}</div>`,
           css: `
 .k { display: grid; gap: 10px; width: 100%; max-width: 420px; }
 .k button { display: flex; align-items: stretch; height: 92px; padding: 0; border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--surface); text-align: left; overflow: hidden; cursor: pointer; }
@@ -1145,7 +1143,7 @@ export default {
         },
         {
           id: 'pleincadre', name: 'Plein cadre', idea: 'L’image prend tout ; une languette porte le nom et se lève sur les détails.',
-          html: `<button class="k">${scene('poisson')}<span><b>Cabillaud au citron</b><small><i>20 min, pour deux. Il manque le poisson.</i></small></span></button>`,
+          html: `<button class="k">${scene('document')}<span><b>Audit du matériel</b><small><i>20 min, pour deux. Il manque le rapport.</i></small></span></button>`,
           css: `
 .k { position: relative; display: block; width: min(100%, 300px); height: 250px; padding: 0; border: 0; border-radius: var(--r); background: var(--sunken); overflow: hidden; text-align: left; cursor: pointer; }
 .k > svg { transition: transform 500ms var(--ease); }
@@ -1158,8 +1156,8 @@ export default {
 @media (hover: none) { .k small { grid-template-rows: 1fr; } }${calme('.k')}`,
         },
         {
-          id: 'bristol', name: 'Fiche bristol', idea: 'Une vraie fiche de cuisine : on la retourne pour lire les ingrédients sans quitter la liste.',
-          html: `<button class="k" aria-pressed="false"><span class="r"><b>Tarte aux tomates</b><i>${rond('tarte')}</i><small>50 min, pour 4</small></span><span class="v" aria-hidden="true"><b>Il te faut</b><small>1 pâte brisée</small><small>6 tomates</small><small>2 cuillères de moutarde</small><small>basilic</small></span></button>`,
+          id: 'bristol', name: 'Fiche bristol', idea: 'Une vraie fiche cartonnée : on la retourne pour lire les items sans quitter la liste.',
+          html: `<button class="k" aria-pressed="false"><span class="r"><b>Plan de lancement</b><i>${rond('calendrier')}</i><small>50 min, pour 4</small></span><span class="v" aria-hidden="true"><b>Il te faut</b><small>1 salle réservée</small><small>6 badges</small><small>2 supports imprimés</small><small>un projecteur</small></span></button>`,
           css: `
 .k { position: relative; display: block; width: min(100%, 300px); height: 196px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; perspective: 900px; }
 .k > span { position: absolute; inset: 0; padding: 8px 16px; border: 1px solid var(--line); background: repeating-linear-gradient(var(--surface) 0 30px, ${m('accent', 35)} 30px 31px) 0 6px; backface-visibility: hidden; transition: transform 560ms cubic-bezier(.4, 1.2, .5, 1); line-height: 31px; }
@@ -1180,8 +1178,8 @@ export default {
           },
         },
         {
-          id: 'titre', name: 'Le titre d’abord', idea: 'Le nom en très grand, le plat glissé dans la ligne comme un mot ; il y saute sur place quand on approche. Parfait quand les photos manquent.',
-          html: `<button class="k"><b>Pâtes <i>${rond('pates')}</i> aux tomates</b><small>15 min</small></button>`,
+          id: 'titre', name: 'Le titre d’abord', idea: 'Le nom en très grand, le dessin glissé dans la ligne comme un mot ; il y saute sur place quand on approche. Parfait quand les photos manquent.',
+          html: `<button class="k"><b>Plan <i>${rond('tableau')}</i> d’équipe</b><small>15 min</small></button>`,
           css: `
 .k { display: block; width: 100%; padding: 12px 0; border: 0; border-block: 2px solid var(--ink); background: none; text-align: left; cursor: pointer; }
 .k b { display: block; font-size: 44px; line-height: 1.08; letter-spacing: -.03em; }
@@ -1193,7 +1191,7 @@ export default {
         },
         {
           id: 'paquet', name: 'Paquet d’idées', idea: 'Trois idées en paquet : « Une autre » passe la première dessous. On choisit au lieu de parcourir.',
-          html: `<div class="k"><ul>${[['tarte', 'Tarte aux tomates', '50 min'], ['curry', 'Curry de pois chiches', '25 min'], ['soupe', 'Soupe de courge', '35 min']].map(([d, t, p], i) => `<li style="--p:${i}"${i ? ' inert' : ''}><div>${scene(d)}</div><b>${t}</b><small>${p}</small></li>`).join('')}</ul><button>Une autre</button></div>`,
+          html: `<div class="k"><ul>${[['calendrier', 'Plan de lancement', '50 min'], ['dossier', 'Bilan trimestriel', '25 min'], ['boite', 'Guide d’accueil', '35 min']].map(([d, t, p], i) => `<li style="--p:${i}"${i ? ' inert' : ''}><div>${scene(d)}</div><b>${t}</b><small>${p}</small></li>`).join('')}</ul><button>Une autre</button></div>`,
           css: `
 .k { width: min(100%, 250px); }
 .k ul { position: relative; height: 232px; margin: 0 0 12px; padding: 0; list-style: none; }
@@ -1219,12 +1217,12 @@ export default {
           },
         },
         {
-          id: 'eclatee', name: 'Vue éclatée', idea: 'On touche la tarte et ses couches se séparent, chacune avec son nom : la recette se comprend d’un regard.',
+          id: 'eclatee', name: 'Vue éclatée', idea: 'On touche le dossier et ses feuilles se séparent, chacune avec son nom : la fiche se comprend d’un regard.',
           html: `<button class="k" aria-expanded="false"><svg viewBox="0 0 300 220" aria-hidden="true">
-<g class="c" style="--y:62px"><ellipse cx="112" cy="126" rx="88" ry="32" ${f('warn', 48)}/><ellipse cx="112" cy="118" rx="88" ry="32" ${f('warn', 66)}/><ellipse cx="112" cy="118" rx="76" ry="26" ${f('warn', 34)}/><text x="214" y="123">pâte</text></g>
-<g class="c" style="--y:18px"><ellipse cx="112" cy="115" rx="74" ry="25" ${f('warn', 14)}/><ellipse cx="112" cy="115" rx="73" ry="24" ${s('warn', 1.5, 50)}/><text x="214" y="120">crème</text></g>
-<g class="c" style="--y:-26px">${[[70, 110], [112, 98], [154, 110], [86, 126], [138, 126], [112, 113]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="19" ry="8" ${f('alert', 78)}/><ellipse cx="${x}" cy="${y}" rx="9" ry="3.500" ${f('alert', 45)}/>`).join('')}<text x="214" y="117">tomates</text></g>
-<g class="c" style="--y:-68px">${feuille(92, 105, 10)}${feuille(128, 106, -30)}${feuille(110, 118, 40)}<text x="214" y="115">basilic</text></g></svg><b>Tarte aux tomates</b></button>`,
+<g class="c" style="--y:62px">${bloc(24, 100, 176, 46, f('warn', 48), 8)}${bloc(24, 92, 176, 46, f('warn', 66), 8)}<text x="214" y="123">couverture</text></g>
+<g class="c" style="--y:18px">${bloc(36, 92, 152, 42, f('warn', 14), 6)}${bloc(36, 92, 152, 42, s('warn', 1.5, 50), 6)}<text x="214" y="120">sommaire</text></g>
+<g class="c" style="--y:-26px">${[[50, 100], [96, 100], [142, 100], [50, 116], [96, 116], [142, 116]].map(([x, y]) => bloc(x, y, 34, 10, f('alert', 62), 3)).join('')}<text x="214" y="117">contenu</text></g>
+<g class="c" style="--y:-68px">${bloc(56, 98, 34, 14, f('ok'))}${bloc(98, 98, 34, 14, f('ok', 62))}${bloc(140, 98, 34, 14, f('ok', 34))}<text x="214" y="115">onglets</text></g></svg><b>Plan de lancement</b></button>`,
           css: `
 .k { display: block; width: min(100%, 340px); padding: 0 0 10px; border: 0; background: none; cursor: pointer; }
 .k svg { display: block; width: 100%; overflow: visible; }
@@ -1245,7 +1243,7 @@ export default {
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Une image, un nom, un nombre.',
-          html: `<button class="o"><i>${scene('soupe')}</i><b>Soupes d’hiver</b><small>12 recettes</small></button>`,
+          html: `<button class="o"><i>${scene('boite')}</i><b>Projets d’hiver</b><small>12 fiches</small></button>`,
           css: `
 .o { display: block; width: min(100%, 220px); padding: 0 0 12px; border: 1.5px solid var(--line); border-radius: var(--r); background: none; text-align: left; overflow: hidden; cursor: pointer; transition: transform 140ms var(--ease), border-color 140ms; }
 .o i { display: block; aspect-ratio: 4 / 3; margin-bottom: 10px; }
@@ -1254,8 +1252,8 @@ export default {
 .o:hover { transform: translateY(-2px); border-color: var(--accent); }${calme('.o')}`,
         },
         {
-          id: 'livre', name: 'Livre', idea: 'Un livre de cuisine dont la couverture s’entrouvre sur le nombre de pages.',
-          html: `<button class="o" aria-label="Soupes d’hiver, 12 recettes"><span class="p">12<small>recettes</small></span><span class="c"><b>Soupes d’hiver</b><i>${rond('soupe')}</i></span></button>`,
+          id: 'livre', name: 'Livre', idea: 'Un manuel dont la couverture s’entrouvre sur le nombre de pages.',
+          html: `<button class="o" aria-label="Projets d’hiver, 12 fiches"><span class="p">12<small>fiches</small></span><span class="c"><b>Projets d’hiver</b><i>${rond('boite')}</i></span></button>`,
           css: `
 .o { position: relative; width: 150px; height: 200px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 800px; }
 .o > span { position: absolute; inset: 0; border-radius: 2px 6px 6px 2px; }
@@ -1269,7 +1267,7 @@ export default {
         },
         {
           id: 'eventail', name: 'Éventail', idea: 'Trois fiches en pile qui s’ouvrent en éventail : on aperçoit ce qu’il y a dedans.',
-          html: `<button class="o"><span><i>${scene('poisson')}</i><i>${scene('curry')}</i><i>${scene('soupe')}</i></span><b>Vite fait</b><small>12 recettes</small></button>`,
+          html: `<button class="o"><span><i>${scene('document')}</i><i>${scene('dossier')}</i><i>${scene('boite')}</i></span><b>Vite fait</b><small>12 fiches</small></button>`,
           css: `
 .o { width: min(100%, 250px); padding: 14px 0 0; border: 0; background: none; cursor: pointer; }
 .o span { position: relative; display: block; height: 142px; }
@@ -1284,7 +1282,7 @@ export default {
         },
         {
           id: 'mosaique', name: 'Mosaïque', idea: 'Quatre cases, dont une pour le reste : le nombre devient une image parmi les autres.',
-          html: `<button class="o"><span><i>${scene('pates')}</i><i>${scene('tarte')}</i><i>${scene('curry')}</i><em>+9</em></span><b>Pour la semaine</b></button>`,
+          html: `<button class="o"><span><i>${scene('tableau')}</i><i>${scene('calendrier')}</i><i>${scene('dossier')}</i><em>+9</em></span><b>Pour la semaine</b></button>`,
           css: `
 .o { width: min(100%, 200px); padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
 .o span { display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 0; height: 200px; margin-bottom: 8px; background: var(--ink); border: 0 solid var(--ink); overflow: hidden; border-radius: var(--r); transition: gap 260ms var(--ease), border-width 260ms var(--ease); }
@@ -1296,7 +1294,7 @@ export default {
         },
         {
           id: 'etagere', name: 'Sur l’étagère', idea: 'Toutes les collections de dos, comme des livres ; celle qu’on vise tourne et montre sa couverture.',
-          html: `<div class="o">${[['Soupes', '12', 'soupe'], ['Vite fait', '9', 'poisson'], ['Tartes', '7', 'tarte'], ['Épicé', '5', 'curry']].map(([t, n, d], i) => `<button aria-pressed="${!i}" aria-label="${t}, ${n} recettes"><b>${t}</b><i>${rond(d)}</i><small>${n}</small></button>`).join('')}</div>`,
+          html: `<div class="o">${[['Projets', '12', 'boite'], ['Vite fait', '9', 'document'], ['Bilans', '7', 'calendrier'], ['Urgent', '5', 'dossier']].map(([t, n, d], i) => `<button aria-pressed="${!i}" aria-label="${t}, ${n} fiches"><b>${t}</b><i>${rond(d)}</i><small>${n}</small></button>`).join('')}</div>`,
           css: `
 .o { display: flex; align-items: flex-end; gap: 3px; width: min(100%, 290px); border-bottom: 6px solid var(--ink); }
 .o button { position: relative; flex: 0 0 46px; height: 176px; padding: 0; border: 0; border-radius: 3px 3px 0 0; background: var(--accent); color: var(--accent-ink); overflow: hidden; cursor: pointer; transition: flex-basis 380ms cubic-bezier(.3, 1.15, .4, 1); }
@@ -1316,7 +1314,7 @@ export default {
         },
         {
           id: 'boite', name: 'Boîte à fiches', idea: 'Une boîte dont les fiches se soulèvent quand on approche : ranger devient un geste concret.',
-          html: `<button class="o"><i>Velouté</i><i>Minestrone</i><i>Soupe de courge</i><span><b>Soupes d’hiver</b><small>12 fiches</small></span></button>`,
+          html: `<button class="o"><i>Budget</i><i>Accueil</i><i>Lancement</i><span><b>Projets d’hiver</b><small>12 fiches</small></span></button>`,
           css: `
 .o { position: relative; width: 210px; height: 196px; padding: 0; border: 0; background: none; text-align: left; overflow: hidden; cursor: pointer; }
 .o i { position: absolute; left: calc(18px - var(--k) * 6px); right: calc(18px - var(--k) * 6px); top: calc(26px + var(--k) * 23px); height: 110px; padding: 3px 10px; border: 1.5px solid var(--ink); border-radius: 4px 4px 0 0; background: var(--surface); font-size: 13px; line-height: 1.3; font-style: normal; transition: transform 300ms cubic-bezier(.3, 1.6, .5, 1); }
@@ -1333,7 +1331,7 @@ export default {
         },
         {
           id: 'chiffre', name: 'Grand chiffre', idea: 'Aucune image à trouver : le nombre fait l’affiche, puis cède la place aux trois premiers titres.',
-          html: `<button class="o"><b>Soupes d’hiver</b><span><strong aria-label="12 recettes">12</strong><small>Velouté de poireaux<br>Minestrone<br>Soupe de courge</small></span></button>`,
+          html: `<button class="o"><b>Projets d’hiver</b><span><strong aria-label="12 fiches">12</strong><small>Budget annuel<br>Guide d’accueil<br>Plan de lancement</small></span></button>`,
           css: `
 .o { display: flex; flex-direction: column; justify-content: space-between; width: min(100%, 210px); height: 210px; padding: 14px; border: 0; background: ${m('warn', 30)}; text-align: left; overflow: hidden; cursor: pointer; }
 .o b { font-size: 18px; }
@@ -1345,7 +1343,7 @@ export default {
         },
         {
           id: 'bocal', name: 'Bocal', idea: 'Un bocal qui se remplit : une fiche de plus, une boule de plus. La collection se voit grandir.',
-          html: `<button class="o" aria-label="Mettre une recette de plus dans Goûters"><svg viewBox="0 0 140 170" aria-hidden="true"><g></g><path class="v" d="M30 24h80v10c14 6 18 14 18 26v88c0 12-6 18-18 18H30c-12 0-18-6-18-18V60c0-12 4-20 18-26z"/><path class="t" d="M26 8h88v16H26z"/></svg><b>Goûters</b><small role="status">7 recettes</small></button>`,
+          html: `<button class="o" aria-label="Mettre une fiche de plus dans Modèles"><svg viewBox="0 0 140 170" aria-hidden="true"><g></g><path class="v" d="M30 24h80v10c14 6 18 14 18 26v88c0 12-6 18-18 18H30c-12 0-18-6-18-18V60c0-12 4-20 18-26z"/><path class="t" d="M26 8h88v16H26z"/></svg><b>Modèles</b><small role="status">7 fiches</small></button>`,
           css: `
 .o { width: 170px; padding: 0; border: 0; background: none; cursor: pointer; }
 .o svg { display: block; width: 132px; margin: 0 auto 6px; overflow: visible; }
@@ -1376,7 +1374,7 @@ export default {
             o.addEventListener('click', () => {
               if (n === 14) { g.replaceChildren(); n = 0; }
               pose(n++, 0);
-              t.textContent = `${n} recette${n > 1 ? 's' : ''}`;
+              t.textContent = `${n} fiche${n > 1 ? 's' : ''}`;
             });
           },
         },
@@ -1462,17 +1460,15 @@ export default {
           js: avance,
         },
         {
-          id: 'part', name: 'Parts de tarte', idea: 'Une tarte en trois parts : chaque étape finie en pose une. On voit d’un coup d’œil ce qu’il manque.',
-          html: etapes((t) => `${t}`, `<svg viewBox="-54 -54 108 108" aria-hidden="true">${[0, 1, 2].map((i) => `<g class="q${i}" transform="rotate(${i * 120})"><path d="M0 0V-50A50 50 0 0 1 43.3 25z"/><circle cx="22" cy="-13" r="8"/><circle cx="12" cy="-32" r="5"/></g>`).join('')}</svg>`),
+          id: 'part', name: 'Parts de disque', idea: 'Un disque en trois parts : chaque étape finie en pose une. On voit d’un coup d’œil ce qu’il manque.',
+          html: etapes((t) => `${t}`, `<svg viewBox="-54 -54 108 108" aria-hidden="true">${[0, 1, 2].map((i) => `<g class="q${i}" transform="rotate(${i * 120})"><path d="M0 0V-50A50 50 0 0 1 43.3 25z"/></g>`).join('')}</svg>`),
           css: `${C}
 .c { display: flex; align-items: center; gap: 24px; }
 .c svg { flex: none; width: 132px; overflow: visible; }
 .c path { fill: var(--sunken); stroke: var(--surface); stroke-width: 3; }
-.c circle { fill: none; }
 .c g > * { transition: fill 160ms, transform 380ms cubic-bezier(.3, 1.6, .5, 1); transform: translate(5px, -3px); }
 .c:has(li:nth-child(1):not([data-e=avenir])) .q0 > *, .c:has(li:nth-child(2):not([data-e=avenir])) .q1 > *, .c:has(li:nth-child(3):not([data-e=avenir])) .q2 > * { transform: none; }
 .c:has(li:nth-child(1):not([data-e=avenir])) .q0 path, .c:has(li:nth-child(2):not([data-e=avenir])) .q1 path, .c:has(li:nth-child(3):not([data-e=avenir])) .q2 path { fill: ${m('warn', 55)}; }
-.c:has(li:nth-child(1):not([data-e=avenir])) .q0 circle, .c:has(li:nth-child(2):not([data-e=avenir])) .q1 circle, .c:has(li:nth-child(3):not([data-e=avenir])) .q2 circle { fill: ${m('alert', 78)}; }
 .c button { padding: 0; font-size: 18px; color: var(--muted); }
 .c [data-e=fait] button::after { content: " ✓"; color: var(--ok); }
 .c [data-e=fait] button { color: var(--ink); }
@@ -1541,7 +1537,7 @@ export default {
 .d [aria-expanded=true] small { color: ${A}; }${calme('.d')}`,
           js(root) {
             const b = root.querySelector('button'), t = root.querySelector('small'), l = [...root.querySelectorAll('label')];
-            const dit = () => { const c = l.filter((x) => x.querySelector('input').checked).map((x) => x.textContent.trim().toLowerCase()); t.textContent = c.length ? c.join(', ').replace(/, ([^,]*)$/, ' et $1') : 'rien, je mange de tout'; };
+            const dit = () => { const c = l.filter((x) => x.querySelector('input').checked).map((x) => x.textContent.trim().toLowerCase()); t.textContent = c.length ? c.join(', ').replace(/, ([^,]*)$/, ' et $1') : 'rien, tout me va'; };
             b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'));
             root.querySelector('.p').addEventListener('change', dit);
             dit();
@@ -1549,7 +1545,7 @@ export default {
         },
         {
           id: 'papier', name: 'Papier plié', idea: 'Le contenu se déplie en deux volets, comme une notice : on voit la feuille s’ouvrir.',
-          html: deplie('Ce que j’évite<i aria-hidden="true"></i>', `<div class="q"><section>Noix<br>Coriandre</section><section>Porc<br>Gluten le soir</section></div>`),
+          html: deplie('Ce que j’évite<i aria-hidden="true"></i>', `<div class="q"><section>Appels<br>Vendredis</section><section>E-mails<br>Réunions le soir</section></div>`),
           css: `${D}
 .d button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: var(--accent); color: var(--accent-ink); }
 .d i::before { content: "Déplier" / ""; font-style: normal; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
@@ -1622,12 +1618,12 @@ export default {
           js(root) {
             const b = root.querySelector('button'), l = [...root.querySelectorAll('input')];
             b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'));
-            root.querySelector('.p').addEventListener('change', () => { const n = l.filter((x) => x.checked).length; b.textContent = n ? `J’évite ${n} chose${n > 1 ? 's' : ''}` : 'Je mange de tout'; });
+            root.querySelector('.p').addEventListener('change', () => { const n = l.filter((x) => x.checked).length; b.textContent = n ? `J’évite ${n} chose${n > 1 ? 's' : ''}` : 'Tout me va'; });
           },
         },
         {
           id: 'unseul', name: 'Un seul à la fois', idea: 'Ouvrir l’un ferme l’autre, la hauteur passe de l’un à l’autre : la page ne s’allonge jamais.',
-          html: `<div class="d" data-seul>${[['Ce que j’évite', 'Noix, coriandre et porc. Vérifié dans chaque recette proposée.'], ['Envies', 'Des soupes, un plat épicé, quelque chose au four dimanche.'], ['Budget', 'Entre 60 et 75 € pour quatre, sans compter le petit déjeuner.']].map(([t, x], i) => `<section><button aria-expanded="${!i}"><span>${t}</span></button><div class="p"><div><p>${x}</p></div></div></section>`).join('')}</div>`,
+          html: `<div class="d" data-seul>${[['Ce que j’évite', 'Appels, vendredis et e-mails. Vérifié dans chaque créneau proposé.'], ['Envies', 'Des créneaux courts, un temps créatif, du calme le lundi.'], ['Budget', 'Entre 60 et 75 € par mois, sans compter le café.']].map(([t, x], i) => `<section><button aria-expanded="${!i}"><span>${t}</span></button><div class="p"><div><p>${x}</p></div></div></section>`).join('')}</div>`,
           css: `${D}
 .d section { transition: background-color 280ms; border-bottom: 1px solid var(--line); }
 .d section:has([aria-expanded=true]) { background: var(--sunken); }

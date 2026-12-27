@@ -2,10 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as D from '../data/_logic.js';
 
-const groups = () => D.groupsOf([{ id: 'veg', label: 'Vegetables', items: [{ id: 'leeks', label: 'Leeks', done: true }, { id: 'pears', label: 'Pears' }] }, { id: 'dry', label: 'Dry', items: ['Flour'] }]);
+const groups = () => D.groupsOf([{ id: 'print', label: 'Print', items: [{ id: 'badges', label: 'Badges', done: true }, { id: 'signs', label: 'Signs' }] }, { id: 'room', label: 'Room', items: ['Chairs'] }]);
 
 test('a list is read from groups, from items, or from plain strings', () => {
-  assert.equal(groups()[1].items[0].label, 'Flour');
+  assert.equal(groups()[1].items[0].label, 'Chairs');
   assert.deepEqual(D.groupsOf(undefined, ['Keys']).map((g) => [g.label, g.items[0].label]), [['', 'Keys']]);
   assert.deepEqual(D.groupsOf(null, null), []);
 });
@@ -13,10 +13,10 @@ test('a list is read from groups, from items, or from plain strings', () => {
 test('ticking copies, counts, and clearing removes empty sections', () => {
   const g = groups();
   assert.deepEqual(D.countDone(g), { done: 1, total: 3 });
-  const after = D.setDone(g, 'pears', true);
+  const after = D.setDone(g, 'signs', true);
   assert.deepEqual(D.countDone(after), { done: 2, total: 3 });
   assert.ok(!g[0].items[1].done, 'the original is left alone');
-  assert.deepEqual(D.without(after, ['leeks', 'pears']).map((x) => x.id), ['dry']);
+  assert.deepEqual(D.without(after, ['badges', 'signs']).map((x) => x.id), ['room']);
 });
 
 test('marks are cut out of a sentence without overlapping', () => {
@@ -27,8 +27,8 @@ test('marks are cut out of a sentence without overlapping', () => {
 });
 
 test('the accent is found whatever its case, once', () => {
-  assert.deepEqual(D.splitAccent('Tonight, a leek tart', 'Leek tart'), ['Tonight, a ', 'leek tart', '']);
-  assert.deepEqual(D.splitAccent('Tonight', 'soup'), ['Tonight', '', '']);
+  assert.deepEqual(D.splitAccent('Tomorrow, a site visit', 'Site visit'), ['Tomorrow, a ', 'site visit', '']);
+  assert.deepEqual(D.splitAccent('Tomorrow', 'taxi'), ['Tomorrow', '', '']);
 });
 
 test('a week is always seven days, across a year', () => {
@@ -58,7 +58,7 @@ test('cells: figures by locale, and an empty one stays empty', () => {
 });
 
 test('only safe addresses are followed', () => {
-  assert.equal(D.safeUrl('#tart'), '#tart');
+  assert.equal(D.safeUrl('#visit'), '#visit');
   assert.equal(D.safeUrl('https://example.com'), 'https://example.com');
   assert.equal(D.safeUrl(' javascript:alert(1)'), '');
   assert.equal(D.safeUrl('data:image/png;base64,AA', true), 'data:image/png;base64,AA');

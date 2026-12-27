@@ -28,8 +28,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<div class=\"ex-stack-lg\">\n  <vg-search-field value=\"walnut\" busy shortcut=\"\"></vg-search-field>\n  <vg-search-field value=\"walnut\" result=\"12 recipes\" shortcut=\"\"></vg-search-field>\n  <vg-search-field placeholder=\"Search is off during the stocktake\" disabled shortcut=\"\"></vg-search-field>\n</div>",
-   "code": "<div class=\"ex-stack-lg\">\n  <vg-search-field value=\"walnut\" busy shortcut=\"\"></vg-search-field>\n  <vg-search-field value=\"walnut\" result=\"12 recipes\" shortcut=\"\"></vg-search-field>\n  <vg-search-field placeholder=\"Search is off during the stocktake\" disabled shortcut=\"\"></vg-search-field>\n</div>",
+   "body": "<div class=\"ex-stack-lg\">\n  <vg-search-field value=\"lyon\" busy shortcut=\"\"></vg-search-field>\n  <vg-search-field value=\"lyon\" result=\"12 orders\" shortcut=\"\"></vg-search-field>\n  <vg-search-field placeholder=\"Search is off during the stocktake\" disabled shortcut=\"\"></vg-search-field>\n</div>",
+   "code": "<div class=\"ex-stack-lg\">\n  <vg-search-field value=\"lyon\" busy shortcut=\"\"></vg-search-field>\n  <vg-search-field value=\"lyon\" result=\"12 orders\" shortcut=\"\"></vg-search-field>\n  <vg-search-field placeholder=\"Search is off during the stocktake\" disabled shortcut=\"\"></vg-search-field>\n</div>",
    "react": ""
   },
   {
@@ -41,8 +41,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<vg-search-field large show-label label=\"What are you looking for\" placeholder=\"Leek, lemon, twenty minutes\" shortcut=\"\"></vg-search-field>",
-   "code": "<vg-search-field large show-label label=\"What are you looking for\" placeholder=\"Leek, lemon, twenty minutes\" shortcut=\"\"></vg-search-field>",
+   "body": "<vg-search-field large show-label label=\"What are you looking for\" placeholder=\"A client, a city, last week\" shortcut=\"\"></vg-search-field>",
+   "code": "<vg-search-field large show-label label=\"What are you looking for\" placeholder=\"A client, a city, last week\" shortcut=\"\"></vg-search-field>",
    "react": ""
   }
  ],

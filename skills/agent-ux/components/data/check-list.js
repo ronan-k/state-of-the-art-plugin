@@ -176,7 +176,7 @@ export class VgCheckList extends VgElement {
     return true;
   }
 
-  /** Tick or untick a line the way a person would: `check('leeks')`, `check('leeks', false)`. */
+  /** Tick or untick a line the way a person would: `check('badges')`, `check('badges', false)`. */
   check(id, done = true) { this._tick(String(id), done); }
 
   /** Point at a line: its section opens, it comes into view and takes a tint that fades. */

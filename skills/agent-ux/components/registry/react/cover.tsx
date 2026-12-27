@@ -14,7 +14,7 @@ export interface VgCoverOwn {
   heading?: string;
   /** How many are in it */
   count?: number;
-  /** What they are: "recipe" gives "1 recipe", "12 recipes". Empty: "item", in the language of the page. */
+  /** What they are: "report" gives "1 report", "12 reports". Empty: "item", in the language of the page. */
   unit?: string;
   /** The plural, when it is not the word with an s */
   units?: string;

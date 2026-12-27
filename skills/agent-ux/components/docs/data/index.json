@@ -2412,7 +2412,7 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "checklist todo tasks shopping list groceries tick check done strike group section collapse count progress",
+   "k": "checklist todo tasks shopping list supplies tick check done strike group section collapse count progress",
    "registry": "agent-ux-check-list",
    "added": "2026-12-22"
   },
@@ -2448,7 +2448,7 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "card image photo recipe product favourite like heart hover link grid",
+   "k": "card image photo article product favourite like heart hover link grid",
    "registry": "agent-ux-content-card",
    "added": "2026-12-22"
   },
@@ -2646,7 +2646,7 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "week calendar planner schedule days meals plan strip dots agenda today",
+   "k": "week calendar planner schedule days events plan strip dots agenda today",
    "registry": "agent-ux-week",
    "added": "2026-12-22"
   },
@@ -2880,7 +2880,7 @@
     "height": 0,
     "stage": "pad"
    },
-   "k": "timer countdown clock alarm minutes cooking",
+   "k": "timer countdown clock alarm minutes focus",
    "registry": "agent-ux-timer",
    "added": "2026-12-22"
   },

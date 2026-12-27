@@ -1,26 +1,44 @@
 // The pages about what is at home and when it is eaten, laid out differently. Same frame and drawings as dispositions.js.
 // Today is Wednesday 9 December. Seasons below are the French ones.
-import { T, tel, fix, plat, prod } from './dispositions.js';
+import { T, tel, fix } from './dispositions.js';
+
+// Neutral workspace drawings (documents, boxes, calendar), coloured by the frame's .d classes.
+const FORMES = {
+  doc: '<path class="dw" d="M10 4h20l8 8v32H10z"/><path class="da" d="M30 4l8 8h-8z"/><path class="de" d="M15 18h18v3H15zM15 26h18v3H15zM15 34h12v3H15z"/>',
+  boite: '<path class="dh" d="M6 16h36v26H6z"/><path class="dg" d="M4 8h40v10H4z"/><path class="de" d="M18 24h12v4H18z"/>',
+  agenda: '<rect class="dw" x="6" y="9" width="36" height="33" rx="4"/><path class="da" d="M6 13q0-4 4-4h28q4 0 4 4v6H6z"/><path class="de" d="M13 4h4v9h-4zM31 4h4v9h-4zM13 25h6v5h-6zM22 25h6v5h-6zM31 25h5v5h-5zM13 33h6v5h-6z"/>',
+  dossier: '<path class="dg" d="M4 10h15l4 5h21v5H4z"/><path class="dh" d="M4 18h40v24H4z"/><path class="dw" d="M14 26h20v8H14z"/>',
+  graphe: '<rect class="dw" x="4" y="6" width="40" height="36" rx="4"/><path class="da" d="M11 26h6v11h-6zM21 18h6v19h-6zM31 12h6v25h-6z"/>',
+  note: '<path class="dh" d="M7 7h34v24L31 42H7z"/><path class="dg" d="M31 42V31h10z"/><path class="de" d="M13 15h22v3H13zM13 23h22v3H13z"/>',
+  bulle: '<path class="da" d="M4 8h40v26H22l-10 9v-9H4z"/><path class="dw" d="M11 16h26v3H11zM11 23h18v3H11z"/>',
+  coche: '<circle class="dj" cx="24" cy="24" r="20"/><path class="dw" d="M12 25l5-5 5 5 10-11 5 5-15 16z"/>',
+  rouleau: '<circle class="db" cx="24" cy="24" r="20"/><circle class="dw" cx="24" cy="24" r="9"/><circle class="de" cx="24" cy="24" r="4"/>',
+  crayon: '<path class="dg" d="M8 32L32 8l8 8-24 24z"/><path class="dh" d="M8 32l8 8-11 3z"/><path class="de" d="M32 8l3-3q2-2 4 0l4 4q2 2 0 4l-3 3z"/>',
+};
+const PLAT_F = { guide: 'doc', bilan: 'graphe', charte: 'dossier', budget: 'note', notes: 'bulle', revue: 'agenda', suivi: 'coche', synthese: 'doc' };
+const plat = (id) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${FORMES[PLAT_F[id]]}</svg>`;
+const PROD_F = { colle: 'crayon', craie: 'boite', marqueurs: 'crayon', cahiers: 'doc', stylos: 'crayon', papier: 'note', cartouche: 'boite', classeur: 'dossier', trombones: 'boite', ruban: 'rouleau' };
+const prod = (id) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${FORMES[PROD_F[id]]}</svg>`;
 
 const C = `${T}
 [hidden] { display: none !important; }`;
 const JOURS = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
 const LONGS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
-const PLATS = { p: ['pates', 'Pâtes au citron'], s: ['soupe', 'Soupe de lentilles'], o: ['omelette', 'Omelette aux herbes'], g: ['gratin', 'Gratin de courge'], c: ['curry', 'Curry de pois chiches'], f: ['poisson', 'Poisson au four'], t: ['tarte', 'Tarte aux poireaux'] };
-// Three weeks of dinners, one letter per day; '-' is a day with nothing planned.
+const TACHES = { p: ['notes', 'Notes de réunion'], s: ['charte', 'Charte d’équipe'], o: ['budget', 'Point budget'], g: ['bilan', 'Bilan trimestriel'], c: ['guide', 'Guide d’accueil'], f: ['suivi', 'Suivi client'], t: ['revue', 'Revue de projet'] };
+// Three weeks of slots, one letter per day; '-' is a day with nothing planned.
 const DATES = [[30, 1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11, 12, 13], [14, 15, 16, 17, 18, 19, 20]];
-const SEM = ['psog-cf', 'sco-g-t', 'f-p---c'].map((w, s) => [...w].map((x, i) => ({ j: JOURS[i], l: LONGS[i], n: DATES[s][i], id: PLATS[x]?.[0], t: PLATS[x]?.[1] || '', midi: s === 1 ? ['Restes', 'Salade de betterave', '', '', 'Restes', '', ''][i] : '' })));
+const SEM = ['psog-cf', 'sco-g-t', 'f-p---c'].map((w, s) => [...w].map((x, i) => ({ j: JOURS[i], l: LONGS[i], n: DATES[s][i], id: TACHES[x]?.[0], t: TACHES[x]?.[1] || '', midi: s === 1 ? ['Suite', 'Synthèse du mois', '', '', 'Suite', '', ''][i] : '' })));
 const NOMS = ['Avant', 'Cette semaine', 'Après'];
 // Subscription to an outside calendar: nothing yet, address ready, asking before removal.
-const abo = (offre, creer) => `<div class="ab" data-etat="0"><div data-k="0"><p>${offre}</p><button data-va="1">${creer}</button></div><div data-k="1" hidden><code>table.fr/a/7k2m94</code><button data-copie>Copier</button><button data-va="2">Retirer</button></div><div data-k="2" hidden><p>Retirer l’adresse ? Ton agenda ne recevra plus tes repas.</p><button data-va="0">Oui, retirer</button><button data-va="1">Garder</button></div><p class="sr" role="status"></p></div>`;
+const abo = (offre, creer) => `<div class="ab" data-etat="0"><div data-k="0"><p>${offre}</p><button data-va="1">${creer}</button></div><div data-k="1" hidden><code>atelier.fr/a/7k2m94</code><button data-copie>Copier</button><button data-va="2">Retirer</button></div><div data-k="2" hidden><p>Retirer l’adresse ? Ton agenda ne recevra plus tes créneaux.</p><button data-va="0">Oui, retirer</button><button data-va="1">Garder</button></div><p class="sr" role="status"></p></div>`;
 
 const calendrier = {
   id: 'calendrier', name: 'Calendrier', size: 'm', trigger: 'change de semaine, puis crée et retire l’adresse d’agenda',
-  spec: '« Avant / Cette semaine / Après », sept jours avec les repas validés, « Rien de prévu ». Abonnement à un agenda externe : créer une adresse, la copier, la retirer avec confirmation.',
+  spec: '« Avant / Cette semaine / Après », sept jours avec les créneaux validés, « Rien de prévu ». Abonnement à un agenda externe : créer une adresse, la copier, la retirer avec confirmation.',
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Trois boutons pour la semaine, sept jours, puis le bloc d’abonnement.',
-      html: tel(`<div class="p"><h2>Calendrier</h2><div class="sg" role="group" aria-label="Semaine">${NOMS.map((t, i) => `<button aria-pressed="${i === 1}">${t}</button>`).join('')}</div>${SEM.map((w, s) => `<ol${s === 1 ? '' : ' hidden'}>${w.map((d) => `<li><b>${d.j} ${d.n}</b><span>${[d.midi, d.t].filter(Boolean).join('<br>') || '<i>Rien de prévu</i>'}</span></li>`).join('')}</ol>`).join('')}<h3>Dans ton agenda</h3>${abo('Tes repas s’affichent dans l’agenda de ton téléphone.', 'Créer une adresse')}</div>`),
+      html: tel(`<div class="p"><h2>Calendrier</h2><div class="sg" role="group" aria-label="Semaine">${NOMS.map((t, i) => `<button aria-pressed="${i === 1}">${t}</button>`).join('')}</div>${SEM.map((w, s) => `<ol${s === 1 ? '' : ' hidden'}>${w.map((d) => `<li><b>${d.j} ${d.n}</b><span>${[d.midi, d.t].filter(Boolean).join('<br>') || '<i>Rien de prévu</i>'}</span></li>`).join('')}</ol>`).join('')}<h3>Dans ton agenda</h3>${abo('Tes créneaux s’affichent dans l’agenda de ton téléphone.', 'Créer une adresse')}</div>`),
       css: `${C}
 .p { padding: 18px 20px; }
 h2 { font-size: 28px; letter-spacing: -.015em; }
@@ -53,7 +71,7 @@ h3 { margin: 22px 0 6px; font-size: 17px; }
     },
     {
       id: 'fil', name: 'Un seul fil', idea: 'Plus de bouton de semaine : tout se suit et on fait défiler. Un bouton ramène toujours à aujourd’hui.',
-      html: fix(`<div class="h"><h2>Décembre</h2><button class="re" hidden>Aujourd’hui</button></div><div class="l" tabindex="0" aria-label="Trois semaines de repas">${SEM.map((w, s) => `<section><h3>${['La semaine dernière', 'Cette semaine', 'La semaine prochaine'][s]}</h3><ol>${w.map((d, i) => `<li class="${s < 1 || (s === 1 && i < 2) ? 'pa' : ''}${s === 1 && i === 2 ? 'au' : ''}${d.t ? '' : ' ri'}"${s === 1 && i === 2 ? ' aria-current="date"' : ''}><b>${d.n}</b><span><small>${d.l}${s === 1 && i === 2 ? ', ce soir' : ''}</small>${d.t || 'Rien de prévu'}</span></li>`).join('')}</ol></section>`).join('')}</div>${abo('Tes repas dans ton agenda', 'Créer l’adresse')}`),
+      html: fix(`<div class="h"><h2>Décembre</h2><button class="re" hidden>Aujourd’hui</button></div><div class="l" tabindex="0" aria-label="Trois semaines de créneaux">${SEM.map((w, s) => `<section><h3>${['La semaine dernière', 'Cette semaine', 'La semaine prochaine'][s]}</h3><ol>${w.map((d, i) => `<li class="${s < 1 || (s === 1 && i < 2) ? 'pa' : ''}${s === 1 && i === 2 ? 'au' : ''}${d.t ? '' : ' ri'}"${s === 1 && i === 2 ? ' aria-current="date"' : ''}><b>${d.n}</b><span><small>${d.l}${s === 1 && i === 2 ? ', ce soir' : ''}</small>${d.t || 'Rien de prévu'}</span></li>`).join('')}</ol></section>`).join('')}</div>${abo('Tes créneaux dans ton agenda', 'Créer l’adresse')}`),
       css: `${C}
 .h { display: flex; justify-content: space-between; align-items: center; min-height: 64px; padding: 0 20px; }
 h2 { font-size: 28px; letter-spacing: -.02em; }
@@ -102,7 +120,7 @@ li small { display: block; font-size: 14px; font-weight: 400; }
       },
     },
     {
-      id: 'mur', name: 'Calendrier du mur', idea: 'Le mois entier avec les plats dessinés. On voit les répétitions et les blancs sans lire un mot.',
+      id: 'mur', name: 'Calendrier du mur', idea: 'Le mois entier avec les tâches dessinées. On voit les répétitions et les blancs sans lire un mot.',
       html: fix(`<h2>Décembre</h2><div class="g"><div class="d7" aria-hidden="true">${[...'LMMJVSD'].map((x) => `<span>${x}</span>`).join('')}</div>${[...SEM, ...[21, 28].map((n) => LONGS.map((l, i) => ({ l, n: n + i > 31 ? n + i - 31 : n + i, t: '' })))].map((w, s) => `<div class="w${s === 1 ? ' ici' : ''}">${w.map((d, i) => { const hors = (!s && !i) || (s === 4 && i > 3); return `<button${hors ? ' class="ho"' : ''} aria-pressed="${s === 1 && i === 2}" aria-label="${d.l} ${d.n}${hors ? (s ? ' janvier' : ' novembre') : ''}, ${d.t || 'rien de prévu'}" data-l="${d.l} ${d.n}" data-t="${d.t}"><i>${d.n}</i>${d.id ? plat(d.id) : ''}</button>`; }).join('')}</div>`).join('')}</div><div class="de"><div class="im"></div><p aria-live="polite"><small></small><b></b></p></div>${abo('Aussi dans ton agenda ?', 'Créer l’adresse')}`),
       css: `${C}
 .fix { padding: 14px 4px 8px; }
@@ -162,7 +180,7 @@ h2 { padding: 0 12px 8px; font-size: 32px; letter-spacing: -.03em; }
     },
     {
       id: 'trous', name: 'Les soirs libres', idea: 'Ce qui est réglé se fait tout petit, ce qui manque prend la place. On touche un vide, il se remplit et se referme.',
-      html: fix(`<div class="h"><h2 aria-live="polite"></h2></div>${SEM.map((w, s) => `<ol${s === 1 ? '' : ' hidden'}>${w.map((d) => `<li${d.t ? '' : ' class="v"'}>${d.t ? '<p>' : '<button aria-expanded="false">'}<b>${d.l}</b><span>${d.t || 'Rien de prévu'}</span>${d.t ? '</p>' : `</button><div class="c">${[['tarte', 'Tarte'], ['salade', 'Salade'], ['poisson', 'Poisson']].map(([k, t]) => `<button data-t="${{ tarte: 'Tarte aux poireaux', salade: 'Salade de betterave', poisson: 'Poisson au four' }[k]}" tabindex="-1">${plat(k)}${t}</button>`).join('')}</div>`}</li>`).join('')}</ol>`).join('')}<div class="n"><button>‹ <span></span></button><button><span></span> ›</button></div>${abo('', 'Envoyer dans mon agenda')}`),
+      html: fix(`<div class="h"><h2 aria-live="polite"></h2></div>${SEM.map((w, s) => `<ol${s === 1 ? '' : ' hidden'}>${w.map((d) => `<li${d.t ? '' : ' class="v"'}>${d.t ? '<p>' : '<button aria-expanded="false">'}<b>${d.l}</b><span>${d.t || 'Rien de prévu'}</span>${d.t ? '</p>' : `</button><div class="c">${[['revue', 'Revue'], ['synthese', 'Synthèse'], ['suivi', 'Suivi']].map(([k, t]) => `<button data-t="${{ revue: 'Revue de projet', synthese: 'Synthèse du mois', suivi: 'Suivi client' }[k]}" tabindex="-1">${plat(k)}${t}</button>`).join('')}</div>`}</li>`).join('')}</ol>`).join('')}<div class="n"><button>‹ <span></span></button><button><span></span> ›</button></div>${abo('', 'Envoyer dans mon agenda')}`),
       css: `${C}
 .h { padding: 18px 20px 10px; }
 h2 { font-size: 36px; line-height: 1; letter-spacing: -.035em; }
@@ -226,8 +244,8 @@ li > :is(button, p) span { font-weight: 600; }
       },
     },
     {
-      id: 'journee', name: 'Avec ta journée', idea: 'Le repas se voit au milieu de tes rendez-vous. On crée l’adresse et on regarde les plats entrer dans l’agenda.',
-      html: fix(`<div class="h"><button aria-label="Semaine d’avant">‹</button><h2 aria-live="polite"></h2><button aria-label="Semaine d’après">›</button></div><div class="j" role="group" aria-label="Jour">${[...'LMMJVSD'].map((x) => `<button>${x}<b></b></button>`).join('')}</div><div class="t"><ul class="hr" aria-hidden="true">${[12, 13, 14, 15, 16, 17, 18, 19, 20, 21].map((x) => `<li>${x} h</li>`).join('')}</ul><div class="ev"></div></div>${abo('Tes repas ne sont pas encore dans ton agenda.', 'Les y mettre')}`),
+      id: 'journee', name: 'Avec ta journée', idea: 'Le créneau se voit au milieu de tes rendez-vous. On crée l’adresse et on regarde les tâches entrer dans l’agenda.',
+      html: fix(`<div class="h"><button aria-label="Semaine d’avant">‹</button><h2 aria-live="polite"></h2><button aria-label="Semaine d’après">›</button></div><div class="j" role="group" aria-label="Jour">${[...'LMMJVSD'].map((x) => `<button>${x}<b></b></button>`).join('')}</div><div class="t"><ul class="hr" aria-hidden="true">${[12, 13, 14, 15, 16, 17, 18, 19, 20, 21].map((x) => `<li>${x} h</li>`).join('')}</ul><div class="ev"></div></div>${abo('Tes créneaux ne sont pas encore dans ton agenda.', 'Les y mettre')}`),
       css: `${C}
 .h { display: flex; align-items: center; padding: 8px 6px 0; }
 .h h2 { flex: 1; text-align: center; font-size: 19px; }
@@ -256,9 +274,9 @@ li > :is(button, p) span { font-weight: 600; }
 .ab [data-k="2"] { grid-template-columns: 1fr 1fr; text-align: center; }`,
       js(root) {
         const noms = ['Semaine du 30 novembre', 'Semaine du 7 décembre', 'Semaine du 14 décembre'], n0 = [30, 7, 14];
-        const soir = [['Pâtes au citron', 'Soupe de lentilles', 'Omelette aux herbes', 'Gratin de courge', '', 'Curry de pois chiches', 'Poisson au four'], ['Soupe de lentilles', 'Curry de pois chiches', 'Omelette aux herbes', '', 'Gratin de courge', '', 'Tarte aux poireaux'], ['Poisson au four', '', 'Pâtes au citron', '', '', '', 'Curry de pois chiches']];
-        const midi = ['Restes', 'Salade de betterave', '', '', 'Restes', '', ''];
-        const rdv = [[[14, 1, 'Dentiste']], [[17.5, 1, 'Courses avec Karim']], [[14, 1.5, 'Judo de Jeanne'], [17, 1, 'Appel avec Mamie']], [[18, 2.5, 'Concert de Léa']], [[16, 1, 'Point d’équipe']], [[15, 3, 'Marché de Noël']], [[14, 2, 'Balade']]];
+        const soir = [['Notes de réunion', 'Charte d’équipe', 'Point budget', 'Bilan trimestriel', '', 'Guide d’accueil', 'Suivi client'], ['Charte d’équipe', 'Guide d’accueil', 'Point budget', '', 'Bilan trimestriel', '', 'Revue de projet'], ['Suivi client', '', 'Notes de réunion', '', '', '', 'Guide d’accueil']];
+        const midi = ['Suite', 'Synthèse du mois', '', '', 'Suite', '', ''];
+        const rdv = [[[14, 1, 'Dentiste']], [[17.5, 1, 'Café avec Karim']], [[14, 1.5, 'Judo de Jeanne'], [17, 1, 'Appel avec Sacha']], [[18, 2.5, 'Concert de Léa']], [[16, 1, 'Point d’équipe']], [[15, 3, 'Fête de fin d’année']], [[14, 2, 'Balade']]];
         const doc = root.ownerDocument, ev = root.querySelector('.ev'), h = root.querySelector('h2'), f = [...root.querySelectorAll('.h button')], j = [...root.querySelectorAll('.j button')], ab0 = root.querySelector('.ab');
         let s = 1, d = 2;
         const bloc = (c, de, du, t, q) => { const x = doc.createElement('div'); x.className = c; x.style.top = `${(de - 12) * 38}px`; x.style.height = `${du * 38 - 2}px`; const b = doc.createElement(c === 're' ? 'b' : 'span'); b.textContent = t; x.append(b, q || ''); return x; };
@@ -294,7 +312,7 @@ li > :is(button, p) span { font-weight: 600; }
     },
     {
       id: 'gare', name: 'Tableau de gare', idea: 'Un grand tableau d’affichage lisible depuis la table. On change de semaine et toutes les lettres tournent.',
-      html: fix(`<div class="ta"><div class="ti"><h2>Dîners</h2><span>mercredi 9</span></div><ol>${JOURS.map((x) => `<li><b>${x.slice(0, 3)}<small></small></b><span class="sr"></span><span class="ca" aria-hidden="true">${'<i></i>'.repeat(21)}</span></li>`).join('')}</ol></div><div class="q" role="group" aria-label="Semaine">${NOMS.map((t, i) => `<button aria-pressed="${i === 1}">${t}</button>`).join('')}</div>${abo('Suis ce tableau depuis ton agenda.', 'Créer l’adresse')}`),
+      html: fix(`<div class="ta"><div class="ti"><h2>Créneaux</h2><span>mercredi 9</span></div><ol>${JOURS.map((x) => `<li><b>${x.slice(0, 3)}<small></small></b><span class="sr"></span><span class="ca" aria-hidden="true">${'<i></i>'.repeat(21)}</span></li>`).join('')}</ol></div><div class="q" role="group" aria-label="Semaine">${NOMS.map((t, i) => `<button aria-pressed="${i === 1}">${t}</button>`).join('')}</div>${abo('Suis ce tableau depuis ton agenda.', 'Créer l’adresse')}`),
       css: `${C}
 .ta { padding: 14px 10px 12px; background: oklch(from var(--ink) .2 .008 h); color: oklch(from var(--ink) .96 .004 h); }
 .ti { display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 10px; }
@@ -319,7 +337,7 @@ li[aria-current] b { color: oklch(from var(--warn) .85 .13 h); }
 .ab button { min-width: 44px; font-weight: 600; text-decoration: underline 2px var(--accent); text-underline-offset: 5px; }
 @keyframes bat { from { transform: scaleY(1); } to { transform: scaleY(.3); } }`,
       js(root) {
-        const n0 = [30, 7, 14], sem = [['Pâtes au citron', 'Soupe de lentilles', 'Omelette aux herbes', 'Gratin de courge', '', 'Curry de pois chiches', 'Poisson au four'], ['Soupe de lentilles', 'Curry de pois chiches', 'Omelette aux herbes', '', 'Gratin de courge', '', 'Tarte aux poireaux'], ['Poisson au four', '', 'Pâtes au citron', '', '', '', 'Curry de pois chiches']];
+        const n0 = [30, 7, 14], sem = [['Notes de réunion', 'Charte d’équipe', 'Point budget', 'Bilan trimestriel', '', 'Guide d’accueil', 'Suivi client'], ['Charte d’équipe', 'Guide d’accueil', 'Point budget', '', 'Bilan trimestriel', '', 'Revue de projet'], ['Suivi client', '', 'Notes de réunion', '', '', '', 'Guide d’accueil']];
         const li = [...root.querySelectorAll('li')], q = [...root.querySelectorAll('.q button')], calme = matchMedia('(prefers-reduced-motion: reduce)').matches, abc = 'AEIRSTLNOUCDPMÉ';
         let h = 0;
         const va = (s, vite) => {
@@ -359,8 +377,8 @@ li[aria-current] b { color: oklch(from var(--warn) .85 .13 h); }
       },
     },
     {
-      id: 'assiettes', name: 'Qui est là', idea: 'Une colonne par personne. On retire l’assiette de l’absent et le nombre de parts suit tout seul.',
-      html: fix(`<div class="h"><h2><output></output> assiettes</h2><div class="s"><button aria-label="Semaine d’avant">‹</button><span aria-live="polite"></span><button aria-label="Semaine d’après">›</button></div></div><div class="n" aria-hidden="true"><span></span>${['Toi', 'Léa', 'Karim', 'Jeanne'].map((x) => `<b>${x}</b>`).join('')}</div>${SEM.map((w, s) => `<ol${s === 1 ? '' : ' hidden'}>${w.map((d, i) => `<li${s === 1 && i === 2 ? ' aria-current="date"' : ''}><p><small>${d.l} ${d.n}</small>${d.t ? `<b>${d.t}</b>` : '<span>Rien de prévu</span>'}</p>${['Toi', 'Léa', 'Karim', 'Jeanne'].map((x, k) => `<button aria-label="${x}, ${d.l.toLowerCase()} ${d.n}" aria-pressed="${!!d.t && !((i === 1 && k === 3) || (i === 4 && k === 2) || (i === 6 && !s && k === 1))}"${d.t ? '' : ' disabled'}><i></i></button>`).join('')}</li>`).join('')}</ol>`).join('')}${abo('Chacun peut suivre les repas dans son agenda.', 'Créer l’adresse')}`),
+      id: 'presents', name: 'Qui est là', idea: 'Une colonne par personne. On retire le jeton de l’absent et le nombre de présents suit tout seul.',
+      html: fix(`<div class="h"><h2><output></output> présents</h2><div class="s"><button aria-label="Semaine d’avant">‹</button><span aria-live="polite"></span><button aria-label="Semaine d’après">›</button></div></div><div class="n" aria-hidden="true"><span></span>${['Toi', 'Léa', 'Karim', 'Jeanne'].map((x) => `<b>${x}</b>`).join('')}</div>${SEM.map((w, s) => `<ol${s === 1 ? '' : ' hidden'}>${w.map((d, i) => `<li${s === 1 && i === 2 ? ' aria-current="date"' : ''}><p><small>${d.l} ${d.n}</small>${d.t ? `<b>${d.t}</b>` : '<span>Rien de prévu</span>'}</p>${['Toi', 'Léa', 'Karim', 'Jeanne'].map((x, k) => `<button aria-label="${x}, ${d.l.toLowerCase()} ${d.n}" aria-pressed="${!!d.t && !((i === 1 && k === 3) || (i === 4 && k === 2) || (i === 6 && !s && k === 1))}"${d.t ? '' : ' disabled'}><i></i></button>`).join('')}</li>`).join('')}</ol>`).join('')}${abo('Chacun peut suivre les créneaux dans son agenda.', 'Créer l’adresse')}`),
       css: `${C}
 .h { display: flex; align-items: center; justify-content: space-between; padding: 12px 6px 4px 16px; }
 h2 { font-size: 22px; letter-spacing: -.02em; white-space: nowrap; }
@@ -475,16 +493,16 @@ li[aria-current] { margin: 0 -16px; padding: 0 16px; background: var(--accent); 
 };
 
 // name, quantity, unit, days left, limit in words, drawing
-const STOCK = [['Crème', 20, 'cl', 1, 'demain', 'creme'], ['Coriandre', 1, 'bouquet', 2, 'vendredi', 'coriandre'], ['Poireaux', 4, '', 4, 'dimanche', 'poireau'], ['Œufs', 6, '', 9, '18 décembre', 'oeufs'], ['Citrons', 2, '', 12, '21 décembre', 'citron'], ['Comté', 200, 'g', 24, '2 janvier', 'comte'], ['Courge', 1, 'kg', 40, '18 janvier', 'courge'], ['Riz', 500, 'g', 400, 'l’an prochain', 'riz'], ['Pois chiches', 2, 'boîtes', 700, 'dans deux ans', 'pois'], ['Lait de coco', 400, 'ml', 500, 'l’an prochain', 'coco']];
+const STOCK = [['Colle', 2, 'tubes', 1, 'demain', 'colle'], ['Craie', 1, 'boîte', 2, 'vendredi', 'craie'], ['Marqueurs', 4, '', 4, 'dimanche', 'marqueurs'], ['Cahiers', 6, '', 9, '18 décembre', 'cahiers'], ['Stylos', 2, '', 12, '21 décembre', 'stylos'], ['Papier', 200, 'feuilles', 24, '2 janvier', 'papier'], ['Cartouche', 1, 'pièce', 40, '18 janvier', 'cartouche'], ['Classeur', 5, 'pièces', 400, 'l’an prochain', 'classeur'], ['Trombones', 2, 'boîtes', 700, 'dans deux ans', 'trombones'], ['Ruban adhésif', 4, 'rouleaux', 500, 'l’an prochain', 'ruban']];
 const q = (s) => `${s[1]}${s[2] ? ` ${s[2]}` : ''}`;
 
 const inventaire = {
-  id: 'inventaire', name: 'Inventaire', size: 'm', trigger: 'touche un produit, retire-le, ajoutes-en un',
+  id: 'inventaire', name: 'Inventaire', size: 'm', trigger: 'touche un article, retire-le, ajoutes-en un',
   spec: 'Liste avec quantité, date et « date proche » (barre à gauche), « Retirer », « Que faire avec ça ? » et ses résultats, formulaire d’ajout avec date et type de date.',
   variants: [
     {
-      id: 'actuel', name: 'Comme décrit', idea: 'La liste avec ses dates, les idées de plats, puis le formulaire.',
-      html: tel(`<div class="p"><h2>Inventaire</h2><p class="m">Ce que tu as chez toi, et ce qu’il faut finir d’abord.</p><ul>${STOCK.slice(0, 5).map((s) => `<li${s[3] < 3 ? ' class="pr"' : ''}><p><b>${s[0]}</b>, ${q(s)}<small>${s[4]}${s[3] < 3 ? ' · date proche' : ''}</small></p><button aria-label="Retirer ${s[0]}">Retirer</button></li>`).join('')}</ul><button class="go">Que faire avec ça ?</button><div class="re" aria-live="polite"></div><h3>Ajouter</h3><form novalidate><label>Nom<input name="n"></label><div><label>Quantité<input name="q" inputmode="decimal"></label><label>Unité<select name="u"><option value="">pièce</option><option>g</option><option>cl</option></select></label></div><label>Date<input name="d" type="date" value="2026-12-14"></label><fieldset><legend>Type de date</legend><label><input type="radio" name="t" checked>Limite</label><label><input type="radio" name="t">De préférence</label></fieldset><button class="bo">Ajouter</button><button class="bo" type="button">Avec une photo</button><button class="bo" type="button">Lire un code</button><p role="status"></p></form></div>`),
+      id: 'actuel', name: 'Comme décrit', idea: 'La liste avec ses dates, les idées de tâches, puis le formulaire.',
+      html: tel(`<div class="p"><h2>Inventaire</h2><p class="m">Ce que tu as chez toi, et ce qu’il faut finir d’abord.</p><ul>${STOCK.slice(0, 5).map((s) => `<li${s[3] < 3 ? ' class="pr"' : ''}><p><b>${s[0]}</b>, ${q(s)}<small>${s[4]}${s[3] < 3 ? ' · date proche' : ''}</small></p><button aria-label="Retirer ${s[0]}">Retirer</button></li>`).join('')}</ul><button class="go">Que faire avec ça ?</button><div class="re" aria-live="polite"></div><h3>Ajouter</h3><form novalidate><label>Nom<input name="n"></label><div><label>Quantité<input name="q" inputmode="decimal"></label><label>Unité<select name="u"><option value="">pièce</option><option>boîte</option><option>paquet</option></select></label></div><label>Date<input name="d" type="date" value="2026-12-14"></label><fieldset><legend>Type de date</legend><label><input type="radio" name="t" checked>Limite</label><label><input type="radio" name="t">De préférence</label></fieldset><button class="bo">Ajouter</button><button class="bo" type="button">Avec une photo</button><button class="bo" type="button">Lire un code</button><p role="status"></p></form></div>`),
       css: `${C}
 .p { padding: 18px 20px; }
 h2 { font-size: 28px; letter-spacing: -.015em; }
@@ -509,7 +527,7 @@ fieldset { display: flex; flex-wrap: wrap; gap: 0 16px; } legend { font-size: 14
       js(root) {
         const ul = root.querySelector('ul'), f = root.querySelector('form'), re = root.querySelector('.re'), e = root.querySelector('[role=status]');
         ul.addEventListener('click', (v) => { const b = v.target.closest('button'); if (b) { e.textContent = `${b.closest('li').querySelector('b').textContent} : retiré.`; b.closest('li').remove(); } });
-        root.querySelector('.go').addEventListener('click', () => { re.innerHTML = [['Gratin de courge', 'Finit la crème. 55 min'], ['Omelette aux herbes', 'Finit la coriandre. 12 min']].map(([t, s], i) => `<p style="--i:${i}"><b>${t}</b>${s}</p>`).join(''); });
+        root.querySelector('.go').addEventListener('click', () => { re.innerHTML = [['Bilan trimestriel', 'Utilise la colle. 55 min'], ['Point budget', 'Utilise la craie. 12 min']].map(([t, s], i) => `<p style="--i:${i}"><b>${t}</b>${s}</p>`).join(''); });
         root.querySelectorAll('[type=button]').forEach((b) => b.addEventListener('click', () => { e.textContent = 'La caméra s’ouvrirait ici.'; }));
         f.addEventListener('submit', (v) => {
           v.preventDefault();
@@ -531,8 +549,8 @@ fieldset { display: flex; flex-wrap: wrap; gap: 0 16px; } legend { font-size: 14
       },
     },
     {
-      id: 'porte', name: 'Porte ouverte', idea: 'On voit ses étagères comme elles sont. Ce qui presse est devant, à hauteur des yeux ; on prend ce qu’on veut cuisiner.',
-      html: fix(`<div class="fr"><div class="in">${[['À finir', [0, 1, 2]], ['Au frais', [3, 5, 4]], ['Placard', [6, 7, 8, 9]]].map(([t, l], k) => `<section class="e${k}"><h3>${t}</h3><div>${l.map((i) => `<button aria-pressed="false" data-n="${STOCK[i][0]}" data-q="${q(STOCK[i])}" data-d="${STOCK[i][4]}">${prod(STOCK[i][5])}<span>${STOCK[i][0].replace('Lait de coco', 'Coco')}</span></button>`).join('')}</div></section>`).join('')}</div><div class="po" aria-hidden="true"><i></i></div></div><div class="ba" aria-live="polite"><p class="t"></p><div class="b"><button class="x"></button><button class="go"></button></div><form hidden novalidate><input name="n" aria-label="Quoi" placeholder="Quoi ?"><input name="q" aria-label="Combien" placeholder="Combien"><button class="go">Poser</button></form></div>`),
+      id: 'porte', name: 'Porte ouverte', idea: 'On voit ses étagères comme elles sont. Ce qui presse est devant, à hauteur des yeux ; on prend ce qu’on veut utiliser.',
+      html: fix(`<div class="fr"><div class="in">${[['À finir', [0, 1, 2]], ['En réserve', [3, 5, 4]], ['Armoire', [6, 7, 8, 9]]].map(([t, l], k) => `<section class="e${k}"><h3>${t}</h3><div>${l.map((i) => `<button aria-pressed="false" data-n="${STOCK[i][0]}" data-q="${q(STOCK[i])}" data-d="${STOCK[i][4]}">${prod(STOCK[i][5])}<span>${STOCK[i][0].replace('Ruban adhésif', 'Ruban')}</span></button>`).join('')}</div></section>`).join('')}</div><div class="po" aria-hidden="true"><i></i></div></div><div class="ba" aria-live="polite"><p class="t"></p><div class="b"><button class="x"></button><button class="go"></button></div><form hidden novalidate><input name="n" aria-label="Quoi" placeholder="Quoi ?"><input name="q" aria-label="Combien" placeholder="Combien"><button class="go">Poser</button></form></div>`),
       css: `${C}
 .fr { position: relative; flex: 1; perspective: 900px; background: var(--ink); overflow: hidden; }
 .in { position: absolute; inset: 8px 8px 0; display: grid; grid-template-rows: 1fr 1fr 1fr; background: color-mix(in srgb, var(--accent) 24%, var(--surface)); border-radius: 12px 12px 0 0; overflow: hidden; }
@@ -569,7 +587,7 @@ input { width: 100%; min-height: 48px; padding: 0 12px; border: 1.5px solid var(
           const p = pris();
           f.hidden = true;
           b.hidden = t.hidden = false;
-          t.textContent = m || (p.length === 1 ? `${p[0].dataset.n}, ${p[0].dataset.q}. À finir ${p[0].dataset.d}.` : p.length ? `${p.length} produits en main.` : 'La crème, c’est demain. Prends ce que tu veux finir.');
+          t.textContent = m || (p.length === 1 ? `${p[0].dataset.n}, ${p[0].dataset.q}. À finir ${p[0].dataset.d}.` : p.length ? `${p.length} produits en main.` : 'La colle, c’est demain. Prends ce que tu veux finir.');
           x.textContent = p.length ? 'Retirer' : parti.length ? 'Remettre' : 'Ajouter';
           go.textContent = p.length ? 'Que faire avec ça ?' : 'Ce qui presse';
         };
@@ -578,8 +596,8 @@ input { width: 100%; min-height: 48px; padding: 0 12px; border: 1.5px solid var(
           const p = pris().map((y) => y.dataset.n);
           parti = [];
           if (!p.length) { root.querySelectorAll('.e0 button:not([hidden])').forEach((y) => y.setAttribute('aria-pressed', true)); dit(); return; }
-          const plat = p.includes('Poireaux') ? 'Tarte aux poireaux' : p.includes('Courge') || p.includes('Comté') || p.includes('Crème') ? 'Gratin de courge' : p.includes('Coriandre') && p.includes('Œufs') ? 'Omelette aux herbes' : p.some((n) => /Riz|Pois|coco|Coriandre/.test(n)) ? 'Curry de pois chiches' : p.includes('Citrons') ? 'Pâtes au citron' : p.includes('Œufs') ? 'Omelette aux herbes' : `Une poêlée, avec ${minus(p[0])}`;
-          dit(`${plat}. Ça passe avec ce que tu as pris.`);
+          const tache = p.includes('Marqueurs') ? 'Revue de projet' : p.includes('Cartouche') || p.includes('Papier') || p.includes('Colle') ? 'Bilan trimestriel' : p.includes('Craie') && p.includes('Cahiers') ? 'Point budget' : p.some((n) => /Classeur|Trombones|Ruban|Craie/.test(n)) ? 'Guide d’accueil' : p.includes('Stylos') ? 'Notes de réunion' : p.includes('Cahiers') ? 'Point budget' : `Un rangement, avec ${minus(p[0])}`;
+          dit(`${tache}. Ça passe avec ce que tu as pris.`);
         });
         x.addEventListener('click', () => {
           const p = pris();
@@ -608,8 +626,8 @@ input { width: 100%; min-height: 48px; padding: 0 12px; border: 1.5px solid var(
       },
     },
     {
-      id: 'jours', name: 'Jours restants', idea: 'Un chiffre et une barre par produit, le plus pressé en haut. On sait en une seconde quoi cuisiner ce soir.',
-      html: fix(`<div class="h"><h2>À finir</h2><button class="aj" aria-expanded="false">+ Ajouter</button></div><form hidden novalidate><input name="n" aria-label="Nom" placeholder="Nom"><label>Jours<input name="j" type="number" min="1" max="60" value="5" inputmode="numeric"></label><button class="go">OK</button></form><ul>${STOCK.slice(0, 7).map((s, i) => `<li class="${s[3] < 3 ? 'pr' : ''}" style="--l:${Math.round(100 * Math.sqrt(s[3] / 40))}%;--i:${i}"><button class="o" aria-expanded="false"><b>${s[3]}</b><span>${s[0]}<small>${q(s)}</small></span></button><div class="a"><div><button class="re">Retirer</button><button class="qf" data-t="${['Gratin de courge', 'Omelette aux herbes', 'Tarte aux poireaux', 'Tarte aux poireaux', 'Pâtes au citron', 'Gratin de courge', 'Gratin de courge'][i]}">Que faire avec ça ?</button></div></div></li>`).join('')}</ul><p class="e"><span role="status">Le chiffre, c’est le nombre de jours.</span><button hidden>Remettre</button></p>`),
+      id: 'jours', name: 'Jours restants', idea: 'Un chiffre et une barre par produit, le plus pressé en haut. On sait en une seconde quoi utiliser ce soir.',
+      html: fix(`<div class="h"><h2>À finir</h2><button class="aj" aria-expanded="false">+ Ajouter</button></div><form hidden novalidate><input name="n" aria-label="Nom" placeholder="Nom"><label>Jours<input name="j" type="number" min="1" max="60" value="5" inputmode="numeric"></label><button class="go">OK</button></form><ul>${STOCK.slice(0, 7).map((s, i) => `<li class="${s[3] < 3 ? 'pr' : ''}" style="--l:${Math.round(100 * Math.sqrt(s[3] / 40))}%;--i:${i}"><button class="o" aria-expanded="false"><b>${s[3]}</b><span>${s[0]}<small>${q(s)}</small></span></button><div class="a"><div><button class="re">Retirer</button><button class="qf" data-t="${['Bilan trimestriel', 'Point budget', 'Revue de projet', 'Revue de projet', 'Notes de réunion', 'Bilan trimestriel', 'Bilan trimestriel'][i]}">Que faire avec ça ?</button></div></div></li>`).join('')}</ul><p class="e"><span role="status">Le chiffre, c’est le nombre de jours.</span><button hidden>Remettre</button></p>`),
       css: `${C}
 .h { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px 8px; }
 h2 { font-size: 30px; letter-spacing: -.025em; }
@@ -678,8 +696,8 @@ li { border-bottom: 1px solid var(--line); --c: color-mix(in srgb, var(--accent)
       },
     },
     {
-      id: 'niveau', name: 'Ce qu’il en reste', idea: 'Chaque ligne est pleine comme le paquet. On la tire vers la gauche à mesure qu’on s’en sert, sans taper un chiffre.',
-      html: fix(`<h2>Chez toi</h2><ul>${STOCK.filter((s) => ['Crème', 'Comté', 'Riz', 'Œufs', 'Lait de coco', 'Poireaux', 'Courge'].includes(s[0])).map((s, i) => { const [m, p] = { Crème: [20, 1], Comté: [300, 10], Riz: [1000, 50], Œufs: [6, 1], 'Lait de coco': [400, 50], Poireaux: [4, 1], Courge: [1.5, 0.1] }[s[0]]; return `<li${s[3] < 3 ? ' class="pr"' : ''}><i style="--k:${s[1] / m}"></i><p><b>${s[0]}</b><small>${s[3] < 5 ? s[4] : ''}</small><output>${q(s)}</output></p><input type="range" min="0" max="${m}" step="${p}" value="${s[1]}" data-u="${s[2]}" aria-label="Il reste de ${s[0]}"></li>`; }).join('')}</ul><form novalidate><input name="n" aria-label="Ajouter un produit" placeholder="Ajouter un paquet plein"><button aria-label="Ajouter">+</button></form><div class="b"><p role="status">Tire une ligne pour dire ce qu’il reste.</p><button class="go">Que faire avec ça ?</button></div>`),
+      id: 'niveau', name: 'Ce qu’il en reste', idea: 'Chaque ligne est pleine comme la boîte. On la tire vers la gauche à mesure qu’on s’en sert, sans taper un chiffre.',
+      html: fix(`<h2>Chez toi</h2><ul>${STOCK.filter((s) => ['Colle', 'Papier', 'Classeur', 'Cahiers', 'Ruban adhésif', 'Marqueurs', 'Cartouche'].includes(s[0])).map((s, i) => { const [m, p] = { Colle: [2, 1], Papier: [300, 10], Classeur: [10, 1], Cahiers: [6, 1], 'Ruban adhésif': [4, 1], Marqueurs: [4, 1], Cartouche: [2, 1] }[s[0]]; return `<li${s[3] < 3 ? ' class="pr"' : ''}><i style="--k:${s[1] / m}"></i><p><b>${s[0]}</b><small>${s[3] < 5 ? s[4] : ''}</small><output>${q(s)}</output></p><input type="range" min="0" max="${m}" step="${p}" value="${s[1]}" data-u="${s[2]}" aria-label="Il reste de ${s[0]}"></li>`; }).join('')}</ul><form novalidate><input name="n" aria-label="Ajouter un produit" placeholder="Ajouter une boîte pleine"><button aria-label="Ajouter">+</button></form><div class="b"><p role="status">Tire une ligne pour dire ce qu’il reste.</p><button class="go">Que faire avec ça ?</button></div>`),
       css: `${C}
 h2 { padding: 14px 20px 10px; font-size: 30px; letter-spacing: -.025em; }
 ul { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; }
@@ -712,7 +730,7 @@ form button { width: 60px; font-size: 28px; text-align: center; border-left: 1.5
         });
         root.querySelector('.go').addEventListener('click', () => {
           const a = [...ul.children].filter((li) => +li.querySelector('input').value).map(nom);
-          const g = [['Gratin de courge', ['Courge', 'Crème', 'Comté']], ['Tarte aux poireaux', ['Poireaux', 'Œufs', 'Crème']], ['Riz au lait de coco', ['Riz', 'Lait de coco']]].find((x) => x[1].every((n) => a.includes(n)));
+          const g = [['Bilan trimestriel', ['Cartouche', 'Colle', 'Papier']], ['Revue de projet', ['Marqueurs', 'Cahiers', 'Colle']], ['Archivage', ['Classeur', 'Ruban adhésif']]].find((x) => x[1].every((n) => a.includes(n)));
           e.textContent = g ? `${g[0]} : tu as ${g[1].join(', ').toLowerCase()}.` : 'Il manque trop de choses. Regarde tes achats.';
         });
         f.addEventListener('submit', (v) => {
@@ -725,21 +743,21 @@ form button { width: 60px; font-size: 28px; text-align: center; border-left: 1.5
           li.querySelector('small').textContent = '';
           Object.assign(r, { min: 0, max: 4, step: 1 });
           r.value = 4;
-          r.dataset.u = 'parts';
+          r.dataset.u = 'unités';
           r.setAttribute('aria-label', `Il reste de ${n}`);
           li.querySelector('i').style.setProperty('--k', 1);
-          li.querySelector('output').textContent = '4 parts';
+          li.querySelector('output').textContent = '4 unités';
           ul.prepend(li);
           ul.scrollTop = 0;
           li.animate([{ height: '0px' }, { height: '53px' }], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 260, easing: 'ease-out' });
           f.reset();
-          e.textContent = `${n}, un paquet plein.`;
+          e.textContent = `${n}, une boîte pleine.`;
         });
       },
     },
     {
-      id: 'plat', name: 'Le plat d’abord', idea: 'On feuillette les plats possibles et on voit ce qu’ils prennent chez toi. On cuisine, l’inventaire se met à jour seul.',
-      html: fix(`<div class="s"><button aria-label="Plat précédent">‹</button><div class="im">${['gratin', 'tarte', 'omelette', 'curry'].map((d) => `<div hidden>${plat(d)}</div>`).join('')}</div><button aria-label="Plat suivant">›</button></div><h2 aria-live="polite"></h2><p class="m"></p><button class="go"></button><div class="st"><h3></h3><div class="j">${STOCK.map((s) => `<button data-n="${s[0]}" aria-label="${s[0]}, ${q(s)}, retirer">${s[0]}<small>${s[3] < 5 ? s[4] : q(s)}</small></button>`).join('')}<form novalidate><input aria-label="Ajouter un produit" placeholder="+ ajouter"></form></div></div>`),
+      id: 'tache', name: 'La tâche d’abord', idea: 'On feuillette les tâches possibles et on voit ce qu’elles prennent dans le stock. On lance, l’inventaire se met à jour seul.',
+      html: fix(`<div class="s"><button aria-label="Tâche précédente">‹</button><div class="im">${['bilan', 'revue', 'budget', 'guide'].map((d) => `<div hidden>${plat(d)}</div>`).join('')}</div><button aria-label="Tâche suivante">›</button></div><h2 aria-live="polite"></h2><p class="m"></p><button class="go"></button><div class="st"><h3></h3><div class="j">${STOCK.map((s) => `<button data-n="${s[0]}" aria-label="${s[0]}, ${q(s)}, retirer">${s[0]}<small>${s[3] < 5 ? s[4] : q(s)}</small></button>`).join('')}<form novalidate><input aria-label="Ajouter un produit" placeholder="+ ajouter"></form></div></div>`),
       css: `${C}
 .fix { padding: 12px 0 0; text-align: center; }
 .s { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; }
@@ -760,7 +778,7 @@ h3 { padding: 0 4px 8px; font-size: 15px; }
 .j input { width: 118px; height: 48px; padding: 0 11px; border: 1.5px dashed var(--ink); border-radius: 8px; background: none; font-size: 15px; }
 @keyframes roule { from { transform: translateX(var(--de, 80px)) rotate(var(--ro, 120deg)); opacity: 0; } }`,
       js(root) {
-        const P = [['Gratin de courge', '55 min', ['Crème', 'Comté', 'Courge']], ['Tarte aux poireaux', '50 min', ['Crème', 'Poireaux', 'Œufs']], ['Omelette aux herbes', '12 min', ['Coriandre', 'Œufs']], ['Curry de pois chiches', '35 min', ['Pois chiches', 'Lait de coco', 'Riz', 'Coriandre']]];
+        const P = [['Bilan trimestriel', '55 min', ['Colle', 'Papier', 'Cartouche']], ['Revue de projet', '50 min', ['Colle', 'Marqueurs', 'Cahiers']], ['Point budget', '12 min', ['Craie', 'Cahiers']], ['Guide d’accueil', '35 min', ['Trombones', 'Ruban adhésif', 'Classeur', 'Craie']]];
         const im = root.querySelector('.im'), h = root.querySelector('h2'), m = root.querySelector('.m'), go = root.querySelector('.go'), h3 = root.querySelector('h3'), j = root.querySelector('.j'), f = root.querySelector('form');
         const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const la = () => [...j.querySelectorAll('button:not([hidden])')];
@@ -772,7 +790,7 @@ h3 { padding: 0 4px 8px; font-size: 15px; }
           [...im.children].forEach((x, i) => { x.hidden = i !== n; });
           h.textContent = t;
           m.textContent = manque.length ? `${d}, il manque : ${manque.join(', ').toLowerCase()}` : `${d}, tu as tout`;
-          go.textContent = manque.length ? 'Ajouter aux achats' : 'Je le cuisine';
+          go.textContent = manque.length ? 'Ajouter aux achats' : 'Je m’y mets';
           j.querySelectorAll('button').forEach((b) => b.classList.toggle('sert', l.includes(b.dataset.n)));
           compte();
         };
@@ -780,7 +798,7 @@ h3 { padding: 0 4px 8px; font-size: 15px; }
         root.querySelectorAll('.s > button').forEach((b, i) => b.addEventListener('click', () => tourne(i ? 1 : -1)));
         go.addEventListener('click', () => {
           if (defait) { clearTimeout(h0); defait.forEach((b) => { b.hidden = false; b.classList.remove('vole'); }); peint(); return; }
-          if (go.textContent !== 'Je le cuisine') { go.textContent = 'C’est dans tes achats'; return; }
+          if (go.textContent !== 'Je m’y mets') { go.textContent = 'C’est dans tes achats'; return; }
           const s = la().filter((b) => b.matches('.sert')), c = im.getBoundingClientRect();
           s.forEach((b) => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', `${c.x + c.width / 2 - r.x - r.width / 2}px`); b.style.setProperty('--y', `${c.y + c.height / 2 - r.y - r.height / 2}px`); b.classList.add('vole'); });
           defait = s;
@@ -803,8 +821,8 @@ h3 { padding: 0 4px 8px; font-size: 15px; }
       },
     },
     {
-      id: 'ecrire', name: 'Écris, c’est rangé', idea: 'Un paragraphe et un seul champ. On écrit « 3 carottes samedi » : le nom, la quantité et la date sont compris.',
-      html: fix(`<h2>À la maison</h2><p class="tx">${STOCK.map((s) => `<button data-j="${s[3]}"${s[3] < 3 ? ' class="pr"' : ''} aria-label="Retirer ${s[0]}, ${q(s)}">${s[0].toLowerCase()} <small>${s[3] < 13 ? s[4] : q(s)}</small></button>`).join(' ')}</p><p class="e"><span role="status">Touche un mot quand c’est fini.</span><button>Que faire avec ça ?</button></p><form novalidate><div class="c" aria-hidden="true"><span></span><span></span><span></span></div><div class="l"><input aria-label="Ajouter, par exemple 3 carottes samedi" placeholder="3 carottes samedi" autocomplete="off"><button aria-label="Ranger">↵</button></div></form>`),
+      id: 'ecrire', name: 'Écris, c’est rangé', idea: 'Un paragraphe et un seul champ. On écrit « 3 toners samedi » : le nom, la quantité et la date sont compris.',
+      html: fix(`<h2>Au bureau</h2><p class="tx">${STOCK.map((s) => `<button data-j="${s[3]}"${s[3] < 3 ? ' class="pr"' : ''} aria-label="Retirer ${s[0]}, ${q(s)}">${s[0].toLowerCase()} <small>${s[3] < 13 ? s[4] : q(s)}</small></button>`).join(' ')}</p><p class="e"><span role="status">Touche un mot quand c’est fini.</span><button>Que faire avec ça ?</button></p><form novalidate><div class="c" aria-hidden="true"><span></span><span></span><span></span></div><div class="l"><input aria-label="Ajouter, par exemple 3 toners samedi" placeholder="3 toners samedi" autocomplete="off"><button aria-label="Ranger">↵</button></div></form>`),
       css: `${C}
 .fix { padding: 18px 20px 0; }
 h2 { font-size: 17px; }
@@ -832,7 +850,7 @@ input { flex: 1; min-width: 0; height: 54px; padding: 0 14px; border: 0; border-
           let s = i.value.trim().toLowerCase();
           const d = s.match(/(?:\s|^)(?:avant |pour )?(demain|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)$/);
           if (d) s = s.slice(0, d.index).trim();
-          const n = s.match(/^(\d+(?:,\d+)?)\s*(kg|g|cl|ml|l|boîtes?|bouquets?)?(?=\s)\s*(?:de |d’|d')?/) || s.match(/\s(\d+(?:,\d+)?)\s*(kg|g|cl|ml|l)?$/);
+          const n = s.match(/^(\d+(?:,\d+)?)\s*(tubes?|feuilles?|boîtes?|rouleaux?)?(?=\s)\s*(?:de |d’|d')?/) || s.match(/\s(\d+(?:,\d+)?)\s*(tubes?|feuilles?|boîtes?|rouleaux?)?$/);
           if (n) s = s.replace(n[0], '').trim();
           return { nom: s, q: n ? `${n[1]} ${n[2] || ''}`.trim() : '', d: d ? d[1] : '' };
         };
@@ -849,7 +867,7 @@ input { flex: 1; min-width: 0; height: 54px; padding: 0 14px; border: 0; border-
           qf.textContent = 'Remettre';
         });
         qf.addEventListener('click', () => {
-          if (ote) { ote(); ote = null; e.textContent = 'Remis.'; } else e.textContent = ['Un gratin de courge finit la crème.', 'Une omelette finit la coriandre.', 'Une tarte finit les poireaux.'][idee++ % 3];
+          if (ote) { ote(); ote = null; e.textContent = 'Remis.'; } else e.textContent = ['Un bilan finit la colle.', 'Un point budget finit la craie.', 'Une revue finit les marqueurs.'][idee++ % 3];
           qf.textContent = ote ? 'Remettre' : idee ? 'Une autre idée' : 'Que faire avec ça ?';
         });
         f.addEventListener('submit', (v) => {
@@ -875,7 +893,7 @@ input { flex: 1; min-width: 0; height: 54px; padding: 0 14px; border: 0; border-
       },
     },
     {
-      id: 'tour', name: 'Le tour du frigo', idea: 'Une fois par semaine, on répond « fini », « un peu » ou « oui ». Dix produits, dix touches, l’inventaire est juste.',
+      id: 'tour', name: 'Le tour du stock', idea: 'Une fois par semaine, on répond « fini », « un peu » ou « oui ». Dix produits, dix touches, l’inventaire est juste.',
       html: fix(`<div class="ba" aria-hidden="true">${STOCK.map(() => '<i></i>').join('')}</div><div class="q"><div class="im">${STOCK.map((s) => `<div hidden>${prod(s[5])}</div>`).join('')}</div><h2 aria-live="polite"></h2><p></p></div><div class="b"><button data-k="0">Fini</button><button data-k="1">Un peu</button><button data-k="2">Oui</button></div><div class="fi" hidden><h2 tabindex="-1"></h2><p class="r"></p><p class="r"></p><button class="go">Que faire avec ça ?</button><p class="id" aria-live="polite"></p><form novalidate><input aria-label="Oublié quelque chose" placeholder="Oublié quelque chose ?"><button>Ajouter</button></form><button class="re">Refaire le tour</button></div>`),
       css: `${C}
 .ba { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; padding: 16px 16px 0; }
@@ -912,7 +930,7 @@ form button { padding: 0 14px; background: var(--ink); color: var(--surface); fo
 @keyframes baisse { to { transform: scale(1, .35) translateY(140px); opacity: 0; } }
 @keyframes range { to { transform: translate(90px, 240px) scale(.3); opacity: 0; } }`,
       js(root) {
-        const S = [['La crème', '20 cl, à finir demain'], ['La coriandre', '1 bouquet, à finir vendredi'], ['Les poireaux', '4, à finir dimanche'], ['Les œufs', '6, jusqu’au 18 décembre'], ['Les citrons', '2, jusqu’au 21 décembre'], ['Le comté', '200 g, jusqu’au 2 janvier'], ['La courge', '1 kg, jusqu’au 18 janvier'], ['Le riz', '500 g'], ['Les pois chiches', '2 boîtes'], ['Le lait de coco', '400 ml']];
+        const S = [['La colle', '2 tubes, à finir demain'], ['La craie', '1 boîte, à finir vendredi'], ['Les marqueurs', '4, à finir dimanche'], ['Les cahiers', '6, jusqu’au 18 décembre'], ['Les stylos', '2, jusqu’au 21 décembre'], ['Le papier', '200 feuilles, jusqu’au 2 janvier'], ['La cartouche', '1 pièce, jusqu’au 18 janvier'], ['Le classeur', '5 pièces'], ['Les trombones', '2 boîtes'], ['Le ruban adhésif', '4 rouleaux']];
         const im = [...root.querySelectorAll('.im > div')], ba = [...root.querySelectorAll('.ba i')], q = root.querySelector('.q'), h = q.querySelector('h2'), p = q.querySelector('p'), b = root.querySelector('.b'), fi = root.querySelector('.fi'), r = [...root.querySelectorAll('.r')], id = root.querySelector('.id'), f = root.querySelector('form');
         const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
         let n = 0, rep = [], t = 0;
@@ -940,7 +958,7 @@ form button { padding: 0 14px; background: var(--ink); color: var(--surface); fo
           n++;
           t = setTimeout(() => { t = 0; pose(); }, calme ? 0 : 290);
         });
-        fi.querySelector('.go').addEventListener('click', () => { id.textContent = rep[0] && rep[6] && rep[5] ? 'Gratin de courge. Il finit la crème.' : rep[3] ? 'Omelette aux herbes, en 12 minutes.' : rep[8] && rep[7] ? 'Curry de pois chiches, avec le riz.' : 'Il ne reste pas grand-chose. Passe par tes achats.'; });
+        fi.querySelector('.go').addEventListener('click', () => { id.textContent = rep[0] && rep[6] && rep[5] ? 'Bilan trimestriel. Il finit la colle.' : rep[3] ? 'Point budget, en 12 minutes.' : rep[8] && rep[7] ? 'Guide d’accueil, avec le classeur.' : 'Il ne reste pas grand-chose. Passe par tes achats.'; });
         f.addEventListener('submit', (v) => { v.preventDefault(); const i = f.firstElementChild, x = i.value.trim(); if (!x) { i.focus(); return; } S.push([x, '']); rep.push(2); n = S.length; fi.querySelector('h2').textContent = `${rep.filter(Boolean).length} produits chez toi`; id.textContent = `${x}, c’est ajouté.`; i.value = ''; });
         fi.querySelector('.re').addEventListener('click', () => { S.length = 10; n = 0; rep = []; pose(); b.lastElementChild.focus({ preventScroll: true }); });
         pose();
@@ -994,7 +1012,7 @@ input { width: 100%; height: 44px; margin: 0; accent-color: var(--ink); cursor: 
         b.forEach((x) => x.addEventListener('click', () => { la = x; dit(); }));
         i.addEventListener('input', peint);
         re.addEventListener('click', () => { la.classList.toggle('ote'); peint(); });
-        go.addEventListener('click', () => { e.textContent = { Crème: 'Gratin de courge : il finit la crème.', Coriandre: 'Omelette aux herbes, en 12 minutes.', Poireaux: 'Tarte aux poireaux : elle finit les quatre.', Œufs: 'Omelette aux herbes, en 12 minutes.', Citrons: 'Pâtes au citron, en 18 minutes.', Comté: 'Gratin de courge, avec tout le comté.', Courge: 'Gratin de courge, en 55 minutes.' }[la.dataset.n] || 'Curry de pois chiches, en 35 minutes.'; });
+        go.addEventListener('click', () => { e.textContent = { Colle: 'Bilan trimestriel : il finit la colle.', Craie: 'Point budget, en 12 minutes.', Marqueurs: 'Revue de projet : elle finit les quatre.', Cahiers: 'Point budget, en 12 minutes.', Stylos: 'Notes de réunion, en 18 minutes.', Papier: 'Bilan trimestriel, avec tout le papier.', Cartouche: 'Bilan trimestriel, en 55 minutes.' }[la.dataset.n] || 'Guide d’accueil, en 35 minutes.'; });
         peint();
       },
     },
@@ -1002,15 +1020,15 @@ input { width: 100%; height: 44px; margin: 0; accent-color: var(--ink); cursor: 
 };
 
 // What the photo shows: name, quantity, how sure (2 sure, 1 likely, 0 unsure), drawing, then place and size in the picture.
-const VU = [['Œufs', '6', 2, 'oeufs', 12, 62, 66], ['Crème', '20 cl', 2, 'creme', 90, 54, 66], ['Comté', '200 g', 2, 'comte', 162, 66, 66], ['Poireaux', '4', 2, 'poireau', 16, 152, 82], ['Citrons', '2', 1, 'citron', 208, 178, 62], ['Coriandre', '1 bouquet', 1, 'coriandre', 110, 156, 82], ['Moutarde', '1 pot', 0, 'pot', 238, 68, 52]];
+const VU = [['Cahiers', '6', 2, 'cahiers', 12, 62, 66], ['Colle', '2 tubes', 2, 'colle', 90, 54, 66], ['Papier', '200 feuilles', 2, 'papier', 162, 66, 66], ['Marqueurs', '4', 2, 'marqueurs', 16, 152, 82], ['Stylos', '2', 1, 'stylos', 208, 178, 62], ['Craie', '1 boîte', 1, 'craie', 110, 156, 82], ['Gomme', '1 lot', 0, 'pot', 238, 68, 52]];
 const dessin = (id) => (id === 'pot' ? '<path class="dh" d="M10 16h28v24q0 4-4 4H14q-4 0-4-4z"/><path class="de" d="M9 7h30v9H9z"/><path class="dw" d="M14 23h20v13H14z"/>' : prod(id).replace(/^<svg[^>]*>|<\/svg>$/g, ''));
 const vue = (l, plus = '') => `<svg class="d sc" viewBox="0 0 300 250" aria-hidden="true"><path class="mu" d="M0 0h300v250H0z"/><path class="de" d="M0 118h300v5H0zM0 232h300v5H0z"/>${l.map(([, , , d, x, y, s], i) => `<g class="o" data-i="${i}" transform="translate(${x} ${y}) scale(${(s / 48).toFixed(3)})"><g>${dessin(d)}</g></g>`).join('')}${plus}</svg>`;
 const SC = `.sc { aspect-ratio: 6 / 5; }
 .mu { fill: color-mix(in srgb, var(--accent) 24%, var(--surface)); }`;
 const vign = (d) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${dessin(d)}</svg>`;
 const SUR = ['incertain', 'probable', 'sûr'];
-const PLACARD = [['Riz', '500 g', 2, 'riz', 14, 54, 66], ['Pois chiches', '2 boîtes', 2, 'pois', 96, 56, 64], ['Lait de coco', '400 ml', 2, 'coco', 178, 56, 64], ['Courge', '1 kg', 2, 'courge', 100, 152, 84]];
-const TABLE = [['Citrons', '2', 2, 'citron', 40, 168, 66], ['Coriandre', '1 bouquet', 1, 'coriandre', 160, 154, 80]];
+const PLACARD = [['Classeur', '5 pièces', 2, 'classeur', 14, 54, 66], ['Trombones', '2 boîtes', 2, 'trombones', 96, 56, 64], ['Ruban adhésif', '4 rouleaux', 2, 'ruban', 178, 56, 64], ['Cartouche', '1 pièce', 2, 'cartouche', 100, 152, 84]];
+const TABLE = [['Stylos', '2', 2, 'stylos', 40, 168, 66], ['Craie', '1 boîte', 1, 'craie', 160, 154, 80]];
 
 const photo = {
   id: 'photo', name: 'Photo', size: 'm', trigger: 'corrige ce qui a été vu, range le tout, puis recommence',
@@ -1046,7 +1064,7 @@ form input { flex: 1; min-width: 0; padding: 0 10px; border: 1px solid var(--lin
         root.querySelectorAll('.p > .r button').forEach((b) => b.addEventListener('click', lit));
         root.querySelector('.re').addEventListener('click', lit);
         root.querySelector('.in').addEventListener('click', () => { e.textContent = `${ul.querySelectorAll(':checked').length} produits rangés dans l’inventaire.`; e.scrollIntoView({ block: 'nearest' }); });
-        root.querySelector('.ch').addEventListener('click', () => { e.textContent = 'Gratin de courge, tarte aux poireaux : 2 fiches trouvées.'; e.scrollIntoView({ block: 'nearest' }); });
+        root.querySelector('.ch').addEventListener('click', () => { e.textContent = 'Bilan trimestriel, revue de projet : 2 fiches trouvées.'; e.scrollIntoView({ block: 'nearest' }); });
         f.addEventListener('submit', (v) => {
           v.preventDefault();
           const n = f.n.value.trim();
@@ -1064,7 +1082,7 @@ form input { flex: 1; min-width: 0; padding: 0 10px; border: 1px solid var(--lin
     },
     {
       id: 'sur-image', name: 'Sur la photo', idea: 'Les noms se posent sur les produits eux-mêmes. On touche une étiquette fausse, elle se raye : pas de liste à relire.',
-      html: fix(`<div class="z">${vue(VU)}<i class="ra"></i>${VU.map(([n, , s, , x, y, w], i) => `<button class="k k${s}" aria-pressed="${!!s}" style="left:${((x + w / 2 - (i === 2 ? 9 : i === 6 ? 6 : 0)) / 3).toFixed(1)}%;top:${((y + [-2, -8, -4, -2, 2, -4, -4][i]) / 2.5).toFixed(1)}%;--i:${i}">${s ? n : `${n} ?`}</button>`).join('')}</div><div class="b"><p role="status"></p><form novalidate><input name="n" aria-label="Ajouter ce qui manque" placeholder="Il manque quelque chose ?"><button aria-label="Ajouter">+</button></form><p class="aj"></p><button class="go"></button><div class="r"><button class="ch">Chercher un plat</button><button class="re">Recommencer</button></div></div>`),
+      html: fix(`<div class="z">${vue(VU)}<i class="ra"></i>${VU.map(([n, , s, , x, y, w], i) => `<button class="k k${s}" aria-pressed="${!!s}" style="left:${((x + w / 2 - (i === 2 ? 9 : i === 6 ? 6 : 0)) / 3).toFixed(1)}%;top:${((y + [-2, -8, -4, -2, 2, -4, -4][i]) / 2.5).toFixed(1)}%;--i:${i}">${s ? n : `${n} ?`}</button>`).join('')}</div><div class="b"><p role="status"></p><form novalidate><input name="n" aria-label="Ajouter ce qui manque" placeholder="Il manque quelque chose ?"><button aria-label="Ajouter">+</button></form><p class="aj"></p><button class="go"></button><div class="r"><button class="ch">Chercher une tâche</button><button class="re">Recommencer</button></div></div>`),
       css: `${C}
 ${SC}
 .z { position: relative; flex: none; width: 100%; overflow: hidden; }
@@ -1110,10 +1128,10 @@ form button { width: 44px; font-size: 26px; text-align: center; }
           ch.hidden = pret;
         };
         const lit = () => { etat = 'vu'; plus = []; k.forEach((b) => b.setAttribute('aria-pressed', !b.matches('.k0'))); peint(); z.classList.remove('lit'); void z.offsetWidth; z.classList.add('lit'); clearTimeout(t); t = setTimeout(() => z.classList.remove('lit'), 1500); };
-        k.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); if (b.matches('.k0')) b.textContent = b.getAttribute('aria-pressed') === 'true' ? 'Moutarde' : 'Moutarde ?'; peint(); }));
+        k.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); if (b.matches('.k0')) b.textContent = b.getAttribute('aria-pressed') === 'true' ? 'Gomme' : 'Gomme ?'; peint(); }));
         go.addEventListener('click', () => { if (etat === 'pret') lit(); else { etat = etat === 'vu' ? 'fini' : 'pret'; peint(); } });
         re.addEventListener('click', () => { if (etat === 'pret') lit(); else { etat = 'pret'; peint(); } });
-        ch.addEventListener('click', () => { e.textContent = 'Tarte aux poireaux : tu as tout.'; });
+        ch.addEventListener('click', () => { e.textContent = 'Revue de projet : tu as tout.'; });
         f.addEventListener('submit', (v) => { v.preventDefault(); const n = f.n.value.trim(); if (n) plus.push(n.toLowerCase()); f.reset(); peint(); });
         lit();
         return () => clearTimeout(t);
@@ -1143,7 +1161,7 @@ h2 { margin-top: 2px; text-wrap: balance; font-size: 31px; line-height: 1.05; le
 .r .l [aria-pressed=false] { text-decoration: line-through; font-weight: 400; }`,
       js(root) {
         const doc = root.ownerDocument, v = root.querySelector('.v'), h = root.querySelector('h2'), n = root.querySelector('.n'), r = root.querySelector('.r'), o = [...root.querySelectorAll('.o')];
-        const Q = [[5, 151, 197, 'C’est de la coriandre\u00a0?', ['Coriandre', 'Persil']], [6, 264, 94, 'Et ce pot, c’est quoi\u00a0?', ['Moutarde', 'Câpres']]];
+        const Q = [[5, 151, 197, 'C’est de la craie\u00a0?', ['Craie', 'Feutre']], [6, 264, 94, 'Et ce pot, c’est quoi\u00a0?', ['Gomme', 'Punaises']]];
         let noms = [], k = 0;
         const btn = (t, f, c = '') => { const b = doc.createElement('button'); b.textContent = t; b.className = c; b.addEventListener('click', f); return b; };
         const zoom = (q) => {
@@ -1164,7 +1182,7 @@ h2 { margin-top: 2px; text-wrap: balance; font-size: 31px; line-height: 1.05; le
           r.replaceChildren(f);
           i.focus({ preventScroll: true });
         };
-        const fini = (l) => { zoom(null); n.textContent = 'C’est rangé.'; h.textContent = `${l} produits de plus chez toi`; r.replaceChildren(btn('Chercher un plat avec', () => { n.textContent = 'Tarte aux poireaux : tu as tout.'; }, 'go'), btn('Autre photo', depart)); };
+        const fini = (l) => { zoom(null); n.textContent = 'C’est rangé.'; h.textContent = `${l} produits de plus chez toi`; r.replaceChildren(btn('Chercher une tâche avec', () => { n.textContent = 'Revue de projet : tu as tout.'; }, 'go'), btn('Autre photo', depart)); };
         const bilan = () => {
           zoom(null);
           n.textContent = 'Touche un nom pour l’enlever.';
@@ -1183,8 +1201,8 @@ h2 { margin-top: 2px; text-wrap: balance; font-size: 31px; line-height: 1.05; le
           h.textContent = q[3];
           r.replaceChildren(...q[4].map((t, i) => btn(i || k ? t : 'Oui', () => repond(t))), btn('Autre chose', autre), btn('Laisse tomber', () => repond('')));
         };
-        const lance = () => { noms = ['Œufs', 'Crème', 'Comté', 'Poireaux', 'Citrons']; k = 0; pose(); };
-        function depart() { zoom(null); n.textContent = 'Ouvre le frigo et cadre large.'; h.textContent = 'Une photo suffit'; r.replaceChildren(btn('Prendre une photo', lance, 'go'), btn('Choisir un fichier', lance)); r.firstChild.focus({ preventScroll: true }); }
+        const lance = () => { noms = ['Cahiers', 'Colle', 'Papier', 'Marqueurs', 'Stylos']; k = 0; pose(); };
+        function depart() { zoom(null); n.textContent = 'Ouvre le stock et cadre large.'; h.textContent = 'Une photo suffit'; r.replaceChildren(btn('Prendre une photo', lance, 'go'), btn('Choisir un fichier', lance)); r.firstChild.focus({ preventScroll: true }); }
         lance();
       },
     },
@@ -1239,7 +1257,7 @@ ${SC}
     },
     {
       id: 'seuil', name: 'Jusqu’où tu me crois', idea: 'Du plus sûr au moins sûr, une seule ligne à placer. Au-dessus ça entre chez toi, en dessous ça reste dehors.',
-      html: fix(`<div class="h"><div class="mi">${vue(VU)}</div><div><h2>7 produits vus</h2><button class="re">Autre photo</button></div></div><div class="l"><ol>${VU.map(([n, k, s], i) => `<li><button><b>${n}</b> ${k}<span>${['pas sûr', 'je crois', 'sûr'][s]}</span></button></li>`).join('')}</ol><div class="x" role="slider" tabindex="0" aria-label="Limite de confiance" aria-valuemin="0" aria-valuemax="7" aria-orientation="vertical"><i>↕</i></div></div><p class="e" role="status"></p><div class="b"><button class="go"></button><button class="ch">Chercher un plat avec</button></div>`),
+      html: fix(`<div class="h"><div class="mi">${vue(VU)}</div><div><h2>7 produits vus</h2><button class="re">Autre photo</button></div></div><div class="l"><ol>${VU.map(([n, k, s], i) => `<li><button><b>${n}</b> ${k}<span>${['pas sûr', 'je crois', 'sûr'][s]}</span></button></li>`).join('')}</ol><div class="x" role="slider" tabindex="0" aria-label="Limite de confiance" aria-valuemin="0" aria-valuemax="7" aria-orientation="vertical"><i>↕</i></div></div><p class="e" role="status"></p><div class="b"><button class="go"></button><button class="ch">Chercher une tâche avec</button></div>`),
       css: `${C}
 ${SC}
 .h { display: grid; grid-template-columns: 138px 1fr; gap: 14px; align-items: center; padding: 14px 16px 12px; }
@@ -1286,13 +1304,13 @@ li span { float: right; font-size: 14px; line-height: 26px; margin-right: 54px; 
         x.addEventListener('pointercancel', lache);
         x.addEventListener('keydown', (v) => { const d = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1, Home: -7, End: 7 }[v.key]; if (d) { v.preventDefault(); va(n + d); } });
         go.addEventListener('click', () => { e.textContent = `C’est rangé : ${n} de plus chez toi.`; go.textContent = 'Rangé'; go.disabled = true; });
-        root.querySelector('.ch').addEventListener('click', () => { e.textContent = n > 3 ? 'Tarte aux poireaux : tu as tout.' : 'Omelette, avec tes œufs.'; });
+        root.querySelector('.ch').addEventListener('click', () => { e.textContent = n > 3 ? 'Revue de projet : tu as tout.' : 'Point budget, avec tes cahiers.'; });
         root.querySelector('.re').addEventListener('click', lit);
         lit();
       },
     },
     {
-      id: 'pellicule', name: 'Trois photos d’affilée', idea: 'Le déclencheur ne quitte pas le pouce : frigo, placard, table. Les doublons ne comptent qu’une fois.',
+      id: 'pellicule', name: 'Trois photos d’affilée', idea: 'Le déclencheur ne quitte pas le pouce : stock, armoire, bureau. Les doublons ne comptent qu’une fois.',
       html: fix(`<div class="v">${[VU, PLACARD, TABLE].map((l, i) => `<div${i ? ' hidden' : ''}>${vue(l)}</div>`).join('')}<p></p></div><div class="f" aria-label="Photos prises" role="group">${'<button disabled></button>'.repeat(3)}</div><div class="n"><output>0</output><p role="status"></p></div><div class="d0"><button class="fc">Choisir un fichier</button><button class="cl" aria-label="Prendre une photo"><i></i></button><button class="ok" disabled>Ranger</button></div>`),
       css: `${C}
 ${SC}
@@ -1320,7 +1338,7 @@ ${SC}
 @keyframes fl { to { opacity: 0; } }
 @keyframes ch { from { transform: translateY(-210px) scale(3); } }`,
       js(root) {
-        const L = [['Œufs', 'Crème', 'Comté', 'Poireaux', 'Citrons', 'Coriandre', 'Moutarde'], ['Riz', 'Pois chiches', 'Lait de coco', 'Courge'], ['Citrons', 'Coriandre']], ou = ['Le frigo', 'Le placard', 'La table'];
+        const L = [['Cahiers', 'Colle', 'Papier', 'Marqueurs', 'Stylos', 'Craie', 'Gomme'], ['Classeur', 'Trombones', 'Ruban adhésif', 'Cartouche'], ['Stylos', 'Craie']], ou = ['Le stock', 'L’armoire', 'Le bureau'];
         const v = root.querySelector('.v'), vues = [...v.querySelectorAll('div')], leg = v.querySelector('p'), f = [...root.querySelectorAll('.f button')], n = root.querySelector('output'), e = root.querySelector('[role=status]'), cl = root.querySelector('.cl'), ok = root.querySelector('.ok'), fc = root.querySelector('.fc');
         const pris = new Set();
         let t = 0, fini = false;
@@ -1358,7 +1376,7 @@ ${SC}
     },
     {
       id: 'legende', name: 'La légende', idea: 'La photo se raconte en trois phrases. On touche le mot qui sonne faux et on le corrige sur place.',
-      html: fix(`<div class="po"><div class="im">${vue(VU)}</div></div><p class="tx">Je vois ${[['6 œufs', '12 œufs', '4 œufs'], ['de la crème', 'du yaourt'], ['du comté', 'du beurre'], ['4 poireaux', '3 poireaux']].map((m) => `<button data-m="${m.join('|')}">${m[0]}</button>`).join(', ')} et <button data-m="2 citrons|des citrons verts">2 citrons</button>. Peut-être <button class="pe" data-m="de la coriandre|du persil">de la coriandre</button>. Et <button class="no" data-m="un pot|de la moutarde|des câpres">un pot</button> que je ne reconnais pas.</p><div class="ch" role="group" aria-label="Corriger"></div><div class="b"><button class="re">Refaire</button><button class="go">Mettre dans l’inventaire</button></div><p class="e" role="status"></p>`),
+      html: fix(`<div class="po"><div class="im">${vue(VU)}</div></div><p class="tx">Je vois ${[['6 cahiers', '12 cahiers', '4 cahiers'], ['de la colle', 'du scotch'], ['du papier', 'du carton'], ['4 marqueurs', '3 marqueurs']].map((m) => `<button data-m="${m.join('|')}">${m[0]}</button>`).join(', ')} et <button data-m="2 stylos|des stylos verts">2 stylos</button>. Peut-être <button class="pe" data-m="de la craie|du feutre">de la craie</button>. Et <button class="no" data-m="un pot|de la gomme|des punaises">un pot</button> que je ne reconnais pas.</p><div class="ch" role="group" aria-label="Corriger"></div><div class="b"><button class="re">Refaire</button><button class="go">Mettre dans l’inventaire</button></div><p class="e" role="status"></p>`),
       css: `${C}
 ${SC}
 .fix { padding: 14px 18px 8px; }
@@ -1411,7 +1429,7 @@ ${SC}
     {
       id: 'difference', name: 'Depuis dimanche', idea: 'La nouvelle photo se compare à la dernière. On ne te montre que ce qui est arrivé et ce qui a disparu.',
       html: fix((() => {
-        const L = [['Œufs', '6', 'r', 'oeufs', 12, 62, 66], ['Crème', '20 cl', 'n', 'creme', 90, 54, 66], ['Comté', '200 g', 'r', 'comte', 162, 66, 66], ['Poireaux', '4', 'n', 'poireau', 20, 152, 82], ['Courge', '1 kg', 'p', 'courge', 110, 152, 82], ['Lait de coco', '400 ml', 'p', 'coco', 234, 66, 54], ['Citrons', '2', 'n', 'citron', 212, 176, 62]];
+        const L = [['Cahiers', '6', 'r', 'cahiers', 12, 62, 66], ['Colle', '2 tubes', 'n', 'colle', 90, 54, 66], ['Papier', '200 feuilles', 'r', 'papier', 162, 66, 66], ['Marqueurs', '4', 'n', 'marqueurs', 20, 152, 82], ['Cartouche', '1 pièce', 'p', 'cartouche', 110, 152, 82], ['Ruban adhésif', '4 rouleaux', 'p', 'ruban', 234, 66, 54], ['Stylos', '2', 'n', 'stylos', 212, 176, 62]];
         const li = (c, s) => L.filter((x) => x[2] === c).map((x) => `<li><label><input type="checkbox" data-i="${L.indexOf(x)}" checked><i aria-hidden="true">${s}</i><b>${x[0]}</b><span>${x[1]}</span></label></li>`).join('');
         return `<div class="z" data-v="ap">${vue(L).replace(/data-i="(\d)"/g, (m, i) => `data-i="${i}" data-c="${L[i][2]}"`)}<i class="vo"></i></div><fieldset><legend class="sr">Quelle photo</legend><label><input type="radio" name="ma-v" value="av">Dimanche</label><label><input type="radio" name="ma-v" value="ap" checked>Aujourd’hui</label></fieldset><div class="l"><section><h3>Arrivés</h3><ul>${li('n', '+')}</ul></section><section><h3>Partis</h3><ul>${li('p', '−')}</ul></section></div><button class="go"></button><div class="r"><button class="re">Reprendre la photo</button><p role="status"></p></div>`;
       })()),
@@ -1477,33 +1495,23 @@ li label:has(:focus-visible) { outline: 3px solid var(--accent); }
   ],
 };
 
-const PRIM = {
-  endive: '<path class="dw" d="M24 3c10 9 13 20 11 32q-3 10-11 10T13 35C11 23 14 12 24 3z"/><path class="dg" d="M24 3c6 5 9 11 10.500 17Q29 15 24 15t-10.500 5C15 14 18 8 24 3z"/><path class="dn dh" d="M24 19v22M18 25q0 10 3 16M30 25q0 10-3 16"/>',
-  chataigne: '<path style="fill:var(--warn)" d="M24 5q3 6 10 9 10 5 10 15 0 13-20 13T4 29q0-10 10-15 7-3 10-9z"/><path class="dh" d="M8 34q16-7 32 0-4 8-16 8T8 34z"/>',
-  betterave: '<path class="dj" d="M24 20Q12 13 15 1q9 4 9 12 0-8 9-12 3 12-9 19z"/><path class="dm" d="M24 16c12 0 17 7 15 15-2 7-11 8-15 15-4-7-13-8-15-15-2-8 3-15 15-15z"/>',
-  mache: `<g class="dj">${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="24" cy="13" rx="8" ry="11" transform="rotate(${a} 24 25)"/>`).join('')}</g><circle class="dh" cx="24" cy="25" r="4"/>`,
-  clementine: '<circle class="dg" cx="24" cy="28" r="17"/><path class="dj" d="M24 12q3-10 15-9-2 11-15 9z"/><path class="dn dh" d="M14 25q2-6 8-7"/>',
-  orange: `<circle class="dg" cx="24" cy="24" r="21"/><circle class="dw" cx="24" cy="24" r="17"/><g class="dg">${[0, 60, 120, 180, 240, 300].map((a) => `<path d="M24 22L18 10q6-3 12 0z" transform="rotate(${a} 24 24)"/>`).join('')}</g>`,
-  pamplemousse: `<circle class="dh" cx="24" cy="24" r="22"/><circle class="dw" cx="24" cy="24" r="18.500"/><g class="dm">${[0, 60, 120, 180, 240, 300].map((a) => `<path d="M24 22L17.500 9q6.500-3.500 13 0z" transform="rotate(${a} 24 24)"/>`).join('')}</g>`,
-  kiwi: `<ellipse style="fill:var(--warn)" cx="24" cy="24" rx="22" ry="19"/><ellipse class="dj" cx="24" cy="24" rx="19" ry="16"/><ellipse class="dw" cx="24" cy="24" rx="6" ry="5"/><g class="de">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<circle cx="24" cy="14" r="1.500" transform="rotate(${a} 24 24)"/>`).join('')}</g>`,
-  poire: '<path class="dh" d="M24 9c6 0 7 6 8 12 1 5 7 8 7 14 0 7-7 10-15 10S9 42 9 35c0-6 6-9 7-14 1-6 2-12 8-12z"/><path class="dg" d="M28 10c3 2 4 7 4 11 1 5 7 8 7 14 0 7-7 10-14 10 12-6 6-20 4-24-1-4 0-8-1-11z"/><path style="fill:none;stroke:var(--warn);stroke-width:3;stroke-linecap:round" d="M24 9q0-4 3-7"/>',
-};
-const prim = (id) => (PRIM[id] ? `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${PRIM[id]}</svg>` : prod(id));
-// French seasons, months counted from September: name, drawing, first and last month, level in December and in January (3 full, 2 starting, 1 ending, 0 none), what to cook.
-const SAISON = [['Poireau', 'poireau', 0, 7, 3, 3, 'Tarte aux poireaux'], ['Endive', 'endive', 1, 7, 3, 3, 'Gratin d’endives'], ['Betterave', 'betterave', 0, 6, 3, 3, 'Salade de betterave'], ['Mâche', 'mache', 2, 5, 3, 3, 'Salade de betterave'], ['Clémentine', 'clementine', 2, 5, 3, 3, 'Au dessert, telle quelle'], ['Kiwi', 'kiwi', 2, 6, 3, 3, 'Au petit déjeuner'], ['Poire', 'poire', 0, 7, 3, 3, 'Poires au four'], ['Orange', 'orange', 2, 6, 2, 3, 'Salade de betterave à l’orange'], ['Courge', 'courge', 0, 3, 1, 0, 'Gratin de courge'], ['Châtaigne', 'chataigne', 1, 3, 1, 0, 'Dans le gratin de courge'], ['Pamplemousse', 'pamplemousse', 4, 8, 0, 2, 'En entrée, avec la mâche']];
-const NIV = ['', 'Fin de saison', 'Début de saison', 'Pleine saison'];
+const PRIM = { budget: 'graphe', formation: 'doc', collecte: 'boite', veille: 'note', cloture: 'coche', recrutement: 'bulle', enquete: 'crayon', salon: 'agenda', campagne: 'dossier', tournee: 'rouleau', audit: 'doc' };
+const prim = (id) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${FORMES[PRIM[id]]}</svg>`;
+// Team highlights, months counted from September: name, drawing, first and last month, level in December and in January (3 full, 2 starting, 1 ending, 0 none), which note to open.
+const TEMPS = [['Budget', 'budget', 0, 7, 3, 3, 'Revue de projet'], ['Formation', 'formation', 1, 7, 3, 3, 'Guide des formateurs'], ['Collecte', 'collecte', 0, 6, 3, 3, 'Synthèse de collecte'], ['Veille', 'veille', 2, 5, 3, 3, 'Synthèse de collecte'], ['Clôture', 'cloture', 2, 5, 3, 3, 'En fin de mois, telle quelle'], ['Recrutement', 'recrutement', 2, 6, 3, 3, 'Au point du matin'], ['Enquête', 'enquete', 0, 7, 3, 3, 'Questions à relire'], ['Salon', 'salon', 2, 6, 2, 3, 'Synthèse du salon'], ['Campagne', 'campagne', 0, 3, 1, 0, 'Bilan de campagne'], ['Tournée', 'tournee', 1, 3, 1, 0, 'Dans le bilan de campagne'], ['Audit', 'audit', 4, 8, 0, 2, 'En début de mois, avec la veille']];
+const NIV = ['', 'Se termine', 'Démarre', 'Bat son plein'];
 const MOIS = ['septembre', 'octobre', 'novembre', 'décembre', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août'];
 const de = (m) => `${/^[ao]/.test(m) ? 'D’' : 'De '}${m}`;
 const duree = (s) => `${de(MOIS[s[2]])} à ${MOIS[s[3]]}`;
 const donnees = (s) => `data-n="${s[0]}" data-a="${s[4]}" data-b="${s[5]}" data-d="${duree(s)}" data-r="${s[6]}"`;
 
 const saisonnalite = {
-  id: 'saisonnalite', name: 'Saisonnalité', size: 'm', trigger: 'touche un produit, puis passe de décembre à janvier',
-  spec: 'Mois courant et suivant, deux listes en colonnes (nom et niveau de saison), chaque ligne cliquable, sources en fin de page. Surlignage de l’élément désigné.',
+  id: 'temps-forts', name: 'Temps forts', size: 'm', trigger: 'touche un produit, puis passe de décembre à janvier',
+  spec: 'Mois courant et suivant, deux listes en colonnes (nom et niveau d’activité), chaque ligne cliquable, sources en fin de page. Surlignage de l’élément désigné.',
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Deux colonnes, décembre et janvier, avec le niveau sous chaque nom.',
-      html: tel(`<div class="p"><h2>De saison</h2><p class="e" role="status">Touche un produit pour voir une recette.</p><div class="c">${[4, 5].map((k) => `<section><h3>${k === 4 ? 'Décembre' : 'Janvier'}</h3><ul>${SAISON.filter((s) => s[k]).map((s) => `<li><button${s[0] === 'Poireau' && k === 4 ? ' class="la"' : ''} data-n="${s[0]}" data-r="${s[6]}"><b>${s[0]}</b><small>${NIV[s[k]]}</small></button></li>`).join('')}</ul></section>`).join('')}</div><p class="so">Source : calendriers de saison d’eVous. À vérifier avant de publier.</p></div>`),
+      html: tel(`<div class="p"><h2>En cours</h2><p class="e" role="status">Touche un sujet pour voir une fiche.</p><div class="c">${[4, 5].map((k) => `<section><h3>${k === 4 ? 'Décembre' : 'Janvier'}</h3><ul>${TEMPS.filter((s) => s[k]).map((s) => `<li><button${s[0] === 'Budget' && k === 4 ? ' class="la"' : ''} data-n="${s[0]}" data-r="${s[6]}"><b>${s[0]}</b><small>${NIV[s[k]]}</small></button></li>`).join('')}</ul></section>`).join('')}</div><p class="so">Source : calendrier de l’équipe. À vérifier avant de publier.</p></div>`),
       css: `${C}
 .p { padding: 18px 20px; }
 h2 { font-size: 28px; letter-spacing: -.015em; }
@@ -1523,8 +1531,8 @@ li button:hover b { text-decoration: underline; }
       },
     },
     {
-      id: 'roue', name: 'Roue de l’année', idea: 'Un disque de douze mois qu’on fait tourner sous un repère. Chaque anneau est un produit : on voit quand il arrive et quand il part.',
-      html: fix(`<div class="w" role="slider" tabindex="0" aria-label="Mois" aria-valuemin="0" aria-valuemax="11"><svg class="ro" viewBox="-160 -160 320 320" aria-hidden="true">${MOIS.map((m, i) => `<g transform="rotate(${i * 30})"><path class="tr" d="M0-60V-138" transform="rotate(15)"/><text y="-145" text-anchor="middle">${m.slice(0, m[0] === 'j' && m[1] === 'u' ? 5 : 3)}</text></g>`).join('')}${SAISON.map((s, i) => { const r = 135 - i * 7, p = (a) => `${(r * Math.sin(a * Math.PI / 180)).toFixed(1)} ${(-r * Math.cos(a * Math.PI / 180)).toFixed(1)}`, a = s[2] * 30 - 13, b = s[3] * 30 + 13; return `<path class="ar" data-i="${i}" d="M${p(a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${p(b)}"/>`; }).join('')}</svg><i></i><b></b></div><div class="t"><button aria-label="Mois d’avant">‹</button><h2 aria-live="polite"></h2><button aria-label="Mois d’après">›</button></div><div class="l">${SAISON.map((s, i) => `<button aria-pressed="false" data-i="${i}" data-de="${s[2]}" data-a="${s[3]}" data-d="${duree(s)}" data-r="${s[6]}">${s[0]}</button>`).join('')}</div><p class="e" role="status"></p>`),
+      id: 'roue', name: 'Roue de l’année', idea: 'Un disque de douze mois qu’on fait tourner sous un repère. Chaque anneau est un sujet : on voit quand il arrive et quand il part.',
+      html: fix(`<div class="w" role="slider" tabindex="0" aria-label="Mois" aria-valuemin="0" aria-valuemax="11"><svg class="ro" viewBox="-160 -160 320 320" aria-hidden="true">${MOIS.map((m, i) => `<g transform="rotate(${i * 30})"><path class="tr" d="M0-60V-138" transform="rotate(15)"/><text y="-145" text-anchor="middle">${m.slice(0, m[0] === 'j' && m[1] === 'u' ? 5 : 3)}</text></g>`).join('')}${TEMPS.map((s, i) => { const r = 135 - i * 7, p = (a) => `${(r * Math.sin(a * Math.PI / 180)).toFixed(1)} ${(-r * Math.cos(a * Math.PI / 180)).toFixed(1)}`, a = s[2] * 30 - 13, b = s[3] * 30 + 13; return `<path class="ar" data-i="${i}" d="M${p(a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${p(b)}"/>`; }).join('')}</svg><i></i><b></b></div><div class="t"><button aria-label="Mois d’avant">‹</button><h2 aria-live="polite"></h2><button aria-label="Mois d’après">›</button></div><div class="l">${TEMPS.map((s, i) => `<button aria-pressed="false" data-i="${i}" data-de="${s[2]}" data-a="${s[3]}" data-d="${duree(s)}" data-r="${s[6]}">${s[0]}</button>`).join('')}</div><p class="e" role="status"></p>`),
       css: `${C}
 .w { position: relative; flex: none; width: min(326px, 100% - 8px); aspect-ratio: 1; margin: 8px auto 0; border-radius: 50%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .w:focus-visible { outline-offset: -2px; }
@@ -1577,8 +1585,8 @@ h2 { font-size: 22px; letter-spacing: -.02em; }
       },
     },
     {
-      id: 'frise', name: 'Jusqu’à quand', idea: 'Une ligne par produit, un trait qui court sur l’année. Le plus près de finir est en haut : on sait par quoi commencer.',
-      html: fix(`<div class="h"><h2>De saison</h2><div class="sg" role="group" aria-label="Mois"><button aria-pressed="true">Décembre</button><button aria-pressed="false">Janvier</button></div></div><div class="g"><i class="ba" aria-hidden="true"></i><p class="mo" aria-hidden="true"><span></span>${[...'SONDJFMAMJJA'].map((x) => `<b>${x}</b>`).join('')}</p><ul>${[...SAISON].sort((a, b) => a[3] - b[3] || a[2] - b[2]).map((s, i) => `<li><button aria-expanded="false" ${donnees(s)} style="--d:${s[2]};--l:${s[3] - s[2] + 1};--i:${i}"><span>${s[0]}</span><i></i></button><div class="a"><p></p></div></li>`).join('')}</ul></div>`),
+      id: 'frise', name: 'Jusqu’à quand', idea: 'Une ligne par sujet, un trait qui court sur l’année. Le plus près de finir est en haut : on sait par quoi commencer.',
+      html: fix(`<div class="h"><h2>En cours</h2><div class="sg" role="group" aria-label="Mois"><button aria-pressed="true">Décembre</button><button aria-pressed="false">Janvier</button></div></div><div class="g"><i class="ba" aria-hidden="true"></i><p class="mo" aria-hidden="true"><span></span>${[...'SONDJFMAMJJA'].map((x) => `<b>${x}</b>`).join('')}</p><ul>${[...TEMPS].sort((a, b) => a[3] - b[3] || a[2] - b[2]).map((s, i) => `<li><button aria-expanded="false" ${donnees(s)} style="--d:${s[2]};--l:${s[3] - s[2] + 1};--i:${i}"><span>${s[0]}</span><i></i></button><div class="a"><p></p></div></li>`).join('')}</ul></div>`),
       css: `${C}
 .h { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 8px 16px; }
 h2 { font-size: 23px; letter-spacing: -.025em; }
@@ -1606,7 +1614,7 @@ li button i { position: absolute; left: calc(118px + var(--d) * var(--w)); top: 
 @keyframes court { from { transform: scaleX(0); } }`,
       js(root) {
         const g = root.querySelector('.g'), s = [...root.querySelectorAll('.sg button')], b = [...root.querySelectorAll('li button')];
-        const niv = ['Pas de saison', 'Dernières semaines', 'Ça commence', 'Pleine saison'];
+        const niv = ['En pause', 'Dernières semaines', 'Ça commence', 'Temps fort'];
         const va = (k) => {
           s.forEach((x, i) => x.setAttribute('aria-pressed', i === k));
           g.style.setProperty('--m', 3 + k);
@@ -1618,8 +1626,8 @@ li button i { position: absolute; left: calc(118px + var(--d) * var(--w)); top: 
       },
     },
     {
-      id: 'etal', name: 'L’étal', idea: 'Le marché du mois, comme si tu y étais. On remplit son panier et on repart avec une idée de plat.',
-      html: fix(`<div class="st"><button class="m" aria-label="Passer en janvier"><b></b></button></div><div class="g">${SAISON.map((s) => `<button aria-pressed="false" ${donnees(s)}><span class="im">${prim(s[1])}</span><b>${s[0]}</b><small></small></button>`).join('')}</div><div class="p"><div class="v" aria-hidden="true"></div><p role="status"></p><button class="vi" hidden>Vider</button></div>`),
+      id: 'guichet', name: 'Le comptoir', idea: 'Les sujets du mois, posés sur le comptoir. On remplit son plateau et on repart avec une idée de fiche.',
+      html: fix(`<div class="st"><button class="m" aria-label="Passer en janvier"><b></b></button></div><div class="g">${TEMPS.map((s) => `<button aria-pressed="false" ${donnees(s)}><span class="im">${prim(s[1])}</span><b>${s[0]}</b><small></small></button>`).join('')}</div><div class="p"><div class="v" aria-hidden="true"></div><p role="status"></p><button class="vi" hidden>Vider</button></div>`),
       css: `${C}
 .st { position: relative; z-index: 1; height: 74px; flex: none; }
 .st::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--h, 74px); background: repeating-linear-gradient(90deg, var(--accent) 0 34px, var(--surface) 34px 68px); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 95% 100%, 90% calc(100% - 12px), 85% 100%, 80% calc(100% - 12px), 75% 100%, 70% calc(100% - 12px), 65% 100%, 60% calc(100% - 12px), 55% 100%, 50% calc(100% - 12px), 45% 100%, 40% calc(100% - 12px), 35% 100%, 30% calc(100% - 12px), 25% 100%, 20% calc(100% - 12px), 15% 100%, 10% calc(100% - 12px), 5% 100%, 0 calc(100% - 12px)); transition: height 340ms cubic-bezier(.6, 0, .2, 1); }
@@ -1646,28 +1654,28 @@ li button i { position: absolute; left: calc(118px + var(--d) * var(--w)); top: 
         const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
         let k = 0, t = 0;
         const mots = ['', 'derniers', 'premiers', 'plein mois'];
-        const panier = () => {
+        const plateau = () => {
           const p = b.filter((x) => x.getAttribute('aria-pressed') === 'true');
           b.forEach((x) => { const d = [...v.children].find((y) => y.dataset.n === x.dataset.n), on = p.includes(x); if (on && !d) { const c = x.querySelector('.d').cloneNode(true); c.dataset.n = x.dataset.n; v.append(c); } if (!on) d?.remove(); });
           vi.hidden = !p.length;
-          e.textContent = p.length ? `${p.at(-1).dataset.r}.` : 'Touche ce qui te fait envie.';
+          e.textContent = p.length ? `${p.at(-1).dataset.r}.` : 'Touche ce qui t’intéresse.';
         };
         const pose = () => {
           m.firstElementChild.textContent = k ? 'En janvier' : 'En décembre';
           m.setAttribute('aria-label', k ? 'En janvier, revenir à décembre' : 'En décembre, passer en janvier');
           b.forEach((x) => { const n = +(k ? x.dataset.b : x.dataset.a); x.hidden = !n; x.className = `q${n}`; x.querySelector('small').textContent = mots[n]; if (!n) x.setAttribute('aria-pressed', false); });
-          panier();
+          plateau();
         };
         m.addEventListener('click', () => { k = 1 - k; clearTimeout(t); st.classList.add('bas'); t = setTimeout(() => { pose(); st.classList.remove('bas'); }, calme ? 0 : 360); });
-        b.forEach((x) => x.addEventListener('click', () => { const on = x.getAttribute('aria-pressed') !== 'true'; if (on && v.children.length === 4) { e.textContent = 'Le panier est plein. Vide-le ou retire un produit.'; return; } x.setAttribute('aria-pressed', on); if (on) { v.append(Object.assign(x.querySelector('.d').cloneNode(true))); v.lastChild.dataset.n = x.dataset.n; } panier(); if (on) e.textContent = `${x.dataset.r}.`; }));
-        vi.addEventListener('click', () => { b.forEach((x) => x.setAttribute('aria-pressed', false)); panier(); b.find((x) => !x.hidden).focus({ preventScroll: true }); });
+        b.forEach((x) => x.addEventListener('click', () => { const on = x.getAttribute('aria-pressed') !== 'true'; if (on && v.children.length === 4) { e.textContent = 'Le plateau est plein. Vide-le ou retire un sujet.'; return; } x.setAttribute('aria-pressed', on); if (on) { v.append(Object.assign(x.querySelector('.d').cloneNode(true))); v.lastChild.dataset.n = x.dataset.n; } plateau(); if (on) e.textContent = `${x.dataset.r}.`; }));
+        vi.addEventListener('click', () => { b.forEach((x) => x.setAttribute('aria-pressed', false)); plateau(); b.find((x) => !x.hidden).focus({ preventScroll: true }); });
         pose();
         return () => clearTimeout(t);
       },
     },
     {
       id: 'vite', name: 'Avant qu’il parte', idea: 'La taille du mot dit s’il faut se dépêcher. Énorme, c’est bientôt fini ; petit, tu as tout l’hiver.',
-      html: fix(`<div class="h"><h2 aria-live="polite"></h2><button class="m"></button></div><div class="w">${[1, 2, 3].map((n) => `<section data-n="${n}"><h3>${['', 'Dernières semaines', 'Ça commence', 'Tranquille, tout le mois'][n]}</h3><div></div></section>`).join('')}</div><p class="e" role="status"></p><div class="re" hidden>${SAISON.map((s) => `<button ${donnees(s)}>${s[0]}</button>`).join('')}</div>`),
+      html: fix(`<div class="h"><h2 aria-live="polite"></h2><button class="m"></button></div><div class="w">${[1, 2, 3].map((n) => `<section data-n="${n}"><h3>${['', 'Dernières semaines', 'Ça commence', 'Tranquille, tout le mois'][n]}</h3><div></div></section>`).join('')}</div><p class="e" role="status"></p><div class="re" hidden>${TEMPS.map((s) => `<button ${donnees(s)}>${s[0]}</button>`).join('')}</div>`),
       css: `${C}
 .fix { padding: 14px 20px 0; }
 .h { display: flex; justify-content: space-between; align-items: center; }
@@ -1710,9 +1718,9 @@ section button:hover { letter-spacing: 0; }
       },
     },
     {
-      id: 'fils', name: 'D’un mois à l’autre', idea: 'Un fil relie décembre à janvier. Celui qui s’arrête, c’est le produit qui s’en va ; celui qui commence, le nouveau.',
+      id: 'fils', name: 'D’un mois à l’autre', idea: 'Un fil relie décembre à janvier. Celui qui s’arrête, c’est le sujet qui s’en va ; celui qui commence, le nouveau.',
       html: fix((() => {
-        const g = [...SAISON].filter((s) => s[4]).sort((a, b) => b[4] - a[4] || a[3] - b[3]), d = [...SAISON].filter((s) => s[5]).sort((a, b) => b[5] - a[5] || a[3] - b[3]);
+        const g = [...TEMPS].filter((s) => s[4]).sort((a, b) => b[4] - a[4] || a[3] - b[3]), d = [...TEMPS].filter((s) => s[5]).sort((a, b) => b[5] - a[5] || a[3] - b[3]);
         const y = (i) => 22 + i * 46;
         const fils = g.map((s, i) => { const j = d.indexOf(s); return `<path data-n="${s[0]}"${j < 0 ? ' class="fi"' : ''} pathLength="1" d="${j < 0 ? `M0 ${y(i)}h34` : `M0 ${y(i)}C50 ${y(i)} 50 ${y(j)} 100 ${y(j)}`}"/>${j < 0 ? `<circle cx="38" cy="${y(i)}" r="4"/>` : ''}`; }).join('') + d.filter((s) => !s[4]).map((s) => `<path data-n="${s[0]}" pathLength="1" d="M66 ${y(d.indexOf(s))}h34"/><circle class="ne" cx="62" cy="${y(d.indexOf(s))}" r="4"/>`).join('');
         const col = (l, k) => `<ul>${l.map((s) => `<li><button data-n="${s[0]}" data-d="${duree(s)}" data-r="${s[6]}" aria-label="${s[0]}, ${NIV[s[k]].toLowerCase()} en ${k === 4 ? 'décembre' : 'janvier'}"><b>${s[0]}</b>${s[k] < 3 ? `<small>${s[k] === 1 ? 'fin' : 'début'}</small>` : ''}</button></li>`).join('')}</ul>`;
@@ -1755,8 +1763,8 @@ button.la b { text-decoration: underline 2px var(--accent); text-underline-offse
       },
     },
     {
-      id: 'tes-plats', name: 'Tes plats d’abord', idea: 'Tes recettes, triées par la saison. Quand un légume s’en va, un bouton le remplace et le plat remonte.',
-      html: fix(`<div class="h"><h2 aria-live="polite"></h2><div class="sg" role="group" aria-label="Mois"><button aria-pressed="true">Déc.</button><button aria-pressed="false">Janv.</button></div></div><ul>${[['tarte', 'Tarte aux poireaux', 'Poireau', 2, 2], ['salade', 'Salade de betterave', 'Betterave, mâche, orange', 2, 2], ['pates', 'Pâtes au citron', 'Citron', 2, 2], ['curry', 'Curry de pois chiches', 'Conserves, toute l’année', 2, 2], ['gratin', 'Gratin de courge', 'Courge, dernières semaines', 1, 0, 'Mettre des endives', 'Gratin d’endives', 'Endive'], ['omelette', 'Omelette aux herbes', 'Herbes, au printemps', 0, 0, 'Mettre du poireau', 'Omelette aux poireaux', 'Poireau']].map(([d, t, s, a, b, x, y, z]) => `<li data-a="${a}" data-b="${b}" data-t="${t}" data-s="${s}"${x ? ` data-x="${x}" data-y="${y}" data-z="${z}"` : ''}><div class="im">${plat(d)}</div><p><b></b><span></span></p>${x ? '<button class="ec"></button>' : ''}</li>`).join('')}</ul><p class="e" role="status"></p>`),
+      id: 'tes-taches', name: 'Tes tâches d’abord', idea: 'Tes fiches, triées selon le calendrier. Quand un sujet s’arrête, un bouton le remplace et la tâche remonte.',
+      html: fix(`<div class="h"><h2 aria-live="polite"></h2><div class="sg" role="group" aria-label="Mois"><button aria-pressed="true">Déc.</button><button aria-pressed="false">Janv.</button></div></div><ul>${[['revue', 'Revue de projet', 'Budget', 2, 2], ['synthese', 'Synthèse de collecte', 'Collecte, veille, salon', 2, 2], ['notes', 'Notes de réunion', 'Recrutement', 2, 2], ['guide', 'Guide d’accueil', 'Utile toute l’année', 2, 2], ['bilan', 'Bilan de campagne', 'Campagne, dernières semaines', 1, 0, 'Passer à la formation', 'Guide des formateurs', 'Formation'], ['budget', 'Point partenaires', 'Partenaires, au printemps', 0, 0, 'Passer au budget', 'Point budget', 'Budget']].map(([d, t, s, a, b, x, y, z]) => `<li data-a="${a}" data-b="${b}" data-t="${t}" data-s="${s}"${x ? ` data-x="${x}" data-y="${y}" data-z="${z}"` : ''}><div class="im">${plat(d)}</div><p><b></b><span></span></p>${x ? '<button class="ec"></button>' : ''}</li>`).join('')}</ul><p class="e" role="status"></p>`),
       css: `${C}
 .h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px 10px; }
 h2 { font-size: 24px; line-height: 1.05; letter-spacing: -.025em; }
@@ -1789,15 +1797,15 @@ li p span { font-size: 14px; }
             x.classList.remove('n0', 'n1', 'n2');
             x.classList.add(`n${n}`);
             x.querySelector('b').textContent = f ? x.dataset.y : x.dataset.t;
-            x.querySelector('span').textContent = f ? x.dataset.z : !n && x.dataset.s.startsWith('Courge') ? 'Courge, finie jusqu’en septembre' : x.dataset.s;
+            x.querySelector('span').textContent = f ? x.dataset.z : !n && x.dataset.s.startsWith('Campagne') ? 'Campagne, terminée jusqu’en septembre' : x.dataset.s;
             if (ec) { ec.hidden = !f && n > 0; ec.textContent = f ? 'Reprendre l’original' : x.dataset.x; }
           });
           const r = [...li].sort((a, b) => niv(b) - niv(a) || li.indexOf(a) - li.indexOf(b));
           if (r.some((x, i) => x !== ul.children[i])) ul.append(...r);
           li.forEach((x) => { const d = av.get(x) - x.getBoundingClientRect().top; if (d && !calme) x.animate([{ transform: `translateY(${d}px)`, zIndex: 1 }, { transform: 'none', zIndex: 1 }], { duration: 460, easing: 'cubic-bezier(.3, 1.1, .3, 1)' }); });
           const n = li.filter((x) => niv(x)).length;
-          h.textContent = n === 6 ? 'Tout est de saison' : `${n} plats sur 6 de saison`;
-          e.textContent = m || (k ? 'En janvier, la courge s’en va.' : 'La courge vit ses dernières semaines.');
+          h.textContent = n === 6 ? 'Tout est d’actualité' : `${n} tâches sur 6 d’actualité`;
+          e.textContent = m || (k ? 'En janvier, la campagne s’arrête.' : 'La campagne vit ses dernières semaines.');
           garde?.focus({ preventScroll: true });
         };
         s.forEach((b, i) => b.addEventListener('click', () => { k = i; s.forEach((x, j) => x.setAttribute('aria-pressed', j === i)); pose(); }));
@@ -1811,8 +1819,8 @@ li p span { font-size: 14px; }
       },
     },
     {
-      id: 'potager', name: 'Coupe du jardin', idea: 'Au-dessus ce qui pend aux branches, dessous ce qui dort en terre. On tire, ça sort ; en janvier la neige tombe.',
-      html: fix(`<div class="j"><i class="br" aria-hidden="true"></i><i class="ne" aria-hidden="true"></i><i class="te" aria-hidden="true"></i>${[[0, 118, 232, 'so'], [1, 226, 388, 'ra'], [2, 26, 388, 'ra'], [3, 18, 232, 'so'], [4, 2, 72, 'ar'], [5, 192, 142, 'ar'], [6, 129, 76, 'ar'], [7, 254, 78, 'ar'], [8, 212, 232, 'so'], [9, 66, 148, 'ar'], [10, 64, 142, 'ar']].map(([i, x, y, c]) => `<button class="${c}" aria-pressed="false" ${donnees(SAISON[i])} style="left:${(x / 3.38).toFixed(1)}%;top:${y}px"><span class="im">${prim(SAISON[i][1])}</span><b>${SAISON[i][0]}</b></button>`).join('')}</div><div class="p"><p role="status"></p><button class="go"></button></div>`),
+      id: 'meuble', name: 'Meuble en coupe', idea: 'Au-dessus ce qui est affiché, dessous ce qui dort dans les tiroirs. On tire, ça sort ; en janvier tout se couvre de blanc.',
+      html: fix(`<div class="j"><i class="br" aria-hidden="true"></i><i class="ne" aria-hidden="true"></i><i class="te" aria-hidden="true"></i>${[[0, 118, 232, 'so'], [1, 226, 388, 'ra'], [2, 26, 388, 'ra'], [3, 18, 232, 'so'], [4, 2, 72, 'ar'], [5, 192, 142, 'ar'], [6, 129, 76, 'ar'], [7, 254, 78, 'ar'], [8, 212, 232, 'so'], [9, 66, 148, 'ar'], [10, 64, 142, 'ar']].map(([i, x, y, c]) => `<button class="${c}" aria-pressed="false" ${donnees(TEMPS[i])} style="left:${(x / 3.38).toFixed(1)}%;top:${y}px"><span class="im">${prim(TEMPS[i][1])}</span><b>${TEMPS[i][0]}</b></button>`).join('')}</div><div class="p"><p role="status"></p><button class="go"></button></div>`),
       css: `${C}
 .j { position: relative; flex: 1; overflow: hidden; background: color-mix(in srgb, var(--accent) 17%, var(--surface)); }
 .te { position: absolute; left: 0; right: 0; top: 300px; bottom: 0; background: color-mix(in srgb, oklch(from var(--warn) .62 .1 h) 42%, var(--surface)); border-top: 4px solid var(--ink); }
@@ -1840,7 +1848,7 @@ li p span { font-size: 14px; }
 .p p { font-size: 15px; line-height: 1.3; }
 .p p b { display: block; font-size: 19px; line-height: 1.15; }`,
       js(root) {
-        const j = root.querySelector('.j'), b = [...j.querySelectorAll('button')], e = root.querySelector('[role=status]'), go = root.querySelector('.go'), niv = ['', 'dernières semaines', 'ça commence', 'pleine saison'];
+        const j = root.querySelector('.j'), b = [...j.querySelectorAll('button')], e = root.querySelector('[role=status]'), go = root.querySelector('.go'), niv = ['', 'dernières semaines', 'ça commence', 'temps fort'];
         let k = 0, la = b[0];
         const pose = () => {
           j.classList.toggle('jan', !!k);
@@ -1851,7 +1859,7 @@ li p span { font-size: 14px; }
           go.textContent = k ? 'Décembre' : 'Janvier ›';
           const t = root.ownerDocument.createElement('b');
           t.textContent = la ? `${la.dataset.n}, ${niv[n(la)]}` : k ? 'En janvier' : 'En décembre';
-          e.replaceChildren(t, la ? `${la.dataset.r}.` : k ? 'La courge et la châtaigne sont parties.' : 'Touche un produit pour le cueillir.');
+          e.replaceChildren(t, la ? `${la.dataset.r}.` : k ? 'La campagne et la tournée sont terminées.' : 'Touche un sujet pour le sortir.');
         };
         b.forEach((x) => x.addEventListener('click', () => { la = la === x ? null : x; pose(); }));
         go.addEventListener('click', () => { k = 1 - k; pose(); });
@@ -1861,4 +1869,4 @@ li p span { font-size: 14px; }
   ],
 };
 
-export default { id: 'maison', label: 'Pages : à la maison', items: [calendrier, inventaire, photo, saisonnalite] };
+export default { id: 'maison', label: 'Pages : au bureau', items: [calendrier, inventaire, photo, saisonnalite] };

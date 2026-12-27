@@ -28,7 +28,7 @@ const PRISE = {
   'boutons/ordre poignee': { sur: '.g' },
   'couches/panneau aimante': { apres: 700 },
   'maison/photo seuil': { sur: '.x i', apres: 600 },
-  'maison/saisonnalite roue': { x: 0.85 },
+  'maison/temps-forts roue': { x: 0.85 },
   'textes/pastille jette': { sur: 'li', x: 0.3 },
 };
 

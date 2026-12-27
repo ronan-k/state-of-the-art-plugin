@@ -1,14 +1,32 @@
 // The other pages of the app, laid out differently. Same frame and drawings as dispositions.js.
-import { T, tel, fix, plat, prod } from './dispositions.js';
+import { T, tel, fix } from './dispositions.js';
+
+// Neutral workspace drawings (documents, boxes, calendar), coloured by the frame's .d classes.
+const FORMES = {
+  doc: '<path class="dw" d="M10 4h20l8 8v32H10z"/><path class="da" d="M30 4l8 8h-8z"/><path class="de" d="M15 18h18v3H15zM15 26h18v3H15zM15 34h12v3H15z"/>',
+  boite: '<path class="dh" d="M6 16h36v26H6z"/><path class="dg" d="M4 8h40v10H4z"/><path class="de" d="M18 24h12v4H18z"/>',
+  agenda: '<rect class="dw" x="6" y="9" width="36" height="33" rx="4"/><path class="da" d="M6 13q0-4 4-4h28q4 0 4 4v6H6z"/><path class="de" d="M13 4h4v9h-4zM31 4h4v9h-4zM13 25h6v5h-6zM22 25h6v5h-6zM31 25h5v5h-5zM13 33h6v5h-6z"/>',
+  dossier: '<path class="dg" d="M4 10h15l4 5h21v5H4z"/><path class="dh" d="M4 18h40v24H4z"/><path class="dw" d="M14 26h20v8H14z"/>',
+  graphe: '<rect class="dw" x="4" y="6" width="40" height="36" rx="4"/><path class="da" d="M11 26h6v11h-6zM21 18h6v19h-6zM31 12h6v25h-6z"/>',
+  note: '<path class="dh" d="M7 7h34v24L31 42H7z"/><path class="dg" d="M31 42V31h10z"/><path class="de" d="M13 15h22v3H13zM13 23h22v3H13z"/>',
+  bulle: '<path class="da" d="M4 8h40v26H22l-10 9v-9H4z"/><path class="dw" d="M11 16h26v3H11zM11 23h18v3H11z"/>',
+  coche: '<circle class="dj" cx="24" cy="24" r="20"/><path class="dw" d="M12 25l5-5 5 5 10-11 5 5-15 16z"/>',
+  rouleau: '<circle class="db" cx="24" cy="24" r="20"/><circle class="dw" cx="24" cy="24" r="9"/><circle class="de" cx="24" cy="24" r="4"/>',
+  crayon: '<path class="dg" d="M8 32L32 8l8 8-24 24z"/><path class="dh" d="M8 32l8 8-11 3z"/><path class="de" d="M32 8l3-3q2-2 4 0l4 4q2 2 0 4l-3 3z"/>',
+};
+const PLAT_F = { guide: 'doc', bilan: 'graphe', charte: 'dossier', budget: 'note', notes: 'bulle', revue: 'agenda', suivi: 'coche', synthese: 'doc' };
+const plat = (id) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${FORMES[PLAT_F[id]]}</svg>`;
+const PROD_F = { badges: 'coche', portables: 'boite', casques: 'rouleau', cahiers: 'doc', cables: 'rouleau', stylos: 'crayon' };
+const prod = (id) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${FORMES[PROD_F[id]]}</svg>`;
 
 const partage = {
-  id: 'partage', name: 'Partage', size: 'm', trigger: 'change qui voit la recette, puis donne un droit à quelqu’un',
+  id: 'partage', name: 'Partage', size: 'm', trigger: 'change qui voit la fiche, puis donne un droit à quelqu’un',
   spec: 'Fenêtre : niveaux en boutons radio, accès par personne (lire, commenter, modifier), ajout par e-mail, « Copier le lien ».',
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Cinq niveaux, puis les personnes et leur accès, puis le lien.',
       html: tel(`<div class="p"><div class="h"><h2>Partager</h2><button class="x" aria-label="Fermer">×</button></div>
-<fieldset><legend class="sr">Qui voit la recette</legend>${['Moi seul', 'Mes contacts', 'Des personnes ou des groupes', 'Tous les membres', 'Public'].map((t, i) => `<label><input type="radio" name="ec-niveau"${i === 2 ? ' checked' : ''}>${t}</label>`).join('')}</fieldset>
+<fieldset><legend class="sr">Qui voit la fiche</legend>${['Moi seul', 'Mes contacts', 'Des personnes ou des groupes', 'Tous les membres', 'Public'].map((t, i) => `<label><input type="radio" name="ec-niveau"${i === 2 ? ' checked' : ''}>${t}</label>`).join('')}</fieldset>
 <div class="g">${[['Léa', 2], ['Karim', 0]].map(([n, k]) => `<p><span>${n}</span><select aria-label="Accès de ${n}">${['Lire', 'Commenter', 'Modifier'].map((t, i) => `<option${i === k ? ' selected' : ''}>${t}</option>`).join('')}</select></p>`).join('')}</div>
 <form novalidate><input type="email" aria-label="Adresse e-mail" placeholder="Adresse e-mail"><button>Ajouter</button></form><button class="go">Copier le lien</button><p class="e" role="status"></p></div>`),
       css: `${T}
@@ -39,14 +57,14 @@ form button { padding: 0 12px; border: 1px solid var(--ink); border-radius: var(
           p.querySelector('span').textContent = c.value.split('@')[0];
           p.querySelector('select').setAttribute('aria-label', `Accès de ${c.value}`);
           g.append(p);
-          e.textContent = `${c.value} peut lire la recette.`;
+          e.textContent = `${c.value} peut lire la fiche.`;
           c.value = '';
         });
       },
     },
     {
       id: 'cercles', name: 'Cercles', idea: 'Toi au centre, le monde autour. On touche un cercle, la couleur s’étend jusque-là.',
-      html: fix(`<h2>Jusqu’où va cette recette ?</h2><div class="c">${[['Tout le monde', 3], ['Contacts', 2], ['Famille', 1], ['Toi', 0]].map(([t, n]) => `<button class="r r${n}" data-n="${n}"><span>${t}</span></button>`).join('')}<div class="g" aria-hidden="true">${[[1, 34, 41], [1, 66, 40], [1, 50, 68], [2, 22, 34], [2, 78, 33], [2, 26, 72], [2, 76, 70], [3, 8, 24], [3, 92, 22], [3, 7, 80], [3, 93, 78], [3, 50, 95]].map(([n, x, y]) => `<i data-n="${n}" style="left:${x}%;top:${y}%"></i>`).join('')}</div></div><p class="e" role="status"></p><button class="go">Copier le lien</button>`),
+      html: fix(`<h2>Jusqu’où va cette fiche ?</h2><div class="c">${[['Tout le monde', 3], ['Contacts', 2], ['Projet', 1], ['Toi', 0]].map(([t, n]) => `<button class="r r${n}" data-n="${n}"><span>${t}</span></button>`).join('')}<div class="g" aria-hidden="true">${[[1, 34, 41], [1, 66, 40], [1, 50, 68], [2, 22, 34], [2, 78, 33], [2, 26, 72], [2, 76, 70], [3, 8, 24], [3, 92, 22], [3, 7, 80], [3, 93, 78], [3, 50, 95]].map(([n, x, y]) => `<i data-n="${n}" style="left:${x}%;top:${y}%"></i>`).join('')}</div></div><p class="e" role="status"></p><button class="go">Copier le lien</button>`),
       css: `${T}
 .fix { padding: 22px 20px 20px; }
 h2 { font-size: 30px; line-height: 1.06; letter-spacing: -.02em; }
@@ -66,7 +84,7 @@ h2 { font-size: 30px; line-height: 1.06; letter-spacing: -.02em; }
 .go:disabled { background: var(--sunken); color: var(--muted); cursor: default; }`,
       js(root) {
         const r = [...root.querySelectorAll('.r')], g = [...root.querySelectorAll('.g i')], e = root.querySelector('.e'), go = root.querySelector('.go');
-        const dit = ['Personne d’autre que toi ne la voit.', 'Léa, Karim et Jeanne la voient.', 'Ta famille et tes 24 contacts la voient.', 'N’importe qui peut la trouver, même sans compte.'];
+        const dit = ['Personne d’autre que toi ne la voit.', 'Léa, Karim et Jeanne la voient.', 'Ton équipe et tes 24 contacts la voient.', 'N’importe qui peut la trouver, même sans compte.'];
         let n = 0;
         const va = (k) => {
           const de = n;
@@ -86,8 +104,8 @@ h2 { font-size: 30px; line-height: 1.06; letter-spacing: -.02em; }
       },
     },
     {
-      id: 'tablee', name: 'Mettre la table', idea: 'On invite en donnant une place. L’assiette pour lire, la fourchette pour commenter, le couteau pour modifier.',
-      html: fix(`<h2>Qui mange avec toi ?</h2><div class="t">${[0, 1, 2, 3].map(() => '<button class="s"><svg viewBox="0 0 100 64" aria-hidden="true"><circle cx="50" cy="32" r="24"/><circle class="in" cx="50" cy="32" r="15"/><path class="fo" d="M13 10v13a5 5 0 0 0 10 0V10M18 10v44"/><path class="co" d="M82 54V10q8 6 7 24h-7"/></svg><b></b><small></small></button>').join('')}</div><p class="e" role="status">Touche une assiette pour changer le droit.</p><h3>À inviter</h3><div class="q"></div>`),
+      id: 'places', name: 'Tour de table', idea: 'On invite en donnant une place. La place pour lire, la bulle pour commenter, le crayon pour modifier.',
+      html: fix(`<h2>Qui travaille avec toi ?</h2><div class="t">${[0, 1, 2, 3].map(() => '<button class="s"><svg viewBox="0 0 100 64" aria-hidden="true"><circle cx="50" cy="32" r="24"/><circle class="in" cx="50" cy="32" r="15"/><path class="fo" d="M3 14h20v16H12l-6 6v-6H3z"/><path class="co" d="M77 54l2-9 15-33 7 3-15 33z"/></svg><b></b><small></small></button>').join('')}</div><p class="e" role="status">Touche une place pour changer le droit.</p><h3>À inviter</h3><div class="q"></div>`),
       css: `${T}
 .fix { padding: 22px 20px 16px; }
 h2 { font-size: 28px; line-height: 1.08; letter-spacing: -.02em; }
@@ -121,7 +139,7 @@ circle { fill: var(--surface); }
           const b = root.ownerDocument.createElement('button');
           b.textContent = n;
           b.disabled = place.every(Boolean);
-          b.addEventListener('click', () => { const i = place.findIndex((p) => !p); place[i] = [n, 1]; e.textContent = `${n} peut lire la recette.`; peint(); s[i].focus({ preventScroll: true }); });
+          b.addEventListener('click', () => { const i = place.findIndex((p) => !p); place[i] = [n, 1]; e.textContent = `${n} peut lire la fiche.`; peint(); s[i].focus({ preventScroll: true }); });
           return b;
         };
         const peint = () => {
@@ -138,7 +156,7 @@ circle { fill: var(--surface); }
         s.forEach((b, i) => b.addEventListener('click', () => {
           const p = place[i];
           p[1] = (p[1] + 1) % 4;
-          e.textContent = p[1] ? `${p[0]} ${droits[p[1]]} la recette.` : `${p[0]} quitte la table.`;
+          e.textContent = p[1] ? `${p[0]} ${droits[p[1]]} la fiche.` : `${p[0]} quitte la réunion.`;
           if (!p[1]) place[i] = null;
           peint();
         }));
@@ -147,7 +165,7 @@ circle { fill: var(--surface); }
     },
     {
       id: 'phrase', name: 'Une phrase', idea: 'Le partage se lit à voix haute. On touche un mot souligné, il change : pas de tableau de droits.',
-      html: fix('<div class="p"><p><button></button> peut <button></button> ce curry <button></button>.</p><p>Les autres <button></button>.</p></div><div class="b"><button class="go">Envoyer</button><p class="e" role="status">Rien n’est encore parti.</p></div>'),
+      html: fix('<div class="p"><p><button></button> peut <button></button> ce guide <button></button>.</p><p>Les autres <button></button>.</p></div><div class="b"><button class="go">Envoyer</button><p class="e" role="status">Rien n’est encore parti.</p></div>'),
       css: `${T}
 .fix { justify-content: space-between; padding: 26px 22px 20px; }
 .p { font-size: 36px; line-height: 1.3; font-weight: 700; letter-spacing: -.025em; }
@@ -159,7 +177,7 @@ circle { fill: var(--surface); }
 .e { min-height: 2.8em; margin-top: 10px; }
 @keyframes tourne { from { transform: translateY(70%) rotate(4deg); opacity: 0; } }`,
       js(root) {
-        const mots = [['Léa', 'Karim', 'Mamie', 'Jeanne'], ['lire', 'commenter', 'modifier'], ['pour toujours', 'jusqu’à dimanche', 'pendant un mois'], ['ne voient rien', 'voient le titre', 'peuvent demander']];
+        const mots = [['Léa', 'Karim', 'Sacha', 'Jeanne'], ['lire', 'commenter', 'modifier'], ['pour toujours', 'jusqu’à dimanche', 'pendant un mois'], ['ne voient rien', 'voient le titre', 'peuvent demander']];
         const n = [0, 2, 0, 0], e = root.querySelector('.e'), go = root.querySelector('.go');
         const met = (b, i) => { const s = root.ownerDocument.createElement('span'); s.textContent = mots[i][n[i]]; b.replaceChildren(s); };
         root.querySelectorAll('.p button').forEach((b, i) => {
@@ -169,13 +187,13 @@ circle { fill: var(--surface); }
         go.addEventListener('click', () => {
           const deja = go.textContent !== 'Envoyer';
           go.textContent = deja ? 'Envoyer' : 'Reprendre';
-          e.textContent = deja ? 'Partage repris.' : `C’est parti : ${mots[0][n[0]]} peut ${mots[1][n[1]]} la recette.`;
+          e.textContent = deja ? 'Partage repris.' : `C’est parti : ${mots[0][n[0]]} peut ${mots[1][n[1]]} la fiche.`;
         });
       },
     },
     {
       id: 'etages', name: 'Quatre étages', idea: 'Chaque droit est un étage. On touche un prénom, il monte d’un cran ; tout en haut il redescend.',
-      html: fix(`<h2>Curry de pois chiches</h2><div class="m">${[['Modifie', 3], ['Commente', 2], ['Lit', 1], ['Ne voit rien', 0]].map(([t, n]) => `<section data-n="${n}"><h3>${t}</h3><div></div></section>`).join('')}</div><p class="e" role="status">Touche un prénom pour le faire monter.</p>`),
+      html: fix(`<h2>Guide d’accueil</h2><div class="m">${[['Modifie', 3], ['Commente', 2], ['Lit', 1], ['Ne voit rien', 0]].map(([t, n]) => `<section data-n="${n}"><h3>${t}</h3><div></div></section>`).join('')}</div><p class="e" role="status">Touche un prénom pour le faire monter.</p>`),
       css: `${T}
 .fix { padding: 20px 0 14px; }
 h2 { padding: 0 20px 14px; font-size: 24px; letter-spacing: -.01em; }
@@ -192,7 +210,7 @@ section button { padding: 0 14px; border-radius: 22px; background: var(--ink); c
 .e { min-height: 2.6em; padding: 10px 20px 0; border-top: 1.5px solid var(--ink); }`,
       js(root) {
         const et = [0, 1, 2, 3].map((n) => root.querySelector(`[data-n="${n}"] div`)), e = root.querySelector('.e');
-        const dit = ['ne voit plus la recette', 'peut la lire', 'peut la commenter', 'peut la modifier'];
+        const dit = ['ne voit plus la fiche', 'peut la lire', 'peut la commenter', 'peut la modifier'];
         const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
         [['Léa', 3], ['Karim', 1], ['Jeanne', 0], ['Paul', 0]].forEach(([nom, k]) => {
           const b = root.ownerDocument.createElement('button');
@@ -214,8 +232,8 @@ section button { padding: 0 14px; border-radius: 22px; background: var(--ink); c
       },
     },
     {
-      id: 'enveloppe', name: 'Enveloppe', idea: 'La recette part comme une lettre : on écrit pour qui, elle glisse dedans et le rabat se ferme.',
-      html: fix(`<h2>Pour qui ?</h2><div class="q">${['Léa', 'Karim', 'Mamie'].map((n) => `<button aria-pressed="${n === 'Léa'}">${n}</button>`).join('')}</div><div class="en"><div class="v"><div class="ca"><b>Curry de pois chiches</b><span>35 min, pour 4</span><div class="im">${plat('curry')}</div></div><div class="po"></div><div class="ra"></div><p class="ad"></p></div></div><p class="e" role="status"></p><button class="go">Envoyer</button>`),
+      id: 'enveloppe', name: 'Enveloppe', idea: 'La fiche part comme une lettre : on écrit pour qui, elle glisse dedans et le rabat se ferme.',
+      html: fix(`<h2>Pour qui ?</h2><div class="q">${['Léa', 'Karim', 'Sacha'].map((n) => `<button aria-pressed="${n === 'Léa'}">${n}</button>`).join('')}</div><div class="en"><div class="v"><div class="ca"><b>Guide d’accueil</b><span>35 min, pour 4</span><div class="im">${plat('guide')}</div></div><div class="po"></div><div class="ra"></div><p class="ad"></p></div></div><p class="e" role="status"></p><button class="go">Envoyer</button>`),
       css: `${T}
 .fix { padding: 22px 20px 20px; }
 h2 { font-size: 30px; letter-spacing: -.02em; }
@@ -259,7 +277,7 @@ h2 { font-size: 30px; letter-spacing: -.02em; }
     },
     {
       id: 'crans', name: 'Crans par personne', idea: 'Une ligne par proche. Plus on la tire vers la droite, plus la personne peut agir. Sobre et rapide.',
-      html: fix(`<h2>Partager le curry</h2><div class="l">${[['Léa', 3], ['Karim', 1], ['Jeanne', 0], ['Paul', 2]].map(([n, v]) => `<label style="--v:${v}"><b>${n}</b><output></output><input type="range" min="0" max="3" value="${v}" aria-label="Accès de ${n}"></label>`).join('')}</div><p class="k" aria-hidden="true"><span>rien</span><span>lire</span><span>commenter</span><span>modifier</span></p><div class="b"><button class="go">Copier le lien</button><p class="e" role="status"></p></div>`),
+      html: fix(`<h2>Partager le guide</h2><div class="l">${[['Léa', 3], ['Karim', 1], ['Jeanne', 0], ['Paul', 2]].map(([n, v]) => `<label style="--v:${v}"><b>${n}</b><output></output><input type="range" min="0" max="3" value="${v}" aria-label="Accès de ${n}"></label>`).join('')}</div><p class="k" aria-hidden="true"><span>rien</span><span>lire</span><span>commenter</span><span>modifier</span></p><div class="b"><button class="go">Copier le lien</button><p class="e" role="status"></p></div>`),
       css: `${T}
 .fix { padding: 22px 20px 16px; }
 h2 { font-size: 26px; letter-spacing: -.015em; margin-bottom: 16px; }
@@ -290,7 +308,7 @@ input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opac
     },
     {
       id: 'vu-par', name: 'Vu par eux', idea: 'On regarde la fiche avec les yeux de l’autre. Ce qui lui est caché se plie, on touche le pli pour le montrer.',
-      html: fix(`<div class="f"><h2>Curry de pois chiches</h2>${[['Éléments', '7 ingrédients pour 4'], ['Étapes', '6 étapes, 35 min'], ['Prix', '8 € environ'], ['Ta note', 'Trop salé la dernière fois'], ['Tes photos', '3 photos de la cuisine']].map(([a, b]) => `<div class="l"><p><b>${a}</b><span>${b}</span></p><button>Montrer : ${a.toLowerCase()}</button></div>`).join('')}</div><p class="e" role="status"></p><fieldset><legend>Regarder comme</legend>${['Toi', 'Léa', 'Contacts', 'Inconnu'].map((t, i) => `<label><input type="radio" name="ec-yeux"${i ? '' : ' checked'}>${t}</label>`).join('')}</fieldset>`),
+      html: fix(`<div class="f"><h2>Guide d’accueil</h2>${[['Éléments', '7 éléments pour 4 personnes'], ['Étapes', '6 étapes, 35 min'], ['Prix', '8 € environ'], ['Ta note', 'Trop long la dernière fois'], ['Tes photos', '3 photos de l’atelier']].map(([a, b]) => `<div class="l"><p><b>${a}</b><span>${b}</span></p><button>Montrer : ${a.toLowerCase()}</button></div>`).join('')}</div><p class="e" role="status"></p><fieldset><legend>Regarder comme</legend>${['Toi', 'Léa', 'Contacts', 'Inconnu'].map((t, i) => `<label><input type="radio" name="ec-yeux"${i ? '' : ' checked'}>${t}</label>`).join('')}</fieldset>`),
       css: `${T}
 .f { flex: 1; padding: 20px 20px 0; }
 h2 { font-size: 28px; line-height: 1.06; letter-spacing: -.02em; margin-bottom: 14px; }
@@ -322,7 +340,7 @@ input { position: absolute; opacity: 0; }`,
     },
     {
       id: 'maillon', name: 'Le lien d’abord', idea: 'Le plus courant en premier : deux réglages, un gros bouton. Les maillons se ferment quand le lien existe.',
-      html: fix(`<div class="i"><svg viewBox="0 0 200 90" aria-hidden="true"><rect class="g" x="22" y="22" width="92" height="46" rx="23"/><rect class="k" x="86" y="22" width="92" height="46" rx="23"/></svg></div><h2>Un lien pour ce curry</h2><fieldset><legend>Il permet de</legend>${['lire', 'commenter', 'modifier'].map((t, i) => `<label><input type="radio" name="ec-droit" value="${t}"${i ? '' : ' checked'}>${t}</label>`).join('')}</fieldset><fieldset><legend>Il marche</legend>${['un jour', 'une semaine', 'toujours'].map((t, i) => `<label><input type="radio" name="ec-duree" value="${t}"${i === 1 ? ' checked' : ''}>${t}</label>`).join('')}</fieldset><div class="b"><button class="go">Copier le lien</button><button class="non" hidden>Couper ce lien</button><p class="e" role="status"></p></div>`),
+      html: fix(`<div class="i"><svg viewBox="0 0 200 90" aria-hidden="true"><rect class="g" x="22" y="22" width="92" height="46" rx="23"/><rect class="k" x="86" y="22" width="92" height="46" rx="23"/></svg></div><h2>Un lien pour ce guide</h2><fieldset><legend>Il permet de</legend>${['lire', 'commenter', 'modifier'].map((t, i) => `<label><input type="radio" name="ec-droit" value="${t}"${i ? '' : ' checked'}>${t}</label>`).join('')}</fieldset><fieldset><legend>Il fonctionne</legend>${['un jour', 'une semaine', 'toujours'].map((t, i) => `<label><input type="radio" name="ec-duree" value="${t}"${i === 1 ? ' checked' : ''}>${t}</label>`).join('')}</fieldset><div class="b"><button class="go">Copier le lien</button><button class="non" hidden>Couper ce lien</button><p class="e" role="status"></p></div>`),
       css: `${T}
 .fix { padding: 14px 20px; }
 .i { display: grid; place-items: center; height: 130px; }
@@ -352,7 +370,7 @@ input { position: absolute; opacity: 0; }
           i.classList.add('ok');
           go.textContent = 'Lien copié';
           non.hidden = false;
-          e.textContent = `Qui le reçoit peut ${val('droit')} la recette, ${val('duree') === 'toujours' ? 'sans limite' : `pendant ${val('duree')}`}.`;
+          e.textContent = `Qui le reçoit peut ${val('droit')} la fiche, ${val('duree') === 'toujours' ? 'sans limite' : `pendant ${val('duree')}`}.`;
         });
         non.addEventListener('click', () => { ouvre(); e.textContent = 'Lien coupé. Il ne s’ouvre plus.'; go.focus({ preventScroll: true }); });
         root.querySelectorAll('input').forEach((x) => x.addEventListener('change', ouvre));
@@ -367,7 +385,7 @@ const nouvelle = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Les cinq sources l’une sous l’autre, chacune avec son bouton.',
-      html: tel('<div class="p"><h2>Nouvelle fiche</h2><section><h3>Depuis un lien</h3><div class="r"><input type="url" aria-label="Adresse de la page" placeholder="Adresse de la page"><button class="go">Lire la page</button></div></section><section><h3>Depuis un texte</h3><textarea rows="3" aria-label="Texte de la recette" placeholder="Colle ta recette"></textarea><button>Analyser</button></section><section><h3>À la voix</h3><button class="di">Dicter</button></section><section><h3>Autrement</h3><div class="r"><button>Page blanche</button><button>Un fichier</button></div></section><p class="e" role="status"></p></div>'),
+      html: tel('<div class="p"><h2>Nouvelle fiche</h2><section><h3>Depuis un lien</h3><div class="r"><input type="url" aria-label="Adresse de la page" placeholder="Adresse de la page"><button class="go">Lire la page</button></div></section><section><h3>Depuis un texte</h3><textarea rows="3" aria-label="Texte de la fiche" placeholder="Colle ta fiche"></textarea><button>Analyser</button></section><section><h3>À la voix</h3><button class="di">Dicter</button></section><section><h3>Autrement</h3><div class="r"><button>Page blanche</button><button>Un fichier</button></div></section><p class="e" role="status"></p></div>'),
       css: `${T}
 .p { padding: 20px; }
 h2 { font-size: 28px; letter-spacing: -.015em; }
@@ -390,7 +408,7 @@ textarea + button { margin-top: 8px; }
     },
     {
       id: 'une-boite', name: 'Une seule boîte', idea: 'Un seul champ comprend tout seul : une adresse, un texte ou un nom. Le bouton dit ce qui va se passer.',
-      html: fix('<h2>Qu’est-ce qu’on ajoute ?</h2><div class="z"><textarea aria-label="Lien, texte ou nom du plat" placeholder="Colle un lien, une recette, ou écris un nom"></textarea><p class="k" role="status"></p></div><button class="go"></button><p class="es">Pour essayer</p><div class="q"><button data-t="www.cuisine.exemple/curry">Un lien</button><button data-t="500 g de pois chiches&#10;400 ml de lait de coco&#10;Fais dorer 5 min, puis laisse mijoter.">Un texte</button><button data-t="Curry de mamie">Un nom</button></div><div class="a"><button>Dicter</button><button>Un fichier</button></div>'),
+      html: fix('<h2>Qu’est-ce qu’on ajoute ?</h2><div class="z"><textarea aria-label="Lien, texte ou nom de la tâche" placeholder="Colle un lien, une fiche, ou écris un nom"></textarea><p class="k" role="status"></p></div><button class="go"></button><p class="es">Pour essayer</p><div class="q"><button data-t="www.atelier.exemple/guide">Un lien</button><button data-t="Préparer le badge&#10;Ouvrir les accès&#10;Relire la charte, puis faire signer.">Un texte</button><button data-t="Guide de Sacha">Un nom</button></div><div class="a"><button>Dicter</button><button>Un fichier</button></div>'),
       css: `${T}
 .fix { padding: 24px 20px 0; }
 h2 { font-size: 32px; line-height: 1.05; letter-spacing: -.025em; }
@@ -410,7 +428,7 @@ textarea { display: block; width: 100%; height: 150px; padding: 16px; border: 0;
 @keyframes vient { from { transform: translateY(14px); opacity: 0; } }`,
       js(root) {
         const t = root.querySelector('textarea'), k = root.querySelector('.k'), go = root.querySelector('.go');
-        const cas = { rien: ['Rien encore', 'Ouvrir une page blanche', 'Page blanche ouverte'], lien: ['C’est une adresse', 'Lire la page', 'Lecture de la page…'], texte: ['C’est une recette', 'Ranger ce texte', 'Texte rangé, à relire'], nom: ['C’est un nom de plat', 'Écrire cette fiche', 'Fiche créée'] };
+        const cas = { rien: ['Rien encore', 'Ouvrir une page blanche', 'Page blanche ouverte'], lien: ['C’est une adresse', 'Lire la page', 'Lecture de la page…'], texte: ['C’est une fiche', 'Ranger ce texte', 'Texte rangé, à relire'], nom: ['C’est un nom de tâche', 'Écrire cette fiche', 'Fiche créée'] };
         let n = '';
         const met = (x, mot) => { const s = root.ownerDocument.createElement('span'); s.textContent = mot; x.replaceChildren(s); };
         const lit = () => {
@@ -430,7 +448,7 @@ textarea { display: block; width: 100%; height: 150px; padding: 16px; border: 0;
     },
     {
       id: 'cinq-portes', name: 'Cinq portes', idea: 'Cinq bandes pleine largeur, impossibles à rater. Celle qu’on touche s’ouvre et pousse les autres.',
-      html: fix([['Un lien', 'Lire la page', 'Adresse de la page'], ['Un texte', 'Ranger', 'Ta recette, en vrac'], ['Ta voix', 'Parler', '', 'Raconte-la comme tu veux, je la mets en ordre.'], ['Un fichier', 'Choisir un fichier', '', 'Celui de ton ancienne application.'], ['Une page blanche', 'Commencer', 'Nom du plat']].map(([t, b, c, p], i) => `<section class="s s${i}"${i ? '' : ' data-on'}><button class="t" aria-expanded="${!i}">${t}</button><div class="c">${c ? `<input aria-label="${c}" placeholder="${c}">` : `<p>${p}</p>`}<button class="b">${b}</button></div></section>`).join('')),
+      html: fix([['Un lien', 'Lire la page', 'Adresse de la page'], ['Un texte', 'Ranger', 'Ta fiche, en vrac'], ['Ta voix', 'Parler', '', 'Raconte-la comme tu veux, je la mets en ordre.'], ['Un fichier', 'Choisir un fichier', '', 'Celui de ton ancienne application.'], ['Une page blanche', 'Commencer', 'Nom de la tâche']].map(([t, b, c, p], i) => `<section class="s s${i}"${i ? '' : ' data-on'}><button class="t" aria-expanded="${!i}">${t}</button><div class="c">${c ? `<input aria-label="${c}" placeholder="${c}">` : `<p>${p}</p>`}<button class="b">${b}</button></div></section>`).join('')),
       css: `${T}
 .s { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; transition: flex-grow 380ms cubic-bezier(.4, 0, .1, 1); }
 .s[data-on] { flex-grow: 2.8; }
@@ -460,8 +478,8 @@ input { height: 50px; padding: 0 14px; border: 1.5px solid var(--ink); border-ra
       },
     },
     {
-      id: 'dictee', name: 'Raconte-la', idea: 'Un seul grand rond : on parle, les phrases se posent et deviennent des ingrédients et des étapes.',
-      html: fix(`<h2>Raconte ta recette</h2><ul class="l" aria-live="polite"></ul><button class="m" aria-pressed="false" aria-label="Dicter"><span aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i style="--i:${i}"></i>`).join('')}</span></button><p class="e" role="status">Touche et parle</p><div class="a"><button>Coller</button><button>Écrire</button><button>Fichier</button></div>`),
+      id: 'dictee', name: 'Raconte-la', idea: 'Un seul grand rond : on parle, les phrases se posent et deviennent des éléments et des étapes.',
+      html: fix(`<h2>Raconte ta fiche</h2><ul class="l" aria-live="polite"></ul><button class="m" aria-pressed="false" aria-label="Dicter"><span aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i style="--i:${i}"></i>`).join('')}</span></button><p class="e" role="status">Touche et parle</p><div class="a"><button>Coller</button><button>Écrire</button><button>Fichier</button></div>`),
       css: `${T}
 .fix { align-items: center; padding: 24px 20px 8px; }
 h2 { align-self: start; font-size: 30px; letter-spacing: -.02em; }
@@ -482,7 +500,7 @@ li small { flex: none; font-size: 14px; color: var(--muted); animation: apres 24
 @keyframes voix { from { transform: scaleY(.18); } }`,
       js(root) {
         const m = root.querySelector('.m'), l = root.querySelector('.l'), e = root.querySelector('.e'), doc = root.ownerDocument;
-        const dit = [['Des pois chiches, 500 g', 'ingrédient'], ['Du lait de coco', 'ingrédient'], ['Un oignon', 'ingrédient'], ['Je le fais dorer 5 min', 'étape'], ['Et je laisse mijoter', 'étape']];
+        const dit = [['Un badge d’accès', 'élément'], ['Un ordinateur portable', 'élément'], ['Un casque', 'élément'], ['J’ouvre les accès', 'étape'], ['Et je présente l’équipe', 'étape']];
         let n = 0, t;
         const fin = () => { clearTimeout(t); m.setAttribute('aria-pressed', false); m.setAttribute('aria-label', 'Dicter'); e.textContent = n === dit.length ? 'Fiche prête à relire' : n ? 'Touche pour continuer' : 'Touche et parle'; };
         const suite = () => {
@@ -507,7 +525,7 @@ li small { flex: none; font-size: 14px; color: var(--muted); animation: apres 24
     },
     {
       id: 'tri', name: 'Le texte se trie', idea: 'On colle en vrac. Chaque ligne quitte le tas et rejoint sa partie : on voit ce qui a été compris.',
-      html: fix(`<div class="h"><h2>Ton texte</h2><button class="go">Ranger</button></div><div class="v">${[['s', 'Le curry de mamie'], ['i', '500 g de pois chiches'], ['e', 'Émincer deux oignons'], ['i', '400 ml de lait de coco'], ['e', 'Laisser mijoter 15 min'], ['x', 'Partagez cette recette !'], ['i', '1 citron vert']].map(([k, t]) => `<button class="o" data-k="${k}" disabled>${t}</button>`).join('')}</div>${[['s', 'Nom'], ['i', 'Éléments'], ['e', 'Étapes'], ['x', 'Laissé de côté']].map(([k, t]) => `<div class="c" data-c="${k}"><h3>${t}</h3></div>`).join('')}<p class="e" role="status">7 lignes en vrac.</p>`),
+      html: fix(`<div class="h"><h2>Ton texte</h2><button class="go">Ranger</button></div><div class="v">${[['s', 'Le guide de Sacha'], ['i', 'Un badge d’accès'], ['e', 'Créer les comptes'], ['i', 'Un ordinateur portable'], ['e', 'Présenter l’équipe'], ['x', 'Partagez cette fiche !'], ['i', '1 casque audio']].map(([k, t]) => `<button class="o" data-k="${k}" disabled>${t}</button>`).join('')}</div>${[['s', 'Nom'], ['i', 'Éléments'], ['e', 'Étapes'], ['x', 'Laissé de côté']].map(([k, t]) => `<div class="c" data-c="${k}"><h3>${t}</h3></div>`).join('')}<p class="e" role="status">7 lignes en vrac.</p>`),
       css: `${T}
 .fix { padding: 18px 20px 12px; }
 .h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -554,7 +572,7 @@ h3 { font-size: 14px; color: var(--muted); font-weight: 600; }
     },
     {
       id: 'fiche-vide', name: 'Fiche à remplir', idea: 'Pas de choix au départ : la fiche est déjà là, en pointillé. On touche un vide et il se remplit.',
-      html: fix(`<button class="im" aria-label="Choisir l’image" aria-pressed="false"><span>Touche pour l’image</span>${plat('curry')}</button><input class="ti" aria-label="Nom du plat" placeholder="Nom du plat"><div class="g"><button class="ca" data-f="4 personnes">Pour combien ?</button><button class="ca" data-f="35 min">Quelle durée ?</button></div><h3>Éléments</h3>${['500 g de pois chiches', '400 ml de lait de coco'].map((t) => `<button class="ca" data-f="${t}">Ajouter un élément</button>`).join('')}<h3>Étapes</h3><button class="ca" data-f="Fais dorer, puis mijoter">Écrire une étape</button><div class="b"><i></i><p role="status"></p></div>`),
+      html: fix(`<button class="im" aria-label="Choisir l’image" aria-pressed="false"><span>Touche pour l’image</span>${plat('guide')}</button><input class="ti" aria-label="Nom de la tâche" placeholder="Nom de la tâche"><div class="g"><button class="ca" data-f="4 personnes">Pour combien ?</button><button class="ca" data-f="35 min">Quelle durée ?</button></div><h3>Éléments</h3>${['Un badge d’accès', 'Un ordinateur portable'].map((t) => `<button class="ca" data-f="${t}">Ajouter un élément</button>`).join('')}<h3>Étapes</h3><button class="ca" data-f="Ouvrir les accès, puis présenter">Écrire une étape</button><div class="b"><i></i><p role="status"></p></div>`),
       css: `${T}
 .fix { padding: 0 20px; }
 .im { flex: none; display: grid; place-items: center; height: 170px; margin: 0 -20px; border-bottom: 2px dashed var(--muted); background: var(--sunken); overflow: hidden; }
@@ -592,8 +610,8 @@ h3 { margin: 12px 0 4px; font-size: 16px; }
       },
     },
     {
-      id: 'comme', name: 'Comme une autre', idea: 'On part d’un plat qu’on fait déjà et on dit ce qui change. La plupart des recettes naissent comme ça.',
-      html: fix(`<h2>Comme</h2><div class="s" tabindex="0" role="group" aria-label="Plat de départ, flèches pour changer">${[['curry', 'le curry'], ['gratin', 'le gratin'], ['soupe', 'la soupe'], ['tarte', 'la tarte']].map(([d, t]) => `<div class="k" data-n="${t}">${plat(d)}<b>${t}</b></div>`).join('')}</div><h2>mais</h2><div class="q">${['pour 6', 'plus vite', 'sans four', 'sans noix', 'moins cher', 'de saison'].map((t) => `<button aria-pressed="false">${t}</button>`).join('')}</div><div class="b"><p role="status"></p><button class="go">Créer la fiche</button></div>`),
+      id: 'comme', name: 'Comme une autre', idea: 'On part d’une tâche qu’on fait déjà et on dit ce qui change. La plupart des fiches naissent comme ça.',
+      html: fix(`<h2>Comme</h2><div class="s" tabindex="0" role="group" aria-label="Tâche de départ, flèches pour changer">${[['guide', 'le guide'], ['bilan', 'le bilan'], ['charte', 'la charte'], ['revue', 'la revue']].map(([d, t]) => `<div class="k" data-n="${t}">${plat(d)}<b>${t}</b></div>`).join('')}</div><h2>mais</h2><div class="q">${['pour 6', 'plus vite', 'sans réunion', 'sans annexe', 'moins cher', 'ce mois-ci'].map((t) => `<button aria-pressed="false">${t}</button>`).join('')}</div><div class="b"><p role="status"></p><button class="go">Créer la fiche</button></div>`),
       css: `${T}
 .fix { padding: 20px 0; }
 h2 { padding: 0 20px; font-size: 38px; line-height: 1; letter-spacing: -.03em; }
@@ -653,7 +671,7 @@ input[hidden] { display: none; }
 @keyframes entre { from { transform: translateY(50px); opacity: 0; } }
 @keyframes monte { from { transform: translateY(170px) scale(1.4); transform-origin: 0 50%; opacity: .2; } }`,
       js(root) {
-        const q = [['C’est quoi, ce plat ?', 'Curry de mamie', 'Plat'], ['Avec quoi ?', 'pois chiches, coco, oignon', 'Avec'], ['Comment tu fais ?', 'je fais dorer, puis mijoter', 'Geste']];
+        const q = [['C’est quoi, cette tâche ?', 'Guide de Sacha', 'Plat'], ['Avec quoi ?', 'badge, portable, casque', 'Avec'], ['Comment tu fais ?', 'j’ouvre les accès, puis je présente', 'Geste']];
         const f = root.querySelector('.f'), form = root.querySelector('form'), l = root.querySelector('label'), i = root.querySelector('input'), av = root.querySelector('.av'), go = root.querySelector('.go'), so = root.querySelector('.so'), doc = root.ownerDocument;
         const rep = [];
         const pose = () => {
@@ -696,7 +714,7 @@ const alertes = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Une liste, les boutons sous chaque alerte, une image quand il n’y a plus rien.',
-      html: tel(`<div class="p"><h2>Alertes</h2><ul>${[['Karim veut voir ta tarte aux poireaux.', 'Accepter', 'Refuser'], ['Léa propose moins de sel dans le curry.', 'Accepter', 'Refuser'], ['Deux quantités à relire dans le gratin.', 'Relire'], ['La crème se périme demain.', 'Marquer comme vu']].map(([t, ...b]) => `<li><p>${t}</p>${b.map((x) => `<button>${x}</button>`).join('')}</li>`).join('')}</ul><div class="v" hidden><div class="im">${plat('omelette')}</div><p>Rien ne t’attend. Bon appétit.</p></div><p class="sr" role="status"></p></div>`),
+      html: tel(`<div class="p"><h2>Alertes</h2><ul>${[['Karim veut voir ta revue de projet.', 'Accepter', 'Refuser'], ['Léa propose moins de détails dans le guide.', 'Accepter', 'Refuser'], ['Deux quantités à relire dans le bilan.', 'Relire'], ['Le budget expire demain.', 'Marquer comme vu']].map(([t, ...b]) => `<li><p>${t}</p>${b.map((x) => `<button>${x}</button>`).join('')}</li>`).join('')}</ul><div class="v" hidden><div class="im">${plat('budget')}</div><p>Rien ne t’attend. Bonne journée.</p></div><p class="sr" role="status"></p></div>`),
       css: `${T}
 .p { padding: 20px; }
 h2 { font-size: 28px; letter-spacing: -.015em; }
@@ -716,8 +734,8 @@ li button:first-of-type { background: var(--accent); border-color: var(--accent)
       },
     },
     {
-      id: 'frigo', name: 'Sur le frigo', idea: 'Des mots tenus par des aimants. Répondre décolle le papier, et la porte se vide sous tes yeux.',
-      html: fix(`<div class="po"><h2></h2>${[['Karim', 'veut voir ta tarte', 'Oui', 'Non'], ['Léa', 'mettrait moins de sel dans le curry', 'D’accord', 'Non'], ['Gratin', 'deux quantités à relire', 'Relire'], ['Crème', 'à finir demain', 'Vu']].map(([n, t, ...b], i) => `<article class="n${i}"><i></i><b>${n}</b><p>${t}</p><div>${b.map((x) => `<button aria-label="${n} : ${x}">${x}</button>`).join('')}</div></article>`).join('')}<span class="pg"></span></div><button class="an" hidden>Recoller le dernier</button>`),
+      id: 'tableau-blanc', name: 'Au tableau blanc', idea: 'Des mots tenus par des aimants. Répondre décolle le papier, et le tableau se vide sous tes yeux.',
+      html: fix(`<div class="po"><h2></h2>${[['Karim', 'veut voir ta revue', 'Oui', 'Non'], ['Léa', 'mettrait moins de détails dans le guide', 'D’accord', 'Non'], ['Bilan', 'deux quantités à relire', 'Relire'], ['Budget', 'à valider demain', 'Vu']].map(([n, t, ...b], i) => `<article class="n${i}"><i></i><b>${n}</b><p>${t}</p><div>${b.map((x) => `<button aria-label="${n} : ${x}">${x}</button>`).join('')}</div></article>`).join('')}<span class="pg"></span></div><button class="an" hidden>Recoller le dernier</button>`),
       css: `${T}
 .po { position: relative; flex: 1; margin: 12px 12px 0; padding: 16px; border: 2px solid var(--ink); border-bottom-width: 6px; border-radius: 22px 22px 6px 6px; background: var(--sunken); overflow: hidden; }
 h2 { font-size: 24px; letter-spacing: -.01em; }
@@ -761,7 +779,7 @@ h2 { margin: auto 22px 10px; font-size: 40px; line-height: 1.04; letter-spacing:
 .d [hidden] { display: none; }
 @keyframes vient { from { transform: translateX(60px); opacity: 0; } }`,
       js(root) {
-        const q = [['Karim peut voir ta tarte ?', 'Il ne verra que cette recette.', 'Non', 'Oui'], ['Moins de sel dans le curry ?', 'Léa propose 1 pincée au lieu de 2.', 'Garder 2', 'Mettre 1'], ['Combien de crème dans le gratin ?', 'La page disait 20 ou 25 cl.', '20 cl', '25 cl'], ['La crème se périme demain.', 'Le gratin la finirait ce soir.', 'Tant pis', 'Gratin ce soir']];
+        const q = [['Karim peut voir ta revue ?', 'Il ne verra que cette fiche.', 'Non', 'Oui'], ['Moins de détails dans le guide ?', 'Léa propose 1 ppage au lieu de 2.', 'Garder 2', 'Mettre 1'], ['Combien de postes dans le bilan ?', 'La page disait 20 ou 25 postes.', '20 postes', '25 postes'], ['Le budget expire demain.', 'Le bilan le clôturerait ce soir.', 'Tant pis', 'Bilan ce soir']];
         const c = root.querySelector('.c'), h = root.querySelector('h2'), s = root.querySelector('.s'), b = [...root.querySelectorAll('button')];
         let n = 0;
         const pose = () => {
@@ -776,8 +794,8 @@ h2 { margin: auto 22px 10px; font-size: 40px; line-height: 1.04; letter-spacing:
       },
     },
     {
-      id: 'taille', name: 'Du plus pressé', idea: 'La taille du texte dit l’urgence : ce qui périme ce soir est énorme, le reste attend en petit.',
-      html: fix(`<div class="l">${[['La crème, c’est demain', 'Dernier jour', ['Vu', 'Trouver un plat']], ['Karim attend ta tarte', 'Depuis hier', ['Refuser', 'Accepter']], ['Léa mettrait moins de sel', 'Cette semaine', ['Refuser', 'Accepter']], ['Deux quantités à relire', 'Quand tu veux', ['Plus tard', 'Relire']]].map(([t, q, b], i) => `<section class="t${i}"><button class="o" aria-expanded="${!i}"><small>${q}</small><b>${t}</b></button><div class="r"><div>${b.map((x) => `<button>${x}</button>`).join('')}</div></div></section>`).join('')}</div><p class="e" role="status"></p>`),
+      id: 'taille', name: 'Du plus pressé', idea: 'La taille du texte dit l’urgence : ce qui expire ce soir est énorme, le reste attend en petit.',
+      html: fix(`<div class="l">${[['Le budget, c’est demain', 'Dernier jour', ['Vu', 'Trouver une tâche']], ['Karim attend ta revue', 'Depuis hier', ['Refuser', 'Accepter']], ['Léa mettrait moins de détails', 'Cette semaine', ['Refuser', 'Accepter']], ['Deux quantités à relire', 'Quand tu veux', ['Plus tard', 'Relire']]].map(([t, q, b], i) => `<section class="t${i}"><button class="o" aria-expanded="${!i}"><small>${q}</small><b>${t}</b></button><div class="r"><div>${b.map((x) => `<button>${x}</button>`).join('')}</div></div></section>`).join('')}</div><p class="e" role="status"></p>`),
       css: `${T}
 .fix { padding: 12px 20px; }
 .l { flex: 1; }
@@ -811,7 +829,7 @@ section { border-bottom: 1.5px solid var(--ink); }
     },
     {
       id: 'visages', name: 'Par personne', idea: 'On choisit un visage, on lit ce qu’il demande et on lui répond comme dans une conversation.',
-      html: fix(`<div class="h" role="group" aria-label="Qui a écrit">${[['Léa', 2], ['Karim', 1], ['Frigo', 1]].map(([n, k], i) => `<button aria-pressed="${!i}"><i>${n[0]}<em>${k}</em></i>${n}</button>`).join('')}</div><div class="f" aria-live="polite"></div>`),
+      html: fix(`<div class="h" role="group" aria-label="Qui a écrit">${[['Léa', 2], ['Karim', 1], ['Stock', 1]].map(([n, k], i) => `<button aria-pressed="${!i}"><i>${n[0]}<em>${k}</em></i>${n}</button>`).join('')}</div><div class="f" aria-live="polite"></div>`),
       css: `${T}
 .h { display: flex; gap: 6px; padding: 16px 14px 12px; border-bottom: 1.5px solid var(--ink); }
 .h button { display: grid; justify-items: center; gap: 6px; width: 92px; }
@@ -828,7 +846,7 @@ em[hidden] { display: none; }
 @keyframes g { from { transform: scale(.6); opacity: 0; } }`,
       js(root) {
         const doc = root.ownerDocument, f = root.querySelector('.f'), h = [...root.querySelectorAll('.h button')];
-        const fil = [[{ t: 'Je mettrais une seule pincée de sel dans le curry.', r: ['D’accord, une', 'Je garde deux'] }, { t: 'Tu me laisses modifier le gratin ?', r: ['Vas-y', 'Pas celui-là'] }], [{ t: 'Je peux voir ta tarte aux poireaux ?', r: ['Bien sûr', 'Pas encore'] }], [{ t: 'La crème se périme demain.', r: ['Vu', 'Trouve un plat'] }]];
+        const fil = [[{ t: 'Je mettrais une seule page dans le guide.', r: ['D’accord, une', 'Je garde deux'] }, { t: 'Tu me laisses modifier le bilan ?', r: ['Vas-y', 'Pas celui-là'] }], [{ t: 'Je peux voir ta revue de projet ?', r: ['Bien sûr', 'Pas encore'] }], [{ t: 'Le budget expire demain.', r: ['Vu', 'Trouve une tâche'] }]];
         let n = 0;
         const bulle = (c, t) => { const p = doc.createElement('p'); p.className = c; p.textContent = t; return p; };
         const choix = (x) => { const d = doc.createElement('div'); d.className = 'r'; x.r.forEach((t) => { const b = doc.createElement('button'); b.textContent = t; b.addEventListener('click', () => { x.dit = t; d.replaceWith(bulle('a', t)); compte(); h[n].focus({ preventScroll: true }); }); d.append(b); }); return d; };
@@ -841,7 +859,7 @@ em[hidden] { display: none; }
     },
     {
       id: 'glisser', name: 'D’un geste', idea: 'On pousse la ligne à droite pour dire oui, à gauche pour dire non. Un simple toucher montre les deux boutons.',
-      html: fix(`<h2>À trancher</h2><ul>${[['Karim', 'veut voir ta tarte'], ['Léa', 'mettrait moins de sel'], ['Jeanne', 'rejoint la famille'], ['Paul', 'partage son dahl']].map(([n, t]) => `<li><span class="oui">Oui</span><span class="non">Non</span><button class="g" aria-expanded="false"><b>${n}</b>${t}</button><div class="b"><button data-r="non">Non</button><button data-r="oui">Oui</button></div></li>`).join('')}</ul><p class="e" role="status">Pousse une ligne, ou touche-la.</p>`),
+      html: fix(`<h2>À trancher</h2><ul>${[['Karim', 'veut voir ta revue'], ['Léa', 'mettrait moins de détails'], ['Jeanne', 'rejoint le projet'], ['Paul', 'partage son retour']].map(([n, t]) => `<li><span class="oui">Oui</span><span class="non">Non</span><button class="g" aria-expanded="false"><b>${n}</b>${t}</button><div class="b"><button data-r="non">Non</button><button data-r="oui">Oui</button></div></li>`).join('')}</ul><p class="e" role="status">Pousse une ligne, ou touche-la.</p>`),
       css: `${T}
 .fix { padding: 22px 0 0; }
 h2 { padding: 0 20px 14px; font-size: 30px; letter-spacing: -.02em; }
@@ -898,7 +916,7 @@ li:has([aria-expanded=true]) { grid-template-rows: 84px 56px; }
     },
     {
       id: 'groupes', name: 'D’un seul coup', idea: 'Les alertes du même genre se règlent ensemble. Trois boutons au lieu de sept, et chaque groupe se résume en une ligne.',
-      html: fix(`<h2><output>7</output> alertes, 3 décisions</h2>${[['3 personnes veulent voir une recette', 'Karim, Jeanne, Paul', 'Accepter les 3', 'Acceptées'], ['2 quantités sont à relire', 'Gratin, soupe de lentilles', 'Relire à la suite', 'Relues'], ['2 produits périment bientôt', 'Crème, coriandre', 'Les mettre au menu', 'Au menu']].map(([t, d, b, f], i) => `<section data-n="${[3, 2, 2][i]}"><h3>${t}</h3><p>${d}</p><button aria-pressed="false" data-f="${f}" data-b="${b}">${b}</button></section>`).join('')}<p class="e" role="status"></p>`),
+      html: fix(`<h2><output>7</output> alertes, 3 décisions</h2>${[['3 personnes veulent voir une fiche', 'Karim, Jeanne, Paul', 'Accepter les 3', 'Acceptées'], ['2 quantités sont à relire', 'Bilan, charte d’équipe', 'Relire à la suite', 'Relues'], ['2 licences expirent bientôt', 'Design, visio', 'Les mettre au planning', 'Au planning']].map(([t, d, b, f], i) => `<section data-n="${[3, 2, 2][i]}"><h3>${t}</h3><p>${d}</p><button aria-pressed="false" data-f="${f}" data-b="${b}">${b}</button></section>`).join('')}<p class="e" role="status"></p>`),
       css: `${T}
 .fix { padding: 24px 20px 16px; }
 h2 { margin-bottom: 10px; font-size: 30px; line-height: 1.06; letter-spacing: -.025em; }
@@ -926,8 +944,8 @@ section:has([aria-pressed=true]) p { height: 0; padding: 0; }
       },
     },
     {
-      id: 'avant-apres', name: 'On voit l’effet', idea: 'Au lieu d’une phrase, l’alerte montre ce qui changera dans ta recette. On bascule, on compare, on garde.',
-      html: fix(`<div class="h"><p>Léa propose</p><h2>Moins de sel dans le curry</h2></div><div class="z" data-v="ap"><div class="se" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="q"><b>4 pincées</b><b>2 pincées</b></p><div class="im">${plat('curry')}</div></div><fieldset><legend class="sr">Comparer</legend><label><input type="radio" name="ec-av" value="av">Avant</label><label><input type="radio" name="ec-av" value="ap" checked>Après</label></fieldset><div class="b"><button>Garder avant</button><button class="go">Garder après</button></div><p class="e" role="status">1 proposition sur 1</p>`),
+      id: 'avant-apres', name: 'On voit l’effet', idea: 'Au lieu d’une phrase, l’alerte montre ce qui changera dans ta fiche. On bascule, on compare, on garde.',
+      html: fix(`<div class="h"><p>Léa propose</p><h2>Moins de détails dans le guide</h2></div><div class="z" data-v="ap"><div class="se" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="q"><b>4 pages</b><b>2 pages</b></p><div class="im">${plat('guide')}</div></div><fieldset><legend class="sr">Comparer</legend><label><input type="radio" name="ec-av" value="av">Avant</label><label><input type="radio" name="ec-av" value="ap" checked>Après</label></fieldset><div class="b"><button>Garder avant</button><button class="go">Garder après</button></div><p class="e" role="status">1 proposition sur 1</p>`),
       css: `${T}
 .fix { padding: 22px 20px 14px; }
 h2 { font-size: 30px; line-height: 1.06; letter-spacing: -.02em; }
@@ -953,7 +971,7 @@ input { position: absolute; opacity: 0; }
         const z = root.querySelector('.z'), e = root.querySelector('.e'), r = [...root.querySelectorAll('input')];
         const va = (v) => { z.dataset.v = v; r.forEach((x) => { x.checked = x.value === v; }); };
         r.forEach((x) => x.addEventListener('change', () => { va(x.value); e.textContent = '1 proposition sur 1'; }));
-        root.querySelectorAll('.b button').forEach((b, i) => b.addEventListener('click', () => { va(i ? 'ap' : 'av'); e.textContent = i ? 'Ta recette passe à 2 pincées. Léa est prévenue.' : 'Ta recette garde 4 pincées. Léa est prévenue.'; }));
+        root.querySelectorAll('.b button').forEach((b, i) => b.addEventListener('click', () => { va(i ? 'ap' : 'av'); e.textContent = i ? 'Ta fiche passe à 2 pages. Léa est prévenue.' : 'Ta fiche garde 4 pages. Léa est prévenue.'; }));
       },
     },
   ],
@@ -991,7 +1009,7 @@ section { margin-top: 14px; padding: 0 14px 14px; border: 1.5px solid var(--aler
     },
     {
       id: 'carte', name: 'Carte à deux faces', idea: 'Devant, ce que les autres voient de toi. On retourne la carte pour l’adresse, le code et le reste.',
-      html: fix('<h2>Ta carte</h2><div class="s"><div class="k"><div class="fa"><span class="ro" aria-hidden="true">C</span><input class="n" aria-label="Ton nom" value="Camille" autocomplete="off"><p>41 recettes, 6 partagées</p><p>Cuisine pour quatre</p></div><div class="fa do" inert><h3>Rien que pour toi</h3><p><b>camille@exemple.fr</b>vérifiée</p><p><b>12 pages lues sur 20</b>remises à zéro le 1er</p><label><input type="checkbox" role="switch"><span>Carte introuvable</span></label></div></div></div><button class="go">Retourner la carte</button><button class="su">Supprimer mon compte</button><p class="e" role="status"></p>'),
+      html: fix('<h2>Ta carte</h2><div class="s"><div class="k"><div class="fa"><span class="ro" aria-hidden="true">C</span><input class="n" aria-label="Ton nom" value="Camille" autocomplete="off"><p>41 fiches, 6 partagées</p><p>Travaille à quatre</p></div><div class="fa do" inert><h3>Rien que pour toi</h3><p><b>camille@exemple.fr</b>vérifiée</p><p><b>12 pages lues sur 20</b>remises à zéro le 1er</p><label><input type="checkbox" role="switch"><span>Carte introuvable</span></label></div></div></div><button class="go">Retourner la carte</button><button class="su">Supprimer mon compte</button><p class="e" role="status"></p>'),
       css: `${T}
 .fix { padding: 22px 20px 12px; }
 h2 { font-size: 30px; letter-spacing: -.02em; }
@@ -1023,7 +1041,7 @@ h2 { font-size: 30px; letter-spacing: -.02em; }
     },
     {
       id: 'lignes', name: 'Une ligne par chose', idea: 'Tout tient en cinq lignes : la réponse se lit sans ouvrir, et la ligne touchée devient le champ.',
-      html: fix(`<h2>Camille</h2><div class="l">${[['Nom', 'Camille Morel'], ['E-mail', 'camille@exemple.fr'], ['Cuisine pour', '4 personnes'], ['Évite', 'noix, coriandre']].map(([a, b]) => `<div class="r"><button aria-expanded="false"><span>${a}</span><b>${b}</b></button><form><input aria-label="${a}" value="${b}" autocomplete="off"><button>OK</button></form></div>`).join('')}<button class="pr" aria-pressed="false"><span>Mode privé</span><b>non</b></button></div><p class="e" role="status"></p><button class="fi">Fermer mon compte</button>`),
+      html: fix(`<h2>Camille</h2><div class="l">${[['Nom', 'Camille Morel'], ['E-mail', 'camille@exemple.fr'], ['Travaille avec', '4 personnes'], ['Évite', 'lundi, soirées']].map(([a, b]) => `<div class="r"><button aria-expanded="false"><span>${a}</span><b>${b}</b></button><form><input aria-label="${a}" value="${b}" autocomplete="off"><button>OK</button></form></div>`).join('')}<button class="pr" aria-pressed="false"><span>Mode privé</span><b>non</b></button></div><p class="e" role="status"></p><button class="fi">Fermer mon compte</button>`),
       css: `${T}
 .fix { padding: 24px 20px 10px; }
 h2 { margin-bottom: 14px; font-size: 44px; line-height: 1; letter-spacing: -.035em; }
@@ -1057,7 +1075,7 @@ form button:focus-visible { outline-color: var(--accent-ink); outline-offset: -6
       },
     },
     {
-      id: 'bocaux', name: 'Bocaux', idea: 'Ce qu’il te reste ce mois-ci se voit au niveau des bocaux. Celui qui se vide change de couleur.',
+      id: 'colonnes', name: 'Colonnes', idea: 'Ce qu’il te reste ce mois-ci se voit au niveau des colonnes. Celle qui se vide change de couleur.',
       html: fix(`<h2>Il te reste, Camille</h2><div class="b">${[['Pages', 8, 20], ['Photos', 3, 30], ['Dictées', 9, 10]].map(([t, r, m], i) => `<button data-r="${r}" data-m="${m}" aria-pressed="${!i}" style="--n:${r / m}"><i><em></em></i><b>${r}</b>${t}</button>`).join('')}</div><p class="e" role="status"></p><div class="p"><p><b>camille@exemple.fr</b><br>adresse vérifiée</p><button>Changer</button></div><div class="p"><p><b>Mode privé</b><br><span class="et">Tes contacts te trouvent</span></p><button aria-pressed="false">Activer</button></div><button class="su">Supprimer mon compte</button>`),
       css: `${T}
 .fix { padding: 22px 20px 6px; }
@@ -1089,7 +1107,7 @@ em::before { content: ""; position: absolute; inset: 0; background: var(--accent
     },
     {
       id: 'rideau', name: 'Rideau', idea: 'Le mode privé est la grande affaire de la page : on tire le rideau, et on voit ce que les autres ne voient plus.',
-      html: fix('<div class="sc"><div class="vu"><b>Camille Morel</b><p>41 recettes, 6 partagées</p><p>Cuisine pour quatre, évite les noix</p></div><div class="ri g" aria-hidden="true"></div><div class="ri d2" aria-hidden="true"></div></div><button class="ti" aria-pressed="false"><b>Tirer le rideau</b><span>Tes contacts peuvent te voir</span></button><div class="l"><button>Changer de nom ou d’adresse<b>›</b></button><button>Ce qu’il me reste ce mois-ci<b>›</b></button><button class="su">Partir et tout effacer<b>›</b></button></div><p class="e" role="status"></p>'),
+      html: fix('<div class="sc"><div class="vu"><b>Camille Morel</b><p>41 fiches, 6 partagées</p><p>Travaille à quatre, évite le lundi</p></div><div class="ri g" aria-hidden="true"></div><div class="ri d2" aria-hidden="true"></div></div><button class="ti" aria-pressed="false"><b>Tirer le rideau</b><span>Tes contacts peuvent te voir</span></button><div class="l"><button>Changer de nom ou d’adresse<b>›</b></button><button>Ce qu’il me reste ce mois-ci<b>›</b></button><button class="su">Partir et tout effacer<b>›</b></button></div><p class="e" role="status"></p>'),
       css: `${T}
 .sc { position: relative; height: 270px; border-bottom: 2px solid var(--ink); background: color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 40%, var(--surface)); overflow: hidden; }
 .vu { display: grid; align-content: center; height: 100%; padding: 0 44px; text-align: center; }
@@ -1130,7 +1148,7 @@ section button { position: relative; padding: 0 14px; border: 2px solid currentC
       js(root) {
         const de = root.querySelector('.de div'), da = root.querySelector('.da div'), e = root.querySelector('.b p'), tout = root.querySelector('.b button');
         const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const b = [['Camille', 1], ['41 recettes', 1], ['Tes notes', 0], ['camille@exemple.fr', 0], ['Ce que tu évites', 0], ['Ta ville', 1], ['Tes photos', 0]].map(([t, v]) => { const x = root.ownerDocument.createElement('button'); x.textContent = t; (v ? de : da).append(x); return x; });
+        const b = [['Camille', 1], ['41 fiches', 1], ['Tes notes', 0], ['camille@exemple.fr', 0], ['Ce que tu évites', 0], ['Ta ville', 1], ['Tes photos', 0]].map(([t, v]) => { const x = root.ownerDocument.createElement('button'); x.textContent = t; (v ? de : da).append(x); return x; });
         const ton = (d) => { const s = getComputedStyle(d.parentElement); return { color: s.color, backgroundColor: s.backgroundColor }; };
         const bouge = (faire) => {
           const a = b.map((x) => x.getBoundingClientRect()), avant = b.map((x) => x.parentElement);
@@ -1146,8 +1164,8 @@ section button { position: relative; padding: 0 14px; border: 2px solid currentC
       },
     },
     {
-      id: 'mois', name: 'Ton mois', idea: 'La page s’ouvre sur ce que tu as cuisiné, jour par jour. Les réglages passent après, en bas.',
-      html: fix(`<h2><output>22</output> repas maison en décembre</h2><div class="m">${Array.from({ length: 31 }, (_, i) => { const v = [2, 0, 1, 1, 0, 2, 2, 1, 0, 1, 1, 0, 2, 2, 0, 1, 1, 1, 0, 2, 1, 1, 0][i]; return v === undefined ? `<span>${i + 1}</span>` : `<button data-v="${v}" style="--i:${i}" aria-label="${i + 1} décembre">${i + 1}</button>`; }).join('')}</div><p class="e" role="status">Touche un jour.</p><div class="q"><p><b>12</b> pages sur 20</p><p><b>27</b> photos sur 30</p></div><div class="r"><button>Nom et e-mail</button><button aria-pressed="false">Mode privé</button><button class="su">Partir</button></div>`),
+      id: 'mois', name: 'Ton mois', idea: 'La page s’ouvre sur ce que tu as terminé, jour par jour. Les réglages passent après, en bas.',
+      html: fix(`<h2><output>22</output> créneaux bouclés en décembre</h2><div class="m">${Array.from({ length: 31 }, (_, i) => { const v = [2, 0, 1, 1, 0, 2, 2, 1, 0, 1, 1, 0, 2, 2, 0, 1, 1, 1, 0, 2, 1, 1, 0][i]; return v === undefined ? `<span>${i + 1}</span>` : `<button data-v="${v}" style="--i:${i}" aria-label="${i + 1} décembre">${i + 1}</button>`; }).join('')}</div><p class="e" role="status">Touche un jour.</p><div class="q"><p><b>12</b> pages sur 20</p><p><b>27</b> photos sur 30</p></div><div class="r"><button>Nom et e-mail</button><button aria-pressed="false">Mode privé</button><button class="su">Partir</button></div>`),
       css: `${T}
 .fix { padding: 22px 20px 0; }
 h2 { font-size: 24px; line-height: 1.05; letter-spacing: -.02em; }
@@ -1173,7 +1191,7 @@ output { display: block; font-size: 88px; line-height: .9; letter-spacing: -.06e
 @keyframes pousse { from { transform: scale(0); } }`,
       js(root) {
         const e = root.querySelector('.e'), j = [...root.querySelectorAll('.m button')], [nom, pr, su] = root.querySelectorAll('.r button');
-        const dit = ['pas cuisiné, et c’est très bien.', 'un repas maison.', 'deux repas maison.'];
+        const dit = ['rien de bouclé, et c’est très bien.', 'un créneau bouclé.', 'deux créneaux bouclés.'];
         j.forEach((b, i) => b.addEventListener('click', () => { j.forEach((x) => x.setAttribute('aria-pressed', x === b)); e.textContent = `Le ${i + 1} : ${dit[b.dataset.v]}`; }));
         nom.addEventListener('click', () => { e.textContent = 'Camille Morel, camille@exemple.fr.'; });
         pr.addEventListener('click', () => { const v = pr.getAttribute('aria-pressed') !== 'true'; pr.setAttribute('aria-pressed', v); e.textContent = v ? 'Personne ne peut te trouver.' : 'Tes contacts peuvent te trouver.'; });
@@ -1182,7 +1200,7 @@ output { display: block; font-size: 88px; line-height: .9; letter-spacing: -.06e
     },
     {
       id: 'depart', name: 'Départ honnête', idea: 'Avant de partir, tu vois ce qui disparaît et tu peux l’emporter. On garde le doigt appuyé : jamais par erreur.',
-      html: fix(`<h2>Partir ?</h2><p class="i">Voici ce qui s’efface avec ton compte.</p><ul>${[['41 recettes', 'recettes'], ['12 semaines de menus', 'menus'], ['86 photos', 'photos']].map(([t]) => `<li><b>${t}</b><button aria-pressed="false">Emporter</button></li>`).join('')}</ul><p class="e" role="status">Rien n’est encore effacé.</p><button class="su"><span>Garder appuyé pour effacer</span></button><button class="re">Je reste</button>`),
+      html: fix(`<h2>Partir ?</h2><p class="i">Voici ce qui s’efface avec ton compte.</p><ul>${[['41 fiches', 'fiches'], ['12 semaines de planning', 'plannings'], ['86 photos', 'photos']].map(([t]) => `<li><b>${t}</b><button aria-pressed="false">Emporter</button></li>`).join('')}</ul><p class="e" role="status">Rien n’est encore effacé.</p><button class="su"><span>Garder appuyé pour effacer</span></button><button class="re">Je reste</button>`),
       css: `${T}
 .fix { padding: 26px 20px 12px; }
 h2 { font-size: 52px; line-height: 1; letter-spacing: -.04em; }
@@ -1222,7 +1240,7 @@ const editeur = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Un bloc par élément avec tous ses champs et ses trois boutons.',
-      html: tel(`<div class="p"><input class="ti" aria-label="Titre" value="Curry de pois chiches"><h3>Éléments</h3><div class="l">${[['Pois chiches', '500', 'g'], ['Lait de coco', '400', 'ml']].map(([n, q, u]) => `<div class="k"><input aria-label="Nom" value="${n}"><div><input aria-label="Quantité" value="${q}"><input aria-label="Unité" value="${u}"><button aria-label="Monter">↑</button><button aria-label="Descendre">↓</button><button aria-label="Retirer">×</button></div></div>`).join('')}</div><button class="aj">Ajouter</button><h3>Étapes</h3><textarea aria-label="Étapes" rows="3">Fais dorer les oignons, puis laisse mijoter.</textarea><div class="b"><button class="go">Enregistrer</button><button class="aj">Publier</button></div><p class="e" role="status"></p></div>`),
+      html: tel(`<div class="p"><input class="ti" aria-label="Titre" value="Guide d’accueil"><h3>Éléments</h3><div class="l">${[['Badges', '5', ''], ['Temps d’accueil', '4', 'h']].map(([n, q, u]) => `<div class="k"><input aria-label="Nom" value="${n}"><div><input aria-label="Quantité" value="${q}"><input aria-label="Unité" value="${u}"><button aria-label="Monter">↑</button><button aria-label="Descendre">↓</button><button aria-label="Retirer">×</button></div></div>`).join('')}</div><button class="aj">Ajouter</button><h3>Étapes</h3><textarea aria-label="Étapes" rows="3">Ouvre les accès, puis présente l’équipe.</textarea><div class="b"><button class="go">Enregistrer</button><button class="aj">Publier</button></div><p class="e" role="status"></p></div>`),
       css: `${T}
 .p { padding: 18px 20px; }
 input, textarea { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--muted); border-radius: var(--r); background: var(--surface); resize: none; }
@@ -1244,7 +1262,7 @@ h3 { margin: 14px 0 6px; font-size: 17px; }
     },
     {
       id: 'feuille', name: 'Feuille libre', idea: 'On écrit comme dans un carnet, sans un seul champ. Les quantités se surlignent toutes seules : c’est compris.',
-      html: fix('<div class="h"><p role="status"></p><button class="go">Garder</button></div><div class="f"><pre aria-hidden="true"></pre><textarea aria-label="La recette" spellcheck="false">Curry de pois chiches\n\n500 g de pois chiches\n400 ml de lait de coco\n2 oignons\n1 citron vert\n\nFais dorer 5 min avec le curry.\nAjoute le reste.\nLaisse mijoter 15 min.</textarea></div>'),
+      html: fix('<div class="h"><p role="status"></p><button class="go">Garder</button></div><div class="f"><pre aria-hidden="true"></pre><textarea aria-label="La fiche" spellcheck="false">Guide d’accueil\n\n5 badges d’accès\n4 heures d’accueil\n2 ordinateurs\n1 casque audio\n\nOuvre les accès 5 jours avant.\nPrépare le reste.\nPrésente l’équipe en 15 min.</textarea></div>'),
       css: `${T}
 .h { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1.5px solid var(--ink); }
 .h p { font-weight: 600; }
@@ -1263,7 +1281,7 @@ mark.n { animation: trace 320ms var(--ease); }
           const ici = new Set();
           let el = 0, et = 0;
           p.replaceChildren(...t.value.split('\n').flatMap((l, i) => {
-            const m = l.match(/^\d+([.,]\d+)?(\s?(kg|g|ml|cl|l)\b)?/), d = l.match(/\d+\s?min/);
+            const m = l.match(/^\d+([.,]\d+)?(\s?(h|min|j)\b)?/), d = l.match(/\d+\s?min/);
             const x = m || d;
             if (m) el++; else if (i && l.trim()) et++;
             if (!i) { const s = doc.createElement('span'); s.className = 't'; s.textContent = l; return [s, '\n']; }
@@ -1286,8 +1304,8 @@ mark.n { animation: trace 320ms var(--ease); }
       },
     },
     {
-      id: 'pave', name: 'Pavé de cuisine', idea: 'De gros chiffres toujours sous le pouce : on touche une ligne, on tape la quantité, on passe à la suivante.',
-      html: fix(`<div class="l">${[['Pois chiches', '500', 'g'], ['Lait de coco', '400', 'ml'], ['Oignons', '2', ''], ['Curry', '2', 'c.']].map(([n, q, u], i) => `<button aria-pressed="${!i}"><span>${n}</span><b>${q}</b><i>${u}</i></button>`).join('')}</div><div class="u" role="group" aria-label="Unité">${['g', 'kg', 'ml', 'c.', 'pièce'].map((u) => `<button>${u}</button>`).join('')}</div><div class="c" role="group" aria-label="Chiffres">${['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', '⌫'].map((x) => `<button${x === '⌫' ? ' aria-label="Effacer"' : ''}>${x}</button>`).join('')}<button class="s">Ligne suivante</button></div>`),
+      id: 'pave', name: 'Gros pavé', idea: 'De gros chiffres toujours sous le pouce : on touche une ligne, on tape la quantité, on passe à la suivante.',
+      html: fix(`<div class="l">${[['Badges', '5', ''], ['Temps d’accueil', '4', 'h'], ['Portables', '2', ''], ['Casques', '2', '']].map(([n, q, u], i) => `<button aria-pressed="${!i}"><span>${n}</span><b>${q}</b><i>${u}</i></button>`).join('')}</div><div class="u" role="group" aria-label="Unité">${['h', 'min', 'j', 'lot', 'pièce'].map((u) => `<button>${u}</button>`).join('')}</div><div class="c" role="group" aria-label="Chiffres">${['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', '⌫'].map((x) => `<button${x === '⌫' ? ' aria-label="Effacer"' : ''}>${x}</button>`).join('')}<button class="s">Ligne suivante</button></div>`),
       css: `${T}
 .l { position: relative; flex: 1; }
 .l::before { content: ""; position: absolute; inset: 0 0 auto; height: 62px; background: color-mix(in srgb, var(--accent) 20%, var(--surface)); transform: translateY(calc(var(--n, 0) * 62px)); transition: transform 160ms cubic-bezier(.3, 0, 0, 1); }
@@ -1326,8 +1344,8 @@ mark.n { animation: trace 320ms var(--ease); }
       },
     },
     {
-      id: 'planche', name: 'Planche', idea: 'On compose en posant des produits sur la planche. Un toucher en ajoute, un autre bouton en retire : rien à taper.',
-      html: fix(`<h2>Curry pour 4</h2><div class="pl">${[['pois', 'Pois chiches', 2, 'boîte'], ['coco', 'Lait de coco', 1, 'brique'], ['oignon', 'Oignon', 2, ''], ['citron', 'Citron vert', 0, ''], ['riz', 'Riz', 0, 'paquet'], ['coriandre', 'Coriandre', 0, 'bouquet']].map(([d, n, q, u]) => `<div class="k" data-q="${q}" data-n="${n}"><button class="p" aria-label="Ajouter ${n}">${prod(d)}<b></b></button><span>${n}</span><button class="m" aria-label="Retirer ${n}">−</button></div>`).join('')}</div><p class="e" role="status"></p><button class="go">Enregistrer</button>`),
+      id: 'planche', name: 'Planche', idea: 'On compose en posant du matériel sur la planche. Un toucher en ajoute, un autre bouton en retire : rien à taper.',
+      html: fix(`<h2>Kit pour 4</h2><div class="pl">${[['badges', 'Badges', 2, 'lot'], ['portables', 'Portables', 1, ''], ['casques', 'Casques', 2, ''], ['cahiers', 'Cahiers', 0, ''], ['cables', 'Câbles', 0, 'sachet'], ['stylos', 'Stylos', 0, 'lot']].map(([d, n, q, u]) => `<div class="k" data-q="${q}" data-n="${n}"><button class="p" aria-label="Ajouter ${n}">${prod(d)}<b></b></button><span>${n}</span><button class="m" aria-label="Retirer ${n}">−</button></div>`).join('')}</div><p class="e" role="status"></p><button class="go">Enregistrer</button>`),
       css: `${T}
 .fix { padding: 20px 14px 14px; }
 h2 { padding: 0 6px; font-size: 28px; letter-spacing: -.02em; }
@@ -1359,7 +1377,7 @@ h2 { padding: 0 6px; font-size: 28px; letter-spacing: -.02em; }
     },
     {
       id: 'crayon', name: 'Crayon rouge', idea: 'Tes changements s’écrivent comme une correction : l’ancien reste barré à côté du nouveau, et chacun s’annule seul.',
-      html: fix(`<h2>Curry de pois chiches</h2><ul>${[['Pois chiches', '500 g|400 g|600 g'], ['Lait de coco', '400 ml|300 ml|crème, 200 ml'], ['Oignons', '2|3|1'], ['Curry', '2 cuillères|3 cuillères|1 cuillère'], ['Cuisson', '15 min|20 min|25 min']].map(([n, v]) => `<li data-v="${v}"><span>${n}</span><button></button><button class="an" aria-label="Annuler : ${n}">↶</button></li>`).join('')}</ul><p class="e" role="status"></p><button class="go">Recopier au propre</button>`),
+      html: fix(`<h2>Guide d’accueil</h2><ul>${[['Badges', '5|4|6'], ['Temps d’accueil', '4 h|3 h|une matinée'], ['Portables', '2|3|1'], ['Casques', '2 casques|3 casques|1 casque'], ['Réunion', '15 min|20 min|25 min']].map(([n, v]) => `<li data-v="${v}"><span>${n}</span><button></button><button class="an" aria-label="Annuler : ${n}">↶</button></li>`).join('')}</ul><p class="e" role="status"></p><button class="go">Recopier au propre</button>`),
       css: `${T}
 .fix { padding: 24px 20px 18px; }
 h2 { font-size: 30px; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 12px; }
@@ -1396,7 +1414,7 @@ em { display: block; width: fit-content; font-style: italic; color: var(--alert)
     },
     {
       id: 'cartes', name: 'Cartes à ranger', idea: 'Les étapes sont des cartes qu’on fait passer l’une devant l’autre. L’ordre se voit et se corrige du pouce.',
-      html: fix(`<h2>L’ordre des étapes</h2><ol>${['Rince le riz et lance-le', 'Fais dorer les oignons', 'Ajoute le lait de coco', 'Laisse mijoter 15 min'].map((t) => `<li><b></b><span>${t}</span><div><button aria-label="Monter : ${t}">↑</button><button aria-label="Descendre : ${t}">↓</button></div></li>`).join('')}</ol><p class="e" role="status"></p><form><input aria-label="Nouvelle étape" placeholder="Et ensuite ?" autocomplete="off"><button class="go">Poser</button></form>`),
+      html: fix(`<h2>L’ordre des étapes</h2><ol>${['Commander le matériel', 'Ouvrir les accès', 'Préparer le bureau', 'Présenter l’équipe'].map((t) => `<li><b></b><span>${t}</span><div><button aria-label="Monter : ${t}">↑</button><button aria-label="Descendre : ${t}">↓</button></div></li>`).join('')}</ol><p class="e" role="status"></p><form><input aria-label="Nouvelle étape" placeholder="Et ensuite ?" autocomplete="off"><button class="go">Poser</button></form>`),
       css: `${T}
 .fix { padding: 22px 20px 16px; background: var(--sunken); }
 h2 { font-size: 28px; letter-spacing: -.02em; margin-bottom: 14px; }
@@ -1437,7 +1455,7 @@ input { flex: 1; min-width: 0; height: 50px; padding: 0 14px; border: 1.5px soli
     },
     {
       id: 'doute', name: 'Seulement le doute', idea: 'La fiche est déjà remplie : on ne te montre que les trois points incertains, l’un après l’autre, à leur place.',
-      html: fix(`<h2>Curry de pois chiches</h2><p class="t">Pour <span data-i="0"></span>. Fais dorer deux oignons, ajoute 500 g de pois chiches et <span data-i="1"></span> de lait de coco. Laisse mijoter <span data-i="2"></span> à feu doux, puis parsème de coriandre.</p><div class="z"><p role="status"></p><div class="r"></div></div>`),
+      html: fix(`<h2>Guide d’accueil</h2><p class="t">Pour <span data-i="0"></span>. Ouvre les accès, prépare 2 portables et <span data-i="1"></span> badges d’accès. Présente l’équipe <span data-i="2"></span> sans te presser, puis fais signer la charte.</p><div class="z"><p role="status"></p><div class="r"></div></div>`),
       css: `${T}
 .fix { padding: 24px 0 0; }
 h2 { padding: 0 20px 12px; font-size: 28px; line-height: 1.06; letter-spacing: -.02em; }
@@ -1454,7 +1472,7 @@ h2 { padding: 0 20px 12px; font-size: 28px; line-height: 1.06; letter-spacing: -
 @keyframes saute { from { transform: scale(1.12); } }
 @keyframes monte { from { transform: translateY(24px); opacity: 0; } }`,
       js(root) {
-        const q = [['Pour combien ? La page disait deux choses.', ['4 personnes', '6 personnes']], ['Combien de lait de coco ?', ['400 ml', '40 cl', '200 ml']], ['Le temps était mal écrit.', ['15 min', '45 min', '1 h']]];
+        const q = [['Pour combien ? La page disait deux choses.', ['4 personnes', '6 personnes']], ['Combien de temps d’accueil ?', ['4 h', '3 h', '2 h']], ['Le temps était mal écrit.', ['15 min', '45 min', '1 h']]];
         const f = root.querySelector('.fix'), s = [...root.querySelectorAll('.t span')], p = root.querySelector('.z p'), r = root.querySelector('.r'), doc = root.ownerDocument;
         let n = 0;
         const pose = (vise) => {
@@ -1474,8 +1492,8 @@ h2 { padding: 0 20px 12px; font-size: 28px; line-height: 1.06; letter-spacing: -
       },
     },
     {
-      id: 'dans-etape', name: 'Accroché au geste', idea: 'Chaque ingrédient s’accroche à l’étape où il sert. On prend en haut, on pose en bas, et la liste se fait seule.',
-      html: fix(`<h2>Où va quoi ?</h2><div class="r" role="group" aria-label="Ingrédients à placer"></div><div class="l">${['Fais dorer', 'Ajoute et mélange', 'Laisse mijoter', 'Au moment de servir'].map((t, i) => `<section><button class="s"><i>${i + 1}</i>${t}</button><div></div></section>`).join('')}</div><p class="e" role="status">Choisis un ingrédient, puis son étape.</p>`),
+      id: 'dans-etape', name: 'Accroché au geste', idea: 'Chaque élément s’accroche à l’étape où il sert. On prend en haut, on pose en bas, et la liste se fait seule.',
+      html: fix(`<h2>Où va quoi ?</h2><div class="r" role="group" aria-label="Éléments à placer"></div><div class="l">${['Avant l’arrivée', 'Le premier matin', 'La première semaine', 'Au bout d’un mois'].map((t, i) => `<section><button class="s"><i>${i + 1}</i>${t}</button><div></div></section>`).join('')}</div><p class="e" role="status">Choisis un élément, puis son étape.</p>`),
       css: `${T}
 .fix { padding: 20px 20px 12px; }
 h2 { font-size: 28px; letter-spacing: -.02em; }
@@ -1497,8 +1515,8 @@ section .x { min-height: 44px; border-color: transparent; background: color-mix(
         let pris = null;
         const prend = (x) => { pris?.setAttribute('aria-pressed', false); pris = x; x?.setAttribute('aria-pressed', true); f.classList.toggle('prend', !!x); };
         const va = (x, ou) => { const a = x.getBoundingClientRect(); ou.append(x); if (calme) return; const b = x.getBoundingClientRect(); x.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.3, 1.2, .4, 1)' }); };
-        const pose = (n, main) => { if (!pris) { e.textContent = 'Choisis d’abord un ingrédient.'; return; } const x = pris; prend(null); x.removeAttribute('aria-pressed'); va(x, se[n].lastElementChild); const k = r.children.length; e.textContent = k ? `Encore ${k} à placer.` : 'Tout a sa place.'; if (main) (r.firstElementChild || x).focus({ preventScroll: true }); };
-        ['Oignons', 'Curry', 'Pois chiches', 'Coco', 'Coriandre'].forEach((t) => { const x = root.ownerDocument.createElement('button'); x.className = 'x'; x.textContent = t; x.setAttribute('aria-pressed', false); x.addEventListener('click', () => { if (x.parentElement !== r) { va(x, r); x.setAttribute('aria-pressed', false); e.textContent = `${t} est à replacer.`; return; } prend(pris === x ? null : x); }); r.append(x); });
+        const pose = (n, main) => { if (!pris) { e.textContent = 'Choisis d’abord un élément.'; return; } const x = pris; prend(null); x.removeAttribute('aria-pressed'); va(x, se[n].lastElementChild); const k = r.children.length; e.textContent = k ? `Encore ${k} à placer.` : 'Tout a sa place.'; if (main) (r.firstElementChild || x).focus({ preventScroll: true }); };
+        ['Badges', 'Portables', 'Casques', 'Cahiers', 'Câbles'].forEach((t) => { const x = root.ownerDocument.createElement('button'); x.className = 'x'; x.textContent = t; x.setAttribute('aria-pressed', false); x.addEventListener('click', () => { if (x.parentElement !== r) { va(x, r); x.setAttribute('aria-pressed', false); e.textContent = `${t} est à replacer.`; return; } prend(pris === x ? null : x); }); r.append(x); });
         se.forEach((s, n) => s.querySelector('.s').addEventListener('click', () => pose(n, true)));
         prend(r.firstElementChild);
         pose(0);
@@ -1513,7 +1531,7 @@ const studio = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Quatre onglets, des vues en pastilles et un tableau.',
-      html: tel(`<div class="p"><h2>Studio</h2><div class="o" role="group" aria-label="Rubriques">${['Fiches', 'Collections', 'Changements', 'Avis'].map((t, i) => `<button aria-pressed="${!i}">${t}</button>`).join('')}</div><div class="v" role="group" aria-label="Vue">${['Toutes', 'Brouillons', 'Publiées'].map((t, i) => `<button aria-pressed="${!i}">${t}</button>`).join('')}</div><table><thead><tr><th>Titre</th><th>Statut</th><th>Date</th></tr></thead><tbody>${[['Curry de pois chiches', 'Publiée', '12 déc.'], ['Tarte aux poireaux', 'Brouillon', '14 déc.'], ['Gratin de courge', 'Publiée', '18 déc.'], ['Soupe de lentilles', 'Brouillon', '20 déc.']].map((l) => `<tr>${l.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="e" role="status"></p></div>`),
+      html: tel(`<div class="p"><h2>Studio</h2><div class="o" role="group" aria-label="Rubriques">${['Fiches', 'Collections', 'Changements', 'Avis'].map((t, i) => `<button aria-pressed="${!i}">${t}</button>`).join('')}</div><div class="v" role="group" aria-label="Vue">${['Toutes', 'Brouillons', 'Publiées'].map((t, i) => `<button aria-pressed="${!i}">${t}</button>`).join('')}</div><table><thead><tr><th>Titre</th><th>Statut</th><th>Date</th></tr></thead><tbody>${[['Guide d’accueil', 'Publiée', '12 déc.'], ['Revue de projet', 'Brouillon', '14 déc.'], ['Synthèse annuelle', 'Publiée', '18 déc.'], ['Charte d’équipe', 'Brouillon', '20 déc.']].map((l) => `<tr>${l.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="e" role="status"></p></div>`),
       css: `${T}
 .p { padding: 20px 16px; }
 h2 { font-size: 28px; letter-spacing: -.015em; }
@@ -1536,7 +1554,7 @@ td, th { padding: 12px 6px 12px 0; border-bottom: 1px solid var(--line); }
     },
     {
       id: 'metro', name: 'Ligne de métro', idea: 'Chaque fiche roule de station en station jusqu’à la publication. On voit d’un coup laquelle est restée à quai.',
-      html: fix(`<h2>En route</h2><div class="st" aria-hidden="true"><span>Brouillon</span><span>Relue</span><span>En ligne</span></div><div class="l">${[['Tarte aux poireaux', 0], ['Soupe de lentilles', 0], ['Gratin de courge', 1], ['Curry de pois chiches', 2]].map(([t, n]) => `<button data-t="${t}" data-n="${n}" style="--n:${n}"><b>${t}</b><span class="v"><i></i><i></i><i></i><em></em></span></button>`).join('')}</div><p class="e" role="status">Touche une fiche pour la faire avancer.</p>`),
+      html: fix(`<h2>En route</h2><div class="st" aria-hidden="true"><span>Brouillon</span><span>Relue</span><span>En ligne</span></div><div class="l">${[['Revue de projet', 0], ['Charte d’équipe', 0], ['Synthèse annuelle', 1], ['Guide d’accueil', 2]].map(([t, n]) => `<button data-t="${t}" data-n="${n}" style="--n:${n}"><b>${t}</b><span class="v"><i></i><i></i><i></i><em></em></span></button>`).join('')}</div><p class="e" role="status">Touche une fiche pour la faire avancer.</p>`),
       css: `${T}
 .fix { padding: 24px 20px 18px; }
 h2 { font-size: 34px; letter-spacing: -.03em; }
@@ -1562,7 +1580,7 @@ em::before { content: ""; position: absolute; right: 6px; top: 6px; width: 9px; 
     },
     {
       id: 'chiffres', name: 'Quatre chiffres', idea: 'Quatre cases, quatre nombres énormes. Celle qu’on touche prend l’écran et le nombre se range dans un coin.',
-      html: fix([['Fiches', ['Curry, en ligne', 'Gratin, en ligne', 'Tarte, brouillon', 'Soupe, brouillon']], ['Collections', ['Soirs de semaine', 'Pour les enfants', 'Sans four']], ['Changement', ['Léa : une pincée de sel au lieu de deux']], ['Avis', ['Karim : parfait avec du riz complet', 'Jeanne : j’ai doublé le citron']]].map(([t, l], i) => `<section class="c${i}"><button class="t" aria-expanded="false"><b>${l.length}</b><span>${t}</span></button><ul inert>${l.map((x) => `<li>${x}</li>`).join('')}</ul></section>`).join('')),
+      html: fix([['Fiches', ['Guide, en ligne', 'Bilan, en ligne', 'Revue, brouillon', 'Charte, brouillon']], ['Collections', ['Au quotidien', 'Pour les nouveaux', 'Sans réunion']], ['Changement', ['Léa : une page au lieu de deux']], ['Avis', ['Karim : parfait avec une annexe', 'Jeanne : j’ai doublé les exemples']]].map(([t, l], i) => `<section class="c${i}"><button class="t" aria-expanded="false"><b>${l.length}</b><span>${t}</span></button><ul inert>${l.map((x) => `<li>${x}</li>`).join('')}</ul></section>`).join('')),
       css: `${T}
 .fix { display: block; }
 section { position: absolute; inset: 0 50% 50% 0; overflow: hidden; transition: inset 420ms cubic-bezier(.5, 0, .1, 1); }
@@ -1599,7 +1617,7 @@ li { padding: 16px 0; border-top: 1.5px solid currentColor; font-size: 18px; lin
     },
     {
       id: 'etagere', name: 'Rayon de livres', idea: 'Tes collections sont des livres sur une étagère. On en tire un, il se tourne et montre ce qu’il contient.',
-      html: fix(`<h2>Tes collections</h2><div class="r">${[['Soirs de semaine', 12, 'curry'], ['Pour les enfants', 8, 'omelette'], ['Sans four', 6, 'soupe'], ['Le dimanche', 9, 'tarte'], ['Fêtes', 5, 'gratin']].map(([t, n, d], i) => `<button class="k k${i}" aria-pressed="false" data-n="${n}"><span>${t}</span><i>${plat(d)}</i></button>`).join('')}</div><div class="e" role="status"><b>Tire un livre</b><p>40 recettes rangées en cinq livres.</p></div>`),
+      html: fix(`<h2>Tes collections</h2><div class="r">${[['Au quotidien', 12, 'guide'], ['Pour les nouveaux', 8, 'budget'], ['Sans réunion', 6, 'charte'], ['Le trimestre', 9, 'revue'], ['Événements', 5, 'bilan']].map(([t, n, d], i) => `<button class="k k${i}" aria-pressed="false" data-n="${n}"><span>${t}</span><i>${plat(d)}</i></button>`).join('')}</div><div class="e" role="status"><b>Tire un livre</b><p>40 fiches rangées en cinq livres.</p></div>`),
       css: `${T}
 .fix { padding: 24px 0 18px; }
 h2 { padding: 0 20px; font-size: 30px; letter-spacing: -.02em; }
@@ -1622,13 +1640,13 @@ h2 { padding: 0 20px; font-size: 30px; letter-spacing: -.02em; }
 .e b { font-size: 24px; letter-spacing: -.01em; }`,
       js(root) {
         const k = [...root.querySelectorAll('.k')], [t, p] = root.querySelector('.e').children;
-        const dedans = ['Curry, dahl, riz sauté et neuf autres.', 'Omelette, pâtes, purée et cinq autres.', 'Soupe, salade, taboulé et trois autres.', 'Tarte, rôti, brioche et six autres.', 'Gratin, bûche et trois autres.'];
-        k.forEach((x, i) => x.addEventListener('click', () => { const v = x.getAttribute('aria-pressed') !== 'true'; k.forEach((y) => y.setAttribute('aria-pressed', y === x && v)); t.textContent = v ? `${x.querySelector('span').textContent}, ${x.dataset.n} recettes` : 'Tire un livre'; p.textContent = v ? dedans[i] : '40 recettes rangées en cinq livres.'; }));
+        const dedans = ['Guide, accès, matériel et neuf autres.', 'Budget, notes, agenda et cinq autres.', 'Charte, synthèse, lexique et trois autres.', 'Revue, objectifs, risques et six autres.', 'Bilan, salon et trois autres.'];
+        k.forEach((x, i) => x.addEventListener('click', () => { const v = x.getAttribute('aria-pressed') !== 'true'; k.forEach((y) => y.setAttribute('aria-pressed', y === x && v)); t.textContent = v ? `${x.querySelector('span').textContent}, ${x.dataset.n} fiches` : 'Tire un livre'; p.textContent = v ? dedans[i] : '40 fiches rangées en cinq livres.'; }));
       },
     },
     {
       id: 'volet', name: 'Avant sous après', idea: 'Un changement proposé se compare en tirant un volet sur la fiche. On juge sur la page, pas sur une liste de champs.',
-      html: fix(`<div class="h"><p>Léa propose</p><h2>Trois changements</h2></div><div class="z">${[['a', '4 personnes', '400 ml de coco', '2 pincées', '15 min'], ['n', '6 personnes', '600 ml de coco', '2 pincées', '20 min']].map(([c, ...l]) => `<div class="${c}"${c === 'a' ? ' aria-hidden="true"' : ''}><b>${c === 'a' ? 'Aujourd’hui' : 'Avec Léa'}</b><h3>Curry de pois chiches</h3>${l.map((x) => `<p>${x}</p>`).join('')}</div>`).join('')}<i></i><input type="range" min="0" max="100" value="50" aria-label="Tirer le volet entre aujourd’hui et la proposition"></div><p class="e" role="status">Tire le trait pour comparer.</p><div class="b"><button>Refuser</button><button class="go">Accepter</button></div>`),
+      html: fix(`<div class="h"><p>Léa propose</p><h2>Trois changements</h2></div><div class="z">${[['a', '4 personnes', '4 h d’accueil', '2 pages', '15 min'], ['n', '6 personnes', '6 h d’accueil', '2 pages', '20 min']].map(([c, ...l]) => `<div class="${c}"${c === 'a' ? ' aria-hidden="true"' : ''}><b>${c === 'a' ? 'Aujourd’hui' : 'Avec Léa'}</b><h3>Guide d’accueil</h3>${l.map((x) => `<p>${x}</p>`).join('')}</div>`).join('')}<i></i><input type="range" min="0" max="100" value="50" aria-label="Tirer le volet entre aujourd’hui et la proposition"></div><p class="e" role="status">Tire le trait pour comparer.</p><div class="b"><button>Refuser</button><button class="go">Accepter</button></div>`),
       css: `${T}
 .fix { --x: 50%; padding: 22px 0 16px; }
 .h { padding: 0 20px 14px; }
@@ -1659,8 +1677,8 @@ input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opac
       },
     },
     {
-      id: 'une', name: 'Ta vitrine', idea: 'On compose la page que les gens verront : une recette en grand, deux petites. Toucher une petite la passe à la une.',
-      html: fix(`<div class="h"><h2>Chez Camille</h2><button class="go">Publier</button></div><div class="g">${[['curry', 'Curry de pois chiches'], ['tarte', 'Tarte aux poireaux'], ['salade', 'Salade du soir']].map(([d, t], i) => `<button class="k p${i}" data-p="${i}"><i>${plat(d)}</i><b>${t}</b></button>`).join('')}</div><p class="m">En réserve</p><div class="re">${[['poisson', 'Poisson au four'], ['pates', 'Pâtes au citron'], ['gratin', 'Gratin de courge']].map(([d, t]) => `<button data-t="${t}" aria-label="Mettre en vitrine : ${t}">${plat(d)}</button>`).join('')}</div><p class="e" role="status">Touche une petite pour la mettre à la une.</p>`),
+      id: 'une', name: 'Ta vitrine', idea: 'On compose la page que les gens verront : une fiche en grand, deux petites. Toucher une petite la passe à la une.',
+      html: fix(`<div class="h"><h2>Chez Camille</h2><button class="go">Publier</button></div><div class="g">${[['guide', 'Guide d’accueil'], ['revue', 'Revue de projet'], ['synthese', 'Synthèse du soir']].map(([d, t], i) => `<button class="k p${i}" data-p="${i}"><i>${plat(d)}</i><b>${t}</b></button>`).join('')}</div><p class="m">En réserve</p><div class="re">${[['suivi', 'Suivi client'], ['notes', 'Notes de réunion'], ['bilan', 'Bilan trimestriel']].map(([d, t]) => `<button data-t="${t}" aria-label="Mettre en vitrine : ${t}">${plat(d)}</button>`).join('')}</div><p class="e" role="status">Touche une petite pour la mettre à la une.</p>`),
       css: `${T}
 .fix { padding: 16px 16px 14px; }
 .h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
@@ -1702,7 +1720,7 @@ h2 { font-size: 26px; letter-spacing: -.02em; }
     },
     {
       id: 'classement', name: 'Tableau qui se trie', idea: 'Un vrai tableau dense, sans décor. Toucher un titre de colonne reclasse les lignes, et on les voit changer de place.',
-      html: fix(`<h2>8 fiches</h2><table><thead><tr>${['Titre', 'Vues', 'Avis'].map((t, i) => `<th aria-sort="${i === 1 ? 'descending' : 'none'}"><button>${t}</button></th>`).join('')}</tr></thead><tbody>${[['Gratin', 412, 9], ['Curry', 388, 24], ['Tarte', 290, 3], ['Soupe', 154, 11], ['Dahl', 96, 6], ['Omelette', 71, 2], ['Poisson', 40, 0], ['Salade', 12, 1]].map(([t, v, a]) => `<tr style="--v:${v / 412}"><td><b>${t}</b></td><td>${v}</td><td>${a}</td></tr>`).join('')}</tbody></table><p class="e" role="status">Classé par vues.</p>`),
+      html: fix(`<h2>8 fiches</h2><table><thead><tr>${['Titre', 'Vues', 'Avis'].map((t, i) => `<th aria-sort="${i === 1 ? 'descending' : 'none'}"><button>${t}</button></th>`).join('')}</tr></thead><tbody>${[['Bilan', 412, 9], ['Guide', 388, 24], ['Revue', 290, 3], ['Charte', 154, 11], ['Retour', 96, 6], ['Budget', 71, 2], ['Suivi', 40, 0], ['Synthèse', 12, 1]].map(([t, v, a]) => `<tr style="--v:${v / 412}"><td><b>${t}</b></td><td>${v}</td><td>${a}</td></tr>`).join('')}</tbody></table><p class="e" role="status">Classé par vues.</p>`),
       css: `${T}
 .fix { padding: 24px 20px 14px; }
 h2 { font-size: 34px; letter-spacing: -.03em; margin-bottom: 8px; }
@@ -1735,7 +1753,7 @@ td:first-child { background: linear-gradient(var(--accent) 0 0) 0 100% / calc(va
       },
     },
     {
-      id: 'planning', name: 'Semaine de sorties', idea: 'On décide quand chaque recette paraît. On prend un brouillon, on le pose sur un jour, il s’y colle.',
+      id: 'planning', name: 'Semaine de sorties', idea: 'On décide quand chaque fiche paraît. On prend un brouillon, on le pose sur un jour, il s’y colle.',
       html: fix(`<h2>Qu’est-ce qui sort quand ?</h2><div class="j">${['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'].map((j) => `<button class="c" data-j="${j}"><span>${j}</span></button>`).join('')}</div><h3>Prêtes à sortir</h3><div class="r"></div><p class="e" role="status"></p>`),
       css: `${T}
 .fix { padding: 22px 20px 14px; }
@@ -1756,7 +1774,7 @@ h3 { font-size: 15px; }
         const f = root.querySelector('.fix'), c = [...root.querySelectorAll('.c')], r = root.querySelector('.r'), e = root.querySelector('.e'), doc = root.ownerDocument;
         const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const jour = {};
-        const libre = ['Tarte aux poireaux', 'Dahl', 'Soupe'];
+        const libre = ['Revue de projet', 'Retour', 'Charte'];
         let pris = null;
         const colle = (x) => { if (!calme) x.animate([{ transform: 'translateY(30px) rotate(-7deg) scale(1.15)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.3, 1.5, .5, 1)' }); };
         const peint = (neuf) => {
@@ -1769,8 +1787,8 @@ h3 { font-size: 15px; }
           if (pris) { if (la) libre.push(la); jour[j] = pris; libre.splice(libre.indexOf(pris), 1); e.textContent = `${pris} sort ${j}.`; pris = null; peint(x); return; }
           if (la) { delete jour[j]; libre.push(la); e.textContent = `${la} retourne en réserve.`; peint(); } else e.textContent = 'Prends d’abord une fiche en bas.';
         }));
-        jour.mar = 'Curry';
-        jour.ven = 'Gratin';
+        jour.mar = 'Guide';
+        jour.ven = 'Bilan';
         e.textContent = 'Prends une fiche, puis un jour.';
         peint();
       },

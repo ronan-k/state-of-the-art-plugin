@@ -22,16 +22,16 @@
 </vg-example>
 
 <vg-example id="empty" height="480" imports="../controls/button.js" title="Nothing matches" note="It says what was looked for and what could be tried instead.">
-  <vg-button id="ce-open">Search the pantry</vg-button>
-  <vg-command-palette id="ce" hotkey="" label="Search the pantry" empty-label="Nothing in the pantry for" empty-hint="Try a shorter word, or the name of a shelf."></vg-command-palette>
+  <vg-button id="ce-open">Search the supply room</vg-button>
+  <vg-command-palette id="ce" hotkey="" label="Search the supply room" empty-label="Nothing in the supply room for" empty-hint="Try a shorter word, or the name of a shelf."></vg-command-palette>
   <script type="module">
     const palette = document.getElementById('ce');
-    palette.items = [{ id: 'rice', label: 'Carnaroli rice', group: 'Dry goods', icon: 'bag' }, { id: 'oil', label: 'Olive oil', group: 'Dry goods', icon: 'bag' }];
+    palette.items = [{ id: 'paper', label: 'A4 paper', group: 'Stationery', icon: 'bag' }, { id: 'labels', label: 'Label rolls', group: 'Stationery', icon: 'bag' }];
     document.getElementById('ce-open').addEventListener('click', () => palette.show());
     // Opening clears the field: type the word once it is open.
     palette.addEventListener('vg-open', () => {
       const field = palette.shadowRoot.querySelector('input');
-      field.value = 'saffron';
+      field.value = 'stapler';
       field.dispatchEvent(new Event('input', { bubbles: true }));
     });
   </script>

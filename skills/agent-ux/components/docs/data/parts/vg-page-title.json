@@ -15,8 +15,8 @@
    "height": 0,
    "card": true,
    "imports": [],
-   "body": "<div class=\"ex-panel\"><vg-page-title id=\"pt\" kicker=\"Tuesday 22 December\" heading=\"Tonight, a leek tart\" accent=\"leek tart\" lede=\"Forty minutes, most of them in the oven. Everything is in the fridge except the cream.\" intro></vg-page-title></div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"pt-again\">Play the arrival</button>\n</div>\n<script type=\"module\">\n  document.getElementById('pt-again').addEventListener('click', () => document.getElementById('pt').play());\n</script>",
-   "code": "<div class=\"ex-panel\"><vg-page-title id=\"pt\" kicker=\"Tuesday 22 December\" heading=\"Tonight, a leek tart\" accent=\"leek tart\" lede=\"Forty minutes, most of them in the oven. Everything is in the fridge except the cream.\" intro></vg-page-title></div>\n<button type=\"button\" id=\"pt-again\">Play the arrival</button>\n<script type=\"module\">\n  document.getElementById('pt-again').addEventListener('click', () => document.getElementById('pt').play());\n</script>",
+   "body": "<div class=\"ex-panel\"><vg-page-title id=\"pt\" kicker=\"Tuesday 22 December\" heading=\"Tomorrow, the site visit\" accent=\"site visit\" lede=\"Two hours, most of them on foot. Everything is booked except the taxi.\" intro></vg-page-title></div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"pt-again\">Play the arrival</button>\n</div>\n<script type=\"module\">\n  document.getElementById('pt-again').addEventListener('click', () => document.getElementById('pt').play());\n</script>",
+   "code": "<div class=\"ex-panel\"><vg-page-title id=\"pt\" kicker=\"Tuesday 22 December\" heading=\"Tomorrow, the site visit\" accent=\"site visit\" lede=\"Two hours, most of them on foot. Everything is booked except the taxi.\" intro></vg-page-title></div>\n<button type=\"button\" id=\"pt-again\">Play the arrival</button>\n<script type=\"module\">\n  document.getElementById('pt-again').addEventListener('click', () => document.getElementById('pt').play());\n</script>",
    "react": ""
   },
   {
@@ -28,8 +28,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<vg-page-title kicker=\"Wednesday 23 December\" heading=\"What shall we eat tonight?\" lede=\"Three ideas use what is left in the fridge.\"></vg-page-title>",
-   "code": "<vg-page-title kicker=\"Wednesday 23 December\" heading=\"What shall we eat tonight?\" lede=\"Three ideas use what is left in the fridge.\"></vg-page-title>",
+   "body": "<vg-page-title kicker=\"Wednesday 23 December\" heading=\"What shall we plan today?\" lede=\"Three ideas fit the time left this week.\"></vg-page-title>",
+   "code": "<vg-page-title kicker=\"Wednesday 23 December\" heading=\"What shall we plan today?\" lede=\"Three ideas fit the time left this week.\"></vg-page-title>",
    "react": ""
   },
   {
@@ -41,8 +41,8 @@
    "height": 0,
    "card": false,
    "imports": [],
-   "body": "<div class=\"ex-stack-lg\">\n  <vg-page-title size=\"section\" kicker=\"Workshop\" heading=\"Your bag, week by week\" accent=\"week by week\" lede=\"Cut, stitched and waxed by the same two hands.\"></vg-page-title>\n  <vg-page-title size=\"section\" heading=\"Before you confirm the transfer of every archived recipe to the shared household collection\"></vg-page-title>\n</div>",
-   "code": "<div class=\"ex-stack-lg\">\n  <vg-page-title size=\"section\" kicker=\"Workshop\" heading=\"Your bag, week by week\" accent=\"week by week\" lede=\"Cut, stitched and waxed by the same two hands.\"></vg-page-title>\n  <vg-page-title size=\"section\" heading=\"Before you confirm the transfer of every archived recipe to the shared household collection\"></vg-page-title>\n</div>",
+   "body": "<div class=\"ex-stack-lg\">\n  <vg-page-title size=\"section\" kicker=\"Workshop\" heading=\"Your bag, week by week\" accent=\"week by week\" lede=\"Cut, stitched and waxed by the same two hands.\"></vg-page-title>\n  <vg-page-title size=\"section\" heading=\"Before you confirm the transfer of every archived document to the shared team library\"></vg-page-title>\n</div>",
+   "code": "<div class=\"ex-stack-lg\">\n  <vg-page-title size=\"section\" kicker=\"Workshop\" heading=\"Your bag, week by week\" accent=\"week by week\" lede=\"Cut, stitched and waxed by the same two hands.\"></vg-page-title>\n  <vg-page-title size=\"section\" heading=\"Before you confirm the transfer of every archived document to the shared team library\"></vg-page-title>\n</div>",
    "react": ""
   }
  ],
@@ -62,14 +62,14 @@
    "attr": "heading",
    "type": "String",
    "reflect": false,
-   "doc": "The title: \"Tonight, a leek tart\""
+   "doc": "The title: \"Tomorrow, the site visit\""
   },
   {
    "name": "accent",
    "attr": "accent",
    "type": "String",
    "reflect": false,
-   "doc": "The words of the title that carry it: \"leek tart\""
+   "doc": "The words of the title that carry it: \"site visit\""
   },
   {
    "name": "kicker",
@@ -129,7 +129,7 @@
    {
     "kind": "table",
     "topic": "props",
-    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>heading</code></td><td>string</td><td></td><td>The title: &quot;Tonight, a leek tart&quot;</td></tr><tr><td><code>accent</code></td><td>string</td><td></td><td>The words of the title that carry it: &quot;leek tart&quot;</td></tr><tr><td><code>kicker</code></td><td>string</td><td></td><td>The line above, in small capitals: &quot;Tuesday 22 December&quot;</td></tr><tr><td><code>lede</code></td><td>string</td><td></td><td>One line under the title</td></tr><tr><td><code>size</code></td><td>string</td><td><code>page</code></td><td>page | section</td></tr><tr><td><code>level</code></td><td>number</td><td></td><td>Heading level, 1 to 4 (0: 1 for a page, 2 for a section)</td></tr><tr><td><code>intro</code></td><td>boolean</td><td></td><td>Play the arrival when it comes on screen</td></tr></tbody></table>"
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>heading</code></td><td>string</td><td></td><td>The title: &quot;Tomorrow, the site visit&quot;</td></tr><tr><td><code>accent</code></td><td>string</td><td></td><td>The words of the title that carry it: &quot;site visit&quot;</td></tr><tr><td><code>kicker</code></td><td>string</td><td></td><td>The line above, in small capitals: &quot;Tuesday 22 December&quot;</td></tr><tr><td><code>lede</code></td><td>string</td><td></td><td>One line under the title</td></tr><tr><td><code>size</code></td><td>string</td><td><code>page</code></td><td>page | section</td></tr><tr><td><code>level</code></td><td>number</td><td></td><td>Heading level, 1 to 4 (0: 1 for a page, 2 for a section)</td></tr><tr><td><code>intro</code></td><td>boolean</td><td></td><td>Play the arrival when it comes on screen</td></tr></tbody></table>"
    },
    {
     "kind": "table",
