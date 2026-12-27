@@ -1,9 +1,9 @@
 ---
 name: blind-review
-description: Use before a choice that is hard to undo, when work goes in circles, or when you wonder how someone else would have done it: find out which expertise or problem is at stake, pick the professional team that owns it, ask a fresh agent playing a named professional, from a description with no brand and none of your choices, freeze its answer, then compare it with what you built. Variants cover a free mockup, first-time users, a panel, a duel, an adversary and a cold reader. Not for critiquing a document the reviewer is meant to read (challenge-audit), judging a build against its contract (agent-harness), agents using the running app (persona-testing) nor studying shipped products for one component (ui-research).
+description: Use before a choice that is hard to undo, when work goes in circles, or when you wonder how someone else would have done it: find out which expertise or problem is at stake, pick the professional team that owns it, ask a fresh agent playing a named professional, from a description with no brand and none of your choices, freeze its answer, then compare it with what you built, and have new readers check the fix before it is approved. Variants cover a free mockup, first-time users, a panel, a duel, an adversary and a cold reader. Not for critiquing a document the reviewer is meant to read (challenge-audit), judging a build against its contract (agent-harness), agents using the running app (persona-testing) nor studying shipped products for one component (ui-research).
 ---
 
-Version 0.3 · Updated 2026-12-26 · Status: to verify · Next review: 2027-01-25
+Version 0.4 · Updated 2026-12-27 · Status: to verify · Next review: 2027-01-25
 
 # Blind review: ask before you show
 
@@ -51,6 +51,8 @@ In order of strength:
 2. The `blind-reviewer` agent shipped with this plugin: no file tools, and project instruction files left out (`omitClaudeMd`, Claude Code 2.1.271 or later). **Start the session from an empty folder**: inside a repository it still receives the git status snapshot (in a trial: folder path, branch, commit titles and file names, enough to know the product). From an empty folder it saw nothing of the project. A plugin installed during a session offers its agents only after a reload or a new session.
 3. A subagent told in its prompt not to look. This is a request, not a barrier.
 
+A recipe that gave clean probes (five reviewers out of five), on a signed-in machine: one new temporary folder per reviewer, outside every repository, then `claude -p --safe-mode "<message>"` from it, and `claude -p --safe-mode --continue "<reveal>"` from the same folder later, the documented way to resume that conversation. Your account identity may still be injected; record it, and void the run only if it points to the product. A cloud container where the command line is not signed in cannot do this: use a signed-in machine or a chat outside the project.
+
 Hosted and team workspaces may add project notes or product-named skill descriptions to **every** subagent, including built-in ones that skip instruction files. There, only option 1 is blind: hand the person the message to paste in a chat outside the project. If they prefer a quick run anyway, label the result **not blind** and give agreement with your version no weight.
 
 Then **probe**, after the first answer is saved:
@@ -88,6 +90,10 @@ and which of your own points you withdraw now that you know more, and why.
 
 The cap matters: a reviewer asked for problems always finds some, and fixing all of them over-builds.
 
+Write the facts from the product itself (code, running screens), including what is switched off and the fixed messages. A fact you leave out comes back as a false gap.
+
+**Showing screens.** Copy only the images into that reviewer's folder, taken with test data, and allow reading that folder only. They carry your brand, so they belong to the reveal, never to the first message. Still images cannot show behaviour (back button, focus, keyboard, autosave): such gaps are to be tested, and screens you did not capture are reported as not reviewed.
+
 ## 5. Decide every gap
 
 | Verdict | When |
@@ -96,7 +102,13 @@ The cap matters: a reviewer asked for problems always finds some, and fixing all
 | Test | Plausible, and a measure or a real user can settle it |
 | Keep ours | It missed a constraint or a fact; write the reason down |
 
+**Check a gap before you adopt it.** Turn a claimed behaviour into concrete inputs and replay them on the real product: some gaps turn out to be handled already, others uncover defects no one had reported.
+
 No gap stays unanswered. A constraint the reviewer could not know is normal; add it to the description only if it is truly fixed, and never add your solution.
+
+## 6. Review the fix, not only the diagnosis
+
+The review judged what existed. The design that answers it has been seen by nobody, and it is the thing about to be built. Before anyone is asked to approve it, give it to **new** readers who saw neither the old version nor the gaps (a cold reader, plus the trade or the user concerned): what is it for, how would you do the main task, what did you have to guess. Fix what they missed, then say in one line what they understood and missed, and whether the retouched version was read again.
 
 ## Variants
 
@@ -121,7 +133,7 @@ Same description, different mission. Prompts are in [missions.md](missions.md).
 
 ## Success criterion
 
-The team was derived from the stated problem or expertise; the description contains none of the removed items; the probe found no knowledge of the project; the first answer was saved before the reveal; and every gap has a verdict with its reason, with what was adopted or to be tested written where the work is tracked.
+The team was derived from the stated problem or expertise; the description contains none of the removed items; the probe found no knowledge of the project; the first answer was saved before the reveal; every gap has a verdict with its reason, with what was adopted or to be tested written where the work is tracked; and a new design was read by new readers before anyone approved it.
 
 ## Out of scope
 

@@ -3,7 +3,7 @@ name: voice-agent
 description: Use when you build, fix or test the spoken side of an agent in a product (hands-free assistant, voice mode, microphone button, spoken answers): what the person must see while talking (state, live words, level), who cuts whom (barge-in), the browser audio traps on Safari and Firefox, honest fallback when the voice vendor is unavailable, the latency numbers to measure, and how to prove the voice works in production with a test account before announcing it. Use it when someone says "the voice indicator does not work", "it repeats the same sentence", "works in Chrome only" or "the benches are green but the real conversation fails". Not for the on-screen control surface of an agent (agent-ux), the quality of the answers (llm-evals), the runtime that runs the loop (agent-runtime-checklist) nor generic browser tests (e2e-testing).
 ---
 
-Version 0.1 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.2 · Updated 2026-12-27 · Status: to verify · Next review: 2027-01-20
 
 # Voice agent: see it, interrupt it, prove it in production
 
@@ -38,6 +38,11 @@ Log, per turn, which voice spoke (vendor or browser fallback), the token request
 - Report median, p95 and max as measured values (nearest rank), by path: no model call (rules, refusal), router only, tool loop.
 - Starting targets, to adapt: first reaction p95 under 1.5 s with the screen reacting before the voice does; a human gap between speakers is about 200 ms (Stivers et al. 2009, a landmark, not a target). Vendor blog bands (about 0.5 s unnoticed, over 1 s slow) are their own numbers; keep them as anchors, not as research.
 - Add by hand what a bench on a server cannot see: phone to edge network, transcription, synthesis, a cold first call.
+
+Measured before optimising (proven, same product):
+- **The end of the turn was the largest wait.** Ending it sooner saved about 0.4 s but cut speakers off mid-sentence: the transcription vendor adds punctuation to partial text, so a full stop on a partial is not a finished sentence. Before shipping a faster rule, replay recordings that pause after a dangling word ("with...") and require zero cuts.
+- **A connection warm-up did nothing**: Node's `fetch` closed the idle connection after a few seconds, before the next turn. Check that what you warm is still open when it is used.
+- **Shortening the prompt did nothing** for the first word (same delay at 800 and 3,300 tokens). Measure your own before trimming instructions that hold behaviour.
 
 ## 6. Test layers (proven)
 1. **Pure logic** (level maths, transcript merge, filters): unit tests.
