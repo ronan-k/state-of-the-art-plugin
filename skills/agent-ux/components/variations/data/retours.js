@@ -244,8 +244,7 @@ button { min-height: 44px; padding: 0 6px; margin: -8px 0; border: 0; font-weigh
 .w { width: 100%; border: 2px solid var(--warn); border-radius: calc(var(--r) * 2); overflow: hidden; transition: border-color 240ms; }
 label { position: relative; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 10px 16px; cursor: pointer; }
 input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.c { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid var(--warn); border-radius: 50%; }
-.c::before { content: "!"; font-weight: 800; color: var(--warn); }
+.c { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid var(--ink); border-radius: 6px; font-weight: 800; }
 input:checked + .c { border-color: var(--ok); background: var(--ok); }
 input:checked + .c::before { content: "✓"; color: var(--surface); }
 label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: -4px; }
@@ -828,7 +827,9 @@ ${[...Array(10)].map((_, k) => `.a[data-e=delai] .d i:nth-child(${k + 1}) { anim
 .u { display: grid; justify-items: center; }
 .dit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .a[data-e=repos] .u { visibility: hidden; }
-.n { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; height: 56px; padding: 0 16px; border: 0; border-radius: 28px; background: var(--ink); color: var(--surface); overflow: hidden; white-space: nowrap; cursor: pointer; }
+.n { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; height: 56px; padding: 0 16px; border: 0; border-radius: 28px; background: var(--ink); color: var(--surface); overflow: hidden; white-space: nowrap; cursor: pointer; container-type: inline-size; }
+@container (max-width: 250px) { .m { display: none; } }
+@container (max-width: 110px) { .n b { display: none; } }
 .f { flex: none; width: 24px; font-size: 27px; line-height: 1; }
 .m { min-width: 0; overflow: hidden; text-overflow: ellipsis; opacity: .95; }
 .a[data-e=delai] .n { animation: delai 10s linear; }
@@ -1290,9 +1291,9 @@ i:nth-child(1) { --h: var(--v1, 0); } i:nth-child(2) { --h: var(--v2, 0); } i:nt
       id: 'mots', name: 'Mots qui pèsent', idea: 'Le niveau se lit dans la transcription : un mot dit fort s’écrit plus gros.',
       html: niveauHtml('<p></p>').replace('role="img" aria-label="Niveau de la voix"', 'aria-label="Ce que tu dis"'),
       css: `${MICRO}
-.n { width: 100%; height: 100px; display: flex; align-items: center; overflow: hidden; }
+.n { width: 100%; height: 132px; display: flex; align-items: center; overflow: hidden; }
 p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .4em; margin: 0; line-height: 1.25; }
-span { display: inline-block; font-size: calc(15px + var(--f) * 21px); font-weight: calc(400 + var(--f) * 450); letter-spacing: -.01em; animation: dit 200ms cubic-bezier(.3, 1.8, .5, 1); }
+span { display: inline-block; font-size: calc(15px + var(--f) * 16px); font-weight: calc(400 + var(--f) * 450); letter-spacing: -.01em; animation: dit 200ms cubic-bezier(.3, 1.8, .5, 1); }
 .n[data-coupe] { color: var(--muted); }
 @keyframes dit { from { transform: scale(.5); opacity: 0; } }${calme('.n')}`,
       js(root) {

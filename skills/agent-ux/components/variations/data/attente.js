@@ -504,7 +504,7 @@ const chrono = {
     },
     {
       id: 'boite', name: 'Boîte', idea: 'Le niveau monte dans la boîte ; à la fin elle s’agite et le couvercle saute.',
-      html: boitier(`<svg viewBox="0 0 150 110" aria-hidden="true"><path class="e" d="M24 40h102v52a12 12 0 0 1-12 12H36a12 12 0 0 1-12-12z"/><g class="q"><circle cx="48" cy="92" r="5"/><circle cx="76" cy="94" r="7"/><circle cx="102" cy="92" r="4"/></g><path d="M24 40h102v52a12 12 0 0 1-12 12H36a12 12 0 0 1-12-12z"/><path class="k" d="M18 28h114v10H18zM62 28v-8h26v8"/></svg><div>${N}<span>Point</span>${BB}</div>${SR}`),
+      html: boitier(`<svg viewBox="0 0 150 110" aria-hidden="true"><path class="e" d="M28 42h94v60H28z"/><g class="q"><path d="M42 18h20v26H42z"/><path d="M66 10h20v26H66z"/><path d="M90 18h20v26H90z"/></g><path d="M28 42h94v60H28z"/><path class="eti" d="M55 56h40v16H55z"/><path class="k" d="M20 30h110v12H20z"/></svg><div>${N}<span>Point</span>${BB}</div>${SR}`),
       css: `${F}
 .w { display: flex; align-items: center; gap: 16px; }
 .w div { display: grid; justify-items: start; }
@@ -512,11 +512,12 @@ const chrono = {
 .w span { margin-bottom: 8px; }
 .w svg { width: 150px; flex: none; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .w .e { fill: var(--accent); stroke: none; clip-path: inset(calc(92% - var(--p) * 76%) 0 0); transition: clip-path 100ms linear; }
-.q { fill: var(--surface); stroke: none; opacity: 0; }
+.q { fill: var(--surface); opacity: 0; }
+.eti { fill: var(--surface); }
 .w[data-e=fin] .q { opacity: 1; }
 .w[data-e=fin] .e { fill: var(--alert); }
-.w[data-e=fin] .q circle { animation: bulle 700ms ease-in infinite; }
-.w[data-e=fin] .q circle:nth-child(2) { animation-delay: 230ms; } .w[data-e=fin] .q circle:nth-child(3) { animation-delay: 460ms; }
+.w[data-e=fin] .q path { animation: bulle 700ms ease-in infinite; }
+.w[data-e=fin] .q path:nth-child(2) { animation-delay: 230ms; } .w[data-e=fin] .q path:nth-child(3) { animation-delay: 460ms; }
 .k { transform-origin: 75px 38px; }
 .w[data-e=fin] .k { animation: saute 350ms ease-in-out infinite; }
 @keyframes bulle { from { transform: translateY(0); } to { transform: translateY(-40px); } }
@@ -533,7 +534,7 @@ const chrono = {
 .c { position: absolute; inset: 0; transform: rotate(calc(var(--s) * -45deg)); transition: transform 260ms cubic-bezier(.4, 2.2, .5, 1); }
 .c u { position: absolute; inset: 0; text-align: center; text-decoration: none; transform: rotate(calc(var(--k) * 45deg)); }
 .c u::before { content: ""; display: block; width: 3px; height: 12px; margin: 5px auto 2px; background: var(--ink); }
-.c s { text-decoration: none; font-weight: 600; }
+.c s { display: inline-block; text-decoration: none; font-weight: 600; transform: rotate(calc((var(--s) - var(--k)) * 45deg)); transition: transform 260ms cubic-bezier(.4, 2.2, .5, 1); }
 .d b { font-size: 28px; }
 .w[data-e=fin] .d { background: var(--alert); border-color: var(--alert); color: var(--alert-ink); animation: tremble 90ms linear infinite alternate; }
 .w[data-e=fin] .c u::before { background: var(--alert-ink); }
@@ -541,11 +542,11 @@ const chrono = {
       js: minuteur,
     },
     {
-      id: 'geant', name: 'Chiffres pleins', idea: 'Le temps restant en énorme, qui se remplit : lisible de l’autre côté de la pièce.',
+      id: 'geant', name: 'Chiffres pleins', idea: 'Le temps restant en énorme, qui se vide avec lui : lisible de l’autre côté de la pièce.',
       html: boitier(`<div class="g">${N}</div>${BB}${SR}`),
       css: `${F}
 .w { display: grid; justify-items: center; gap: 10px; padding: 14px; border-radius: var(--r); }
-.g b { display: block; font-size: 112px; font-weight: 800; line-height: .9; letter-spacing: -.06em; color: transparent; background: linear-gradient(0deg, var(--ink) calc(var(--p) * 100%), color-mix(in srgb, var(--ink) 22%, transparent) 0); -webkit-background-clip: text; background-clip: text; padding-right: .06em; }
+.g b { display: block; font-size: 112px; font-weight: 800; line-height: .9; letter-spacing: -.06em; color: transparent; background: linear-gradient(0deg, var(--ink) calc(100% - var(--p) * 100%), color-mix(in srgb, var(--ink) 22%, transparent) 0); -webkit-background-clip: text; background-clip: text; padding-right: .06em; }
 .w button { width: 100%; }
 .w[data-e=fin] { animation: alarme 1.4s step-end infinite; }
 .w[data-e=fin] .g b { background: none; color: inherit; }
@@ -576,7 +577,7 @@ const chrono = {
       js: minuteur,
     },
     {
-      id: 'retourne', name: 'Ça se retourne', idea: 'La fiche se colore avec le temps, puis saute hors du bac : c’est fini.',
+      id: 'retourne', name: 'La fiche saute', idea: 'La fiche se colore avec le temps, puis saute hors du bac : c’est fini.',
       html: boitier(`<svg viewBox="0 0 210 116" aria-hidden="true"><g class="f"><rect class="r" x="28" y="69" width="108" height="26" rx="4"/><path class="a" d="M44 78h48M44 86h72"/></g><path d="M12 86v22h140V86"/></svg><div class="t"><span>Fiche</span>${N}${BB}</div>${SR}`),
       css: `${F}
 .w svg { display: block; width: 210px; margin: 0 auto 10px; fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
@@ -626,7 +627,7 @@ const chrono = {
       js: minuteur,
     },
     {
-      id: 'reperes', name: 'Règle avec repères', idea: 'On voit venir les gestes du milieu, « vote », pas seulement la fin.',
+      id: 'reperes', name: 'Règle avec repères', idea: 'La règle marque aussi le vote, avant la conclusion : on voit venir chaque moment de la réunion.',
       html: boitier(`<div class="l"><i></i><span style="--x:.65">Vote</span><span style="--x:1">Conclus</span></div><div class="t">${N}${BB}</div>${SR}`),
       css: `${F}
 .l { position: relative; height: 74px; margin: 0 22px 8px 8px; border-bottom: 3px solid var(--ink); }
@@ -945,9 +946,9 @@ const etatVide = {
     },
     {
       id: 'agenda', name: 'Agenda libre', idea: 'Deux crochets s’écartent du calendrier puis reviennent, comme une inspiration.',
-      html: vide('<svg viewBox="0 0 180 140" aria-hidden="true"><rect class="c" x="40" y="20" width="100" height="100" rx="8"/><rect class="s r" x="62" y="50" width="56" height="48" rx="4"/><path class="g" d="M26 36H16v68h10"/><path class="d" d="M154 36h10v68h-10"/></svg>', 'Rien de prévu aujourd’hui', 'On te propose trois créneaux rapides.', 'Voir les idées'),
+      html: vide('<svg viewBox="0 0 180 140" aria-hidden="true"><rect class="s" x="40" y="22" width="100" height="98" rx="8"/><path d="M40 48h100M64 14v16M116 14v16"/><path d="M54 64h12M84 64h12M114 64h12M54 82h12M114 82h12M54 100h12M84 100h12M114 100h12"/><rect class="r" x="79" y="71" width="22" height="22" rx="4"/><path class="g" d="M26 36H16v68h10"/><path class="d" d="M154 36h10v68h-10"/></svg>', 'Rien de prévu aujourd’hui', 'On te propose trois créneaux rapides.', 'Voir les idées'),
       css: `${E}
-.v .r { stroke: var(--accent); stroke-width: 5; transform-origin: 90px 70px; animation: pouls 3.2s ease-in-out; }
+.v .r { stroke: var(--accent); stroke-width: 5; fill: none; transform-origin: 90px 82px; animation: pouls 3.2s ease-in-out; }
 .g { animation: gauche 3.2s ease-in-out; }
 .d { animation: droite 3.2s ease-in-out; }
 @keyframes pouls { 45% { transform: scale(1.3); } }
@@ -965,7 +966,7 @@ const etatVide = {
     },
     {
       id: 'chat', name: 'Chat qui dort', idea: 'Un chat endormi près de sa boîte respire vraiment ; il lève la tête quand on approche du bouton.',
-      html: vide('<svg viewBox="0 0 180 140" aria-hidden="true"><path class="q" d="M34 121c-20 2-26-14-14-20"/><path class="a co" d="M22 126c-6-40 24-66 60-62 32 4 48 30 46 62z"/><g class="te"><path class="a" d="M100 126c-14 0-20-12-16-24l2-18 13 9h14l13-9 2 18c4 12-2 24-16 24z"/><path class="m" d="M91 109c2 3 6 3 8 0M113 109c2 3 6 3 8 0M104 116l2 2 2-2"/></g><path class="s" d="M140 108h34v18h-34z"/><path class="z" d="M128 58h12l-12 13h12"/></svg>', 'Aucune alerte', 'Tout est calme à l’atelier.', 'Retour au planning'),
+      html: vide('<svg viewBox="0 0 180 140" aria-hidden="true"><path class="q" d="M34 121c-20 2-26-14-14-20"/><path class="a co" d="M22 126c-6-40 24-66 60-62 32 4 48 30 46 62z"/><g class="te"><path class="a" d="M100 126c-14 0-20-12-16-24l2-18 13 9h14l13-9 2 18c4 12-2 24-16 24z"/><path class="m" d="M91 109c2 3 6 3 8 0M113 109c2 3 6 3 8 0M104 116l2 2 2-2"/></g><path class="s" d="M136 98h40v28h-40zM132 88h48v10h-48z"/><path d="M147 107h18"/><path class="z" d="M128 58h12l-12 13h12"/></svg>', 'Aucune alerte', 'Tout est calme à l’atelier.', 'Retour au planning'),
       css: `${E}
 .v .a { stroke: var(--surface); }
 .v .q { stroke: var(--accent); stroke-width: 10; }

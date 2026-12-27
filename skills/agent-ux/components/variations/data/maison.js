@@ -13,11 +13,19 @@ const FORMES = {
   bulle: '<path class="da" d="M4 8h40v26H22l-10 9v-9H4z"/><path class="dw" d="M11 16h26v3H11zM11 23h18v3H11z"/>',
   coche: '<circle class="dj" cx="24" cy="24" r="20"/><path class="dw" d="M12 25l5-5 5 5 10-11 5 5-15 16z"/>',
   rouleau: '<circle class="db" cx="24" cy="24" r="20"/><circle class="dw" cx="24" cy="24" r="9"/><circle class="de" cx="24" cy="24" r="4"/>',
+  colle: '<path class="dh" d="M15 17h18l-2 27H17z"/><path class="da" d="M18 10h12v7H18z"/><path class="de" d="M21 3h6v7h-6z"/><path class="dw" d="M18 24h12v11H18z"/>',
+  craies: '<path class="dw" d="M11 6h6v18h-6zM31 8h6v16h-6z"/><path class="dj" d="M21 3h6v21h-6z"/><path class="dg" d="M6 20h36v24H6z"/><path class="de" d="M6 20h36v4H6z"/><path class="dw" d="M13 30h22v8H13z"/>',
+  marqueur: '<path class="da" d="M9 18h11v27H9zM28 18h11v27H28z"/><path class="de" d="M10 6h9v12h-9zM29 6h9v12h-9z"/><path class="dw" d="M9 27h11v7H9zM28 27h11v7H28z"/>',
+  cahier: '<path class="da" d="M11 4h29v40H11z"/><path class="dw" d="M18 12h16v9H18z"/><path class="de" d="M6 8h9v3H6zM6 16h9v3H6zM6 24h9v3H6zM6 32h9v3H6zM6 39h9v3H6z"/>',
+  stylo: '<g transform="rotate(45 24 24)"><path class="dw" d="M20 8h8v28h-8z"/><path class="da" d="M20 3h8v13h-8z"/><path class="de" d="M20 36h8l-4 10zM28 5h4v17h-4z"/></g>',
+  rame: '<path class="dw" d="M5 15l25-7 14 12-26 8z"/><path class="dk" d="M5 15v17l13 13V28z"/><path class="dh" d="M18 28l26-8v17l-26 8z"/><path class="de" d="M25 26l8-3v17l-8 3z"/>',
+  encre: '<path class="de" d="M8 12h32v26H8z"/><path class="dg" d="M14 5h20v7H14zM16 38h16v6H16z"/><path class="dw" d="M13 18h22v14H13z"/><path class="da" d="M24 20q6 7 0 10-6-3 0-10z"/>',
+  trombone: '<path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M32 14v20a8 8 0 0 1-16 0V11a6 6 0 0 1 12 0v22a3 3 0 0 1-6 0V15"/>',
   crayon: '<path class="dg" d="M8 32L32 8l8 8-24 24z"/><path class="dh" d="M8 32l8 8-11 3z"/><path class="de" d="M32 8l3-3q2-2 4 0l4 4q2 2 0 4l-3 3z"/>',
 };
 const PLAT_F = { guide: 'doc', bilan: 'graphe', charte: 'dossier', budget: 'note', notes: 'bulle', revue: 'agenda', suivi: 'coche', synthese: 'doc' };
 const plat = (id) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${FORMES[PLAT_F[id]]}</svg>`;
-const PROD_F = { colle: 'crayon', craie: 'boite', marqueurs: 'crayon', cahiers: 'doc', stylos: 'crayon', papier: 'note', cartouche: 'boite', classeur: 'dossier', trombones: 'boite', ruban: 'rouleau' };
+const PROD_F = { colle: 'colle', craie: 'craies', marqueurs: 'marqueur', cahiers: 'cahier', stylos: 'stylo', papier: 'rame', cartouche: 'encre', classeur: 'dossier', trombones: 'trombone', ruban: 'rouleau' };
 const prod = (id) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${FORMES[PROD_F[id]]}</svg>`;
 
 const C = `${T}
@@ -38,7 +46,7 @@ const calendrier = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Trois boutons pour la semaine, sept jours, puis le bloc d’abonnement.',
-      html: tel(`<div class="p"><h2>Calendrier</h2><div class="sg" role="group" aria-label="Semaine">${NOMS.map((t, i) => `<button aria-pressed="${i === 1}">${t}</button>`).join('')}</div>${SEM.map((w, s) => `<ol${s === 1 ? '' : ' hidden'}>${w.map((d) => `<li><b>${d.j} ${d.n}</b><span>${[d.midi, d.t].filter(Boolean).join('<br>') || '<i>Rien de prévu</i>'}</span></li>`).join('')}</ol>`).join('')}<h3>Dans ton agenda</h3>${abo('Tes créneaux s’affichent dans l’agenda de ton téléphone.', 'Créer une adresse')}</div>`),
+      html: tel(`<div class="p"><h2>Calendrier</h2><div class="sg" role="group" aria-label="Semaine">${NOMS.map((t, i) => `<button aria-pressed="${i === 1}">${t}</button>`).join('')}</div>${SEM.map((w, s) => `<ol${s === 1 ? '' : ' hidden'}>${w.map((d) => `<li><b>${d.j} ${d.n}</b><span>${[d.midi, d.t].filter(Boolean).join(' · ') || '<i>Rien de prévu</i>'}</span></li>`).join('')}</ol>`).join('')}<h3>Dans ton agenda</h3>${abo('Tes créneaux s’affichent dans l’agenda de ton téléphone.', 'Créer une adresse')}</div>`),
       css: `${C}
 .p { padding: 18px 20px; }
 h2 { font-size: 28px; letter-spacing: -.015em; }
@@ -46,10 +54,10 @@ h2 { font-size: 28px; letter-spacing: -.015em; }
 .sg button { text-align: center; }
 .sg button:focus-visible { outline-offset: -4px; }
 .sg [aria-pressed=true] { background: var(--ink); color: var(--surface); }
-li { display: grid; grid-template-columns: 74px 1fr; padding: 11px 0; border-bottom: 1px solid var(--line); }
+li { display: grid; grid-template-columns: 74px 1fr; padding: 8px 0; border-bottom: 1px solid var(--line); }
 li i { font-style: normal; color: var(--muted); }
-h3 { margin: 22px 0 6px; font-size: 17px; }
-.ab { padding: 14px; border: 1px solid var(--line); border-radius: var(--r); }
+h3 { margin: 14px 0 6px; font-size: 17px; }
+.ab { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); }
 .ab code { display: block; padding: 10px; background: var(--sunken); font-size: 14px; }
 .ab button { margin: 10px 8px 0 0; padding: 0 14px; border: 1px solid var(--ink); border-radius: var(--r); }`,
       js(root) {
@@ -73,7 +81,7 @@ h3 { margin: 22px 0 6px; font-size: 17px; }
       id: 'fil', name: 'Un seul fil', idea: 'Plus de bouton de semaine : tout se suit et on fait défiler. Un bouton ramène toujours à aujourd’hui.',
       html: fix(`<div class="h"><h2>Décembre</h2><button class="re" hidden>Aujourd’hui</button></div><div class="l" tabindex="0" aria-label="Trois semaines de créneaux">${SEM.map((w, s) => `<section><h3>${['La semaine dernière', 'Cette semaine', 'La semaine prochaine'][s]}</h3><ol>${w.map((d, i) => `<li class="${s < 1 || (s === 1 && i < 2) ? 'pa' : ''}${s === 1 && i === 2 ? 'au' : ''}${d.t ? '' : ' ri'}"${s === 1 && i === 2 ? ' aria-current="date"' : ''}><b>${d.n}</b><span><small>${d.l}${s === 1 && i === 2 ? ', ce soir' : ''}</small>${d.t || 'Rien de prévu'}</span></li>`).join('')}</ol></section>`).join('')}</div>${abo('Tes créneaux dans ton agenda', 'Créer l’adresse')}`),
       css: `${C}
-.h { display: flex; justify-content: space-between; align-items: center; min-height: 64px; padding: 0 20px; }
+.h { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 20px; }
 h2 { font-size: 28px; letter-spacing: -.02em; }
 .re { padding: 0 14px; border-radius: 22px; background: var(--ink); color: var(--surface); font-weight: 600; animation: re 220ms var(--ease); }
 .re::before { content: "↓ "; }
@@ -86,13 +94,13 @@ li + li { border-top: 1px solid var(--line); }
 li b { font-size: 26px; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
 li small { display: block; font-size: 14px; font-weight: 400; }
 .pa, .ri { color: var(--muted); font-weight: 400; }
-.ri { min-height: 48px; font-size: 15px; }
+.ri { min-height: 44px; font-size: 15px; }
 .ri b { font-size: 18px; font-weight: 500; }
-.au { min-height: 116px; background: var(--accent); color: var(--accent-ink); font-size: 25px; line-height: 1.08; letter-spacing: -.02em; }
+.au { min-height: 106px; background: var(--accent); color: var(--accent-ink); font-size: 25px; line-height: 1.08; letter-spacing: -.02em; }
 .au b { font-size: 40px; }
 .au { grid-template-columns: 66px 1fr; }
 .au small { margin-bottom: 4px; letter-spacing: 0; }
-.ab { padding: 8px 20px; border-top: 1.5px solid var(--ink); }
+.ab { padding: 2px 20px; border-top: 1.5px solid var(--ink); }
 .ab > div { display: flex; align-items: center; gap: 14px; min-height: 48px; }
 .ab p, .ab code { flex: 1; font-size: 14px; }
 .ab code { overflow-wrap: anywhere; }
@@ -261,9 +269,9 @@ li > :is(button, p) span { font-weight: 600; }
 .ev { position: absolute; inset: 6px 14px 0 62px; }
 .ev div { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 12px; border-radius: 5px; font-size: 14px; line-height: 1.2; }
 .rv { background: var(--sunken); border: 1px solid var(--line); }
-.re { border: 2px dashed var(--ink); background: var(--surface); font-weight: 600; transform: translateX(34px); transition: transform 460ms calc(var(--i) * 110ms) cubic-bezier(.3, 1.4, .5, 1), background-color 200ms calc(var(--i) * 110ms + 160ms), color 1ms calc(var(--i) * 110ms + 240ms); }
+.re { border: 2px dashed var(--ink); background: var(--surface); font-weight: 600; left: 34px; transition: left 460ms calc(var(--i) * 110ms) cubic-bezier(.3, 1.4, .5, 1), background-color 200ms calc(var(--i) * 110ms + 160ms), color 1ms calc(var(--i) * 110ms + 240ms); }
 .re b { font-size: 17px; line-height: 1.1; }
-.dans .re { transform: none; border-style: solid; border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.dans .re { left: 0; border-style: solid; border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
 .ab { padding: 10px 16px 12px; border-top: 1.5px solid var(--ink); }
 .ab > div { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; min-height: 52px; }
 .ab p, .ab code { font-size: 14px; line-height: 1.25; }
@@ -502,22 +510,23 @@ const inventaire = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'La liste avec ses dates, les idées de tâches, puis le formulaire.',
-      html: tel(`<div class="p"><h2>Inventaire</h2><p class="m">Ce que tu as chez toi, et ce qu’il faut finir d’abord.</p><ul>${STOCK.slice(0, 5).map((s) => `<li${s[3] < 3 ? ' class="pr"' : ''}><p><b>${s[0]}</b>, ${q(s)}<small>${s[4]}${s[3] < 3 ? ' · date proche' : ''}</small></p><button aria-label="Retirer ${s[0]}">Retirer</button></li>`).join('')}</ul><button class="go">Que faire avec ça ?</button><div class="re" aria-live="polite"></div><h3>Ajouter</h3><form novalidate><label>Nom<input name="n"></label><div><label>Quantité<input name="q" inputmode="decimal"></label><label>Unité<select name="u"><option value="">pièce</option><option>boîte</option><option>paquet</option></select></label></div><label>Date<input name="d" type="date" value="2026-12-14"></label><fieldset><legend>Type de date</legend><label><input type="radio" name="t" checked>Limite</label><label><input type="radio" name="t">De préférence</label></fieldset><button class="bo">Ajouter</button><button class="bo" type="button">Avec une photo</button><button class="bo" type="button">Lire un code</button><p role="status"></p></form></div>`),
+      html: tel(`<div class="p"><h2>Inventaire</h2><p class="m">Ce qu’il faut finir d’abord.</p><ul>${STOCK.slice(0, 3).map((s) => `<li${s[3] < 3 ? ' class="pr"' : ''}><p><b>${s[0]}</b>, ${q(s)}<small>${s[4]}${s[3] < 3 ? ' · date proche' : ''}</small></p><button aria-label="Retirer ${s[0]}">Retirer</button></li>`).join('')}</ul><button class="go">Que faire avec ça ?</button><div class="re" aria-live="polite"></div><h3>Ajouter</h3><form novalidate><div class="l3"><label>Nom<input name="n"></label><label>Quantité<input name="q" inputmode="decimal"></label><label>Unité<select name="u"><option value="">pièce</option><option>boîte</option><option>paquet</option></select></label></div><label>Date<input name="d" inputmode="numeric" placeholder="jj/mm/aaaa" value="14/12/2026"></label><fieldset><legend>Type de date</legend><label><input type="radio" name="t" checked>Limite</label><label><input type="radio" name="t">De préférence</label></fieldset><div class="bt"><button class="bo">Ajouter</button><button class="bo" type="button">Photo</button><button class="bo" type="button">Code</button></div><p role="status"></p></form></div>`),
       css: `${C}
 .p { padding: 18px 20px; }
 h2 { font-size: 28px; letter-spacing: -.015em; }
-.m { margin: 4px 0 10px; color: var(--muted); }
-li { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding-left: 12px; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
+.m { margin: 2px 0 6px; color: var(--muted); }
+li { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding-left: 12px; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
 li small { display: block; font-size: 14px; color: var(--muted); }
 .pr { border-left-color: var(--warn); }
 .ha { animation: ha 1600ms; }
 li button { text-decoration: underline; text-underline-offset: 4px; }
-.go { width: 100%; margin-top: 16px; }
+.go { width: 100%; margin-top: 10px; }
 .re p { margin-top: 8px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r); animation: pu 280ms calc(var(--i) * 70ms) var(--ease) both; }
 .re b { display: block; }
-h3 { margin: 22px 0 6px; font-size: 17px; }
-form { display: grid; gap: 10px; }
-form > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+h3 { margin: 12px 0 4px; font-size: 17px; }
+form { display: grid; gap: 6px; }
+.l3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+.bt { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
 form label { display: grid; gap: 4px; font-size: 14px; }
 input:not([type=radio]), select { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 16px; }
 fieldset { display: flex; flex-wrap: wrap; gap: 0 16px; } legend { font-size: 14px; } fieldset label { display: flex; align-items: center; gap: 8px; min-height: 44px; } fieldset input { width: 20px; height: 20px; accent-color: var(--accent); }
@@ -538,7 +547,7 @@ fieldset { display: flex; flex-wrap: wrap; gap: 0 16px; } legend { font-size: 14
           li.innerHTML = '<p><b></b><span></span><small></small></p><button>Retirer</button>';
           li.querySelector('b').textContent = n;
           li.querySelector('span').textContent = `, ${f.q.value || 1} ${f.u.value}`;
-          li.querySelector('small').textContent = f.d.value.split('-').reverse().slice(0, 2).join('/');
+          li.querySelector('small').textContent = f.d.value.split('/').slice(0, 2).join('/');
           li.querySelector('button').setAttribute('aria-label', `Retirer ${n}`);
           ul.append(li);
           li.scrollIntoView({ block: 'nearest' });
@@ -707,7 +716,7 @@ li i { position: absolute; inset: 0; background: color-mix(in srgb, var(--accent
 li p { position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; padding: 0 20px; pointer-events: none; }
 li b { font-size: 18px; transition: opacity 200ms; }
 li small { flex: 1; font-size: 14px; }
-output { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+output { padding: 3px 8px; border-radius: 4px; background: var(--surface); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
 li input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 li:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: -3px; }
 .vi b { text-decoration: line-through 2px; }
@@ -1038,22 +1047,22 @@ const photo = {
       id: 'actuel', name: 'Comme décrit', idea: 'Deux boutons, une barre de lecture, puis une liste à cocher.',
       html: tel(`<div class="p"><h2>Photo</h2><div class="r"><button class="go">Prendre une photo</button><button class="bo">Choisir un fichier</button></div><p class="e" role="status"></p><div class="ba"><i></i></div><div class="su"><ul>${VU.map(([n, k, s]) => `<li><label><input type="checkbox"${s ? ' checked' : ''}><span>${n}, ${k}</span><small>${SUR[s]}</small></label></li>`).join('')}</ul><form novalidate><input name="n" aria-label="Ajouter un produit" placeholder="Ajouter un produit"><button class="bo">Ajouter</button></form><button class="go in">Mettre dans l’inventaire</button><div class="r"><button class="bo ch">Chercher</button><button class="bo re">Recommencer</button></div></div></div>`),
       css: `${C}
-.p { padding: 18px 20px; }
+.p { padding: 12px 20px; }
 h2 { font-size: 28px; letter-spacing: -.015em; }
-.r { display: grid; gap: 8px; margin-top: 12px; }
-.su .r { grid-template-columns: 1fr 1fr; margin-top: 8px; }
+.r { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.r .go { padding: 0 8px; }
 .bo { min-height: 46px; padding: 0 12px; border: 1px solid var(--ink); border-radius: var(--r); text-align: center; }
-.e { min-height: 20px; margin-top: 12px; color: var(--muted); }
+.e { min-height: 20px; margin-top: 8px; color: var(--muted); }
 .ba { height: 4px; margin-top: 6px; background: var(--sunken); overflow: hidden; }
 .ba i { display: block; width: 35%; height: 100%; background: var(--accent); animation: ba 900ms linear infinite; }
-.fi .ba { visibility: hidden; }
+.fi .ba { display: none; }
 .p:not(.fi) .su { display: none; }
 li { border-bottom: 1px solid var(--line); }
 label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 label span { flex: 1; }
 label small { font-size: 14px; color: var(--muted); }
 label input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
-form { display: flex; gap: 8px; margin: 12px 0; }
+form { display: flex; gap: 8px; margin: 8px 0; }
 form input { flex: 1; min-width: 0; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: 16px; }
 .in { width: 100%; }
 @keyframes ba { from { transform: translateX(-100%); } to { transform: translateX(290%); } }`,
@@ -1511,19 +1520,19 @@ const saisonnalite = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Deux colonnes, décembre et janvier, avec le niveau sous chaque nom.',
-      html: tel(`<div class="p"><h2>En cours</h2><p class="e" role="status">Touche un sujet pour voir une fiche.</p><div class="c">${[4, 5].map((k) => `<section><h3>${k === 4 ? 'Décembre' : 'Janvier'}</h3><ul>${TEMPS.filter((s) => s[k]).map((s) => `<li><button${s[0] === 'Budget' && k === 4 ? ' class="la"' : ''} data-n="${s[0]}" data-r="${s[6]}"><b>${s[0]}</b><small>${NIV[s[k]]}</small></button></li>`).join('')}</ul></section>`).join('')}</div><p class="so">Source : calendrier de l’équipe. À vérifier avant de publier.</p></div>`),
+      html: tel(`<div class="p"><h2>En cours</h2><p class="e" role="status">Touche un sujet pour voir une fiche.</p><div class="c">${[4, 5].map((k) => `<section><h3>${k === 4 ? 'Décembre' : 'Janvier'}</h3><ul>${TEMPS.filter((s) => s[k]).map((s) => `<li><button${s[0] === 'Budget' && k === 4 ? ' class="la"' : ''} data-n="${s[0]}" data-r="${s[6]}"><b>${s[0]}</b><small>${NIV[s[k]]}</small></button></li>`).join('')}</ul></section>`).join('')}</div><p class="so">Source : calendrier de l’équipe.</p></div>`),
       css: `${C}
-.p { padding: 18px 20px; }
+.p { padding: 12px 20px; }
 h2 { font-size: 28px; letter-spacing: -.015em; }
-.e { min-height: 40px; margin-top: 4px; color: var(--muted); }
+.e { min-height: 20px; color: var(--muted); }
 .c { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
 h3 { padding-bottom: 6px; border-bottom: 1.5px solid var(--ink); font-size: 17px; }
-li button { display: block; width: 100%; min-height: 50px; border-bottom: 1px solid var(--line); }
+li button { display: block; width: 100%; min-height: 44px; line-height: 1.2; border-bottom: 1px solid var(--line); }
 li b { display: block; font-weight: 600; }
 li small { font-size: 14px; color: var(--muted); }
 li button:hover b { text-decoration: underline; }
 .la { animation: la 1800ms 300ms; }
-.so { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.so { margin-top: 10px; font-size: 14px; color: var(--muted); }
 @keyframes la { 15%, 60% { background: color-mix(in srgb, var(--accent) 28%, transparent); } }`,
       js(root) {
         const e = root.querySelector('.e'), b = [...root.querySelectorAll('button')];
@@ -1643,8 +1652,9 @@ li button i { position: absolute; left: calc(118px + var(--d) * var(--w)); top: 
 .g .q2 small, .g .q1 small { font-weight: 600; text-decoration: underline 2px var(--accent); text-underline-offset: 3px; }
 .g .q1 small { text-decoration-color: var(--alert); }
 .p { position: relative; display: flex; align-items: center; gap: 12px; height: 112px; flex: none; padding: 0 14px; border-top: 3px solid var(--ink); }
-.v { position: relative; flex: none; display: flex; align-items: flex-end; justify-content: center; width: 112px; height: 88px; padding-bottom: 38px; }
-.v::after { content: ""; position: absolute; inset: 44px 0 0; border: 2px solid var(--ink); border-radius: 4px 4px 22px 22px; background: repeating-linear-gradient(45deg, var(--surface) 0 7px, color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 60%, var(--surface)) 7px 14px); }
+.v { position: relative; flex: none; display: flex; align-items: flex-end; justify-content: center; width: 112px; height: 88px; padding-bottom: 24px; }
+.v::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 18px; border: 2px solid var(--ink); border-radius: 3px 3px 12px 12px; background: color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 60%, var(--surface)); }
+.v:empty::before { content: "Ton plateau"; align-self: flex-end; font-size: 13px; line-height: 2; }
 .v .d { flex: none; width: 40px; margin: 0 -7px; animation: tombe 380ms 160ms cubic-bezier(.4, 1.5, .6, 1) backwards; }
 .p p { flex: 1; font-size: 15px; line-height: 1.25; font-weight: 600; }
 .vi { font-weight: 600; text-decoration: underline 2px var(--accent); text-underline-offset: 5px; min-width: 44px; }
@@ -1653,7 +1663,7 @@ li button i { position: absolute; left: calc(118px + var(--d) * var(--w)); top: 
         const st = root.querySelector('.st'), m = root.querySelector('.m'), b = [...root.querySelectorAll('.g button')], v = root.querySelector('.v'), e = root.querySelector('[role=status]'), vi = root.querySelector('.vi');
         const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
         let k = 0, t = 0;
-        const mots = ['', 'derniers', 'premiers', 'plein mois'];
+        const mots = ['', 'se termine', 'démarre', 'en cours'];
         const plateau = () => {
           const p = b.filter((x) => x.getAttribute('aria-pressed') === 'true');
           b.forEach((x) => { const d = [...v.children].find((y) => y.dataset.n === x.dataset.n), on = p.includes(x); if (on && !d) { const c = x.querySelector('.d').cloneNode(true); c.dataset.n = x.dataset.n; v.append(c); } if (!on) d?.remove(); });
@@ -1820,28 +1830,22 @@ li p span { font-size: 14px; }
     },
     {
       id: 'meuble', name: 'Meuble en coupe', idea: 'Au-dessus ce qui est affiché, dessous ce qui dort dans les tiroirs. On tire, ça sort ; en janvier tout se couvre de blanc.',
-      html: fix(`<div class="j"><i class="br" aria-hidden="true"></i><i class="ne" aria-hidden="true"></i><i class="te" aria-hidden="true"></i>${[[0, 118, 232, 'so'], [1, 226, 388, 'ra'], [2, 26, 388, 'ra'], [3, 18, 232, 'so'], [4, 2, 72, 'ar'], [5, 192, 142, 'ar'], [6, 129, 76, 'ar'], [7, 254, 78, 'ar'], [8, 212, 232, 'so'], [9, 66, 148, 'ar'], [10, 64, 142, 'ar']].map(([i, x, y, c]) => `<button class="${c}" aria-pressed="false" ${donnees(TEMPS[i])} style="left:${(x / 3.38).toFixed(1)}%;top:${y}px"><span class="im">${prim(TEMPS[i][1])}</span><b>${TEMPS[i][0]}</b></button>`).join('')}</div><div class="p"><p role="status"></p><button class="go"></button></div>`),
+      html: fix(`<div class="j"><i class="co" aria-hidden="true"></i><i class="pl" style="top:122px" aria-hidden="true"></i><i class="pl" style="top:222px" aria-hidden="true"></i><i class="ti" style="left:8px" aria-hidden="true"></i><i class="ti" style="left:calc(50% + 4px)" aria-hidden="true"></i><i class="pl" style="top:326px" aria-hidden="true"></i><i class="ne" aria-hidden="true"></i>${[[0, 128, 242, 'so'], [1, 45, 366, 'ra'], [2, 211, 366, 'ra'], [3, 14, 242, 'so'], [4, 14, 42, 'ar'], [5, 128, 42, 'ar'], [6, 242, 42, 'ar'], [7, 60, 142, 'ar'], [8, 242, 242, 'so'], [9, 196, 142, 'ar'], [10, 196, 142, 'ar']].map(([i, x, y, c]) => `<button class="${c}" aria-pressed="false" ${donnees(TEMPS[i])} style="left:${(x / 3.38).toFixed(1)}%;top:${y}px"><span class="im">${prim(TEMPS[i][1])}</span><b>${TEMPS[i][0]}</b></button>`).join('')}</div><div class="p"><p role="status"></p><button class="go"></button></div>`),
       css: `${C}
-.j { position: relative; flex: 1; overflow: hidden; background: color-mix(in srgb, var(--accent) 17%, var(--surface)); }
-.te { position: absolute; left: 0; right: 0; top: 300px; bottom: 0; background: color-mix(in srgb, oklch(from var(--warn) .62 .1 h) 42%, var(--surface)); border-top: 4px solid var(--ink); }
-.br { position: absolute; left: -10px; right: -10px; top: 0; height: 60px; background: var(--ok); clip-path: polygon(0 0, 100% 0, 100% 62%, 92% 88%, 83% 60%, 74% 92%, 64% 64%, 54% 98%, 44% 66%, 34% 94%, 24% 62%, 14% 90%, 5% 64%, 0 84%); transition: background-color 400ms; }
-.ne { position: absolute; z-index: 1; left: 0; right: 0; top: 286px; height: 18px; border-radius: 9px 14px 0 0; background: var(--surface); border-top: 3px solid var(--ink); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 500ms 200ms var(--ease); }
+.j { position: relative; flex: 1; overflow: hidden; border: 12px solid color-mix(in srgb, oklch(from var(--warn) .55 .1 h) 80%, var(--surface)); border-bottom-width: 20px; background: color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 16%, var(--surface)); }
+.co { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: var(--ok); border-bottom: 4px solid var(--ink); transition: background-color 400ms; }
+.pl { position: absolute; left: 0; right: 0; height: 10px; background: color-mix(in srgb, oklch(from var(--warn) .55 .1 h) 80%, var(--surface)); border-top: 3px solid var(--ink); }
+.ti { position: absolute; top: 344px; bottom: 6px; width: calc(50% - 12px); border: 3px solid var(--ink); border-radius: 4px; background: color-mix(in srgb, oklch(from var(--warn) .62 .1 h) 42%, var(--surface)); }
+.ti::after { content: ""; position: absolute; left: 50%; bottom: 16px; width: 44px; height: 10px; margin-left: -22px; border-radius: 5px; background: var(--ink); }
+.ne { position: absolute; z-index: 1; left: 0; right: 0; top: 312px; height: 16px; border-radius: 9px 14px 0 0; background: var(--surface); border-top: 3px solid var(--ink); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 500ms 200ms var(--ease); }
 .jan .ne { transform: none; }
-.jan .br { background: color-mix(in srgb, var(--ok) 40%, var(--surface)); }
+.jan .co { background: var(--surface); }
 .j button { position: absolute; display: grid; justify-items: center; width: 82px; font-size: 14px; line-height: 1.2; text-align: center; }
 .j b { font-weight: 600; white-space: nowrap; }
-.im { width: 50px; transition: transform 420ms cubic-bezier(.3, 1.5, .5, 1); }
-.j .so .im { width: 60px; }
-.ar::before { content: ""; position: absolute; left: 50%; bottom: calc(100% - 6px); width: 2px; height: 170px; background: var(--ink); }
-.ar .im { transform-origin: 50% -60px; }
-.ar:hover .im { transform: rotate(9deg); }
-.so { height: 90px; align-content: end; }
-.so b { position: absolute; top: 78px; z-index: 2; padding: 0 5px; background: var(--surface); border-radius: 3px; }
-.ra .im { width: 62px; }
+.im { width: 52px; transition: transform 420ms cubic-bezier(.3, 1.5, .5, 1); }
+.j button:hover .im { transform: translateY(-4px); }
 .j [aria-pressed=true] b { background: var(--ink); color: var(--surface); padding: 0 6px; border-radius: 3px; }
-.ar[aria-pressed=true] .im { transform-origin: 50% 100%; transform: scale(1.22); }
-.so[aria-pressed=true] .im { transform: translateY(-22px) scale(1.12); }
-.ra[aria-pressed=true] .im { transform: translateY(-34px) scale(1.2); }
+.j [aria-pressed=true] .im { transform: translateY(-8px) scale(1.18); }
 .j .hors { opacity: 0; visibility: hidden; transform: translateY(70px) rotate(24deg); transition: transform 280ms cubic-bezier(.6, 0, .9, .5), opacity 110ms 160ms, visibility 280ms; }
 .j button:not(.hors) { transition: transform 340ms 230ms var(--ease), opacity 180ms 230ms; }
 .p { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; height: 104px; padding: 0 16px; border-top: 2px solid var(--ink); }

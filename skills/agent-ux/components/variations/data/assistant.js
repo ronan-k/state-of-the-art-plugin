@@ -653,7 +653,7 @@ ${CALME}`,
           css: `
 .z { width: 100%; max-width: 380px; }
 .p { margin: 0; font-size: 23px; line-height: 50px; color: var(--muted); }
-.p button { min-width: 44px; height: 44px; padding: 0 8px; margin: 0 -2px; border: 0; border-radius: var(--r); background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 / 100% 100%, color-mix(in srgb, var(--ink) 9%, transparent); color: var(--surface); font-weight: 600; cursor: pointer; transition: background-size 260ms var(--ease), color 160ms; animation: allume 380ms 500ms cubic-bezier(.7, 0, .2, 1) backwards; }
+.p button { min-width: 44px; height: 44px; padding: 0 5px; margin: 0 3px 0 0; border: 0; border-radius: var(--r); background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 / 100% 100%, color-mix(in srgb, var(--ink) 9%, transparent); color: var(--surface); font-weight: 600; cursor: pointer; transition: background-size 260ms var(--ease), color 160ms; animation: allume 380ms 500ms cubic-bezier(.7, 0, .2, 1) backwards; }
 .p button:nth-of-type(2) { animation-delay: 800ms; } .p button:nth-of-type(3) { animation-delay: 1100ms; }
 .p [aria-pressed=false] { background-size: 0 100%, auto; color: var(--ink); text-decoration: line-through 2px; }
 .n { margin: 12px 0 0; font-size: 15px; }
@@ -813,7 +813,7 @@ ${CALME}`,
 <p class="p">J’ai <em>six cahiers</em>, du <em>toner</em> et <em>trois marqueurs</em></p>
 <ul class="t">
   <li><output>6</output><span>cahiers</span><div><button aria-label="Moins de cahiers">−</button><button aria-label="Plus de cahiers">+</button></div></li>
-  <li><output>1</output><span>cartouche de toner</span><div><button aria-label="Moins de toner">−</button><button aria-label="Plus de toner">+</button></div></li>
+  <li><output>1</output><span>toner</span><div><button aria-label="Moins de toner">−</button><button aria-label="Plus de toner">+</button></div></li>
   <li><output>3</output><span>marqueurs</span><div><button aria-label="Moins de marqueurs">−</button><button aria-label="Plus de marqueurs">+</button></div></li>
 </ul>
 </div>`,
@@ -1418,7 +1418,6 @@ ${CALME}`,
           html: LISTE,
           css: `
 ${LISTE_CSS}
-.o { border-radius: var(--r); }
 .o[aria-current] { animation: halo 1.2s var(--ease) both; }
 @keyframes halo { 0% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent); } 70% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
 ${CALME}
@@ -1551,11 +1550,12 @@ ${CALME}`,
           html: `<div class="z">
 <button class="o"><b>1</b><strong>Revue de projet</strong><span><mark>Tout le monde est libre</mark></span><span>35 min, pour 4</span></button>
 <button class="o"><b>2</b><strong>Démo du produit</strong><span>Il manque une salle</span><span>15 min, pour 4</span></button>
+<button class="o"><b>3</b><strong>Tri des idées</strong><span>Deux choses à réserver</span><span>20 min, pour 4</span></button>
 </div>`,
           css: `
 .z { display: grid; gap: 10px; width: 100%; max-width: 330px; }
 .o { display: grid; grid-template-columns: 34px 1fr; padding: 12px 14px; border: 1.5px solid var(--muted); border-radius: var(--r); background: var(--surface); font-size: 15px; text-align: left; cursor: pointer; transform-origin: 50% 0; animation: entre 280ms 400ms var(--ease) both; }
-.o + .o { animation-delay: 470ms; }
+.o + .o { animation-delay: 470ms; } .o + .o + .o { animation-delay: 540ms; }
 .o b { grid-row: 1 / 4; font-size: 22px; line-height: 1; animation: numero 280ms 440ms var(--ease) both; }
 .o strong { font-size: 17px; line-height: 1.25; }
 .o strong, .o span { animation: ligne 280ms 470ms var(--ease) both; }
@@ -1964,15 +1964,16 @@ ${CALME}`,
           html: `<div class="z">
 <div class="k"><button class="f"><strong>Revue de projet</strong><span>35 min</span></button><div class="d"><b>Revue de projet</b><button class="g">Commencer</button><button class="r">Pas celle-ci</button></div></div>
 <div class="k"><button class="f"><strong>Démo du produit</strong><span>15 min</span></button><div class="d"><b>Démo du produit</b><button class="g">Commencer</button><button class="r">Pas celle-ci</button></div></div>
+<div class="k"><button class="f"><strong>Tri des idées</strong><span>20 min</span></button><div class="d"><b>Tri des idées</b><button class="g">Commencer</button><button class="r">Pas celle-ci</button></div></div>
 <p class="n" role="status"></p></div>`,
           css: `
-.z { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 340px; perspective: 800px; }
+.z { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 380px; perspective: 800px; }
 .k { position: relative; height: 184px; transform-style: preserve-3d; transition: transform 560ms cubic-bezier(.5, 0, .2, 1.2); }
-.f, .d { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; width: 100%; padding: 14px; border: 1.5px solid var(--ink); border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; text-align: left; }
-.f { background: var(--surface); cursor: pointer; } .f strong { font-size: 19px; line-height: 1.15; } .f span { font-size: 15px; }
+.f, .d { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; width: 100%; padding: 10px 8px; border: 1.5px solid var(--ink); border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; text-align: left; }
+.f { background: var(--surface); cursor: pointer; } .f strong { font-size: 16px; line-height: 1.15; } .f span { font-size: 15px; }
 .d { justify-content: flex-start; gap: 4px; background: var(--ink); color: var(--surface); transform: rotateY(180deg); visibility: hidden; transition: visibility 0s 280ms; }
 .d b { flex: 1; font-size: 16px; line-height: 1.2; }
-.d button { min-height: 44px; padding: 0 6px; border: 0; border-radius: var(--r); background: none; font-size: 15px; font-weight: 600; cursor: pointer; }
+.d button { min-height: 44px; padding: 0 2px; text-align: center; font-size: 14px !important; border: 0; border-radius: var(--r); background: none; font-size: 15px; font-weight: 600; cursor: pointer; }
 .d .g { background: var(--surface); color: var(--ink); }
 .d .r { text-decoration: underline 1.5px; text-underline-offset: 4px; }
 .k[data-o] { transform: rotateY(180deg); } .k[data-o] .d { visibility: visible; transition-delay: 0s; } .k[data-o] .f { visibility: hidden; transition: visibility 0s 280ms; }
@@ -2245,8 +2246,8 @@ ${CALME}`,
 ${PANNEAU_CSS}
 .g p:nth-of-type(2) { transition: background-color 160ms, color 160ms; }
 .z[data-o] .g p:nth-of-type(2) { margin-inline: -10px; padding-inline: 10px; background: var(--ink); color: var(--surface); }
-.p { inset: 138px 14px auto 40px; height: 152px; border: 1.5px solid var(--ink); border-radius: var(--r); overflow: visible; transform: scale(.3); transform-origin: 38px -10px; opacity: 0; transition: transform 300ms cubic-bezier(.3, 1.2, .5, 1), opacity 120ms, visibility 200ms; }
-.p::before { content: ""; position: absolute; top: -9px; left: 30px; width: 16px; height: 16px; border: solid var(--ink); border-width: 1.5px 0 0 1.5px; background: var(--surface); transform: rotate(45deg); }
+.p { inset: 138px 8px auto 8px; height: 152px; border: 1.5px solid var(--ink); border-radius: var(--r); overflow: visible; transform: scale(.3); transform-origin: 70px -10px; opacity: 0; transition: transform 300ms cubic-bezier(.3, 1.2, .5, 1), opacity 120ms, visibility 200ms; }
+.p::before { content: ""; position: absolute; top: -9px; left: 62px; width: 16px; height: 16px; border: solid var(--ink); border-width: 1.5px 0 0 1.5px; background: var(--surface); transform: rotate(45deg); }
 .z[data-o] .p { transform: none; opacity: 1; }
 .p header { position: absolute; right: 0; top: 0; z-index: 1; } .p header b { display: none; }
 .h { padding: 12px 48px 0 14px; } .h .moi:first-child { display: none; }
@@ -2260,7 +2261,7 @@ ${CALME}`,
           css: `
 ${PANNEAU_CSS}
 .z { perspective: 700px; }
-.p { inset: 0 8px auto; height: 212px; border: 1.5px solid var(--ink); border-top: 0; transform: rotateX(-96deg); transform-origin: 50% 0; transition: transform 240ms cubic-bezier(.6, 0, 1, .6), visibility 240ms; }
+.p { inset: 10px 8px auto; height: 212px; border: 1.5px solid var(--ink); transform: rotateX(-96deg); transform-origin: 50% 0; transition: transform 240ms cubic-bezier(.6, 0, 1, .6), visibility 240ms; }
 .p::after { content: ""; position: absolute; inset: 50% 0 auto; height: 1.5px; background: linear-gradient(var(--ink) 0 0) 0 / 12px 100% no-repeat, linear-gradient(var(--ink) 0 0) 100% / 12px 100% no-repeat; pointer-events: none; }
 .z[data-o] .p { transform: none; transition: transform 280ms cubic-bezier(.2, .8, .4, 1); animation: deplie 540ms both; }
 .z[data-o] .p::before { content: ""; position: absolute; inset: 50% -1.5px -1.5px; z-index: 2; border: 1.5px solid var(--ink); background: var(--sunken); transform-origin: 50% 0; animation: rabat 270ms 270ms cubic-bezier(.4, 0, .3, 1) both, efface 140ms 540ms both; pointer-events: none; }
@@ -2381,7 +2382,7 @@ ${CALME}`,
         },
         {
           id: 'ondes', name: 'Ondes entendues', idea: 'Les arcs s’allument du micro vers toi : plus tu parles fort, plus loin ils vont.',
-          html: `<div class="z"><button class="m"><svg viewBox="0 0 120 72" aria-hidden="true"><rect x="10" y="16" width="20" height="40" rx="10"/><path style="--s:.12" d="M42 24a17 17 0 0 1 0 24"/><path style="--s:.32" d="M56 16a29 29 0 0 1 0 40"/><path style="--s:.52" d="M70 9a40 40 0 0 1 0 54"/><path style="--s:.7" d="M84 2a51 51 0 0 1 0 68"/></svg><span class="t">Parler</span></button></div>`,
+          html: `<div class="z"><button class="m"><svg viewBox="0 0 120 72" aria-hidden="true"><rect x="10" y="8" width="20" height="38" rx="10"/><path class="pied" d="M3 34a17 17 0 0 0 34 0M20 51v13M9 64h22"/><path style="--s:.12" d="M42 24a17 17 0 0 1 0 24"/><path style="--s:.32" d="M56 16a29 29 0 0 1 0 40"/><path style="--s:.52" d="M70 9a40 40 0 0 1 0 54"/><path style="--s:.7" d="M84 2a51 51 0 0 1 0 68"/></svg><span class="t">Parler</span></button></div>`,
           css: `
 .m { display: grid; justify-items: center; gap: 12px; padding: 14px 18px; border: 0; border-radius: var(--r); background: none; font-weight: 600; cursor: pointer; }
 .m:hover { background: var(--sunken); }
@@ -2390,6 +2391,7 @@ rect { fill: none; stroke: var(--ink); stroke-width: 3; transition: fill 160ms; 
 [aria-pressed=true] rect { fill: var(--ink); }
 path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; opacity: calc((var(--n, 0) - var(--s)) * 12); }
 [aria-pressed=false] path { opacity: 1; stroke: var(--line); stroke-width: 2; }
+svg .pied { opacity: 1; stroke: var(--ink); stroke-width: 3; }
 ${CALME}`,
           js: ecoute,
         },
@@ -2546,15 +2548,13 @@ ${CALME}
         },
         {
           id: 'pile', name: 'Pile de fiches', idea: 'La pile dort à plat, se dresse pour écouter, gonfle en réfléchissant et salue en parlant.',
-          html: `<div class="z"><div class="a"><div class="q"><div class="b"><i></i><i></i><i></i></div><div class="r"></div></div></div>${POSTURES}</div>`,
+          html: `<div class="z"><div class="a"><div class="q"><div class="b"><i></i><i></i><i></i></div></div></div>${POSTURES}</div>`,
           css: `
 ${POSTURES_CSS}
 .q { display: grid; justify-items: center; transform-origin: 50% 100%; transition: transform 320ms cubic-bezier(.3, 1.6, .5, 1); }
-.b { position: relative; width: 110px; height: 72px; margin-bottom: -12px; transform-origin: 50% 100%; transform: scaleY(.55); transition: transform 320ms cubic-bezier(.3, 1.6, .5, 1); }
-.b i { position: absolute; width: 56px; height: 56px; border: 2px solid var(--surface); border-radius: 6px; background: var(--accent); }
-.b i:nth-child(1) { left: 0; top: 14px; } .b i:nth-child(2) { left: 27px; top: 0; } .b i:nth-child(3) { right: 0; top: 14px; }
-.b::after { content: ""; position: absolute; inset: 34px 20px 0; background: var(--accent); }
-.r { position: relative; width: 78px; height: 30px; border-radius: 3px; background: var(--ink); }
+.b { position: relative; width: 112px; height: 84px; transform-origin: 50% 100%; transform: scaleY(.6); transition: transform 320ms cubic-bezier(.3, 1.6, .5, 1); }
+.b i { position: absolute; width: 90px; height: 54px; border: 2.500px solid var(--ink); border-radius: 6px; background: linear-gradient(var(--ink) 0 0) 10px 24px / 56px 3px no-repeat, linear-gradient(var(--ink) 0 0) 10px 35px / 40px 3px no-repeat, linear-gradient(var(--accent) 0 0) 0 0 / 100% 14px no-repeat, var(--surface); }
+.b i:nth-child(1) { left: 22px; top: 0; } .b i:nth-child(2) { left: 11px; top: 15px; } .b i:nth-child(3) { left: 0; top: 30px; }
 [data-p=ecoute] .b { transform: scaleY(1.12); } [data-p=ecoute] .q { transform: rotate(-9deg); }
 [data-p=reflexion] .b { transform: none; } [data-p=reflexion] .b i { animation: gonfle 1.2s ease-in-out infinite; } [data-p=reflexion] .b i:nth-child(2) { animation-delay: .2s; } [data-p=reflexion] .b i:nth-child(3) { animation-delay: .4s; }
 [data-p=parole] .b { transform: none; } [data-p=parole] .q { animation: salue 900ms ease-in-out infinite; }
@@ -2574,10 +2574,16 @@ path { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; s
           js(root) {
             const z = root.querySelector('.z'), b = [...root.querySelectorAll('.n button')], d = root.querySelector('[role=status]'), p = root.querySelector('path'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
             const N = 48;
+            const O = [[-4, 12], [6, 2], [9, -9], [2, -17], [-8, -13], [-10, -2], [-17, -10], [-14, -28], [2, -37], [19, -30], [23, -12], [16, 3], [6, 14], [3, 29], [-8, 36], [-18, 29]];
+            const oreille = (t) => {
+              const x = t * (O.length - 1), i = Math.min(O.length - 2, Math.floor(x)), u = x - i;
+              const [a, b, c, e] = [O[Math.max(0, i - 1)], O[i], O[i + 1], O[Math.min(O.length - 1, i + 2)]];
+              return [0, 1].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * c[k] - e[k]) * u * u + (3 * b[k] - a[k] - 3 * c[k] + e[k]) * u * u * u));
+            };
             // Chaque posture est une courbe de t (0 à 1) et du temps ; le trait passe de l’une à l’autre point par point.
             const forme = {
               repos: (t) => [-48 + t * 96, Math.sin(t * Math.PI) * 5],
-              ecoute: (t) => { const a = -2.5 + t * 5; return [Math.cos(a) * (34 - t * 14) - 4, Math.sin(a) * 34 + t * 4]; },
+              ecoute: (t) => oreille(t),
               reflexion: (t, s) => { const a = t * Math.PI * 4 + s * 2.4; return [-36 + t * 72 + Math.cos(a) * 15, Math.sin(a) * 24]; },
               parole: (t, s) => [-50 + t * 100, Math.sin(t * 19 - s * 9) * Math.sin(t * Math.PI) * (14 + 16 * Math.abs(Math.sin(s * 3.7)))],
             };
@@ -2619,8 +2625,8 @@ ${CALME}`,
           html: `<div class="z"><div class="a"><div class="f"></div><div class="m" aria-hidden="true"><span>Prêt</span><span>J’écoute</span><span>Je cherche</span><span>Voilà</span></div></div>${POSTURES}</div>`,
           css: `
 ${POSTURES_CSS}
-.f { position: absolute; width: 74px; height: 74px; border-radius: 50%; background: var(--ink); transition: width 360ms cubic-bezier(.5, 0, .2, 1.2), height 360ms cubic-bezier(.5, 0, .2, 1.2), border-radius 360ms, rotate 360ms cubic-bezier(.5, 0, .2, 1.2); }
-.m { position: relative; display: grid; color: var(--surface); font-weight: 700; }
+.f { position: absolute; width: 74px; height: 74px; border-radius: 50%; background: var(--accent); transition: width 360ms cubic-bezier(.5, 0, .2, 1.2), height 360ms cubic-bezier(.5, 0, .2, 1.2), border-radius 360ms, rotate 360ms cubic-bezier(.5, 0, .2, 1.2); }
+.m { position: relative; display: grid; color: var(--accent-ink); font-weight: 700; }
 .m span { grid-area: 1 / 1; text-align: center; opacity: 0; transition: opacity 120ms; }
 [data-p=repos] .m span:nth-child(1), [data-p=ecoute] .m span:nth-child(2), [data-p=reflexion] .m span:nth-child(3), [data-p=parole] .m span:nth-child(4) { opacity: 1; transition: opacity 200ms 160ms; }
 [data-p=ecoute] .f { width: 112px; height: 112px; }

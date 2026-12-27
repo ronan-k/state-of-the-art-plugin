@@ -16,8 +16,15 @@ const FORMES = {
 };
 const PLAT_F = { guide: 'doc', bilan: 'graphe', charte: 'dossier', budget: 'note', notes: 'bulle', revue: 'agenda', suivi: 'coche', synthese: 'doc' };
 const plat = (id) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${FORMES[PLAT_F[id]]}</svg>`;
-const PROD_F = { badges: 'coche', portables: 'boite', casques: 'rouleau', cahiers: 'doc', cables: 'rouleau', stylos: 'crayon' };
-const prod = (id) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${FORMES[PROD_F[id]]}</svg>`;
+const PROD = {
+  badges: '<path class="dg" d="M19 3h10v10H19z"/><rect class="dw" x="9" y="11" width="30" height="34" rx="4"/><circle class="da" cx="24" cy="23" r="6"/><path class="de" d="M15 34h18v3H15zM18 39h12v3H18z"/>',
+  portables: '<rect class="dg" x="9" y="10" width="30" height="24" rx="3"/><rect class="dw" x="12" y="13" width="24" height="18"/><path class="de" d="M2 36h44l-3 5H5z"/>',
+  casques: '<path fill="none" stroke="currentColor" stroke-width="4" d="M9 30v-6a15 15 0 0 1 30 0v6"/><rect class="da" x="5" y="26" width="11" height="17" rx="4"/><rect class="da" x="32" y="26" width="11" height="17" rx="4"/>',
+  cahiers: '<rect class="da" x="11" y="5" width="28" height="38" rx="3"/><path class="dw" d="M19 12h14v9H19z"/><path class="de" d="M7 10h8v3H7zM7 18h8v3H7zM7 26h8v3H7zM7 34h8v3H7z"/>',
+  cables: '<path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M13 16v18a7 7 0 0 0 14 0V14a7 7 0 0 1 8-7"/><rect class="da" x="7" y="5" width="12" height="12" rx="2"/><rect class="da" x="33" y="3" width="11" height="9" rx="2"/>',
+  stylos: '<path class="da" d="M9 31L31 9l8 8-22 22z"/><path class="dw" d="M9 31l8 8-12 4z"/><path class="de" d="M31 9l4-4q2-2 4 0l4 4q2 2 0 4l-4 4z"/>',
+};
+const prod = (id) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${PROD[id]}</svg>`;
 
 const partage = {
   id: 'partage', name: 'Partage', size: 'm', trigger: 'change qui voit la fiche, puis donne un droit à quelqu’un',
@@ -105,7 +112,7 @@ h2 { font-size: 30px; line-height: 1.06; letter-spacing: -.02em; }
     },
     {
       id: 'places', name: 'Tour de table', idea: 'On invite en donnant une place. La place pour lire, la bulle pour commenter, le crayon pour modifier.',
-      html: fix(`<h2>Qui travaille avec toi ?</h2><div class="t">${[0, 1, 2, 3].map(() => '<button class="s"><svg viewBox="0 0 100 64" aria-hidden="true"><circle cx="50" cy="32" r="24"/><circle class="in" cx="50" cy="32" r="15"/><path class="fo" d="M3 14h20v16H12l-6 6v-6H3z"/><path class="co" d="M77 54l2-9 15-33 7 3-15 33z"/></svg><b></b><small></small></button>').join('')}</div><p class="e" role="status">Touche une place pour changer le droit.</p><h3>À inviter</h3><div class="q"></div>`),
+      html: fix(`<h2>Qui travaille avec toi ?</h2><div class="t">${[0, 1, 2, 3].map(() => '<button class="s"><svg viewBox="0 0 100 64" aria-hidden="true"><circle cx="50" cy="18" r="13"/><path d="M26 58v-6c0-22 48-22 48 0v6z"/><path class="fo" d="M0 6h24v18H13l-7 7v-7H0z"/><path class="co" d="M77 54l2-9 15-33 7 3-15 33z"/></svg><b></b><small></small></button>').join('')}</div><p class="e" role="status">Touche une place pour changer le droit.</p><h3>À inviter</h3><div class="q"></div>`),
       css: `${T}
 .fix { padding: 22px 20px 16px; }
 h2 { font-size: 28px; line-height: 1.08; letter-spacing: -.02em; }
@@ -115,14 +122,12 @@ h3 { font-size: 15px; margin: 12px 0 6px; }
 .s b { min-height: 1.35em; }
 .s small { font-size: 14px; min-height: 1.35em; }
 svg { width: 112px; height: 72px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-circle { fill: var(--surface); }
-.in { stroke-width: 1.5; }
+circle, path:not([class]) { fill: var(--surface); }
 .fo, .co { opacity: 0; transition: transform 340ms cubic-bezier(.3, 1.5, .5, 1), opacity 100ms; }
 .fo { transform: translateY(-60px); }
 .co { transform: translateY(60px); }
 .s[data-k="0"] { cursor: default; }
-.s[data-k="0"] circle { fill: none; stroke-dasharray: 5 6; }
-.s[data-k="0"] .in { opacity: 0; }
+.s[data-k="0"] :is(circle, path:not([class])) { fill: none; stroke-dasharray: 5 6; }
 .s:not([data-k="0"]) svg { animation: pose 300ms cubic-bezier(.4, 0, .9, .6); }
 .s:is([data-k="2"], [data-k="3"]) .fo, .s[data-k="3"] .co { transform: none; opacity: 1; }
 .e { min-height: 2.7em; }
@@ -233,7 +238,7 @@ section button { padding: 0 14px; border-radius: 22px; background: var(--ink); c
     },
     {
       id: 'enveloppe', name: 'Enveloppe', idea: 'La fiche part comme une lettre : on écrit pour qui, elle glisse dedans et le rabat se ferme.',
-      html: fix(`<h2>Pour qui ?</h2><div class="q">${['Léa', 'Karim', 'Sacha'].map((n) => `<button aria-pressed="${n === 'Léa'}">${n}</button>`).join('')}</div><div class="en"><div class="v"><div class="ca"><b>Guide d’accueil</b><span>35 min, pour 4</span><div class="im">${plat('guide')}</div></div><div class="po"></div><div class="ra"></div><p class="ad"></p></div></div><p class="e" role="status"></p><button class="go">Envoyer</button>`),
+      html: fix(`<h2>Pour qui ?</h2><div class="q">${['Léa', 'Karim', 'Sacha'].map((n) => `<button aria-pressed="${n === 'Léa'}">${n}</button>`).join('')}</div><div class="en"><div class="v"><div class="ca"><b>Guide d’accueil</b><span>35 min, pour 4</span><div class="im">${plat('guide')}</div></div><svg class="po" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L50 55L100 0V100H0Z"/><path d="M0 100L37 41M100 100L63 41"/></svg><div class="ra"></div><p class="ad"></p></div></div><p class="e" role="status"></p><button class="go">Envoyer</button>`),
       css: `${T}
 .fix { padding: 22px 20px 20px; }
 h2 { font-size: 30px; letter-spacing: -.02em; }
@@ -241,16 +246,19 @@ h2 { font-size: 30px; letter-spacing: -.02em; }
 .q button { padding: 0 15px; border: 1.5px solid var(--ink); border-radius: var(--r); font-weight: 600; }
 .q [aria-pressed=true] { background: var(--ink); color: var(--surface); }
 .en { flex: 1; display: grid; align-items: end; padding-bottom: 14px; }
+.ra { z-index: 0; }
 .v { position: relative; height: 170px; background: color-mix(in srgb, var(--accent) 40%, var(--surface)); box-shadow: inset 0 0 0 1.5px var(--ink); transition: transform 480ms cubic-bezier(.2, .8, .3, 1); }
-.ca { position: absolute; left: 16px; right: 16px; bottom: 20px; height: 226px; padding: 14px; border: 1.5px solid var(--ink); background: var(--surface); transform: translateY(-46px); clip-path: inset(0); transition: transform 260ms 240ms cubic-bezier(.6, 0, .3, 1), clip-path 260ms 240ms cubic-bezier(.6, 0, .3, 1); }
+.ca { z-index: 1; position: absolute; left: 30px; right: 30px; bottom: 20px; height: 170px; padding: 14px; border: 1.5px solid var(--ink); background: var(--surface); transform: translateY(-28px); clip-path: inset(0); transition: transform 260ms 240ms cubic-bezier(.6, 0, .3, 1), clip-path 260ms 240ms cubic-bezier(.6, 0, .3, 1); }
 .ca b, .ca span { display: block; }
 .ca b { font-size: 19px; }
-.im { width: 104px; margin: 8px auto 0; }
-.po { position: absolute; inset: 60px 0 0; border: 1.5px solid var(--ink); border-top: 0; background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
-.ra { position: absolute; inset: 0 0 auto; height: 92px; background: color-mix(in srgb, var(--accent) 64%, var(--surface)); clip-path: polygon(0 0, 100% 0, 50% 100%); transform: scaleY(0); transform-origin: 50% 0; transition: transform 160ms; }
-.ad { position: absolute; left: 20px; right: 20px; bottom: 16px; font-size: 20px; font-weight: 700; line-height: 1.15; }
-.part .ca { transform: translateY(80px); clip-path: inset(0 0 66px); transition-delay: 0ms; }
-.part .ra { transform: none; transition: transform 180ms 230ms cubic-bezier(.3, 0, .2, 1); }
+.im { width: 62px; margin: 4px auto 0; }
+.po { z-index: 2; position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.po path { fill: color-mix(in srgb, var(--accent) 22%, var(--surface)); stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.po path + path { fill: none; }
+.ra { position: absolute; inset: 0 0 auto; height: 92px; background: color-mix(in srgb, var(--accent) 64%, var(--surface)); clip-path: polygon(0 0, 100% 0, 50% 100%); transform: scaleY(-1); transform-origin: 50% 0; transition: transform 160ms; }
+.ad { z-index: 3; position: absolute; left: 50%; translate: -50% 0; width: max-content; max-width: 90%; padding: 2px 12px; background: var(--surface); text-align: center; bottom: 12px; font-size: 20px; font-weight: 700; line-height: 1.15; }
+.part .ca { transform: translateY(70px); clip-path: inset(0 0 50px); transition-delay: 0ms; }
+.part .ra { z-index: 4; transform: none; transition: transform 180ms 230ms cubic-bezier(.3, 0, .2, 1); }
 .part .v { transform: translate(130%, -60px) rotate(9deg); transition: transform 440ms 430ms cubic-bezier(.7, -.3, .9, .5); }
 .e { min-height: 2.8em; font-size: 16px; }
 .go { min-height: 52px; }
@@ -952,7 +960,7 @@ h2 { font-size: 30px; line-height: 1.06; letter-spacing: -.02em; }
 .z { position: relative; flex: 1; margin: 16px -20px; background: color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 40%, var(--surface)); overflow: hidden; }
 .im { position: absolute; left: 50%; bottom: -70px; width: 210px; margin-left: -105px; }
 .se { position: absolute; left: 0; right: 0; top: 56px; display: flex; justify-content: center; gap: 14px; }
-.se i { width: 34px; height: 34px; background: var(--surface); border: 2px solid var(--ink); border-radius: 5px; rotate: 12deg; transition: transform 380ms cubic-bezier(.3, 1.5, .5, 1), opacity 160ms; }
+.se i { width: 40px; height: 52px; background: linear-gradient(var(--ink) 0 0) 7px 12px / 22px 3px no-repeat, linear-gradient(var(--ink) 0 0) 7px 22px / 22px 3px no-repeat, linear-gradient(var(--ink) 0 0) 7px 32px / 14px 3px no-repeat, var(--surface); border: 2px solid var(--ink); border-radius: 5px; rotate: 12deg; transition: transform 380ms cubic-bezier(.3, 1.5, .5, 1), opacity 160ms; }
 .se i:nth-child(2n) { rotate: -9deg; }
 [data-v=ap] i:nth-child(n + 3) { transform: translateY(-90px) rotate(60deg); opacity: 0; transition: transform 300ms cubic-bezier(.6, 0, .9, .5), opacity 100ms 200ms; }
 .q { position: absolute; left: 0; right: 0; top: 14px; height: 30px; overflow: hidden; text-align: center; font-size: 20px; line-height: 30px; }
@@ -985,21 +993,21 @@ const profil = {
       id: 'actuel', name: 'Comme décrit', idea: 'Un formulaire de haut en bas, les jauges, puis la zone de danger encadrée.',
       html: tel('<div class="p"><h2>Profil</h2><label>Prénom et nom<input value="Camille Morel" autocomplete="off"></label><label>Adresse e-mail<input type="email" value="camille@exemple.fr" autocomplete="off"></label><button class="co">Envoyer un code</button><h3>Ce mois-ci</h3><p class="j"><span>Pages lues</span><span>12 sur 20</span></p><div class="ba"><i style="width:60%"></i></div><p class="j"><span>Photos</span><span>27 sur 30</span></p><div class="ba"><i style="width:90%"></i></div><label class="ca"><input type="checkbox">Mode confidentiel</label><section><h3>Supprimer le compte</h3><label>Tape SUPPRIMER<input class="su" autocomplete="off"></label><button class="ef" disabled>Supprimer</button></section><p class="e" role="status"></p></div>'),
       css: `${T}
-.p { padding: 20px; }
-h2 { font-size: 28px; letter-spacing: -.015em; margin-bottom: 10px; }
-h3 { margin: 18px 0 6px; font-size: 17px; }
-label { display: block; margin-top: 10px; }
+.p { padding: 12px 20px; }
+h2 { font-size: 24px; letter-spacing: -.015em; }
+h3 { margin: 8px 0 0; font-size: 16px; }
+label { display: block; margin-top: 4px; }
 input:not([type=checkbox]) { display: block; width: 100%; height: 44px; margin-top: 4px; padding: 0 12px; border: 1px solid var(--muted); border-radius: var(--r); background: var(--surface); }
-.co { margin-top: 8px; padding: 0 14px; border: 1px solid var(--ink); border-radius: var(--r); }
-.j { display: flex; justify-content: space-between; margin-top: 8px; }
-.ba { height: 8px; margin-top: 4px; background: var(--line); }
+.co { margin-top: 6px; padding: 0 14px; border: 1px solid var(--ink); border-radius: var(--r); }
+.j { display: flex; justify-content: space-between; margin-top: 3px; }
+.ba { height: 6px; margin-top: 2px; background: var(--line); }
 .ba i { display: block; height: 100%; background: var(--accent); }
-.ca { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.ca { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 [type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
-section { margin-top: 14px; padding: 0 14px 14px; border: 1.5px solid var(--alert); }
-.ef { margin-top: 10px; padding: 0 16px; border-radius: var(--r); background: var(--alert); color: var(--alert-ink); }
+section { margin-top: 0; padding: 0 14px 10px; border: 1.5px solid var(--alert); }
+.ef { margin-top: 6px; padding: 0 16px; border-radius: var(--r); background: var(--alert); color: var(--alert-ink); }
 .ef:disabled { opacity: .45; cursor: default; }
-.e { min-height: 1.4em; padding-top: 10px; }`,
+.e { min-height: 1.4em; padding-top: 2px; }`,
       js(root) {
         const e = root.querySelector('.e'), su = root.querySelector('.su'), ef = root.querySelector('.ef');
         root.querySelector('.co').addEventListener('click', () => { e.textContent = 'Code envoyé.'; });
@@ -1365,7 +1373,7 @@ h2 { padding: 0 6px; font-size: 28px; letter-spacing: -.02em; }
 @keyframes tombe { from { transform: translateY(-46px) rotate(-16deg); } }`,
       js(root) {
         const k = [...root.querySelectorAll('.k')], e = root.querySelector('.e'), go = root.querySelector('.go');
-        const dit = () => { const l = k.filter((x) => +x.dataset.q); k.forEach((x) => { x.querySelector('b').textContent = x.dataset.q; }); e.textContent = l.length ? l.map((x) => `${x.dataset.q} × ${x.dataset.n.toLowerCase()}`).join(', ') : 'La planche est vide.'; go.textContent = 'Enregistrer'; };
+        const dit = () => { const l = k.filter((x) => +x.dataset.q); k.forEach((x) => { x.querySelector('b').textContent = x.dataset.q; }); e.textContent = l.length ? l.map((x) => `${x.dataset.q} × ${x.dataset.n.toLowerCase().slice(0, x.dataset.q === '1' ? -1 : undefined)}`).join(', ') : 'La planche est vide.'; go.textContent = 'Enregistrer'; };
         k.forEach((x) => {
           const p = x.querySelector('.p');
           p.addEventListener('click', () => { x.dataset.q = Math.min(9, +x.dataset.q + 1); p.classList.remove('n'); void p.offsetWidth; p.classList.add('n'); dit(); });
@@ -1455,7 +1463,7 @@ input { flex: 1; min-width: 0; height: 50px; padding: 0 14px; border: 1.5px soli
     },
     {
       id: 'doute', name: 'Seulement le doute', idea: 'La fiche est déjà remplie : on ne te montre que les trois points incertains, l’un après l’autre, à leur place.',
-      html: fix(`<h2>Guide d’accueil</h2><p class="t">Pour <span data-i="0"></span>. Ouvre les accès, prépare 2 portables et <span data-i="1"></span> badges d’accès. Présente l’équipe <span data-i="2"></span> sans te presser, puis fais signer la charte.</p><div class="z"><p role="status"></p><div class="r"></div></div>`),
+      html: fix(`<h2>Guide d’accueil</h2><p class="t">Pour <span data-i="0"></span>. Ouvre les accès, prépare 2 portables et les badges. Prévois <span data-i="1"></span> d’accueil, présente l’équipe en <span data-i="2"></span> sans te presser, puis fais signer la charte.</p><div class="z"><p role="status"></p><div class="r"></div></div>`),
       css: `${T}
 .fix { padding: 24px 0 0; }
 h2 { padding: 0 20px 12px; font-size: 28px; line-height: 1.06; letter-spacing: -.02em; }
@@ -1678,12 +1686,12 @@ input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opac
     },
     {
       id: 'une', name: 'Ta vitrine', idea: 'On compose la page que les gens verront : une fiche en grand, deux petites. Toucher une petite la passe à la une.',
-      html: fix(`<div class="h"><h2>Chez Camille</h2><button class="go">Publier</button></div><div class="g">${[['guide', 'Guide d’accueil'], ['revue', 'Revue de projet'], ['synthese', 'Synthèse du soir']].map(([d, t], i) => `<button class="k p${i}" data-p="${i}"><i>${plat(d)}</i><b>${t}</b></button>`).join('')}</div><p class="m">En réserve</p><div class="re">${[['suivi', 'Suivi client'], ['notes', 'Notes de réunion'], ['bilan', 'Bilan trimestriel']].map(([d, t]) => `<button data-t="${t}" aria-label="Mettre en vitrine : ${t}">${plat(d)}</button>`).join('')}</div><p class="e" role="status">Touche une petite pour la mettre à la une.</p>`),
+      html: fix(`<div class="h"><h2>Chez Camille</h2><button class="go">Publier</button></div><div class="g">${[['guide', 'Guide d’accueil'], ['revue', 'Revue de projet'], ['synthese', 'Synthèse du soir']].map(([d, t], i) => `<button class="k p${i}" data-p="${i}"><i>${plat(d)}</i><b>${t}</b></button>`).join('')}</div><p class="m">En réserve</p><div class="re">${[['suivi', 'Suivi client'], ['notes', 'Notes de réunion'], ['bilan', 'Bilan trimestriel']].map(([d, t]) => `<button data-t="${t}" aria-label="Mettre en vitrine : ${t}">${plat(d)}<small>${t}</small></button>`).join('')}</div><p class="e" role="status">Touche une petite pour la mettre à la une.</p>`),
       css: `${T}
 .fix { padding: 16px 16px 14px; }
 .h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 h2 { font-size: 26px; letter-spacing: -.02em; }
-.g { position: relative; height: 360px; }
+.g { position: relative; height: 340px; }
 .k { position: absolute; padding: 12px; overflow: hidden; border-radius: 12px; background: color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 40%, var(--surface)); }
 .k:nth-child(2) { background: color-mix(in srgb, var(--ok) 26%, var(--surface)); }
 .k:nth-child(3) { background: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
@@ -1696,8 +1704,10 @@ h2 { font-size: 26px; letter-spacing: -.02em; }
 .k b { position: absolute; left: 12px; right: 12px; bottom: 10px; font-size: 16px; line-height: 1.1; transition: font-size 380ms cubic-bezier(.4, 0, .1, 1); }
 .p0 b { font-size: 30px; letter-spacing: -.025em; }
 .m { margin: 12px 0 4px; }
-.re { display: flex; gap: 12px; }
-.re button { width: 62px; height: 62px; border-radius: 50%; }
+.re { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.re button { display: grid; justify-items: center; align-content: start; gap: 2px; text-align: center; border-radius: var(--r); }
+.re .d { width: 40px; height: 40px; }
+.re small { font-size: 14px; line-height: 1.15; }
 .re button:active { scale: .9; }
 .e { margin-top: auto; font-weight: 600; }`,
       js(root) {
@@ -1707,11 +1717,12 @@ h2 { font-size: 26px; letter-spacing: -.02em; }
         k.forEach((x) => x.addEventListener('click', () => { const p = +x.dataset.p; if (!p) { e.textContent = 'Elle est déjà à la une.'; return; } met(k.find((y) => y.dataset.p === '0'), p); met(x, 0); e.textContent = `À la une : ${nom(x)}.`; go.textContent = 'Publier'; }));
         root.querySelectorAll('.re button').forEach((r) => r.addEventListener('click', () => {
           const x = k.find((y) => y.dataset.p === '2'), a = x.querySelector('.d'), b = r.querySelector('.d'), t = nom(x);
-          r.append(a);
+          r.prepend(a);
           x.querySelector('i').append(b);
           x.querySelector('b').textContent = r.dataset.t;
           e.textContent = `${r.dataset.t} remplace ${t}.`;
           r.dataset.t = t;
+          r.querySelector('small').textContent = t;
           r.setAttribute('aria-label', `Mettre en vitrine : ${t}`);
           go.textContent = 'Publier';
         }));

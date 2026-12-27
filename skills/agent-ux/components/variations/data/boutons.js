@@ -205,7 +205,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'rouleau', name: 'Rouleau', idea: 'Le mot tourne et montre ce qui va s’ouvrir, avant qu’on appuie.',
-          html: `<button class="b"><span class="r"><span>Modifier</span><span aria-hidden="true">4 étapes, 9 items</span></span></button>`,
+          html: `<button class="b"><span class="r"><span>Modifier</span><span aria-hidden="true">4 étapes, 9 éléments</span></span></button>`,
           css: `${CADRE}
 .b { width: 206px; padding: 0; overflow: hidden; }
 .r { display: block; height: 42px; overflow: hidden; }
@@ -650,11 +650,12 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           html: `<button class="b" aria-pressed="false"><span>Favori</span></button>`,
           css: `
 .b { min-height: 50px; padding: 0; border: 0; background: none; font-weight: 600; cursor: pointer; }
-.b span { --k: 0px; position: relative; display: grid; place-items: center; min-height: 50px; padding: 0 36px 0 22px; background: color-mix(in srgb, var(--ink) 11%, var(--surface)); clip-path: polygon(0 0, calc(100% - var(--k)) 0, 100% var(--k), 100% 100%, 0 100%); transition: clip-path 300ms var(--ease); }
-.b span::after { content: ""; position: absolute; top: 0; right: 0; width: var(--k); height: var(--k); background: var(--accent); transition: width 300ms var(--ease), height 300ms var(--ease); }
-@media (hover: hover) { .b:hover span { --k: 9px; } }
-.b[aria-pressed=true] span { --k: 24px; }
-.b:active span { --k: 15px; }${CALME('.b')}`,
+.b span { --k: 13px; position: relative; display: grid; place-items: center; min-height: 50px; padding: 0 36px 0 22px; background: color-mix(in srgb, var(--ink) 11%, var(--surface)); clip-path: polygon(0 0, calc(100% - var(--k)) 0, 100% var(--k), 100% 100%, 0 100%); transition: clip-path 300ms var(--ease); }
+.b span::after { content: ""; position: absolute; top: 0; right: 0; width: var(--k); height: var(--k); background: color-mix(in srgb, var(--ink) 45%, var(--surface)); transition: width 300ms var(--ease), height 300ms var(--ease); }
+@media (hover: hover) { .b:hover span { --k: 17px; } }
+.b[aria-pressed=true] span { --k: 26px; }
+.b[aria-pressed=true] span::after { background: var(--accent); }
+.b:active span { --k: 20px; }${CALME('.b')}`,
           js(root) { const b = root.querySelector('.b'); b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')); },
         },
       ],
@@ -914,12 +915,12 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 .k { width: 100%; max-width: 320px; } .k p { margin: 0 0 12px; font-size: 16px; } .k b { font-size: 34px; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .f { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 .f button { position: relative; display: flex; justify-content: space-between; align-items: center; min-height: 46px; padding: 0 2px; border: 0; border-bottom: 1.5px solid var(--line); background: none; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
-.f button::after { content: ""; position: absolute; inset: auto 0 -1.5px; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: 0 0; transition: transform 200ms var(--ease); }
-.f button:enabled:hover::after { transform: scaleX(.06); } .f [aria-pressed=true]::after, .f [aria-pressed=true]:enabled:hover::after { transform: scaleX(var(--p)); animation: vide 380ms cubic-bezier(.5, 0, .2, 1); }
+.f button::after { content: ""; position: absolute; inset: auto 0 -1.5px; height: 4px; background: color-mix(in srgb, var(--ink) 40%, var(--surface)); transform: scaleX(var(--p)); transform-origin: 0 0; transition: transform 200ms var(--ease); }
+.f [aria-pressed=true]::after { background: var(--accent); animation: vide 380ms cubic-bezier(.5, 0, .2, 1); }
 @keyframes vide { from, 15% { transform: none; } }
 .f small { font-size: 14px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .f button:active:enabled { translate: 0 1px; }
-.f button:disabled { border-bottom-style: dashed; color: var(--muted); font-weight: 500; cursor: not-allowed; }${CALME('.k')}`,
+.f button:disabled { border-bottom-style: dashed; color: var(--muted); font-weight: 500; cursor: not-allowed; } .f button:disabled::after { content: none; }${CALME('.k')}`,
           js(root) {
             // 48 sheets, each a set of the four filters; the counts are really counted.
             const all = Array.from({ length: 48 }, (_, i) => [i % 2 === 0, i % 3 !== 0, i % 4 === 1 || i % 5 === 0, i % 5 < 3]);
@@ -1163,7 +1164,8 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           id: 'bascule', name: 'Planche', idea: 'Une seule planche qui penche du côté où l’on appuie. Le contact est physique.',
           html: `<div class="p"><div class="q" role="group" aria-label="Personnes"><button aria-label="Une de moins">−</button><output>4</output><button aria-label="Une de plus">+</button></div></div>`,
           css: `
-.p { padding-bottom: 14px; background: linear-gradient(var(--ink), var(--ink)) 50% 100% / 26px 9px no-repeat; }
+.p { position: relative; padding-bottom: 16px; }
+.p::after { content: ""; position: absolute; left: calc(50% - 16px); bottom: 0; width: 32px; height: 16px; background: var(--muted); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .q { display: flex; align-items: center; background: color-mix(in srgb, var(--accent) 22%, var(--surface)); border-radius: 28px; height: 56px; transition: transform 460ms cubic-bezier(.3, 2.2, .5, 1); }
 .q:has(button:first-child:active) { transform: rotate(-7deg); transition-duration: 80ms; } .q:has(button:last-child:active) { transform: rotate(7deg); transition-duration: 80ms; }
 .q button { width: 64px; height: 56px; padding: 0; border: 0; border-radius: 28px; background: none; font-size: 26px; font-weight: 500; cursor: pointer; } .q button:disabled { color: var(--muted); opacity: .55; cursor: not-allowed; }
@@ -1178,7 +1180,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           id: 'reglette', name: 'Réglette', idea: 'On fait glisser la règle sous le repère : de 2 à 10 en un geste au lieu de huit appuis.',
           html: `<div class="q"><output>4 personnes</output><div class="v"><div class="r" aria-hidden="true"></div></div><input type="range" min="1" max="12" value="4" aria-label="Personnes"></div>`,
           css: `
-.q { position: relative; width: 206px; height: 96px; } .q output { display: block; text-align: center; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.q { position: relative; width: 238px; height: 96px; } .q output { display: block; text-align: center; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .v { position: absolute; inset: 34px 0 0; overflow: hidden; border-block: 1.5px solid var(--ink); }
 .v::after { content: ""; position: absolute; left: calc(50% - 1.5px); top: 0; width: 3px; height: 26px; background: var(--accent); }
 .r { position: absolute; left: 50%; top: 0; display: flex; transform: translateX(calc(-17px - 34px * var(--n, 3))); transition: transform 260ms cubic-bezier(.3, 1.4, .5, 1); }
@@ -1306,12 +1308,12 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
     },
     {
       id: 'ajouter', name: 'Ajouter à une liste', size: 'm',
-      spec: 'Contour, texte précédé d’un +. Dans les éditeurs : items, étapes.',
-      trigger: 'ajoute deux items',
+      spec: 'Contour, texte précédé d’un +. Dans les éditeurs : éléments, étapes.',
+      trigger: 'ajoute deux éléments',
       variants: [
         {
           id: 'actuel', name: 'Comme décrit', idea: 'Un bouton sous la liste, une ligne de plus à chaque appui.',
-          html: `<div class="k"><ul><li>4 badges</li><li>2 écrans</li></ul><button class="b">+ Ajouter un item</button></div>`,
+          html: `<div class="k"><ul><li>4 badges</li><li>2 écrans</li></ul><button class="b">+ Ajouter un élément</button></div>`,
           css: `${CADRE}
 .k { width: 100%; max-width: 290px; } .k ul { margin: 0 0 12px; padding: 0; list-style: none; } .k li { padding: 9px 0; border-bottom: 1px solid var(--line); }
 .b { transition: transform 140ms var(--ease), background-color 140ms; }
@@ -1325,7 +1327,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'champ', name: 'Devient un champ', idea: 'Le bouton se transforme en champ : on écrit, Entrée ajoute, et on enchaîne sans reprendre la souris.',
-          html: `<div class="k"><ul><li>4 badges</li><li>2 écrans</li></ul><form class="f"><button type="button" class="o"><i></i><span>Item</span></button><input aria-label="Nouvel item" placeholder="3 feutres" tabindex="-1"><button class="v" tabindex="-1">Ajouter</button></form></div>`,
+          html: `<div class="k"><ul><li>4 badges</li><li>2 écrans</li></ul><form class="f"><button type="button" class="o"><i></i><span>Élément</span></button><input aria-label="Nouvel élément" placeholder="3 feutres" tabindex="-1"><button class="v" tabindex="-1">Ajouter</button></form></div>`,
           css: `
 .k { width: 100%; max-width: 290px; } .k ul { margin: 0 0 12px; padding: 0; list-style: none; } .k li { padding: 9px 0; border-bottom: 1px solid var(--line); } .k li[data-n] { animation: tape 240ms var(--ease); }
 .f { position: relative; width: 148px; height: 48px; border: 1.5px solid var(--ink); border-radius: var(--r); overflow: hidden; transition: width 320ms var(--ease); }
@@ -1341,8 +1343,8 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 @keyframes tape { from { transform: translateY(12px); opacity: 0; } }${CALME('.k')}`,
           js(root) {
             const f = root.querySelector('.f'), o = root.querySelector('.o'), i = root.querySelector('input'), v = root.querySelector('.v'), ul = root.querySelector('ul');
-            const open = (on) => { f.toggleAttribute('data-o', on); i.tabIndex = v.tabIndex = on ? 0 : -1; o.setAttribute('aria-label', on ? 'Fermer' : 'Ajouter un item'); i.value = ''; (on ? i : o).focus(); };
-            o.setAttribute('aria-label', 'Ajouter un item');
+            const open = (on) => { f.toggleAttribute('data-o', on); i.tabIndex = v.tabIndex = on ? 0 : -1; o.setAttribute('aria-label', on ? 'Fermer' : 'Ajouter un élément'); i.value = ''; (on ? i : o).focus(); };
+            o.setAttribute('aria-label', 'Ajouter un élément');
             o.addEventListener('click', () => open(!f.hasAttribute('data-o')));
             i.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
             f.addEventListener('submit', (e) => {
@@ -1394,7 +1396,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
 @keyframes glisse { from { transform: translateY(-22px); opacity: 0; } }${CALME('.k')}`,
           js(root) {
             const k = root.querySelector('.k');
-            const line = (v = '') => { const l = document.createElement('label'), i = document.createElement('input'); i.value = v; i.placeholder = 'Item suivant'; i.setAttribute('aria-label', 'Item'); l.append(i); k.append(l); };
+            const line = (v = '') => { const l = document.createElement('label'), i = document.createElement('input'); i.value = v; i.placeholder = 'Élément suivant'; i.setAttribute('aria-label', 'Élément'); l.append(i); k.append(l); };
             line('4 badges'); line('2 écrans'); line();
             k.addEventListener('input', () => { if (k.lastElementChild.firstElementChild.value.trim()) line(); });
             k.addEventListener('keydown', (e) => {
@@ -1433,8 +1435,8 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           },
         },
         {
-          id: 'sortes', name: 'Trois sortes', idea: 'Le + s’ouvre en éventail : item, étape ou note. Un seul bouton pour tout l’éditeur.',
-          html: `<div class="k"><p role="status">2 items, 3 étapes, 0 note</p><div class="m"><button class="x" aria-expanded="false" aria-label="Ajouter"><i></i></button><div inert><button>Item</button><button>Étape</button><button>Note</button></div></div></div>`,
+          id: 'sortes', name: 'Trois sortes', idea: 'Le + s’ouvre en éventail : élément, étape ou note. Un seul bouton pour tout l’éditeur.',
+          html: `<div class="k"><p role="status">2 éléments, 3 étapes, 0 note</p><div class="m"><button class="x" aria-expanded="false" aria-label="Ajouter"><i></i></button><div inert><button>Élément</button><button>Étape</button><button>Note</button></div></div></div>`,
           css: `
 .k { width: 100%; max-width: 300px; } .k p { margin: 0 0 18px; font-size: 15px; font-variant-numeric: tabular-nums; }
 .m { position: relative; height: 152px; }
@@ -1448,7 +1450,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
             const open = (on) => { m.toggleAttribute('data-o', on); d.inert = !on; x.setAttribute('aria-expanded', on); x.setAttribute('aria-label', on ? 'Fermer' : 'Ajouter'); };
             x.addEventListener('click', () => open(!m.hasAttribute('data-o')));
             m.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.hasAttribute('data-o')) { x.focus(); open(false); } });
-            [...d.children].forEach((b, i) => b.addEventListener('click', () => { n[i] += 1; p.textContent = `${n[0]} items, ${n[1]} étapes, ${n[2]} note${n[2] > 1 ? 's' : ''}`; x.focus({ focusVisible: false }); open(false); }));
+            [...d.children].forEach((b, i) => b.addEventListener('click', () => { n[i] += 1; p.textContent = `${n[0]} éléments, ${n[1]} étapes, ${n[2]} note${n[2] > 1 ? 's' : ''}`; x.focus({ focusVisible: false }); open(false); }));
           },
         },
         {
@@ -1470,7 +1472,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
         },
         {
           id: 'tirer', name: 'Tirer pour ouvrir', idea: 'On tire la poignée vers le bas : la place se crée sous le doigt. Un simple appui marche aussi.',
-          html: `<div class="k"><ul><li>4 badges</li><li>2 écrans</li></ul><div class="t"><span aria-hidden="true">Tire encore</span></div><button aria-label="Ajouter un item"><i></i></button></div>`,
+          html: `<div class="k"><ul><li>4 badges</li><li>2 écrans</li></ul><div class="t"><span aria-hidden="true">Tire encore</span></div><button aria-label="Ajouter un élément"><i></i></button></div>`,
           css: `
 .k { width: 100%; max-width: 290px; min-height: 200px; } .k ul { margin: 0; padding: 0; list-style: none; } .k li { height: 46px; line-height: 45px; border-bottom: 1px solid var(--line); }
 .t { height: var(--h, 0px); overflow: hidden; display: grid; place-items: center; font-size: 14px; color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 7px, var(--sunken) 7px 14px); } .t[data-ok] { color: var(--ink); font-weight: 700; background: color-mix(in srgb, var(--accent) 24%, transparent); }
@@ -2084,7 +2086,7 @@ input::-moz-range-thumb { box-sizing: border-box; width: 53px; height: 53px; bor
           js(root) { const t = root.querySelector('.t'); t.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; t.querySelector('[aria-current]').removeAttribute('aria-current'); b.setAttribute('aria-current', 'page'); t.scrollLeft = b.offsetLeft - 4; }); },
         },
         {
-          id: 'chiffres', name: 'Avec des nouvelles', idea: 'Un chiffre utile remplace l’icône : 5 créneaux prévus, 9 commandes. On sait s’il faut y aller.',
+          id: 'chiffres', name: 'Avec des nouvelles', idea: 'Un chiffre utile remplace l’icône : 5 créneaux prévus, 9 articles à commander. On sait s’il faut y aller.',
           html: `<nav class="t" aria-label="Pages"><button aria-current="page"><b>22</b><span>Aujourd’hui</span></button><button><b>5/7</b><span>Semaine</span></button><button><b>48</b><span>Bibliothèque</span></button><button><b>9</b><span>Fournitures</span></button></nav>`,
           css: `
 .t { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 344px; border-block: 1.5px solid var(--ink); } .t button { display: grid; justify-items: center; align-content: center; gap: 2px; height: 72px; padding: 0; border: 0; background: none; font-size: 13px; letter-spacing: -.01em; cursor: pointer; } .t button + button { border-left: 1px solid var(--line); } .t button:focus-visible { outline-offset: -5px; }

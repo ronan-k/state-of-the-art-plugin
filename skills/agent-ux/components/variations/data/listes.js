@@ -584,9 +584,9 @@ export default {
           html: `<div class="a"><ul aria-label="Fiches">${[['Bilan trimestriel', '25 min'], ['Guide d’accueil', '35 min'], ['Plan de lancement', '50 min']].map(([n, q]) => `<li><span>${n}<small>${q}</small></span><button aria-pressed="false" aria-label="${n} : ajouter au planning"><i>+</i><b>Ajouter</b></button></li>`).join('')}</ul></div>`,
           css: `${S}
 .a li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; }
-.a button { display: flex; align-items: center; justify-content: flex-end; gap: 8px; width: 132px; padding: 0 14px; border: 0; border-radius: 22px; background: linear-gradient(var(--accent), var(--accent)) no-repeat 100% 0 / 100% 100%; color: var(--accent-ink); font-weight: 600; transition: background-size 320ms var(--ease), color 200ms; }
+.a button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 140px; padding: 0 10px; border: 0; border-radius: 22px; background: linear-gradient(var(--accent), var(--accent)) no-repeat 100% 0 / 100% 100%; color: var(--accent-ink); font-weight: 600; transition: background-size 320ms var(--ease), color 200ms; }
 .a i { font-style: normal; font-size: 20px; line-height: 1; transition: rotate 320ms cubic-bezier(.3, 1.6, .5, 1); }
-.a b { flex: 1; font-weight: 600; text-align: left; white-space: nowrap; }
+.a b { font-weight: 600; white-space: nowrap; }
 .a [aria-pressed=true] { background-size: 0 100%; color: var(--ink); }
 .a [aria-pressed=true] i { rotate: 360deg; color: var(--ok); }${calme('.a')}`,
           js(root) {
@@ -1156,7 +1156,7 @@ export default {
 @media (hover: none) { .k small { grid-template-rows: 1fr; } }${calme('.k')}`,
         },
         {
-          id: 'bristol', name: 'Fiche bristol', idea: 'Une vraie fiche cartonnée : on la retourne pour lire les items sans quitter la liste.',
+          id: 'bristol', name: 'Fiche bristol', idea: 'Une vraie fiche cartonnée : on la retourne pour lire les éléments sans quitter la liste.',
           html: `<button class="k" aria-pressed="false"><span class="r"><b>Plan de lancement</b><i>${rond('calendrier')}</i><small>50 min, pour 4</small></span><span class="v" aria-hidden="true"><b>Il te faut</b><small>1 salle réservée</small><small>6 badges</small><small>2 supports imprimés</small><small>un projecteur</small></span></button>`,
           css: `
 .k { position: relative; display: block; width: min(100%, 300px); height: 196px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; perspective: 900px; }
@@ -1179,7 +1179,7 @@ export default {
         },
         {
           id: 'titre', name: 'Le titre d’abord', idea: 'Le nom en très grand, le dessin glissé dans la ligne comme un mot ; il y saute sur place quand on approche. Parfait quand les photos manquent.',
-          html: `<button class="k"><b>Plan <i>${rond('tableau')}</i> d’équipe</b><small>15 min</small></button>`,
+          html: `<button class="k"><b>Plan <i>${rond('calendrier')}</i> d’équipe</b><small>15 min</small></button>`,
           css: `
 .k { display: block; width: 100%; padding: 12px 0; border: 0; border-block: 2px solid var(--ink); background: none; text-align: left; cursor: pointer; }
 .k b { display: block; font-size: 44px; line-height: 1.08; letter-spacing: -.03em; }
@@ -1219,10 +1219,9 @@ export default {
         {
           id: 'eclatee', name: 'Vue éclatée', idea: 'On touche le dossier et ses feuilles se séparent, chacune avec son nom : la fiche se comprend d’un regard.',
           html: `<button class="k" aria-expanded="false"><svg viewBox="0 0 300 220" aria-hidden="true">
-<g class="c" style="--y:62px">${bloc(24, 100, 176, 46, f('warn', 48), 8)}${bloc(24, 92, 176, 46, f('warn', 66), 8)}<text x="214" y="123">couverture</text></g>
-<g class="c" style="--y:18px">${bloc(36, 92, 152, 42, f('warn', 14), 6)}${bloc(36, 92, 152, 42, s('warn', 1.5, 50), 6)}<text x="214" y="120">sommaire</text></g>
-<g class="c" style="--y:-26px">${[[50, 100], [96, 100], [142, 100], [50, 116], [96, 116], [142, 116]].map(([x, y]) => bloc(x, y, 34, 10, f('alert', 62), 3)).join('')}<text x="214" y="117">contenu</text></g>
-<g class="c" style="--y:-68px">${bloc(56, 98, 34, 14, f('ok'))}${bloc(98, 98, 34, 14, f('ok', 62))}${bloc(140, 98, 34, 14, f('ok', 34))}<text x="214" y="115">onglets</text></g></svg><b>Plan de lancement</b></button>`,
+<g class="c" style="--y:40px"><path d="M30 92v-8a6 6 0 0 1 6-6h48l12 12h88a6 6 0 0 1 6 6v70H30z" ${f('warn')}/></g>
+${[['sommaire', 96, -88], ['budget', 101, -45], ['planning', 106, -2]].map(([n, y, to]) => `<g class="c" style="--y:${to}px">${bloc(46, y, 128, 42, f('surface'), 4)}${bloc(46, y, 128, 42, s('ink', 1.5, 45), 4)}${bloc(58, y + 10, 62, 6, f('ink', 55), 3)}${bloc(58, y + 23, 100, 5, f('ink', 22), 2)}<text x="214" y="${y + 27}">${n}</text></g>`).join('')}
+<g class="c" style="--y:40px">${bloc(30, 112, 160, 60, f('warn', 66), 8)}<text x="214" y="148">dossier</text></g></svg><b>Plan de lancement</b></button>`,
           css: `
 .k { display: block; width: min(100%, 340px); padding: 0 0 10px; border: 0; background: none; cursor: pointer; }
 .k svg { display: block; width: 100%; overflow: visible; }
@@ -1304,9 +1303,9 @@ export default {
 .o button:focus-visible { outline-color: currentColor; outline-offset: -5px; }
 .o b { position: absolute; left: 11px; top: 14px; writing-mode: vertical-rl; font-size: 17px; line-height: 1.3; }
 .o small { position: absolute; left: 11px; bottom: 10px; width: 24px; font-size: 15px; font-weight: 600; text-align: center; }
-.o i { position: absolute; left: 48px; top: calc(50% - 41px); width: 82px; height: 82px; rotate: -60deg; transition: rotate 380ms cubic-bezier(.3, 1.15, .4, 1); }
+.o i { position: absolute; left: 48px; top: calc(50% - 41px); width: 82px; height: 82px; rotate: -60deg; opacity: 0; transition: rotate 380ms cubic-bezier(.3, 1.15, .4, 1), opacity 160ms; }
 .o [aria-pressed=true] { flex-basis: 138px; }
-.o [aria-pressed=true] i { rotate: 0deg; }${calme('.o')}`,
+.o [aria-pressed=true] i { rotate: 0deg; opacity: 1; }${calme('.o')}`,
           js(root) {
             const l = [...root.querySelectorAll('button')], va = (b) => l.forEach((x) => x.setAttribute('aria-pressed', x === b));
             l.forEach((b) => { b.addEventListener('click', () => va(b)); b.addEventListener('focus', () => va(b)); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') va(b); }); });
@@ -1467,8 +1466,8 @@ export default {
 .c svg { flex: none; width: 132px; overflow: visible; }
 .c path { fill: var(--sunken); stroke: var(--surface); stroke-width: 3; }
 .c g > * { transition: fill 160ms, transform 380ms cubic-bezier(.3, 1.6, .5, 1); transform: translate(5px, -3px); }
-.c:has(li:nth-child(1):not([data-e=avenir])) .q0 > *, .c:has(li:nth-child(2):not([data-e=avenir])) .q1 > *, .c:has(li:nth-child(3):not([data-e=avenir])) .q2 > * { transform: none; }
-.c:has(li:nth-child(1):not([data-e=avenir])) .q0 path, .c:has(li:nth-child(2):not([data-e=avenir])) .q1 path, .c:has(li:nth-child(3):not([data-e=avenir])) .q2 path { fill: ${m('warn', 55)}; }
+.c:has(li:nth-child(1)[data-e=fait]) .q0 > *, .c:has(li:nth-child(2)[data-e=fait]) .q1 > *, .c:has(li:nth-child(3)[data-e=fait]) .q2 > * { transform: none; }
+.c:has(li:nth-child(1)[data-e=fait]) .q0 path, .c:has(li:nth-child(2)[data-e=fait]) .q1 path, .c:has(li:nth-child(3)[data-e=fait]) .q2 path { fill: ${m('warn', 55)}; }
 .c button { padding: 0; font-size: 18px; color: var(--muted); }
 .c [data-e=fait] button::after { content: " ✓"; color: var(--ok); }
 .c [data-e=fait] button { color: var(--ink); }
@@ -1578,7 +1577,7 @@ export default {
           css: `${D}
 .d { position: relative; }
 .d button { display: block; height: 30px; min-height: 30px; padding: 0; overflow: visible; }
-.d button::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 60px; background: linear-gradient(var(--surface) 0 0) no-repeat 100% 50% / 72px 2px; }
+.d button::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 60px; background: linear-gradient(var(--surface) 0 0) no-repeat right 18px center / 40px 2px; }
 .d [aria-expanded=true]::after { height: 44px; background: none; }
 .d button > span, .d > i > span { display: block; height: 60px; padding: 0 18px; background: var(--ink); color: var(--surface); font-size: 24px; line-height: 60px; font-style: normal; font-weight: 700; }
 .d button > span { clip-path: inset(0 0 30px); }

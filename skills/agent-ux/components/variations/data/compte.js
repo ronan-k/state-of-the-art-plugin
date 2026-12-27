@@ -18,6 +18,7 @@ const FORMES = {
 const PLAT_F = { guide: 'doc', bilan: 'graphe', charte: 'dossier', budget: 'note', notes: 'bulle', revue: 'agenda', suivi: 'coche', synthese: 'doc' };
 const plat = (id) => `<svg class="d" viewBox="0 0 48 48" aria-hidden="true">${FORMES[PLAT_F[id]]}</svg>`;
 
+const heures = (v, attrs) => `<select class="hm" ${attrs}>${Array.from({ length: 48 }, (_, i) => `${String(i >> 1).padStart(2, '0')}:${i % 2 ? '30' : '00'}`).map((h) => `<option${h === v ? ' selected' : ''}>${h}</option>`).join('')}</select>`;
 const B = `${T}
 [hidden] { display: none !important; }
 ::placeholder { color: var(--muted); opacity: 1; }`;
@@ -31,10 +32,10 @@ const contacts = {
       id: 'actuel', name: 'Comme décrit', idea: 'Quatre listes l’une sous l’autre, puis l’ajout par e-mail et le lien.',
       html: tel(`<div class="p"><h2>Contacts</h2>${[['recue', 'Demandes reçues'], ['contact', 'Contacts'], ['envoyee', 'Demandes envoyées'], ['idee', 'Personnes proposées']].map(([k, t]) => `<h3>${t}</h3><ul data-k="${k}"></ul>`).join('')}<h3>Ajouter par e-mail</h3><form novalidate><input type="email" aria-label="Adresse e-mail" placeholder="Adresse e-mail" autocomplete="off"><button>Inviter</button></form><button class="go">Copier le lien d’invitation</button><p class="e" role="status"></p></div>`),
       css: `${B}
-.p { padding: 18px 20px; }
-h2 { font-size: 28px; letter-spacing: -.015em; }
-h3 { margin: 16px 0 2px; font-size: 16px; }
-li { display: flex; align-items: center; gap: 8px; min-height: 52px; border-bottom: 1px solid var(--line); }
+.p { padding: 12px 20px; }
+h2 { font-size: 24px; letter-spacing: -.015em; }
+h3 { margin: 6px 0 0; font-size: 15px; }
+li { display: flex; align-items: center; gap: 8px; min-height: 45px; border-bottom: 1px solid var(--line); }
 li span { flex: 1; }
 li.v { color: var(--muted); }
 li button, form button { padding: 0 12px; border: 1.5px solid var(--ink); border-radius: var(--r); }
@@ -276,13 +277,13 @@ input { width: 100%; height: 50px; margin-bottom: 12px; padding: 0 18px; border:
     },
     {
       id: 'repertoire', name: 'Répertoire', idea: 'Un vrai carnet d’adresses : une page par personne, avec son dossier. On prend un onglet, la page tourne.',
-      html: fix(`<div class="c">${[['Hugo', 'idee', 'budget', 'hugo@exemple.fr', 'Suit le budget comme personne.'], ['Inès', 'envoyee', 'charte', 'ines@exemple.fr', 'Toujours une charte d’avance.'], ['Jeanne', 'contact', 'revue', 'jeanne@exemple.fr', 'Double toujours les vérifications.'], ['Karim', 'contact', 'notes', 'karim@exemple.fr', 'Disponible le jeudi soir.'], ['Léa', 'contact', 'guide', 'lea@exemple.fr', 'Écrit plus court que toi.'], ['Nora', 'idee', 'synthese', 'nora@exemple.fr', 'Bureau à côté de Karim.'], ['Paul', 'recue', 'bilan', 'paul@exemple.fr', 'Rencontré avec Karim.']].map(([n, k, d, m, t]) => `<section data-n="${n}" data-k="${k}" hidden><div class="im">${plat(d)}</div><h2>${n}</h2><p class="m">${m}</p><p>${t}</p><p class="et"></p><div class="a"></div></section>`).join('')}<section data-n="+" hidden><h2>À inviter</h2><form novalidate><label>Son e-mail<input type="email" autocomplete="off"></label><button class="go">Inviter</button></form><p class="et" role="status">On garde une page pour cette personne.</p><button class="li">Copier mon lien</button></section></div><nav aria-label="Pages du carnet">${['Hugo', 'Inès', 'Jeanne', 'Karim', 'Léa', 'Nora', 'Paul', '+'].map((n) => `<button data-n="${n}" aria-label="${n === '+' ? 'Ajouter' : n}">${n[0]}</button>`).join('')}</nav>`),
+      html: fix(`<div class="c">${[['Hugo', 'idee', 'budget', 'hugo@exemple.fr', 'Suit le budget comme personne.'], ['Inès', 'envoyee', 'charte', 'ines@exemple.fr', 'Toujours une charte d’avance.'], ['Jeanne', 'contact', 'revue', 'jeanne@exemple.fr', 'Double toujours les vérifications.'], ['Karim', 'contact', 'notes', 'karim@exemple.fr', 'Disponible le jeudi soir.'], ['Léa', 'contact', 'guide', 'lea@exemple.fr', 'Écrit plus court que toi.'], ['Nora', 'idee', 'synthese', 'nora@exemple.fr', 'Bureau à côté de Karim.'], ['Paul', 'recue', 'bilan', 'paul@exemple.fr', 'Rencontré avec Karim.']].map(([n, k, d, m, t]) => `<section data-n="${n}" data-k="${k}" hidden><div class="im" aria-hidden="true">${n[0]}</div><h2>${n}</h2><p class="m">${m}</p><p>${t}</p><p class="et"></p><div class="a"></div></section>`).join('')}<section data-n="+" hidden><h2>À inviter</h2><form novalidate><label>Son e-mail<input type="email" autocomplete="off"></label><button class="go">Inviter</button></form><p class="et" role="status">On garde une page pour cette personne.</p><button class="li">Copier mon lien</button></section></div><nav aria-label="Pages du carnet">${['Hugo', 'Inès', 'Jeanne', 'Karim', 'Léa', 'Nora', 'Paul', '+'].map((n) => `<button data-n="${n}" aria-label="${n === '+' ? 'Ajouter' : n}">${n[0]}</button>`).join('')}</nav>`),
       css: `${B}
 .fix { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); padding: 16px 0 16px 16px; flex-direction: row; }
 .c { position: relative; flex: 1; perspective: 1300px; }
 section { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 34px 18px 16px 34px; border: 1.5px solid var(--ink); background: repeating-linear-gradient(transparent 0 33px, var(--line) 33px 34px) 0 170px / 100% 238px no-repeat var(--surface); transform-origin: 0 50%; line-height: 34px; font-size: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 section::before { content: ""; position: absolute; left: 12px; top: 26px; bottom: 26px; width: 10px; background: radial-gradient(circle, var(--ink) 4.500px, transparent 5px) 0 0 / 10px 62px; }
-.im { width: 102px; height: 102px; }
+.im { display: grid; place-items: center; flex: none; width: 102px; height: 102px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 26%, var(--surface)); font-size: 46px; font-weight: 700; }
 h2 { font-size: 42px; line-height: 68px; letter-spacing: -.03em; }
 .m { color: var(--muted); }
 .et { margin-top: auto; font-weight: 700; line-height: 1.3; }
@@ -776,7 +777,7 @@ li button { min-width: 44px; font-size: 14px; text-align: right; text-decoration
         let s, teinte = 0;
         const range = () => {
           const l = [...k.children].filter((x) => !x.classList.contains('jete')), n = l.indexOf(s), h = k.clientHeight || 520;
-          l.forEach((x, i) => { const la = x === s; x.style.setProperty('--y', `${i <= n ? i * 45 : h - (l.length - i) * 45}px`); x.style.setProperty('--x', (i % 3) * 78); x.style.zIndex = i; x.querySelector('.o').setAttribute('aria-expanded', la); x.querySelector('.c').inert = !la; });
+          l.forEach((x, i) => { const la = x === s; x.style.setProperty('--y', `${i <= n ? i * 45 : h - (l.length - i) * 52}px`); x.style.setProperty('--x', (i % 3) * 78); x.style.zIndex = i; x.querySelector('.o').setAttribute('aria-expanded', la); x.querySelector('.c').inert = !la; });
         };
         const tire = (x) => { s = x; range(); };
         const chemise = (nom, gens, chef) => {
@@ -1132,7 +1133,7 @@ const preferences = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Quatre groupes de boutons radio, puis les rappels à cocher.',
-      html: tel(`<div class="p"><h2>Préférences</h2>${[['Page de départ', PAGES], ['Langue', [...LANGUES, 'Español']], ['Fournisseur', MAGASINS], ['Unités', ['Heures et minutes', 'Jours et demi-journées']]].map(([t, o], g) => `<fieldset><legend>${t}</legend>${o.map((x, i) => `<label><input type="radio" name="co-p${g}"${i ? '' : ' checked'}${x === 'Español' ? ' disabled' : ''}>${x}${x === 'Español' ? '<small>Bientôt</small>' : ''}</label>`).join('')}</fieldset>`).join('')}<fieldset><legend>Rappels</legend>${[['Commander les fournitures', 6, '10:00', 1], ['Préparer le point', 0, '18:00', 0]].map(([t, j, h, c]) => `<label><input type="checkbox"${c ? ' checked' : ''}>${t}</label><div class="r"><select aria-label="Jour : ${t}"${c ? '' : ' disabled'}>${jours(j)}</select><input type="time" value="${h}" aria-label="Heure : ${t}"${c ? '' : ' disabled'}></div>`).join('')}<label><input type="checkbox" disabled>Par SMS<small>Bientôt</small></label></fieldset><p class="e" role="status"></p></div>`),
+      html: tel(`<div class="p"><h2>Préférences</h2>${[['Page de départ', PAGES], ['Langue', [...LANGUES, 'Español']], ['Fournisseur', MAGASINS], ['Unités', ['Heures et minutes', 'Jours et demi-journées']]].map(([t, o], g) => `<fieldset><legend>${t}</legend>${o.map((x, i) => `<label><input type="radio" name="co-p${g}"${i ? '' : ' checked'}${x === 'Español' ? ' disabled' : ''}>${x}${x === 'Español' ? '<small>Bientôt</small>' : ''}</label>`).join('')}</fieldset>`).join('')}<fieldset><legend>Rappels</legend>${[['Commander les fournitures', 6, '10:00', 1], ['Préparer le point', 0, '18:00', 0]].map(([t, j, h, c]) => `<label><input type="checkbox"${c ? ' checked' : ''}>${t}</label><div class="r"><select aria-label="Jour : ${t}"${c ? '' : ' disabled'}>${jours(j)}</select>${heures(h, `aria-label="Heure : ${t}"${c ? '' : ' disabled'}`)}</div>`).join('')}<label><input type="checkbox" disabled>Par SMS<small>Bientôt</small></label></fieldset><p class="e" role="status"></p></div>`),
       css: `${B}
 .p { padding: 18px 20px; }
 h2 { font-size: 28px; letter-spacing: -.015em; }
@@ -1143,8 +1144,8 @@ label input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent);
 label:has(:disabled) { color: var(--muted); cursor: default; }
 small { margin-left: auto; font-size: 14px; }
 .r { display: flex; gap: 8px; padding: 8px 0 10px 32px; }
-select, [type=time] { flex: 1; min-width: 0; height: 44px; padding: 0 8px; border: 1px solid var(--muted); border-radius: var(--r); background: var(--surface); }
-:is(select, [type=time]):disabled { opacity: .5; }
+select { flex: 1; min-width: 0; height: 44px; padding: 0 8px; border: 1px solid var(--muted); border-radius: var(--r); background: var(--surface); }
+select:disabled { opacity: .5; }
 .e { min-height: 1.4em; margin-top: 10px; }`,
       js(root) {
         const e = root.querySelector('.e');
@@ -1156,7 +1157,7 @@ select, [type=time] { flex: 1; min-width: 0; height: 44px; padding: 0 8px; borde
     },
     {
       id: 'sans-ouvrir', name: 'Tout sous les yeux', idea: 'Toutes les réponses possibles tiennent sur un écran, sans rien ouvrir. Un trait glisse sous le mot choisi.',
-      html: fix(`<h2>Préférences</h2>${[['Page de départ', PAGES], ['Langue', [...LANGUES, 'Español']], ['Fournisseur', MAGASINS], ['Unités', UNITES]].map(([t, o], g) => `<fieldset><legend>${t}</legend>${o.map((x, i) => `<label><input type="radio" name="co-s${g}"${i ? '' : ' checked'}${x === 'Español' ? ' disabled' : ''}><span>${x}${x === 'Español' ? ', bientôt' : ''}</span></label>`).join('')}<i aria-hidden="true"></i></fieldset>`).join('')}<fieldset class="ra"><legend>Rappels</legend>${[['Commandes', 6, '10:00', 1], ['Point', 0, '18:00', 0]].map(([t, j, h, c]) => `<div class="r"><label><input type="checkbox" role="switch" aria-label="Rappel : ${t}"${c ? ' checked' : ''}><b>${t}</b></label><select aria-label="Jour : ${t}">${jours(j)}</select><input type="time" value="${h}" aria-label="Heure : ${t}"></div>`).join('')}</fieldset><p class="e" role="status">Tout s’enregistre au fur et à mesure.</p>`),
+      html: fix(`<h2>Préférences</h2>${[['Page de départ', PAGES], ['Langue', [...LANGUES, 'Español']], ['Fournisseur', MAGASINS], ['Unités', UNITES]].map(([t, o], g) => `<fieldset><legend>${t}</legend>${o.map((x, i) => `<label><input type="radio" name="co-s${g}"${i ? '' : ' checked'}${x === 'Español' ? ' disabled' : ''}><span>${x}${x === 'Español' ? ', bientôt' : ''}</span></label>`).join('')}<i aria-hidden="true"></i></fieldset>`).join('')}<fieldset class="ra"><legend>Rappels</legend>${[['Commandes', 6, '10:00', 1], ['Point', 0, '18:00', 0]].map(([t, j, h, c]) => `<div class="r"><label><input type="checkbox" role="switch" aria-label="Rappel : ${t}"${c ? ' checked' : ''}><b>${t}</b></label><select aria-label="Jour : ${t}">${jours(j)}</select>${heures(h, `aria-label="Heure : ${t}"`)}</div>`).join('')}</fieldset><p class="e" role="status">Tout s’enregistre au fur et à mesure.</p>`),
       css: `${B}
 .fix { padding: 20px 18px 12px; }
 h2 { font-size: 27px; letter-spacing: -.02em; margin-bottom: 4px; }
@@ -1164,30 +1165,29 @@ fieldset { position: relative; display: flex; flex-wrap: wrap; justify-content: 
 fieldset:not(.ra):not(:nth-of-type(1)) { justify-content: flex-start; gap: 0 22px; }
 legend { float: left; width: 100%; padding: 9px 0 0; font-size: 14px; color: var(--muted); }
 label { display: grid; place-items: center; min-width: 44px; min-height: 44px; cursor: pointer; }
-fieldset > label { font-size: 15px; letter-spacing: -.01em; }
-fieldset:first-of-type > label { letter-spacing: -.03em; }
+fieldset > label { font-size: 14px; letter-spacing: -.02em; }
+fieldset:first-of-type > label { letter-spacing: -.04em; }
 label:has(:checked) { font-weight: 600; }
 label:has(:disabled) { color: var(--muted); cursor: default; }
 label:has(:focus-visible) { outline: 3px solid var(--accent); }
 [type=radio] { position: absolute; opacity: 0; }
 fieldset > i { position: absolute; left: 0; bottom: -1px; width: 100px; height: 4px; background: var(--accent); transform-origin: 0 0; transform: translateX(var(--x, 0)) scaleX(var(--l, .5)); transition: transform 300ms var(--ease); }
 .ra { border: 0; }
-.r { display: grid; grid-template-columns: 1fr 102px 56px; align-items: center; gap: 6px; width: 100%; min-height: 54px; }
-.r label { display: flex; justify-content: start; gap: 8px; font-weight: 400; }
+.r { display: grid; grid-template-columns: 1fr 108px 60px; align-items: center; gap: 3px; width: 100%; min-height: 54px; }
+.r label { display: flex; justify-content: start; gap: 6px; font-size: 14px; font-weight: 400; }
 [role=switch] { appearance: none; position: relative; flex: none; width: 40px; height: 24px; margin: 0; border: 2px solid var(--ink); border-radius: 12px; cursor: pointer; transition: background-color 160ms; }
 [role=switch]::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); transition: transform 200ms var(--ease), background-color 160ms; }
 [role=switch]:checked { background: var(--ink); }
 [role=switch]:checked::after { transform: translateX(16px); background: var(--surface); }
-select, [type=time] { min-width: 0; width: 100%; height: 44px; padding: 0 2px; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: var(--surface); font-size: 15px; }
-[type=time]::-webkit-calendar-picker-indicator { display: none; }
-.r:has([role=switch]:not(:checked)) :is(select, [type=time]) { border-color: var(--line); color: var(--muted); }
+select { min-width: 0; width: 100%; height: 44px; padding: 0 2px; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: var(--surface); font-size: 14px; letter-spacing: -.02em; }
+.r:has([role=switch]:not(:checked))  select { border-color: var(--line); color: var(--muted); }
 .e { margin-top: auto; }`,
       js(root) {
         const e = root.querySelector('.e'), f = [...root.querySelectorAll('fieldset:not(.ra)')];
         const pose = (x) => { const s = x.querySelector(':checked + span'), a = s.getBoundingClientRect(), b = x.getBoundingClientRect(), k = x.querySelector('i'); k.style.setProperty('--x', `${a.left - b.left}px`); k.style.setProperty('--l', a.width / 100); };
         f.forEach((x) => { pose(x); x.addEventListener('change', (v) => { pose(x); e.textContent = `${x.querySelector('legend').textContent} : ${v.target.nextElementSibling.textContent}.`; }); });
         root.querySelectorAll('.r').forEach((r) => {
-          const c = r.querySelector('[role=switch]'), s = r.querySelector('select'), h = r.querySelector('[type=time]'), n = r.querySelector('b').textContent;
+          const c = r.querySelector('[role=switch]'), s = r.querySelector('select'), h = r.querySelector('.hm'), n = r.querySelector('b').textContent;
           r.addEventListener('change', (v) => { if (v.target !== c) c.checked = true; e.textContent = c.checked ? `${n} : ${s.value.toLowerCase()} à ${h.value}.` : `${n} : plus de rappel.`; });
         });
         const o = new ResizeObserver(() => f.forEach(pose));
@@ -1197,7 +1197,7 @@ select, [type=time] { min-width: 0; width: 100%; height: 44px; padding: 0 2px; b
     },
     {
       id: 'apercu', name: 'On voit l’effet', idea: 'Un petit écran en haut montre ce que chaque réglage change vraiment : les mots, les quantités, le rappel.',
-      html: fix(`<div class="ec"><div class="no"><b></b><span></span></div><h2></h2><div class="ca"><div class="im">${plat('guide')}</div><p class="q1"></p><p class="q2"></p></div><p class="ma"></p><div class="on" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div><div class="l">${['Il s’ouvre sur', 'Il parle', 'Tu commandes via', 'Il compte en'].map((t) => `<button class="s"><span>${t}</span><b></b></button>`).join('')}<div class="r"><label><input type="checkbox" checked>Rappel</label><select aria-label="Jour du rappel">${jours(6)}</select><input type="time" value="10:00" aria-label="Heure du rappel"></div><p class="so">Bientôt : le rappel par SMS</p></div>`),
+      html: fix(`<div class="ec"><div class="no"><b></b><span></span></div><h2></h2><div class="ca"><div class="im">${plat('guide')}</div><p class="q1"></p><p class="q2"></p></div><p class="ma"></p><div class="on" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div><div class="l">${['Il s’ouvre sur', 'Il parle', 'Tu commandes via', 'Il compte en'].map((t) => `<button class="s"><span>${t}</span><b></b></button>`).join('')}<div class="r"><label><input type="checkbox" checked>Rappel</label><select aria-label="Jour du rappel">${jours(6)}</select>${heures('10:00', 'aria-label="Heure du rappel"')}</div><p class="so">Bientôt : le rappel par SMS</p></div>`),
       css: `${B}
 .fix { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
 .ec { position: relative; flex: none; height: 312px; margin: 16px 16px 0; padding: 66px 16px 0; border: 2.500px solid var(--ink); border-bottom: 0; border-radius: 26px 26px 0 0; background: var(--surface); overflow: hidden; }
@@ -1216,11 +1216,10 @@ select, [type=time] { min-width: 0; width: 100%; height: 44px; padding: 0 2px; b
 .s { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 46px; border-bottom: 1px solid var(--line); }
 .s b { font-size: 17px; text-decoration: underline 2px var(--accent); text-underline-offset: 5px; }
 .s:active b { translate: -4px 0; }
-.r { display: grid; grid-template-columns: 1fr 122px 72px; align-items: center; gap: 8px; min-height: 52px; }
+.r { display: grid; grid-template-columns: 1fr 112px 68px; align-items: center; gap: 8px; min-height: 52px; }
 .r label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 [type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
-select, [type=time] { min-width: 0; height: 44px; padding: 0; border: 0; background: var(--surface); font-weight: 700; }
-[type=time]::-webkit-calendar-picker-indicator { display: none; }
+select { min-width: 0; height: 44px; padding: 0; border: 0; background: var(--surface); font-weight: 700; }
 .so { font-size: 14px; color: var(--muted); }
 @keyframes marque { from, 35% { background: color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 38%, transparent); } }`,
       js(root) {
@@ -1228,7 +1227,7 @@ select, [type=time] { min-width: 0; height: 44px; padding: 0; border: 0; backgro
         const o = [['Aujourd’hui', 'Semaine', 'Bibliothèque', 'Commandes'], ['français', 'anglais'], ['papeterie', 'grossiste', 'site en ligne'], ['heures', 'jours']], n = [0, 0, 0, 0];
         const mots = [{ p: o[0], q: [['16 heures de travail', '4 heures de relecture'], ['2 jours de travail', 'une demi-journée de relecture']], m: ['À la papeterie : 8 €', 'Chez le grossiste : 11 €', 'En ligne : 9 €'], t: 'Ta liste est prête', a: 'à' }, { p: ['Today', 'Week', 'Library', 'Orders'], q: [['16 hours of work', '4 hours of review'], ['2 days of work', 'half a day of review']], m: ['Stationer: €8', 'Wholesaler: €11', 'Online: €9'], t: 'Your list is ready', a: 'at' }];
         const jours = ['Every day', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-        const b = [...root.querySelectorAll('.s b')], on = [...root.querySelectorAll('.on span')], s = $('select'), h = $('[type=time]'), c = $('[type=checkbox]');
+        const b = [...root.querySelectorAll('.s b')], on = [...root.querySelectorAll('.on span')], s = $('select'), h = $('.hm'), c = $('[type=checkbox]');
         const met = (x, t, doux) => { if (x.textContent === t) return; x.textContent = t; if (doux) return; x.classList.remove('flou'); void x.offsetWidth; x.classList.add('flou'); };
         const peint = (doux) => {
           const w = mots[n[1]];
@@ -1305,8 +1304,8 @@ i { width: 16px; height: 16px; background: var(--accent); border-radius: 50%; }
 .h .j { align-self: end; }
 .h .n { align-self: start; }
 .h[data-off] b { opacity: .62; }
-.co { display: grid; grid-template-columns: 1.3fr .9fr 44px 44px 1.3fr; gap: 6px; margin-top: 10px; }
-.co button { min-width: 0; padding: 0; letter-spacing: -.02em; min-height: 46px; border: 2px solid var(--ink); border-radius: 8px; background: var(--surface); text-align: center; font-weight: 600; font-size: 14px; box-shadow: 0 3px 0 var(--ink); transition: transform 80ms, box-shadow 80ms; }
+.co { display: grid; grid-template-columns: 1.9fr .9fr 44px 44px 1.1fr; gap: 4px; margin-top: 10px; }
+.co button { min-width: 0; padding: 0; letter-spacing: -.02em; min-height: 46px; border: 2px solid var(--ink); border-radius: 8px; background: var(--surface); text-align: center; font-weight: 600; font-size: 13px; letter-spacing: -.04em; box-shadow: 0 3px 0 var(--ink); transition: transform 80ms, box-shadow 80ms; }
 .co button:active, .co [aria-pressed=true] { transform: translateY(3px); box-shadow: none; }
 .co [aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
 .co .mo, .co .pl { font-size: 24px; }
@@ -1374,9 +1373,8 @@ h2 { padding: 16px 18px 14px; min-height: 100px; font-size: 32px; line-height: 1
 .fin { grid-auto-rows: auto; align-content: start; }
 .fin button { min-height: 60px; font-size: 19px; }
 .fin .h { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-.fin :is(select, input) { width: 100%; min-width: 0; height: 60px; padding: 0 14px; border: 0; border-radius: 0; background: var(--ink); color: var(--surface); font-size: 18px; font-weight: 700; }
-.fin input { color-scheme: dark; }
-.fin :is(select, input):focus-visible { outline-color: var(--surface); outline-offset: -5px; }
+.fin :is(select) { width: 100%; min-width: 0; height: 60px; padding: 0 14px; border: 0; border-radius: 0; background: var(--ink); color: var(--surface); font-size: 18px; font-weight: 700; }
+.fin select:focus-visible { outline-color: var(--surface); outline-offset: -5px; }
 .re { min-height: 54px; padding: 0 18px; font-weight: 600; }
 .re:disabled { visibility: hidden; }
 .re:focus-visible { outline-offset: -5px; }
@@ -1395,14 +1393,13 @@ h2 { padding: 16px 18px 14px; min-height: 100px; font-size: 32px; line-height: 1
           re.disabled = !n;
           re.textContent = fin ? 'Tout reprendre' : 'Question précédente';
           if (fin) {
-            const s = el('select'), t = el('input'), d = el('div');
+            const s = el('select'), t = el('select'), d = el('div');
             jours.forEach((j, i) => { const o = el('option', j); o.selected = i === jour; s.append(o); });
             s.setAttribute('aria-label', 'Jour du rappel');
             s.addEventListener('change', () => { jour = s.selectedIndex; });
-            t.type = 'time';
-            t.value = heure;
+            for (let i = 0; i < 48; i++) { const o = el('option', `${String(i >> 1).padStart(2, '0')}:${i % 2 ? '30' : '00'}`); o.selected = o.textContent === heure; t.append(o); }
             t.setAttribute('aria-label', 'Heure du rappel');
-            t.addEventListener('input', () => { heure = t.value; });
+            t.addEventListener('change', () => { heure = t.value; });
             d.className = 'h';
             d.append(s, t);
             r.replaceChildren(...q.map((x, i) => { const b = el('button'); b.append(el('small', x[2]), el('span', i === 4 && rep[4] < 2 ? 'Oui' : x[1][rep[i]])); b.addEventListener('click', () => { n = i; peint(true); }); return b; }), ...(rep[4] < 2 ? [d] : []));
@@ -1467,7 +1464,7 @@ p button span { display: inline-block; text-decoration: underline 2px; text-unde
     },
     {
       id: 'formulaire', name: 'Rayer l’inutile', idea: 'Un vrai papier à remplir : on touche ce qu’on garde, le stylo raye le reste, et un coup de tampon enregistre.',
-      html: fix(`<div class="pa"><h2>Mes préférences</h2><p class="i">Rayer les mentions inutiles</p>${[['J’ouvre l’app sur', PAGES], ['Je lis en', [...LANGUES, 'Español, bientôt']], ['Je commande via', ['papeterie', 'grossiste', 'site en ligne']], ['Je mesure en', ['heures', 'jours']]].map(([t, o], g) => `<fieldset><legend>${t}</legend>${o.map((x, i) => `<label style="--r:${[-2, 1.5, -1, 2][(i + g) % 4]}deg"><input type="radio" name="co-f${g}"${i ? '' : ' checked'}${/bientôt/.test(x) ? ' disabled' : ''}><span>${x}</span></label>`).join('')}</fieldset>`).join('')}<fieldset class="ra"><legend>Me rappeler</legend>${[['commandes', 6, '10:00', 1], ['point', 0, '18:00', 0]].map(([t, j, h, c]) => `<div class="r"><label><input type="checkbox"${c ? ' checked' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4.500c4 6 9 10 14.500 15.500"/><path pathLength="1" d="M19.500 3.500C14 9 9 13 4 20.500"/></svg>${t}</label><select aria-label="Jour, ${t}">${jours(j)}</select><input type="time" value="${h}" aria-label="Heure, ${t}"></div>`).join('')}</fieldset><p class="ta" aria-hidden="true">Enregistré<br>23 déc.</p></div><button class="go">Tamponner</button><p class="sr" role="status"></p>`),
+      html: fix(`<div class="pa"><h2>Mes préférences</h2><p class="i">Rayer les mentions inutiles</p>${[['J’ouvre l’app sur', PAGES], ['Je lis en', [...LANGUES, 'Español, bientôt']], ['Je commande via', ['papeterie', 'grossiste', 'site en ligne']], ['Je mesure en', ['heures', 'jours']]].map(([t, o], g) => `<fieldset><legend>${t}</legend>${o.map((x, i) => `<label style="--r:${[-2, 1.5, -1, 2][(i + g) % 4]}deg"><input type="radio" name="co-f${g}"${i ? '' : ' checked'}${/bientôt/.test(x) ? ' disabled' : ''}><span>${x}</span></label>`).join('')}</fieldset>`).join('')}<fieldset class="ra"><legend>Me rappeler</legend>${[['commandes', 6, '10:00', 1], ['point', 0, '18:00', 0]].map(([t, j, h, c]) => `<div class="r"><label><input type="checkbox"${c ? ' checked' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 4.500c4 6 9 10 14.500 15.500"/><path pathLength="1" d="M19.500 3.500C14 9 9 13 4 20.500"/></svg>${t}</label><select aria-label="Jour, ${t}">${jours(j)}</select>${heures(h, `aria-label="Heure, ${t}"`)}</div>`).join('')}</fieldset><p class="ta" aria-hidden="true">Enregistré<br>23 déc.</p></div><button class="go">Tamponner</button><p class="sr" role="status"></p>`),
       css: `${B}
 .fix { padding: 14px; background: color-mix(in srgb, var(--ink) 14%, var(--surface)); }
 .pa { position: relative; flex: 1; padding: 14px 12px 0; border: 1px solid var(--ink); background: var(--surface); }
@@ -1484,15 +1481,14 @@ label:has(:disabled) { color: var(--muted); cursor: default; }
 label:has(:focus-visible) { outline: 3px solid var(--accent); }
 label input { position: absolute; opacity: 0; }
 .ra { border: 0; }
-.r { display: grid; grid-template-columns: 1fr 106px 50px; align-items: center; gap: 8px; width: 100%; min-height: 46px; }
+.r { display: grid; grid-template-columns: 1fr 104px 62px; align-items: center; gap: 5px; width: 100%; min-height: 46px; }
 .r label { display: flex; justify-content: start; gap: 8px; font-size: 16px; }
 svg { flex: none; width: 24px; height: 24px; border: 1.5px solid var(--ink); overflow: visible; }
 path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1.1; stroke-dashoffset: 1.1; transition: stroke-dashoffset 160ms; }
 path + path { transition-delay: 130ms; }
 :checked + svg path { stroke-dashoffset: 0; }
 :not(:checked) + svg path { stroke-opacity: 0; }
-select, [type=time] { width: 100%; min-width: 0; height: 44px; padding: 0; border: 0; border-bottom: 2px dotted var(--ink); border-radius: 0; background: var(--surface); font: 15px Georgia, serif; }
-[type=time]::-webkit-calendar-picker-indicator { display: none; }
+select { width: 100%; min-width: 0; height: 44px; padding: 0; border: 0; border-bottom: 2px dotted var(--ink); border-radius: 0; background: var(--surface); font: 15px Georgia, serif; }
 .ta { position: absolute; right: 14px; bottom: 138px; padding: 7px 10px; border: 3px solid var(--alert); border-radius: 6px; color: var(--alert); text-align: center; font-weight: 700; line-height: 1.1; rotate: 8deg; opacity: 0; scale: 1.8; }
 .ok .ta { opacity: 1; scale: 1; transition: scale 170ms cubic-bezier(.6, 0, 1, .7), opacity 60ms; }
 .ok .pa { animation: choc 140ms 160ms; }
@@ -1696,12 +1692,16 @@ ${PIED}
 .pa:nth-child(1) { top: 20px; }
 .pa:nth-child(2) { bottom: 20px; }
 .pg { position: absolute; left: 9px; top: 148px; width: 0; height: 0; }
-.ve { position: absolute; right: -24px; top: 16px; display: grid; gap: 10px; }
-.ve i { position: relative; display: block; width: 62px; height: 38px; border: 2.500px solid var(--ink); border-radius: 5px; background: var(--surface); font-style: normal; overflow: hidden; }
-.ve i::before { content: ""; position: absolute; left: 6px; right: -4px; top: 50%; height: 14px; margin-top: -7px; border-radius: 4px; background: var(--ink); transition: transform 260ms cubic-bezier(.3, 1.5, .5, 1); }
-.ve .on::before { transform: translateX(-52px); }
-.ve b { position: absolute; inset: 0; display: grid; place-items: center; padding-left: 8px; font-size: 22px; opacity: 0; transition: opacity 120ms 100ms; }
-.ve .on b { opacity: 1; }
+.ve { position: absolute; right: -30px; top: 16px; display: grid; gap: 10px; }
+.ve i { position: relative; display: block; width: 74px; height: 38px; border: 2.500px solid var(--ink); border-radius: 5px; background: var(--surface); font-style: normal; overflow: hidden; }
+.ve i::after { content: ""; position: absolute; right: 7px; top: 15px; width: 14px; height: 12px; border-radius: 2px; background: var(--ink); box-shadow: 0 -5px 0 -4px var(--ink); }
+.ve i b::before { content: ""; position: absolute; right: 9px; top: 5px; width: 6px; height: 8px; border: 2.500px solid var(--ink); border-bottom: 0; border-radius: 6px 6px 0 0; }
+.ve i::before { content: ""; position: absolute; left: 6px; width: 34px; top: 50%; height: 8px; margin-top: -4px; border-radius: 4px; background: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); transition: transform 260ms cubic-bezier(.3, 1.5, .5, 1); }
+.ve .on::before { transform: translateX(-44px); }
+.ve .on::after { opacity: .0; }
+.ve .on b::before { opacity: 0; }
+.ve b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; color: transparent; transition: color 120ms 100ms; }
+.ve .on b { color: var(--ink); }
 .non .po { animation: secoue 340ms; }
 .ouvre .po { transform: rotateY(-104deg); }
 .ouvre .ve { opacity: 0; transition: opacity 200ms 300ms; }

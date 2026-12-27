@@ -325,13 +325,13 @@ const depart = {
 };
 
 /* ---------- Survol d'une carte ---------- */
-const VUE = '<svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="s0" d="M0 0h200v110H0z"/><rect class="s1" x="52" y="18" width="96" height="100" rx="8"/><rect class="s2" x="66" y="32" width="68" height="22" rx="4"/><path class="s3" d="M68 68h64M68 82h64M68 96h38"/></svg>';
+const VUE = '<svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="s0" d="M0 0h200v110H0z"/><rect class="s1" x="40" y="10" width="120" height="112" rx="6"/><text class="st" x="52" y="30">Budget</text><path class="s3" d="M52 40h76"/><path class="s2" d="M54 74h16v24H54zM78 62h16v36H78zM102 70h16v28h-16z"/><path class="s4" d="M126 50h16v48h-16z"/><path class="s5" d="M50 98.5h100"/></svg>';
 const CA = `
 .zone { display: grid; justify-items: center; padding: 10px 0; }
 .c { position: relative; display: block; width: 206px; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
 .im { display: block; height: 116px; overflow: hidden; border-radius: calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0; }
 .im svg { display: block; width: 100%; height: 100%; }
-.s0 { fill: color-mix(in srgb, var(--accent) 20%, var(--surface)); } .s1 { fill: var(--surface); } .s2 { fill: color-mix(in srgb, var(--warn) 62%, var(--surface)); } .s3 { fill: none; stroke: var(--surface); stroke-width: 5; stroke-linecap: round; }
+.s0 { fill: color-mix(in srgb, var(--accent) 20%, var(--surface)); } .s1 { fill: var(--surface); } .s2 { fill: color-mix(in srgb, var(--accent) 45%, var(--surface)); } .s3 { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; } .s4 { fill: var(--accent); } .s5 { fill: none; stroke: var(--ink); stroke-width: 1.5; } .st { fill: var(--ink); font: 700 14px system-ui, sans-serif; }
 .tx { display: block; padding: 10px 12px 12px; }
 .tx b, .tx small { display: block; }
 .tx small { font-size: 14px; color: var(--muted); }`;
@@ -527,7 +527,7 @@ const ligne = {
 .lc label:has(:checked) { transform: translateX(44px); margin-right: 44px; }
 .lc label:has(:checked) span { font-weight: 400; }`),
     L('tasse', 'Se tasse', 'Lourd : la ligne faite s’écrase et perd un tiers de sa hauteur, les autres se resserrent dessus.', `
-.lc label { min-height: 66px; font-size: 18px; transition: min-height 420ms cubic-bezier(.6, 0, .3, 1.3); }
+.lc label { min-height: 66px; padding: 0 10px; font-size: 18px; transition: min-height 420ms cubic-bezier(.6, 0, .3, 1.3); }
 .lc :is(span, b) { transform-origin: 0 50%; transition: transform 420ms cubic-bezier(.6, 0, .3, 1.3), color 260ms; }
 .lc b { transform-origin: 100% 50%; }
 .lc li:has(:checked) { background: var(--sunken); }
@@ -596,7 +596,7 @@ const onglets = (root) => {
 const O = (id, name, idea, css, html = barre()) => ({ id, name, idea, html, css: `${OC}${css}${CRM}`, js: onglets });
 const onglet = {
   id: 'onglet', montre: ['clic [data-n="1"]', 'clic [data-n="3"]'], name: 'Onglet actif', size: 'm',
-  spec: 'L’icône passe de 92 % et 40 % d’opacité à sa taille pleine, en 200 ms.',
+  spec: 'En 200 ms, l’icône de l’onglet choisi grandit (de 92 à 100 %) et s’affirme (opacité de 40 à 100 %).',
   trigger: 'touche les quatre onglets',
   variants: [
     O('actuel', 'Comme décrit', 'Poli : l’icône pâle s’affirme et grandit un peu.', `

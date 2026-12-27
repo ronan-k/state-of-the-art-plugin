@@ -195,7 +195,7 @@ export default {
           html: `<div class="s"><p>Avant demain</p><h2>Il manque trois choses</h2></div>`,
           css: `
 .s { width: 100%; animation: monte 260ms var(--ease) both; }
-.s p { margin: 0 0 2px; font-size: 18px; font-variant-caps: all-small-caps; letter-spacing: .03em; color: var(--muted); }
+.s p { margin: 0 0 4px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .s h2 { margin: 0; font-size: 26px; line-height: 1.15; }
 @keyframes monte { from { opacity: 0; transform: translateY(12px); } }${calme('.s')}`,
         },
@@ -286,7 +286,7 @@ export default {
     },
     {
       id: 'filets', name: 'Filets', size: 's',
-      spec: 'Filet plein entre les lignes, pointillé pour ce qui est à part, épais au-dessus d’un total. Aucun mouvement.',
+      spec: 'Filet plein entre les lignes, pointillé pour ce qui est à part, épais au-dessus d’un total. La version décrite est fixe.',
       trigger: 'Rejouer',
       variants: [
         {
@@ -444,7 +444,7 @@ export default {
           html: mots((t) => `${t}<i></i>`),
           css: `${MOTS}
 .l i { position: absolute; left: -14px; top: 0; width: 22px; height: 26px; border-radius: 4px; background: var(--accent); rotate: 14deg; opacity: 0; }
-.l :checked + span { color: var(--muted); font-size: 15px; border-bottom: 2px dotted var(--muted); animation: efface 460ms ease-in-out both; }
+.l :checked + span { color: transparent; font-weight: 600; background: radial-gradient(circle, var(--muted) 42%, transparent 56%) 0 0 / 3.5px 3.5px; -webkit-background-clip: text; background-clip: text; border-bottom: 2px dotted var(--muted); animation: efface 460ms ease-in-out both; }
 .l :checked + span i { animation: passe 460ms ease-in-out both; }
 @keyframes efface { from { color: var(--ink); } 60% { color: transparent; } }
 @keyframes passe { 0% { left: -14px; opacity: 1; } 25% { translate: 0 5px; } 50% { translate: 0 -5px; } 75% { translate: 0 5px; } 90% { opacity: 1; } 100% { left: calc(100% - 6px); opacity: 0; } }${calme('.l')}`,
@@ -577,7 +577,7 @@ export default {
     },
     {
       id: 'etiquettes', name: 'Étiquettes', size: 'm',
-      spec: 'Six rôles : catégorie (pleine, capitales), information, avertissement, incertain (pointillée, italique), statut, source. Aucun mouvement.',
+      spec: 'Six rôles : catégorie (pleine, capitales), information, avertissement, incertain (pointillée, italique), statut, source. La version décrite est fixe.',
       trigger: 'survole, touche, ou Rejouer',
       variants: [
         {
@@ -691,7 +691,7 @@ export default {
     },
     {
       id: 'pastille', name: 'Pastille retirable', size: 's',
-      spec: 'Un mot et une croix. À l’annulation, la pastille rétrécit à 85 % et disparaît en 160 ms.',
+      spec: 'Un mot et une croix. Au retrait, la pastille rétrécit à 85 % et disparaît en 160 ms.',
       trigger: 'retire un mot',
       variants: [
         {
@@ -817,7 +817,6 @@ export default {
 .p i::before, .p i::after { content: ""; position: absolute; left: 4px; top: 4px; width: 8px; height: 8px; border-radius: 4px; background: var(--accent); transition: left 180ms var(--ease), top 180ms var(--ease), width 180ms var(--ease), height 180ms var(--ease), rotate 180ms var(--ease), background-color 180ms; }
 .p button:hover i::before, .p button:hover i::after, .p button:focus-visible i::before, .p button:focus-visible i::after { left: 0; top: 7px; width: 16px; height: 2.5px; rotate: 45deg; background: var(--alert); }
 .p button:hover i::after, .p button:focus-visible i::after { rotate: -45deg; }
-@media (hover: none) { .p i::before, .p i::after { left: 0; top: 7px; width: 16px; height: 2.5px; rotate: 45deg; background: var(--muted); } .p i::after { rotate: -45deg; } }
 .p [data-part] { animation: eclate 180ms ease-out both; }
 @keyframes eclate { 35% { transform: scale(.94); opacity: 1; } 70% { transform: scale(1.3); opacity: 1; } to { transform: scale(1.55); opacity: 0; } }${calme('.p')}`,
           js: retire,
@@ -860,13 +859,13 @@ export default {
         },
         {
           id: 'modifier', name: 'Un seul crayon', idea: 'Aucune croix tant qu’on ne modifie pas, puis un trait raye le mot avant qu’il parte : pas d’erreur en faisant défiler.',
-          html: `<div class="p"><ul data-liste data-d="180" tabindex="-1" aria-label="Ce que je masque">${EVITE.map((n) => `<li data-nom="${n}"><span>${n}</span>${croix(n)}</li>`).join('')}</ul><div><button class="m">Modifier</button></div><p role="status"></p></div>`,
+          html: `<div class="p"><ul data-liste data-d="180" tabindex="-1" aria-label="Ce que je masque">${EVITE.map((n) => `<li data-nom="${n}"><span>${n}</span>${croix(n)}</li>`).join('')}</ul><div><button class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span>Modifier</span></button></div><p role="status"></p></div>`,
           css: `${P}
 .p li { display: flex; align-items: center; height: 44px; border-bottom: 1.5px solid var(--line); }
 .p span { padding: 0 8px; }
 .p [data-x] { width: 0; height: 44px; padding: 0; overflow: hidden; visibility: hidden; font-size: 20px; color: var(--alert); transition: width 260ms var(--ease), visibility 260ms; }
 .p > div { margin-top: 12px; text-align: center; }
-.p .m { min-height: 44px; padding: 0 14px; font-weight: 600; text-decoration: underline 2px; text-underline-offset: 4px; }
+.p .m { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; font-weight: 600; } .m svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; } .p .m span { padding: 0; background: none; text-decoration: underline 2px; text-underline-offset: 4px; }
 .p[data-edite] [data-x] { width: 44px; visibility: visible; }
 .p[data-edite] li { animation: frisson 260ms; border-color: var(--alert); }
 .p span { background: linear-gradient(var(--alert), var(--alert)) 0 55% / 0 2.5px no-repeat; }
@@ -875,7 +874,7 @@ export default {
 @keyframes frisson { 25% { transform: rotate(-1.5deg); } 75% { transform: rotate(1.5deg); } }${calme('.p')}`,
           js(root) {
             const p = root.querySelector('.p'), b = root.querySelector('.m'), l = root.querySelector('[data-liste]'), s = root.querySelector('[role=status]'), timers = [];
-            b.addEventListener('click', () => { b.textContent = p.toggleAttribute('data-edite') ? 'Terminé' : 'Modifier'; });
+            b.addEventListener('click', () => { b.querySelector('span').textContent = p.toggleAttribute('data-edite') ? 'Terminé' : 'Modifier'; });
             l.addEventListener('click', (e) => {
               const li = e.target.closest('[data-x]')?.closest('li');
               if (!li || li.hasAttribute('data-part')) return;
@@ -915,7 +914,7 @@ export default {
         },
         {
           id: 'geant', name: 'Le mot en énorme', idea: 'Un seul mot, en très grand sur un bloc plein : compris d’un coup d’œil, même le téléphone posé loin.',
-          html: `<div class="a"><strong>Privé</strong><p>dans la pièce jointe. Vérifie aussi ses droits.</p></div>`,
+          html: `<div class="a"><strong>Privé</strong><p>Données sensibles dans la pièce jointe. Vérifie aussi ses droits.</p></div>`,
           css: `
 .a { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 14px; width: 100%; padding: 12px 16px 14px; overflow: hidden; background: var(--warn); color: var(--surface); animation: tombe 160ms steps(3, end) both; }
 .a strong { font-size: 68px; line-height: .86; font-weight: 800; letter-spacing: -.05em; animation: cran 200ms 160ms steps(4, end) both; }

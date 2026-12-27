@@ -354,12 +354,15 @@ const reflexion = {
     },
     {
       id: 'dit', name: 'Ce qu’il fait', idea: 'Pas de point : la phrase change et raconte chaque vérification en cours.',
-      html: '<div class="a" role="status" aria-label="L’assistant cherche un créneau"><span aria-hidden="true"><b>Lit ton agenda</b><b>Écarte les doublons</b><b>Compare 12 fiches</b><b>Lit ton agenda</b></span></div>',
+      html: '<div class="a" role="status" aria-label="L’assistant cherche un créneau"><span aria-hidden="true"><b>Lit ton agenda</b><b>Écarte les doublons</b><b>Compare 12 fiches</b></span></div>',
       css: `
-.a { height: 34px; overflow: hidden; }
-.a span { display: grid; animation: defile 6s cubic-bezier(.7, 0, .2, 1) infinite; }
-.a b { height: 34px; line-height: 34px; font-size: 19px; font-weight: 600; text-align: center; white-space: nowrap; }
-@keyframes defile { 0%, 26% { transform: none; } 33%, 59% { transform: translateY(-34px); } 66%, 93% { transform: translateY(-68px); } 100% { transform: translateY(-102px); } }${rm('.a')}`,
+.a { min-width: 220px; }
+.a span { display: grid; }
+.a b { grid-area: 1 / 1; line-height: 34px; font-size: 19px; font-weight: 600; text-align: center; white-space: nowrap; opacity: 0; animation: dit 6s ease infinite; }
+.a b:first-child { opacity: 1; animation-delay: -.5s; }
+.a b:nth-child(2) { animation-delay: -4.5s; }
+.a b:nth-child(3) { animation-delay: -2.5s; }
+@keyframes dit { 0% { opacity: 0; transform: translateY(8px); } 5%, 29% { opacity: 1; transform: none; } 33.3%, 100% { opacity: 0; } }${rm('.a')}`,
     },
     {
       id: 'metronome', name: 'Métronome', idea: 'Un métronome bat la mesure : l’attente a son rythme.',
@@ -387,10 +390,10 @@ const reflexion = {
       html: '<p class="a" role="status"><i></i>Cherche un créneau</p>',
       css: `
 .a { display: grid; justify-items: center; gap: 12px; margin: 0; }
-.a i { position: relative; width: 60px; height: 58px; border-top: 2px solid var(--ink); }
+.a i { position: relative; width: 60px; height: 58px; border-top: 2px solid var(--ink); background: radial-gradient(circle at 50% 6px, var(--accent) 6px, transparent 6.5px) no-repeat; }
 .a i::before { content: ""; position: absolute; left: 29px; top: 0; width: 12px; height: 12px; border-radius: 0 50% 50% 50%; background: var(--accent); transform: rotate(45deg); transform-origin: 50% 0; animation: tombe 1.6s linear infinite; }
 .a i::after { content: ""; position: absolute; left: 0; bottom: 0; width: 60px; height: 12px; border: 2px solid var(--accent); border-radius: 50%; opacity: 0; animation: etale 1.6s ease-out infinite; }
-@keyframes tombe { 0% { transform: translateY(0) rotate(45deg) scale(0); } 45% { transform: translateY(2px) rotate(45deg) scale(1); animation-timing-function: ease-in; } 64% { transform: translateY(42px) rotate(45deg) scale(1); opacity: 1; } 65%, 100% { transform: translateY(42px) rotate(45deg); opacity: 0; } }
+@keyframes tombe { 0% { transform: translateY(0) rotate(45deg) scale(.6); } 45% { transform: translateY(2px) rotate(45deg) scale(1); animation-timing-function: ease-in; } 64% { transform: translateY(42px) rotate(45deg) scale(1); opacity: 1; } 65%, 100% { transform: translateY(42px) rotate(45deg); opacity: 0; } }
 @keyframes etale { 0%, 63% { transform: scale(.15); opacity: 0; } 65% { transform: scale(.2); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }${rm('.a')}`,
     },
   ],
@@ -764,7 +767,7 @@ const initiale = {
 .c { display: flex; align-items: center; min-width: 64px; height: 56px; padding: 0 8px; border: 0; background: none; cursor: pointer; }
 .c b { font-size: 42px; line-height: 1; letter-spacing: -.04em; transition: transform 380ms cubic-bezier(.3, 1.4, .5, 1); }
 .c b:first-child { color: var(--accent); }
-.c b:last-child { margin-left: -15px; color: var(--surface); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; transform: translateY(6px); }
+.c b:last-child { margin-left: 1px; color: var(--surface); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; transform: translateY(6px); }
 .c:hover b:first-child, .c:focus-visible b:first-child { transform: translate(-7px, 0); }
 .c:hover b:last-child, .c:focus-visible b:last-child { transform: translate(7px, 0); }${rm('.c')}`,
     },

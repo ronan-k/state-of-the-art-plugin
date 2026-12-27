@@ -124,9 +124,9 @@ p { grid-column: 2; margin: 0; display: none; padding-bottom: 7px; font-size: 14
     {
       id: 'phrase', name: 'Phrase à trous', idea: 'On complète une phrase au lieu d’un formulaire : on comprend à quoi sert chaque réponse.',
       html: `<div class="f">
-  <span>Garder</span> <span class="c"><input aria-label="Nom de la fiche" placeholder="quelle fiche ?" size="14" autocomplete="off"></span>
-  <span>prête en</span> <span class="c" data-ia><input aria-label="Durée, remplie par l’assistant" value="35 min" size="6" autocomplete="off"></span>
-  <span>et l’envoyer à</span> <span class="c"><input type="email" aria-label="Adresse e-mail" value="lea@exemple" size="12" autocomplete="off" aria-invalid="true" aria-describedby="ch5-err"></span>
+  <span>Préparer la fiche</span> <span class="c"><input aria-label="Nom de la fiche" placeholder="son nom" size="10" autocomplete="off"></span>
+  <span>en</span> <span class="c" data-ia><input aria-label="Durée, remplie par l’assistant" value="35 min" size="6" autocomplete="off"></span>
+  <span>puis l’envoyer à</span> <span class="c"><input type="email" aria-label="Adresse e-mail" value="lea@exemple" size="12" autocomplete="off" aria-invalid="true" aria-describedby="ch5-err"></span>
   <p class="e" id="ch5-err">L’adresse n’est pas finie : ajoute .fr ou .com</p>
   <p class="a">En italique : trouvé par l’assistant.</p>
 </div>`,
@@ -301,7 +301,7 @@ textarea:focus { outline: 3px solid var(--accent); outline-offset: -3px; }
     },
     {
       id: 'amorces', name: 'Amorces', idea: 'Des débuts de note à toucher : le mot quitte sa case et s’envole dans le texte.',
-      html: `<div class="f"><textarea aria-label="Ta note" placeholder="Touche une amorce, ou écris"></textarea><div class="k"><button>Plus court</button><button>Ajouter un résumé</button><button>Prévoir 5 min de plus</button><button>Plaît aux enfants</button></div></div>`,
+      html: `<div class="f"><textarea aria-label="Ta note" placeholder="Touche une amorce, ou écris"></textarea><div class="k"><button>Plus court</button><button>Ajouter un résumé</button><button>Prévoir 5 min de plus</button><button>Donner un exemple</button></div></div>`,
       css: `
 .f { width: 100%; }
 textarea { display: block; width: 100%; height: 104px; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: var(--r) var(--r) 0 0; background: var(--surface); line-height: 1.5; resize: none; }
@@ -371,7 +371,7 @@ textarea:focus { outline: 3px solid var(--accent); outline-offset: -3px; }
 .f { position: relative; width: 100%; }
 textarea { display: block; width: 100%; height: 190px; padding: 0; border: 0; background: none; font-size: 44px; font-weight: 700; line-height: 1.12; letter-spacing: -.02em; resize: none; caret-color: var(--accent); transition: font-size 200ms var(--ease); }
 textarea:focus { outline: 0; }
-.f::after { content: ""; display: block; height: 5px; width: 40px; background: var(--ink); transition: width 420ms var(--ease), background-color 200ms; }
+.f::after { content: ""; display: block; height: 5px; width: 0; background: var(--ink); transition: width 420ms var(--ease), background-color 200ms; }
 .f:focus-within::after { width: 100%; background: var(--accent); }${calme('.f')}`,
       js(root) {
         const t = root.querySelector('textarea');
@@ -572,12 +572,10 @@ label { display: block; text-align: center; font-weight: 600; }${CACHE}
       css: `
 .o { width: 100%; }
 label { font-weight: 600; }${CACHE}
-.d { display: grid; grid-template-columns: repeat(6, 1fr); margin: 10px 0; perspective: 500px; }
-.d i { position: relative; display: grid; place-items: center; height: 72px; background: var(--ink); color: var(--surface); font-style: normal; font-size: 36px; font-weight: 700; border-right: 1px solid var(--surface); }
-.d i:first-child { border-radius: var(--r) 0 0 var(--r); }
-.d i:nth-child(3) { border-radius: 0 var(--r) var(--r) 0; margin-right: 7px; border: 0; }
-.d i:nth-child(4) { border-radius: var(--r) 0 0 var(--r); margin-left: 7px; }
-.d i:last-child { border-radius: 0 var(--r) var(--r) 0; border: 0; }
+.d { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 6px; margin: 10px 0; perspective: 500px; }
+.d i { position: relative; display: grid; place-items: center; height: 72px; background: var(--ink); color: var(--surface); font-style: normal; font-size: 36px; font-weight: 700; border-radius: var(--r); }
+.d i:nth-child(3) { margin-right: 8px; }
+.d i:nth-child(4) { margin-left: 8px; }
 .d i::after { content: ""; position: absolute; inset: 50% 0 auto; height: 2px; margin-top: -1px; background: var(--surface); opacity: .55; }
 .d i[data-on] { transform-origin: 50% 0; animation: bascule 320ms cubic-bezier(.3, 1.3, .6, 1); }
 .z:focus-within i[data-ici]::before { content: ""; width: 24px; height: 5px; margin-top: 34px; background: var(--surface); animation: bat 1s steps(2, jump-none) infinite; }
@@ -596,9 +594,10 @@ label { font-weight: 600; }${CACHE}
 .o { --n: 0; width: 100%; }
 label { font-size: 15px; color: var(--muted); }
 .z { position: relative; overflow: hidden; }
-input { width: 100%; height: 60px; padding: 0; border: 0; background: none; font-size: 30px; font-weight: 700; letter-spacing: .14em; font-variant-numeric: tabular-nums; }
+.z { container-type: inline-size; }
+input { --pas: calc((100cqw + 8px) / 6); width: 100%; height: 60px; padding: 0 0 0 calc((var(--pas) - 8px - 1ch) / 2); border: 0; background: none; font-size: 30px; font-weight: 700; letter-spacing: calc(var(--pas) - 1ch); font-variant-numeric: tabular-nums; }
 input:focus { outline: 0; }
-.d { height: 6px; background: var(--line); font-size: 0; }
+.d { height: 6px; background: var(--line); font-size: 0; mask: linear-gradient(90deg, var(--ink) calc(100% - 8px), transparent 0) 0 0 / calc((100% + 8px) / 6) 100%; }
 .d::before { content: ""; display: block; height: 100%; background: var(--accent); transform: scaleX(calc(var(--n) / 6)); transform-origin: 0 0; transition: transform 240ms var(--ease), background-color 200ms; }
 .d i { position: absolute; }
 .z:focus-within .d { box-shadow: inset 0 -2px 0 var(--ink); }
@@ -620,12 +619,20 @@ const date = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Le champ date du navigateur.',
-      html: `<div class="f"><label for="da0">Prévue le</label><input id="da0" type="date" value="2026-12-26"></div>`,
+      html: `<div class="f"><label for="da0">Prévue le</label><div class="c"><input id="da0" type="date" lang="fr" value="2026-12-26"><span aria-hidden="true">26/12/2026</span></div></div>`,
+      js(root) {
+        const q = root.querySelector('input'), t = root.querySelector('span');
+        q.addEventListener('input', () => { t.textContent = q.value ? q.value.split('-').reverse().join('/') : 'jj/mm/aaaa'; });
+      },
       css: `
 .f { display: grid; gap: 4px; width: 100%; }
 label { font-size: 14px; font-weight: 600; }
 input { width: 100%; height: 44px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: var(--r); background: var(--surface); }
-input:focus { outline: 3px solid var(--accent); outline-offset: 0; border-color: var(--accent); }`,
+input:focus { outline: 3px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.c { position: relative; }
+.c span { position: absolute; left: 13px; top: 50%; translate: 0 -50%; pointer-events: none; }
+input:not(:focus)::-webkit-datetime-edit { opacity: 0; }
+input:focus + span { display: none; }`,
     },
     {
       id: 'semaine', name: 'Sept jours', idea: 'La semaine est déjà là : un seul toucher suffit, et le bloc glisse jusqu’au jour choisi.',
@@ -750,7 +757,7 @@ input:focus { outline: 3px solid var(--accent); outline-offset: 0; border-color:
         const jour = (n) => new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() + n);
         const choisir = (b, d) => {
           tous.forEach((x) => x.setAttribute('aria-pressed', x === b));
-          g.replaceChildren(...new Intl.DateTimeFormat('fr', { weekday: 'long', day: 'numeric', month: 'long' }).format(d).split(' ').flatMap((m) => { const s = document.createElement('span'); s.textContent = m; return [s, ' ']; }));
+          g.replaceChildren(...new Intl.DateTimeFormat('fr', { weekday: 'long', day: 'numeric', month: 'long' }).format(d).replace(/ 1 /, ' 1er ').split(' ').flatMap((m) => { const s = document.createElement('span'); s.textContent = m; return [s, ' ']; }));
         };
         tous.slice(0, 4).forEach((b) => b.addEventListener('click', () => choisir(b, jour(b.dataset.n ? +b.dataset.n : ((+b.dataset.j - auj.getDay() + 7) % 7) || 7))));
         autre.addEventListener('change', () => { if (autre.value) choisir(autre.parentNode, new Date(`${autre.value}T12:00`)); });
@@ -829,7 +836,7 @@ p { margin: 0; font-size: 14px; color: var(--muted); }
         };
         let vu;
         const suit = () => {
-          const d = lit(q.value.trim().toLowerCase()), t = d ? new Intl.DateTimeFormat('fr', { weekday: 'short', day: 'numeric', month: 'short' }).format(d) : 'Quel jour ?';
+          const d = lit(q.value.trim().toLowerCase()), t = d ? new Intl.DateTimeFormat('fr', { weekday: 'short', day: 'numeric', month: 'short' }).format(d).replace(/ 1 /, ' 1er ') : 'Quel jour ?';
           c.toggleAttribute('data-flou', !d);
           if (t !== vu) { vu = t; o.textContent = t; delete o.dataset.neuf; o.offsetWidth; o.dataset.neuf = ''; }
         };
@@ -850,7 +857,7 @@ p { margin: 0; font-size: 14px; color: var(--muted); }
 .t [aria-selected=true] { color: var(--ink); font-size: 21px; font-weight: 700; }${SR}${calme('.f')}`,
       js(root) {
         const [a, b] = root.querySelectorAll('.t'), o = root.querySelector('output'), auj = new Date();
-        const mots = [[...Array(21)].map((_, i) => (i ? new Intl.DateTimeFormat('fr', { weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() + i)) : 'Aujourd’hui')), ['Midi', 'Goûter', 'Soir']];
+        const mots = [[...Array(21)].map((_, i) => (i ? new Intl.DateTimeFormat('fr', { weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() + i)).replace(/ 1 /, ' 1er ') : 'Aujourd’hui')), ['Midi', 'Goûter', 'Soir']];
         const doux = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
         [a, b].forEach((t, k) => {
           mots[k].forEach((m, i) => { const d = document.createElement('div'); d.setAttribute('role', 'option'); d.id = `tb${k}-${i}`; d.textContent = m; d.addEventListener('click', () => t.scrollTo({ top: i * 44, behavior: doux })); t.append(d); });
@@ -894,7 +901,7 @@ input { position: absolute; inset: 0 -8px; width: calc(100% + 16px); height: 100
           t.forEach((x, i) => { x.toggleAttribute('data-sur', i < n); x.toggleAttribute('data-ici', i === n); });
           f.toggleAttribute('data-presse', n < 3);
           b.textContent = n === 0 ? 'Aujourd’hui' : n === 1 ? 'Demain' : `Dans ${n} jours`;
-          s.textContent = new Intl.DateTimeFormat('fr', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() + n));
+          s.textContent = new Intl.DateTimeFormat('fr', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() + n)).replace(/ 1 /, ' 1er ');
           q.setAttribute('aria-valuetext', `${b.textContent}, ${s.textContent}`);
         };
         q.addEventListener('input', suit);
@@ -1147,7 +1154,7 @@ small { display: block; font-size: 14px; color: var(--muted); }${calme('.f')}`,
 };
 
 const RAYONS = ['Papeterie', 'Impression', 'Mobilier', 'Informatique', 'Entretien', 'Accueil'];
-const menuHtml = (p, { plus = '', avant = '' } = {}) => `<div class="m">${avant}<button class="b" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${p}-l" aria-label="Catégorie"><span class="v">Mobilier</span><i class="c" aria-hidden="true"></i></button>${plus}<div class="l"><ul id="${p}-l" role="listbox" aria-label="Catégorie">${RAYONS.map((r, i) => `<li role="option" id="${p}-${i}" aria-selected="${i === 2}">${r}</li>`).join('')}</ul></div></div>`;
+const menuHtml = (p, { plus = '', avant = '', choisi = 2 } = {}) => `<div class="m">${avant}<button class="b" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${p}-l" aria-label="Catégorie"><span class="v">${RAYONS[choisi]}</span><i class="c" aria-hidden="true"></i></button>${plus}<div class="l"><ul id="${p}-l" role="listbox" aria-label="Catégorie">${RAYONS.map((r, i) => `<li role="option" id="${p}-${i}" aria-selected="${i === choisi}">${r}</li>`).join('')}</ul></div></div>`;
 // Focus stays on the button: arrows, Home, End, first letter, Enter, Escape.
 function menuJs(root) {
   const m = root.querySelector('.m'), b = m.querySelector('.b'), v = m.querySelector('.v'), l = m.querySelector('.l'), o = [...m.querySelectorAll('[role=option]')];
@@ -1319,7 +1326,7 @@ li[aria-selected=true]::after { border: 7px solid var(--accent); }${calme('.m')}
     },
     {
       id: 'phrase', name: 'Dans la phrase', idea: 'Le choix est un mot de la phrase ; les autres mots se rangent dessous, en grand, sans aucune boîte.',
-      html: menuHtml('li7', { avant: '<span class="a">Ranger le papier dans la catégorie </span>' }), js: menuJs,
+      html: menuHtml('li7', { avant: '<span class="a">Ranger le papier dans la catégorie </span>', choisi: 0 }), js: menuJs,
       css: `
 .m { position: relative; width: 100%; height: 290px; font-size: 25px; font-weight: 600; letter-spacing: -.01em; line-height: 1.5; }
 .b { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 2px; border: 0; border-bottom: 4px solid var(--accent); background: none; font-size: 25px; font-weight: 700; letter-spacing: inherit; cursor: pointer; }
@@ -1375,12 +1382,20 @@ const fichier = {
   variants: [
     {
       id: 'actuel', name: 'Comme décrit', idea: 'Le bouton du navigateur.',
-      html: `<div class="f"><label for="fi0">Photo de la fiche</label><input id="fi0" type="file" accept="image/*"></div>`,
+      html: `<div class="f"><span class="l">Photo de la fiche</span><label class="c"><b>Choisir un fichier</b><span class="nom">Aucun fichier choisi</span><input type="file" accept="image/*" aria-label="Choisir la photo de la fiche"></label></div>`,
+      js(root) {
+        const q = root.querySelector('input'), n = root.querySelector('.nom');
+        q.addEventListener('change', () => { n.textContent = q.files[0]?.name || 'Aucun fichier choisi'; });
+      },
       css: `
 .f { display: grid; gap: 6px; width: 100%; }
 label { font-size: 14px; font-weight: 600; }
-input { width: 100%; padding: 5px; border: 1.5px solid var(--line); border-radius: var(--r); font-size: 15px; }
-input::file-selector-button { min-height: 34px; margin-right: 12px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: var(--r); background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }`,
+.l { font-size: 14px; font-weight: 600; }
+.c { position: relative; display: flex; align-items: center; gap: 12px; padding: 5px; border: 1.5px solid var(--line); border-radius: var(--r); font-size: 15px; cursor: pointer; }
+b { display: grid; place-items: center; flex: none; min-height: 34px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: var(--r); }
+.nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.c:has(input:focus-visible) { outline: 3px solid var(--accent); }`,
     },
     {
       id: 'depot', name: 'Zone de dépôt', idea: 'Une grande cible ; quand un fichier passe au-dessus, le pointillé se met à marcher.',
@@ -1425,7 +1440,7 @@ img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover
 [hidden] { display: none; }${SR}`,
     },
     {
-      id: 'rangee', name: 'Rangée', idea: 'Une ligne comme les autres dans la fiche ; le fichier prend la place du libellé, le trait du bas compte.',
+      id: 'rangee', name: 'Rangée', idea: 'Une simple ligne dans la fiche : le nom du fichier s’y affiche, et le trait du bas se remplit pendant l’envoi.',
       html: `<div class="f"><div class="r"><span class="v">Photo</span><span class="nom"></span><span class="taille"></span><b class="a">Choisir</b><input type="file" accept="image/*" aria-label="Choisir la photo de la fiche"></div><button class="x" aria-label="Retirer la photo">✕</button><span class="sr" role="status"></span></div>`,
       js: fichierJs,
       css: `
@@ -1629,6 +1644,8 @@ input:checked ~ .t { animation: secousse 140ms 190ms; }
 .r { background: var(--surface); }
 .c { flex: none; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 50%; transition: border-width 220ms var(--ease), border-color 200ms; }
 input:checked + .c { border-width: 13px; border-color: var(--muted); }
+.c { position: relative; }
+input:checked + .c::after { content: ""; position: absolute; left: -7px; top: -5px; width: 12px; height: 6px; border: solid var(--surface); border-width: 0 0 2.5px 2.5px; rotate: -45deg; }
 .t { font-weight: 600; }
 .r:has(:checked) { font-size: 15px; }
 input:checked ~ :is(.t, .q) { color: var(--muted); font-weight: 400; }
@@ -1655,6 +1672,7 @@ input:checked ~ :is(.t, .q) { color: var(--muted); font-weight: 400; }
 .r { padding-left: 40px; container-type: inline-size; }
 .c { position: absolute; left: 0; width: 26px; height: 26px; border-radius: 5px; border: 2px solid var(--ink); background: var(--surface); transition: transform 460ms cubic-bezier(.5, 0, .2, 1), background-color 200ms 200ms, rotate 460ms cubic-bezier(.5, 0, .2, 1); }
 input:checked + .c { transform: translateX(calc(100cqw + 14px)); background: var(--ink); }
+input:checked + .c::after { content: ""; position: absolute; left: 4px; top: 5px; width: 12px; height: 6px; border: solid var(--surface); border-width: 0 0 2.5px 2.5px; rotate: -45deg; }
 .q { transition: opacity 160ms; }
 input:checked ~ .q { opacity: 0; }
 .t { flex: 0 1 auto; background: linear-gradient(var(--ink), var(--ink)) 0 58% / 0 2.5px no-repeat; transition: background-size 300ms 60ms cubic-bezier(.5, 0, .2, 1), translate 460ms cubic-bezier(.5, 0, .2, 1); }
@@ -1708,7 +1726,7 @@ input:checked ~ :is(.t, .q) { color: var(--muted); transition: color 260ms; }
 // Common to every search field: "/" focuses it, Escape clears then leaves, ✕ clears, .r lists the results, .n counts them.
 function chercheJs(root) {
   const z = root.querySelector('.z'), q = root.querySelector('input:not([type=radio])'), x = root.querySelector('.x'), r = root.querySelector('.r'), n = root.querySelector('.n');
-  const TOUT = [['Bilan trimestriel', '35 min', 'Fiches'], ['Charte d’équipe', '40 min', 'Fiches'], ['Guide d’accueil', '25 min', 'Fiches'], ['Revue de projet', '50 min', 'Fiches'], ['Séminaire annuel', '1 h 20', 'Fiches'], ['Marqueurs, 1 lot', 'Papeterie', 'Commandes'], ['Colle en tube', 'Impression', 'Commandes'], ['Classeurs', 'Papeterie', 'Commandes'], ['Camille', 'Groupe projet', 'Équipe'], ['Léa', 'Groupe projet', 'Équipe']];
+  const TOUT = [['Bilan trimestriel', '35 min', 'Fiches'], ['Charte d’équipe', '40 min', 'Fiches'], ['Guide d’accueil', '25 min', 'Fiches'], ['Revue de projet', '50 min', 'Fiches'], ['Séminaire annuel', '1 h 20', 'Fiches'], ['Marqueurs, 1 lot', 'Papeterie', 'Commandes'], ['Colle en tube', 'Papeterie', 'Commandes'], ['Classeurs', 'Papeterie', 'Commandes'], ['Camille', 'Groupe projet', 'Équipe'], ['Léa', 'Groupe projet', 'Équipe']];
   const net = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   let k = -1, vu = [];
   const suit = () => {
@@ -1922,7 +1940,7 @@ const autoHtml = (p, { attr = '', avant = '' } = {}) => `<div class="a"${attr}>$
 // One list, drawn differently by each variation. Arrows, Enter and Escape work; focus stays in the field.
 function autoJs(root) {
   const a = root.querySelector('.a'), q = root.querySelector('input'), l = root.querySelector('[role=listbox]'), s = root.querySelector('.s');
-  const TOUT = [['Craie blanche', 'Impression', '1 boîte'], ['Craie de couleur', 'Mobilier', '1 boîte'], ['Crayons', 'Papeterie', '1 lot'], ['Crochets', 'Accueil', '1 sachet'], ['Adaptateurs', 'Papeterie', '2 pièces'], ['Câbles', 'Papeterie', '1 pièce'], ['Cartouches', 'Impression', '2 pièces'], ['Colle', 'Papeterie', '1 tube'], ['Ruban adhésif', 'Mobilier', '1 rouleau'], ['Cahiers', 'Mobilier', '1 lot'], ['Classeurs', 'Papeterie', '2 pièces'], ['Trombones', 'Mobilier', '2 boîtes']];
+  const TOUT = [['Craie blanche', 'Papeterie', '1 boîte'], ['Craie de couleur', 'Papeterie', '1 boîte'], ['Crayons', 'Papeterie', '1 lot'], ['Crochets', 'Mobilier', '1 sachet'], ['Adaptateurs', 'Informatique', '2 pièces'], ['Câbles', 'Informatique', '1 pièce'], ['Cartouches', 'Impression', '2 pièces'], ['Colle', 'Papeterie', '1 tube'], ['Ruban adhésif', 'Papeterie', '1 rouleau'], ['Cahiers', 'Papeterie', '1 lot'], ['Classeurs', 'Papeterie', '2 pièces'], ['Trombones', 'Papeterie', '2 boîtes']];
   const net = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   let vus = [], i = 0;
   const vise = (n) => {
@@ -2069,7 +2087,7 @@ mark { color: inherit; font-weight: 700; background: linear-gradient(color-mix(i
 @keyframes trace { from { background-size: 0 100%; } }${calme('.a')}`,
     },
     {
-      id: 'categories', name: 'Rangé par catégorie', idea: 'Les réponses sont classées comme dans la réserve : craie blanche et craie de couleur ne se confondent plus.',
+      id: 'categories', name: 'Rangé par catégorie', idea: 'Les réponses sont classées comme dans la réserve : on voit d’un coup de quel côté chercher.',
       html: autoHtml('au3', { attr: ' data-groupe' }), js: autoJs,
       css: `
 .a { width: 100%; min-height: 340px; }
@@ -2180,7 +2198,7 @@ input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 2px 0 var(-
 .k button:disabled { opacity: .5; cursor: not-allowed; }${calme('.a')}`,
       js(root) {
         const q = root.querySelector('input'), v = root.querySelector('.v'), non = root.querySelector('.non'), oui = root.querySelector('.oui');
-        const TOUT = [['Craie blanche', 'Impression'], ['Craie de couleur', 'Mobilier'], ['Crayons', 'Papeterie'], ['Crochets', 'Accueil'], ['Cartouches', 'Impression'], ['Colle', 'Papeterie'], ['Classeurs', 'Papeterie'], ['Adaptateurs', 'Papeterie'], ['Trombones', 'Mobilier']];
+        const TOUT = [['Craie blanche', 'Papeterie'], ['Craie de couleur', 'Papeterie'], ['Crayons', 'Papeterie'], ['Crochets', 'Mobilier'], ['Cartouches', 'Impression'], ['Colle', 'Papeterie'], ['Classeurs', 'Papeterie'], ['Adaptateurs', 'Informatique'], ['Trombones', 'Papeterie']];
         const net = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
         let file = [];
         const carte = ([a, b]) => { const d = document.createElement('div'), g = document.createElement('b'), s = document.createElement('small'); g.textContent = a; s.textContent = b; d.append(s, g); return d; };
