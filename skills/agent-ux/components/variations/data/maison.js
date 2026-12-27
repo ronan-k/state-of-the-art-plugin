@@ -1565,12 +1565,14 @@ h2 { font-size: 22px; letter-spacing: -.02em; }
 .e { min-height: 50px; padding: 4px 20px 12px; font-size: 14px; text-align: center; }`,
       js(root) {
         const noms = ['septembre', 'octobre', 'novembre', 'décembre', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août'];
-        const w = root.querySelector('.w'), c = w.querySelector('b'), h = root.querySelector('h2'), b = [...root.querySelectorAll('.l button')], ar = [...root.querySelectorAll('.ar')], e = root.querySelector('.e');
+        const w = root.querySelector('.w'), c = w.querySelector('b'), h = root.querySelector('h2'), b = [...root.querySelectorAll('.l button')], ar = [...root.querySelectorAll('.ar')], mois = [...root.querySelectorAll('.ro text')], e = root.querySelector('.e');
         let m = 3, la = null, a0 = 0, m0 = 0, tire = false;
         // m keeps counting past a year so the disc never spins back.
         const va = (n, libre) => {
           m = n;
           w.style.setProperty('--m', m);
+          // Labels on the lower half turn over, so no month is read upside down.
+          mois.forEach((x, i) => { const a = ((((i - m) * 30) % 360) + 360) % 360; x.setAttribute('transform', a > 90 && a < 270 ? 'rotate(180 0 -149.5)' : ''); });
           if (libre) return;
           const k = ((Math.round(m) % 12) + 12) % 12, v = b.filter((x) => { const on = +x.dataset.de <= k && k <= +x.dataset.a; x.hidden = !on; ar[x.dataset.i].classList.toggle('on', on); return on; });
           if (la && la.hidden) la = null;

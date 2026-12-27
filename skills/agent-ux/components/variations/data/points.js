@@ -390,10 +390,10 @@ const reflexion = {
       html: '<p class="a" role="status"><i></i>Cherche un créneau</p>',
       css: `
 .a { display: grid; justify-items: center; gap: 12px; margin: 0; }
-.a i { position: relative; width: 60px; height: 58px; border-top: 2px solid var(--ink); background: radial-gradient(circle at 50% 6px, var(--accent) 6px, transparent 6.5px) no-repeat; }
-.a i::before { content: ""; position: absolute; left: 29px; top: 0; width: 12px; height: 12px; border-radius: 0 50% 50% 50%; background: var(--accent); transform: rotate(45deg); transform-origin: 50% 0; animation: tombe 1.6s linear infinite; }
+.a i { position: relative; width: 60px; height: 58px; border-top: 2px solid var(--ink); }
+.a i::before { content: ""; position: absolute; left: 22px; top: 0; width: 16px; height: 16px; border-radius: 0 50% 50% 50%; background: var(--accent); transform: translateY(22px) rotate(45deg); animation: tombe 1.6s linear infinite; }
 .a i::after { content: ""; position: absolute; left: 0; bottom: 0; width: 60px; height: 12px; border: 2px solid var(--accent); border-radius: 50%; opacity: 0; animation: etale 1.6s ease-out infinite; }
-@keyframes tombe { 0% { transform: translateY(0) rotate(45deg) scale(.6); } 45% { transform: translateY(2px) rotate(45deg) scale(1); animation-timing-function: ease-in; } 64% { transform: translateY(42px) rotate(45deg) scale(1); opacity: 1; } 65%, 100% { transform: translateY(42px) rotate(45deg); opacity: 0; } }
+@keyframes tombe { 0% { transform: translateY(3px) rotate(45deg) scale(.7); } 45% { transform: translateY(8px) rotate(45deg) scale(1); animation-timing-function: ease-in; } 64% { transform: translateY(40px) rotate(45deg) scale(1); opacity: 1; } 65%, 90% { transform: translateY(40px) rotate(45deg); opacity: 0; } 91% { transform: translateY(3px) rotate(45deg) scale(.4); opacity: 0; } 100% { transform: translateY(3px) rotate(45deg) scale(.7); opacity: 1; } }
 @keyframes etale { 0%, 63% { transform: scale(.15); opacity: 0; } 65% { transform: scale(.2); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }${rm('.a')}`,
     },
   ],

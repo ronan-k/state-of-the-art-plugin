@@ -39,6 +39,9 @@ li { display: flex; align-items: center; gap: 8px; min-height: 45px; border-bott
 li span { flex: 1; }
 li.v { color: var(--muted); }
 li button, form button { padding: 0 12px; border: 1.5px solid var(--ink); border-radius: var(--r); }
+/* The drawn frame is smaller than the target, so stacked buttons stay apart. */
+li button { position: relative; border: 0; }
+li button::before { content: ""; position: absolute; inset: 4px 0; border: 1.5px solid var(--ink); border-radius: var(--r); }
 form { display: flex; gap: 8px; margin-top: 6px; }
 input { flex: 1; min-width: 0; height: 44px; padding: 0 10px; border: 1px solid var(--muted); border-radius: var(--r); background: var(--surface); }
 .go { width: 100%; margin-top: 12px; }
@@ -348,8 +351,8 @@ h2 { font-size: 36px; line-height: 1; letter-spacing: -.035em; }
 .la { display: grid; grid-template-columns: repeat(6, 1fr); height: 150px; margin: 0 16px; }
 .la > div { position: relative; }
 .la button { position: absolute; inset: 0; width: 100%; text-align: center; }
-.tr { border-top: 1.5px solid var(--ink); font-size: 15px; }
-.tr > span { display: block; writing-mode: vertical-rl; margin: auto; }
+.tr { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; border: 1.5px dashed var(--muted); border-top: 1.5px solid var(--ink); margin-left: -.75px; font-size: 13px; }
+.tr > span { padding-top: 10px; }
 .bo { z-index: 1; border: 1.5px solid var(--ink); border-top: 1.5px dashed var(--ink); margin-left: -.75px; background: var(--surface); font-weight: 700; transform-origin: 80% 0; transition: transform 200ms; }
 .bo > span { writing-mode: vertical-rl; }
 .bo:hover { transform: rotate(3deg); }
@@ -908,13 +911,13 @@ td:last-child { text-align: center; color: var(--muted); font-size: 14px; font-v
 .c1 { top: 142px; background: color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 40%, transparent); }
 .c.vide { background: none; border-style: dashed; scale: .94; }
 .t { position: absolute; left: 50%; translate: -50% 0; max-width: 176px; padding: 0 10px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; text-decoration: underline 2px; text-underline-offset: 5px; }
-.t0 { top: 26px; }
-.t1 { top: 352px; }
+.t0 { top: 16px; }
+.t1 { top: 358px; }
 .q { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; }
 .z .q { position: absolute; left: 50%; translate: -50% 0; }
-.q0 { top: 68px; width: 210px; height: 76px; align-content: flex-start; }
+.q0 { top: 72px; width: 210px; height: 76px; align-content: flex-start; }
 .q2 { top: 150px; width: 190px; height: 122px; }
-.q1 { top: 278px; width: 210px; height: 76px; align-content: flex-end; }
+.q1 { top: 268px; width: 210px; height: 76px; align-content: flex-end; }
 .q button { min-height: 36px; padding: 0 12px; border-radius: 18px; background: var(--ink); color: var(--surface); font-weight: 600; font-size: 14px; position: relative; }
 .q button::before { content: ""; position: absolute; inset: -4px -2px; }
 .ho { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 4px 16px; border-top: 2px dashed var(--ink); }
@@ -1209,7 +1212,7 @@ select { min-width: 0; width: 100%; height: 44px; padding: 0 2px; border: 0; bor
 .ca p { align-self: end; font-size: 15px; line-height: 1.2; }
 .ca p + p { align-self: start; }
 .ma { margin-top: 10px; font-size: 15px; }
-.on { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 0 12px; border-top: 1px solid var(--line); font-size: 13px; line-height: 38px; letter-spacing: -.02em; color: var(--muted); }
+.on { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; padding: 0 16px 4px; border-top: 1px solid var(--line); font-size: 13px; line-height: 26px; text-align: center; color: var(--muted); }
 .on .ic { color: var(--ink); font-weight: 700; box-shadow: inset 0 3px var(--accent); }
 .flou { animation: marque 900ms ease-out; }
 .l { flex: 1; position: relative; padding: 4px 20px 0; border-top: 2.500px solid var(--ink); background: var(--surface); }

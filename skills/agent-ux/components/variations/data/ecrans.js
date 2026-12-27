@@ -747,14 +747,14 @@ li button:first-of-type { background: var(--accent); border-color: var(--accent)
       css: `${T}
 .po { position: relative; flex: 1; margin: 12px 12px 0; padding: 16px; border: 2px solid var(--ink); border-bottom-width: 6px; border-radius: 22px 22px 6px 6px; background: var(--sunken); overflow: hidden; }
 h2 { font-size: 24px; letter-spacing: -.01em; }
-article { position: absolute; width: 138px; height: 172px; padding: 24px 12px 8px; background: var(--surface); box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 30%, transparent); transform-origin: 50% 8px; transition: transform 560ms cubic-bezier(.6, -.2, .9, .5), visibility 560ms; }
+article { position: absolute; width: 146px; height: 172px; padding: 24px 12px 8px; background: var(--surface); box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 30%, transparent); transform-origin: 50% 8px; transition: transform 560ms cubic-bezier(.6, -.2, .9, .5), visibility 560ms; }
 article b { font-size: 19px; }
 article p { font-size: 15px; line-height: 1.25; }
-article div { position: absolute; left: 8px; right: 8px; bottom: 6px; display: flex; }
+article div { position: absolute; left: 8px; right: 8px; bottom: 6px; display: flex; gap: 10px; }
 article button { flex: 1; min-width: 44px; text-align: center; font-weight: 700; text-decoration: underline 2px var(--accent); text-underline-offset: 5px; }
 i { position: absolute; left: 50%; top: -9px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--ink); }
-.n0 { left: 10px; top: 76px; rotate: -3deg; }
-.n1 { right: 8px; top: 96px; rotate: 2deg; background: color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 44%, var(--surface)); }
+.n0 { left: 6px; top: 76px; rotate: -3deg; }
+.n1 { right: 5px; top: 96px; rotate: 2deg; background: color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 44%, var(--surface)); }
 .n2 { left: 14px; top: 286px; rotate: 2.5deg; background: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
 .n3 { right: 12px; top: 304px; rotate: -2deg; }
 .n1 i, .n3 i { border-radius: 4px; background: var(--ink); }
@@ -764,7 +764,7 @@ i { position: absolute; left: 50%; top: -9px; width: 24px; height: 24px; margin-
 .an[hidden] { display: block; visibility: hidden; }`,
       js(root) {
         const h = root.querySelector('h2'), an = root.querySelector('.an'), pile = [];
-        const dit = () => { const n = 4 - pile.length; h.textContent = n ? `${n} mot${n > 1 ? 's' : ''} sur la porte` : 'La porte est vide'; an.hidden = !pile.length; };
+        const dit = () => { const n = 4 - pile.length; h.textContent = n ? `${n} mot${n > 1 ? 's' : ''} au tableau` : 'Le tableau est vide'; an.hidden = !pile.length; };
         root.querySelectorAll('article button').forEach((b) => b.addEventListener('click', () => { const a = b.closest('article'); a.classList.add('off'); pile.push(a); dit(); }));
         an.addEventListener('click', () => { pile.pop().classList.remove('off'); dit(); });
         dit();
@@ -958,7 +958,7 @@ section:has([aria-pressed=true]) p { height: 0; padding: 0; }
 .fix { padding: 22px 20px 14px; }
 h2 { font-size: 30px; line-height: 1.06; letter-spacing: -.02em; }
 .z { position: relative; flex: 1; margin: 16px -20px; background: color-mix(in srgb, oklch(from var(--warn) .76 .15 h) 40%, var(--surface)); overflow: hidden; }
-.im { position: absolute; left: 50%; bottom: -70px; width: 210px; margin-left: -105px; }
+.im { position: absolute; left: 50%; bottom: 14px; width: 144px; margin-left: -72px; }
 .se { position: absolute; left: 0; right: 0; top: 56px; display: flex; justify-content: center; gap: 14px; }
 .se i { width: 40px; height: 52px; background: linear-gradient(var(--ink) 0 0) 7px 12px / 22px 3px no-repeat, linear-gradient(var(--ink) 0 0) 7px 22px / 22px 3px no-repeat, linear-gradient(var(--ink) 0 0) 7px 32px / 14px 3px no-repeat, var(--surface); border: 2px solid var(--ink); border-radius: 5px; rotate: 12deg; transition: transform 380ms cubic-bezier(.3, 1.5, .5, 1), opacity 160ms; }
 .se i:nth-child(2n) { rotate: -9deg; }

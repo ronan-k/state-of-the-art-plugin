@@ -1251,7 +1251,7 @@ ${[['sommaire', 96, -88], ['budget', 101, -45], ['planning', 106, -2]].map(([n, 
 .o:hover { transform: translateY(-2px); border-color: var(--accent); }${calme('.o')}`,
         },
         {
-          id: 'livre', name: 'Livre', idea: 'Un manuel dont la couverture s’entrouvre sur le nombre de pages.',
+          id: 'livre', name: 'Livre', idea: 'Un manuel dont la couverture s’entrouvre sur le nombre de fiches.',
           html: `<button class="o" aria-label="Projets d’hiver, 12 fiches"><span class="p">12<small>fiches</small></span><span class="c"><b>Projets d’hiver</b><i>${rond('boite')}</i></span></button>`,
           css: `
 .o { position: relative; width: 150px; height: 200px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 800px; }

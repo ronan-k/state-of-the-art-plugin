@@ -380,7 +380,9 @@ const rail = {
       id: 'intercalaires', name: 'Intercalaires', idea: 'Des onglets de classeur dépassent du bord et sortent un à un.',
       html: `<div class="box">${page()}<nav class="p" tabindex="-1" aria-label="Lieux">${nav}</nav></div>`,
       css: `${BASE}${PCSS}${NAVCSS}
-.fond { padding-left: 58px; }
+.fond { padding-left: 58px; transition: padding-left 170ms; }
+.box[data-on] .fond { padding-left: 190px; }
+.sem small { display: block; width: auto; }
 .p { position: absolute; left: 0; bottom: 14px; display: grid; gap: 6px; }
 .i { width: 178px; border: 1.5px solid var(--ink); border-left: 0; border-radius: 0 14px 14px 0; background: var(--surface); justify-content: space-between; flex-direction: row-reverse; padding-right: 10px; transform: translateX(-136px); transition: transform 170ms steps(5, end) calc(var(--i) * 60ms); }
 .i:hover { background: var(--sunken); }
@@ -1508,7 +1510,7 @@ section + section { border-top: 1px solid var(--line); }
 .hau .k { margin: 0 16px; }
 .pi { padding: 8px 16px 0; background: var(--accent); color: var(--accent-ink); overflow: hidden; container-type: inline-size; }
 .ls { display: grid; grid-template-columns: 1fr 1fr; }
-.nom { display: flex; height: .82em; margin-top: -.08em; overflow: hidden; font-size: 33cqi; line-height: .92; font-weight: 800; letter-spacing: -.06em; }
+.nom { display: flex; height: .82em; margin-top: -.08em; overflow: hidden; font-size: 31cqi; line-height: .92; font-weight: 800; letter-spacing: -.06em; }
 .nom span { transform: translateY(105%); transition: transform 200ms; }
 .box[data-on] .nom span { transform: none; transition: transform 760ms ${SPR} calc(var(--i) * 60ms); }
 .pi :focus-visible { outline-color: var(--accent-ink); }${RM}`,

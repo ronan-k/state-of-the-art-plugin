@@ -267,15 +267,16 @@ export default {
 @keyframes plaque { from { transform: scale(2.2); opacity: 0; } }${calme('.s')}`,
         },
         {
-          id: 'ouvre', name: 'Titre qui range', idea: 'Tout le titre est un bouton : on range la section et il garde l’essentiel à droite.',
+          id: 'ouvre', name: 'Titre qui range', idea: 'Tout le titre est un bouton : on range ou on rouvre la section, et ce qu’il reste à faire se lit toujours à droite.',
           html: `<div class="s"><h2><button aria-expanded="true"><span>Avant demain</span><small>3 à commander</small></button></h2><div class="c"><ul><li>Cahiers</li><li>Feutres effaçables</li><li>Ramettes de papier</li></ul></div></div>`,
           css: `
 .s { width: 100%; }
 .s h2 { margin: 0; overflow: hidden; border-bottom: 1.5px solid var(--ink); }
 .s button { display: flex; align-items: baseline; justify-content: space-between; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; font-size: 22px; font-weight: 650; text-align: left; cursor: pointer; }
 .s button:focus-visible { outline-offset: -3px; }
-.s small { font-size: 15px; font-weight: 500; color: var(--muted); transition: transform 260ms var(--ease), opacity 200ms; }
-.s [aria-expanded=true] small { transform: translateY(24px); opacity: 0; }
+.s small { font-size: 15px; font-weight: 500; color: var(--muted); }
+.s small::after { content: " ▾"; }
+.s [aria-expanded=true] small::after { content: " ▴"; }
 .c { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 300ms var(--ease), visibility 300ms; }
 .s h2:has([aria-expanded=true]) + .c { grid-template-rows: 1fr; visibility: visible; }
 .c ul { min-height: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; }
@@ -444,9 +445,9 @@ export default {
           html: mots((t) => `${t}<i></i>`),
           css: `${MOTS}
 .l i { position: absolute; left: -14px; top: 0; width: 22px; height: 26px; border-radius: 4px; background: var(--accent); rotate: 14deg; opacity: 0; }
-.l :checked + span { color: transparent; font-weight: 600; background: radial-gradient(circle, var(--muted) 42%, transparent 56%) 0 0 / 3.5px 3.5px; -webkit-background-clip: text; background-clip: text; border-bottom: 2px dotted var(--muted); animation: efface 460ms ease-in-out both; }
+.l :checked + span { color: var(--muted); text-decoration: line-through dotted 2px; animation: efface 460ms ease-in-out both; }
 .l :checked + span i { animation: passe 460ms ease-in-out both; }
-@keyframes efface { from { color: var(--ink); } 60% { color: transparent; } }
+@keyframes efface { from { color: var(--ink); text-decoration-color: transparent; } 60% { color: var(--muted); text-decoration-color: transparent; } }
 @keyframes passe { 0% { left: -14px; opacity: 1; } 25% { translate: 0 5px; } 50% { translate: 0 -5px; } 75% { translate: 0 5px; } 90% { opacity: 1; } 100% { left: calc(100% - 6px); opacity: 0; } }${calme('.l')}`,
         },
         {
@@ -913,7 +914,7 @@ export default {
 @keyframes oscille { 0% { transform: rotate(0); } 18% { transform: rotate(16deg); } 40% { transform: rotate(-11deg); } 62% { transform: rotate(6deg); } 82% { transform: rotate(-2deg); } 100% { transform: none; } }${calme('.a')}`,
         },
         {
-          id: 'geant', name: 'Le mot en énorme', idea: 'Un seul mot, en très grand sur un bloc plein : compris d’un coup d’œil, même le téléphone posé loin.',
+          id: 'geant', name: 'Le mot en énorme', idea: 'Un seul mot, en très grand sur un bloc plein : compris d’un coup d’œil, même avec le téléphone posé loin.',
           html: `<div class="a"><strong>Privé</strong><p>Données sensibles dans la pièce jointe. Vérifie aussi ses droits.</p></div>`,
           css: `
 .a { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 14px; width: 100%; padding: 12px 16px 14px; overflow: hidden; background: var(--warn); color: var(--surface); animation: tombe 160ms steps(3, end) both; }

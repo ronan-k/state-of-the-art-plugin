@@ -657,7 +657,8 @@ input:focus + span { display: none; }`,
         let lundi = jour(choix, -((choix.getDay() + 6) % 7));
         const peint = (focus) => {
           const j = [...Array(7)].map((_, i) => jour(lundi, i));
-          titre.textContent = dit(j[3], { month: 'long', year: 'numeric' });
+          const [a, z] = [j[0], j[6]];
+          titre.textContent = a.getMonth() === z.getMonth() ? dit(a, { month: 'long', year: 'numeric' }) : a.getFullYear() === z.getFullYear() ? `${dit(a, { month: 'long' })} – ${dit(z, { month: 'long', year: 'numeric' })}` : `${dit(a, { month: 'short', year: 'numeric' })} – ${dit(z, { month: 'short', year: 'numeric' })}`;
           const k = j.findIndex((d) => +d === +choix);
           bloc.toggleAttribute('data-loin', k < 0);
           if (k >= 0) bloc.style.setProperty('--i', k);

@@ -207,7 +207,7 @@ p { margin: 2px 0 0; }`,
     },
     {
       id: 'ruban', name: 'Ruban de chantier', idea: 'Une bande rayée se déroule en travers : réservée à ce qui doit vraiment arrêter.',
-      html: `<div class="w" role="note"><i aria-hidden="true"></i><div><b>Stop : contient des données privées</b><p>Léa suit la réunion de samedi.</p></div><i aria-hidden="true"></i></div>`,
+      html: `<div class="w" role="note"><i aria-hidden="true"></i><div><b>Stop : contient des données privées</b><p>Léa n’y a pas accès.</p></div><i aria-hidden="true"></i></div>`,
       css: `
 .w { width: 100%; }
 i { display: block; height: 18px; background: repeating-linear-gradient(-45deg, var(--ink) 0 14px, var(--warn) 14px 28px); animation: deroule 620ms cubic-bezier(.6, 0, .2, 1) backwards; }

@@ -2262,7 +2262,6 @@ ${CALME}`,
 ${PANNEAU_CSS}
 .z { perspective: 700px; }
 .p { inset: 10px 8px auto; height: 212px; border: 1.5px solid var(--ink); transform: rotateX(-96deg); transform-origin: 50% 0; transition: transform 240ms cubic-bezier(.6, 0, 1, .6), visibility 240ms; }
-.p::after { content: ""; position: absolute; inset: 50% 0 auto; height: 1.5px; background: linear-gradient(var(--ink) 0 0) 0 / 12px 100% no-repeat, linear-gradient(var(--ink) 0 0) 100% / 12px 100% no-repeat; pointer-events: none; }
 .z[data-o] .p { transform: none; transition: transform 280ms cubic-bezier(.2, .8, .4, 1); animation: deplie 540ms both; }
 .z[data-o] .p::before { content: ""; position: absolute; inset: 50% -1.5px -1.5px; z-index: 2; border: 1.5px solid var(--ink); background: var(--sunken); transform-origin: 50% 0; animation: rabat 270ms 270ms cubic-bezier(.4, 0, .3, 1) both, efface 140ms 540ms both; pointer-events: none; }
 @keyframes deplie { 0%, 50% { clip-path: inset(0 -2px 50% -2px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); } 100% { clip-path: inset(0 -2px -2px -2px); } }
@@ -2382,15 +2381,15 @@ ${CALME}`,
         },
         {
           id: 'ondes', name: 'Ondes entendues', idea: 'Les arcs s’allument du micro vers toi : plus tu parles fort, plus loin ils vont.',
-          html: `<div class="z"><button class="m"><svg viewBox="0 0 120 72" aria-hidden="true"><rect x="10" y="8" width="20" height="38" rx="10"/><path class="pied" d="M3 34a17 17 0 0 0 34 0M20 51v13M9 64h22"/><path style="--s:.12" d="M42 24a17 17 0 0 1 0 24"/><path style="--s:.32" d="M56 16a29 29 0 0 1 0 40"/><path style="--s:.52" d="M70 9a40 40 0 0 1 0 54"/><path style="--s:.7" d="M84 2a51 51 0 0 1 0 68"/></svg><span class="t">Parler</span></button></div>`,
+          html: `<div class="z"><button class="m"><svg viewBox="-60 0 160 72" aria-hidden="true"><rect x="10" y="8" width="20" height="38" rx="10"/><path class="pied" d="M3 34a17 17 0 0 0 34 0M20 51v13M9 64h22"/><path style="--s:.12" d="M42 24a17 17 0 0 1 0 24"/><path style="--s:.32" d="M56 16a29 29 0 0 1 0 40"/><path style="--s:.52" d="M70 9a40 40 0 0 1 0 54"/><path style="--s:.7" d="M84 2a51 51 0 0 1 0 68"/><path style="--s:.12" d="M-2 24a17 17 0 0 0 0 24"/><path style="--s:.32" d="M-16 16a29 29 0 0 0 0 40"/><path style="--s:.52" d="M-30 9a40 40 0 0 0 0 54"/><path style="--s:.7" d="M-44 2a51 51 0 0 0 0 68"/></svg><span class="t">Parler</span></button></div>`,
           css: `
 .m { display: grid; justify-items: center; gap: 12px; padding: 14px 18px; border: 0; border-radius: var(--r); background: none; font-weight: 600; cursor: pointer; }
 .m:hover { background: var(--sunken); }
-svg { width: 150px; height: 90px; overflow: visible; }
+svg { width: 200px; height: 90px; overflow: visible; }
 rect { fill: none; stroke: var(--ink); stroke-width: 3; transition: fill 160ms; }
 [aria-pressed=true] rect { fill: var(--ink); }
-path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; opacity: calc((var(--n, 0) - var(--s)) * 12); }
-[aria-pressed=false] path { opacity: 1; stroke: var(--line); stroke-width: 2; }
+path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; opacity: clamp(.22, (var(--n, 0) - var(--s)) * 12, 1); }
+[aria-pressed=false] path { opacity: 1; stroke: var(--muted); stroke-width: 2; }
 svg .pied { opacity: 1; stroke: var(--ink); stroke-width: 3; }
 ${CALME}`,
           js: ecoute,
