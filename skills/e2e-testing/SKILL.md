@@ -3,7 +3,7 @@ name: e2e-testing
 description: Use when writing, fixing or setting up end-to-end browser tests for a web app (Playwright), including what to test, resilient locators, web-first assertions, isolation, mocking third parties, debugging flaky tests, running them in CI, and the rules for tests that a coding agent writes and repairs (seed test, plan, no weakened assertions). Not for running browser checks on a specific PR (use the ce-test-browser skill), exploring the app as real users to find what scripts miss (persona-testing) nor the security release gate (web-app-security). Web only: unit, API and mobile tests are not covered.
 ---
 
-Version 0.3 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
+Version 0.4 · Updated 2026-12-27 · Status: active · Next review: 2027-03-21
 
 # End-to-end testing with Playwright
 
@@ -76,6 +76,10 @@ A suite run on one Chromium window proves little about phones. A matrix is one s
 - **Harness differences are per engine**: grant the microphone permission to WebKit, never to Firefox (it throws on an unknown permission, give it fake-media preferences instead); a container has no sound output, so Firefox audio needs a fake speaker; do not take screenshots in WebKit if the app's content security policy forbids the style tag Playwright injects (it logs as a console error). Fix the harness, never the app's policy to suit it.
 - **Real defects the matrix found** (so it is worth its minutes): a library probing `new Function` against the page's CSP and logging an error in Firefox for real users too; a `ResizeObserver` loop warning in WebKit one run in three, fixed by observing mutations, the window and the visual viewport and measuring once per frame; a wait on an audio resume that never ended on one engine.
 - Run it as a separate command (not on every commit), and as a required check before merge when the product is used on phones. Mark WebKit on Linux in the report as "not Safari on iPhone".
+
+Two ways a green run hid a real failure (proven on one product):
+- **The harness had configuration production lacked.** An environment variable set by the test setup was never set in production, and the route answered 403 live. Keep the list of variables the harness sets and fail CI when one of them is neither declared for production nor explained as test-only.
+- **The headless browser was kinder than the phone.** Chromium granted fullscreen, which hid a button pushed off screen where fullscreen is refused. Stub the grant to fail in at least one test of each full-screen view.
 
 ## 9. Flaky tests at the merge gate: retry once, trace it, never quarantine (reported)
 Section 6 says make flakiness fail the build; that is right for the pull request, where the author can fix it. A shared gate on `main` has a different cost: one slow test turned the branch red for ten hours, deploys waited on it and every agent waited on every other. A policy that keeps work moving without hiding the defect:
