@@ -112,6 +112,8 @@ Skills must not overlap (mutually exclusive), and together they must cover the t
 
 **2.11. Write for judgment.** Skills state intent and reasons rather than absolute rules, keep hard rules for costly mistakes only, avoid examples that narrow exploration, and split into extra files when long (progressive disclosure). Each skill carries what the base model doesn't already know.
 
+**2.12. Public means agnostic.** Skills, evals, changelog, PR titles and bodies and commit messages name no project, person, private vendor choice, path, address, session link or private issue number, and no example only makes sense for one product. `tools/check_agnostic.py` fails on what it can recognise, without listing any name in clear.
+
 ## 3. Domain map
 
 Scope since v0.5.0: **building applications with AI agents**, from idea to production, plus the AI-practice domains the watch started with. Columns: our skill, and the installed external skill that already covers the question (rule 1.7). Priority applies to empty cells only.
@@ -181,7 +183,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `ai-motion-design` | 6. Motion, video and images | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `agent-patterns` | 7. AI features: architecture | 0.3 | active | 2026-12-13 | 2027-03-13 |
 | `agent-runtime-checklist` | 7b. AI features: runtime | 0.2 | to verify | 2026-12-21 | 2027-01-21 |
-| `voice-agent` | 7c. AI features: voice | 0.2 | to verify | 2026-12-27 | 2027-01-20 |
+| `voice-agent` | 7c. AI features: voice | 0.3 | to verify | 2026-12-27 | 2027-01-20 |
 | `llm-evals` | 8. AI features: quality | 0.7 | active | 2026-12-27 | 2027-03-21 |
 | `e2e-testing` | 10a. Testing: scripted | 0.4 | active | 2026-12-27 | 2027-03-21 |
 | `web-app-security` | 11. Security | 0.2 | active | 2026-12-08 | 2027-03-08 |
@@ -199,7 +201,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `ux-challenge` | 5h. Interfaces: usability audit | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `challenge-audit` | 17. Review of written work | 0.4 | active | 2026-12-12 | 2027-03-12 |
 | `blind-review` | 17b. Independent second opinion | 0.4 | to verify | 2026-12-27 | 2027-01-25 |
-| `story-explainer` | 18a. Explaining a system | 0.1 | active | 2026-12-07 | 2027-03-07 |
+| `story-explainer` | 18a. Explaining a system | 0.2 | active | 2026-12-27 | 2027-03-07 |
 | `interactive-lesson` | 18b. Teaching a subject | 0.1 | to verify | 2026-12-10 | 2027-01-09 |
 | `review-policy` | 13. Code review and shipping | 0.2 | active | 2026-12-11 | 2027-03-11 |
 | `spatial-3d` | 19a. Spatial: 3D, plans and maps | 0.7 | to verify | 2026-12-13 | 2027-01-12 |
@@ -292,3 +294,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-26: `blind-review` 0.2 after an end-to-end trial on an invented equipment-lending app: in a hosted workspace every subagent received project notes, so the skill now says when no subagent is blind, how to probe, and what voids a run; also where to keep the removed list and the saved answer. Version 0.35.0.
 - 2026-12-26: `blind-review` 0.3: the `blind-reviewer` agent run in live sessions (Claude Code 2.1.358). From inside a repository it received the git status snapshot and knew the product; from an empty folder it saw nothing of the project. The skill now says to start from an empty folder. Version 0.36.0.
 - 2026-12-27 (owner request, from use in a real product): extensions only, each observed on one product. `blind-review` 0.4: a recipe for a clean reviewer, facts and screenshots at the reveal, gaps replayed before adoption, and a new step, new readers review the fix before approval. `llm-evals` 0.7: the bench must behave like the real client. `e2e-testing` 0.4: harness configuration and headless kindness that hide failures. `voice-agent` 0.2: three latency measurements that changed the plan. `persona-testing` 0.5: replayed invented journeys, floating elements. `parallel-agents` 0.5: record standing approvals. `claude-code-fundamentals` 0.9: close feedback with a check. Version 0.37.0.
+- 2026-12-27 (owner request): the library is public, so it is now agnostic by rule (2.12) and checked in CI; examples and one eval case made neutral, and a company name, domain and brand colours replaced by placeholders in the story template. `voice-agent` 0.3, `story-explainer` 0.2. Version 0.38.0.

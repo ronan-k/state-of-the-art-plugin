@@ -169,7 +169,7 @@ Keep these steady, so a colour means the same thing in every chapter.
 
 | Tone | Meaning |
 |---|---|
-| `poppy` (Red Poppy) | The main actor of the project (the agent, the helper) and its zone |
+| `poppy` (accent colour) | The main actor of the project (the agent, the helper) and its zone |
 | `steel` | Channels and the apps people use |
 | `violet` | Knowledge and stores |
 | `amber` | Tickets, requests, queues, other teams' systems |

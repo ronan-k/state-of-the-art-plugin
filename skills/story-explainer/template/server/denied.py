@@ -72,7 +72,7 @@ PAGE = """<!doctype html>
 <style>
 :root {{
   --font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --poppy: #f8485e; --poppy-light: #fca2ae; --poppy-lighter: #fddade;
+  --poppy: #3d6fe0; --poppy-light: #9ab6f2; --poppy-lighter: #dbe6fb;
   --paper: #efeeee; --panel: #ffffff; --ink: #3c3c3a; --ink-2: #51514e; --muted: #77756f;
   --line: #dddbdb; --outline: #3c3c3a; --edge: #3c3c3a; --base: #2b2b29;
   --stage-a: #fcfdfe; --stage-b: #dce5ee; --grid: rgba(60, 60, 58, .085);
