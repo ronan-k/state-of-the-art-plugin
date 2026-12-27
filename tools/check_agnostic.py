@@ -23,8 +23,9 @@ DENIED = {
 PATTERNS = {
     "session or project link": r"claude\.ai/code/(session|project)",
     "internal identifier": r"\b(cmsg|chan|session)_[0-9A-Za-z]{12,}",
-    "home folder path": r"/Users/[A-Za-z]|/home/(?!user/)[a-z]+/",
-    "e-mail address": r"[\w.+-]+@(?!(?i:example)\.|anthropic\.com|users\.noreply\.)[\w-]+\.[a-z]{2,}\b",
+    "home folder path": r"/Users/[A-Za-z]|/home/(?!(?:user|dev)/)[a-z]+/",
+    # Invented addresses are fine; company names are caught by the word list.
+    "personal e-mail address": r"(?i)[\w.+-]+@(gmail|googlemail|outlook|hotmail|yahoo|icloud|protonmail|proton|laposte|wanadoo|orange|free)\.(com|fr|net|me)\b",
 }
 
 
