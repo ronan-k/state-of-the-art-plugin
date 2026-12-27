@@ -16,16 +16,16 @@
   })();
 </script>
 <style>
-/* Tokens. example brand colours first; everything else is built from them. */
+/* Tokens. Brand colours first (swap them for yours); everything else is built from them. */
 :root {
   --font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --poppy: #f8485e; --poppy-light: #fca2ae; --poppy-lighter: #fddade;
+  --poppy: #3d6fe0; --poppy-light: #9ab6f2; --poppy-lighter: #dbe6fb;
   --dark-grey: #3c3c3a; --light-grey: #efeeee; --steel: #c9d5e1; --night: #130a1e;
 
   --paper: var(--light-grey); --panel: #ffffff; --panel-2: #f8f7f7;
   --ink: var(--dark-grey); --ink-2: #51514e; --muted: #77756f;
   --line: #dddbdb; --line-strong: #bcbab8;
-  --accent: var(--poppy); --accent-soft: var(--poppy-lighter); --accent-ink: #c2213a; --on-accent: #ffffff;
+  --accent: var(--poppy); --accent-soft: var(--poppy-lighter); --accent-ink: #2450b8; --on-accent: #ffffff;
   --outline: var(--dark-grey);       /* borders of buttons, pills, cards */
   --edge: var(--dark-grey);          /* outlines of the 3D objects */
   --base: #2b2b29;                   /* hard shadow under the objects */
@@ -34,20 +34,20 @@
   --note-bg: #e8eef4; --ok-bg: #dcf1d8; --warn-bg: #fde8c4;
   --pop: 2px 3px 0 var(--outline);
 
-  --t-poppy-t: #fddade; --t-poppy-l: #fca2ae; --t-poppy-r: #f47c8c;
+  --t-poppy-t: #dbe6fb; --t-poppy-l: #9ab6f2; --t-poppy-r: #6e92e8;
   --t-steel-t: #e7eef5; --t-steel-l: #c9d5e1; --t-steel-r: #a7b9cd;
   --t-mist-t: #fbfbfb; --t-mist-l: #e7e5e5; --t-mist-r: #d3d0d0;
   --t-ink-t: #6c6c68; --t-ink-l: #4c4c49; --t-ink-r: #3c3c3a;
   --t-violet-t: #e8e1f8; --t-violet-l: #c9b9ee; --t-violet-r: #ad99dd;
   --t-amber-t: #fde7c1; --t-amber-l: #f8c97f; --t-amber-r: #eaab57;
   --t-green-t: #daf0d3; --t-green-l: #aedc9f; --t-green-r: #8dc57e;
-  --pk-req: #f8485e; --pk-data: #a88be6; --pk-ok: #6dbf60; --pk-draft: #8faac8; --pk-ticket: #f2a93b;
+  --pk-req: #3d6fe0; --pk-data: #a88be6; --pk-ok: #6dbf60; --pk-draft: #8faac8; --pk-ticket: #f2a93b;
 }
 :root[data-theme="dark"] {
   --paper: var(--night); --panel: #1e142b; --panel-2: #271b36;
   --ink: #f6f3f8; --ink-2: #ddd7e3; --muted: #a79fb2;
   --line: #372b45; --line-strong: #544762;
-  --accent-soft: #4f1d2f; --accent-ink: var(--poppy-light);
+  --accent-soft: #1d2b4f; --accent-ink: var(--poppy-light);
   --outline: #efeeee; --edge: #07030c; --base: #000000; --link: #d5cede;
   --stage-a: #1c1232; --stage-b: #152030; --grid: rgba(201, 213, 225, .09); --zone-op: .16;
   --note-bg: #232d42; --ok-bg: #21422b; --warn-bg: #4b3614;
