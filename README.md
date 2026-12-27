@@ -29,7 +29,7 @@ Then call any skill as `state-of-the-art-plugin:<skill-name>`. If a skill saves 
 | [`android-offline-first`](skills/android-offline-first/SKILL.md) | Use when building or reviewing a native Android app (Kotlin, Jetpack Compose) that must keep working with poor or no network, such as a field, delivery or driver app: local database as the single source of truth, read and write strategies, sync with a backend, conflict resolution, WorkManager queues, the current library and tooling choices (Room 3, the Android CLI), and the Google Play release requirements. |
 | [`anti-slop-ui`](skills/anti-slop-ui/SKILL.md) | Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. |
 | [`challenge-audit`](skills/challenge-audit/SKILL.md) | Use when reviewing, auditing, or challenging any written artifact, plan, decision, or reasoning (spec, proposal, strategy, RFC, email, PR description, a skill or agent instruction file): four layers of lenses (structure, narrative, argumentation, delivery), three intensities (quick-check, full-audit, red-team), findings with evidence and a recommendation. |
-| [`blind-review`](skills/blind-review/SKILL.md) | Use before a choice that is hard to undo, when work goes in circles, or when you wonder how someone else would have done it: find out which expertise or problem is at stake, pick the professional team that owns it, ask a fresh agent playing a named professional, from a description with no brand and none of your choices, freeze its answer, then compare it with what you built. Variants cover a free mockup, first-time users, a panel, a duel, an adversary and a cold reader. Not for critiquing a document the reviewer reads (challenge-audit), judging a build against its contract (agent-harness), agents using the running app (persona-testing) nor studying shipped products (ui-research). |
+| [`blind-review`](skills/blind-review/SKILL.md) | Use before a choice that is hard to undo, when work goes in circles, or when you wonder how someone else would have done it: find out which expertise or problem is at stake, pick the professional team that owns it, ask a fresh agent playing a named professional, from a description with no brand and none of your choices, freeze its answer, then compare it with what you built, and have new readers check the fix before it is approved. Variants cover a free mockup, first-time users, a panel, a duel, an adversary and a cold reader. Not for critiquing a document the reviewer reads (challenge-audit), judging a build against its contract (agent-harness), agents using the running app (persona-testing) nor studying shipped products (ui-research). |
 | [`claude-code-fundamentals`](skills/claude-code-fundamentals/SKILL.md) | Use to start with Claude Code or improve how you work with it day to day: plan before code, the verification loop, context (CLAUDE.md, skills, MCP), permission modes and rewind, effort levels, token use. |
 | [`database-migrations`](skills/database-migrations/SKILL.md) | Use when changing a relational database schema (PostgreSQL first) in an app that is live or developed by several agents in parallel: adding, renaming or removing columns and tables, adding indexes or constraints, backfilling data, ordering migrations with code deploys, the lock-safe form of each change by PostgreSQL version, transaction and timeout rules, and a linter gate for migrations written by agents. |
 | [`design-md`](skills/design-md/SKILL.md) | Use whenever a project needs its visual system written down so coding agents follow it consistently: colors, typography, spacing, radius, elevation, motion tokens, voice and copy rules, component states, do's and don'ts, in a DESIGN.md file (the open format coding agents read), linted for contrast and broken references and exported to Tailwind or W3C design-token JSON. |
@@ -176,14 +176,14 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 
 | Skill | Domain | Version | Status | Updated | Next review |
 |---|---|---|---|---|---|
-| `claude-code-fundamentals` | 2a. Agent dev method: basics | 0.8 | active | 2026-12-19 | 2027-03-19 |
+| `claude-code-fundamentals` | 2a. Agent dev method: basics | 0.9 | active | 2026-12-27 | 2027-03-19 |
 | `anti-slop-ui` | 5a. Interfaces: visual identity | 0.6 | active | 2026-12-13 | 2027-03-13 |
 | `ai-motion-design` | 6. Motion, video and images | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `agent-patterns` | 7. AI features: architecture | 0.3 | active | 2026-12-13 | 2027-03-13 |
 | `agent-runtime-checklist` | 7b. AI features: runtime | 0.2 | to verify | 2026-12-21 | 2027-01-21 |
-| `voice-agent` | 7c. AI features: voice | 0.1 | to verify | 2026-12-21 | 2027-01-20 |
-| `llm-evals` | 8. AI features: quality | 0.6 | active | 2026-12-21 | 2027-03-21 |
-| `e2e-testing` | 10a. Testing: scripted | 0.3 | active | 2026-12-21 | 2027-03-21 |
+| `voice-agent` | 7c. AI features: voice | 0.2 | to verify | 2026-12-27 | 2027-01-20 |
+| `llm-evals` | 8. AI features: quality | 0.7 | active | 2026-12-27 | 2027-03-21 |
+| `e2e-testing` | 10a. Testing: scripted | 0.4 | active | 2026-12-27 | 2027-03-21 |
 | `web-app-security` | 11. Security | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `database-migrations` | 4. Architecture and data | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `android-offline-first` | 15. Mobile apps | 0.2 | active | 2026-12-08 | 2027-03-08 |
@@ -193,12 +193,12 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `ui-motion` | 5e. Interfaces: motion | 0.4 | active | 2026-12-08 | 2027-03-08 |
 | `accessibility` | 5f. Interfaces: accessibility | 0.3 | active | 2026-12-08 | 2027-03-08 |
 | `agent-harness` | 2b. Agent dev method: builder and judge | 0.7 | active | 2026-12-22 | 2027-03-22 |
-| `parallel-agents` | 2c. Agent dev method: parallel agents | 0.4 | active | 2026-12-21 | 2027-03-21 |
-| `persona-testing` | 10b. Testing: as real users | 0.4 | active | 2026-12-13 | 2027-03-13 |
+| `parallel-agents` | 2c. Agent dev method: parallel agents | 0.5 | active | 2026-12-27 | 2027-03-21 |
+| `persona-testing` | 10b. Testing: as real users | 0.5 | active | 2026-12-27 | 2027-03-13 |
 | `agent-ux` | 5g. Interfaces: agent experiences | 0.2 | to verify | 2026-12-08 | 2027-01-07 |
 | `ux-challenge` | 5h. Interfaces: usability audit | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `challenge-audit` | 17. Review of written work | 0.4 | active | 2026-12-12 | 2027-03-12 |
-| `blind-review` | 17b. Independent second opinion | 0.3 | to verify | 2026-12-26 | 2027-01-25 |
+| `blind-review` | 17b. Independent second opinion | 0.4 | to verify | 2026-12-27 | 2027-01-25 |
 | `story-explainer` | 18a. Explaining a system | 0.1 | active | 2026-12-07 | 2027-03-07 |
 | `interactive-lesson` | 18b. Teaching a subject | 0.1 | to verify | 2026-12-10 | 2027-01-09 |
 | `review-policy` | 13. Code review and shipping | 0.2 | active | 2026-12-11 | 2027-03-11 |
@@ -291,3 +291,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-26 (owner request): added `blind-review` 0.1 on new row 17b (Independent second opinion; requested by the owner, so approved under rule 1.1) and the `blind-reviewer` agent. One question: what would someone who never saw our solution have done. Steps: ask for the expertise or the problem and name the professional team that owns it, a brand-free description, a reviewer kept blind by construction and probed, a first answer saved before the reveal, at most five gaps each given a verdict, plus six variants. Grounded in the vendor's Claude Code documentation on subagents and best practices (what a subagent loads at startup, fresh reviewers, over-reporting) and two research preprints read through summaries (correlated errors across models; anchoring of model judges), hence `to verify`. One eval case. Version 0.34.0.
 - 2026-12-26: `blind-review` 0.2 after an end-to-end trial on an invented equipment-lending app: in a hosted workspace every subagent received project notes, so the skill now says when no subagent is blind, how to probe, and what voids a run; also where to keep the removed list and the saved answer. Version 0.35.0.
 - 2026-12-26: `blind-review` 0.3: the `blind-reviewer` agent run in live sessions (Claude Code 2.1.358). From inside a repository it received the git status snapshot and knew the product; from an empty folder it saw nothing of the project. The skill now says to start from an empty folder. Version 0.36.0.
+- 2026-12-27 (owner request, from use in a real product): extensions only, each observed on one product. `blind-review` 0.4: a recipe for a clean reviewer, facts and screenshots at the reveal, gaps replayed before adoption, and a new step, new readers review the fix before approval. `llm-evals` 0.7: the bench must behave like the real client. `e2e-testing` 0.4: harness configuration and headless kindness that hide failures. `voice-agent` 0.2: three latency measurements that changed the plan. `persona-testing` 0.5: replayed invented journeys, floating elements. `parallel-agents` 0.5: record standing approvals. `claude-code-fundamentals` 0.9: close feedback with a check. Version 0.37.0.
