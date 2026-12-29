@@ -1,0 +1,118 @@
+{
+ "tag": "vg-footer",
+ "name": "Footer",
+ "d": "The end of a page: name, links, legal line",
+ "lib": "layers",
+ "code": "LA·06",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "The end of a page",
+   "note": "It closes with the strip the brand opens its cards with.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-footer id=\"ft\" name=\"Lapcount\" line=\"Timing for amateur races, to the hundredth.\" legal=\"© 2026 Lapcount, Lyon\"></vg-footer>\n<script type=\"module\">\n  document.getElementById('ft').links = [\n    { group: 'Races', label: 'Calendar', href: '#calendar' }, { group: 'Races', label: 'Results', href: '#results' }, { group: 'Races', label: 'Lost laps', href: '#laps' },\n    { group: 'Company', label: 'Contact', href: '#contact' }, { group: 'Company', label: 'Terms', href: '#terms' }, { group: 'Company', label: 'Privacy', href: '#privacy' },\n  ];\n</script>",
+   "code": "<vg-footer id=\"ft\" name=\"Lapcount\" line=\"Timing for amateur races, to the hundredth.\" legal=\"© 2026 Lapcount, Lyon\"></vg-footer>\n<script type=\"module\">\n  document.getElementById('ft').links = [\n    { group: 'Races', label: 'Calendar', href: '#calendar' }, { group: 'Races', label: 'Results', href: '#results' }, { group: 'Races', label: 'Lost laps', href: '#laps' },\n    { group: 'Company', label: 'Contact', href: '#contact' }, { group: 'Company', label: 'Terms', href: '#terms' }, { group: 'Company', label: 'Privacy', href: '#privacy' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "short",
+   "title": "One line of links",
+   "note": "Without groups, the links stand side by side: enough for a sign-in page.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-footer id=\"fs\" legal=\"© 2026 Maison Orvelle\"></vg-footer>\n<script type=\"module\">\n  document.getElementById('fs').links = [{ label: 'Terms', href: '#terms' }, { label: 'Privacy', href: '#privacy' }, { label: 'Report a problem', href: '#report' }];\n</script>",
+   "code": "<vg-footer id=\"fs\" legal=\"© 2026 Maison Orvelle\"></vg-footer>\n<script type=\"module\">\n  document.getElementById('fs').links = [{ label: 'Terms', href: '#terms' }, { label: 'Privacy', href: '#privacy' }, { label: 'Report a problem', href: '#report' }];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "flush"
+ },
+ "k": "footer links legal bottom page",
+ "registry": "agent-ux-footer",
+ "file": "layers/footer.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": false,
+   "doc": "Name of the product or company"
+  },
+  {
+   "name": "line",
+   "attr": "line",
+   "type": "String",
+   "reflect": false,
+   "doc": "One sentence under it"
+  },
+  {
+   "name": "links",
+   "attr": "links",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Links: [{ label, href, group }]. With groups, they stand in columns."
+  },
+  {
+   "name": "legal",
+   "attr": "legal",
+   "type": "String",
+   "reflect": false,
+   "doc": "Last line: \"© 2026 Lapcount, Lyon\""
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Footer'",
+   "reflect": false,
+   "doc": "Accessible name of the links"
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>name</code>, <code>line</code>, <code>links</code> <code>[{ label, href, group }]</code>, <code>legal</code>, <code>label</code>. Default slot under the sentence.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "layers/_logic.js",
+  "layers/footer.js"
+ ],
+ "install": {
+  "item": "agent-ux-footer",
+  "url": "https://agent-ux.example/registry/r/agent-ux-footer.json",
+  "wrapper": "registry/react/footer.tsx",
+  "target": "components/agent-ux/footer.tsx",
+  "component": "VgFooter",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-edit-panel",
+ "next": "vg-level-meter"
+}

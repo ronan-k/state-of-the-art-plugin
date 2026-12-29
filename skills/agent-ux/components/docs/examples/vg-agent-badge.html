@@ -1,0 +1,61 @@
+<vg-example id="full" title="Who is acting" note="The agent's mark, name and role, the model that runs it and how far it may go alone. Details opens a dialog listing what it can and cannot reach, and who operates it." width="640" card>
+  <vg-agent-badge id="ab"
+    name="Refund agent"
+    role="Refund desk assistant for the support team"
+    model="support-model-large"
+    version="3.4"
+    autonomy="ask"
+    state="acting"
+    state-label="Refunding order #4821"
+    operator="Support operations, Northwind Outfitters"
+    contact="support-ops@northwind.example"></vg-agent-badge>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="ab-reset">Reset</button>
+    <p class="ex-ev" id="ab-ev">Open the details: Escape or a click outside closes them.</p>
+  </div>
+  <script type="module">
+    const badge = document.getElementById('ab');
+    badge.reach = [
+      { label: 'Order history', detail: 'All orders of the customer in the ticket', tier: 'read' },
+      { label: 'Tickets', detail: 'Labels, internal notes, status', tier: 'write' },
+      { label: 'Email to customers', detail: 'From refunds@northwind.example', tier: 'costly' },
+      { label: 'Refunds up to 200,00 €', detail: 'Through the payment provider', tier: 'costly' },
+    ];
+    badge.cannot = ['Full card numbers', 'Other customers’ orders', 'Refunds above 200,00 €'];
+  </script>
+  <script type="module" data-nocode>
+    const badge = document.getElementById('ab');
+    const ev = document.getElementById('ab-ev');
+    badge.addEventListener('vg-badge-toggle', (e) => { ev.textContent = `vg-badge-toggle ${JSON.stringify(e.detail)}`; });
+    document.getElementById('ab-reset').addEventListener('click', () => { badge.close(); ev.textContent = 'Open the details: Escape or a click outside closes them.'; });
+  </script>
+</vg-example>
+
+<vg-example id="compact" title="Compact, in a list" note="variant=&quot;compact&quot; keeps the mark, the name and the state for headers and lists; the details are still one press away." width="640">
+  <div class="ex-row">
+    <vg-agent-badge variant="compact" name="Refund agent" role="Refund desk assistant" autonomy="ask" state="waiting" state-label="Waiting for your approval" operator="Support operations, Northwind Outfitters"></vg-agent-badge>
+    <vg-agent-badge variant="compact" name="Returns agent" autonomy="suggest" state="idle"></vg-agent-badge>
+    <vg-agent-badge variant="compact" name="Warehouse link" state="offline"></vg-agent-badge>
+  </div>
+</vg-example>
+
+<vg-example id="open" title="Details open" note="open shows the details dialog: what the agent can reach by tier, what it cannot, and who answers for it. Focus is trapped inside; Close returns it to the badge." width="640" height="560">
+  <vg-agent-badge id="ab-open" open
+    name="Refund agent"
+    role="Refund desk assistant for the support team"
+    model="support-model-large"
+    version="3.4"
+    autonomy="Asks before every refund and every email"
+    state="idle"
+    operator="Support operations, Northwind Outfitters"
+    contact="support-ops@northwind.example"></vg-agent-badge>
+  <script type="module">
+    const badge = document.getElementById('ab-open');
+    badge.reach = [
+      { label: 'Order history', tier: 'read' },
+      { label: 'Tickets', tier: 'write' },
+      { label: 'Refunds up to 200,00 €', tier: 'costly' },
+    ];
+    badge.cannot = ['Full card numbers'];
+  </script>
+</vg-example>

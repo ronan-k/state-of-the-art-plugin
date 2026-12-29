@@ -1,0 +1,36 @@
+<vg-example id="overview" title="Six states" note="Agent or connection state in one line. Each state has its own silhouette, so it survives greyscale; Needs you and Failed use the same marks and colours as a waiting and a failed step." width="640" card>
+  <div class="ex-stack">
+    <vg-status state="working" pulse detail="Refunding order #4821 for Camille Durand"></vg-status>
+    <vg-status state="needs-you" label="Needs your approval" detail="Send a prepaid label to 3 customers"></vg-status>
+    <vg-status state="online" detail="Last ran 14:02"></vg-status>
+    <vg-status state="paused" detail="Paused by Maya Lopez at 13:40"></vg-status>
+    <vg-status state="failed" detail="Could not reach the mail server. 2 replies were not sent"></vg-status>
+    <vg-status state="offline" detail="No connection since 13:55"></vg-status>
+  </div>
+</vg-example>
+
+<vg-example id="long" title="Long detail" note="In a narrow column the detail truncates on one line and keeps the full text in a title; the state label never truncates." width="300">
+  <div class="ex-stack">
+    <vg-status state="needs-you" label="Needs your approval" detail="Send a prepaid return label to 3 customers: Ana Ruiz, Bo Lindqvist and Cy Okafor"></vg-status>
+    <vg-status state="failed" detail="The payment provider did not answer within 30 seconds; the refund of 84,00 € was not sent"></vg-status>
+  </div>
+</vg-example>
+
+<vg-example id="changing" title="A state that changes" note="A change to Needs you or Failed is announced politely to screen readers. The pulse on Working is optional and stops with reduced motion." width="640">
+  <vg-status id="st" state="working" pulse detail="Searching order history"></vg-status>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" data-st="working">Working</button>
+    <button type="button" data-st="needs-you">Needs you</button>
+    <button type="button" data-st="failed">Failed</button>
+    <button type="button" id="st-reset">Reset</button>
+    <p class="ex-ev" id="st-ev">state="working"</p>
+  </div>
+  <script type="module" data-nocode>
+    const status = document.getElementById('st');
+    const ev = document.getElementById('st-ev');
+    const details = { working: 'Searching order history', 'needs-you': 'Refund 84,00 € to Visa ending 4410', failed: 'The payment provider did not answer' };
+    const set = (s) => { status.state = s; status.detail = details[s]; ev.textContent = `state="${s}"`; };
+    document.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => set(b.dataset.st)));
+    document.getElementById('st-reset').addEventListener('click', () => set('working'));
+  </script>
+</vg-example>

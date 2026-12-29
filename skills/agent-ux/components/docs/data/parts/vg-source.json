@@ -1,0 +1,141 @@
+{
+ "tag": "vg-source",
+ "name": "Source",
+ "d": "One source the agent read",
+ "lib": "agent",
+ "code": "AG·18",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "One source, in full",
+   "note": "Its kind, title, the host it came from, the passage used and when it was fetched. The number ties it to a citation in the text; the title opens it in a new tab.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-source id=\"s1\" index=\"1\"></vg-source>\n  <vg-source id=\"s2\" index=\"2\"></vg-source>\n</div>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  document.getElementById('s1').source = { id: 'a', kind: 'doc', title: 'Refund policy, section 3: damaged on arrival', url: 'https://help.maison-lune.example/policies/refunds#damaged', snippet: 'A full refund is due when damage is reported with a photo within 14 days of delivery. No return is required under 100 €.', retrievedAt: now - 7 * min };\n  document.getElementById('s2').source = { id: 'b', kind: 'record', title: 'Order #4821', url: 'https://desk.maison-lune.example/orders/4821', snippet: 'Desk lamp, brass · 84,00 € · paid 2 Dec by card ending 4410.', retrievedAt: now - 9 * min };\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <vg-source id=\"s1\" index=\"1\"></vg-source>\n  <vg-source id=\"s2\" index=\"2\"></vg-source>\n</div>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  document.getElementById('s1').source = { id: 'a', kind: 'doc', title: 'Refund policy, section 3: damaged on arrival', url: 'https://help.maison-lune.example/policies/refunds#damaged', snippet: 'A full refund is due when damage is reported with a photo within 14 days of delivery. No return is required under 100 €.', retrievedAt: now - 7 * min };\n  document.getElementById('s2').source = { id: 'b', kind: 'record', title: 'Order #4821', url: 'https://desk.maison-lune.example/orders/4821', snippet: 'Desk lamp, brass · 84,00 € · paid 2 Dec by card ending 4410.', retrievedAt: now - 9 * min };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "compact",
+   "title": "Compact rows",
+   "note": "One line per source, for lists. A tool result has no address; a link with an unsafe address is shown but not followed.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-source id=\"s1\" compact></vg-source>\n  <vg-source id=\"s2\" compact></vg-source>\n  <vg-source id=\"s3\" compact></vg-source>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <p class=\"ex-ev\" id=\"src-ev\">Open a source to see the event.</p>\n</div>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  document.getElementById('s1').source = { id: 'c', kind: 'record', title: 'Order #4821', url: 'https://desk.maison-lune.example/orders/4821', retrievedAt: now - 9 * min };\n  document.getElementById('s2').source = { id: 'd', kind: 'tool', title: 'payments.lookup', retrievedAt: now - 6 * min };\n  document.getElementById('s3').source = { id: 'e', kind: 'file', title: 'refund-export.csv', url: 'javascript:void(0)' };\n  document.addEventListener('vg-source-open', (e) => {\n    e.preventDefault();\n    document.getElementById('src-ev').textContent = `vg-source-open { title: \"${e.detail.source.title}\" }`;\n  });\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <vg-source id=\"s1\" compact></vg-source>\n  <vg-source id=\"s2\" compact></vg-source>\n  <vg-source id=\"s3\" compact></vg-source>\n</div>\n<p id=\"src-ev\">Open a source to see the event.</p>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  document.getElementById('s1').source = { id: 'c', kind: 'record', title: 'Order #4821', url: 'https://desk.maison-lune.example/orders/4821', retrievedAt: now - 9 * min };\n  document.getElementById('s2').source = { id: 'd', kind: 'tool', title: 'payments.lookup', retrievedAt: now - 6 * min };\n  document.getElementById('s3').source = { id: 'e', kind: 'file', title: 'refund-export.csv', url: 'javascript:void(0)' };\n  document.addEventListener('vg-source-open', (e) => {\n    e.preventDefault();\n    document.getElementById('src-ev').textContent = `vg-source-open { title: \"${e.detail.source.title}\" }`;\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long title, old fetch",
+   "note": "A long title wraps instead of pushing the host away, and a source fetched yesterday says so.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-source id=\"s1\" index=\"3\"></vg-source>\n<script type=\"module\">\n  document.getElementById('s1').source = {\n    id: 'f', kind: 'web',\n    title: 'Colissimo tracking 6C1 5490 221: delivered 9 December at 11:42, signed for by the recipient at the address given on the order',\n    url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C15490221',\n    snippet: 'Delivered 9 Dec, 11:42. Signed for by the recipient.',\n    retrievedAt: Date.now() - 26 * 60 * 60_000,\n  };\n</script>",
+   "code": "<vg-source id=\"s1\" index=\"3\"></vg-source>\n<script type=\"module\">\n  document.getElementById('s1').source = {\n    id: 'f', kind: 'web',\n    title: 'Colissimo tracking 6C1 5490 221: delivered 9 December at 11:42, signed for by the recipient at the address given on the order',\n    url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C15490221',\n    snippet: 'Delivered 9 Dec, 11:42. Signed for by the recipient.',\n    retrievedAt: Date.now() - 26 * 60 * 60_000,\n  };\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "link document reference url read file search",
+ "registry": "agent-ux-source",
+ "file": "agent/source.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "source",
+   "attr": "source",
+   "type": "Object",
+   "reflect": false,
+   "doc": "Source = { id, title, url?, kind: 'doc'|'web'|'record'|'file'|'tool', snippet?, retrievedAt? }"
+  },
+  {
+   "name": "index",
+   "attr": "index",
+   "type": "Number",
+   "reflect": false,
+   "doc": "Citation number shown in front, matching the markers in the text. 0: none"
+  },
+  {
+   "name": "compact",
+   "attr": "compact",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Row form: one line, no snippet"
+  },
+  {
+   "name": "bare",
+   "attr": "bare",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Draw no border (when the parent already frames it, e.g. inside a popover)"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-source-open",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-after.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>source</code></td><td><code>Source</code></td><td></td><td><code>{ id, title, url?, kind: 'doc'|'web'|'record'|'file'|'tool', snippet?, retrievedAt? }</code></td></tr><tr><td><code>index</code></td><td>number</td><td><code>0</code></td><td>Citation number shown in front; 0 hides it</td></tr><tr><td><code>compact</code></td><td>boolean</td><td><code>false</code></td><td>One-line row, no snippet</td></tr><tr><td><code>bare</code></td><td>boolean</td><td><code>false</code></td><td>No frame (inside a popover or a list that already has one)</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-source-open</code></td><td><code>{ source }</code></td><td>Cancelable: prevent it to route the link yourself</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>The link opens in a new tab with <code>rel=&quot;noopener noreferrer&quot;</code>. Only <code>http(s)</code>, <code>mailto</code> and same-page addresses are followed; anything else is shown as text with &quot;Link not opened&quot;.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_after-util.js",
+  "agent/_tiers.js",
+  "agent/source.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-source",
+  "url": "https://agent-ux.example/registry/r/agent-ux-source.json",
+  "wrapper": "registry/react/source.tsx",
+  "target": "components/agent-ux/source.tsx",
+  "component": "VgSource",
+  "handlers": [
+   "onOpen"
+  ]
+ },
+ "usedBy": [
+  "vg-citation",
+  "vg-evidence"
+ ],
+ "usedIn": [],
+ "prev": "vg-scope",
+ "next": "vg-steps"
+}

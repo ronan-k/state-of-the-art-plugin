@@ -1,0 +1,45 @@
+<vg-example id="overview" title="One source, in full" note="Its kind, title, the host it came from, the passage used and when it was fetched. The number ties it to a citation in the text; the title opens it in a new tab." card>
+  <div class="ex-stack">
+    <vg-source id="s1" index="1"></vg-source>
+    <vg-source id="s2" index="2"></vg-source>
+  </div>
+  <script type="module">
+    const now = Date.now(), min = 60_000;
+    document.getElementById('s1').source = { id: 'a', kind: 'doc', title: 'Refund policy, section 3: damaged on arrival', url: 'https://help.maison-lune.example/policies/refunds#damaged', snippet: 'A full refund is due when damage is reported with a photo within 14 days of delivery. No return is required under 100 €.', retrievedAt: now - 7 * min };
+    document.getElementById('s2').source = { id: 'b', kind: 'record', title: 'Order #4821', url: 'https://desk.maison-lune.example/orders/4821', snippet: 'Desk lamp, brass · 84,00 € · paid 2 Dec by card ending 4410.', retrievedAt: now - 9 * min };
+  </script>
+</vg-example>
+
+<vg-example id="compact" title="Compact rows" note="One line per source, for lists. A tool result has no address; a link with an unsafe address is shown but not followed.">
+  <div class="ex-stack">
+    <vg-source id="s1" compact></vg-source>
+    <vg-source id="s2" compact></vg-source>
+    <vg-source id="s3" compact></vg-source>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <p class="ex-ev" id="src-ev">Open a source to see the event.</p>
+  </div>
+  <script type="module">
+    const now = Date.now(), min = 60_000;
+    document.getElementById('s1').source = { id: 'c', kind: 'record', title: 'Order #4821', url: 'https://desk.maison-lune.example/orders/4821', retrievedAt: now - 9 * min };
+    document.getElementById('s2').source = { id: 'd', kind: 'tool', title: 'payments.lookup', retrievedAt: now - 6 * min };
+    document.getElementById('s3').source = { id: 'e', kind: 'file', title: 'refund-export.csv', url: 'javascript:void(0)' };
+    document.addEventListener('vg-source-open', (e) => {
+      e.preventDefault();
+      document.getElementById('src-ev').textContent = `vg-source-open { title: "${e.detail.source.title}" }`;
+    });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long title, old fetch" note="A long title wraps instead of pushing the host away, and a source fetched yesterday says so.">
+  <vg-source id="s1" index="3"></vg-source>
+  <script type="module">
+    document.getElementById('s1').source = {
+      id: 'f', kind: 'web',
+      title: 'Colissimo tracking 6C1 5490 221: delivered 9 December at 11:42, signed for by the recipient at the address given on the order',
+      url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C15490221',
+      snippet: 'Delivered 9 Dec, 11:42. Signed for by the recipient.',
+      retrievedAt: Date.now() - 26 * 60 * 60_000,
+    };
+  </script>
+</vg-example>

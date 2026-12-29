@@ -1,0 +1,144 @@
+{
+ "tag": "vg-subagent",
+ "name": "Sub-agent",
+ "d": "A delegated sub-agent",
+ "lib": "agent",
+ "code": "AG·20",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "running",
+   "title": "Running",
+   "note": "A delegated sub-agent: its role, the task it was given, where it is, elapsed time, and tokens and cost when known. It opens on its last steps, and the elapsed time ticks.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-subagent id=\"sa\" open></vg-subagent>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <p class=\"ex-ev\" id=\"sa-ev\">Fold or open it to see the event.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('sa');\n  el.agent = {\n    id: 'a1', role: 'Payments reader', task: 'Find the charge for each of the 14 refunds in the payout of 17 December and report any without a match.',\n    status: 'running', step: 'Looking up charge 9 of 14', stepIndex: 3, stepCount: 4, startedAt: Date.now() - 83_000, tokens: 18420, cost: 0.06, currency: 'EUR',\n    steps: [\n      { label: 'Read the payout of 17 December: 14 refunds', status: 'done', durationMs: 4000 },\n      { label: 'Listed the orders refunded since 10 December', status: 'done', durationMs: 11000 },\n      { label: 'Looking up charge 9 of 14', status: 'running' },\n      { label: 'Report refunds without a match', status: 'pending' },\n    ],\n  };\n  el.addEventListener('vg-subagent-toggle', (e) => { document.getElementById('sa-ev').textContent = `vg-subagent-toggle ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-subagent id=\"sa\" open></vg-subagent>\n<p id=\"sa-ev\">Fold or open it to see the event.</p>\n<script type=\"module\">\n  const el = document.getElementById('sa');\n  el.agent = {\n    id: 'a1', role: 'Payments reader', task: 'Find the charge for each of the 14 refunds in the payout of 17 December and report any without a match.',\n    status: 'running', step: 'Looking up charge 9 of 14', stepIndex: 3, stepCount: 4, startedAt: Date.now() - 83_000, tokens: 18420, cost: 0.06, currency: 'EUR',\n    steps: [\n      { label: 'Read the payout of 17 December: 14 refunds', status: 'done', durationMs: 4000 },\n      { label: 'Listed the orders refunded since 10 December', status: 'done', durationMs: 11000 },\n      { label: 'Looking up charge 9 of 14', status: 'running' },\n      { label: 'Report refunds without a match', status: 'pending' },\n    ],\n  };\n  el.addEventListener('vg-subagent-toggle', (e) => { document.getElementById('sa-ev').textContent = `vg-subagent-toggle ${JSON.stringify(e.detail)}`; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Failed",
+   "note": "The error is said in words, the failed step is marked, and what never ran is shown as skipped.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-subagent id=\"sa\" open></vg-subagent>\n<script type=\"module\">\n  document.getElementById('sa').agent = {\n    id: 'a2', role: 'Carrier checker', task: 'Confirm with Colissimo whether parcel 6C1 5490 221 was returned to sender.',\n    status: 'failed', error: 'The carrier site asked for a login the agent does not have.', stepIndex: 2, stepCount: 3, elapsedMs: 42000, tokens: 6210, cost: 0.02, currency: 'EUR',\n    steps: [\n      { label: 'Opened the tracking page', status: 'done', durationMs: 3000 },\n      { label: 'Read the delivery history', status: 'failed', durationMs: 39000 },\n      { label: 'Summarise for the ticket', status: 'skipped' },\n    ],\n  };\n</script>",
+   "code": "<vg-subagent id=\"sa\" open></vg-subagent>\n<script type=\"module\">\n  document.getElementById('sa').agent = {\n    id: 'a2', role: 'Carrier checker', task: 'Confirm with Colissimo whether parcel 6C1 5490 221 was returned to sender.',\n    status: 'failed', error: 'The carrier site asked for a login the agent does not have.', stepIndex: 2, stepCount: 3, elapsedMs: 42000, tokens: 6210, cost: 0.02, currency: 'EUR',\n    steps: [\n      { label: 'Opened the tracking page', status: 'done', durationMs: 3000 },\n      { label: 'Read the delivery history', status: 'failed', durationMs: 39000 },\n      { label: 'Summarise for the ticket', status: 'skipped' },\n    ],\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Done and compact",
+   "note": "A finished sub-agent closed, then the same one as a compact row: the row itself is the toggle.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <vg-subagent id=\"sa1\"></vg-subagent>\n  <vg-subagent id=\"sa2\" compact></vg-subagent>\n</div>\n<script type=\"module\">\n  const agent = {\n    id: 'b5', role: 'Duplicate finder', task: 'Find refunds issued twice in the last 30 days.',\n    status: 'done', step: 'No duplicate found', stepIndex: 2, stepCount: 2, elapsedMs: 27000, tokens: 4300, cost: 0.01, currency: 'EUR',\n    steps: [\n      { label: 'Listed 212 refunds from the last 30 days', status: 'done', durationMs: 6000 },\n      { label: 'Compared them pairwise by order and amount', status: 'done', durationMs: 21000 },\n    ],\n  };\n  document.getElementById('sa1').agent = agent;\n  document.getElementById('sa2').agent = { ...agent, id: 'b5c' };\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <vg-subagent id=\"sa1\"></vg-subagent>\n  <vg-subagent id=\"sa2\" compact></vg-subagent>\n</div>\n<script type=\"module\">\n  const agent = {\n    id: 'b5', role: 'Duplicate finder', task: 'Find refunds issued twice in the last 30 days.',\n    status: 'done', step: 'No duplicate found', stepIndex: 2, stepCount: 2, elapsedMs: 27000, tokens: 4300, cost: 0.01, currency: 'EUR',\n    steps: [\n      { label: 'Listed 212 refunds from the last 30 days', status: 'done', durationMs: 6000 },\n      { label: 'Compared them pairwise by order and amount', status: 'done', durationMs: 21000 },\n    ],\n  };\n  document.getElementById('sa1').agent = agent;\n  document.getElementById('sa2').agent = { ...agent, id: 'b5c' };\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "running",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "delegate worker child task progress multi-agent",
+ "registry": "agent-ux-subagent",
+ "file": "agent/subagent.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "agent",
+   "attr": "agent",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ id, role, task, status: 'queued'|'running'|'waiting'|'done'|'failed', step?, stepIndex?, stepCount?, startedAt?, elapsedMs?, tokens?, cost?, currency?, error?, steps?: [{ label, status, durationMs? }] }"
+  },
+  {
+   "name": "compact",
+   "attr": "compact",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "One-line row form, for lists"
+  },
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Last steps shown"
+  },
+  {
+   "name": "last",
+   "attr": "last",
+   "type": "Number",
+   "default": "5",
+   "reflect": false,
+   "doc": "How many of the last steps to show"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-subagent-toggle",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-after.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop (<code>vg-subagent</code>)</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>agent</code></td><td>object</td><td></td><td><code>{ id, role, task, status: 'queued'|'running'|'waiting'|'done'|'failed', step?, stepIndex?, stepCount?, startedAt?, elapsedMs?, tokens?, cost?, currency?, error?, steps?: [{ label, status, durationMs? }] }</code></td></tr><tr><td><code>compact</code></td><td>boolean</td><td><code>false</code></td><td>One-line row; the row is the toggle</td></tr><tr><td><code>open</code></td><td>boolean</td><td><code>false</code></td><td>Last steps shown (reflected)</td></tr><tr><td><code>last</code></td><td>number</td><td><code>5</code></td><td>How many of the last steps to list</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop (<code>vg-subagent-group</code>)</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>agents</code></td><td>array</td><td><code>[]</code></td><td>Same objects; each renders as a compact row</td></tr><tr><td><code>label</code></td><td>string</td><td><code>Sub-agents</code></td><td>What was delegated</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th></tr></thead><tbody><tr><td><code>vg-subagent-toggle</code></td><td><code>{ id, open }</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Elapsed time ticks every second while <code>status</code> is <code>running</code> and <code>startedAt</code> is set; pass <code>elapsedMs</code> for a fixed value.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_after-util.js",
+  "agent/_tiers.js",
+  "agent/subagent.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-subagent",
+  "url": "https://agent-ux.example/registry/r/agent-ux-subagent.json",
+  "wrapper": "registry/react/subagent.tsx",
+  "target": "components/agent-ux/subagent.tsx",
+  "component": "VgSubagent",
+  "handlers": [
+   "onToggle"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-steps",
+ "next": "vg-subagent-group"
+}

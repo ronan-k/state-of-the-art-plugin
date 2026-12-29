@@ -1,0 +1,30 @@
+<vg-example id="overview" title="Type it or pick it" note="“friday”, “24/12” and “24 dec” all work. In the month: arrows, Page Up and Page Down, Escape." width="400" card>
+  <div style="min-height: 420px">
+    <vg-date-field id="df" label="Delivery day" name="day" value="2026-12-24" min="2026-12-22" today="2026-12-22" locale="en-GB"></vg-date-field>
+    <p class="ex-ev" id="df-ev" data-nocode data-nocard style="margin-top: 12px"></p>
+  </div>
+  <script type="module">
+    const field = document.getElementById('df');
+    field.addEventListener('vg-field-change', (e) => { document.getElementById('df-ev').textContent = `vg-field-change: ${e.detail.value}`; });
+    queueMicrotask(() => field.show());
+  </script>
+</vg-example>
+
+<vg-example id="states" title="Empty, filled, refused" note="A day out of range is named, with the first one that works." width="400">
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-date-field label="Best before" name="best" optional locale="en-GB"></vg-date-field>
+      <vg-date-field label="Fitting" name="fitting" value="2027-01-14" locale="en-GB" filled filled-note="First free morning at the workshop"></vg-date-field>
+      <vg-date-field label="Collection" name="collect" value="2026-12-20" locale="en-GB" error="Choose 22/12/2026 or later"></vg-date-field>
+    </div>
+  </div>
+</vg-example>
+
+<vg-example id="french" title="In French" note="Under lang=&quot;fr&quot; the words, the month and what can be typed are French: “demain”, “vendredi prochain”, “24 déc”, “dans 3 jours”." width="400">
+  <div class="ex-panel" lang="fr">
+    <div class="ex-stack-lg">
+      <vg-date-field label="Jour de livraison" name="livraison" today="2026-12-22" required></vg-date-field>
+      <vg-date-field label="À consommer avant" name="dlc" value="2027-01-14" today="2026-12-22" optional></vg-date-field>
+    </div>
+  </div>
+</vg-example>

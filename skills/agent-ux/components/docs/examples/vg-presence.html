@@ -1,0 +1,74 @@
+<vg-example id="states" title="Eight states, one trace" note="Each state is a different geometry of the same seven strokes, so states are told apart without motion and without colour. Offline is the only one that leaves the agent colour." width="620" card>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--vg-s-8) var(--vg-s-5); justify-items: center; text-align: center">
+    <div><vg-presence size="96" state="idle"></vg-presence><p class="ex-label" style="margin: 0">Idle</p></div>
+    <div><vg-presence size="96" state="listening" level="0.5"></vg-presence><p class="ex-label" style="margin: 0">Listening</p></div>
+    <div><vg-presence size="96" state="thinking"></vg-presence><p class="ex-label" style="margin: 0">Thinking</p></div>
+    <div><vg-presence size="96" state="speaking" level="0.6"></vg-presence><p class="ex-label" style="margin: 0">Speaking</p></div>
+    <div><vg-presence size="96" state="acting"></vg-presence><p class="ex-label" style="margin: 0">Acting</p></div>
+    <div><vg-presence size="96" state="waiting"></vg-presence><p class="ex-label" style="margin: 0">Waiting</p></div>
+    <div><vg-presence size="96" state="error"></vg-presence><p class="ex-label" style="margin: 0">Error</p></div>
+    <div><vg-presence size="96" state="offline"></vg-presence><p class="ex-label" style="margin: 0">Offline</p></div>
+  </div>
+</vg-example>
+
+<vg-example id="bench" title="Switch state, move the level" note="Change state twice quickly: the second transition starts from wherever the strokes are. Listening and speaking follow the level; acting shows real progress when the step reports it." width="560">
+  <div class="ex-row-center">
+    <vg-presence id="pr" size="96" state="listening" level="0.4"></vg-presence>
+    <div class="ex-row-center">
+      <vg-presence class="pr-mini" size="40" state="listening" level="0.4" decorative></vg-presence>
+      <vg-presence class="pr-mini" size="24" state="listening" level="0.4" decorative></vg-presence>
+      <vg-presence class="pr-mini" size="16" state="listening" level="0.4" decorative></vg-presence>
+    </div>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" data-state="idle">Idle</button>
+    <button type="button" data-state="listening" aria-pressed="true">Listening</button>
+    <button type="button" data-state="thinking">Thinking</button>
+    <button type="button" data-state="speaking">Speaking</button>
+    <button type="button" data-state="acting">Acting, 60 %</button>
+    <button type="button" data-state="waiting">Waiting</button>
+    <button type="button" data-state="error">Error</button>
+    <button type="button" id="pr-reset">Reset</button>
+    <p class="ex-ev" id="pr-ev">currentLabel: Listening</p>
+  </div>
+  <script type="module">
+    const marks = [document.getElementById('pr'), ...document.querySelectorAll('.pr-mini')];
+    // A stand-in for a microphone level: a real app passes analyser values about 20 times a second.
+    let t = 0;
+    setInterval(() => {
+      t += 50;
+      const level = Math.min(1, Math.abs(Math.sin(t * 0.011)) * (0.45 + 0.55 * Math.abs(Math.sin(t * 0.0027))) + 0.05);
+      for (const m of marks) m.level = level;
+    }, 50);
+  </script>
+  <script type="module" data-nocode>
+    const marks = [document.getElementById('pr'), ...document.querySelectorAll('.pr-mini')];
+    const ev = document.getElementById('pr-ev');
+    const buttons = [...document.querySelectorAll('[data-state]')];
+    const set = (state) => {
+      for (const m of marks) { m.state = state; m.progress = state === 'acting' ? 0.6 : -1; }
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.state === state)));
+      ev.textContent = `currentLabel: ${marks[0].currentLabel}`;
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => set(b.dataset.state)));
+    document.getElementById('pr-reset').addEventListener('click', () => set('listening'));
+  </script>
+</vg-example>
+
+<vg-example id="sizes" title="Four sizes" note="16, 24, 40 and 96 px; any other size snaps to the nearest. Small sizes thicken the stroke so the pose still reads." stage="center">
+  <div class="ex-row-center">
+    <vg-presence size="16" state="acting" label="Refunding order #4821"></vg-presence>
+    <vg-presence size="24" state="acting" label="Refunding order #4821"></vg-presence>
+    <vg-presence size="40" state="acting" label="Refunding order #4821"></vg-presence>
+    <vg-presence size="96" state="acting" label="Refunding order #4821"></vg-presence>
+  </div>
+</vg-example>
+
+<vg-example id="still" title="Still poses" note="still freezes each state on its static pose: no loop, no level following. It is exactly what a user with reduced motion sees." stage="center">
+  <div class="ex-row-center">
+    <vg-presence still size="40" state="listening" label="Listening"></vg-presence>
+    <vg-presence still size="40" state="thinking" label="Planning"></vg-presence>
+    <vg-presence still size="40" state="speaking" label="Replying"></vg-presence>
+    <vg-presence still size="40" state="waiting" label="Waiting for your approval"></vg-presence>
+  </div>
+</vg-example>

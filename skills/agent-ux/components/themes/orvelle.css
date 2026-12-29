@@ -1,0 +1,252 @@
+/* Maison Orvelle — editorial luxury house.
+   "Orvelle makes leather goods to order in one workshop; an exchange is handled like a
+   fitting: slowly, by name, in writing."
+
+   Type     Didot for titles, Baskerville for everything else, set larger than a tool would
+            dare; labels are small capitals tracked wide. No sans-serif anywhere.
+   Colour   Ink on ivory. The accent is black itself; the only chroma is in the three tiers,
+            muted like dyed leather: slate, bottle green, cognac.
+   Motion   Unhurried. Nothing travels: content cross-fades over 400 to 700 ms on an
+            over-damped spring, lists appear one line at a time, and a pressed button dims
+            instead of moving. */
+
+/* Off a Mac, the brand's own faces are missing. This name stands for fonts that Windows or Android already ship, resized to take
+   the room the Mac face takes. Nothing is downloaded: local() only. */
+@font-face { font-family: "Orvelle Text"; src: local("Palatino Linotype"), local("PalatinoLinotype-Roman"), local("Georgia"), local("Noto Serif"), local("NotoSerif"), local("NotoSerif-Regular"); font-weight: 100 500; size-adjust: 92%; }
+@font-face { font-family: "Orvelle Text"; src: local("Palatino Linotype Bold"), local("PalatinoLinotype-Bold"), local("Georgia Bold"), local("Georgia-Bold"), local("Noto Serif Bold"), local("NotoSerif-Bold"); font-weight: 600 900; size-adjust: 92%; }
+
+:root[data-brand="orvelle"] {
+  /* Type */
+  --vg-font-sans: Baskerville, "Baskerville Old Face", "Hoefler Text", "Iowan Old Style", "Orvelle Text", Georgia, "Times New Roman", serif;
+  --vg-font-display: Didot, "Bodoni 72", "Bodoni MT", "Sitka Banner", Georgia, "Noto Serif", "Times New Roman", serif;
+  --vg-font-mono: "Andale Mono", Menlo, Consolas, monospace;
+  --vg-text-2xs: 13px;
+  --vg-text-xs: 14.5px;
+  --vg-text-sm: 15.5px;
+  --vg-text-md: 17px;
+  --vg-text-lg: 20px;
+  --vg-text-xl: 26px;
+  --vg-text-2xl: 46px;
+  --vg-leading-tight: 1.15;
+  --vg-leading: 1.55;
+  --vg-tracking-caps: 0.18em;
+
+  /* Space: generous */
+  --vg-s-2: 5px;
+  --vg-s-3: 8px;
+  --vg-s-4: 11px;
+  --vg-s-5: 16px;
+  --vg-s-6: 22px;
+  --vg-s-7: 32px;
+  --vg-s-8: 44px;
+  --vg-s-9: 64px;
+
+  /* Shape: hairlines, no radius at all */
+  --vg-radius-sm: 0px;
+  --vg-radius: 0px;
+  --vg-radius-pill: 0px;
+  --vg-shadow-pop: 0 18px 50px rgb(30 20 10 / 0.16), 0 0 0 1px var(--vg-line-strong);
+  --vg-control-h: 42px;
+  --vg-control-h-sm: 32px;
+
+  --vg-btn-weight: 400;
+  --vg-btn-transform: uppercase;
+  --vg-btn-tracking: 0.12em;
+  --vg-tier-border-w: 1px;
+  --vg-tier-weight: 400;
+  --vg-tier-transform: uppercase;
+  --vg-tier-tracking: 0.12em;
+  --vg-caps-weight: 400;
+  --vg-heading-weight: 400;
+  --vg-heading-tracking: -0.01em;
+
+  /* Motion: unhurried, fades only */
+  --vg-dur-1: 200ms;
+  --vg-dur-2: 420ms;
+  --vg-dur-3: 700ms;
+  --vg-ease-out: cubic-bezier(0.33, 0, 0.15, 1);
+  --vg-ease-in-out: cubic-bezier(0.45, 0, 0.15, 1);
+  --vg-spring-snappy: cubic-bezier(0.3, 0.1, 0.2, 1);
+  --vg-spring-gentle: cubic-bezier(0.3, 0.1, 0.2, 1);
+  --vg-stagger-step: 120ms;
+  --vg-stagger-max: 480ms;
+  --vg-enter-distance: 0px;
+  --vg-exit-distance: 0px;
+  --vg-swap-distance: 0px;
+  --vg-press-scale: 1;
+  --vg-press-filter: opacity(0.6);
+
+  /* Colour, light: ink on ivory */
+  --vg-bg: #f7f3ea;
+  --vg-surface: #fffdf8;
+  --vg-surface-2: #efe8da;
+  --vg-line: #d9cfbc;
+  --vg-line-strong: #8e836f;
+  --vg-fg: #1a1613;
+  --vg-fg-2: #463e35;
+  --vg-fg-3: #5b5245;
+  --vg-ink: #1a1613;
+  --vg-ink-hover: #3a322b;
+  --vg-on-ink: #fffdf8;
+  --vg-ink-soft: #e9e1d2;
+  --vg-read: #5a5347;
+  --vg-read-soft: #eee8db;
+  --vg-write: #23533f;
+  --vg-write-soft: #e0ece4;
+  --vg-costly: #8f4310;
+  --vg-costly-soft: #f5e6d2;
+  --vg-ok: #2c5f3a;
+  --vg-ok-soft: #e2eedf;
+  --vg-warn: #7a5a0c;
+  --vg-warn-soft: #f3e9c6;
+  --vg-fail: #8e1f2b;
+  --vg-fail-soft: #f5e0dd;
+
+  /* Fields: a line to write on, no box */
+  --vg-field-border-w: 0 0 1px;
+  --vg-field-bg: transparent;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-arc: 0.16;
+  --vg-act-dot-size: 6px;
+  --vg-act-halo: 2px;
+  --vg-act-trail: line;
+  --vg-act-ring-w: 1px;
+
+  /* Anatomy: a letter, not a card. No box: a double rule above, everything on the centre line, leaders between label and value */
+  --vg-page-image: none;
+  --vg-frame-bg: transparent;
+  --vg-frame-image:
+    linear-gradient(var(--vg-fg), var(--vg-fg)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--vg-fg), var(--vg-fg)) 0 4px / 100% 1px no-repeat,
+    linear-gradient(var(--vg-fg), var(--vg-fg)) 0 100% / 100% 1px no-repeat;
+  --vg-frame-border: 0 solid transparent;
+  --vg-frame-radius: 0px;
+  --vg-head-pad: 4px;
+  --vg-mark-top: 0px;
+  --vg-mark-left: calc(50% - 3px);
+  --vg-mark-bottom: auto;
+  --vg-mark-w: 6px;
+  --vg-mark-h: 6px;
+  --vg-mark-radius: 50%;
+  --vg-mark-gap: 0px;
+  --vg-title-size: 33px;
+  --vg-title-align: center;
+  --vg-head-justify: center;
+  --vg-rows-cols: minmax(0, 1fr) auto;
+  --vg-kv-pad: 7px;
+  --vg-kv-rule: 1px dotted var(--vg-line-strong);
+  --vg-kv-justify: end;
+  --vg-foot-rule: 0 solid transparent;
+  --vg-actions-justify: center;
+
+  /* Voice mode: a dictated letter, the mark signs under it */
+  --vg-voice-mark-order: 3;
+  --vg-voice-mark-margin: 0;
+  --vg-voice-mark-scale: 0.62;
+  --vg-voice-disc-w: 72px;
+  --vg-voice-disc-h: 60px;
+  --vg-voice-disc-bg: transparent;
+  --vg-voice-disc-border: 0 solid transparent;
+  --vg-voice-disc-shadow: none;
+  --vg-voice-said-size: 32px;
+  --vg-voice-said-weight: 400;
+  --vg-voice-said-align: center;
+  --vg-voice-said-margin: 22px 0 0;
+  --vg-voice-key-bg: var(--vg-fg);
+  --vg-voice-key-h: 1px;
+  --vg-voice-key-weight: 400;
+  --vg-voice-key-style: italic;
+  --vg-voice-controls-gap: 0px;
+  --vg-voice-btn-radius: 0px;
+  --vg-voice-btn-flex: 1 1 0;
+}
+
+/* Dark: ivory on noir */
+:root[data-brand="orvelle"][data-theme="dark"] {
+  --vg-bg: #12100e;
+  --vg-surface: #1b1815;
+  --vg-surface-2: #25211c;
+  --vg-line: #36302a;
+  --vg-line-strong: #7a6f60;
+  --vg-fg: #f2eadb;
+  --vg-fg-2: #cac0ad;
+  --vg-fg-3: #afa593;
+  --vg-ink: #f2eadb;
+  --vg-ink-hover: #ffffff;
+  --vg-on-ink: #12100e;
+  --vg-ink-soft: #2e2921;
+  --vg-read: #b3aa9a;
+  --vg-read-soft: #26231f;
+  --vg-write: #8fc7a8;
+  --vg-write-soft: #17281f;
+  --vg-costly: #e0a167;
+  --vg-costly-soft: #33230f;
+  --vg-ok: #7fc08f;
+  --vg-ok-soft: #162819;
+  --vg-warn: #ddb45a;
+  --vg-warn-soft: #2e250d;
+  --vg-fail: #e88a7a;
+  --vg-fail-soft: #331814;
+  --vg-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.6), 0 0 0 1px var(--vg-line-strong);
+}
+
+/* ---- generated by `node themes/_sync.mjs` from the blocks above and themes/brand.js: do not edit below ---- */
+:root[data-brand="orvelle"] {
+  --vg-spring-snappy-dur: 666ms;
+  --vg-spring-gentle-dur: 864ms;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root[data-brand="orvelle"] {
+    --vg-spring-snappy: linear(0, 0.005 0.9%, 0.0186 1.8%, 0.0737 3.9%, 0.1481 6.01%, 0.3486 11.11%, 0.4477 13.81%, 0.5454 16.82%, 0.6289 19.82%, 0.7052 23.12%, 0.7669 26.43%, 0.8203 30.03%, 0.8648 33.93%, 0.9029 38.44%, 0.9319 43.24%, 0.9554 48.95%, 0.9727 55.56%, 0.9918 71.77%, 1);
+    --vg-spring-gentle: linear(0, 0.0147 1.5%, 0.0669 3.5%, 0.1396 5.5%, 0.3331 10.25%, 0.4379 13%, 0.5387 16%, 0.6244 19%, 0.701 22.25%, 0.7629 25.5%, 0.8159 29%, 0.8623 33%, 0.9009 37.5%, 0.9313 42.5%, 0.955 48.25%, 0.9721 54.75%, 0.9916 71%, 1);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-brand="orvelle"]:not([data-theme="light"]) {
+    --vg-bg: #12100e;
+    --vg-surface: #1b1815;
+    --vg-surface-2: #25211c;
+    --vg-line: #36302a;
+    --vg-line-strong: #7a6f60;
+    --vg-fg: #f2eadb;
+    --vg-fg-2: #cac0ad;
+    --vg-fg-3: #afa593;
+    --vg-ink: #f2eadb;
+    --vg-ink-hover: #ffffff;
+    --vg-on-ink: #12100e;
+    --vg-ink-soft: #2e2921;
+    --vg-read: #b3aa9a;
+    --vg-read-soft: #26231f;
+    --vg-write: #8fc7a8;
+    --vg-write-soft: #17281f;
+    --vg-costly: #e0a167;
+    --vg-costly-soft: #33230f;
+    --vg-ok: #7fc08f;
+    --vg-ok-soft: #162819;
+    --vg-warn: #ddb45a;
+    --vg-warn-soft: #2e250d;
+    --vg-fail: #e88a7a;
+    --vg-fail-soft: #331814;
+    --vg-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.6), 0 0 0 1px var(--vg-line-strong);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-brand="orvelle"] {
+    --vg-dur-1: 0ms;
+    --vg-dur-2: 0ms;
+    --vg-dur-3: 0ms;
+    --vg-spring-snappy-dur: 0ms;
+    --vg-spring-gentle-dur: 0ms;
+    --vg-spring-firm-dur: 0ms;
+    --vg-spring-playful-dur: 0ms;
+    --vg-stagger-step: 0ms;
+    --vg-stagger-max: 0ms;
+    --vg-enter-distance: 0px;
+    --vg-exit-distance: 0px;
+    --vg-swap-distance: 0px;
+    --vg-press-scale: 1;
+    --vg-press-x: 0px;
+    --vg-press-y: 0px;
+  }
+}

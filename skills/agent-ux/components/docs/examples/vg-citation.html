@@ -1,0 +1,36 @@
+<vg-example id="overview" title="Markers in a sentence" note="Each number is a button: click, Enter or keyboard focus shows the source card, Escape closes it. The card starts at its marker and stays inside its paragraph." card>
+  <div class="ex-prose">
+    <p>Camille Durand reported the damage two days after delivery<vg-citation id="c1" index="1"></vg-citation>, inside the 14 days the policy allows<vg-citation id="c2" index="2"></vg-citation>. The order is under 100 €, so nothing has to be sent back<vg-citation id="c3" index="2"></vg-citation>.</p>
+    <p>The charge is still fully refundable<vg-citation id="c4" index="3"></vg-citation>.</p>
+  </div>
+  <script type="module">
+    const now = Date.now(), min = 60_000;
+    const policy = { id: 'p', kind: 'doc', title: 'Refund policy, section 3: damaged on arrival', url: 'https://help.maison-lune.example/policies/refunds#damaged', snippet: 'A full refund is due when damage is reported with a photo within 14 days of delivery. No return is required under 100 €.', retrievedAt: now - 7 * min };
+    document.getElementById('c1').source = { id: 't', kind: 'web', title: 'Colissimo tracking 6C1 5490 221', url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C15490221', snippet: 'Delivered 9 Dec, 11:42. Signed for by the recipient.', retrievedAt: now - 8 * min };
+    document.getElementById('c2').source = policy;
+    document.getElementById('c3').source = policy;
+    const c4 = document.getElementById('c4');
+    c4.source = { id: 'c', kind: 'tool', title: 'payments.lookup', snippet: 'charge ch_3QK…81f · 84,00 EUR · refundable: true · refunded: 0', retrievedAt: now - 6 * min };
+    // Shown open so the card is visible without a click.
+    c4.open = true;
+  </script>
+</vg-example>
+
+<vg-example id="closed" title="Closed, with an event" note="All markers closed, as a reader first sees them. Opening one reports which source it shows.">
+  <div class="ex-prose">
+    <p>The parcel for order #4830 was promised by 5 December<vg-citation id="c1" index="1"></vg-citation> and delivered on 14 December<vg-citation id="c2" index="2"></vg-citation>. Policy version 7 refunds deliveries more than seven days late in full<vg-citation id="c3" index="3"></vg-citation>.</p>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <p class="ex-ev" id="cit-ev">Open a marker to see the event.</p>
+  </div>
+  <script type="module">
+    const now = Date.now(), min = 60_000;
+    const set = (id, source) => { document.getElementById(id).source = source; };
+    set('c1', { id: 'a', kind: 'record', title: 'Order #4830', url: 'https://desk.maison-lune.example/orders/4830', snippet: 'Promised by 5 Dec · 46,00 € · half by gift card.', retrievedAt: now - 4 * min });
+    set('c2', { id: 'b', kind: 'web', title: 'Colissimo tracking 6C1 7720 018', url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C17720018', snippet: 'Delivered 14 Dec, 09:10.', retrievedAt: now - 4 * min });
+    set('c3', { id: 'c', kind: 'doc', title: 'Refund policy, section 5: late delivery', url: 'https://help.maison-lune.example/policies/refunds#late', snippet: 'More than seven days late: refund in full on request, the customer keeps the item.', retrievedAt: now - 3 * min });
+    document.addEventListener('vg-citation-toggle', (e) => {
+      document.getElementById('cit-ev').textContent = `vg-citation-toggle { open: ${e.detail.open}, index: ${e.detail.index}, source: "${e.detail.source?.title}" }`;
+    });
+  </script>
+</vg-example>

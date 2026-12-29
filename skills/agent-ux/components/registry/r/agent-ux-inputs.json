@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-ux-inputs",
+  "type": "registry:lib",
+  "title": "Agent UX inputs",
+  "description": "The inputs library whole: the fields a person or an assistant fills, with its index.js and the wrappers of its parts.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://agent-ux.example/registry/r/agent-ux-core.json",
+    "https://agent-ux.example/registry/r/agent-ux-autocomplete.json",
+    "https://agent-ux.example/registry/r/agent-ux-checkbox.json",
+    "https://agent-ux.example/registry/r/agent-ux-code-field.json",
+    "https://agent-ux.example/registry/r/agent-ux-date-field.json",
+    "https://agent-ux.example/registry/r/agent-ux-file-field.json",
+    "https://agent-ux.example/registry/r/agent-ux-search-field.json",
+    "https://agent-ux.example/registry/r/agent-ux-select.json",
+    "https://agent-ux.example/registry/r/agent-ux-tag-input.json",
+    "https://agent-ux.example/registry/r/agent-ux-text-field.json"
+  ],
+  "files": [
+    {
+      "path": "inputs/index.js",
+      "content": "// Inputs: everything a person types, picks or uploads.\nexport { VgTextField } from './text-field.js';\nexport { VgCodeField } from './code-field.js';\nexport { VgSearchField } from './search-field.js';\nexport { VgAutocomplete } from './autocomplete.js';\nexport { VgSelect } from './select.js';\nexport { VgDateField } from './date-field.js';\nexport { VgFileField } from './file-field.js';\nexport { VgCheckbox } from './checkbox.js';\nexport { VgTagInput } from './tag-input.js';\n",
+      "type": "registry:file",
+      "target": "components/agent-ux/kit/inputs/index.js"
+    }
+  ]
+}

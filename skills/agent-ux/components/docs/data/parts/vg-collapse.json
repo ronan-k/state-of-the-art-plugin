@@ -1,0 +1,145 @@
+{
+ "tag": "vg-collapse",
+ "name": "Collapse",
+ "d": "Animated disclosure of content whose height is not known",
+ "lib": "motion",
+ "code": "MO·01",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Why the agent proposes it",
+   "note": "Content of unknown height opens under the button that names it. Any button with aria-controls pointing at the collapse toggles it and gets aria-expanded. Closed content is inert, so Tab skips the link inside. Click twice quickly: it turns around mid-way.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium ex-stack\">\n  <button type=\"button\" class=\"ex-btn vg-pressable\" aria-controls=\"why-4821\" aria-expanded=\"true\">Why refund order #4821 to Camille Durand, 84,00 €</button>\n  <vg-collapse id=\"why-4821\" open>\n    <ol class=\"ex-prose\">\n      <li>The parcel was delivered 6 days ago, inside the 30-day window.</li>\n      <li>Camille sent two photos of a cracked base; the carrier logged damage at the depot.</li>\n      <li>84,00 € is under the 150,00 € limit for refunds without a return.</li>\n    </ol>\n    <a href=\"#policy\">Read the refund policy, section 4.2</a>\n  </vg-collapse>\n</div>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"cl-replay\">Close and open again</button>\n  <p class=\"ex-ev\" id=\"cl-ev\">Toggle to see the event.</p>\n</div>\n<script type=\"module\" data-nocode>\n  const el = document.getElementById('why-4821');\n  const ev = document.getElementById('cl-ev');\n  el.addEventListener('vg-toggle', (e) => { ev.textContent = `vg-toggle ${JSON.stringify(e.detail)}`; });\n  document.getElementById('cl-replay').addEventListener('click', () => {\n    el.toggle(false);\n    setTimeout(() => el.toggle(true), 450);\n  });\n</script>",
+   "code": "<div class=\"ex-panel ex-medium ex-stack\">\n  <button type=\"button\" class=\"ex-btn vg-pressable\" aria-controls=\"why-4821\" aria-expanded=\"true\">Why refund order #4821 to Camille Durand, 84,00 €</button>\n  <vg-collapse id=\"why-4821\" open>\n    <ol class=\"ex-prose\">\n      <li>The parcel was delivered 6 days ago, inside the 30-day window.</li>\n      <li>Camille sent two photos of a cracked base; the carrier logged damage at the depot.</li>\n      <li>84,00 € is under the 150,00 € limit for refunds without a return.</li>\n    </ol>\n    <a href=\"#policy\">Read the refund policy, section 4.2</a>\n  </vg-collapse>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long content, opened later",
+   "note": "Closed at first, with five reasons and a long heading. The height is never measured: the grid row goes from 0fr to 1fr, so any amount of content opens in the same 200 ms.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium ex-stack\">\n  <button type=\"button\" class=\"ex-btn vg-pressable\" aria-controls=\"why-6102\" aria-expanded=\"false\">Why decline order #6102 for Idris Okonkwo-Fairweather, second request this month, 312,40 €</button>\n  <vg-collapse id=\"why-6102\">\n    <ol class=\"ex-prose\">\n      <li>The order was delivered 47 days ago, outside the 30-day window.</li>\n      <li>312,40 € is over the 150,00 € limit, so a person on the desk has to approve it.</li>\n      <li>The first request on 2 December was declined for the same reason and Idris was offered a repair.</li>\n      <li>No photos or carrier report are attached to ticket #9920.</li>\n      <li>The repair offer is still open until 30 January; the agent proposes to send it again rather than refund.</li>\n    </ol>\n    <a href=\"#ticket-9920\">Open ticket #9920</a>\n  </vg-collapse>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"cl-replay\">Open and close</button>\n</div>\n<script type=\"module\" data-nocode>\n  const el = document.getElementById('why-6102');\n  document.getElementById('cl-replay').addEventListener('click', () => {\n    el.toggle(true);\n    setTimeout(() => el.toggle(false), 1200);\n  });\n</script>",
+   "code": "<div class=\"ex-panel ex-medium ex-stack\">\n  <button type=\"button\" class=\"ex-btn vg-pressable\" aria-controls=\"why-6102\" aria-expanded=\"false\">Why decline order #6102 for Idris Okonkwo-Fairweather, second request this month, 312,40 €</button>\n  <vg-collapse id=\"why-6102\">\n    <ol class=\"ex-prose\">\n      <li>The order was delivered 47 days ago, outside the 30-day window.</li>\n      <li>312,40 € is over the 150,00 € limit, so a person on the desk has to approve it.</li>\n      <li>The first request on 2 December was declined for the same reason and Idris was offered a repair.</li>\n      <li>No photos or carrier report are attached to ticket #9920.</li>\n      <li>The repair offer is still open until 30 January; the agent proposes to send it again rather than refund.</li>\n    </ol>\n    <a href=\"#ticket-9920\">Open ticket #9920</a>\n  </vg-collapse>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "manual",
+   "title": "The host decides",
+   "note": "vg-toggle is cancelable. Here the details stay shut while the refund is running: the host prevents the event and says why, then lets it open once the refund is done.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-medium ex-stack\">\n  <button type=\"button\" class=\"ex-btn vg-pressable\" aria-controls=\"det\" aria-expanded=\"false\">Show the refund details</button>\n  <p class=\"ex-prose\" id=\"det-msg\">Refund running: 84,00 € to the card ending 4410.</p>\n  <vg-collapse id=\"det\">\n    <p class=\"ex-prose\">Refund rf_20931 accepted by the payment gateway at 16:20 after one retry. It reaches Camille Durand’s card in 3 to 5 working days.</p>\n  </vg-collapse>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"det-done\">Finish the refund</button>\n  <button type=\"button\" id=\"det-reset\">Reset</button>\n</div>\n<script type=\"module\">\n  let running = true;\n  const el = document.getElementById('det');\n  const msg = document.getElementById('det-msg');\n  el.addEventListener('vg-toggle', (e) => {\n    if (running && e.detail.open) { e.preventDefault(); msg.textContent = 'Details open once the refund has gone through.'; }\n  });\n  window.finishRefund = () => { running = false; msg.textContent = 'Refunded 84,00 € to Camille Durand.'; };\n  window.resetRefund = () => { running = true; el.open = false; msg.textContent = 'Refund running: 84,00 € to the card ending 4410.'; };\n</script>\n<script type=\"module\" data-nocode>\n  document.getElementById('det-done').addEventListener('click', () => window.finishRefund());\n  document.getElementById('det-reset').addEventListener('click', () => window.resetRefund());\n</script>",
+   "code": "<div class=\"ex-panel ex-medium ex-stack\">\n  <button type=\"button\" class=\"ex-btn vg-pressable\" aria-controls=\"det\" aria-expanded=\"false\">Show the refund details</button>\n  <p class=\"ex-prose\" id=\"det-msg\">Refund running: 84,00 € to the card ending 4410.</p>\n  <vg-collapse id=\"det\">\n    <p class=\"ex-prose\">Refund rf_20931 accepted by the payment gateway at 16:20 after one retry. It reaches Camille Durand’s card in 3 to 5 working days.</p>\n  </vg-collapse>\n</div>\n\n<script type=\"module\">\n  let running = true;\n  const el = document.getElementById('det');\n  const msg = document.getElementById('det-msg');\n  el.addEventListener('vg-toggle', (e) => {\n    if (running && e.detail.open) { e.preventDefault(); msg.textContent = 'Details open once the refund has gone through.'; }\n  });\n  window.finishRefund = () => { running = false; msg.textContent = 'Refunded 84,00 € to Camille Durand.'; };\n  window.resetRefund = () => { running = true; el.open = false; msg.textContent = 'Refund running: 84,00 € to the card ending 4410.'; };\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "accordion disclosure expand details toggle",
+ "registry": "agent-ux-collapse",
+ "file": "motion/collapse.js",
+ "module": "motion/index.js",
+ "props": [
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": true,
+   "doc": "Shown when true. Closed content is inert and hidden from assistive tech."
+  },
+  {
+   "name": "manual",
+   "attr": "manual",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": false,
+   "doc": "Do not wire buttons that point here with aria-controls; the host toggles `open` itself."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-toggle",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "motion/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Animated disclosure of content of unknown height. Interruptible: it is a CSS transition, so a second toggle turns around from where it is. Siblings are pushed by the natural flow only.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>open</code></td><td>Boolean</td><td>false</td><td>Shown when true. Reflected</td></tr><tr><td><code>manual</code></td><td>Boolean</td><td>false</td><td>Do not wire <code>aria-controls</code> buttons; the host sets <code>open</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-toggle</code></td><td><code>{ open }</code></td><td>Cancelable. Fired by <code>toggle()</code> and by controller clicks, before the change</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "slots",
+    "html": "<table><thead><tr><th scope=\"col\">Slot</th><th scope=\"col\"></th></tr></thead><tbody><tr><td>default</td><td>The content</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Methods: <code>toggle(force?)</code>; property <code>controllers</code> (the buttons that name it).</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: none of its own. Any <code>&lt;button aria-controls=&quot;id&quot;&gt;</code> in the same document or shadow root toggles it with Enter or Space and gets <code>aria-expanded</code>. Closed content is <code>inert</code> and <code>visibility: hidden</code>: not focusable, not read. Give the element an <code>id</code> (one is generated if missing, but a button needs to know it).</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "motion/collapse.js"
+ ],
+ "install": {
+  "item": "agent-ux-collapse",
+  "url": "https://agent-ux.example/registry/r/agent-ux-collapse.json",
+  "wrapper": "registry/react/collapse.tsx",
+  "target": "components/agent-ux/collapse.tsx",
+  "component": "VgCollapse",
+  "handlers": [
+   "onToggle"
+  ]
+ },
+ "usedBy": [
+  "vg-check-list",
+  "vg-disclosure"
+ ],
+ "usedIn": [],
+ "prev": "vg-toaster",
+ "next": "vg-motion-lab"
+}

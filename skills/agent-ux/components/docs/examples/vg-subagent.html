@@ -1,0 +1,54 @@
+<vg-example id="running" title="Running" note="A delegated sub-agent: its role, the task it was given, where it is, elapsed time, and tokens and cost when known. It opens on its last steps, and the elapsed time ticks." card>
+  <vg-subagent id="sa" open></vg-subagent>
+  <div class="ex-bar" data-nocode data-nocard>
+    <p class="ex-ev" id="sa-ev">Fold or open it to see the event.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('sa');
+    el.agent = {
+      id: 'a1', role: 'Payments reader', task: 'Find the charge for each of the 14 refunds in the payout of 17 December and report any without a match.',
+      status: 'running', step: 'Looking up charge 9 of 14', stepIndex: 3, stepCount: 4, startedAt: Date.now() - 83_000, tokens: 18420, cost: 0.06, currency: 'EUR',
+      steps: [
+        { label: 'Read the payout of 17 December: 14 refunds', status: 'done', durationMs: 4000 },
+        { label: 'Listed the orders refunded since 10 December', status: 'done', durationMs: 11000 },
+        { label: 'Looking up charge 9 of 14', status: 'running' },
+        { label: 'Report refunds without a match', status: 'pending' },
+      ],
+    };
+    el.addEventListener('vg-subagent-toggle', (e) => { document.getElementById('sa-ev').textContent = `vg-subagent-toggle ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="Failed" note="The error is said in words, the failed step is marked, and what never ran is shown as skipped.">
+  <vg-subagent id="sa" open></vg-subagent>
+  <script type="module">
+    document.getElementById('sa').agent = {
+      id: 'a2', role: 'Carrier checker', task: 'Confirm with Colissimo whether parcel 6C1 5490 221 was returned to sender.',
+      status: 'failed', error: 'The carrier site asked for a login the agent does not have.', stepIndex: 2, stepCount: 3, elapsedMs: 42000, tokens: 6210, cost: 0.02, currency: 'EUR',
+      steps: [
+        { label: 'Opened the tracking page', status: 'done', durationMs: 3000 },
+        { label: 'Read the delivery history', status: 'failed', durationMs: 39000 },
+        { label: 'Summarise for the ticket', status: 'skipped' },
+      ],
+    };
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Done and compact" note="A finished sub-agent closed, then the same one as a compact row: the row itself is the toggle.">
+  <div class="ex-stack">
+    <vg-subagent id="sa1"></vg-subagent>
+    <vg-subagent id="sa2" compact></vg-subagent>
+  </div>
+  <script type="module">
+    const agent = {
+      id: 'b5', role: 'Duplicate finder', task: 'Find refunds issued twice in the last 30 days.',
+      status: 'done', step: 'No duplicate found', stepIndex: 2, stepCount: 2, elapsedMs: 27000, tokens: 4300, cost: 0.01, currency: 'EUR',
+      steps: [
+        { label: 'Listed 212 refunds from the last 30 days', status: 'done', durationMs: 6000 },
+        { label: 'Compared them pairwise by order and amount', status: 'done', durationMs: 21000 },
+      ],
+    };
+    document.getElementById('sa1').agent = agent;
+    document.getElementById('sa2').agent = { ...agent, id: 'b5c' };
+  </script>
+</vg-example>

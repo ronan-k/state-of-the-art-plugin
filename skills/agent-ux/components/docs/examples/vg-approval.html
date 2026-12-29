@@ -1,0 +1,126 @@
+<vg-example id="waiting" title="Waiting for approval" note="One costly action, held until you answer. It says what will be sent, counts down to its expiry, and names who refuses the refund without your yes. Edit opens only the fields the request allows." card>
+  <vg-approval id="ap" enforced-by="Finance API" approve-label="Approve refund"></vg-approval>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="ap-reset">Reset</button>
+    <p class="ex-ev" id="ap-ev">Approve, edit or cancel to see the event.</p>
+  </div>
+  <script type="module">
+    const refund = () => ({
+      id: 'apr_7f3k', title: 'Refund 84,00 € to Camille Durand', tier: 'costly', tool: 'refunds.create',
+      toolLabel: 'Money goes back to the card used for order #4821',
+      consequence: 'Only Finance can reverse a refund.',
+      args: { order: '#4821', amount: 84, reason: 'damaged' },
+      fields: [
+        { name: 'amount', label: 'Amount in euros', type: 'number', min: 0.01, max: 84 },
+        { name: 'reason', label: 'Reason', type: 'select', options: [{ value: 'damaged', label: 'Arrived damaged' }, { value: 'late', label: 'Arrived late' }, { value: 'wrong', label: 'Wrong item' }] },
+      ],
+      expiresAt: Date.now() + 5 * 60000, status: 'pending',
+    });
+    const el = document.getElementById('ap');
+    const ev = document.getElementById('ap-ev');
+    const reset = () => { el.approval = refund(); ev.textContent = 'Approve, edit or cancel to see the event.'; };
+    reset();
+    el.addEventListener('vg-approval-resolve', (e) => {
+      ev.textContent = `vg-approval-resolve ${JSON.stringify({ decision: e.detail.decision, args: e.detail.args })}`;
+    });
+    document.getElementById('ap-reset').addEventListener('click', reset);
+  </script>
+</vg-example>
+
+<vg-example id="expiring" title="Expires while you watch" note="This request lapses in 20 seconds. Under 30 seconds the countdown changes tone and is announced once; at zero the buttons are disabled and nothing runs.">
+  <vg-approval id="ap" enforced-by="Mail gateway" approve-label="Send email"></vg-approval>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ap-reset">Reset</button>
+    <p class="ex-ev" id="ap-ev">Wait for it to expire, or answer first.</p>
+  </div>
+  <script type="module">
+    const email = () => ({
+      id: 'apr_9c1d', title: 'Email the refund confirmation to Camille Durand', tier: 'costly', tool: 'mail.send',
+      toolLabel: 'Send one email from refunds@maison-lune.example',
+      consequence: 'A sent email cannot be recalled.',
+      args: {
+        to: 'camille.durand@example.com',
+        subject: 'Your refund for order #4821',
+        body: 'Hello Camille, we are sorry the lamp arrived damaged. 84,00 € is on its way back to your card and should show within 3 to 5 working days.',
+      },
+      expiresAt: Date.now() + 20000, status: 'pending',
+    });
+    const el = document.getElementById('ap');
+    const ev = document.getElementById('ap-ev');
+    const reset = () => { el.approval = email(); ev.textContent = 'Wait for it to expire, or answer first.'; };
+    reset();
+    el.addEventListener('vg-approval-resolve', (e) => { ev.textContent = `vg-approval-resolve { decision: "${e.detail.decision}" }`; });
+    document.getElementById('ap-reset').addEventListener('click', reset);
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Approved with changes" note="Once answered the card is a record: the outcome in words, the tier worded in the past, and the arguments as they were sent.">
+  <vg-approval id="ap" enforced-by="Finance API" approve-label="Approve refund"></vg-approval>
+  <script type="module">
+    document.getElementById('ap').approval = {
+      id: 'apr_2b8q', title: 'Refund 46,00 € to Hugo Marchand', tier: 'costly', tool: 'refunds.create',
+      toolLabel: 'Money goes back to the card used for order #4830',
+      args: { order: '#4830', amount: '46,00 €', reason: 'Arrived late' },
+      expiresAt: Date.now() + 3 * 60000, status: 'edited',
+    };
+  </script>
+</vg-example>
+
+<vg-example id="cancelled" title="Cancelled and expired" note="Two ways a request ends without running. Both say plainly that nothing was done.">
+  <div class="ex-stack">
+    <vg-approval id="ap-cancel" enforced-by="Finance API"></vg-approval>
+    <vg-approval id="ap-expired" enforced-by="Mail gateway" approve-label="Send email"></vg-approval>
+  </div>
+  <script type="module">
+    document.getElementById('ap-cancel').approval = {
+      id: 'apr_5k2p', title: 'Refund 212,50 € to Bastien Leroy', tier: 'costly', tool: 'refunds.create',
+      args: { order: '#4907', amount: '212,50 €', reason: 'Parcel returned to sender' },
+      expiresAt: Date.now() + 60000, status: 'cancelled',
+    };
+    document.getElementById('ap-expired').approval = {
+      id: 'apr_3m7w', title: 'Email Nadia Benali about her replacement', tier: 'costly', tool: 'mail.send',
+      args: { to: 'nadia.benali@example.com', subject: 'Your replacement for order #4862' },
+      expiresAt: Date.now() - 60000, status: 'expired',
+    };
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing waiting" note="With no request the card says so in one line instead of leaving a blank box.">
+  <vg-approval></vg-approval>
+</vg-example>
+
+<vg-example id="long" title="Many details, long text" note="A reversible change with seven arguments, a long title and a long note: values wrap, and fields the request does not open stay fixed when you edit.">
+  <vg-approval id="ap" enforced-by="Help desk rules" approve-label="Apply changes"></vg-approval>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="ap-reset">Reset</button>
+    <p class="ex-ev" id="ap-ev">Open Edit to see which fields can change.</p>
+  </div>
+  <script type="module">
+    const change = () => ({
+      id: 'apr_8t1v', tier: 'write', tool: 'tickets.bulk_update',
+      title: 'Move 38 weekend tickets about late deliveries from the general queue to Returns, and tag them for the carrier report',
+      toolLabel: 'Update tickets in the help desk; each change can be undone for 2 hours',
+      args: {
+        tickets: '#9940 to #9977 (38 tickets)',
+        from: 'General',
+        to: 'Returns',
+        tag: 'Carrier delay, December',
+        assignee: 'Inès Roche',
+        priority: 'normal',
+        note: 'Customers say the parcels were stuck at the Lyon hub between 14 and 18 December. Do not promise a refund until the carrier confirms the delay for each parcel.',
+      },
+      fields: [
+        { name: 'to', label: 'Move to queue', type: 'select', options: ['Returns', 'Billing', 'General'] },
+        { name: 'assignee', label: 'Assign to', type: 'text' },
+        { name: 'note', label: 'Internal note', type: 'textarea', required: false, maxLength: 300 },
+      ],
+      expiresAt: Date.now() + 45 * 60000, status: 'pending',
+    });
+    const el = document.getElementById('ap');
+    const ev = document.getElementById('ap-ev');
+    const reset = () => { el.approval = change(); ev.textContent = 'Open Edit to see which fields can change.'; };
+    reset();
+    el.addEventListener('vg-approval-resolve', (e) => { ev.textContent = `vg-approval-resolve ${JSON.stringify({ decision: e.detail.decision, to: e.detail.args.to, assignee: e.detail.args.assignee })}`; });
+    document.getElementById('ap-reset').addEventListener('click', reset);
+  </script>
+</vg-example>

@@ -1,0 +1,182 @@
+<vg-example id="waiting" title="Waiting for approval" note="The run stopped at the costly step: the refund waits for a person, with the amount and reason still editable and the expiry counting down. The view only emits commands; the host holds the approve capability." card>
+  <vg-run-debug id="rd-wait"></vg-run-debug>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="rd-wait-reset">Reset</button>
+    <p class="ex-ev" id="rd-wait-ev">Approve, edit or cancel the refund to see the command and the agent’s answer.</p>
+  </div>
+  <script type="module">
+    import { createRunStore, createMockAgent, refundDeskScript, refundDeskGoal, selectPendingQuestion } from '../genui/index.js';
+
+    const view = document.getElementById('rd-wait');
+    const ev = document.getElementById('rd-wait-ev');
+    let store, agent, off;
+
+    function start() {
+      off?.();
+      if (agent && !['idle', 'finished', 'stopped', 'failed'].includes(agent.state.status)) agent.stop('restart');
+      store = createRunStore();
+      view.store = store;
+      agent = createMockAgent({ script: refundDeskScript, autonomy: 'approve', speed: 30 });
+      agent.on(store.dispatch);
+      // Answer the question for the reader, so the run reaches the refund approval.
+      off = store.subscribe((state) => {
+        const q = selectPendingQuestion(state);
+        if (q) agent.send({ type: 'question.answer', id: q.id, optionId: 'refund' });
+      });
+      agent.start(refundDeskGoal);
+    }
+
+    // Trusted host code: the user's decisions reach the agent here, and only here.
+    view.addEventListener('vg-debug-command', (e) => {
+      const c = e.detail;
+      let res;
+      if (c.type === 'approve') res = agent.approve(c.id, c.decision, c.args);
+      if (c.type === 'answer') res = agent.send({ type: 'question.answer', id: c.id, optionId: c.optionId, text: c.text });
+      if (c.type === 'plan') res = agent.send({ type: 'plan.decide', decision: c.decision });
+      if (c.type === 'undo') res = agent.undo(c.id);
+      ev.textContent = `vg-debug-command ${JSON.stringify(c)} → ${JSON.stringify(res)}`;
+    });
+    document.getElementById('rd-wait-reset').addEventListener('click', () => { start(); ev.textContent = 'Run restarted.'; });
+    start();
+  </script>
+</vg-example>
+
+<vg-example id="running" title="Running at real pace" note="Autonomy “alone” with refunds and emails pre-approved, so nothing waits: steps settle one by one, the agent’s text streams in with a caret and the budget line counts what each step cost.">
+  <vg-run-debug id="rd-run"></vg-run-debug>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="rd-run-reset">Replay</button>
+    <p class="ex-ev" id="rd-run-ev">The run starts on its own.</p>
+  </div>
+  <script type="module">
+    import { createRunStore, createMockAgent, refundDeskScript, refundDeskGoal } from '../genui/index.js';
+
+    const view = document.getElementById('rd-run');
+    const ev = document.getElementById('rd-run-ev');
+    let agent, off;
+
+    function start() {
+      off?.();
+      if (agent && !['idle', 'finished', 'stopped', 'failed'].includes(agent.state.status)) agent.stop('restart');
+      const store = createRunStore();
+      view.store = store;
+      // The compensation question is left out, so nothing waits for a person.
+      const script = { ...refundDeskScript, preApproved: ['refund', 'email'], steps: refundDeskScript.steps.filter((st) => !st.question) };
+      agent = createMockAgent({ script, autonomy: 'alone', speed: 0.7 });
+      agent.on(store.dispatch);
+      off = store.subscribe((state, event) => { if (event) ev.textContent = `last event: ${event.type}`; });
+      agent.start(refundDeskGoal);
+    }
+    view.addEventListener('vg-debug-command', (e) => {
+      const c = e.detail;
+      if (c.type === 'answer') agent.send({ type: 'question.answer', id: c.id, optionId: c.optionId, text: c.text });
+      if (c.type === 'undo') agent.undo(c.id);
+    });
+    document.getElementById('rd-run-reset').addEventListener('click', start);
+    start();
+  </script>
+</vg-example>
+
+<vg-example id="done" title="Finished run" note="Every step settled, two receipts, the summary in plain words. The label receipt keeps its Undo while the 90 second window lasts; the refund says who can reverse it.">
+  <vg-run-debug id="rd-done"></vg-run-debug>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="rd-done-reset">Reset</button>
+    <p class="ex-ev" id="rd-done-ev">Press Undo on the label receipt to see the agent’s answer.</p>
+  </div>
+  <script type="module">
+    import { createRunStore, createMockAgent, refundDeskScript, refundDeskGoal, selectPendingQuestion, selectPendingApproval } from '../genui/index.js';
+
+    const view = document.getElementById('rd-done');
+    const ev = document.getElementById('rd-done-ev');
+    let agent, off;
+
+    function start() {
+      off?.();
+      const store = createRunStore();
+      view.store = store;
+      agent = createMockAgent({ script: refundDeskScript, autonomy: 'approve', speed: 60 });
+      agent.on(store.dispatch);
+      off = store.subscribe((state) => {
+        const q = selectPendingQuestion(state);
+        if (q) agent.send({ type: 'question.answer', id: q.id, optionId: 'refund' });
+        const a = selectPendingApproval(state);
+        if (a) queueMicrotask(() => agent.approve(a.id));
+      });
+      agent.start(refundDeskGoal);
+    }
+    view.addEventListener('vg-debug-command', (e) => {
+      if (e.detail.type === 'undo') ev.textContent = `agent.undo('${e.detail.id}') → ${JSON.stringify(agent.undo(e.detail.id))}`;
+    });
+    document.getElementById('rd-done-reset').addEventListener('click', () => { start(); ev.textContent = 'Run replayed.'; });
+    start();
+  </script>
+</vg-example>
+
+<vg-example id="failed" title="A step failed" note="The payment provider timed out. The run stops there and says what was done before the failure and what was not; the open step is skipped, nothing is left half-shown.">
+  <vg-run-debug id="rd-fail"></vg-run-debug>
+  <script type="module">
+    import { createRunStore, createMockAgent } from '../genui/index.js';
+
+    const store = createRunStore();
+    document.getElementById('rd-fail').store = store;
+    const agent = createMockAgent({
+      autonomy: 'alone', speed: 40,
+      script: {
+        agent: 'Refund agent',
+        preApproved: ['refund'],
+        budget: { limit: { cost: 0.5 }, currency: 'EUR' },
+        steps: [
+          { id: 'history', label: 'Read order history', tool: 'orders.search', cost: 0.01, result: { match: 'order #4821' },
+            text: 'Found order #4821: a desk lamp, 84,00 €, delivered on 9 December.' },
+          { id: 'label', label: 'Label ticket as “Damaged item”', tool: 'tickets.label', tier: 'write', cost: 0.01,
+            receipt: { action: 'Labelled ticket as “Damaged item”', target: 'Ticket #9912', undoMs: 90000 } },
+          { id: 'refund', label: 'Refund order #4821', tool: 'payments.refund', tier: 'costly', taskType: 'refund', cost: 0.02,
+            fail: { error: 'Payment provider did not answer within 30 s' } },
+          { id: 'email', label: 'Email Camille Durand', tool: 'email.send', tier: 'costly', requires: ['refund'] },
+        ],
+      },
+    });
+    agent.on(store.dispatch);
+    agent.start('Refund Camille Durand for order #4821 and tell her.');
+  </script>
+</vg-example>
+
+<vg-example id="idle" title="Before a run" note="No store events yet: the view says so in each column instead of drawing empty boxes. Start runs the refund-desk script.">
+  <vg-run-debug id="rd-idle"></vg-run-debug>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="rd-idle-start">Start</button>
+    <button type="button" id="rd-idle-reset">Reset</button>
+    <p class="ex-ev" id="rd-idle-ev">Nothing sent to the agent yet.</p>
+  </div>
+  <script type="module">
+    import { createRunStore, createMockAgent, refundDeskScript, refundDeskGoal } from '../genui/index.js';
+
+    const view = document.getElementById('rd-idle');
+    const ev = document.getElementById('rd-idle-ev');
+    let store = createRunStore();
+    let agent = null;
+    view.store = store;
+
+    document.getElementById('rd-idle-start').addEventListener('click', () => {
+      if (agent) return;
+      agent = createMockAgent({ script: refundDeskScript, autonomy: 'approve' });
+      agent.on(store.dispatch);
+      ev.textContent = `agent.start(goal) → ${JSON.stringify(agent.start(refundDeskGoal))}`;
+    });
+    document.getElementById('rd-idle-reset').addEventListener('click', () => {
+      if (agent && !['idle', 'finished', 'stopped', 'failed'].includes(agent.state.status)) agent.stop('reset');
+      agent = null;
+      store = createRunStore();
+      view.store = store;
+      ev.textContent = 'Nothing sent to the agent yet.';
+    });
+    view.addEventListener('vg-debug-command', (e) => {
+      const c = e.detail;
+      if (!agent) return;
+      let res;
+      if (c.type === 'approve') res = agent.approve(c.id, c.decision, c.args);
+      if (c.type === 'answer') res = agent.send({ type: 'question.answer', id: c.id, optionId: c.optionId, text: c.text });
+      if (c.type === 'undo') res = agent.undo(c.id);
+      ev.textContent = `vg-debug-command ${JSON.stringify(c)} → ${JSON.stringify(res)}`;
+    });
+  </script>
+</vg-example>

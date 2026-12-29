@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-vg-locale="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="frame.css">
+<script>
+  /* Before the first paint: theme, brand pack, reduced motion. All from the address, nothing stored. */
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    var t = q.get('theme'); if (t === 'light' || t === 'dark') root.dataset.theme = t;
+    var b = q.get('brand');
+    if (!root.dataset.theme && (b === 'segfault' || b === 'lapcount')) root.dataset.theme = 'dark'; /* mode in themes/brand.js */
+    if (b && /^[a-z][a-z0-9-]*$/.test(b) && q.get('scope') !== 'phone') {
+      root.dataset.brand = b;
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../themes/' + b + '.css';
+      l.setAttribute('data-vg-brand', b); l.setAttribute('blocking', 'render'); document.head.appendChild(l);
+    }
+    if (q.get('fit')) root.classList.add('fr-fit-' + q.get('fit'));
+    if (q.get('rm') === '1') {
+      root.classList.add('fr-rm');
+      var mm = window.matchMedia.bind(window);
+      window.matchMedia = function (query) {
+        if (!/prefers-reduced-motion/.test(query)) return mm(query);
+        var on = /reduce/.test(query);
+        return { matches: on, media: query, onchange: null, addEventListener: function () {}, removeEventListener: function () {}, addListener: function () {}, removeListener: function () {}, dispatchEvent: function () { return false; } };
+      };
+    }
+  })();
+</script>
+<script type="module" src="frame.js"></script>
+</head>
+<body class="vg-page">
+<main id="stage" class="fr-stage"></main>
+</body>
+</html>

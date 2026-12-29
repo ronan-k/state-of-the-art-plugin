@@ -1,0 +1,47 @@
+<vg-example id="overview" title="Every consequential action" note="Append-only: who approved what, the arguments before and after an edit, the agent and the receipt. Each hash is built from the one before. Export what is filtered as CSV or JSON, built in the page." card>
+  <vg-audit-log id="au" run-href="#run/"></vg-audit-log>
+  <p class="ex-ev" id="au-ev" data-nocode data-nocard>Filter, export or open a run to see the event.</p>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    const el = document.getElementById('au');
+    el.entries = data.audit;
+    el.addEventListener('vg-audit-open', (e) => {
+      // Call e.preventDefault() to open e.detail.runId in your own view instead of following the link.
+    });
+  </script>
+  <script type="module" data-nocode>
+    const ev = document.getElementById('au-ev');
+    const el = document.getElementById('au');
+    el.addEventListener('vg-audit-filter', (e) => { ev.textContent = `vg-audit-filter ${JSON.stringify(e.detail)}`; });
+    el.addEventListener('vg-audit-export', (e) => { e.preventDefault(); ev.textContent = `vg-audit-export { format: "${e.detail.format}", filename: "${e.detail.filename}", count: ${e.detail.count} }`; });
+    el.addEventListener('vg-audit-open', (e) => { e.preventDefault(); ev.textContent = `vg-audit-open { runId: "${e.detail.runId}" }`; });
+  </script>
+</vg-example>
+
+<vg-example id="tampered" title="An old entry was changed" note="One refund's amount was rewritten after the fact without recomputing its hash. The link breaks at that entry and the log says so: what a later edit looks like. The hash is a presentation aid, not cryptographic proof.">
+  <vg-audit-log id="au"></vg-audit-log>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    const refunds = data.audit.filter((x) => x.tool === 'payments.refund' && x.outcome === 'done');
+    const target = refunds[refunds.length - 4];
+    document.getElementById('au').entries = data.audit.map((x) => (x === target ? { ...x, argsBefore: { ...x.argsBefore, amount: x.argsBefore.amount * 10 } } : x));
+  </script>
+</vg-example>
+
+<vg-example id="edited" title="Only edited approvals" note="Filtered to requests a person changed before approving, with the arguments before and after.">
+  <vg-audit-log id="au" decision="edited"></vg-audit-log>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    document.getElementById('au').entries = data.audit;
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing recorded yet" note="An empty log says when an entry is written.">
+  <vg-audit-log></vg-audit-log>
+</vg-example>

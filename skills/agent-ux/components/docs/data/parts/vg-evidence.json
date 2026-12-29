@@ -1,0 +1,144 @@
+{
+ "tag": "vg-evidence",
+ "name": "Evidence",
+ "d": "What a result rests on, laid out like a lab notebook",
+ "lib": "agent",
+ "code": "AG·08",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "What the result rests on",
+   "note": "Facts carry numbered source marks and open the source in place; assumptions sit apart, dashed, flagged as not verified. Beyond four facts the rest is one click away. Challenge asks the agent to re-check a point.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-evidence id=\"ev\"></vg-evidence>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <p class=\"ex-ev\" id=\"ev-log\">Challenge a point or re-run to see the event.</p>\n</div>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  const sources = [\n    { id: 's1', kind: 'record', title: 'Order #4821', url: 'https://desk.maison-lune.example/orders/4821', snippet: 'Desk lamp, brass · 84,00 € · paid 2 Dec by card ending 4410 · shipped 4 Dec with Colissimo.', retrievedAt: now - 9 * min },\n    { id: 's2', kind: 'web', title: 'Colissimo tracking 6C1 5490 221', url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C15490221', snippet: 'Delivered 9 Dec, 11:42. Signed for by the recipient.', retrievedAt: now - 8 * min },\n    { id: 's3', kind: 'file', title: 'photo-damage-1.jpg', url: 'https://desk.maison-lune.example/tickets/9912/files/1', snippet: 'Attached by the customer on 18 Dec. Shows a crack right across the lamp base, about 5 cm.', retrievedAt: now - 8 * min },\n    { id: 's4', kind: 'doc', title: 'Refund policy, section 3: damaged on arrival', url: 'https://help.maison-lune.example/policies/refunds#damaged', snippet: 'A full refund is due when damage is reported with a photo within 14 days of delivery. No return is required under 100 €.', retrievedAt: now - 7 * min },\n    { id: 's5', kind: 'tool', title: 'payments.lookup', snippet: 'charge ch_3QK…81f · 84,00 EUR · refundable: true · refunded: 0', retrievedAt: now - 6 * min },\n  ];\n  const el = document.getElementById('ev');\n  el.evidence = {\n    claim: 'Camille Durand is owed a full refund of 84,00\\u00a0€ for order #4821, with no return required.',\n    facts: [\n      { text: 'The order was paid in full: 84,00 € by card on 2 December.', sourceIds: ['s1', 's5'] },\n      { text: 'The parcel was delivered on 9 December and signed for.', sourceIds: ['s2'] },\n      { text: 'The customer reported the damage with a photo on 18 December, nine days after delivery.', sourceIds: ['s3'] },\n      { text: 'The policy gives a full refund for damage reported with a photo within 14 days.', sourceIds: ['s4'] },\n      { text: 'Orders under 100 € do not need to be sent back.', sourceIds: ['s4'] },\n      { text: 'No refund has been issued on this charge yet.', sourceIds: ['s5'] },\n      { text: 'The customer has had no other refund in the last 12 months.', sourceIds: [] },\n    ],\n    assumptions: [\n      { text: 'The damage happened in transit, not after delivery. The photo does not show the packaging.' },\n      { text: 'The photo is of the lamp from this order. The file carries no order reference.' },\n    ],\n    sources,\n  };\n  const log = document.getElementById('ev-log');\n  el.addEventListener('vg-evidence-challenge', (e) => { log.textContent = `vg-evidence-challenge { text: \"${e.detail.text}\" }`; });\n  el.addEventListener('vg-evidence-rerun', () => {\n    log.textContent = 'vg-evidence-rerun: the host re-runs; here it finishes after 2 s.';\n    setTimeout(() => { el.rerunning = false; log.textContent = 'Re-run finished: same conclusion, sources fetched again.'; }, 2000);\n  });\n</script>",
+   "code": "<vg-evidence id=\"ev\"></vg-evidence>\n<p id=\"ev-log\">Challenge a point or re-run to see the event.</p>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  const sources = [\n    { id: 's1', kind: 'record', title: 'Order #4821', url: 'https://desk.maison-lune.example/orders/4821', snippet: 'Desk lamp, brass · 84,00 € · paid 2 Dec by card ending 4410 · shipped 4 Dec with Colissimo.', retrievedAt: now - 9 * min },\n    { id: 's2', kind: 'web', title: 'Colissimo tracking 6C1 5490 221', url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C15490221', snippet: 'Delivered 9 Dec, 11:42. Signed for by the recipient.', retrievedAt: now - 8 * min },\n    { id: 's3', kind: 'file', title: 'photo-damage-1.jpg', url: 'https://desk.maison-lune.example/tickets/9912/files/1', snippet: 'Attached by the customer on 18 Dec. Shows a crack right across the lamp base, about 5 cm.', retrievedAt: now - 8 * min },\n    { id: 's4', kind: 'doc', title: 'Refund policy, section 3: damaged on arrival', url: 'https://help.maison-lune.example/policies/refunds#damaged', snippet: 'A full refund is due when damage is reported with a photo within 14 days of delivery. No return is required under 100 €.', retrievedAt: now - 7 * min },\n    { id: 's5', kind: 'tool', title: 'payments.lookup', snippet: 'charge ch_3QK…81f · 84,00 EUR · refundable: true · refunded: 0', retrievedAt: now - 6 * min },\n  ];\n  const el = document.getElementById('ev');\n  el.evidence = {\n    claim: 'Camille Durand is owed a full refund of 84,00\\u00a0€ for order #4821, with no return required.',\n    facts: [\n      { text: 'The order was paid in full: 84,00 € by card on 2 December.', sourceIds: ['s1', 's5'] },\n      { text: 'The parcel was delivered on 9 December and signed for.', sourceIds: ['s2'] },\n      { text: 'The customer reported the damage with a photo on 18 December, nine days after delivery.', sourceIds: ['s3'] },\n      { text: 'The policy gives a full refund for damage reported with a photo within 14 days.', sourceIds: ['s4'] },\n      { text: 'Orders under 100 € do not need to be sent back.', sourceIds: ['s4'] },\n      { text: 'No refund has been issued on this charge yet.', sourceIds: ['s5'] },\n      { text: 'The customer has had no other refund in the last 12 months.', sourceIds: [] },\n    ],\n    assumptions: [\n      { text: 'The damage happened in transit, not after delivery. The photo does not show the packaging.' },\n      { text: 'The photo is of the lamp from this order. The file carries no order reference.' },\n    ],\n    sources,\n  };\n  const log = document.getElementById('ev-log');\n  el.addEventListener('vg-evidence-challenge', (e) => { log.textContent = `vg-evidence-challenge { text: \"${e.detail.text}\" }`; });\n  el.addEventListener('vg-evidence-rerun', () => {\n    log.textContent = 'vg-evidence-rerun: the host re-runs; here it finishes after 2 s.';\n    setTimeout(() => { el.rerunning = false; log.textContent = 'Re-run finished: same conclusion, sources fetched again.'; }, 2000);\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing behind it",
+   "note": "A result with no fact and no source says so, and the one assumption it rests on is flagged as not verified.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-evidence id=\"ev\"></vg-evidence>\n<script type=\"module\">\n  document.getElementById('ev').evidence = {\n    claim: 'Bastien Leroy probably qualifies for a goodwill voucher.',\n    facts: [],\n    assumptions: [{ text: 'He has been a customer for more than two years.' }],\n    sources: [],\n  };\n</script>",
+   "code": "<vg-evidence id=\"ev\"></vg-evidence>\n<script type=\"module\">\n  document.getElementById('ev').evidence = {\n    claim: 'Bastien Leroy probably qualifies for a goodwill voucher.',\n    facts: [],\n    assumptions: [{ text: 'He has been a customer for more than two years.' }],\n    sources: [],\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "running",
+   "title": "Re-running",
+   "note": "While the host repeats the work the part says so and holds its buttons; the host sets rerunning back when the new result is in.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-evidence id=\"ev\" rerunning></vg-evidence>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  document.getElementById('ev').evidence = {\n    claim: 'Order #4830 arrived nine days late, so Hugo Marchand is owed 46,00 €.',\n    facts: [\n      { text: 'The order promised delivery by 5 December.', sourceIds: ['a'] },\n      { text: 'The carrier delivered it on 14 December.', sourceIds: ['b'] },\n    ],\n    assumptions: [],\n    sources: [\n      { id: 'a', kind: 'record', title: 'Order #4830', url: 'https://desk.maison-lune.example/orders/4830', snippet: 'Promised by 5 Dec · 46,00 € · half by gift card.', retrievedAt: now - 4 * min },\n      { id: 'b', kind: 'web', title: 'Colissimo tracking 6C1 7720 018', url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C17720018', snippet: 'Delivered 14 Dec, 09:10.', retrievedAt: now - 4 * min },\n    ],\n  };\n</script>",
+   "code": "<vg-evidence id=\"ev\" rerunning></vg-evidence>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  document.getElementById('ev').evidence = {\n    claim: 'Order #4830 arrived nine days late, so Hugo Marchand is owed 46,00 €.',\n    facts: [\n      { text: 'The order promised delivery by 5 December.', sourceIds: ['a'] },\n      { text: 'The carrier delivered it on 14 December.', sourceIds: ['b'] },\n    ],\n    assumptions: [],\n    sources: [\n      { id: 'a', kind: 'record', title: 'Order #4830', url: 'https://desk.maison-lune.example/orders/4830', snippet: 'Promised by 5 Dec · 46,00 € · half by gift card.', retrievedAt: now - 4 * min },\n      { id: 'b', kind: 'web', title: 'Colissimo tracking 6C1 7720 018', url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C17720018', snippet: 'Delivered 14 Dec, 09:10.', retrievedAt: now - 4 * min },\n    ],\n  };\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "proof sources facts reasoning why citations unsure uncertain",
+ "registry": "agent-ux-evidence",
+ "file": "agent/evidence.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "evidence",
+   "attr": "evidence",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ claim, facts: [{ text, sourceIds }], assumptions: [{ text }], sources: Source[] }"
+  },
+  {
+   "name": "limit",
+   "attr": "limit",
+   "type": "Number",
+   "default": "4",
+   "reflect": false,
+   "doc": "Facts shown before \"Show all\""
+  },
+  {
+   "name": "rerunning",
+   "attr": "rerunning",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Re-run in progress: disables the actions"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-evidence-challenge",
+   "cancelable": true
+  },
+  {
+   "name": "vg-evidence-rerun",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-after.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>evidence</code></td><td>object</td><td></td><td><code>{ claim, facts: [{ text, sourceIds }], assumptions: [{ text }], sources: Source[] }</code></td></tr><tr><td><code>limit</code></td><td>number</td><td><code>4</code></td><td>Facts shown before &quot;Show more&quot;</td></tr><tr><td><code>rerunning</code></td><td>boolean</td><td><code>false</code></td><td>Set by the component when a re-run is accepted; the host sets it back</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-evidence-challenge</code></td><td><code>{ text, claim }</code></td><td>Cancelable. Sent from the inline form; an empty text is refused in place.</td></tr><tr><td><code>vg-evidence-rerun</code></td><td><code>{ claim }</code></td><td>Cancelable</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: in the challenge field, Escape cancels and returns focus to Challenge; Ctrl or Cmd + Enter sends. A fact whose <code>sourceIds</code> match no source is marked &quot;No source&quot;.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_after-util.js",
+  "agent/_tiers.js",
+  "agent/citation.js",
+  "agent/evidence.js",
+  "agent/source.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-evidence",
+  "url": "https://agent-ux.example/registry/r/agent-ux-evidence.json",
+  "wrapper": "registry/react/evidence.tsx",
+  "target": "components/agent-ux/evidence.tsx",
+  "component": "VgEvidence",
+  "handlers": [
+   "onChallenge",
+   "onRerun"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Run review",
+   "block": "run-review"
+  }
+ ],
+ "prev": "vg-context-meter",
+ "next": "vg-failure"
+}

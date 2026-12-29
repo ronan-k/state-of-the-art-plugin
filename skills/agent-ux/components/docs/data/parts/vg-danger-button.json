@@ -1,0 +1,217 @@
+{
+ "tag": "vg-danger-button",
+ "name": "Destructive button",
+ "d": "The whole flow in one place: button, confirmation, done",
+ "lib": "controls",
+ "code": "CO·03",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Ask, confirm, done",
+   "note": "The question opens where the button was, with the focus on the safe answer. Escape goes back.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-stack\">\n  <div class=\"ex-rows\">\n    <div><span><strong>Noa’s monthly box</strong><small>24,90 € a month, since March</small></span></div>\n    <div><span>Next box</span><span>5 January</span></div>\n  </div>\n  <vg-danger-button id=\"dg\" label=\"Cancel the subscription\" heading=\"Cancel Noa’s monthly box?\" consequence=\"The January box is packed and will not be sent.\" confirm-label=\"Cancel the box\" cancel-label=\"Keep it\" done-label=\"Subscription cancelled\"></vg-danger-button>\n</div>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"dg-ev\">Confirm or keep to see the event.</p></div>\n<script type=\"module\" data-nocode>\n  document.getElementById('dg').addEventListener('vg-confirm', (e) => { document.getElementById('dg-ev').textContent = `vg-confirm ${JSON.stringify(e.detail)}`; });\n  document.getElementById('dg').addEventListener('vg-cancel', (e) => { document.getElementById('dg-ev').textContent = `vg-cancel ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<div class=\"ex-panel ex-stack\">\n  <div class=\"ex-rows\">\n    <div><span><strong>Noa’s monthly box</strong><small>24,90 € a month, since March</small></span></div>\n    <div><span>Next box</span><span>5 January</span></div>\n  </div>\n  <vg-danger-button id=\"dg\" label=\"Cancel the subscription\" heading=\"Cancel Noa’s monthly box?\" consequence=\"The January box is packed and will not be sent.\" confirm-label=\"Cancel the box\" cancel-label=\"Keep it\" done-label=\"Subscription cancelled\"></vg-danger-button>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "asking",
+   "title": "The question",
+   "note": "Move over the solid button: two rings close round it before you press.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-medium\"><vg-danger-button step=\"asking\" label=\"Delete the server\" heading=\"Delete par1-web-03?\" consequence=\"Its disk and 14 snapshots are erased. The address 10.0.4.12 is released.\" confirm-label=\"Delete par1-web-03\" cancel-label=\"Keep the server\" done-label=\"par1-web-03 deleted\"></vg-danger-button></div>",
+   "code": "<div class=\"ex-medium\"><vg-danger-button step=\"asking\" label=\"Delete the server\" heading=\"Delete par1-web-03?\" consequence=\"Its disk and 14 snapshots are erased. The address 10.0.4.12 is released.\" confirm-label=\"Delete par1-web-03\" cancel-label=\"Keep the server\" done-label=\"par1-web-03 deleted\"></vg-danger-button></div>",
+   "react": ""
+  },
+  {
+   "id": "running",
+   "title": "While it happens",
+   "note": "Prevent the event to keep the question open, set busy, then call done().",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium\"><vg-danger-button id=\"slow\" label=\"Erase the recording\" heading=\"Erase the finish line recording?\" consequence=\"The 214 arrivals keep their times; the pictures are gone.\" confirm-label=\"Erase the recording\" busy-label=\"Erasing\" done-label=\"Recording erased\"></vg-danger-button></div>\n<script type=\"module\">\n  const slow = document.getElementById('slow');\n  slow.addEventListener('vg-confirm', (e) => {\n    e.preventDefault();\n    slow.busy = true;\n    setTimeout(() => slow.done(), 1800); // your request\n  });\n</script>",
+   "code": "<div class=\"ex-medium\"><vg-danger-button id=\"slow\" label=\"Erase the recording\" heading=\"Erase the finish line recording?\" consequence=\"The 214 arrivals keep their times; the pictures are gone.\" confirm-label=\"Erase the recording\" busy-label=\"Erasing\" done-label=\"Recording erased\"></vg-danger-button></div>\n<script type=\"module\">\n  const slow = document.getElementById('slow');\n  slow.addEventListener('vg-confirm', (e) => {\n    e.preventDefault();\n    slow.busy = true;\n    setTimeout(() => slow.done(), 1800); // your request\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "typed",
+   "title": "Type the name",
+   "note": "For the highest stakes the name has to be written.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-medium\"><vg-danger-button label=\"Close the account\" heading=\"Close the account of Maison Lenoir?\" consequence=\"42 orders and their invoices are erased for everyone.\" typed=\"Maison Lenoir\" confirm-label=\"Close the account\" cancel-label=\"Keep the account\" done-label=\"Account closed\"></vg-danger-button></div>",
+   "code": "<div class=\"ex-medium\"><vg-danger-button label=\"Close the account\" heading=\"Close the account of Maison Lenoir?\" consequence=\"42 orders and their invoices are erased for everyone.\" typed=\"Maison Lenoir\" confirm-label=\"Close the account\" cancel-label=\"Keep the account\" done-label=\"Account closed\"></vg-danger-button></div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "asking",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "delete remove destructive danger confirm cancel irreversible",
+ "registry": "agent-ux-danger-button",
+ "file": "controls/danger-button.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Delete'",
+   "reflect": false,
+   "doc": "The first button, verb and object: \"Cancel the subscription\""
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "The question of the confirmation, naming the thing: \"Cancel Noa's monthly box?\""
+  },
+  {
+   "name": "consequence",
+   "attr": "consequence",
+   "type": "String",
+   "reflect": false,
+   "doc": "What goes with it: \"The January box is packed and will not be sent.\""
+  },
+  {
+   "name": "confirmLabel",
+   "attr": "confirm-label",
+   "type": "String",
+   "default": "'Delete for good'",
+   "reflect": false,
+   "doc": "The button that does it, verb and object"
+  },
+  {
+   "name": "cancelLabel",
+   "attr": "cancel-label",
+   "type": "String",
+   "default": "'Keep it'",
+   "reflect": false,
+   "doc": "The safe way out"
+  },
+  {
+   "name": "typed",
+   "attr": "typed",
+   "type": "String",
+   "reflect": false,
+   "doc": "High stakes: this exact name must be typed first"
+  },
+  {
+   "name": "doneLabel",
+   "attr": "done-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "The line left behind once done: \"Subscription cancelled\". Empty: the first button comes back."
+  },
+  {
+   "name": "step",
+   "attr": "step",
+   "type": "String",
+   "default": "'idle'",
+   "reflect": true,
+   "doc": "idle | asking | done",
+   "values": [
+    "idle",
+    "asking",
+    "done"
+   ]
+  },
+  {
+   "name": "busy",
+   "attr": "busy",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The action is in flight (keep the confirmation open with preventDefault, then set this)"
+  },
+  {
+   "name": "busyLabel",
+   "attr": "busy-label",
+   "type": "String",
+   "default": "'Working'",
+   "reflect": false,
+   "doc": "Words on the button while busy: \"Cancelling\""
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Not available now"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Button, then <code>&lt;vg-confirm&gt;</code> in the same place, then a line that says it is done. Prefer an Undo wherever one can exist.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>label</code></td><td>String</td><td><code>Delete</code></td><td>The first button</td></tr><tr><td><code>heading</code>, <code>consequence</code></td><td>String</td><td></td><td>The question, naming the thing, and what goes with it</td></tr><tr><td><code>confirm-label</code>, <code>cancel-label</code></td><td>String</td><td><code>Delete for good</code>, <code>Keep it</code></td><td></td></tr><tr><td><code>typed</code></td><td>String</td><td></td><td>A name to type first</td></tr><tr><td><code>done-label</code></td><td>String</td><td></td><td>The line left behind. Empty: the first button comes back.</td></tr><tr><td><code>step</code></td><td>String</td><td><code>idle</code></td><td><code>idle</code>, <code>asking</code>, <code>done</code></td></tr><tr><td><code>busy</code>, <code>busy-label</code></td><td>Boolean, String</td><td>false, <code>Working</code></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-confirm</code></td><td><code>{ typed }</code></td><td>From the inner <code>&lt;vg-confirm&gt;</code>. Cancelable: prevent it to do the work, set <code>busy</code>, then call <code>done()</code>.</td></tr><tr><td><code>vg-cancel</code></td><td></td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Methods: <code>ask()</code>, <code>done()</code>. Keyboard: focus opens on the safe answer, Escape goes back to the first button, and once done the focus is on the line.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_icons.js",
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/button.js",
+  "controls/danger-button.js",
+  "controls/dot.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "motion/_util.js",
+  "states/_util.js",
+  "states/confirm.js"
+ ],
+ "install": {
+  "item": "agent-ux-danger-button",
+  "url": "https://agent-ux.example/registry/r/agent-ux-danger-button.json",
+  "wrapper": "registry/react/danger-button.tsx",
+  "target": "components/agent-ux/danger-button.tsx",
+  "component": "VgDangerButton",
+  "handlers": [
+   "onConfirm",
+   "onCancel"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-count",
+ "next": "vg-dot"
+}

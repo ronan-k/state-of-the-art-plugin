@@ -1,0 +1,31 @@
+<vg-example id="overview" title="One out of many" note="Arrows, Home, End, or the first letters of a word. The bar glides to where you are, the check stays on what is chosen." width="420" card>
+  <div style="min-height: 340px">
+    <vg-select id="se" label="Aisle" name="aisle" value="dairy"></vg-select>
+  </div>
+  <script type="module">
+    const field = document.getElementById('se');
+    field.options = [
+      { id: 'veg', label: 'Fruit and vegetables', meta: '14' },
+      { id: 'dairy', label: 'Dairy', meta: '6' },
+      { id: 'bakery', label: 'Bakery', meta: '3' },
+      { id: 'dry', label: 'Dry goods', meta: '22' },
+      { id: 'fish', label: 'Fish counter', detail: 'Closed on Mondays', disabled: true },
+      { id: 'cleaning', label: 'Cleaning', meta: '4' },
+    ];
+    queueMicrotask(() => field.show());
+  </script>
+</vg-example>
+
+<vg-example id="states" title="Empty, filled, wrong, off" note="Closed, it is a field like the others." width="420">
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-select label="Box size" name="size" options='["Small, 4 teas","Large, 9 teas"]'></vg-select>
+      <vg-select label="Region of the server" name="region" value="par" options='[{"id":"par","label":"Paris, eu-west-3"},{"id":"fra","label":"Frankfurt, eu-central-1"}]' filled filled-note="Closest to your customers"></vg-select>
+      <vg-select id="se-bad" label="Reason" name="reason" required options='["Arrived broken","Wrong item","Changed my mind"]'></vg-select>
+      <vg-select label="Currency" name="currency" value="EUR" options='["EUR","GBP"]' disabled></vg-select>
+    </div>
+  </div>
+  <script type="module">
+    document.getElementById('se-bad').validate();
+  </script>
+</vg-example>

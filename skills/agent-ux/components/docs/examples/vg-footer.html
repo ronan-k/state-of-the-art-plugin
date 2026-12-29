@@ -1,0 +1,16 @@
+<vg-example id="overview" title="The end of a page" note="It closes with the strip the brand opens its cards with." stage="flush" card>
+  <vg-footer id="ft" name="Lapcount" line="Timing for amateur races, to the hundredth." legal="© 2026 Lapcount, Lyon"></vg-footer>
+  <script type="module">
+    document.getElementById('ft').links = [
+      { group: 'Races', label: 'Calendar', href: '#calendar' }, { group: 'Races', label: 'Results', href: '#results' }, { group: 'Races', label: 'Lost laps', href: '#laps' },
+      { group: 'Company', label: 'Contact', href: '#contact' }, { group: 'Company', label: 'Terms', href: '#terms' }, { group: 'Company', label: 'Privacy', href: '#privacy' },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="short" title="One line of links" note="Without groups, the links stand side by side: enough for a sign-in page." stage="flush">
+  <vg-footer id="fs" legal="© 2026 Maison Orvelle"></vg-footer>
+  <script type="module">
+    document.getElementById('fs').links = [{ label: 'Terms', href: '#terms' }, { label: 'Privacy', href: '#privacy' }, { label: 'Report a problem', href: '#report' }];
+  </script>
+</vg-example>

@@ -1,0 +1,191 @@
+{
+ "tag": "vg-steps",
+ "name": "Live steps",
+ "d": "The run as a vertical list in plan order, cut into honest sections",
+ "lib": "agent",
+ "code": "AG·19",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "running",
+   "title": "Running",
+   "note": "A scripted run moves through the list. The step in progress opens by itself on its reason and its clock; a costly step waits for approval first, then says it was approved while it runs. Open any step yourself and the list stops moving things under your hands.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-steps id=\"steps\"></vg-steps>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"steps-replay\">Replay</button>\n  <p class=\"ex-ev\" id=\"steps-ev\">Open a step to see the event.</p>\n</div>\n<script type=\"module\">\n  const SCRIPT = [\n    { id: 's1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', targets: ['Ticket #9912'], ms: 800,\n      reason: 'you opened ticket #9912 and asked me to handle it.',\n      args: { ticket: '#9912', include: ['messages', 'attachments'] },\n      result: { subject: 'Lamp arrived damaged', attachments: ['box.jpg', 'shade.jpg'], order: '#4821' } },\n    { id: 's2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', targets: ['Version 7'], ms: 700,\n      reason: 'you asked me to follow policy version 7.',\n      args: { topic: 'damaged goods', amount: 84 },\n      result: { allowed: true, rule: 'Damaged on arrival, under 100 €: refund in full, no return needed.' } },\n    { id: 's3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', targets: ['“Damaged item”'], ms: 600,\n      reason: 'labelled tickets reach the weekly quality report.',\n      args: { ticket: '#9912', add: ['Damaged item'] }, result: { labels: ['Refunds', 'Damaged item'] } },\n    { id: 's4', label: 'Refund 84,00 € to the card', tool: 'refunds.create', tier: 'costly', targets: ['order #4821'], ms: 2600, wait: 1600,\n      reason: 'policy version 7 allows a full refund for goods damaged on arrival under 100 €.',\n      args: { order: '#4821', amount: 84, currency: 'EUR' }, result: { refund: 'rf_20418', status: 'sent' } },\n    { id: 's5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['Camille Durand'], ms: 900, wait: 1400,\n      reason: 'Camille prefers email to phone calls.',\n      args: { to: 'camille.durand@example.com', subject: 'Your refund for order #4821' }, result: { messageId: 'msg_88213', accepted: true } },\n  ];\n  const el = document.getElementById('steps');\n  const ev = document.getElementById('steps-ev');\n  const TICK = 100;\n  let steps, i, phase, left, timer;\n\n  const publish = () => { el.steps = steps.map((s) => ({ ...s })); };\n  const enter = () => {\n    const def = SCRIPT[i];\n    if (!def) { clearInterval(timer); publish(); return; }\n    const s = steps[i];\n    if (def.wait && phase !== 'run') { phase = 'wait'; left = def.wait; s.status = 'waiting'; }\n    else {\n      if (def.wait) s.approval = 'approved';\n      phase = 'run'; left = def.ms; s.status = 'running'; s.startedAt = Date.now();\n    }\n    publish();\n  };\n  const start = () => {\n    clearInterval(timer);\n    steps = SCRIPT.map(({ ms, wait, result, ...s }) => ({ ...s, status: 'pending' }));\n    i = 0; phase = '';\n    el.selected = '';\n    el.follow();\n    enter();\n    timer = setInterval(() => {\n      left -= TICK;\n      if (left > 0) return;\n      if (phase === 'wait') { enter(); return; }\n      const s = steps[i];\n      s.status = 'done'; s.durationMs = SCRIPT[i].ms; s.result = SCRIPT[i].result;\n      i++; phase = '';\n      enter();\n    }, TICK);\n  };\n  el.addEventListener('vg-step-toggle', (e) => { ev.textContent = `vg-step-toggle ${JSON.stringify(e.detail)}`; });\n  document.getElementById('steps-replay').addEventListener('click', start);\n  start();\n</script>",
+   "code": "<vg-steps id=\"steps\"></vg-steps>\n<button type=\"button\" id=\"steps-replay\">Replay</button>\n<p id=\"steps-ev\">Open a step to see the event.</p>\n<script type=\"module\">\n  const SCRIPT = [\n    { id: 's1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', targets: ['Ticket #9912'], ms: 800,\n      reason: 'you opened ticket #9912 and asked me to handle it.',\n      args: { ticket: '#9912', include: ['messages', 'attachments'] },\n      result: { subject: 'Lamp arrived damaged', attachments: ['box.jpg', 'shade.jpg'], order: '#4821' } },\n    { id: 's2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', targets: ['Version 7'], ms: 700,\n      reason: 'you asked me to follow policy version 7.',\n      args: { topic: 'damaged goods', amount: 84 },\n      result: { allowed: true, rule: 'Damaged on arrival, under 100 €: refund in full, no return needed.' } },\n    { id: 's3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', targets: ['“Damaged item”'], ms: 600,\n      reason: 'labelled tickets reach the weekly quality report.',\n      args: { ticket: '#9912', add: ['Damaged item'] }, result: { labels: ['Refunds', 'Damaged item'] } },\n    { id: 's4', label: 'Refund 84,00 € to the card', tool: 'refunds.create', tier: 'costly', targets: ['order #4821'], ms: 2600, wait: 1600,\n      reason: 'policy version 7 allows a full refund for goods damaged on arrival under 100 €.',\n      args: { order: '#4821', amount: 84, currency: 'EUR' }, result: { refund: 'rf_20418', status: 'sent' } },\n    { id: 's5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['Camille Durand'], ms: 900, wait: 1400,\n      reason: 'Camille prefers email to phone calls.',\n      args: { to: 'camille.durand@example.com', subject: 'Your refund for order #4821' }, result: { messageId: 'msg_88213', accepted: true } },\n  ];\n  const el = document.getElementById('steps');\n  const ev = document.getElementById('steps-ev');\n  const TICK = 100;\n  let steps, i, phase, left, timer;\n\n  const publish = () => { el.steps = steps.map((s) => ({ ...s })); };\n  const enter = () => {\n    const def = SCRIPT[i];\n    if (!def) { clearInterval(timer); publish(); return; }\n    const s = steps[i];\n    if (def.wait && phase !== 'run') { phase = 'wait'; left = def.wait; s.status = 'waiting'; }\n    else {\n      if (def.wait) s.approval = 'approved';\n      phase = 'run'; left = def.ms; s.status = 'running'; s.startedAt = Date.now();\n    }\n    publish();\n  };\n  const start = () => {\n    clearInterval(timer);\n    steps = SCRIPT.map(({ ms, wait, result, ...s }) => ({ ...s, status: 'pending' }));\n    i = 0; phase = '';\n    el.selected = '';\n    el.follow();\n    enter();\n    timer = setInterval(() => {\n      left -= TICK;\n      if (left > 0) return;\n      if (phase === 'wait') { enter(); return; }\n      const s = steps[i];\n      s.status = 'done'; s.durationMs = SCRIPT[i].ms; s.result = SCRIPT[i].result;\n      i++; phase = '';\n      enter();\n    }, TICK);\n  };\n  el.addEventListener('vg-step-toggle', (e) => { ev.textContent = `vg-step-toggle ${JSON.stringify(e.detail)}`; });\n  document.getElementById('steps-replay').addEventListener('click', start);\n  start();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "waiting",
+   "title": "Waiting for approval",
+   "note": "The run is held on a costly step. It opens by itself and says that nothing is sent until you approve; the steps after it stay under Next.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-steps id=\"steps\"></vg-steps>\n<script type=\"module\">\n  document.getElementById('steps').steps = [\n    { id: 'w1', label: 'Read ticket #9920', tool: 'tickets.get', tier: 'read', status: 'done', durationMs: 900 },\n    { id: 'w2', label: 'Search order history', tool: 'orders.search', tier: 'read', status: 'done', durationMs: 1400, targets: ['Hugo Marchand'] },\n    { id: 'w3', label: 'Refund 46,00 €', tool: 'refunds.create', tier: 'costly', status: 'waiting', targets: ['order #4830'],\n      reason: 'the parcel arrived nine days late and policy version 7 refunds late deliveries in full.',\n      args: { order: '#4830', amount: 46, currency: 'EUR' } },\n    { id: 'w4', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', status: 'pending', targets: ['hugo.marchand@example.com'] },\n    { id: 'w5', label: 'Close the ticket', tool: 'tickets.close', tier: 'write', status: 'pending', targets: ['Ticket #9920'] },\n  ];\n</script>",
+   "code": "<vg-steps id=\"steps\"></vg-steps>\n<script type=\"module\">\n  document.getElementById('steps').steps = [\n    { id: 'w1', label: 'Read ticket #9920', tool: 'tickets.get', tier: 'read', status: 'done', durationMs: 900 },\n    { id: 'w2', label: 'Search order history', tool: 'orders.search', tier: 'read', status: 'done', durationMs: 1400, targets: ['Hugo Marchand'] },\n    { id: 'w3', label: 'Refund 46,00 €', tool: 'refunds.create', tier: 'costly', status: 'waiting', targets: ['order #4830'],\n      reason: 'the parcel arrived nine days late and policy version 7 refunds late deliveries in full.',\n      args: { order: '#4830', amount: 46, currency: 'EUR' } },\n    { id: 'w4', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', status: 'pending', targets: ['hugo.marchand@example.com'] },\n    { id: 'w5', label: 'Close the ticket', tool: 'tickets.close', tier: 'write', status: 'pending', targets: ['Ticket #9920'] },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Stopped after a failure",
+   "note": "The failed step has its own section with the error in plain words. What could not run afterwards is Not run, and a skipped step is never counted as done.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-steps id=\"steps\"></vg-steps>\n<script type=\"module\">\n  document.getElementById('steps').steps = [\n    { id: 'k1', label: 'Read order history', tool: 'orders.search', tier: 'read', status: 'done', durationMs: 1200, targets: ['Camille Durand'] },\n    { id: 'k2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', status: 'done', durationMs: 700 },\n    { id: 'k3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', status: 'done', durationMs: 600, targets: ['“Damaged item”'] },\n    { id: 'k4', label: 'Refund 84,00 € to the original card', tool: 'payments.refund', tier: 'costly', status: 'failed', targets: ['order #4821'],\n      args: { order: '#4821', amount: 84 },\n      reason: 'policy version 7 allows a full refund for goods damaged on arrival under 100 €.',\n      error: 'The Finance API did not answer in time. No money has moved.' },\n    { id: 'k5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', status: 'skipped', targets: ['camille.durand@example.com'] },\n  ];\n</script>",
+   "code": "<vg-steps id=\"steps\"></vg-steps>\n<script type=\"module\">\n  document.getElementById('steps').steps = [\n    { id: 'k1', label: 'Read order history', tool: 'orders.search', tier: 'read', status: 'done', durationMs: 1200, targets: ['Camille Durand'] },\n    { id: 'k2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', status: 'done', durationMs: 700 },\n    { id: 'k3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', status: 'done', durationMs: 600, targets: ['“Damaged item”'] },\n    { id: 'k4', label: 'Refund 84,00 € to the original card', tool: 'payments.refund', tier: 'costly', status: 'failed', targets: ['order #4821'],\n      args: { order: '#4821', amount: 84 },\n      reason: 'policy version 7 allows a full refund for goods damaged on arrival under 100 €.',\n      error: 'The Finance API did not answer in time. No money has moved.' },\n    { id: 'k5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', status: 'skipped', targets: ['camille.durand@example.com'] },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Finished",
+   "note": "Every step done, each with its duration. Open one to read the raw tool call, its arguments and its result.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-steps id=\"steps\"></vg-steps>\n<div class=\"ex-bar\" data-nocode>\n  <p class=\"ex-ev\" id=\"steps-ev\">Open a step to see the event.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('steps');\n  el.steps = [\n    { id: 'd1', label: 'Read ticket #9871', tool: 'tickets.get', tier: 'read', status: 'done', durationMs: 900, targets: ['Sofia Lindqvist'],\n      args: { ticket: '#9871' }, result: { subject: 'Wrong colour delivered', order: '#4844' } },\n    { id: 'd2', label: 'Draft a reply', tool: 'mail.draft', tier: 'write', status: 'done', durationMs: 3200,\n      reason: 'the customer asked whether she can keep the item.', args: { ticket: '#9871', tone: 'warm' }, result: { draftId: 'dr_5521', words: 96 } },\n    { id: 'd3', label: 'Send the reply', tool: 'mail.send', tier: 'costly', status: 'done', durationMs: 700, approval: 'approved', targets: ['sofia.lindqvist@example.com'],\n      args: { draftId: 'dr_5521' }, result: { messageId: 'msg_90114', accepted: true } },\n  ];\n  el.addEventListener('vg-step-toggle', (e) => { document.getElementById('steps-ev').textContent = `vg-step-toggle ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-steps id=\"steps\"></vg-steps>\n<p id=\"steps-ev\">Open a step to see the event.</p>\n<script type=\"module\">\n  const el = document.getElementById('steps');\n  el.steps = [\n    { id: 'd1', label: 'Read ticket #9871', tool: 'tickets.get', tier: 'read', status: 'done', durationMs: 900, targets: ['Sofia Lindqvist'],\n      args: { ticket: '#9871' }, result: { subject: 'Wrong colour delivered', order: '#4844' } },\n    { id: 'd2', label: 'Draft a reply', tool: 'mail.draft', tier: 'write', status: 'done', durationMs: 3200,\n      reason: 'the customer asked whether she can keep the item.', args: { ticket: '#9871', tone: 'warm' }, result: { draftId: 'dr_5521', words: 96 } },\n    { id: 'd3', label: 'Send the reply', tool: 'mail.send', tier: 'costly', status: 'done', durationMs: 700, approval: 'approved', targets: ['sofia.lindqvist@example.com'],\n      args: { draftId: 'dr_5521' }, result: { messageId: 'msg_90114', accepted: true } },\n  ];\n  el.addEventListener('vg-step-toggle', (e) => { document.getElementById('steps-ev').textContent = `vg-step-toggle ${JSON.stringify(e.detail)}`; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Fourteen steps, one failed",
+   "note": "A long run folds what is far from now: the last three finished steps and the next ones stay in view, the rest is one click away, and the failure keeps its own section.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-steps id=\"steps\"></vg-steps>\n<script type=\"module\">\n  const rows = [\n    ['Read this week’s refund requests', 'read', 'done', 2300], ['Match each request to its order', 'read', 'done', 4100],\n    ['Check the policy for 14 orders', 'read', 'done', 1900], ['Label 14 tickets', 'write', 'done', 2600],\n    ['Refund order #6111', 'costly', 'done', 1200], ['Refund order #6112', 'costly', 'done', 1100],\n    ['Refund order #6113', 'costly', 'done', 1300], ['Refund order #6114', 'costly', 'failed', 600],\n    ['Refund order #6115', 'costly', 'pending'], ['Refund order #6116', 'costly', 'pending'],\n    ['Refund order #4821', 'costly', 'pending'], ['Draft 14 confirmation emails', 'write', 'pending'],\n    ['Send 14 emails', 'costly', 'pending'], ['Close 14 tickets', 'write', 'pending'],\n  ];\n  document.getElementById('steps').steps = rows.map(([label, tier, status, durationMs], n) => ({\n    id: `b${n + 1}`, label, tier, status, durationMs,\n    tool: tier === 'costly' ? 'refunds.create' : tier === 'write' ? 'tickets.update' : 'orders.search',\n    args: { batch: 'week-51', position: n + 1 },\n    ...(status === 'failed' ? {\n      error: 'Finance API refused the request: the card for order #6114 was closed by the bank.',\n      reason: 'order #6114 is on this week’s list of approved refunds.',\n    } : {}),\n  }));\n</script>",
+   "code": "<vg-steps id=\"steps\"></vg-steps>\n<script type=\"module\">\n  const rows = [\n    ['Read this week’s refund requests', 'read', 'done', 2300], ['Match each request to its order', 'read', 'done', 4100],\n    ['Check the policy for 14 orders', 'read', 'done', 1900], ['Label 14 tickets', 'write', 'done', 2600],\n    ['Refund order #6111', 'costly', 'done', 1200], ['Refund order #6112', 'costly', 'done', 1100],\n    ['Refund order #6113', 'costly', 'done', 1300], ['Refund order #6114', 'costly', 'failed', 600],\n    ['Refund order #6115', 'costly', 'pending'], ['Refund order #6116', 'costly', 'pending'],\n    ['Refund order #4821', 'costly', 'pending'], ['Draft 14 confirmation emails', 'write', 'pending'],\n    ['Send 14 emails', 'costly', 'pending'], ['Close 14 tickets', 'write', 'pending'],\n  ];\n  document.getElementById('steps').steps = rows.map(([label, tier, status, durationMs], n) => ({\n    id: `b${n + 1}`, label, tier, status, durationMs,\n    tool: tier === 'costly' ? 'refunds.create' : tier === 'write' ? 'tickets.update' : 'orders.search',\n    args: { batch: 'week-51', position: n + 1 },\n    ...(status === 'failed' ? {\n      error: 'Finance API refused the request: the card for order #6114 was closed by the bank.',\n      reason: 'order #6114 is on this week’s list of approved refunds.',\n    } : {}),\n  }));\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No steps yet",
+   "note": "Before the run starts the list says where its steps will appear.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-steps></vg-steps>",
+   "code": "<vg-steps></vg-steps>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "running",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "progress run timeline stepper tasks running status log live wait waiting loading error failed failure",
+ "registry": "agent-ux-steps",
+ "file": "agent/steps.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "steps",
+   "attr": "steps",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Step[] in run order"
+  },
+  {
+   "name": "selected",
+   "attr": "selected",
+   "type": "String",
+   "reflect": true,
+   "doc": "id of a step to open and mark, for example the one picked on <vg-run-track>"
+  },
+  {
+   "name": "approvals",
+   "attr": "approvals",
+   "type": "Object",
+   "reflect": false,
+   "doc": "Approvals already resolved, so an approved step says \"Approved by you\" until it starts and \"With your approval\" while it runs: Approval[] or the run store's { byId, order } (matched on approval.stepId). A step may carry it itself as step.approval: 'approved' | 'edited'."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-step-toggle",
+   "cancelable": false
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "agent/README-live.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>steps</code></td><td>Step[]</td><td>In run order</td></tr><tr><td><code>selected</code></td><td>String</td><td>id of a step to open and mark</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th></tr></thead><tbody><tr><td><code>vg-step-toggle</code></td><td><code>{ stepId, open }</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Slots: <code>step-&lt;id&gt;</code> replaces the generated <code>&lt;vg-tool-call&gt;</code> of that step. Method: <code>follow()</code> lets the list follow the run again. Sections follow the plan order and say what happened: &quot;Done&quot;, &quot;Now&quot; (running or waiting), &quot;Failed&quot;, &quot;Skipped&quot;, &quot;Next&quot;, and &quot;Not run&quot; for what is left after a failure. A failed or skipped step is never counted as done (<code>groupSteps(steps)</code>). Runs of fewer than 8 steps never fold. Longer ones keep the last 3 finished steps and the next 6, and fold the rest behind &quot;Show N earlier steps&quot; / &quot;Show N later steps&quot; only when at least 3 rows are saved (<code>foldSteps(steps)</code>). The running, waiting and failed steps open by themselves, to a plain summary (why, the error, what is held) with a &quot;Technical details&quot; button: the tool id, arguments and result are one click away. A step the user opens, or one opened through <code>selected</code>, shows its tool call at once.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: each step header is a button (Enter or Space opens it).</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_live-util.js",
+  "agent/_tiers.js",
+  "agent/steps.js",
+  "agent/tool-call.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-steps",
+  "url": "https://agent-ux.example/registry/r/agent-ux-steps.json",
+  "wrapper": "registry/react/steps.tsx",
+  "target": "components/agent-ux/steps.tsx",
+  "component": "VgSteps",
+  "handlers": [
+   "onToggle"
+  ]
+ },
+ "usedBy": [
+  "vg-list"
+ ],
+ "usedIn": [
+  {
+   "label": "Operator desk demo",
+   "file": "demo/index.html"
+  },
+  {
+   "label": "Refund desk",
+   "block": "refund-desk"
+  }
+ ],
+ "prev": "vg-source",
+ "next": "vg-subagent"
+}

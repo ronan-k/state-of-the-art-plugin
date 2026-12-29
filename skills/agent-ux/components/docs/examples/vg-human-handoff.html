@@ -1,0 +1,45 @@
+<vg-example id="queued" title="Waiting for a person" note="Who takes over, how long it will take, and what they will already know, so the customer does not have to repeat the story." stage="phone" card>
+  <vg-human-handoff id="hh" wait="About 6 minutes" kept="14"></vg-human-handoff>
+  <script type="module">
+    const handoff = document.getElementById('hh');
+    handoff.person = { name: 'Inès Martin', role: 'Customer care, deliveries and returns' };
+    handoff.summary = [
+      'Order #4821, a desk lamp that arrived cracked',
+      'You already have a refund of 84,00 € on its way',
+      'You would like the replacement left with your neighbour',
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="joined" title="The person is here" note="status=&quot;joined&quot;: the wait becomes Now and the main button replies to the person by name." stage="phone">
+  <vg-human-handoff id="hh-joined" status="joined" kept="14"></vg-human-handoff>
+  <script type="module">
+    const handoff = document.getElementById('hh-joined');
+    handoff.person = { name: 'Inès Martin', role: 'Customer care, deliveries and returns' };
+    handoff.summary = [
+      'Order #4821, a desk lamp that arrived cracked',
+      'You already have a refund of 84,00 € on its way',
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="interactive" title="Keep my place or call back" note="The bare part with no summary yet. Both buttons only emit: the host keeps the customer in the queue or books the call." width="390">
+  <vg-human-handoff id="hh-i" wait="About 20 minutes"></vg-human-handoff>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="hh-i-reset">Reset</button>
+    <p class="ex-ev" id="hh-i-ev">Press a button to see the event.</p>
+  </div>
+  <script type="module">
+    const handoff = document.getElementById('hh-i');
+    handoff.person = { name: 'Refund desk', role: 'Open until 19:00' };
+    handoff.addEventListener('vg-callback', () => { /* book a call back */ });
+  </script>
+  <script type="module" data-nocode>
+    const handoff = document.getElementById('hh-i');
+    const ev = document.getElementById('hh-i-ev');
+    for (const name of ['vg-stay', 'vg-callback']) {
+      handoff.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail ?? {})}`; });
+    }
+    document.getElementById('hh-i-reset').addEventListener('click', () => { ev.textContent = 'Press a button to see the event.'; });
+  </script>
+</vg-example>

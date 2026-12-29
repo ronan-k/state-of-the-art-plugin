@@ -1,0 +1,21 @@
+<vg-example id="screen" title="Agent fill" note="The assistant fills the replacement form in front of the customer, says where each answer came from, and waits for a yes." stage="phone" imports="../client/index.js">
+
+  <vg-app-bar brand="fern" back></vg-app-bar>
+  <vg-agent-fill id="fill" heading="A new night balm" lede="Check each line. Change anything you like." confirm-label="Looks right, send it" speed="18"></vg-agent-fill>
+  <script type="module">
+    const fill = document.getElementById('fill');
+    fill.fields = [
+      { name: 'name', label: 'Name', value: 'Camille Durand', source: 'From your account' },
+      { name: 'address', label: 'Deliver to', value: '14 rue des Lilas, 69003 Lyon', source: 'From box #2614' },
+      { name: 'item', label: 'Replace', value: 'Night balm, lavender, 50 ml', source: 'From box #2614' },
+      { name: 'what', label: 'What happened', type: 'textarea', value: 'The lid split in transit and the balm leaked onto the teas.', source: 'From your message at 09:12' },
+    ];
+    setTimeout(() => fill.play(), 60);
+    fill.addEventListener('vg-confirm', (e) => console.info('send to your server', e.detail));
+  </script>
+  <script type="module" data-nocode>
+    // The preview frame can dress the phone in another brand: the app bar follows it.
+    const worn = document.querySelector('vg-phone')?.getAttribute('brand');
+    if (worn) document.querySelector('vg-app-bar').brand = worn;
+  </script>
+</vg-example>

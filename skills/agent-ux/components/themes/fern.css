@@ -1,0 +1,234 @@
+/* Hush & Fern — soft care brand.
+   "Hush & Fern sends a monthly box of teas and balms; when one arrives broken the agent
+   apologises once, puts it right, and never hurries you."
+
+   Type     Optima for titles (flared, quiet), Seravek for text, both a size up. Labels are
+            sentence case: this brand does not use capitals to get attention.
+   Colour   Oat paper and sage. Surfaces sit close together in value on purpose; text stays
+            at AA by being darker, not by the surfaces being harsher.
+   Motion   Calm. Long eases with no overshoot (380 to 560 ms), items drift in from 14 px,
+            and a button gives by 2 % like a cushion. */
+
+:root[data-brand="fern"] {
+  /* Type */
+  --vg-font-sans: Seravek, "Gill Sans Nova", "Segoe UI Variable Text", "Segoe UI", Roboto, "Trebuchet MS", sans-serif;
+  --vg-font-display: Optima, Candara, "Segoe UI", "sans-serif-light", "Trebuchet MS", sans-serif;
+  --vg-font-mono: Menlo, "Cascadia Mono", Consolas, monospace;
+  --vg-text-2xs: 12.5px;
+  --vg-text-xs: 14px;
+  --vg-text-sm: 15px;
+  --vg-text-md: 16.5px;
+  --vg-text-lg: 19px;
+  --vg-text-xl: 23px;
+  --vg-text-2xl: 36px;
+  --vg-leading: 1.6;
+  --vg-tracking-caps: 0.01em;
+
+  /* Space: roomy */
+  --vg-s-2: 5px;
+  --vg-s-3: 8px;
+  --vg-s-4: 11px;
+  --vg-s-5: 16px;
+  --vg-s-6: 20px;
+  --vg-s-7: 28px;
+  --vg-s-8: 40px;
+  --vg-s-9: 56px;
+
+  /* Shape: round, soft shadows */
+  --vg-radius-sm: 9px;
+  --vg-radius: 18px;
+  --vg-shadow-pop: 0 2px 6px rgb(70 56 30 / 0.08), 0 18px 44px rgb(70 56 30 / 0.16);
+  --vg-shadow-raised: 0 1px 2px rgb(70 56 30 / 0.06), 0 10px 28px rgb(70 56 30 / 0.08);
+  --vg-control-h: 40px;
+  --vg-control-h-sm: 32px;
+
+  --vg-btn-radius: 999px;
+  --vg-btn-weight: 500;
+  --vg-btn-shadow: 0 1px 2px rgb(70 56 30 / 0.12);
+  --vg-btn-shadow-active: 0 0 0 rgb(70 56 30 / 0);
+  --vg-field-radius: 14px;
+  --vg-tier-radius: 999px;
+  --vg-tier-weight: 500;
+  --vg-tier-tracking: 0em;
+  --vg-caps-transform: none;
+  --vg-caps-weight: 500;
+  --vg-heading-weight: 400;
+
+  /* Motion: calm */
+  --vg-dur-1: 200ms;
+  --vg-dur-2: 380ms;
+  --vg-dur-3: 560ms;
+  --vg-ease-out: cubic-bezier(0.22, 0.8, 0.26, 1);
+  --vg-ease-in-out: cubic-bezier(0.45, 0.05, 0.2, 1);
+  --vg-spring-snappy: cubic-bezier(0.25, 0.8, 0.3, 1);
+  --vg-spring-gentle: cubic-bezier(0.25, 0.8, 0.3, 1);
+  --vg-stagger-step: 80ms;
+  --vg-stagger-max: 400ms;
+  --vg-enter-distance: 14px;
+  --vg-exit-distance: 6px;
+  --vg-swap-distance: 8px;
+  --vg-press-scale: 0.98;
+
+  /* Colour, light: oat and sage */
+  --vg-bg: #f3eee6;
+  --vg-surface: #fbf8f3;
+  --vg-surface-2: #eae3d8;
+  --vg-line: #ddd4c6;
+  --vg-line-strong: #8f8573;
+  --vg-fg: #2e2a26;
+  --vg-fg-2: #464039;
+  --vg-fg-3: #5a534a;
+  --vg-ink: #3f6b57;
+  --vg-ink-hover: #33594a;
+  --vg-on-ink: #fbf8f3;
+  --vg-ink-soft: #dce8df;
+  --vg-read: #5f665f;
+  --vg-read-soft: #e7e9e3;
+  --vg-write: #2f6f7a;
+  --vg-write-soft: #dcebec;
+  --vg-costly: #a2492b;
+  --vg-costly-soft: #f5e0d5;
+  --vg-ok: #3d6e3d;
+  --vg-ok-soft: #e0ecda;
+  --vg-warn: #855b0e;
+  --vg-warn-soft: #f4e8c8;
+  --vg-fail: #a63a3a;
+  --vg-fail-soft: #f6dedb;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-arc: 0.34;
+  --vg-act-sway: 26px;
+  --vg-act-dot-size: 15px;
+  --vg-act-dot-radius: 0 100% 0 100%;
+  --vg-act-turn: 220deg;
+  --vg-act-ring-w: 1.5px;
+
+  /* Anatomy: a cushion. No line anywhere, only a soft shadow and a wash of light; the mark is a leaf in the corner */
+  --vg-page-image: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--vg-write) 15%, transparent), transparent 60%), radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--vg-costly) 11%, transparent), transparent 62%);
+  --vg-frame-border: 0 solid transparent;
+  --vg-frame-radius: 34px;
+  --vg-frame-shadow: 0 26px 60px -26px color-mix(in srgb, var(--vg-fg) 42%, transparent), 0 2px 10px -4px color-mix(in srgb, var(--vg-fg) 14%, transparent);
+  --vg-head-pad: 2px;
+  --vg-mark-left: auto;
+  --vg-mark-right: 0px;
+  --vg-mark-top: 0px;
+  --vg-mark-bottom: auto;
+  --vg-mark-w: 34px;
+  --vg-mark-h: 34px;
+  --vg-mark-radius: 0 0 0 100%;
+  --vg-mark-gap: 0px;
+  --vg-title-size: 27px;
+  --vg-kv-pad: 3px;
+  --vg-foot-rule: 0 solid transparent;
+  --vg-foot-bg: color-mix(in srgb, var(--vg-ink-soft) 55%, transparent);
+
+  /* Voice mode: one large leaf that breathes, the words resting under it */
+  --vg-voice-mark-margin: 4px 0 0;
+  --vg-voice-mark-scale: 1.25;
+  --vg-voice-disc-w: 208px;
+  --vg-voice-disc-h: 176px;
+  --vg-voice-disc-bg: var(--vg-ink-soft);
+  --vg-voice-disc-border: 0 solid transparent;
+  --vg-voice-disc-radius: 18% 82% 18% 82%;
+  --vg-voice-disc-shadow: none;
+  --vg-voice-said-size: 25px;
+  --vg-voice-said-align: center;
+  --vg-voice-said-weight: 400;
+  --vg-voice-key-bg: transparent;
+  --vg-voice-key-weight: 700;
+  --vg-voice-key-in: k-rise;
+  --vg-voice-controls-gap: 34px;
+}
+
+/* Dark: moss at night */
+:root[data-brand="fern"][data-theme="dark"] {
+  --vg-bg: #1c1f1b;
+  --vg-surface: #242824;
+  --vg-surface-2: #2e332d;
+  --vg-line: #3a4038;
+  --vg-line-strong: #6f786b;
+  --vg-fg: #ece7dd;
+  --vg-fg-2: #d8d3c8;
+  --vg-fg-3: #bab5a9;
+  --vg-ink: #a7cdb6;
+  --vg-ink-hover: #bfdccb;
+  --vg-on-ink: #14251b;
+  --vg-ink-soft: #2a3a30;
+  --vg-read: #b0b5ac;
+  --vg-read-soft: #2a2d29;
+  --vg-write: #8cc7cf;
+  --vg-write-soft: #1f3033;
+  --vg-costly: #e6a183;
+  --vg-costly-soft: #3a261d;
+  --vg-ok: #9ccb96;
+  --vg-ok-soft: #223022;
+  --vg-warn: #ddbb6e;
+  --vg-warn-soft: #332b15;
+  --vg-fail: #eb9b94;
+  --vg-fail-soft: #3a2220;
+  --vg-shadow-pop: 0 2px 6px rgb(0 0 0 / 0.3), 0 18px 44px rgb(0 0 0 / 0.5);
+  --vg-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 28px rgb(0 0 0 / 0.28);
+  --vg-btn-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+/* ---- generated by `node themes/_sync.mjs` from the blocks above and themes/brand.js: do not edit below ---- */
+:root[data-brand="fern"] {
+  --vg-spring-snappy-dur: 489ms;
+  --vg-spring-gentle-dur: 597ms;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root[data-brand="fern"] {
+    --vg-spring-snappy: linear(0, 0.0158 2.04%, 0.0376 3.27%, 0.0767 4.9%, 0.1625 7.76%, 0.4593 16.73%, 0.553 20%, 0.6347 23.27%, 0.7041 26.53%, 0.7687 30.2%, 0.8206 33.88%, 0.8618 37.55%, 0.9003 42.04%, 0.9307 46.94%, 0.9551 52.65%, 0.972 58.78%, 0.9916 73.88%, 1);
+    --vg-spring-gentle: linear(0, 0.004 1%, 0.0203 2.34%, 0.0795 5.02%, 0.1598 7.69%, 0.4575 16.72%, 0.5534 20.07%, 0.6367 23.41%, 0.7072 26.76%, 0.7659 30.1%, 0.8184 33.78%, 0.8601 37.46%, 0.8979 41.81%, 0.9297 46.82%, 0.9531 52.17%, 0.9713 58.53%, 0.9913 73.58%, 1);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-brand="fern"]:not([data-theme="light"]) {
+    --vg-bg: #1c1f1b;
+    --vg-surface: #242824;
+    --vg-surface-2: #2e332d;
+    --vg-line: #3a4038;
+    --vg-line-strong: #6f786b;
+    --vg-fg: #ece7dd;
+    --vg-fg-2: #d8d3c8;
+    --vg-fg-3: #bab5a9;
+    --vg-ink: #a7cdb6;
+    --vg-ink-hover: #bfdccb;
+    --vg-on-ink: #14251b;
+    --vg-ink-soft: #2a3a30;
+    --vg-read: #b0b5ac;
+    --vg-read-soft: #2a2d29;
+    --vg-write: #8cc7cf;
+    --vg-write-soft: #1f3033;
+    --vg-costly: #e6a183;
+    --vg-costly-soft: #3a261d;
+    --vg-ok: #9ccb96;
+    --vg-ok-soft: #223022;
+    --vg-warn: #ddbb6e;
+    --vg-warn-soft: #332b15;
+    --vg-fail: #eb9b94;
+    --vg-fail-soft: #3a2220;
+    --vg-shadow-pop: 0 2px 6px rgb(0 0 0 / 0.3), 0 18px 44px rgb(0 0 0 / 0.5);
+    --vg-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 28px rgb(0 0 0 / 0.28);
+    --vg-btn-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-brand="fern"] {
+    --vg-dur-1: 0ms;
+    --vg-dur-2: 0ms;
+    --vg-dur-3: 0ms;
+    --vg-spring-snappy-dur: 0ms;
+    --vg-spring-gentle-dur: 0ms;
+    --vg-spring-firm-dur: 0ms;
+    --vg-spring-playful-dur: 0ms;
+    --vg-stagger-step: 0ms;
+    --vg-stagger-max: 0ms;
+    --vg-enter-distance: 0px;
+    --vg-exit-distance: 0px;
+    --vg-swap-distance: 0px;
+    --vg-press-scale: 1;
+    --vg-press-x: 0px;
+    --vg-press-y: 0px;
+  }
+}

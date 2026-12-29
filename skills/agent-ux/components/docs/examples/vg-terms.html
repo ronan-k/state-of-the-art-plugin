@@ -1,0 +1,20 @@
+<vg-example id="overview" title="An order, line by line" note="How a name meets its value is the brand's: a column, dotted leaders, a ruled ledger. The total sits under a thick rule." width="440" card>
+  <vg-terms id="te" kicker="Order 4821" label="Repair of a green bag"></vg-terms>
+  <script type="module">
+    const el = document.getElementById('te');
+    el.items = [
+      { term: 'Received', value: '14 December' },
+      { term: 'Workshop', value: '3 cour des Selliers', href: '#workshop' },
+      { term: 'New buckle', value: '38,00 €' },
+      { term: 'Stitching', value: '46,00 €', note: 'Two hours, by hand' },
+      { term: 'Return', value: 'Included' },
+    ];
+    el.total = { term: 'Total', value: '84,00 €' };
+  </script>
+</vg-example>
+
+<vg-example id="plain" title="Bare, long, missing" note="Without a frame. A missing value is a dash, a long one wraps." width="360">
+  <div class="ex-panel">
+    <vg-terms plain items='[{"term":"Name","value":"Teapot, blue, 1,2 l"},{"term":"Care","value":"By hand, in warm water, never in the dishwasher and never on a flame"},{"term":"Seal number","value":""}]'></vg-terms>
+  </div>
+</vg-example>

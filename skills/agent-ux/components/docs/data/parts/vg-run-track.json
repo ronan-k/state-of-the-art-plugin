@@ -1,0 +1,226 @@
+{
+ "tag": "vg-run-track",
+ "name": "Run track",
+ "d": "A run drawn as a line with stations, like a railway line diagram",
+ "lib": "agent",
+ "code": "AG·16",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "running",
+   "title": "Running",
+   "note": "A run drawn as a line with stations: round for reads, square for reversible changes, a diamond for a step that needs approval. The running station sends out a ring; a station waiting for you is held with a second outline. Stations are buttons, and arrow keys move along the line.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-run-track id=\"track\" label=\"the refund for order #4821\"></vg-run-track>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"track-replay\">Replay</button>\n  <p class=\"ex-ev\" id=\"track-ev\">Select a station to see the event.</p>\n</div>\n<script type=\"module\">\n  const SCRIPT = [\n    { id: 's1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', targets: ['Ticket #9912'], ms: 800 },\n    { id: 's2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', ms: 700 },\n    { id: 's3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', targets: ['“Damaged item”'], ms: 600 },\n    { id: 's4', label: 'Refund 84,00 €', tool: 'refunds.create', tier: 'costly', targets: ['order #4821'], ms: 2400, wait: 1400 },\n    { id: 's5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['Camille Durand'], ms: 900, wait: 1400 },\n    { id: 's6', label: 'Close the ticket', tool: 'tickets.close', tier: 'write', ms: 500 },\n  ];\n  const el = document.getElementById('track');\n  const ev = document.getElementById('track-ev');\n  const TICK = 100;\n  let steps, i, phase, left, timer;\n\n  const publish = () => { el.steps = steps.map((s) => ({ ...s })); };\n  const enter = () => {\n    const def = SCRIPT[i];\n    if (!def) { clearInterval(timer); publish(); return; }\n    const s = steps[i];\n    if (def.wait && phase !== 'run') { phase = 'wait'; left = def.wait; s.status = 'waiting'; }\n    else {\n      if (def.wait) s.approval = 'approved';\n      phase = 'run'; left = def.ms; s.status = 'running'; s.startedAt = Date.now();\n    }\n    publish();\n  };\n  const start = () => {\n    clearInterval(timer);\n    steps = SCRIPT.map(({ ms, wait, ...s }) => ({ ...s, status: 'pending' }));\n    i = 0; phase = '';\n    el.selected = '';\n    enter();\n    timer = setInterval(() => {\n      left -= TICK;\n      if (left > 0) return;\n      if (phase === 'wait') { enter(); return; }\n      steps[i].status = 'done';\n      steps[i].durationMs = SCRIPT[i].ms;\n      i++; phase = '';\n      enter();\n    }, TICK);\n  };\n  el.addEventListener('vg-step-select', (e) => { ev.textContent = `vg-step-select { stepId: ${JSON.stringify(e.detail.stepId)} }`; });\n  document.getElementById('track-replay').addEventListener('click', start);\n  start();\n</script>",
+   "code": "<vg-run-track id=\"track\" label=\"the refund for order #4821\"></vg-run-track>\n<button type=\"button\" id=\"track-replay\">Replay</button>\n<p id=\"track-ev\">Select a station to see the event.</p>\n<script type=\"module\">\n  const SCRIPT = [\n    { id: 's1', label: 'Read the ticket and its photos', tool: 'tickets.get', tier: 'read', targets: ['Ticket #9912'], ms: 800 },\n    { id: 's2', label: 'Check the refund policy', tool: 'policy.lookup', tier: 'read', ms: 700 },\n    { id: 's3', label: 'Label the ticket', tool: 'tickets.label', tier: 'write', targets: ['“Damaged item”'], ms: 600 },\n    { id: 's4', label: 'Refund 84,00 €', tool: 'refunds.create', tier: 'costly', targets: ['order #4821'], ms: 2400, wait: 1400 },\n    { id: 's5', label: 'Email the confirmation', tool: 'mail.send', tier: 'costly', targets: ['Camille Durand'], ms: 900, wait: 1400 },\n    { id: 's6', label: 'Close the ticket', tool: 'tickets.close', tier: 'write', ms: 500 },\n  ];\n  const el = document.getElementById('track');\n  const ev = document.getElementById('track-ev');\n  const TICK = 100;\n  let steps, i, phase, left, timer;\n\n  const publish = () => { el.steps = steps.map((s) => ({ ...s })); };\n  const enter = () => {\n    const def = SCRIPT[i];\n    if (!def) { clearInterval(timer); publish(); return; }\n    const s = steps[i];\n    if (def.wait && phase !== 'run') { phase = 'wait'; left = def.wait; s.status = 'waiting'; }\n    else {\n      if (def.wait) s.approval = 'approved';\n      phase = 'run'; left = def.ms; s.status = 'running'; s.startedAt = Date.now();\n    }\n    publish();\n  };\n  const start = () => {\n    clearInterval(timer);\n    steps = SCRIPT.map(({ ms, wait, ...s }) => ({ ...s, status: 'pending' }));\n    i = 0; phase = '';\n    el.selected = '';\n    enter();\n    timer = setInterval(() => {\n      left -= TICK;\n      if (left > 0) return;\n      if (phase === 'wait') { enter(); return; }\n      steps[i].status = 'done';\n      steps[i].durationMs = SCRIPT[i].ms;\n      i++; phase = '';\n      enter();\n    }, TICK);\n  };\n  el.addEventListener('vg-step-select', (e) => { ev.textContent = `vg-step-select { stepId: ${JSON.stringify(e.detail.stepId)} }`; });\n  document.getElementById('track-replay').addEventListener('click', start);\n  start();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "waiting",
+   "title": "Held for a question",
+   "note": "No step is waiting, but the agent asked something: the host sets blocked, the header says what the run waits for in the costly colour, and the next station is drawn held.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-run-track id=\"track\" blocked=\"question\" label=\"the refund for order #4830\"></vg-run-track>\n<script type=\"module\">\n  document.getElementById('track').steps = [\n    { id: 'h1', label: 'Read ticket #9920', tier: 'read', status: 'done', durationMs: 900 },\n    { id: 'h2', label: 'Search order history', tier: 'read', status: 'done', durationMs: 1400, targets: ['Hugo Marchand'] },\n    { id: 'h3', label: 'Refund 46,00 €', tier: 'costly', status: 'pending', targets: ['order #4830'] },\n    { id: 'h4', label: 'Email the confirmation', tier: 'costly', status: 'pending' },\n  ];\n</script>",
+   "code": "<vg-run-track id=\"track\" blocked=\"question\" label=\"the refund for order #4830\"></vg-run-track>\n<script type=\"module\">\n  document.getElementById('track').steps = [\n    { id: 'h1', label: 'Read ticket #9920', tier: 'read', status: 'done', durationMs: 900 },\n    { id: 'h2', label: 'Search order history', tier: 'read', status: 'done', durationMs: 1400, targets: ['Hugo Marchand'] },\n    { id: 'h3', label: 'Refund 46,00 €', tier: 'costly', status: 'pending', targets: ['order #4830'] },\n    { id: 'h4', label: 'Email the confirmation', tier: 'costly', status: 'pending' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "Fourteen steps, one failed",
+   "note": "A failed station is hollow and drawn heavy, the line stops at a bar behind it and is dashed beyond. With fourteen stations the names give way first; times and the line stay.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-run-track id=\"track\" label=\"the weekly refund batch\"></vg-run-track>\n<script type=\"module\">\n  const rows = [\n    ['Read this week’s refund requests', 'read', 'done', 2300], ['Match each request to its order', 'read', 'done', 4100],\n    ['Check the policy for 14 orders', 'read', 'done', 1900], ['Label 14 tickets', 'write', 'done', 2600],\n    ['Refund order #6111', 'costly', 'done', 1200], ['Refund order #6112', 'costly', 'done', 1100],\n    ['Refund order #6113', 'costly', 'done', 1300], ['Refund order #6114', 'costly', 'failed', 600],\n    ['Refund order #6115', 'costly', 'pending'], ['Refund order #6116', 'costly', 'pending'],\n    ['Refund order #4821', 'costly', 'pending'], ['Draft 14 confirmation emails', 'write', 'pending'],\n    ['Send 14 emails', 'costly', 'pending'], ['Close 14 tickets', 'write', 'pending'],\n  ];\n  document.getElementById('track').steps = rows.map(([label, tier, status, durationMs], n) => ({\n    id: `b${n + 1}`, label, tier, status, durationMs,\n    ...(status === 'failed' ? { error: 'Finance API refused the request: the card for order #6114 was closed by the bank.' } : {}),\n  }));\n</script>",
+   "code": "<vg-run-track id=\"track\" label=\"the weekly refund batch\"></vg-run-track>\n<script type=\"module\">\n  const rows = [\n    ['Read this week’s refund requests', 'read', 'done', 2300], ['Match each request to its order', 'read', 'done', 4100],\n    ['Check the policy for 14 orders', 'read', 'done', 1900], ['Label 14 tickets', 'write', 'done', 2600],\n    ['Refund order #6111', 'costly', 'done', 1200], ['Refund order #6112', 'costly', 'done', 1100],\n    ['Refund order #6113', 'costly', 'done', 1300], ['Refund order #6114', 'costly', 'failed', 600],\n    ['Refund order #6115', 'costly', 'pending'], ['Refund order #6116', 'costly', 'pending'],\n    ['Refund order #4821', 'costly', 'pending'], ['Draft 14 confirmation emails', 'write', 'pending'],\n    ['Send 14 emails', 'costly', 'pending'], ['Close 14 tickets', 'write', 'pending'],\n  ];\n  document.getElementById('track').steps = rows.map(([label, tier, status, durationMs], n) => ({\n    id: `b${n + 1}`, label, tier, status, durationMs,\n    ...(status === 'failed' ? { error: 'Finance API refused the request: the card for order #6114 was closed by the bank.' } : {}),\n  }));\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Finished",
+   "note": "A finished run says it once, with the total time. Selecting a station marks it; the selection travels in the event so a step list can open the same step.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-run-track id=\"track\" label=\"the reply to ticket #9871\"></vg-run-track>\n<div class=\"ex-bar\" data-nocode>\n  <p class=\"ex-ev\" id=\"track-ev\">Select a station to see the event.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('track');\n  el.steps = [\n    { id: 'c1', label: 'Read ticket #9871', tier: 'read', status: 'done', durationMs: 900 },\n    { id: 'c2', label: 'Draft a reply', tier: 'write', status: 'done', durationMs: 3200 },\n    { id: 'c3', label: 'Send the reply', tier: 'costly', status: 'done', durationMs: 700, approval: 'approved' },\n  ];\n  el.selected = 'c2';\n  el.addEventListener('vg-step-select', (e) => { document.getElementById('track-ev').textContent = `vg-step-select { stepId: ${JSON.stringify(e.detail.stepId)} }`; });\n</script>",
+   "code": "<vg-run-track id=\"track\" label=\"the reply to ticket #9871\"></vg-run-track>\n<p id=\"track-ev\">Select a station to see the event.</p>\n<script type=\"module\">\n  const el = document.getElementById('track');\n  el.steps = [\n    { id: 'c1', label: 'Read ticket #9871', tier: 'read', status: 'done', durationMs: 900 },\n    { id: 'c2', label: 'Draft a reply', tier: 'write', status: 'done', durationMs: 3200 },\n    { id: 'c3', label: 'Send the reply', tier: 'costly', status: 'done', durationMs: 700, approval: 'approved' },\n  ];\n  el.selected = 'c2';\n  el.addEventListener('vg-step-select', (e) => { document.getElementById('track-ev').textContent = `vg-step-select { stepId: ${JSON.stringify(e.detail.stepId)} }`; });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "running",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "progress timeline stepper stations steps stages wait waiting loading",
+ "registry": "agent-ux-run-track",
+ "file": "agent/run-track.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "steps",
+   "attr": "steps",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Step[] in run order"
+  },
+  {
+   "name": "selected",
+   "attr": "selected",
+   "type": "String",
+   "reflect": true,
+   "doc": "id of the selected step (set on click, or by the host)"
+  },
+  {
+   "name": "density",
+   "attr": "density",
+   "type": "String",
+   "default": "'auto'",
+   "reflect": false,
+   "doc": "auto | full | mid | lean | dense. Auto gives up the tier, then the names, then the times as the room shrinks.",
+   "values": [
+    "auto",
+    "full",
+    "mid",
+    "lean",
+    "dense"
+   ]
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Name of the run, used as the accessible name of the track: \"Refund for order #4821\""
+  },
+  {
+   "name": "blocked",
+   "attr": "blocked",
+   "type": "String",
+   "reflect": false,
+   "doc": "The run is held for the user and no step says so: question | plan | budget | approval, or your own words",
+   "values": [
+    "question",
+    "plan",
+    "budget",
+    "approval"
+   ],
+   "open": true
+  },
+  {
+   "name": "names",
+   "attr": "names",
+   "type": "String",
+   "default": "'current'",
+   "reflect": false,
+   "doc": "Captions in the compact densities: current (only the current station, the default) | all (every station keeps a short name, under its own station)",
+   "values": [
+    "current",
+    "all"
+   ]
+  },
+  {
+   "name": "legend",
+   "attr": "legend",
+   "type": "String",
+   "default": "'auto'",
+   "reflect": false,
+   "doc": "Key of the shapes under the line: auto (only the tiers this run uses) | off",
+   "values": [
+    "auto",
+    "off"
+   ]
+  },
+  {
+   "name": "approvals",
+   "attr": "approvals",
+   "type": "Object",
+   "reflect": false,
+   "doc": "Approvals already resolved, so an approved step says \"Approved by you\" until it starts and \"With your approval\" while it runs: Approval[] or the run store's { byId, order } (matched on approval.stepId). A step may carry it itself as step.approval: 'approved' | 'edited'."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-step-select",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-live.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>steps</code></td><td>Step[]</td><td>In run order</td></tr><tr><td><code>selected</code></td><td>String</td><td>id of the selected step</td></tr><tr><td><code>density</code></td><td><code>auto</code> | <code>full</code> | <code>mid</code> | <code>lean</code> | <code>dense</code></td><td>Auto gives up detail in steps, by room per station: <code>full</code> (104px and more: name on two lines, tier), <code>mid</code> (72px: name on one line, tier), <code>lean</code> (52px: number and duration only), <code>dense</code> (number only). The shown level is the <code>data-d</code> attribute of the track and the <code>shownDensity</code> getter</td></tr><tr><td><code>blocked</code></td><td>String</td><td>The run is held for the user although no step is <code>waiting</code>: <code>question</code>, <code>plan</code>, <code>budget</code>, <code>approval</code>, or your own words. The header then reads &quot;Waiting for your answer&quot; (and so on) in the costly colour instead of &quot;Up next&quot;, and the next station is drawn held</td></tr><tr><td><code>names</code></td><td><code>current</code> | <code>all</code></td><td>Captions in the compact densities: <code>current</code> (default) names only the current station, <code>all</code> keeps a short name under every station</td></tr><tr><td><code>approvals</code></td><td>Approval[] or <code>{ byId, order }</code></td><td>Approvals already resolved (matched on <code>approval.stepId</code>), so an approved step says &quot;Approved by you&quot; until it starts and &quot;With your approval&quot; while it runs. A step may carry it itself as <code>step.approval: 'approved' | 'edited'</code></td></tr><tr><td><code>legend</code></td><td><code>auto</code> | <code>off</code></td><td><code>auto</code> shows one quiet row with only the tiers this run uses, plus &quot;Failed&quot; when a step failed. <code>off</code> removes the row (use it when several tracks share a screen)</td></tr><tr><td><code>label</code></td><td>String</td><td>Name of the run, used in the accessible name of the list</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">Cancelable</th></tr></thead><tbody><tr><td><code>vg-step-select</code></td><td><code>{ stepId }</code> (<code>null</code> when the selection is cleared)</td><td>no</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Reading the line: round station = read or reversible, diamond = needs approval; hollow = not started, ring going out = running, filled with a check = done, cross = failed, dashed = skipped, second outline with a pause mark = waiting for approval. A failed station differs by treatment, not by colour alone: it is hollow with a heavy border, the line stops at a bar right after it and is dashed beyond. The travelled part of the line is drawn in one piece, without a transition, so it can never be caught half drawn. A finished run says it once: &quot;Finished&quot; and &quot;All 5 steps done&quot; (or &quot;3 of 5 steps done, 2 skipped&quot;), with the total time. The tier is also written under each station, so colour and shape are never the only signal. When the line is wider than its box it scrolls sideways and keeps the current station in view.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: one tab stop; Left/Right (or Up/Down), Home, End move between stations; Enter or Space selects.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Accessibility: the text equivalent is an ordered list whose items are named &quot;Step 3 of 7, running: Draft the reply. Reversible.&quot;; a change of the current step is announced politely.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_live-util.js",
+  "agent/_tiers.js",
+  "agent/run-track.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-run-track",
+  "url": "https://agent-ux.example/registry/r/agent-ux-run-track.json",
+  "wrapper": "registry/react/run-track.tsx",
+  "target": "components/agent-ux/run-track.tsx",
+  "component": "VgRunTrack",
+  "handlers": [
+   "onStepSelect"
+  ]
+ },
+ "usedBy": [
+  "vg-steps",
+  "vg-status"
+ ],
+ "usedIn": [
+  {
+   "label": "Operator desk demo",
+   "file": "demo/index.html"
+  },
+  {
+   "label": "Refund desk",
+   "block": "refund-desk"
+  }
+ ],
+ "prev": "vg-run-controls",
+ "next": "vg-scope"
+}

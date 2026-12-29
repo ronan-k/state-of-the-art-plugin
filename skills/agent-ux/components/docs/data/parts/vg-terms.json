@@ -1,0 +1,136 @@
+{
+ "tag": "vg-terms",
+ "name": "Terms",
+ "d": "Names and values: an order, a parcel, a data sheet",
+ "lib": "data",
+ "code": "DA·13",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "An order, line by line",
+   "note": "How a name meets its value is the brand's: a column, dotted leaders, a ruled ledger. The total sits under a thick rule.",
+   "stage": "pad",
+   "width": 440,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-terms id=\"te\" kicker=\"Order 4821\" label=\"Repair of a green bag\"></vg-terms>\n<script type=\"module\">\n  const el = document.getElementById('te');\n  el.items = [\n    { term: 'Received', value: '14 December' },\n    { term: 'Workshop', value: '3 cour des Selliers', href: '#workshop' },\n    { term: 'New buckle', value: '38,00 €' },\n    { term: 'Stitching', value: '46,00 €', note: 'Two hours, by hand' },\n    { term: 'Return', value: 'Included' },\n  ];\n  el.total = { term: 'Total', value: '84,00 €' };\n</script>",
+   "code": "<vg-terms id=\"te\" kicker=\"Order 4821\" label=\"Repair of a green bag\"></vg-terms>\n<script type=\"module\">\n  const el = document.getElementById('te');\n  el.items = [\n    { term: 'Received', value: '14 December' },\n    { term: 'Workshop', value: '3 cour des Selliers', href: '#workshop' },\n    { term: 'New buckle', value: '38,00 €' },\n    { term: 'Stitching', value: '46,00 €', note: 'Two hours, by hand' },\n    { term: 'Return', value: 'Included' },\n  ];\n  el.total = { term: 'Total', value: '84,00 €' };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "plain",
+   "title": "Bare, long, missing",
+   "note": "Without a frame. A missing value is a dash, a long one wraps.",
+   "stage": "pad",
+   "width": 360,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <vg-terms plain items='[{\"term\":\"Name\",\"value\":\"Teapot, blue, 1,2 l\"},{\"term\":\"Care\",\"value\":\"By hand, in warm water, never in the dishwasher and never on a flame\"},{\"term\":\"Seal number\",\"value\":\"\"}]'></vg-terms>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <vg-terms plain items='[{\"term\":\"Name\",\"value\":\"Teapot, blue, 1,2 l\"},{\"term\":\"Care\",\"value\":\"By hand, in warm water, never in the dishwasher and never on a flame\"},{\"term\":\"Seal number\",\"value\":\"\"}]'></vg-terms>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 440,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "description list definition key value details order summary total dl properties",
+ "registry": "agent-ux-terms",
+ "file": "data/terms.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Title of the list"
+  },
+  {
+   "name": "kicker",
+   "attr": "kicker",
+   "type": "String",
+   "reflect": false,
+   "doc": "Small capitals on the top strip"
+  },
+  {
+   "name": "items",
+   "attr": "items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ term, value, href?, note? }]"
+  },
+  {
+   "name": "total",
+   "attr": "total",
+   "type": "Object",
+   "reflect": false,
+   "doc": "The last line, set apart under a thick rule: { term, value }"
+  },
+  {
+   "name": "plain",
+   "attr": "plain",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "No frame, for a page that is already a card"
+  },
+  {
+   "name": "empty",
+   "attr": "empty",
+   "type": "String",
+   "reflect": false,
+   "doc": "What to say when there is nothing in it. Empty: \"Nothing to show.\", in the language of the page."
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ nothing?: string, notGiven?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Names and what they are. The brand decides how the two sides meet, through <code>--vg-kv-*</code>.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>Title of the list</td></tr><tr><td><code>kicker</code></td><td>string</td><td></td><td>Small capitals on the top strip</td></tr><tr><td><code>items</code></td><td>array</td><td></td><td>[{ term, value, href?, note? }]</td></tr><tr><td><code>total</code></td><td>object</td><td></td><td>The last line, set apart under a thick rule: { term, value }</td></tr><tr><td><code>plain</code></td><td>boolean</td><td></td><td>No frame, for a page that is already a card</td></tr><tr><td><code>empty</code></td><td>string</td><td></td><td>What to say when there is nothing in it. Empty: &quot;Nothing to show.&quot;, in the language of the page.</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ nothing?: string, notGiven?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "data/_frame.js",
+  "data/_logic.js",
+  "data/_words.js",
+  "data/terms.js",
+  "inputs/_logic.js",
+  "inputs/_words.js"
+ ],
+ "install": {
+  "item": "agent-ux-terms",
+  "url": "https://agent-ux.example/registry/r/agent-ux-terms.json",
+  "wrapper": "registry/react/terms.tsx",
+  "target": "components/agent-ux/terms.tsx",
+  "component": "VgTerms",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-tag",
+ "next": "vg-week"
+}

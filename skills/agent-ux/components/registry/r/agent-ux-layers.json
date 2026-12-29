@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-ux-layers",
+  "type": "registry:lib",
+  "title": "Agent UX layers",
+  "description": "The layers library whole: the frame of a product and what opens over it, with its index.js and the wrappers of its parts.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://agent-ux.example/registry/r/agent-ux-core.json",
+    "https://agent-ux.example/registry/r/agent-ux-busy-region.json",
+    "https://agent-ux.example/registry/r/agent-ux-command-palette.json",
+    "https://agent-ux.example/registry/r/agent-ux-dialog.json",
+    "https://agent-ux.example/registry/r/agent-ux-drawer.json",
+    "https://agent-ux.example/registry/r/agent-ux-edit-panel.json",
+    "https://agent-ux.example/registry/r/agent-ux-footer.json",
+    "https://agent-ux.example/registry/r/agent-ux-level-meter.json",
+    "https://agent-ux.example/registry/r/agent-ux-menu.json",
+    "https://agent-ux.example/registry/r/agent-ux-notice.json",
+    "https://agent-ux.example/registry/r/agent-ux-page.json",
+    "https://agent-ux.example/registry/r/agent-ux-popover.json",
+    "https://agent-ux.example/registry/r/agent-ux-side-rail.json",
+    "https://agent-ux.example/registry/r/agent-ux-timer.json",
+    "https://agent-ux.example/registry/r/agent-ux-top-bar.json",
+    "https://agent-ux.example/registry/r/agent-ux-undo-bar.json",
+    "https://agent-ux.example/registry/r/agent-ux-verdict.json"
+  ],
+  "files": [
+    {
+      "path": "layers/index.js",
+      "content": "// Layers: the frame of a product, what opens over it, and what it answers.\n// Importing this file registers every element.\nexport { VgPage } from './page.js';\nexport { VgTopBar } from './top-bar.js';\nexport { VgSideRail } from './side-rail.js';\nexport { VgFooter } from './footer.js';\nexport { VgDrawer } from './drawer.js';\nexport { VgDialog } from './dialog.js';\nexport { VgCommandPalette } from './command-palette.js';\nexport { VgMenu } from './menu.js';\nexport { VgPopover } from './popover.js';\nexport { VgEditPanel } from './edit-panel.js';\nexport { VgNotice } from './notice.js';\nexport { VgVerdict } from './verdict.js';\nexport { VgUndoBar } from './undo-bar.js';\nexport { VgBusyRegion } from './busy-region.js';\nexport { VgTimer } from './timer.js';\nexport { VgLevelMeter } from './level-meter.js';\n\n// DOM-free logic, usable without the elements (and from tests).\nexport { searchCommands, markMatches, scoreCommand, placeFloat, createDrain } from './_logic.js';\n",
+      "type": "registry:file",
+      "target": "components/agent-ux/kit/layers/index.js"
+    }
+  ]
+}

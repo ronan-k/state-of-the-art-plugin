@@ -1,0 +1,22 @@
+<vg-example id="screen" title="Not sure" note="When a request could mean more than one thing, the assistant says what it understood and lets the customer choose, or ask for a person." stage="phone" imports="../client/index.js">
+
+  <vg-app-bar brand="fern" back></vg-app-bar>
+  <vg-not-sure id="unsure"
+    heading="Which would help most?"
+    heard="The balm jar came cracked, can you sort the whole box out?"
+    understood="Your night balm arrived broken. “The whole box” could mean one of these:"></vg-not-sure>
+  <script type="module">
+    const unsure = document.getElementById('unsure');
+    unsure.options = [
+      { id: 'balm', title: 'Send a new night balm', detail: 'Free, posted this week', icon: 'refresh' },
+      { id: 'refund', title: 'Refund the box, €24', detail: 'Back on your card, keep the teas', icon: 'coin' },
+      { id: 'box', title: 'Send the whole box again', detail: 'Teas and balm, posted this week', icon: 'box' },
+    ];
+    unsure.addEventListener('vg-choose', (e) => console.info('the customer chose', e.detail));
+  </script>
+  <script type="module" data-nocode>
+    // The preview frame can dress the phone in another brand: the app bar follows it.
+    const worn = document.querySelector('vg-phone')?.getAttribute('brand');
+    if (worn) document.querySelector('vg-app-bar').brand = worn;
+  </script>
+</vg-example>

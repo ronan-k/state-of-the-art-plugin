@@ -1,0 +1,21 @@
+<vg-example id="overview" title="One of several" note="The point travels from the old choice to the new one. Native radios underneath: arrows and forms just work." card>
+  <vg-radio-group id="rg" label="Where should we leave it?" value="home"></vg-radio-group>
+  <script type="module">
+    document.getElementById('rg').options = [
+      { id: 'home', label: 'At home', detail: 'Tuesday, 9:00 to 11:00' },
+      { id: 'next', label: 'With a neighbour', detail: 'We leave a note in your letterbox' },
+      { id: 'shop', label: 'In the shop', detail: 'Closed this week', disabled: true },
+    ];
+  </script>
+  <div class="ex-bar" data-nocode><p class="ex-ev" id="rg-ev">Choose a place to see the event.</p></div>
+  <script type="module" data-nocode>
+    document.getElementById('rg').addEventListener('vg-radio-change', (e) => { document.getElementById('rg-ev').textContent = `vg-radio-change ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="inline" title="Side by side" note="Short answers can share a line; they wrap when it is narrow.">
+  <vg-radio-group id="ri" inline label="Milk" value="oat"></vg-radio-group>
+  <script type="module">
+    document.getElementById('ri').options = [{ id: 'none', label: 'None' }, { id: 'cow', label: 'Cow' }, { id: 'oat', label: 'Oat' }];
+  </script>
+</vg-example>

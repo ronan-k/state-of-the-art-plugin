@@ -1,0 +1,52 @@
+<vg-example id="overview" title="Only where Undo cannot exist" note="It opens in place, names the exact object and what goes with it, and the button carries the verb. “This can’t be undone” is always added." card>
+  <div class="ex-medium ex-stack">
+    <div class="ex-row"><button type="button" class="ex-btn" id="cf-open">Decline and notify Camille…</button></div>
+    <vg-confirm id="cf" open heading="Decline Camille Durand’s refund of 84,00 €?"
+      consequence="Camille gets an email saying the request for order #4821 was declined. A sent email can’t be recalled."
+      confirm-label="Decline and send email" cancel-label="Keep the request"></vg-confirm>
+  </div>
+  <p class="ex-ev" id="cf-ev" data-nocode data-nocard>Confirm or cancel to see the event.</p>
+  <script type="module">
+    const el = document.getElementById('cf');
+    document.getElementById('cf-open').addEventListener('click', () => el.show());
+    el.addEventListener('vg-confirm', async (e) => {
+      // Decline on your server. Call e.preventDefault() first to keep it open while you work.
+    });
+  </script>
+  <script type="module" data-nocode>
+    const el = document.getElementById('cf');
+    const ev = document.getElementById('cf-ev');
+    el.addEventListener('vg-confirm', (e) => { ev.textContent = `vg-confirm ${JSON.stringify(e.detail)}`; });
+    el.addEventListener('vg-cancel', () => { ev.textContent = 'vg-cancel'; });
+  </script>
+</vg-example>
+
+<vg-example id="typed" title="Type the name" note="For the highest stakes the confirm button waits for the exact name; Enter in the field confirms once it matches.">
+  <div class="ex-medium ex-stack">
+    <div class="ex-row"><button type="button" class="ex-btn" id="cf-open">Delete customer record…</button></div>
+    <vg-confirm id="cf" open heading="Delete the customer record for Camille Durand?"
+      consequence="Her 14 orders, 2 refunds and all notes are erased for everyone on the team."
+      typed="Camille Durand" confirm-label="Delete Camille Durand’s record" cancel-label="Keep the record"></vg-confirm>
+  </div>
+  <script type="module">
+    document.getElementById('cf-open').addEventListener('click', () => document.getElementById('cf').show());
+  </script>
+</vg-example>
+
+<vg-example id="modal" title="When the page must wait" note="The modal variant uses the platform dialog: the page behind is inert, Escape cancels, and focus returns to the button that opened it.">
+  <button type="button" class="ex-btn" id="cf-open">Close the refund desk for today…</button>
+  <vg-confirm id="cf" modal heading="Close the refund desk for today?"
+    consequence="6 open requests move to tomorrow and their customers are told to expect an answer by Monday 10:00."
+    confirm-label="Close desk and notify 6 customers" cancel-label="Stay open"></vg-confirm>
+  <script type="module">
+    document.getElementById('cf-open').addEventListener('click', () => document.getElementById('cf').show());
+  </script>
+</vg-example>
+
+<vg-example id="running" title="Working" note="While the host does the work, the buttons are held and the confirm button says what is happening.">
+  <div class="ex-medium">
+    <vg-confirm open busy busy-label="Declining…" heading="Decline Hugo Marchand’s refund of 46,00 €?"
+      consequence="Hugo gets an email saying the request for order #4830 was declined."
+      confirm-label="Decline and send email" cancel-label="Keep the request"></vg-confirm>
+  </div>
+</vg-example>

@@ -1,0 +1,15 @@
+<vg-example id="high" title="Sure, with your words" note="A short reason tied to what you said, the quote it rests on, and how sure the agent is, in words and in a three-part mark." card>
+  <vg-rationale because="you asked to refund damaged items under 100 € without asking" did="refunded order #4821 in full, 84,00 €"
+    quote="If it arrived damaged and it’s under a hundred euros, just refund it. Don’t make them send it back." quote-by="You, on ticket #9870, 12 December" confidence="high"></vg-rationale>
+</vg-example>
+
+<vg-example id="medium" title="Fairly sure, no quote" note="Without a quote the reason stands alone. Medium confidence is said plainly, not hidden behind a percentage.">
+  <vg-rationale because="Camille prefers email to phone calls" did="drafted an email instead of booking a call back" confidence="medium"></vg-rationale>
+</vg-example>
+
+<vg-example id="low" title="Unsure: check this" note="Low confidence asks you to check instead of hiding behind a number. The default slot takes a follow-up action.">
+  <vg-rationale because="the photo shows a dented box and I could not see the lamp itself" did="labelled the ticket “Damaged item”"
+    quote="The box was crushed on one corner when it arrived." quote-by="Camille Durand, ticket #9912" confidence="low">
+    <a href="#ticket-9912">Open the photos on ticket #9912</a>
+  </vg-rationale>
+</vg-example>

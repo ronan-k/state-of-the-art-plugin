@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choisir les variations</title>
+<link rel="stylesheet" href="chooser.css">
+</head>
+<body>
+<header>
+  <strong>Choisir</strong>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Éléments</button>
+  <span id="tot" role="status"></span>
+  <span class="reglages">
+    <label>Accent <input type="color" id="accent"></label>
+    <label>Angles <input type="range" id="r" min="0" max="20"></label>
+    <button id="nuit" aria-pressed="false">Sombre</button>
+  </span>
+  <button id="mes" class="plein">Mes choix</button>
+</header>
+<nav id="nav" aria-label="Éléments"></nav>
+<main id="main" tabindex="-1"></main>
+<script type="module" src="chooser.js"></script>
+</body>
+</html>

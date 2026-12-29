@@ -1,0 +1,122 @@
+{
+ "tag": "vg-citation",
+ "name": "Citation",
+ "d": "Numbered marker inside a sentence",
+ "lib": "agent",
+ "code": "AG·05",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Markers in a sentence",
+   "note": "Each number is a button: click, Enter or keyboard focus shows the source card, Escape closes it. The card starts at its marker and stays inside its paragraph.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-prose\">\n  <p>Camille Durand reported the damage two days after delivery<vg-citation id=\"c1\" index=\"1\"></vg-citation>, inside the 14 days the policy allows<vg-citation id=\"c2\" index=\"2\"></vg-citation>. The order is under 100 €, so nothing has to be sent back<vg-citation id=\"c3\" index=\"2\"></vg-citation>.</p>\n  <p>The charge is still fully refundable<vg-citation id=\"c4\" index=\"3\"></vg-citation>.</p>\n</div>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  const policy = { id: 'p', kind: 'doc', title: 'Refund policy, section 3: damaged on arrival', url: 'https://help.maison-lune.example/policies/refunds#damaged', snippet: 'A full refund is due when damage is reported with a photo within 14 days of delivery. No return is required under 100 €.', retrievedAt: now - 7 * min };\n  document.getElementById('c1').source = { id: 't', kind: 'web', title: 'Colissimo tracking 6C1 5490 221', url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C15490221', snippet: 'Delivered 9 Dec, 11:42. Signed for by the recipient.', retrievedAt: now - 8 * min };\n  document.getElementById('c2').source = policy;\n  document.getElementById('c3').source = policy;\n  const c4 = document.getElementById('c4');\n  c4.source = { id: 'c', kind: 'tool', title: 'payments.lookup', snippet: 'charge ch_3QK…81f · 84,00 EUR · refundable: true · refunded: 0', retrievedAt: now - 6 * min };\n  // Shown open so the card is visible without a click.\n  c4.open = true;\n</script>",
+   "code": "<div class=\"ex-prose\">\n  <p>Camille Durand reported the damage two days after delivery<vg-citation id=\"c1\" index=\"1\"></vg-citation>, inside the 14 days the policy allows<vg-citation id=\"c2\" index=\"2\"></vg-citation>. The order is under 100 €, so nothing has to be sent back<vg-citation id=\"c3\" index=\"2\"></vg-citation>.</p>\n  <p>The charge is still fully refundable<vg-citation id=\"c4\" index=\"3\"></vg-citation>.</p>\n</div>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  const policy = { id: 'p', kind: 'doc', title: 'Refund policy, section 3: damaged on arrival', url: 'https://help.maison-lune.example/policies/refunds#damaged', snippet: 'A full refund is due when damage is reported with a photo within 14 days of delivery. No return is required under 100 €.', retrievedAt: now - 7 * min };\n  document.getElementById('c1').source = { id: 't', kind: 'web', title: 'Colissimo tracking 6C1 5490 221', url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C15490221', snippet: 'Delivered 9 Dec, 11:42. Signed for by the recipient.', retrievedAt: now - 8 * min };\n  document.getElementById('c2').source = policy;\n  document.getElementById('c3').source = policy;\n  const c4 = document.getElementById('c4');\n  c4.source = { id: 'c', kind: 'tool', title: 'payments.lookup', snippet: 'charge ch_3QK…81f · 84,00 EUR · refundable: true · refunded: 0', retrievedAt: now - 6 * min };\n  // Shown open so the card is visible without a click.\n  c4.open = true;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "closed",
+   "title": "Closed, with an event",
+   "note": "All markers closed, as a reader first sees them. Opening one reports which source it shows.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-prose\">\n  <p>The parcel for order #4830 was promised by 5 December<vg-citation id=\"c1\" index=\"1\"></vg-citation> and delivered on 14 December<vg-citation id=\"c2\" index=\"2\"></vg-citation>. Policy version 7 refunds deliveries more than seven days late in full<vg-citation id=\"c3\" index=\"3\"></vg-citation>.</p>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <p class=\"ex-ev\" id=\"cit-ev\">Open a marker to see the event.</p>\n</div>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  const set = (id, source) => { document.getElementById(id).source = source; };\n  set('c1', { id: 'a', kind: 'record', title: 'Order #4830', url: 'https://desk.maison-lune.example/orders/4830', snippet: 'Promised by 5 Dec · 46,00 € · half by gift card.', retrievedAt: now - 4 * min });\n  set('c2', { id: 'b', kind: 'web', title: 'Colissimo tracking 6C1 7720 018', url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C17720018', snippet: 'Delivered 14 Dec, 09:10.', retrievedAt: now - 4 * min });\n  set('c3', { id: 'c', kind: 'doc', title: 'Refund policy, section 5: late delivery', url: 'https://help.maison-lune.example/policies/refunds#late', snippet: 'More than seven days late: refund in full on request, the customer keeps the item.', retrievedAt: now - 3 * min });\n  document.addEventListener('vg-citation-toggle', (e) => {\n    document.getElementById('cit-ev').textContent = `vg-citation-toggle { open: ${e.detail.open}, index: ${e.detail.index}, source: \"${e.detail.source?.title}\" }`;\n  });\n</script>",
+   "code": "<div class=\"ex-prose\">\n  <p>The parcel for order #4830 was promised by 5 December<vg-citation id=\"c1\" index=\"1\"></vg-citation> and delivered on 14 December<vg-citation id=\"c2\" index=\"2\"></vg-citation>. Policy version 7 refunds deliveries more than seven days late in full<vg-citation id=\"c3\" index=\"3\"></vg-citation>.</p>\n</div>\n<p id=\"cit-ev\">Open a marker to see the event.</p>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  const set = (id, source) => { document.getElementById(id).source = source; };\n  set('c1', { id: 'a', kind: 'record', title: 'Order #4830', url: 'https://desk.maison-lune.example/orders/4830', snippet: 'Promised by 5 Dec · 46,00 € · half by gift card.', retrievedAt: now - 4 * min });\n  set('c2', { id: 'b', kind: 'web', title: 'Colissimo tracking 6C1 7720 018', url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C17720018', snippet: 'Delivered 14 Dec, 09:10.', retrievedAt: now - 4 * min });\n  set('c3', { id: 'c', kind: 'doc', title: 'Refund policy, section 5: late delivery', url: 'https://help.maison-lune.example/policies/refunds#late', snippet: 'More than seven days late: refund in full on request, the customer keeps the item.', retrievedAt: now - 3 * min });\n  document.addEventListener('vg-citation-toggle', (e) => {\n    document.getElementById('cit-ev').textContent = `vg-citation-toggle { open: ${e.detail.open}, index: ${e.detail.index}, source: \"${e.detail.source?.title}\" }`;\n  });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "reference footnote source link quote chat popover tooltip",
+ "registry": "agent-ux-citation",
+ "file": "agent/citation.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "index",
+   "attr": "index",
+   "type": "Number",
+   "default": "1",
+   "reflect": false,
+   "doc": "Number shown in the marker"
+  },
+  {
+   "name": "source",
+   "attr": "source",
+   "type": "Object",
+   "reflect": false,
+   "doc": "Source = { id, title, url?, kind, snippet?, retrievedAt? }"
+  },
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Popover shown"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-citation-toggle",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-after.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>index</code></td><td>number</td><td><code>1</code></td><td>Number in the marker</td></tr><tr><td><code>source</code></td><td><code>Source</code></td><td></td><td>Shown in the popover as a <code>&lt;vg-source&gt;</code></td></tr><tr><td><code>open</code></td><td>boolean</td><td><code>false</code></td><td>Popover shown (reflected)</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th></tr></thead><tbody><tr><td><code>vg-citation-toggle</code></td><td><code>{ open, index, source }</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: the marker is a button. Enter, Space or click toggles; keyboard focus opens; Escape closes and keeps focus on the marker; Tab moves into the card's link; leaving the marker and card closes. The popover uses the top layer (<code>popover=&quot;manual&quot;</code>) and is placed under the marker, or above when there is no room. It starts 12px left of its marker and stays inside the block of text the citation sits in (its parent element) and inside the viewport; the position follows scrolling and resizing while it is open (<code>placeCard()</code>).</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_after-util.js",
+  "agent/_tiers.js",
+  "agent/citation.js",
+  "agent/source.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-citation",
+  "url": "https://agent-ux.example/registry/r/agent-ux-citation.json",
+  "wrapper": "registry/react/citation.tsx",
+  "target": "components/agent-ux/citation.tsx",
+  "component": "VgCitation",
+  "handlers": [
+   "onToggle"
+  ]
+ },
+ "usedBy": [
+  "vg-evidence"
+ ],
+ "usedIn": [],
+ "prev": "vg-checkpoint",
+ "next": "vg-clarify"
+}

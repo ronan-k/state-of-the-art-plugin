@@ -1,0 +1,71 @@
+<vg-example id="overview" title="What the result rests on" note="Facts carry numbered source marks and open the source in place; assumptions sit apart, dashed, flagged as not verified. Beyond four facts the rest is one click away. Challenge asks the agent to re-check a point." card>
+  <vg-evidence id="ev"></vg-evidence>
+  <div class="ex-bar" data-nocode data-nocard>
+    <p class="ex-ev" id="ev-log">Challenge a point or re-run to see the event.</p>
+  </div>
+  <script type="module">
+    const now = Date.now(), min = 60_000;
+    const sources = [
+      { id: 's1', kind: 'record', title: 'Order #4821', url: 'https://desk.maison-lune.example/orders/4821', snippet: 'Desk lamp, brass · 84,00 € · paid 2 Dec by card ending 4410 · shipped 4 Dec with Colissimo.', retrievedAt: now - 9 * min },
+      { id: 's2', kind: 'web', title: 'Colissimo tracking 6C1 5490 221', url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C15490221', snippet: 'Delivered 9 Dec, 11:42. Signed for by the recipient.', retrievedAt: now - 8 * min },
+      { id: 's3', kind: 'file', title: 'photo-damage-1.jpg', url: 'https://desk.maison-lune.example/tickets/9912/files/1', snippet: 'Attached by the customer on 18 Dec. Shows a crack right across the lamp base, about 5 cm.', retrievedAt: now - 8 * min },
+      { id: 's4', kind: 'doc', title: 'Refund policy, section 3: damaged on arrival', url: 'https://help.maison-lune.example/policies/refunds#damaged', snippet: 'A full refund is due when damage is reported with a photo within 14 days of delivery. No return is required under 100 €.', retrievedAt: now - 7 * min },
+      { id: 's5', kind: 'tool', title: 'payments.lookup', snippet: 'charge ch_3QK…81f · 84,00 EUR · refundable: true · refunded: 0', retrievedAt: now - 6 * min },
+    ];
+    const el = document.getElementById('ev');
+    el.evidence = {
+      claim: 'Camille Durand is owed a full refund of 84,00\u00a0€ for order #4821, with no return required.',
+      facts: [
+        { text: 'The order was paid in full: 84,00 € by card on 2 December.', sourceIds: ['s1', 's5'] },
+        { text: 'The parcel was delivered on 9 December and signed for.', sourceIds: ['s2'] },
+        { text: 'The customer reported the damage with a photo on 18 December, nine days after delivery.', sourceIds: ['s3'] },
+        { text: 'The policy gives a full refund for damage reported with a photo within 14 days.', sourceIds: ['s4'] },
+        { text: 'Orders under 100 € do not need to be sent back.', sourceIds: ['s4'] },
+        { text: 'No refund has been issued on this charge yet.', sourceIds: ['s5'] },
+        { text: 'The customer has had no other refund in the last 12 months.', sourceIds: [] },
+      ],
+      assumptions: [
+        { text: 'The damage happened in transit, not after delivery. The photo does not show the packaging.' },
+        { text: 'The photo is of the lamp from this order. The file carries no order reference.' },
+      ],
+      sources,
+    };
+    const log = document.getElementById('ev-log');
+    el.addEventListener('vg-evidence-challenge', (e) => { log.textContent = `vg-evidence-challenge { text: "${e.detail.text}" }`; });
+    el.addEventListener('vg-evidence-rerun', () => {
+      log.textContent = 'vg-evidence-rerun: the host re-runs; here it finishes after 2 s.';
+      setTimeout(() => { el.rerunning = false; log.textContent = 'Re-run finished: same conclusion, sources fetched again.'; }, 2000);
+    });
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing behind it" note="A result with no fact and no source says so, and the one assumption it rests on is flagged as not verified.">
+  <vg-evidence id="ev"></vg-evidence>
+  <script type="module">
+    document.getElementById('ev').evidence = {
+      claim: 'Bastien Leroy probably qualifies for a goodwill voucher.',
+      facts: [],
+      assumptions: [{ text: 'He has been a customer for more than two years.' }],
+      sources: [],
+    };
+  </script>
+</vg-example>
+
+<vg-example id="running" title="Re-running" note="While the host repeats the work the part says so and holds its buttons; the host sets rerunning back when the new result is in.">
+  <vg-evidence id="ev" rerunning></vg-evidence>
+  <script type="module">
+    const now = Date.now(), min = 60_000;
+    document.getElementById('ev').evidence = {
+      claim: 'Order #4830 arrived nine days late, so Hugo Marchand is owed 46,00 €.',
+      facts: [
+        { text: 'The order promised delivery by 5 December.', sourceIds: ['a'] },
+        { text: 'The carrier delivered it on 14 December.', sourceIds: ['b'] },
+      ],
+      assumptions: [],
+      sources: [
+        { id: 'a', kind: 'record', title: 'Order #4830', url: 'https://desk.maison-lune.example/orders/4830', snippet: 'Promised by 5 Dec · 46,00 € · half by gift card.', retrievedAt: now - 4 * min },
+        { id: 'b', kind: 'web', title: 'Colissimo tracking 6C1 7720 018', url: 'https://www.laposte.fr/outils/suivre-vos-envois?code=6C17720018', snippet: 'Delivered 14 Dec, 09:10.', retrievedAt: now - 4 * min },
+      ],
+    };
+  </script>
+</vg-example>
