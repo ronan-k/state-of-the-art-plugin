@@ -99,3 +99,7 @@ The audit states which frameworks it applied and why; every finding has a severi
 - WCAG 2.2 AA compliance: `accessibility`. This audit only spots the obvious contrast and target-size problems. A long rules checklist run over the code: the external `web-design-guidelines`.
 - Finding problems by using the running app as a real user would: `persona-testing`.
 - Visual identity and "does it look generic": `anti-slop-ui`. Written documents and plans: `challenge-audit`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

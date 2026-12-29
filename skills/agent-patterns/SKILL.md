@@ -86,3 +86,6 @@ The chosen architecture is the simplest one whose measured quality meets the tar
 - Domain uses of the evaluator-optimizer loop: a whole build in `agent-harness`, interfaces in `anti-slop-ui`, motion in `ai-motion-design`.
 - How the agent's plan, approvals, activity and receipts appear on screen: `agent-ux`. This skill decides where a human checkpoint sits; that one designs it.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

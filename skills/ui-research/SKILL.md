@@ -72,3 +72,7 @@ A reader who did not see the research can say what was chosen, why, and which fi
 
 ## Limits
 Built from a public practitioner skill on the same question, read in full, and from standard design-research practice; the method is reported, not benchmarked. The grid is a starting set: add a column when the problem needs one (for example permissions for a sharing dialog). Measuring in a browser needs a driver tool; without one, say that every value is estimated.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

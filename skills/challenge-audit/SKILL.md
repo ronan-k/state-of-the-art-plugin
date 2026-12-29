@@ -84,3 +84,7 @@ Each finding names its evidence in the artifact, the gap and a recommendation; t
 - Usability of an interface, screen or flow: `ux-challenge`.
 - A code diff: the installed code-review skills. A built app judged against its done-contract: `agent-harness`.
 - Measuring an LLM feature's output quality over a test set: `llm-evals`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

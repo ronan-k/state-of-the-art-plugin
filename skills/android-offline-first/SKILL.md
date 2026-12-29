@@ -68,3 +68,6 @@ With the device in airplane mode: the app opens on the last data instantly, ever
 - End-to-end tests of web apps: see `e2e-testing`. Writing Android UI tests (Compose tests, Maestro flows): not covered; `persona-testing` only says to turn each bug it finds into one.
 - Screen layout rules for edge-to-edge and large screens: the platform guidelines; motion tokens: `ui-motion`.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

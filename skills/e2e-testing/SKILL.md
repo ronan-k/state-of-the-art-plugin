@@ -101,3 +101,6 @@ The critical journeys are covered, the suite passes `--repeat-each 3 --retries 0
 - Unit, integration, API and native mobile tests: not covered by this library.
 - Evaluating the quality of LLM outputs: see `llm-evals`.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

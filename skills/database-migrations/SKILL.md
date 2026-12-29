@@ -64,3 +64,6 @@ Every schema change in the release notes names its phase; the migration linter p
 - Access control and injection: see `web-app-security`.
 - Isolating one database per agent and merge order between agents: see `parallel-agents`.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.
