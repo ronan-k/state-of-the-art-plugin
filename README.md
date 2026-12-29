@@ -4,12 +4,14 @@
 
 **A small, curated library of Claude Code skills for building applications with AI coding agents, kept at the state of the art**: architecture of AI features, LLM evals, interfaces (visual identity, design systems in DESIGN.md, loading/empty/error states, forms, UI motion, accessibility, agent experiences, usability audits), challenging documents and plans before they ship, agents that judge each other's work, parallel agents on one repo, testing as real users, safe database migrations, offline-first Android, end-to-end testing, web security, motion design. Skills already well covered by common plugins are linked, not rewritten. Every skill is a concrete method with steps and a success criterion. The library follows strict **MECE and hygiene rules**: no overlapping skills, dated reviews, outdated techniques deprecated, and only a few new skills at a time.
 
+Created and maintained by [ronan-k](https://github.com/ronan-k). Corrections are welcome: see [Contributing](#contributing).
+
 ## Install
 
 In Claude Code:
 
 ```
-/plugin marketplace add <owner>/state-of-the-art-plugin
+/plugin marketplace add ronan-k/state-of-the-art-plugin
 /plugin install state-of-the-art-plugin@state-of-the-art-plugin
 ```
 
@@ -56,6 +58,17 @@ Then call any skill as `state-of-the-art-plugin:<skill-name>`. If a skill saves 
 - The plugin is **Markdown first**: no hooks, no MCP server, nothing runs at install. One agent, `blind-reviewer`, is a short instruction file with web search as its only tool. One skill, `story-explainer`, ships a site template (HTML and vanilla JS, a small Python server, a Dockerfile and Terraform) and two helper scripts. They run only when you run them, and the Terraform only creates cloud resources after your own plan and apply. `agent-ux` ships a component library in `components/` (dependency-free Web Components, vanilla JS and CSS, node tests, a small Python static server and a capture script that calls a local Chrome); nothing in it runs unless you serve or copy it, and it makes no network calls.
 - All content is rewritten in our own words. No third-party text is copied.
 - Before installing an update, you can read the diff: everything is plain text.
+
+## Contributing
+
+This is an open source library, and it gets better when the people who use it correct it. If a skill gives wrong, outdated or unclear advice, fix it and open a pull request: [CONTRIBUTING.md](CONTRIBUTING.md) says how, in a few minutes. No time for a fix? [Open an issue](https://github.com/ronan-k/state-of-the-art-plugin/issues/new) that says what went wrong.
+
+Every skill carries the same invitation, so your agent can offer to prepare the fix when it meets a mistake. It sends nothing without your yes.
+
+**Contributors**
+
+- [ronan-k](https://github.com/ronan-k): author and maintainer
+- [MontassarAbdellaouIA](https://github.com/MontassarAbdellaouIA): the original `story-explainer` skill
 
 ## License
 
@@ -112,7 +125,9 @@ Skills must not overlap (mutually exclusive), and together they must cover the t
 
 **2.11. Write for judgment.** Skills state intent and reasons rather than absolute rules, keep hard rules for costly mistakes only, avoid examples that narrow exploration, and split into extra files when long (progressive disclosure). Each skill carries what the base model doesn't already know.
 
-**2.12. Public means agnostic.** Skills, evals, changelog, PR titles and bodies and commit messages name no project, person, private vendor choice, path, address, session link or private issue number, and no example only makes sense for one product. `tools/check_agnostic.py` fails on what it can recognise, without listing any name in clear.
+**2.12. Public means agnostic.** Skills, evals, changelog, PR titles and bodies and commit messages name no project, person, private vendor choice, path, address, session link or private issue number, and no example only makes sense for one product. `tools/check_agnostic.py` fails on what it can recognise, without listing any name in clear. The one exception is credit: the author and the contributors are named in the README and the plugin manifest.
+
+**2.13. Open to correction.** Every SKILL.md ends with the same "Found a mistake?" section, which invites the user to send a fix as a pull request. Copy it into each new skill.
 
 ## 3. Domain map
 
@@ -317,3 +332,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-26: `blind-review` 0.3: the `blind-reviewer` agent run in live sessions (Claude Code 2.1.358). From inside a repository it received the git status snapshot and knew the product; from an empty folder it saw nothing of the project. The skill now says to start from an empty folder. Version 0.36.0.
 - 2026-12-27 (owner request, from use in a real product): extensions only, each observed on one product. `blind-review` 0.4: a recipe for a clean reviewer, facts and screenshots at the reveal, gaps replayed before adoption, and a new step, new readers review the fix before approval. `llm-evals` 0.7: the bench must behave like the real client. `e2e-testing` 0.4: harness configuration and headless kindness that hide failures. `voice-agent` 0.2: three latency measurements that changed the plan. `persona-testing` 0.5: replayed invented journeys, floating elements. `parallel-agents` 0.5: record standing approvals. `claude-code-fundamentals` 0.9: close feedback with a check. Version 0.37.0.
 - 2026-12-27 (owner request): the library is public, so it is now agnostic by rule (2.12) and checked in CI; examples and one eval case made neutral, and a company name, domain and brand colours replaced by placeholders in the story template. `voice-agent` 0.3, `story-explainer` 0.2. Version 0.38.0.
+- 2026-12-29 (owner request): the library is open to contributions. Every skill ends with an invitation to send a fix as a pull request (rule 2.13), with `CONTRIBUTING.md` and a pull request template. The README names the author, credits the contributor of `story-explainer` and gives the real install command. No change to any skill's method. Version 0.38.1.

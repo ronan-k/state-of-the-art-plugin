@@ -44,3 +44,6 @@ DESIGN.md lints with zero errors and zero contrast warnings, and a search of the
 - What the states and the error messages should be (this file only records the decisions): `ui-states-feedback`, `forms-ux`.
 - A worked example of one token set carrying eight brands, with a contrast check per pack and a rule that components never branch on the brand: `agent-ux/components/` (`DESIGN.md`, `tokens/`, `themes/`).
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

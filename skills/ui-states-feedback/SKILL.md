@@ -62,3 +62,6 @@ Every key component has a dev-only state gallery with a worst-case toggle, no st
 - A full usability audit across all its frameworks: `ux-challenge`.
 - Ready-made loading, empty, error, progress, confirm and undo-toast parts, themable by tokens: the `states/` library in `agent-ux/components/` (Web Components, no dependencies).
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

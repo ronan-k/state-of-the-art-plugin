@@ -67,3 +67,7 @@ Every tool is in a risk row; no costly action runs without an approved plan, and
 - Whether to use a workflow or an agent, where human checkpoints sit in it, and what the agent may reach when it reads untrusted content: `agent-patterns`.
 - Loading, empty and error states in general: `ui-states-feedback`. Forms inside approvals: `forms-ux`.
 - Animation of steps and presence: `ui-motion`. The look: `anti-slop-ui`. Accessibility of live regions and status messages: `accessibility`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

@@ -84,3 +84,6 @@ No two agents ever edit the same file, each has its own ports and database, the 
 - Basics of working with one agent, including context and cost habits: see `claude-code-fundamentals`.
 - Safe schema changes while several branches are live: see `database-migrations`.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.
