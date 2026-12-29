@@ -43,3 +43,6 @@ DESIGN.md lints with zero errors and zero contrast warnings, and a search of the
 - When and how to animate: `ui-motion`. Accessibility beyond contrast: `accessibility`.
 - What the states and the error messages should be (this file only records the decisions): `ui-states-feedback`, `forms-ux`.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

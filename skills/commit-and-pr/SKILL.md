@@ -68,3 +68,7 @@ A reviewer understands why the change exists and how it was proven from the PR b
 - Judging the diff: `review-diff`. Replying to comments: `address-review-feedback`. Review policy: `review-policy`.
 - Isolated branches for parallel work: `parallel-agents`. Watching CI until merge: the built-in steward command.
 - Proving the change works: `verify-before-done`. Prose quality of the body: `plain-writing`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

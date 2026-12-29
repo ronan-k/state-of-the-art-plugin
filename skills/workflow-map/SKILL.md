@@ -34,6 +34,7 @@ Look at what exists (request, design, plan, branch, diff, PR, failure) and pick 
 | You have | Next skill |
 |---|---|
 | A document, plan, decision or skill to stress-test | `challenge-audit` |
+| A choice hard to undo, or work going in circles | `blind-review` |
 | Work the agent cannot grade itself, or a long autonomous build | `agent-harness` |
 | Several agents on one product | `parallel-agents` |
 | Which changes need which reviewers | `review-policy` |
@@ -52,3 +53,7 @@ Answer first, in one sentence: where the work is on the loop, the skill to run n
 ## When the request is the work itself
 
 A clear task ("rename this", "fix that", "write the test") is not a question about what to do next. Do the task. Do not place it on the loop, do not name this map or a next skill in the report, and do not explain why no plan was written.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

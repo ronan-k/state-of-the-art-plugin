@@ -95,3 +95,7 @@ Someone who has never seen the code or the conversation could execute the plan, 
 - Executing the plan: `execute-plan`. The red-green cycle itself: `test-first`. Several agents in parallel on it: `parallel-agents`.
 - Judging the plan document: `challenge-audit`. Schema changes: `database-migrations` for the lock-safe form.
 - Broken behaviour with an unknown cause: `debug` first, then plan the fix if it needs one.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

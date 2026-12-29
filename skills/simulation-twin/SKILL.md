@@ -141,3 +141,7 @@ A reviewer can check, without trusting the agent:
 - Visual identity of the scene: `anti-slop-ui`; its animations: `ui-motion`.
 - Builder and judge setup for a long run, and the done-contract: `agent-harness`. End-to-end browser tests: `e2e-testing`. Evaluating the copilot's answers at scale: `llm-evals`.
 - Architecture of the AI feature (single call, workflow or agent): `agent-patterns`. How approvals, receipts and undo look on screen: `agent-ux`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

@@ -142,3 +142,6 @@ No chunk is marked done by the agent that built it, and a "done" without a confi
 - Testing like naive real users on real devices: see `persona-testing`. Measuring an LLM feature of your product, and validating its judge: `llm-evals`.
 - The design rules themselves: see `anti-slop-ui`, `design-md`, `ui-motion`.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

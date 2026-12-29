@@ -94,3 +94,7 @@ The person comes back to an open PR that does what they asked, with evidence it 
 - Step-by-step work the person reviews: call `brainstorm`, `plan`, `execute-plan` or `commit-and-pr` directly.
 - Builds that need a separate skeptical judge over hours: `agent-harness`. Several agents in parallel: `parallel-agents`.
 - How each stage does its own job (test strategy, review lenses, weighing a finding, commit and PR wording): the stage's skill, including `address-review-feedback` for comments that arrive on the PR.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

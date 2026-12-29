@@ -79,3 +79,7 @@ The metric moved by more than the measured spread on a realistic workload, confi
 - Something broken or wrong: `debug`. LLM quality evaluation as a discipline, including building and validating a grader: `llm-evals`.
 - Schema and index changes on a live database: `database-migrations`. How the front end feels to a user: `persona-testing`.
 - How to run several experiment agents in isolation: `parallel-agents`. Carrying a long run across sessions: `handoff`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

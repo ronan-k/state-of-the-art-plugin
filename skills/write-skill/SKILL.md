@@ -85,3 +85,7 @@ The skill loads on the scenarios it should and not on the near-misses, the with-
 - Reviewing documents in general: `challenge-audit`. Working with the agent day to day: `claude-code-fundamentals`.
 - Graders, judges, noise bands and measuring a whole library of skills: `llm-evals`. Running many test agents at once without collisions: `parallel-agents`.
 - The prose itself (plain sentences, no filler): `plain-writing`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

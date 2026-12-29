@@ -3,7 +3,7 @@ name: parallel-agents
 description: "Use when several coding agents work at the same time on one product or repository (for example console, mobile app, server and demo moving in parallel), or when deciding whether to: picking subagents vs separate sessions vs a scripted fan-out vs agent teams vs one machine per agent, isolating files, ports and databases, splitting ownership so agents never edit the same files, writing the shared interface contract (API, types, events) before they start, merge order, steering, and the cost of a multi-agent run. Use it when parallel agents overwrite each other, fight over a dev server or database, drift apart on an interface, or burn tokens. Not for agents inside your product and whether that feature needs several (agent-patterns), how to write a safe migration (database-migrations), the builder/evaluator split and its done-contract (agent-harness) nor for day-to-day basics and cost habits with one agent (claude-code-fundamentals)."
 ---
 
-Version 0.6 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
+Version 0.7 · Updated 2026-12-29 · Status: active · Next review: 2027-03-21
 
 # Running agents in parallel
 
@@ -99,6 +99,8 @@ When agents run for days, the expensive failures are stalls, not mistakes. Three
 - **Pace the quota like a budget.** Put today's allowance at remaining quota divided by days left to the reset: no rush on the first day, speed up in the last days only if some remains. Two gauges matter, the weekly all-model one and the premium model's own credit; keep them close to each other and both near 100% at the reset, because an early premium model run-out and an early weekly run-out are different stops. Read the gauges from a file a scheduled job saves hourly rather than from a person's screenshots. A change of plan or a one-off reset moves the baseline: re-measure how many percent a typical session costs before you size the next batch.
 - Choose the default model for new agents from the gauges: when the premium model runs ahead of the week, new agents start on the cheaper model and the premium one is kept for architecture, risky code and prompts.
 
+- **A permission granted once is written where every session reads it.** In one project the same approvals were asked again, reworded, several times in two days, because each new session started without them. Record the scope of each standing approval, and count repeat questions as a defect.
+
 ## Success criterion
 No two agents ever edit the same file, each has its own ports and database, the contract was on main before any agent started, every merge was followed by a green full-suite run, and each agent handed back checkable evidence. For a fleet that runs for days, a watchdog restarts a blocked agent within the hour, every freeze of `main` has a time limit, and the quota is paced against the days left.
 
@@ -110,3 +112,6 @@ No two agents ever edit the same file, each has its own ports and database, the 
 - One fresh agent per plan task in sequence, with briefs, reports and a review gate: see `execute-plan`.
 - Integrating a finished branch and cleaning up its worktree: see `commit-and-pr`.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

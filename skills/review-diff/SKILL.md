@@ -94,3 +94,7 @@ Every reported finding has a failure scenario the author can reproduce, and the 
 - Which changes need which human reviewers: `review-policy`. Comments already left on a PR, and what to do with a review once received: `address-review-feedback`.
 - Documents, plans and specs: `challenge-audit`. The app's security baseline: `web-app-security`. Usability of a screen: `ux-challenge`.
 - How to design a safe migration and its rollout checks: `database-migrations`. Proving a fix works before calling it done: `verify-before-done`. Recording a recurring defect class so it is caught earlier next time: `capture-learning`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

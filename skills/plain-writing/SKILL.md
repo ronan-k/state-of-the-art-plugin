@@ -73,3 +73,7 @@ The target reader gets the point from the first sentence, finishes without skimm
 - Structure, argument quality and fit for the audience: `challenge-audit`. Technical explanations: `explain`.
 - Interface visual identity: `anti-slop-ui`. Interface microcopy for forms: `forms-ux`.
 - What a commit message or pull request body must contain: `commit-and-pr`. What a skill file must contain: `write-skill`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

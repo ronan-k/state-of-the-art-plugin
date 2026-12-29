@@ -40,3 +40,7 @@ The file opens cleanly in the target application, matches its template, contains
 
 - What the document should say and how well it argues: `plain-writing`, `challenge-audit`.
 - A design system for a product interface: `design-md`. Interactive explainers on the web: `story-explainer`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

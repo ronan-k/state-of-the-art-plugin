@@ -64,3 +64,7 @@ A fresh session can resume in a few minutes from the record alone, nothing decid
 
 - Lessons for the long term: `capture-learning`. The plan: `plan`. Why a session went wrong: `session-retro`.
 - The in-session task ledger that survives a compacted context: `execute-plan`. Proving a claim before writing it into the record: `verify-before-done`. Committing and opening the PR: `commit-and-pr`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

@@ -82,3 +82,7 @@ You can state the root cause in one sentence, walk the chain from trigger to sym
 - Reviewing, committing and opening the pull request for the fix: `review-diff`, `commit-and-pr`.
 
 Reference: `references/techniques.md` (setting uncommitted work aside safely, tracing instrumentation, finding the test that pollutes, waiting on conditions instead of sleeps).
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

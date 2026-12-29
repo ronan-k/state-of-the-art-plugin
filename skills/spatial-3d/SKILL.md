@@ -122,3 +122,7 @@ When the request is one of these, answer it at the size the person asked for and
 - Writing an MCP server for such a tool: the `mcp-builder` skill.
 - A running simulation (robots, queues, failures, what-if) behind a 3D view: `simulation-twin`.
 - Image or video generation models.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

@@ -73,3 +73,7 @@ Every new behaviour has a test that was seen failing for the right reason, passe
 - Browser end-to-end suites: `e2e-testing`. Measuring LLM outputs: `llm-evals`. Users' unscripted paths: `persona-testing`.
 - Root-causing an existing failure: `debug`. Proving the whole feature works before claiming done: `verify-before-done`.
 - Testing an instruction file for agents by the behaviour of the agent that reads it: `write-skill`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

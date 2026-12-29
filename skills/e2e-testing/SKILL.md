@@ -3,7 +3,7 @@ name: e2e-testing
 description: "Use when writing, fixing or setting up end-to-end browser tests for a web app (Playwright), including what to test, resilient locators, web-first assertions, isolation, mocking third parties, debugging flaky tests, running them in CI, and the rules for tests that a coding agent writes and repairs (seed test, plan, no weakened assertions), and running in a real browser the tests and pages that a branch or pull request affects. Not for exploratory QA that uses the app as real users and fixes what it finds (persona-testing) nor the security release gate (web-app-security). Web only: unit, API and mobile tests are not covered."
 ---
 
-Version 0.5 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
+Version 0.6 · Updated 2026-12-29 · Status: active · Next review: 2027-03-21
 
 # End-to-end testing with Playwright
 
@@ -91,6 +91,10 @@ A suite run on one Chromium window proves little about phones. A matrix is one s
 - **Real defects the matrix found** (so it is worth its minutes): a library probing `new Function` against the page's CSP and logging an error in Firefox for real users too; a `ResizeObserver` loop warning in WebKit one run in three, fixed by observing mutations, the window and the visual viewport and measuring once per frame; a wait on an audio resume that never ended on one engine.
 - Run it as a separate command (not on every commit), and as a required check before merge when the product is used on phones. Mark WebKit on Linux in the report as "not Safari on iPhone".
 
+Two ways a green run hid a real failure (proven on one product):
+- **The harness had configuration production lacked.** An environment variable set by the test setup was never set in production, and the route answered 403 live. Keep the list of variables the harness sets and fail CI when one of them is neither declared for production nor explained as test-only.
+- **The headless browser was kinder than the phone.** Chromium granted fullscreen, which hid a button pushed off screen where fullscreen is refused. Stub the grant to fail in at least one test of each full-screen view.
+
 ## 10. Flaky tests at the merge gate: retry once, trace it, never quarantine (reported)
 Section 6 says make flakiness fail the build; that is right for the pull request, where the author can fix it. A shared gate on `main` has a different cost: one slow test turned the branch red for ten hours, deploys waited on it and every agent waited on every other. A policy that keeps work moving without hiding the defect:
 1. **Pull request or local**: `--fail-on-flaky-tests`; the author fixes it.
@@ -110,3 +114,6 @@ The critical journeys are covered, the suite passes `--repeat-each 3 --retries 0
 - Unit, integration, API and native mobile tests: not covered by this library.
 - Evaluating the quality of LLM outputs: see `llm-evals`.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

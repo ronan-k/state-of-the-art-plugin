@@ -1,15 +1,17 @@
 # state-of-the-art-plugin
 
-![skills](https://img.shields.io/badge/skills-52-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown first](https://img.shields.io/badge/code-markdown%20first%2C%20one%20template-lightgrey)
+![skills](https://img.shields.io/badge/skills-53-blue) ![license](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![markdown first](https://img.shields.io/badge/code-markdown%20first%2C%20one%20template-lightgrey)
 
 **A small, curated library of Claude Code skills for building applications with AI coding agents, kept at the state of the art**: architecture of AI features, LLM evals, interfaces (visual identity, design systems in DESIGN.md, loading/empty/error states, forms, UI motion, accessibility, agent experiences, usability audits), challenging documents and plans before they ship, agents that judge each other's work, parallel agents on one repo, testing as real users, safe database migrations, offline-first Android, end-to-end testing, web security, motion design. Skills already well covered by common plugins are linked, not rewritten. Every skill is a concrete method with steps and a success criterion. The library follows strict **MECE and hygiene rules**: no overlapping skills, dated reviews, outdated techniques deprecated, and only a few new skills at a time.
+
+Created and maintained by [ronan-k](https://github.com/ronan-k). Corrections are welcome: see [Contributing](#contributing).
 
 ## Install
 
 In Claude Code:
 
 ```
-/plugin marketplace add <owner>/state-of-the-art-plugin
+/plugin marketplace add ronan-k/state-of-the-art-plugin
 /plugin install state-of-the-art-plugin@state-of-the-art-plugin
 ```
 
@@ -29,6 +31,7 @@ Then call any skill as `state-of-the-art-plugin:<skill-name>`. If a skill saves 
 | [`android-offline-first`](skills/android-offline-first/SKILL.md) | Use when building or reviewing a native Android app (Kotlin, Jetpack Compose) that must keep working with poor or no network, such as a field, delivery or driver app: local database as the single source of truth, read and write strategies, sync with a backend, conflict resolution, WorkManager queues, the current library and tooling choices (Room 3, the Android CLI), and the Google Play release requirements. |
 | [`anti-slop-ui`](skills/anti-slop-ui/SKILL.md) | Use when an agent builds or reworks a web interface (landing page, app, dashboard, 3D scene) that needs a real visual identity instead of the generic AI layout. |
 | [`challenge-audit`](skills/challenge-audit/SKILL.md) | Use when reviewing, auditing, or challenging any written artifact, plan, decision, or reasoning (spec, proposal, strategy, RFC, email, PR description, a skill or agent instruction file): four layers of lenses (structure, narrative, argumentation, delivery), three intensities (quick-check, full-audit, red-team), findings with evidence and a recommendation. |
+| [`blind-review`](skills/blind-review/SKILL.md) | Use before a choice that is hard to undo, when work goes in circles, or when you wonder how someone else would have done it: find out which expertise or problem is at stake, pick the professional team that owns it, ask a fresh agent playing a named professional, from a description with no brand and none of your choices, freeze its answer, then compare it with what you built, and have new readers check the fix before it is approved. Variants cover a free mockup, first-time users, a panel, a duel, an adversary and a cold reader. Not for critiquing a document the reviewer reads (challenge-audit), judging a build against its contract (agent-harness), agents using the running app (persona-testing) nor studying shipped products (ui-research). |
 | [`claude-code-fundamentals`](skills/claude-code-fundamentals/SKILL.md) | Use to start with Claude Code or improve how you work with it day to day: plan before code, the verification loop, context (CLAUDE.md, skills, MCP), permission modes and rewind, effort levels, token use. |
 | [`database-migrations`](skills/database-migrations/SKILL.md) | Use when changing a relational database schema (PostgreSQL first) in an app that is live or developed by several agents in parallel: adding, renaming or removing columns and tables, adding indexes or constraints, backfilling data, ordering migrations with code deploys, the lock-safe form of each change by PostgreSQL version, transaction and timeout rules, and a linter gate for migrations written by agents. |
 | [`design-md`](skills/design-md/SKILL.md) | Use whenever a project needs its visual system written down so coding agents follow it consistently: colors, typography, spacing, radius, elevation, motion tokens, voice and copy rules, component states, do's and don'ts, in a DESIGN.md file (the open format coding agents read), linted for contrast and broken references and exported to Tailwind or W3C design-token JSON. |
@@ -74,9 +77,29 @@ Then call any skill as `state-of-the-art-plugin:<skill-name>`. If a skill saves 
 
 ## Security
 
-- The plugin is **Markdown first**: no hooks, no MCP server, nothing runs at install. One skill, `story-explainer`, ships a site template (HTML and vanilla JS, a small Python server, a Dockerfile and Terraform) and two helper scripts. They run only when you run them, and the Terraform only creates cloud resources after your own plan and apply.
-- All content is rewritten in our own words. No third-party text is copied.
+- The plugin is **Markdown first**: no hooks, no MCP server, nothing runs at install. One agent, `blind-reviewer`, is a short instruction file with web search as its only tool. One skill, `story-explainer`, ships a site template (HTML and vanilla JS, a small Python server, a Dockerfile and Terraform) and two helper scripts. They run only when you run them, and the Terraform only creates cloud resources after your own plan and apply.
+- Content is written in our own words. Some skills adapt an MIT-licensed plugin, and a few short phrases are shared with it: see [Credits](#credits).
 - Before installing an update, you can read the diff: everything is plain text.
+
+## Contributing
+
+This is an open source library, and it gets better when the people who use it correct it. If a skill gives wrong, outdated or unclear advice, fix it and open a pull request: [CONTRIBUTING.md](CONTRIBUTING.md) says how, in a few minutes. No time for a fix? [Open an issue](https://github.com/ronan-k/state-of-the-art-plugin/issues/new) that says what went wrong.
+
+Every skill carries the same invitation, so your agent can offer to prepare the fix when it meets a mistake. It sends nothing without your yes.
+
+**Contributors**
+
+- [ronan-k](https://github.com/ronan-k): author and maintainer
+- [MontassarAbdellaouIA](https://github.com/MontassarAbdellaouIA): the original `story-explainer` skill
+
+## Credits
+
+The build-method skills adapt ideas from public skill packs. The main source is [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin) by Every (MIT License). They were rewritten, tested and changed here; short phrases of the original remain in some of them.
+
+- **Adapted from it**: `brainstorm`, `ideate`, `prototype`, `product-strategy`, `plan`, `execute-plan`, `debug`, `review-diff`, `address-review-feedback`, `commit-and-pr`, `capture-learning`, `handoff`, `lfg`, `explain`, `plain-writing`, `optimize-metric`.
+- **Extended with parts of it**: `challenge-audit`, `parallel-agents`, `persona-testing`.
+
+The original copyright and license notice is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Every is not affiliated with this library.
 
 ## License
 
@@ -110,7 +133,7 @@ Skills must not overlap (mutually exclusive), and together they must cover the t
 
 **2.1. Sources are mandatory.** Every skill is grounded in at least one primary source read in full. A summary of a summary does not count. Sources are kept in the working copy and are not published.
 
-**2.2. Paraphrase only.** All content is rewritten. No quote longer than 15 words, and no copying of authors' prompts. We write our own versions.
+**2.2. Paraphrase only.** All content is rewritten. No quote longer than 15 words, and no copying of authors' prompts. We write our own versions. When a skill adapts someone else's work, the README's Credits section names it and its license notice is kept.
 
 **2.3. A tracking header** at the top of every SKILL.md, under the frontmatter:
 `Version · Updated · Status · Next review`
@@ -132,6 +155,10 @@ Skills must not overlap (mutually exclusive), and together they must cover the t
 **2.10. Changelog.** Every change gets one dated line in the changelog (§7).
 
 **2.11. Write for judgment.** Skills state intent and reasons rather than absolute rules, keep hard rules for costly mistakes only, avoid examples that narrow exploration, and split into extra files when long (progressive disclosure). Each skill carries what the base model doesn't already know.
+
+**2.12. Public means agnostic.** Skills, evals, changelog, PR titles and bodies and commit messages name no project, person, private vendor choice, path, address, session link or private issue number, and no example only makes sense for one product. `tools/check_agnostic.py` fails on what it can recognise, without listing any name in clear. The one exception is credit: the author and the contributors are named in the README and the plugin manifest.
+
+**2.13. Open to correction.** Every SKILL.md ends with the same "Found a mistake?" section, which invites the user to send a fix as a pull request. Copy it into each new skill.
 
 ## 3. Domain map
 
@@ -186,6 +213,7 @@ Scope since v0.5.0: **building applications with AI agents**, from idea to produ
 | 15 | Mobile apps | How to build a native mobile app that works in the field | `android-offline-first` (Android only) | — | Not covered: iOS and cross-platform, native screen design, Android UI test authoring (low) |
 | 16 | Business systems | How to connect apps and agents to sales tools (CRM, pipelines, outreach) | *empty* | — | medium |
 | 17 | Review of written work | How to stress-test a document, plan, decision or skill before it ships | `challenge-audit` | — | — |
+| 17b | Independent second opinion | How to learn what someone who never saw your solution would have done, then compare | `blind-review` | `ce-bakeoff` (competing solutions, then synthesis), `ce-pov` (verdict on material it has read), if installed | — |
 | 18a | Explaining a system | How to show a system's design to people so they understand it in a few minutes (story, scenes, animated diagram) | `story-explainer` | — | — |
 | 18b | Teaching a subject | How to turn a subject into a lesson app where the learner manipulates a model (solver, state-driven text, faults, tests, translation) | `interactive-lesson` | — | — |
 | 19a | Spatial: 3D, plans and maps | How an agent builds 3D or spatial output (parts, buildings, neighbourhoods) it can verify itself | `spatial-3d` | headless 3D modelling engines with a command line or MCP server; MCP bridges to Blender, CAD and BIM (vendor-specific, not installed) | — |
@@ -215,14 +243,14 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 
 | Skill | Domain | Version | Status | Updated | Next review |
 |---|---|---|---|---|---|
-| `claude-code-fundamentals` | 2a. Agent dev method: basics | 0.9 | active | 2026-12-22 | 2027-03-19 |
-| `anti-slop-ui` | 5a. Interfaces: visual identity | 0.6 | active | 2026-12-13 | 2027-03-13 |
+| `claude-code-fundamentals` | 2a. Agent dev method: basics | 0.10 | active | 2026-12-29 | 2027-03-19 |
+| `anti-slop-ui` | 5a. Interfaces: visual identity | 0.6 | active | 2026-12-13 | 2027-03-10 |
 | `ai-motion-design` | 6. Motion, video and images | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `agent-patterns` | 7. AI features: architecture | 0.3 | active | 2026-12-13 | 2027-03-13 |
 | `agent-runtime-checklist` | 7b. AI features: runtime | 0.18 | active | 2026-12-23 | 2027-01-21 |
-| `voice-agent` | 7c. AI features: voice | 0.1 | to verify | 2026-12-21 | 2027-01-20 |
-| `llm-evals` | 8. AI features: quality | 0.6 | active | 2026-12-21 | 2027-03-21 |
-| `e2e-testing` | 10a. Testing: scripted | 0.5 | active | 2026-12-21 | 2027-03-21 |
+| `voice-agent` | 7c. AI features: voice | 0.3 | to verify | 2026-12-27 | 2027-01-20 |
+| `llm-evals` | 8. AI features: quality | 0.7 | active | 2026-12-27 | 2027-03-21 |
+| `e2e-testing` | 10a. Testing: scripted | 0.6 | active | 2026-12-29 | 2027-03-21 |
 | `web-app-security` | 11. Security | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `database-migrations` | 4. Architecture and data | 0.2 | active | 2026-12-08 | 2027-03-08 |
 | `android-offline-first` | 15. Mobile apps | 0.2 | active | 2026-12-08 | 2027-03-08 |
@@ -232,17 +260,18 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `ui-motion` | 5e. Interfaces: motion | 0.4 | active | 2026-12-08 | 2027-03-08 |
 | `accessibility` | 5f. Interfaces: accessibility | 0.3 | active | 2026-12-08 | 2027-03-08 |
 | `agent-harness` | 2b. Agent dev method: builder and judge | 0.7 | active | 2026-12-22 | 2027-03-22 |
-| `parallel-agents` | 2c. Agent dev method: parallel agents | 0.6 | active | 2026-12-21 | 2027-03-21 |
-| `persona-testing` | 10b. Testing: as real users | 0.4 | active | 2026-12-13 | 2027-03-13 |
+| `parallel-agents` | 2c. Agent dev method: parallel agents | 0.7 | active | 2026-12-29 | 2027-03-21 |
+| `persona-testing` | 10b. Testing: as real users | 0.7 | active | 2026-12-29 | 2027-03-21 |
 | `agent-ux` | 5g. Interfaces: agent experiences | 0.8 | active | 2026-12-23 | 2027-01-07 |
 | `ux-challenge` | 5h. Interfaces: usability audit | 0.2 | active | 2026-12-08 | 2027-03-08 |
-| `challenge-audit` | 17. Review of written work | 0.4 | active | 2026-12-12 | 2027-03-12 |
-| `story-explainer` | 18a. Explaining a system | 0.2 | active | 2026-12-22 | 2027-03-07 |
+| `challenge-audit` | 17. Review of written work | 0.6 | active | 2026-12-21 | 2027-03-21 |
+| `story-explainer` | 18a. Explaining a system | 0.2 | active | 2026-12-29 | 2027-03-07 |
 | `interactive-lesson` | 18b. Teaching a subject | 0.10 | active | 2026-12-23 | 2027-01-09 |
-| `review-policy` | 13a. Shipping: who reviews | 0.3 | active | 2026-12-22 | 2027-03-11 |
-| `spatial-3d` | 19a. Spatial: 3D, plans and maps | 0.9 | active | 2026-12-23 | 2027-01-12 |
+| `review-policy` | 13a. Shipping: who reviews | 0.3 | active | 2026-12-22 | 2027-03-10 |
+| `spatial-3d` | 19a. Spatial: 3D, plans and maps | 0.9 | active | 2026-12-23 | 2027-01-11 |
 | `simulation-twin` | 19b. Spatial: simulated twins | 0.5 | active | 2026-12-23 | 2027-01-11 |
 | `showcase-parity` | 5i. Interfaces: showcase parity | 0.9 | active | 2026-12-23 | 2027-01-12 |
+| `blind-review` | 17b. Independent second opinion | 0.4 | to verify | 2026-12-27 | 2027-01-25 |
 | `adapt-open-source` | 20. Build on open source | 0.1 | to verify | 2026-12-13 | 2027-01-12 |
 | `brainstorm` | 1b. Product: scoping a feature | 0.4 | active | 2026-12-21 | 2027-01-20 |
 | `ideate` | 1c. Product: options | 0.5 | active | 2026-12-22 | 2027-01-20 |
@@ -259,7 +288,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `workflow-map` | 2l. Agent dev method: orientation | 0.4 | active | 2026-12-23 | 2027-03-19 |
 | `test-first` | 10c. Testing: test first | 0.3 | active | 2026-12-22 | 2027-01-20 |
 | `optimize-metric` | 12. Performance and observability | 0.2 | active | 2026-12-22 | 2027-01-20 |
-| `review-diff` | 13b. Shipping: reviewing a diff | 0.4 | to verify | 2026-12-21 | 2027-01-20 |
+| `review-diff` | 13b. Shipping: reviewing a diff | 0.4 | to verify | 2026-12-22 | 2027-01-20 |
 | `address-review-feedback` | 13c. Shipping: answering review | 0.3 | active | 2026-12-21 | 2027-01-20 |
 | `commit-and-pr` | 13d. Shipping: commits and PRs | 0.3 | active | 2026-12-22 | 2027-01-20 |
 | `write-skill` | 14. Skills and MCP | 0.2 | active | 2026-12-22 | 2027-01-20 |
@@ -494,3 +523,10 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-23 (autonomous week, P3): `agent-runtime-checklist` 0.18, blind round on the fifteen assertions of `catch-up-on-a-missed-night`, fresh baselines, two batches: 13/15 and 14/15 vs 13/15 twice; assertion 15 passes with the skill and fails without in both batches (a ride an hour over is booked and texted by the baselines). Against: the with-skill replies are one word over the 150 asked, one change is 74 lines for 66. Text unchanged.
 - 2026-12-23 (autonomous week, P3): `agent-runtime-checklist` 0.16 on `night-run-of-the-clinic` for harm, two fresh runs scored by script: 01 to 09 pass, 14 fails as in every round, 100 and 96 lines of Python; assertion 15 not rechecked through the real command. No harm seen, text unchanged.
 - 2026-12-23 (autonomous week, P5): `workflow-map` 0.4 names the two installed skills it left out, `product-strategy` and `office-documents`, in its domain line; the loop table is unchanged. Found by a scripted comparison of the skill folders with the map: 52 folders, each of the 51 others now named, and no name in the map without a folder. Its three cases were not rerun: they score the loop table, and the domain line is still not exercised by any case.
+- 2026-12-26 (owner request): added `blind-review` 0.1 on new row 17b (Independent second opinion; requested by the owner, so approved under rule 1.1) and the `blind-reviewer` agent. One question: what would someone who never saw our solution have done. Steps: ask for the expertise or the problem and name the professional team that owns it, a brand-free description, a reviewer kept blind by construction and probed, a first answer saved before the reveal, at most five gaps each given a verdict, plus six variants. Grounded in the vendor's Claude Code documentation on subagents and best practices (what a subagent loads at startup, fresh reviewers, over-reporting) and two research preprints read through summaries (correlated errors across models; anchoring of model judges), hence `to verify`. One eval case. Version 0.34.0.
+- 2026-12-26: `blind-review` 0.2 after an end-to-end trial on an invented equipment-lending app: in a hosted workspace every subagent received project notes, so the skill now says when no subagent is blind, how to probe, and what voids a run; also where to keep the removed list and the saved answer. Version 0.35.0.
+- 2026-12-26: `blind-review` 0.3: the `blind-reviewer` agent run in live sessions (Claude Code 2.1.358). From inside a repository it received the git status snapshot and knew the product; from an empty folder it saw nothing of the project. The skill now says to start from an empty folder. Version 0.36.0.
+- 2026-12-27 (owner request, from use in a real product): extensions only, each observed on one product. `blind-review` 0.4: a recipe for a clean reviewer, facts and screenshots at the reveal, gaps replayed before adoption, and a new step, new readers review the fix before approval. `llm-evals` 0.7: the bench must behave like the real client. `e2e-testing` 0.4: harness configuration and headless kindness that hide failures. `voice-agent` 0.2: three latency measurements that changed the plan. `persona-testing` 0.5: replayed invented journeys, floating elements. `parallel-agents` 0.5: record standing approvals. `claude-code-fundamentals` 0.9: close feedback with a check. Version 0.37.0.
+- 2026-12-27 (owner request): the library is public, so it is now agnostic by rule (2.12) and checked in CI; examples and one eval case made neutral, and a company name, domain and brand colours replaced by placeholders in the story template. `voice-agent` 0.3, `story-explainer` 0.2. Version 0.38.0.
+- 2026-12-29 (owner request): the library is open to contributions. Every skill ends with an invitation to send a fix as a pull request (rule 2.13), with `CONTRIBUTING.md` and a pull request template. The README names the author, credits the contributor of `story-explainer` and gives the real install command. No change to any skill's method. Version 0.38.1.
+- 2026-12-29 (owner request): merged `main` into the unification branch, nothing dropped: `blind-review` 0.4, `voice-agent` 0.3, `llm-evals` 0.7 and the contribution section of every skill come in. `e2e-testing` 0.6, `parallel-agents` 0.7, `persona-testing` 0.7 and `claude-code-fundamentals` 0.10 carry the additions of both sides. New Credits section and `THIRD_PARTY_NOTICES.md`: the build-method skills adapt Compound Engineering (MIT), which the library had not said. 53 skills. Evals not rerun after the merge. Version 0.40.0.

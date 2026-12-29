@@ -3,7 +3,7 @@ name: persona-testing
 description: "Use when you need to find what real users will hit that your own tests never imagined: agents that play realistic personas (low vision at 200% font, right-to-left language, flaky network, one hand on a train, impatient first-timer, small old phone, tablet) and use the running app or site like a newcomer, screenshot after every action, and report blockers with steps to reproduce; plus measuring what an agent can't feel (latency, jank, animation timing) with instruments instead of guessing. Use it before a release, when users report problems tests missed, or for exploratory QA of what one branch changed (use the changed product as a user, fix the small breakages, hand the rest back). Turns each confirmed bug into a scripted test. Not for fixing animations once measured (ui-motion), scripted end-to-end tests (e2e-testing), the WCAG checklist (accessibility) nor a heuristic usability audit (ux-challenge)."
 ---
 
-Version 0.6 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
+Version 0.7 · Updated 2026-12-29 · Status: active · Next review: 2027-03-21
 
 # Testing like real users
 
@@ -64,6 +64,8 @@ A persona that found a bug took a path no script had. Turn each confirmed path i
 - **An agent that drives a phone**: a simulator or emulator is the safe default (an iOS Simulator driven by a command-line tool, an Android emulator through adb or a UI-automation server). Keep a human confirmation on any step that sends, pays, deletes or changes an account; use test accounts only. If a phone-control server is exposed over a network, bind it to localhost or a private network and require authentication: several such tools were reported listening on the open Internet by default, which gives anyone control of the device. Check the listening address before first use. For a native Android driver app, the same run covers the poor-network and one-hand personas (`android-offline-first` for the app side).
 - A ready-made setup for mobile apps and mobile web exists: the open-source `mobile-agent-testers` project (MIT; a repository template with iOS Simulator and Android emulator runs on GitHub Actions and 20 personas). For web, Playwright device emulation with the rules above does the job.
 
+**Replayed journeys.** Attempts invented in advance (see `blind-review`, first users) show progress only if the set is fixed, run against a named commit, scored passed, partly or not with proof, and hidden from whoever tunes the product. On a small screen, also check at rest that floating elements (assistant bar, timer, welcome banner) cover no control: the scripts that click through a journey did not catch it.
+
 ## 7. Exploratory QA of a branch before it ships
 
 Scoped to what one branch changed against the trunk (no diff, nothing to test), and run hands-off: the agent uses the changed product like a user, fixes the small things and hands the rest back once, at the end. The order matters because each step feeds the next: flows, then scenarios, then the browser.
@@ -87,3 +89,6 @@ Before a release, at least 4 personas with different constraints reached their g
 - Judging the build against its contract during development: see `agent-harness`.
 - Testing a native mobile app as a user: the external `mobile-agent-testers` (section 6).
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

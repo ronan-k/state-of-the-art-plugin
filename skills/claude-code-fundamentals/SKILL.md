@@ -3,7 +3,7 @@ name: claude-code-fundamentals
 description: "Use to start with Claude Code or improve how you work with it day to day. Covers the learning order (questions about the code first, then edits), plan before code, the verification loop, context (CLAUDE.md, skills, MCP), permission modes and rewind, shortcuts, non-interactive mode, choosing the effort level, writing CLAUDE.md and skills for current models, and keeping token use low. Not for the visual quality of interfaces (anti-slop-ui), running many agents on one repo (parallel-agents), separating builder and evaluator (agent-harness) auditing an existing CLAUDE.md or skill (challenge-audit) nor building and testing one skill step by step (write-skill)."
 ---
 
-Version 0.9 · Updated 2026-12-22 · Status: active · Next review: 2027-03-19
+Version 0.10 · Updated 2026-12-29 · Status: active · Next review: 2027-03-19
 
 Commands, shortcuts and settings below were checked against the Claude Code documentation on 2026-12-07. The tool changes weekly: when a command here doesn't exist, trust the tool's own `/help`, not this page.
 
@@ -89,6 +89,7 @@ Recent models need far less instruction: the vendor removed most of its own syst
 - **Design the interface rather than give examples.** Examples narrow what the agent explores. Make tools, scripts and file formats self-explanatory (named parameters, enumerated states).
 - **Progressive disclosure.** A skill is a light guide; split long ones into files loaded only when needed, rather than one big file of every practice.
 - **A rule that must hold goes in code, not in prose.** Instruction files are context, not enforced configuration (the vendor documentation says so): the agent may follow a line at the start of a session and drop it later. Convert each rule that must never be broken into something that fails: a linter or type rule, a test, a CI check, a pre-tool hook, or a deny rule in the settings. Keep prose for judgment calls. Then audit the file: delete plans that are finished, text that repeats what the code already says and lines the model follows by default; the built-in `/doctor prompt-audit` flags instructions written for older models, references to files or commands that no longer exist, and conflicts. Test the remaining lines blind: remove one, run an eval or a real task, and put it back only if the result gets worse.
+- **Feedback is closed by a check, not by a note.** When a person has to report something, ask what will fail next time instead of them: a test, a removed permission, a scheduled check. A rule written down and nothing else tends to be broken again; if no check is possible, keep the item open and say so.
 - **Say it once**, where it applies (tool instructions in the tool's description, not repeated elsewhere).
 - **Rich references beat descriptions.** A test suite, a function to port or an **HTML mockup** of a design gives better results than a written description or a screenshot. A rubric lets a verifier agent check taste.
 - **Encode what is yours.** The best skills carry opinions and knowledge specific to you, your team or your product, not what the model already knows.
@@ -103,3 +104,6 @@ A new session in the repository makes a correct change without the project being
 - The full workflow, one skill per step: `brainstorm`, `plan`, `execute-plan`, `debug`, `verify-before-done`, `review-diff`, `commit-and-pr`; `workflow-map` says which one is next.
 - Prompts inside a product's own LLM features: not covered by this library (map row 3).
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

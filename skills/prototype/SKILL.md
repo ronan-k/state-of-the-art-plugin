@@ -77,3 +77,7 @@ The question is answered with evidence the person accepts, in a fraction of the 
 - Production implementation: `plan`, `execute-plan`. Requirements in conversation: `brainstorm`. Ideas without building: `ideate`.
 - Judging options that are already fully developed: `challenge-audit`. Proving a runtime or performance claim by measurement: `optimize-metric`.
 - Making a film or demo match the live product: `showcase-parity`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

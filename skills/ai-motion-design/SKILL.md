@@ -62,3 +62,6 @@ Every component passes the blind review, the measured checks are clean (or the h
 - An interactive site that explains a system's design scene by scene, clicked through rather than watched: see `story-explainer`.
 - Generative video models (prompting a text-to-video or image-to-video model): not covered yet, backlog.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

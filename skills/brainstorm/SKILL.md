@@ -114,3 +114,7 @@ The builder could start without inventing product behaviour, scope boundaries or
 - Generating and ranking many ideas before choosing one: `ideate`. A throwaway build to learn: `prototype`.
 - Turning an approved design into implementation steps: `plan`. Product direction and roadmap over months: `product-strategy`.
 - Stress-testing a finished design or plan, or a verdict on adopting a named candidate: `challenge-audit`. Understanding how the existing system works before deciding: `explain`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

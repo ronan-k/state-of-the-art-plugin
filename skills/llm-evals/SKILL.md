@@ -3,7 +3,7 @@ name: llm-evals
 description: Use when an app has an LLM feature (chatbot, classifier, summarizer, extraction, agent) and you need to define what "good" means and measure it before and after every prompt or model change. Starts from reading real outputs (error analysis), then success criteria, a test set built from observed failures, graders (code first, then binary LLM judges validated against human labels), what an agent needs beyond a single call (end state, several trials), and how to tell a real change from noise. Use it when someone says "is the new prompt better?", "add evals", "our judge scores don't mean anything" or ships prompt changes on a feeling. Covers sampling production traces, in section 11 how to bench an agent turn that holds tools (worst-reader test, real-model pass under a metered cost cap, final-state grading), in section 9 how to accept a change an agent made to its own rules, prompt or skills only on evidence (a self-improving loop that reports a rising score after a few runs), and in section 10 the voice cost per turn and style targets (answer length) read as distributions. Not for choosing the agent architecture (agent-patterns), browser tests of the app (e2e-testing) nor the evaluator that judges a coding agent's build (agent-harness).
 ---
 
-Version 0.6 · Updated 2026-12-21 · Status: active · Next review: 2027-03-21
+Version 0.7 · Updated 2026-12-27 · Status: active · Next review: 2027-03-21
 
 # Evaluating LLM features
 
@@ -114,6 +114,8 @@ For an agent whose turn reads text you do not control and may write, three habit
 - Reports hold case identifiers, counts and fixed labels, never the hostile text or the model's text.
 - The dry run uses a deliberately polite fake provider: it proves that world, graders and report fit together. That the grader catches an obedient model is proven by a unit test with a hostile fake model, not by the dry run.
 
+**Check that the bench is the client.** It must send what the real screen sends (capability flags, contract version, session and screen state) and use an account set up like a real user's. A bench that omitted one capability flag got "reload the page" for a whole family of commands and measured none of them. Beside the state diff, count the answers that claim something was done when nothing changed. When you change what counts (an empty answer now scored as hollow), take a new baseline: the old share is not comparable.
+
 **State "writes nothing" as a diff per table.** Take a snapshot before and after, name each difference `table[key].column`, take the table names, and require them to be inside a written allow-list (the quota counters the gate writes on every model call). Paths with no model call (refusal, fixed sentence, navigation) must give an empty difference; add that case, or the allow-list silently widens.
 
 Two cheap side rules from the same work: two implementations of one rule (a single-item path and a batch path) get a parity test that compares them; and when moving hostile test strings into the source tree trips a vocabulary guard, declare them there with the reason instead of weakening the guard.
@@ -142,3 +144,7 @@ Each LLM feature has: a counted list of failure modes taken from reading real ou
 - Browser tests of the app around the feature: see `e2e-testing`.
 - Trust signals in the product (undo rate, escalations): see `agent-ux`.
 - Judging a coding agent's build against its done-contract: `agent-harness`. Scoring a design inside a build loop (`anti-slop-ui`): there, as in `agent-harness`, scores are per-criterion pass bars inside a build loop, read by the builder, not a product metric tracked over time, so the pass/fail rule above doesn't apply.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

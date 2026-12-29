@@ -103,3 +103,7 @@ When the request is one of these (a film alone with no live scene to match, a fi
 - Making a motion film or trailer in code, its timing and sound: `ai-motion-design`; scroll-driven landing pages: `ui-motion`.
 - A separate evaluator and a done-contract over a long build: `agent-harness`; several agents on one repository: `parallel-agents`.
 - Scripted browser tests and measuring jank for ordinary apps: `e2e-testing`, `persona-testing`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

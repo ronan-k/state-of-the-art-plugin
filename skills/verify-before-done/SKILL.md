@@ -64,3 +64,7 @@ Every success statement in your report can be traced to a check run in this sess
 - A separate skeptical judge and done-contract for work the builder cannot grade (taste, long autonomous builds), and enforcing this gate in code (a stop gate that blocks "done" without a recorded check): `agent-harness`.
 - How to write the tests: `test-first`, `e2e-testing`. Reviewing a diff: `review-diff`.
 - General verification habits with a coding agent: `claude-code-fundamentals` (this skill is its completion gate).
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

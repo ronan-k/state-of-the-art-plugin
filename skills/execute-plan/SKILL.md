@@ -82,3 +82,7 @@ Every task in the plan is either done with evidence or explicitly reported as no
 - Writing or deepening the plan: `plan`. Root-causing a failure: `debug`.
 - Several agents working in parallel on one product: `parallel-agents`. A separate skeptical judge for work the builder cannot grade: `agent-harness`.
 - Commit messages, PRs and integration: `commit-and-pr`. Reviewing the final diff: `review-diff`. Weighing and answering review findings: `address-review-feedback`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

@@ -65,3 +65,6 @@ All ten gate lines are "done" or "not applicable" with a written reason.
 - Security of LLM features (prompt injection, what an agent with tools may reach): the design rule is in `agent-patterns`. For a checklist, OWASP publishes separate Top 10 lists for LLM applications and for agentic applications.
 - Sign-in form details (autofill, passkey prompts, paste): `forms-ux`.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

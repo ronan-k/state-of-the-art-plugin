@@ -3,7 +3,7 @@ name: story-explainer
 description: "Use when someone wants to explain a system's design or architecture to people (a team, developers, a sponsor, a weekly meeting) as an interactive animated site that they step through, chapter by chapter and scene by scene. Covers an isometric story engine (objects on a grid, moving dots, a camera that reframes each scene, info cards, EN/FR, light/dark), the story written as data, a layout check run in the browser, and optional private hosting on Cloud Run behind IAP for a named list of viewers. Use it even when the request only says \"architecture story\" or \"animated diagram site\". Not for an explanation given as text in the conversation (see explain), a video or motion film (see ai-motion-design) nor for designing an app's own interface (see anti-slop-ui)."
 ---
 
-Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-03-07
+Version 0.2 · Updated 2026-12-29 · Status: active · Next review: 2027-03-07
 
 # Story explainer
 
@@ -140,3 +140,7 @@ each chapter names its sources; and the user approved each chapter before the ne
 - Animations inside an app (menus, modals, toasts): see `ui-motion`.
 - General hosting of an app: only this static site's private hosting is covered.
 - Teaching a subject through a lesson the learner manipulates (a solver, inputs, faults): see `interactive-lesson`. Here the story is fixed data and the viewer only steps through it.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

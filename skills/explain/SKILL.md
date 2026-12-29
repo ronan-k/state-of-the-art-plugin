@@ -68,3 +68,7 @@ The reader can restate the answer in their own words on the first read, can say 
 - An idea the person brings is explained as given, with its mechanics and consequences. Shaping it belongs to `brainstorm`, alternatives to `ideate`, steps to `plan`.
 - Recording what was learned for future sessions: `capture-learning`. An explanation does not authorise editing project memory.
 - Work that turns out to belong to another skill (a rewrite, a fix) is done and reported as that work, without this skill's evidence labels.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

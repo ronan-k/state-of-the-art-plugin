@@ -61,3 +61,6 @@ On the key forms: no question without a stated reason, no answer lost on error, 
 - Contrast, focus, target size and the full WCAG list: `accessibility`.
 - Server-side input safety (injection, allow-lists): `web-app-security`.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

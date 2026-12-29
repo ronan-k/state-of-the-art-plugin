@@ -71,3 +71,7 @@ At least one concrete change to the environment that would have prevented the co
 ## Out of scope
 
 - One bug's root cause: `debug`. One lesson to keep: `capture-learning`. Authoring or testing a skill: `write-skill`. A change to product code that the retro surfaces: `plan`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

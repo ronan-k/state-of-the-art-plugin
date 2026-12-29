@@ -3,7 +3,7 @@ name: agent-patterns
 description: "Use when designing an LLM feature or agent system and choosing its architecture: single call, workflow (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer, plan-and-execute) or autonomous agent, plus when a feature needs several agents and when one agent with skills does better, tool design, and the design rule for an agent that reads untrusted content and holds tools (prompt injection). Gives a decision procedure that starts from the simplest option. Not for day-to-day use of Claude Code itself (see claude-code-fundamentals), measuring the feature's quality (llm-evals) nor the screen where the agent's work appears (agent-ux) nor running several coding agents on one repository (parallel-agents)."
 ---
 
-Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08
+Version 0.3 · Updated 2026-12-13 · Status: active · Next review: 2027-03-13
 
 # Agent patterns: pick the simplest one that works
 
@@ -86,3 +86,6 @@ The chosen architecture is the simplest one whose measured quality meets the tar
 - Domain uses of the evaluator-optimizer loop: a whole build in `agent-harness`, interfaces in `anti-slop-ui`, motion in `ai-motion-design`.
 - How the agent's plan, approvals, activity and receipts appear on screen: `agent-ux`. This skill decides where a human checkpoint sits; that one designs it.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

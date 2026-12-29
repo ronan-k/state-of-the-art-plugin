@@ -73,3 +73,7 @@ The next person or agent who meets the same situation is stopped, warned or guid
 - Why a session went badly overall and what in the environment to change, including mining earlier transcripts: `session-retro`.
 - Authoring and testing a full skill: `write-skill`. Continuing work elsewhere: `handoff`.
 - Finding the root cause in the first place: `debug`. Committing the captured files: `commit-and-pr`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

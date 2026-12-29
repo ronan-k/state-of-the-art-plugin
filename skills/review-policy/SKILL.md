@@ -65,3 +65,7 @@ Reading every diff does not scale, and reading diffs does not rebuild understand
 - Reading and judging a diff: `review-diff`. Committing and opening PRs: `commit-and-pr`. Answering review comments: `address-review-feedback`.
 - The security content of a review: `web-app-security`. Judging an agent's work inside a build: `agent-harness`.
 - Several agents on one repo and merge order: `parallel-agents`. Challenging a document or plan: `challenge-audit`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

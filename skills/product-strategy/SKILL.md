@@ -86,3 +86,7 @@ The team and its agents can say yes or no to a new feature request by pointing a
 - Scoping one feature: `brainstorm`. Options to choose from: `ideate`. Challenging the document: `challenge-audit`.
 - Turning a bet into sequenced work: `plan`. Improving one of the metrics: `optimize-metric`.
 - Client apps on an open-source platform, licence and offer: `adapt-open-source`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.
