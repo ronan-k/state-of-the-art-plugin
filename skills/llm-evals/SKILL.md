@@ -144,3 +144,7 @@ Each LLM feature has: a counted list of failure modes taken from reading real ou
 - Browser tests of the app around the feature: see `e2e-testing`.
 - Trust signals in the product (undo rate, escalations): see `agent-ux`.
 - Judging a coding agent's build against its done-contract: `agent-harness`. Scoring a design inside a build loop (`anti-slop-ui`): there, as in `agent-harness`, scores are per-criterion pass bars inside a build loop, read by the builder, not a product metric tracked over time, so the pass/fail rule above doesn't apply.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

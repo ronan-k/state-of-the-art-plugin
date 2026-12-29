@@ -104,3 +104,6 @@ A new session in the repository makes a correct change without the project being
 - A full plan, work and debug workflow with its own commands: the external `ce-plan`, `ce-work` and `ce-debug`.
 - Prompts inside a product's own LLM features: not covered by this library (map row 3).
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

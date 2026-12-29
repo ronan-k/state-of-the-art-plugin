@@ -83,3 +83,6 @@ Every key flow passes the five-step release test with no blocker, the automated 
 - Form flow design and validation timing: see `forms-ux`.
 - Visual identity: see `anti-slop-ui`. A usability audit of an existing screen: `ux-challenge`.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

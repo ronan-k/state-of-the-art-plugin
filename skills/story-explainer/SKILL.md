@@ -138,3 +138,7 @@ each chapter names its sources; and the user approved each chapter before the ne
 - Animations inside an app (menus, modals, toasts): see `ui-motion`.
 - General hosting of an app: only this static site's private hosting is covered.
 - Teaching a subject through a lesson the learner manipulates (a solver, inputs, faults): see `interactive-lesson`. Here the story is fixed data and the viewer only steps through it.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

@@ -83,3 +83,7 @@ Every question is answered yes, or not applicable with a reason, or has a ticket
 - Measuring the quality of the agent's answers: see `llm-evals`.
 - UI for what the agent is doing (plans, approvals, receipts): see `agent-ux`.
 - Coding agents that build your product: see `agent-harness` and `parallel-agents`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

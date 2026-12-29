@@ -85,3 +85,6 @@ A fresh reviewer scores every section 8 or higher on the five criteria and finds
 - Critique and polish of a finished screen from screenshots: the external `impeccable`; a first distinctive draft with no references: the external `frontend-design`.
 - Scroll storytelling and cinematic landing pages: `ui-motion` and its `cinematic-scroll.md`.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

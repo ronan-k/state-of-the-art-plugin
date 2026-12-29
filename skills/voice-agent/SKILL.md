@@ -74,3 +74,7 @@ One product, one language pair, one vendor speech socket; thresholds are working
 - Measuring answer quality and cost per turn: see `llm-evals` (section 10).
 - Crash, retry and cancellation of the loop: see `agent-runtime-checklist`.
 - Browser test craft in general: see `e2e-testing` and `persona-testing`.
+
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.

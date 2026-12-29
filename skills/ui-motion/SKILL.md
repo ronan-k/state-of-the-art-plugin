@@ -79,3 +79,6 @@ Every animation has a purpose and passes the review checklist, none on keyboard 
 - Which loading indicator to show: `ui-states-feedback`. What an agent's working states should communicate: `agent-ux`.
 - Deep, component-by-component animation work: if the "emil" plugin is installed, its `animate`, `choreograph`, `gestures` and `review-animations` skills go further.
 
+## Found a mistake?
+
+If something in this skill proves wrong, outdated or unclear in use, say so to the user and offer to prepare the fix as a pull request to https://github.com/ronan-k/state-of-the-art-plugin (how: `CONTRIBUTING.md` there). Send nothing without their yes, and nothing private from their project.
