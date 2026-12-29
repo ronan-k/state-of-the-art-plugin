@@ -1,0 +1,156 @@
+{
+ "tag": "vg-undo-bar",
+ "name": "Undo bar",
+ "d": "Ten seconds to take it back, with a line that waits for you",
+ "lib": "layers",
+ "code": "LA·15",
+ "flagship": true,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Ten seconds to change your mind",
+   "note": "The refund is done at once and its row says so. The line drains; point at the bar or tab to the button and it waits for you.",
+   "stage": "pad",
+   "width": 600,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-stack\">\n  <div class=\"ex-panel ex-rows\" id=\"ub-rows\">\n    <div><span><strong>Order 5307, squashed</strong><small>Two bags of Chili Puffs, Camille Durand</small></span><span id=\"ub-state\">Refunded, 8,00 €</span></div>\n    <div><span><strong>Order 5311, one item missing</strong><small>Fizz Cola, Hugo Marchand</small></span><span>To decide, 4,00 €</span></div>\n    <div><span><strong>Order 5318, forty minutes late</strong><small>Sour Worms, Nadia Benali</small></span><span>To decide, 3,50 €</span></div>\n  </div>\n  <vg-undo-bar id=\"ub\" open message=\"Refunded the squashed order, 8,00 €\"></vg-undo-bar>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"ub-again\">Do it again</button>\n  <p class=\"ex-ev\" id=\"ub-ev\">Undo, or let it run out.</p>\n</div>\n<script type=\"module\">\n  const bar = document.getElementById('ub');\n  const state = document.getElementById('ub-state');\n  bar.addEventListener('vg-undo', () => { state.textContent = 'To decide, 8,00 €'; /* put it back on your server; preventDefault() if it failed */ });\n  bar.addEventListener('vg-expire', () => { /* now it is final */ });\n</script>\n<script type=\"module\" data-nocode>\n  const bar = document.getElementById('ub');\n  const ev = document.getElementById('ub-ev');\n  document.getElementById('ub-again').addEventListener('click', () => { document.getElementById('ub-state').textContent = 'Refunded, 8,00 €'; bar.show(); });\n  bar.addEventListener('vg-undo', (e) => { ev.textContent = `vg-undo ${JSON.stringify(e.detail)}`; });\n  bar.addEventListener('vg-expire', () => { ev.textContent = 'vg-expire'; });\n</script>",
+   "code": "<div class=\"ex-stack\">\n  <div class=\"ex-panel ex-rows\" id=\"ub-rows\">\n    <div><span><strong>Order 5307, squashed</strong><small>Two bags of Chili Puffs, Camille Durand</small></span><span id=\"ub-state\">Refunded, 8,00 €</span></div>\n    <div><span><strong>Order 5311, one item missing</strong><small>Fizz Cola, Hugo Marchand</small></span><span>To decide, 4,00 €</span></div>\n    <div><span><strong>Order 5318, forty minutes late</strong><small>Sour Worms, Nadia Benali</small></span><span>To decide, 3,50 €</span></div>\n  </div>\n  <vg-undo-bar id=\"ub\" open message=\"Refunded the squashed order, 8,00 €\"></vg-undo-bar>\n</div>\n\n<script type=\"module\">\n  const bar = document.getElementById('ub');\n  const state = document.getElementById('ub-state');\n  bar.addEventListener('vg-undo', () => { state.textContent = 'To decide, 8,00 €'; /* put it back on your server; preventDefault() if it failed */ });\n  bar.addEventListener('vg-expire', () => { /* now it is final */ });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "bottom",
+   "title": "Over the page",
+   "note": "With placement bottom it floats above whatever scrolls. Taking an item off the list shows it; undo puts the item back in its place.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<ul class=\"ex-stack\" id=\"ub-list\"></ul>\n<vg-undo-bar id=\"ub2\" placement=\"bottom\" undone-label=\"Back on the list\"></vg-undo-bar>\n<script type=\"module\">\n  const bar = document.getElementById('ub2');\n  const list = document.getElementById('ub-list');\n  let items = ['Peppermint tea, 100 g', 'Rose balm', 'Beeswax candle'];\n  let before = items;\n  const draw = () => { list.innerHTML = items.map((t, i) => `<li>${t} <button type=\"button\" class=\"ex-btn\" data-i=\"${i}\">Remove</button></li>`).join(''); };\n  draw();\n  list.addEventListener('click', (e) => {\n    if (!e.target.dataset.i) return;\n    before = items;\n    const gone = items[Number(e.target.dataset.i)];\n    items = items.filter((t) => t !== gone);\n    draw();\n    bar.show(`Removed ${gone}`);\n  });\n  bar.addEventListener('vg-undo', () => { items = before; draw(); });\n</script>",
+   "code": "<ul class=\"ex-stack\" id=\"ub-list\"></ul>\n<vg-undo-bar id=\"ub2\" placement=\"bottom\" undone-label=\"Back on the list\"></vg-undo-bar>\n<script type=\"module\">\n  const bar = document.getElementById('ub2');\n  const list = document.getElementById('ub-list');\n  let items = ['Peppermint tea, 100 g', 'Rose balm', 'Beeswax candle'];\n  let before = items;\n  const draw = () => { list.innerHTML = items.map((t, i) => `<li>${t} <button type=\"button\" class=\"ex-btn\" data-i=\"${i}\">Remove</button></li>`).join(''); };\n  draw();\n  list.addEventListener('click', (e) => {\n    if (!e.target.dataset.i) return;\n    before = items;\n    const gone = items[Number(e.target.dataset.i)];\n    items = items.filter((t) => t !== gone);\n    draw();\n    bar.show(`Removed ${gone}`);\n  });\n  bar.addEventListener('vg-undo', () => { items = before; draw(); });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "A long sentence",
+   "note": "The words wrap; the button keeps its place.",
+   "stage": "pad",
+   "width": 360,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-undo-bar open duration=\"60000\" message=\"Moved 14 fittings from Thursday to Friday and wrote to the four clients concerned\"></vg-undo-bar>",
+   "code": "<vg-undo-bar open duration=\"60000\" message=\"Moved 14 fittings from Thursday to Friday and wrote to the four clients concerned\"></vg-undo-bar>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 600,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "undo snackbar countdown timer revert cancel",
+ "registry": "agent-ux-undo-bar",
+ "file": "layers/undo-bar.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "open",
+   "attr": "open",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Shown or not. Setting it starts the delay."
+  },
+  {
+   "name": "message",
+   "attr": "message",
+   "type": "String",
+   "reflect": false,
+   "doc": "What was done: \"14 items removed from the list\""
+  },
+  {
+   "name": "undoLabel",
+   "attr": "undo-label",
+   "type": "String",
+   "default": "'Undo'",
+   "reflect": false,
+   "doc": "Label of the button"
+  },
+  {
+   "name": "undoneLabel",
+   "attr": "undone-label",
+   "type": "String",
+   "default": "'Put back'",
+   "reflect": false,
+   "doc": "What is said once undone"
+  },
+  {
+   "name": "duration",
+   "attr": "duration",
+   "type": "Number",
+   "default": "10000",
+   "reflect": false,
+   "doc": "Time to change one's mind, in ms"
+  },
+  {
+   "name": "placement",
+   "attr": "placement",
+   "type": "String",
+   "default": "'inline'",
+   "reflect": true,
+   "doc": "inline: where it is written; bottom: floats at the bottom of the window",
+   "values": [
+    "inline",
+    "bottom"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-expire",
+   "cancelable": false
+  },
+  {
+   "name": "vg-undo",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>open</code>, <code>message</code>, <code>undo-label</code>, <code>undone-label</code>, <code>duration</code> (10000 ms), <code>placement</code> (<code>inline</code>, <code>bottom</code>). CSS: <code>--vg-undo-offset</code>. Method <code>show(message)</code>, getter <code>left</code>. Events: <code>vg-undo</code> <code>{ message, left }</code> (cancelable), <code>vg-expire</code>. The delay stops on hover, on focus and while the tab is hidden. It never takes focus by itself.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "layers/_layer.js",
+  "layers/_logic.js",
+  "layers/_styles.js",
+  "layers/undo-bar.js"
+ ],
+ "install": {
+  "item": "agent-ux-undo-bar",
+  "url": "https://agent-ux.example/registry/r/agent-ux-undo-bar.json",
+  "wrapper": "registry/react/undo-bar.tsx",
+  "target": "components/agent-ux/undo-bar.tsx",
+  "component": "VgUndoBar",
+  "handlers": [
+   "onExpire",
+   "onUndo"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-top-bar",
+ "next": "vg-verdict"
+}

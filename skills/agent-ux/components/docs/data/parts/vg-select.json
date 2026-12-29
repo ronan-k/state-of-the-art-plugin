@@ -1,0 +1,207 @@
+{
+ "tag": "vg-select",
+ "name": "Select",
+ "d": "One out of many, in a list the brand draws",
+ "lib": "inputs",
+ "code": "IN·07",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "One out of many",
+   "note": "Arrows, Home, End, or the first letters of a word. The bar glides to where you are, the check stays on what is chosen.",
+   "stage": "pad",
+   "width": 420,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div style=\"min-height: 340px\">\n  <vg-select id=\"se\" label=\"Aisle\" name=\"aisle\" value=\"dairy\"></vg-select>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('se');\n  field.options = [\n    { id: 'veg', label: 'Fruit and vegetables', meta: '14' },\n    { id: 'dairy', label: 'Dairy', meta: '6' },\n    { id: 'bakery', label: 'Bakery', meta: '3' },\n    { id: 'dry', label: 'Dry goods', meta: '22' },\n    { id: 'fish', label: 'Fish counter', detail: 'Closed on Mondays', disabled: true },\n    { id: 'cleaning', label: 'Cleaning', meta: '4' },\n  ];\n  queueMicrotask(() => field.show());\n</script>",
+   "code": "<div style=\"min-height: 340px\">\n  <vg-select id=\"se\" label=\"Aisle\" name=\"aisle\" value=\"dairy\"></vg-select>\n</div>\n<script type=\"module\">\n  const field = document.getElementById('se');\n  field.options = [\n    { id: 'veg', label: 'Fruit and vegetables', meta: '14' },\n    { id: 'dairy', label: 'Dairy', meta: '6' },\n    { id: 'bakery', label: 'Bakery', meta: '3' },\n    { id: 'dry', label: 'Dry goods', meta: '22' },\n    { id: 'fish', label: 'Fish counter', detail: 'Closed on Mondays', disabled: true },\n    { id: 'cleaning', label: 'Cleaning', meta: '4' },\n  ];\n  queueMicrotask(() => field.show());\n</script>",
+   "react": ""
+  },
+  {
+   "id": "states",
+   "title": "Empty, filled, wrong, off",
+   "note": "Closed, it is a field like the others.",
+   "stage": "pad",
+   "width": 420,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-select label=\"Box size\" name=\"size\" options='[\"Small, 4 teas\",\"Large, 9 teas\"]'></vg-select>\n    <vg-select label=\"Region of the server\" name=\"region\" value=\"par\" options='[{\"id\":\"par\",\"label\":\"Paris, eu-west-3\"},{\"id\":\"fra\",\"label\":\"Frankfurt, eu-central-1\"}]' filled filled-note=\"Closest to your customers\"></vg-select>\n    <vg-select id=\"se-bad\" label=\"Reason\" name=\"reason\" required options='[\"Arrived broken\",\"Wrong item\",\"Changed my mind\"]'></vg-select>\n    <vg-select label=\"Currency\" name=\"currency\" value=\"EUR\" options='[\"EUR\",\"GBP\"]' disabled></vg-select>\n  </div>\n</div>\n<script type=\"module\">\n  document.getElementById('se-bad').validate();\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-select label=\"Box size\" name=\"size\" options='[\"Small, 4 teas\",\"Large, 9 teas\"]'></vg-select>\n    <vg-select label=\"Region of the server\" name=\"region\" value=\"par\" options='[{\"id\":\"par\",\"label\":\"Paris, eu-west-3\"},{\"id\":\"fra\",\"label\":\"Frankfurt, eu-central-1\"}]' filled filled-note=\"Closest to your customers\"></vg-select>\n    <vg-select id=\"se-bad\" label=\"Reason\" name=\"reason\" required options='[\"Arrived broken\",\"Wrong item\",\"Changed my mind\"]'></vg-select>\n    <vg-select label=\"Currency\" name=\"currency\" value=\"EUR\" options='[\"EUR\",\"GBP\"]' disabled></vg-select>\n  </div>\n</div>\n<script type=\"module\">\n  document.getElementById('se-bad').validate();\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 420,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "select dropdown listbox menu options choose pick form liste deroulante",
+ "registry": "agent-ux-select",
+ "file": "inputs/select.js",
+ "module": "inputs/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is chosen: \"Aisle\""
+  },
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": true,
+   "doc": "Key in events and in a surrounding form"
+  },
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "reflect": false,
+   "doc": "Id of the chosen option"
+  },
+  {
+   "name": "options",
+   "attr": "options",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label, detail?, meta?, icon?, disabled? }] or plain strings"
+  },
+  {
+   "name": "placeholder",
+   "attr": "placeholder",
+   "type": "String",
+   "reflect": false,
+   "doc": "Shown while nothing is chosen. Empty: \"Choose\", in the language of the page."
+  },
+  {
+   "name": "hint",
+   "attr": "hint",
+   "type": "String",
+   "reflect": false,
+   "doc": "One line of help above the box"
+  },
+  {
+   "name": "error",
+   "attr": "error",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is wrong, in words"
+  },
+  {
+   "name": "required",
+   "attr": "required",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Choosing nothing is an error"
+  },
+  {
+   "name": "optional",
+   "attr": "optional",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Say \"(optional)\" after the label"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Seen, not changed"
+  },
+  {
+   "name": "filled",
+   "attr": "filled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The assistant chose this"
+  },
+  {
+   "name": "filledNote",
+   "attr": "filled-note",
+   "type": "String",
+   "reflect": false,
+   "doc": "Where the assistant took it from"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ optional?: string, filledBy?: string, options?: string, nothingYet?: string, choose?: string, chooseThis?: string, chooseOption?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-field-change",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "inputs/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>One out of many, in a list drawn by the brand. For two to five options that fit on screen, use vg-radio-group: nothing to open.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>What is chosen: &quot;Aisle&quot;</td></tr><tr><td><code>name</code></td><td>string</td><td></td><td>Key in events and in a surrounding form</td></tr><tr><td><code>value</code></td><td>string</td><td></td><td>Id of the chosen option</td></tr><tr><td><code>options</code></td><td>array</td><td></td><td>[{ id, label, detail?, meta?, icon?, disabled? }] or plain strings</td></tr><tr><td><code>placeholder</code></td><td>string</td><td></td><td>Shown while nothing is chosen. Empty: &quot;Choose&quot;, in the language of the page.</td></tr><tr><td><code>hint</code></td><td>string</td><td></td><td>One line of help above the box</td></tr><tr><td><code>error</code></td><td>string</td><td></td><td>What is wrong, in words</td></tr><tr><td><code>required</code></td><td>boolean</td><td></td><td>Choosing nothing is an error</td></tr><tr><td><code>optional</code></td><td>boolean</td><td></td><td>Say &quot;(optional)&quot; after the label</td></tr><tr><td><code>disabled</code></td><td>boolean</td><td></td><td>Seen, not changed</td></tr><tr><td><code>filled</code></td><td>boolean</td><td></td><td>The assistant chose this</td></tr><tr><td><code>filledNote</code> (<code>filled-note</code>)</td><td>string</td><td></td><td>Where the assistant took it from</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ optional?: string, filledBy?: string, options?: string, nothingYet?: string, choose?: string, chooseThis?: string, chooseOption?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-field-change</code></td><td><code>{ name, value, option }</code></td><td>Another option is chosen</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Down / Up / Enter / Space</td><td>Opens the list</td></tr><tr><td>Down / Up / Home / End</td><td>Moves the bar</td></tr><tr><td>Letters</td><td>Goes to the next option that starts with them</td></tr><tr><td>Enter</td><td>Takes the option</td></tr><tr><td>Escape</td><td>Closes, nothing changes</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>show()</code></td><td>Opens the list</td></tr><tr><td><code>validate()</code></td><td>Checks now, returns true when all is well</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "inputs/_field.js",
+  "inputs/_icons.js",
+  "inputs/_listbox.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "inputs/select.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-select",
+  "url": "https://agent-ux.example/registry/r/agent-ux-select.json",
+  "wrapper": "registry/react/select.tsx",
+  "target": "components/agent-ux/select.tsx",
+  "component": "VgSelect",
+  "handlers": [
+   "onFieldChange"
+  ]
+ },
+ "usedBy": [
+  "vg-command-palette",
+  "vg-menu",
+  "vg-top-bar"
+ ],
+ "usedIn": [],
+ "prev": "vg-search-field",
+ "next": "vg-tag-input"
+}

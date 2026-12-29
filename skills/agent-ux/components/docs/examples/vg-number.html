@@ -1,0 +1,77 @@
+<vg-example id="overview" title="The refund desk, today" note="Only the digits that changed roll: up when the number grows, down when it shrinks, units first, all within 320 ms. Screen readers get the final value as text at once; the rolling digits are hidden from them." card>
+  <div class="ex-panel ex-medium ex-stack-lg">
+    <div>
+      <p class="ex-label">Refunded today</p>
+      <p style="margin: 0; font: var(--vg-heading-weight) var(--vg-text-2xl) / 1.2 var(--vg-font-display)"><vg-number id="n-spent" locale="fr-FR" value="1284.5" format="currency" currency="EUR"></vg-number></p>
+      <span>of a 2 000,00 € daily limit</span>
+    </div>
+    <div class="ex-grid-2" style="grid-template-columns: 1fr 1fr">
+      <div><p class="ex-label">Limit used</p><p style="margin: 0; font: var(--vg-heading-weight) var(--vg-text-2xl) / 1.2 var(--vg-font-display)"><vg-number id="n-used" locale="fr-FR" value="0.64225" format="percent" digits="1"></vg-number></p></div>
+      <div><p class="ex-label">Closed since 08:00</p><p style="margin: 0; font: var(--vg-heading-weight) var(--vg-text-2xl) / 1.2 var(--vg-font-display)"><vg-number id="n-closed" locale="fr-FR" value="98"></vg-number></p></div>
+    </div>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="n-refund">Refund 84,00 €</button>
+    <button type="button" id="n-undo">Undo last refund</button>
+    <button type="button" id="n-busy">Jump to a busy day</button>
+    <button type="button" id="n-reset">Reset</button>
+  </div>
+  <script type="module">
+    // Set value; only the digits that changed move.
+    const $ = (id) => document.getElementById(id);
+    function showDesk({ spent, closed }) {
+      $('n-spent').value = spent;
+      $('n-used').value = spent / 2000;
+      $('n-closed').value = closed;
+    }
+    document.getElementById('n-spent').closest('.ex-panel').showDesk = showDesk;
+  </script>
+  <script type="module" data-nocode>
+    const start = { spent: 1284.5, closed: 98 };
+    let s = { ...start };
+    const go = () => document.getElementById('n-spent').closest('.ex-panel').showDesk(s);
+    const on = (id, fn) => document.getElementById(id).addEventListener('click', () => { fn(); go(); });
+    on('n-refund', () => { s.spent += 84; s.closed += 1; });
+    on('n-undo', () => { s.spent = Math.max(0, s.spent - 84); s.closed = Math.max(0, s.closed - 1); });
+    on('n-busy', () => { s = { spent: 11962.75, closed: 1204 }; });
+    on('n-reset', () => { s = { ...start }; });
+  </script>
+</vg-example>
+
+<vg-example id="count" title="Count mode" note="mode=count runs through the values in between instead of rolling digits, for a total that climbs. min-digits keeps the width steady while it counts.">
+  <div class="ex-panel ex-narrow">
+    <p class="ex-label">Tokens spent today</p>
+    <p><vg-number id="n" locale="fr-FR" value="48200" format="compact" digits="1" min-digits="1" mode="count"></vg-number></p>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="n-up">Add a run</button>
+    <button type="button" id="n-reset">Reset</button>
+  </div>
+  <script type="module" data-nocode>
+    const n = document.getElementById('n');
+    document.getElementById('n-up').addEventListener('click', () => { n.value += 21500; });
+    document.getElementById('n-reset').addEventListener('click', () => { n.value = 48200; });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Big and small values" note="A refund total in the millions and one under a euro, in the page’s locale. The box widens with the new digits at once; only the digits move.">
+  <div class="ex-panel ex-medium">
+    <p class="ex-label">Refunded this year</p>
+    <p><vg-number id="n-big" value="1284950.5" format="currency" currency="EUR"></vg-number></p>
+    <p class="ex-label">Average model cost per run</p>
+    <p><vg-number id="n-small" value="0.088" format="currency" currency="EUR" digits="3"></vg-number></p>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="n-go">Change both</button>
+  </div>
+  <script type="module" data-nocode>
+    const big = document.getElementById('n-big');
+    const small = document.getElementById('n-small');
+    let up = true;
+    document.getElementById('n-go').addEventListener('click', () => {
+      big.value = up ? 10284950.5 : 1284950.5;
+      small.value = up ? 0.091 : 0.088;
+      up = !up;
+    });
+  </script>
+</vg-example>

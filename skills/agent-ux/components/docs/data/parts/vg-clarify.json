@@ -1,0 +1,167 @@
+{
+ "tag": "vg-clarify",
+ "name": "Clarifying question",
+ "d": "The agent is unsure and asks instead of guessing",
+ "lib": "agent",
+ "code": "AG·06",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "waiting",
+   "title": "Waiting for an answer",
+   "note": "Unsure, the agent asks instead of guessing: concrete options with their consequence, room for something else, and a way out to a person. Answer stays off until you choose.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-clarify id=\"cl\"></vg-clarify>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <button type=\"button\" id=\"cl-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"cl-ev\">Answer or hand off to see the event.</p>\n</div>\n<script type=\"module\">\n  const question = {\n    id: 'q_4821', allowOther: true,\n    prompt: 'The photo shows a dented box, not a broken lamp. What should I do with order #4821?',\n    why: 'The policy covers damaged goods. I cannot tell from the photo whether the lamp itself is damaged.',\n    options: [\n      { id: 'refund', label: 'Refund 84,00 € in full', detail: 'Allowed for damaged goods under 100 €. Camille keeps the lamp.' },\n      { id: 'replace', label: 'Send a replacement', detail: 'Ships tomorrow from Lyon. Costs us 61 €, nothing for Camille.' },\n      { id: 'photo', label: 'Ask Camille for a photo of the lamp', detail: 'The ticket waits until she replies.' },\n    ],\n  };\n  const el = document.getElementById('cl');\n  const ev = document.getElementById('cl-ev');\n  const reset = () => { el.answer = null; el.handedOff = false; el.question = { ...question }; ev.textContent = 'Answer or hand off to see the event.'; };\n  reset();\n  el.addEventListener('vg-clarify-answer', (e) => { ev.textContent = `vg-clarify-answer ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-handoff', (e) => { ev.textContent = `vg-handoff { id: \"${e.detail.id}\" }`; });\n  document.getElementById('cl-reset').addEventListener('click', reset);\n</script>",
+   "code": "<vg-clarify id=\"cl\"></vg-clarify>\n<button type=\"button\" id=\"cl-reset\">Reset</button>\n<p id=\"cl-ev\">Answer or hand off to see the event.</p>\n<script type=\"module\">\n  const question = {\n    id: 'q_4821', allowOther: true,\n    prompt: 'The photo shows a dented box, not a broken lamp. What should I do with order #4821?',\n    why: 'The policy covers damaged goods. I cannot tell from the photo whether the lamp itself is damaged.',\n    options: [\n      { id: 'refund', label: 'Refund 84,00 € in full', detail: 'Allowed for damaged goods under 100 €. Camille keeps the lamp.' },\n      { id: 'replace', label: 'Send a replacement', detail: 'Ships tomorrow from Lyon. Costs us 61 €, nothing for Camille.' },\n      { id: 'photo', label: 'Ask Camille for a photo of the lamp', detail: 'The ticket waits until she replies.' },\n    ],\n  };\n  const el = document.getElementById('cl');\n  const ev = document.getElementById('cl-ev');\n  const reset = () => { el.answer = null; el.handedOff = false; el.question = { ...question }; ev.textContent = 'Answer or hand off to see the event.'; };\n  reset();\n  el.addEventListener('vg-clarify-answer', (e) => { ev.textContent = `vg-clarify-answer ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-handoff', (e) => { ev.textContent = `vg-handoff { id: \"${e.detail.id}\" }`; });\n  document.getElementById('cl-reset').addEventListener('click', reset);\n</script>",
+   "react": ""
+  },
+  {
+   "id": "recommended",
+   "title": "With a recommendation",
+   "note": "When the agent recommends an option it says so and starts with it selected, so Answer is ready at once.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-clarify id=\"cl\"></vg-clarify>\n<script type=\"module\">\n  document.getElementById('cl').question = {\n    id: 'q_4830', recommended: 'card',\n    prompt: 'Hugo Marchand paid order #4830 half by gift card. Where should the 46,00 € refund go?',\n    options: [\n      { id: 'card', label: 'Back to each payment method', detail: '23,00 € to the card, 23,00 € to the gift card. This is what policy version 7 says.' },\n      { id: 'gift', label: 'All of it to the gift card' },\n    ],\n  };\n</script>",
+   "code": "<vg-clarify id=\"cl\"></vg-clarify>\n<script type=\"module\">\n  document.getElementById('cl').question = {\n    id: 'q_4830', recommended: 'card',\n    prompt: 'Hugo Marchand paid order #4830 half by gift card. Where should the 46,00 € refund go?',\n    options: [\n      { id: 'card', label: 'Back to each payment method', detail: '23,00 € to the card, 23,00 € to the gift card. This is what policy version 7 says.' },\n      { id: 'gift', label: 'All of it to the gift card' },\n    ],\n  };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Answered",
+   "note": "Once answered the card is a read-only record of the question and the choice.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-clarify id=\"cl\"></vg-clarify>\n<script type=\"module\">\n  const el = document.getElementById('cl');\n  el.question = {\n    id: 'q_6103',\n    prompt: 'Order #6103 was refunded twice last month. Should I flag it to Finance?',\n    options: [\n      { id: 'flag', label: 'Flag it to Finance', detail: 'Opens a ticket in their queue with both refund receipts.' },\n      { id: 'skip', label: 'Leave it' },\n    ],\n  };\n  el.answer = { optionId: 'flag' };\n</script>",
+   "code": "<vg-clarify id=\"cl\"></vg-clarify>\n<script type=\"module\">\n  const el = document.getElementById('cl');\n  el.question = {\n    id: 'q_6103',\n    prompt: 'Order #6103 was refunded twice last month. Should I flag it to Finance?',\n    options: [\n      { id: 'flag', label: 'Flag it to Finance', detail: 'Opens a ticket in their queue with both refund receipts.' },\n      { id: 'skip', label: 'Leave it' },\n    ],\n  };\n  el.answer = { optionId: 'flag' };\n</script>",
+   "react": ""
+  },
+  {
+   "id": "handed-off",
+   "title": "Handed off to a person",
+   "note": "Choosing a person instead of an option is a final answer too; the card records it.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-clarify id=\"cl\" handed-off></vg-clarify>\n<script type=\"module\">\n  document.getElementById('cl').question = {\n    id: 'q_4907',\n    prompt: 'Bastien Leroy’s card has expired. How should I pay back the 212,50 €?',\n    options: [\n      { id: 'transfer', label: 'Bank transfer', detail: 'Needs his bank details and Finance approval.' },\n      { id: 'voucher', label: 'Store credit', detail: 'Immediate, but he has to agree.' },\n    ],\n  };\n</script>",
+   "code": "<vg-clarify id=\"cl\" handed-off></vg-clarify>\n<script type=\"module\">\n  document.getElementById('cl').question = {\n    id: 'q_4907',\n    prompt: 'Bastien Leroy’s card has expired. How should I pay back the 212,50 €?',\n    options: [\n      { id: 'transfer', label: 'Bank transfer', detail: 'Needs his bank details and Finance approval.' },\n      { id: 'voucher', label: 'Store credit', detail: 'Immediate, but he has to agree.' },\n    ],\n  };\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "recommended",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "question ask ambiguous choose options unsure uncertain",
+ "registry": "agent-ux-clarify",
+ "file": "agent/clarify.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "question",
+   "attr": "question",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ id, prompt, why?, options: [{ id, label, detail?, recommended? }], allowOther?, recommended?: option id }"
+  },
+  {
+   "name": "answer",
+   "attr": "answer",
+   "type": "Object",
+   "reflect": false,
+   "doc": "Set once answered: { optionId } or { text }. Makes the card read-only."
+  },
+  {
+   "name": "handedOff",
+   "attr": "handed-off",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Set once handed off to a person. Makes the card read-only."
+  },
+  {
+   "name": "handoff",
+   "attr": "handoff",
+   "type": "Boolean",
+   "default": "true",
+   "reflect": false,
+   "doc": "Offer \"Hand off to a person\""
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-clarify-answer",
+   "cancelable": true
+  },
+  {
+   "name": "vg-handoff",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-live.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td><code>question</code></td><td>Object</td><td><code>{ id, prompt, why?, options: [{ id, label, detail?, recommended? }], allowOther?, recommended? }</code></td></tr><tr><td><code>answer</code></td><td>Object</td><td><code>{ optionId }</code> or <code>{ text }</code>; once set the card is read-only</td></tr><tr><td><code>handed-off</code></td><td>Boolean</td><td>Read-only &quot;handed off&quot; state</td></tr><tr><td><code>handoff</code></td><td>Boolean</td><td>Offer &quot;Hand off to a person&quot; (default true; <code>handoff=&quot;false&quot;</code> hides it)</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">Cancelable</th></tr></thead><tbody><tr><td><code>vg-clarify-answer</code></td><td><code>{ id, optionId? , text? }</code></td><td>yes</td></tr><tr><td><code>vg-handoff</code></td><td><code>{ id, prompt }</code></td><td>yes</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>question.recommended</code> (an option id) or <code>recommended: true</code> on one option preselects it and marks it &quot;Recommended&quot;. With no recommendation nothing is preselected and &quot;Answer&quot; is disabled, with the hint &quot;Choose an option first&quot;, until a choice is made.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: native radio group (arrows move and select), Enter submits, &quot;Something else&quot; reveals a labelled text area.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_live-util.js",
+  "agent/_tiers.js",
+  "agent/clarify.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-clarify",
+  "url": "https://agent-ux.example/registry/r/agent-ux-clarify.json",
+  "wrapper": "registry/react/clarify.tsx",
+  "target": "components/agent-ux/clarify.tsx",
+  "component": "VgClarify",
+  "handlers": [
+   "onAnswer",
+   "onHandoff"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Overnight queue",
+   "block": "overnight-queue"
+  }
+ ],
+ "prev": "vg-citation",
+ "next": "vg-context-meter"
+}

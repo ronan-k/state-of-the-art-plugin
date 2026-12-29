@@ -1,0 +1,124 @@
+<vg-example id="screen" title="Overnight queue" note="The first screen of the morning. The decision that waits is in front; the board under it says who is doing what, and the receipts beside it say what was done in the night, with Undo while it lasts. Answer one and the next comes up." stage="flush" height="900" imports="../agent/index.js ../states/index.js">
+  <style>
+    .oq { container-type: inline-size; min-height: 100vh; background: var(--vg-bg); color: var(--vg-fg); font-family: var(--vg-font-sans); }
+    .oq-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); min-height: 100vh; }
+    .oq-main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--vg-s-7); padding: var(--vg-s-8) var(--vg-s-7); min-width: 0; }
+    .oq-head h1 { margin: 0; font: var(--vg-heading-weight, 650) var(--vg-text-2xl) / var(--vg-leading-tight) var(--vg-font-display); text-wrap: balance; }
+    .oq-head p { margin: var(--vg-s-3) 0 0; font-size: var(--vg-text-md); color: var(--vg-fg-2); }
+    .oq-now { min-width: 0; }
+    .oq-now > [hidden] { display: none; }
+    .oq-night { padding: var(--vg-s-8) var(--vg-s-7); border-left: var(--vg-border); background: var(--vg-surface); min-width: 0; }
+    @container (max-width: 1080px) { .oq-body { grid-template-columns: minmax(0, 1fr); } .oq-night { border-left: 0; border-top: var(--vg-border); } }
+    @container (max-width: 560px) { .oq-main, .oq-night { padding: var(--vg-s-6) var(--vg-s-5); } }
+  </style>
+  <div class="oq">
+    <div class="oq-body">
+      <main class="oq-main">
+        <header class="oq-head">
+          <h1 id="oq-title" aria-live="polite"></h1>
+          <p id="oq-sub"></p>
+        </header>
+        <section class="oq-now" id="oq-now" aria-label="The decision in front of you">
+          <vg-approval id="oq-approval" hidden></vg-approval>
+          <vg-clarify id="oq-question" hidden></vg-clarify>
+          <vg-empty id="oq-clear" variant="cleared" heading="Nothing waits for you" message="The agents carry on. Anything that needs a yes comes back to this place." hidden></vg-empty>
+        </section>
+        <vg-taskboard id="oq-board" label="Refund desk"></vg-taskboard>
+      </main>
+      <aside class="oq-night" aria-label="What was done overnight">
+        <vg-timeline id="oq-night" label="Overnight" filters="never"></vg-timeline>
+      </aside>
+    </div>
+  </div>
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const min = 60_000, now = Date.now();
+    const agent = (name) => ({ name, kind: 'agent' }), person = (name) => ({ name, kind: 'person' });
+    const approval = $('oq-approval'), question = $('oq-question'), board = $('oq-board'), night = $('oq-night');
+
+    // What waits, most urgent first. Each one opens as an approval or as a question.
+    const waiting = {
+      leroy: {
+        by: 'Finance API', yes: 'Approve transfer', done: 'Refund order #4907 by bank transfer',
+        approval: {
+          id: 'apr_4907', title: 'Send 212,50 € to Bastien Leroy by bank transfer', tier: 'costly', tool: 'payments.transfer',
+          toolLabel: 'His card has expired, so the refund goes to the account ending 2208',
+          consequence: 'A transfer cannot be called back once the bank has it.',
+          args: { order: '#4907', amount: '212,50 €', account: 'IBAN ending 2208' }, expiresAt: now + 95 * min, status: 'pending',
+        },
+      },
+      benali: {
+        done: 'Answer Nadia Benali about order #4862',
+        question: {
+          id: 'q_4862', allowOther: true, prompt: 'Nadia Benali did not say what she wants. Replace order #4862 or refund it?',
+          why: 'The policy allows both, and her message only says that it arrived broken.',
+          options: [
+            { id: 'replace', label: 'Send a replacement', detail: 'In stock. It leaves today by tracked delivery.', recommended: true },
+            { id: 'refund', label: 'Refund her card', detail: 'She keeps the item. The refund comes back to you for approval.' },
+          ],
+        },
+      },
+      carrier: {
+        by: 'Mail gateway', yes: 'Send 6 emails', done: 'Email 6 customers about the carrier delay',
+        approval: {
+          id: 'apr_mail6', title: 'Email 6 customers whose parcels are held in Lyon', tier: 'costly', tool: 'mail.send',
+          toolLabel: 'One email each, from the refund desk', consequence: 'A sent email cannot be recalled.',
+          args: { to: '6 customers', subject: 'Your parcel is late, and what we are doing about it' }, expiresAt: now + 240 * min, status: 'pending',
+        },
+      },
+    };
+
+    board.tasks = [
+      { id: 'leroy', title: 'Approve 212,50 € by bank transfer for order #4907', owner: person('You'), status: 'needs-you', updatedAt: now - 64 * min, tier: 'costly' },
+      { id: 'benali', title: 'Replacement or refund for Nadia Benali', owner: person('You'), status: 'needs-you', updatedAt: now - 142 * min },
+      { id: 'carrier', title: 'Approve 6 emails about the carrier delay', owner: person('You'), status: 'needs-you', updatedAt: now - 171 * min, tier: 'costly' },
+      { id: 'match', title: 'Match 14 bank refunds to orders', owner: agent('Refund agent'), status: 'running', updatedAt: now - 1 * min, progress: 0.57, tier: 'read' },
+      { id: 'triage', title: 'Triage 38 new tickets', owner: agent('Triage agent'), status: 'running', updatedAt: now - 2 * min, progress: 0.82, tier: 'write' },
+      { id: 'report', title: 'Draft the weekly refund report', owner: agent('Refund agent'), status: 'queued', updatedAt: now - 70 * min, tier: 'read' },
+    ];
+
+    night.since = String(now - 9 * 60 * min);
+    night.receipts = [
+      { id: 'n1', action: 'Closed 3 duplicate tickets', target: '#9940, #9941, #9944', tier: 'write', status: 'done', at: now - 12 * min, agent: 'Triage agent', undoUntil: now + 120 * min },
+      { id: 'n2', action: 'Moved ticket to the Returns queue', target: 'Ticket #9931', tier: 'write', status: 'done', at: now - 40 * min, agent: 'Triage agent', undoUntil: now + 50 * min },
+      { id: 'n3', action: 'Refunded order #4907', attempted: 'Refund order #4907: refused, the card has expired', target: 'Bastien Leroy · 212,50 €', tier: 'costly', status: 'failed', at: now - 66 * min, agent: 'Refund agent' },
+      { id: 'n4', action: 'Emailed refund confirmation', target: 'camille.durand@example.com', tier: 'costly', status: 'done', at: now - 398 * min, agent: 'Refund agent', noUndoReason: 'Sent emails cannot be recalled' },
+      { id: 'n5', action: 'Refunded order #4821', target: 'Camille Durand · 84,00 €', tier: 'costly', status: 'done', at: now - 400 * min, agent: 'Refund agent', noUndoReason: 'Refunds can be reversed by Finance only' },
+      { id: 'n6', action: 'Labelled ticket as “Damaged item”', target: 'Ticket #9912', tier: 'write', status: 'done', at: now - 403 * min, agent: 'Refund agent', undoUntil: now + 34 * min },
+    ];
+
+    const left = () => board.tasks.filter((t) => t.status === 'needs-you');
+    function open(id) {
+      const w = waiting[id];
+      approval.hidden = !w?.approval;
+      question.hidden = !w?.question;
+      $('oq-clear').hidden = Boolean(w);
+      board.selected = id || '';
+      if (w?.approval) { approval.enforcedBy = w.by; approval.approveLabel = w.yes; approval.approval = w.approval; }
+      if (w?.question) { question.answer = null; question.handedOff = false; question.question = w.question; }
+      const n = left().length;
+      $('oq-title').textContent = n ? `${n} ${n === 1 ? 'decision waits' : 'decisions wait'} for you` : 'The night is dealt with';
+      $('oq-sub').textContent = n ? 'Two agents worked while you were away. Everything else is done or under way.' : 'Two agents are still at work. You can leave them to it.';
+    }
+    // The card shows its answer for a moment, then the next decision takes its place.
+    function settle(id, owner, status) {
+      const next = { title: waiting[id].done, owner, status, updatedAt: Date.now() };
+      board.tasks = board.tasks.map((t) => (t.id === id ? { ...t, ...next } : t));
+      setTimeout(() => open(left()[0]?.id), 1400);
+    }
+    approval.addEventListener('vg-approval-resolve', (e) => {
+      // Your server checks the approval before anything runs. A "no" closes the task: nothing is sent.
+      const id = board.selected;
+      const yes = e.detail.decision === 'approve';
+      if (!yes) waiting[id].done = `Not done: ${waiting[id].done}`;
+      settle(id, agent('Refund agent'), yes ? 'running' : 'done');
+    });
+    question.addEventListener('vg-clarify-answer', () => settle('benali', agent('Refund agent'), 'running'));
+    question.addEventListener('vg-handoff', () => settle('benali', person('Inès Roche'), 'queued'));
+    board.addEventListener('vg-task-select', (e) => {
+      if (waiting[e.detail.id] && e.detail.task.status === 'needs-you') open(e.detail.id);
+      else e.preventDefault();
+    });
+    open('leroy');
+  </script>
+</vg-example>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Chat self-test</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>#box{height:400px;width:600px;border:var(--vg-border)} pre{font-family:var(--vg-font-mono);font-size:var(--vg-text-xs);white-space:pre-wrap}</style>
+</head><body class="vg-page">
+<!-- Browser checks for what node cannot see: real scrolling, DOM identity, keyboard. Open it, or run headless and read #out. -->
+<pre id="out">running</pre>
+<div id="box"><vg-thread id="t"></vg-thread></div>
+<vg-prompt-input id="pi"></vg-prompt-input>
+<vg-markdown id="md"></vg-markdown>
+<script type="module">
+import '../chat/index.js';
+import { GLIMPSE } from '../chat/scroll-logic.js';
+const out = document.getElementById('out');
+const results = [];
+const ok = (name, cond, info = '') => results.push(`${cond ? 'PASS' : 'FAIL'} ${name}${info !== '' ? ' :: ' + info : ''}`);
+// Headless --dump-dom produces no frames: fall back to the batcher's own 250 ms timer.
+const frame = () => Promise.race([new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))), new Promise((r) => setTimeout(r, 300))]);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const t = document.getElementById('t');
+const sc = t.shadowRoot.querySelector('.scroller');
+const jump = () => t.shadowRoot.querySelector('.jump');
+const dist = () => Math.round(sc.scrollHeight - sc.clientHeight - sc.scrollTop);
+const msg = (role, text, status) => { const m = document.createElement('vg-message'); m.setAttribute('role', role); if (status) m.status = status; const md = document.createElement('vg-markdown'); md.text = text; m.append(md); t.append(m); return m; };
+const para = (n) => Array.from({ length: n }, (_, i) => `Paragraph ${i + 1} about order #4821 and what was checked before the refund went out.`).join('\n\n');
+
+try {
+  // --- thread ---
+  ok('empty thread says so', !!t.shadowRoot.querySelector('.empty'));
+  for (let i = 0; i < 6; i++) msg(i % 2 ? 'agent' : 'user', para(3));
+  await frame(); await sleep(200);
+  ok('starts at the bottom', dist() <= 1, dist());
+  ok('jump hidden while following', jump().getAttribute('data-show') === 'false');
+  const a = msg('agent', para(1), 'streaming');
+  const amd = a.querySelector('vg-markdown'); amd.streaming = true;
+  for (let i = 0; i < 5; i++) { amd.append('\n\nMore text arriving for the reply, line ' + i + '.'); await frame(); }
+  await sleep(200);
+  ok('follows growth at the bottom', dist() <= 1 && t.following, dist());
+  ok('log is busy and quiet while streaming', sc.getAttribute('aria-busy') === 'true' && sc.getAttribute('aria-live') === 'off' && sc.getAttribute('role') === 'log');
+
+  sc.dispatchEvent(new WheelEvent('wheel', { deltaY: -120, bubbles: true }));
+  sc.scrollTop -= 150; await frame(); await sleep(50);
+  const held = sc.scrollTop;
+  ok('wheel up stops following', t.following === false);
+  for (let i = 0; i < 5; i++) { amd.append('\n\nStill writing while you read above, line ' + i + '.'); await frame(); }
+  await sleep(100);
+  ok('view does not move while reading above', Math.abs(sc.scrollTop - held) < 1, `${held} -> ${sc.scrollTop}`);
+  ok('jump shown when content is below', jump().getAttribute('data-show') === 'true');
+  msg('agent', para(1)); await frame(); await sleep(50);
+  ok('unread counted', t.unread === 1 && /1 new message/.test(jump().getAttribute('aria-label')), jump().getAttribute('aria-label'));
+  jump().click(); await sleep(900);
+  ok('jump returns to the bottom and follows', dist() <= 1 && t.following && t.unread === 0, dist());
+  ok('jump hidden again, focus on the log', jump().getAttribute('data-show') === 'false' && t.shadowRoot.activeElement === sc);
+  amd.streaming = false; a.status = 'done'; await sleep(50);
+  ok('log not busy after the stream', sc.getAttribute('aria-busy') === 'false' && sc.getAttribute('aria-live') === 'polite');
+
+  sc.focus(); sc.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageUp', bubbles: true, composed: true }));
+  ok('PageUp stops following', t.following === false);
+  t.scrollToLatest(); await sleep(900);
+  ok('scrollToLatest follows again', t.following && dist() <= 1);
+
+  // new turn near the top
+  const u = document.createElement('vg-message'); u.setAttribute('role', 'user'); u.textContent = 'Refund order #4821 in full.'; t.append(u);
+  t.startTurn(u); await sleep(1100);
+  const top = Math.round(u.getBoundingClientRect().top - sc.getBoundingClientRect().top);
+  ok('turn starts near the top with a glimpse above', Math.abs(top - GLIMPSE) <= 2, `top=${top}`);
+  const spacer = t.shadowRoot.querySelector('.spacer');
+  const sp0 = spacer.offsetHeight;
+  ok('space reserved below the turn', sp0 > 100, sp0);
+  ok('jump hidden: nothing real is below', jump().getAttribute('data-show') === 'false');
+  const r = msg('agent', 'Working on it.', 'streaming'); const rmd = r.querySelector('vg-markdown'); rmd.streaming = true;
+  await frame(); await sleep(50);
+  const pos = sc.scrollTop;
+  ok('reply inside the reserved space does not move the view', Math.abs(sc.scrollTop - pos) < 1 && spacer.offsetHeight < sp0, `${sp0} -> ${spacer.offsetHeight}`);
+  for (let i = 0; i < 12; i++) { rmd.append('\n\nA longer answer keeps arriving under the turn, paragraph ' + i + '.'); await frame(); }
+  await sleep(100);
+  ok('reply outgrows the view: still no scroll, spacer gone, jump offered', Math.abs(sc.scrollTop - pos) <= 1 && spacer.offsetHeight === 0 && jump().getAttribute('data-show') === 'true', `${pos} -> ${sc.scrollTop}, spacer ${spacer.offsetHeight}`);
+  // something above the reading position changes height: the line being read must not move
+  const before = u.getBoundingClientRect().top;
+  t.children[0].querySelector('vg-markdown').text = para(1); await frame(); await sleep(100);
+  ok('no shift when content above changes height', Math.abs(u.getBoundingClientRect().top - before) < 1.5, `${before} -> ${u.getBoundingClientRect().top}`);
+  rmd.streaming = false; r.status = 'done';
+
+  // --- markdown: finished blocks keep their DOM nodes ---
+  const md = document.getElementById('md');
+  md.streaming = true; md.text = '';
+  const src = '# Title\n\nFirst **para** done.\n\n- a\n- b\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\n```js\nconst a = 1;\n```\n\nLast para with `code` and [a link](https://example.com).';
+  let first = null, firstPara = null, swapped = 0, raw = 0, renders = 0;
+  for (let i = 0; i < src.length; i++) {
+    md.append(src[i]); md.flush(); renders++;
+    const kids = md.shadowRoot.querySelector('.md').children;
+    if (!first && kids.length > 1) first = kids[0];
+    if (!firstPara && kids.length > 2) firstPara = kids[1];
+    if (first && kids[0] !== first) swapped++;
+    if (firstPara && kids[1] !== firstPara) swapped++;
+    const txt = [...kids].filter((k) => k.localName !== 'vg-code-block').map((k) => k.textContent).join(' ');
+    if (/[*`|\[\]#]/.test(txt)) raw++;
+  }
+  md.streaming = false; md.flush();
+  const kids = [...md.shadowRoot.querySelector('.md').children].map((k) => k.localName);
+  ok('finished blocks are never replaced', swapped === 0, swapped);
+  ok('no raw syntax at any of ' + renders + ' steps', raw === 0, raw);
+  ok('final structure', kids.join(',') === 'h3,p,ul,div,vg-code-block,p', kids.join(','));
+  const cb = md.shadowRoot.querySelector('vg-code-block');
+  ok('code block got the code', cb.code === 'const a = 1;' && cb.language === 'js' && !cb.streaming);
+  ok('link is safe', md.shadowRoot.querySelector('a').rel === 'noopener noreferrer' && md.shadowRoot.querySelector('a').target === '_blank');
+  md.text = '<img src=x onerror="window.__xss=1"> <script>window.__xss=1<\/script> [x](javascript:window.__xss=1)'; md.flush(); await sleep(50);
+  ok('hostile markdown creates no element and runs nothing', !window.__xss && !md.shadowRoot.querySelector('img,script,a[href]'));
+  let batched = 0; const orig = md._sync.bind(md); md._sync = () => { batched++; orig(); };
+  md.text = ''; md.flush(); batched = 0;
+  for (let i = 0; i < 50; i++) md.append('word ');
+  await frame();
+  ok('50 appends in one frame cost one render', batched === 1, batched);
+
+  // --- prompt input ---
+  const pi = document.getElementById('pi');
+  pi.commands = [{ trigger: '/', value: 'refund', label: 'Refund an order' }, { trigger: '/', value: 'replace', label: 'Ship a replacement' }];
+  const ta = pi.shadowRoot.querySelector('#ta');
+  const events = [];
+  for (const n of ['vg-submit', 'vg-queue', 'vg-stop', 'vg-command']) pi.addEventListener(n, (e) => events.push(n + ':' + (e.detail.text ?? e.detail.command?.value ?? '')));
+  const type = async (v) => { ta.focus(); ta.value = v; ta.setSelectionRange(v.length, v.length); ta.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true })); await sleep(20); };
+  const key = async (k, init = {}) => { const e = new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true, cancelable: true, ...init }); ta.dispatchEvent(e); await sleep(20); return e; };
+  ok('field has a real label', pi.shadowRoot.querySelector('label[for="ta"]').textContent.length > 3);
+  await type('/re');
+  const pop = () => pi.shadowRoot.querySelector('#pop');
+  ok('slash opens the listbox', !!pop() && pop().getAttribute('role') === 'listbox' && pop().children.length === 2 && ta.getAttribute('aria-activedescendant') === 'opt-0');
+  await key('ArrowDown');
+  ok('arrow moves the active option', ta.getAttribute('aria-activedescendant') === 'opt-1' && pop().children[1].getAttribute('aria-selected') === 'true');
+  await key('Escape');
+  ok('escape closes it and keeps the text', !pop() && ta.value === '/re');
+  await type('/rep'); await key('Enter');
+  ok('enter picks the command instead of sending', ta.value === '/replace ' && events.join() === 'vg-command:replace' && pi.shadowRoot.activeElement === ta, events.join());
+  await type('Refund it'); await key('Enter', { isComposing: true });
+  ok('enter during IME composition is ignored', events.length === 1 && ta.value === 'Refund it');
+  const se = await key('Enter', { shiftKey: true });
+  ok('shift+enter is left to the field', !se.defaultPrevented && events.length === 1);
+  await key('Enter');
+  ok('enter sends and clears, focus stays', events[1] === 'vg-submit:Refund it' && ta.value === '' && pi.shadowRoot.activeElement === ta, events.join());
+  pi.busy = true; await sleep(20);
+  ok('busy: field still enabled, stop offered', !ta.disabled && !!pi.shadowRoot.querySelector('.stop') && !pi.shadowRoot.querySelector('.send'));
+  await type('and tell Camille'); await key('Enter');
+  ok('busy: enter queues', events[2] === 'vg-queue:and tell Camille' && ta.value === '', events.join());
+  pi.shadowRoot.querySelector('.stop').click(); await sleep(20);
+  ok('stop emits and returns focus to the field', events[3] === 'vg-stop:' && pi.shadowRoot.activeElement === ta, events.join());
+  pi.busy = false;
+  await type(Array.from({ length: 30 }, (_, i) => 'line ' + i).join('\n'));
+  ok('field grows to a maximum, then scrolls', ta.offsetHeight > 100 && ta.offsetHeight < 220 && ta.scrollHeight > ta.offsetHeight, ta.offsetHeight);
+  pi.clear(); await sleep(20);
+  pi.accept = 'image/*'; pi.maxSize = 1000;
+  pi.addFiles([new File(['abc'], 'a.png', { type: 'image/png' }), new File([new Uint8Array(5000)], 'big.png', { type: 'image/png' }), new File(['x'], 'a.zip', { type: 'application/zip' })]);
+  await sleep(50);
+  ok('files: one attached, two refused with reasons', pi.attachments.length === 1 && /big\.png is 5 KB\. The limit is 1000 B\. a\.zip is not an accepted file type\./.test(pi.shadowRoot.querySelector('#problems').textContent), pi.shadowRoot.querySelector('#problems')?.textContent.trim());
+  pi.shadowRoot.querySelector('vg-attachment').shadowRoot.querySelector('button').click(); await sleep(50);
+  ok('remove chip: gone, focus back in the field', pi.attachments.length === 0 && pi.shadowRoot.activeElement === ta, pi.attachments.length + ' ' + (pi.shadowRoot.activeElement?.className || pi.shadowRoot.activeElement?.id));
+
+  // --- message ---
+  const um = document.createElement('vg-message'); um.setAttribute('role', 'user'); um.editable = true; um.textContent = 'Refund order #4821'; document.body.append(um);
+  let edit = null; um.addEventListener('vg-message-edit', (e) => { edit = e.detail; });
+  um.shadowRoot.querySelector('.edit').click(); await sleep(30);
+  const eta = um.shadowRoot.querySelector('#edit');
+  ok('edit opens a labelled field with the text, focused', eta && eta.value === 'Refund order #4821' && um.shadowRoot.activeElement === eta && !!um.shadowRoot.querySelector('label[for="edit"]'));
+  eta.value = 'Refund order #4822'; eta.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
+  um.shadowRoot.querySelector('form').requestSubmit(); await sleep(30);
+  ok('save emits, updates, marks edited, focus back on Edit', edit && edit.text === 'Refund order #4822' && edit.previous === 'Refund order #4821' && um.edited && um.plainText === 'Refund order #4822' && um.shadowRoot.activeElement === um.shadowRoot.querySelector('.edit'), JSON.stringify(edit));
+  const am = document.createElement('vg-message'); am.branches = 3; am.branch = 2; am.text = 'Answer'; document.body.append(am); await sleep(20);
+  let fb = null, br = null; am.addEventListener('vg-feedback', (e) => { fb = e.detail.value; }); am.addEventListener('vg-branch-change', (e) => { br = e.detail.branch; });
+  const b = (label) => am.shadowRoot.querySelector(`[aria-label="${label}"]`);
+  b('Good reply').click(); await sleep(20);
+  ok('rating is a toggle button', fb === 'good' && b('Good reply').getAttribute('aria-pressed') === 'true' && b('Bad reply').getAttribute('aria-pressed') === 'false');
+  b('Next version').click(); await sleep(20);
+  ok('branch next', br === 3 && am.branch === 3 && b('Next version').getAttribute('aria-disabled') === 'true' && /3 \/ 3/.test(am.shadowRoot.querySelector('.of').textContent));
+  b('Next version').click(); await sleep(20);
+  ok('branch does not pass the end', am.branch === 3);
+  am.status = 'streaming'; await sleep(20);
+  ok('streaming: caret, no actions', !!am.shadowRoot.querySelector('.caret') && !am.shadowRoot.querySelector('footer'));
+  am.status = 'stopped'; await sleep(20);
+  ok('stopped says who stopped it', /Stopped by you/.test(am.shadowRoot.textContent));
+  am.status = 'failed'; am.error = 'Timed out.'; await sleep(20);
+  ok('failed shows the reason and Retry', /Timed out\./.test(am.shadowRoot.textContent) && !!am.shadowRoot.querySelector('.note .btn'));
+
+  // --- reasoning ---
+  const rs = document.createElement('vg-reasoning'); document.body.append(rs);
+  rs.streaming = true; await sleep(30);
+  ok('reasoning opens while thinking', rs.open === true && /Thinking/.test(rs.shadowRoot.textContent));
+  rs.streaming = false; await sleep(30);
+  ok('reasoning closes itself when done', rs.open === false && rs.shadowRoot.querySelector('#body').hasAttribute('inert'));
+  rs.shadowRoot.querySelector('.summary').click(); rs.streaming = true; await sleep(20); rs.streaming = false; await sleep(30);
+  ok('stays open when the reader opened it', rs.open === true);
+
+  // --- code block ---
+  const cb2 = document.createElement('vg-code-block'); cb2.language = 'js'; cb2.code = 'const a = "x"; // c\nreturn a;'; document.body.append(cb2); await sleep(20);
+  ok('code block: lines and tint', cb2.shadowRoot.querySelectorAll('.line').length === 2 && !!cb2.shadowRoot.querySelector('.t-kw') && !!cb2.shadowRoot.querySelector('.t-str') && !!cb2.shadowRoot.querySelector('.t-com'));
+  ok('code block text round-trips', cb2.shadowRoot.querySelector('code').textContent === cb2.code + '\n');
+  const w0 = cb2.shadowRoot.querySelector('.copy').offsetWidth; cb2._done = true; cb2.requestUpdate(); await sleep(250);
+  ok('copy confirmation keeps the button width', cb2.shadowRoot.querySelector('.copy').offsetWidth === w0 && getComputedStyle(cb2.shadowRoot.querySelector('.swap .no')).opacity === '0', w0 + ' -> ' + cb2.shadowRoot.querySelector('.copy').offsetWidth + ' op ' + getComputedStyle(cb2.shadowRoot.querySelector('.swap .no')).opacity + ' ' + cb2.shadowRoot.querySelector('.copy').getAttribute('data-done'));
+} catch (e) {
+  results.push('FAIL threw :: ' + (e.stack || e));
+}
+out.textContent = results.join('\n') + `\nDONE ${results.filter((r) => r.startsWith('PASS')).length}/${results.length}`;
+</script>
+</body></html>

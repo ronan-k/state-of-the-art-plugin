@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}iframe{border:0;display:block}</style>
+<iframe id="f"></iframe><pre id="out" style="position:fixed;bottom:0;left:0;margin:0;font:10px monospace;background:#fff;color:#000;max-width:100%;white-space:pre-wrap"></pre>
+<script>
+// Temporary test page (removed when verification is done). ?page=<path>&js=<code>&at=<selector>&dy=&w=&qs=
+const q = new URLSearchParams(location.search); const f = document.getElementById('f');
+const W = +q.get('w') || 1280; f.style.width = W + 'px'; f.style.height = '1500px';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+f.onload = async () => {
+  const w = f.contentWindow, d = w.document; const errs = []; w.addEventListener('error', (e) => errs.push(e.message));
+  await sleep(1000);
+  const $ = (id) => d.getElementById(id); const sr = (id) => $(id).shadowRoot; const out = [];
+  const say = (k, v) => out.push(k + ': ' + (typeof v === 'string' ? v : JSON.stringify(v)));
+  const key = (el, k) => el.dispatchEvent(new w.KeyboardEvent('keydown', { key: k, bubbles: true, composed: true, cancelable: true }));
+  const click = (el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true, composed: true, cancelable: true }));
+  try { await (new Function('w', 'd', '$', 'sr', 'say', 'key', 'click', 'sleep', 'return (async () => {' + (q.get('js') || '') + '})()'))(w, d, $, sr, say, key, click, sleep); } catch (e) { say('HARNESS ERROR', e.stack); }
+  await sleep(200);
+  const el = q.get('at') ? d.querySelector(q.get('at')) : null;
+  if (el) { const y = Math.max(0, el.getBoundingClientRect().top + w.scrollY - 20 + (+q.get('dy') || 0)); f.style.height = (y + 1600) + 'px'; await sleep(150); f.style.transform = `translateY(-${y}px)`; }
+  say('page errors', errs);
+  document.getElementById('out').textContent = out.join('\n'); document.title = 'done';
+};
+{ const u = new URL(q.get('page') || '/docs/index.html?lib=observe', location.href); if (q.get('qs')) new URLSearchParams(q.get('qs')).forEach((v, k) => u.searchParams.set(k, v)); f.src = u.href; }
+</script>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your own brand</title>
+<meta name="description" content="Set colour, type, shape and motion, watch real parts wear the brand in light and dark, check every text pair against WCAG, then copy the pack as CSS.">
+<script>try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="lib.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="brand.css">
+<script type="module" src="brand.js"></script>
+</head>
+<body>
+<main id="main">
+  <header class="bb-hero l-wrap">
+    <div>
+      <nav class="bb-two" aria-label="Brand pages"><a href="themes.html">The nine</a><a href="brand.html" aria-current="page">Make the tenth</a></nav>
+      <h1>Nine brands ship. Make the <span class="num">tenth</span>.</h1>
+    </div>
+    <p class="p-lede">A brand here changes how things look and how they move. Start from one that works, change what is yours, and take away one stylesheet.</p>
+  </header>
+
+  <div class="bb-work l-wrap">
+    <form class="bb-panel" id="bb-panel" aria-label="Brand controls" autocomplete="off">
+      <div class="bb-start">
+        <fieldset class="bb-from">
+          <legend>Start from <b id="bb-from-name"></b></legend>
+          <div class="bb-swatches" id="bb-from"></div>
+        </fieldset>
+        <a class="bb-shipped" id="bb-shipped" href="themes.html"></a>
+        <div class="bb-name">
+          <label for="bb-name">Name</label>
+          <input id="bb-name" type="text" maxlength="32" spellcheck="false">
+          <code id="bb-id"></code>
+        </div>
+        <div class="bb-acts" role="group" aria-label="History">
+          <button type="button" data-act="random">Randomise</button>
+          <button type="button" data-act="undo" aria-keyshortcuts="Meta+Z Control+Z">Undo</button>
+          <button type="button" data-act="redo" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z">Redo</button>
+          <button type="button" data-act="reset">Reset</button>
+        </div>
+      </div>
+      <div class="bb-warn" id="bb-warn" role="status"></div>
+      <div class="bb-line" id="bb-groups"></div>
+    </form>
+
+    <section class="bb-stage" aria-label="Live stage">
+      <div class="bb-bar">
+        <div class="bb-seg bb-view" role="group" aria-label="Show"><button type="button" data-view="parts">Parts</button><button type="button" data-view="scene">Scene</button></div>
+        <div class="bb-seg" role="group" aria-label="Theme"><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button><button type="button" data-theme="both">Both</button></div>
+        <div class="bb-seg bb-width" role="group" aria-label="Width"><button type="button" data-width="phone">Phone</button><button type="button" data-width="desktop">Desktop</button></div>
+        <button class="bb-btn" type="button" data-act="replay">Replay motion</button>
+      </div>
+      <div class="bb-sheets" id="bb-sheets"></div>
+      <div class="bb-scene" id="bb-scene">
+        <div class="bb-scene-well"></div>
+        <div class="bb-scene-say">
+          <p class="l-label">Choreography</p>
+          <h2 id="bb-choreo-name"></h2>
+          <p id="bb-choreo-line"></p>
+          <dl class="bb-times" id="bb-times"></dl>
+          <p class="bb-small" id="bb-choreo-note"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="p-sec l-wrap" id="output">
+    <header class="p-head">
+      <span class="p-plate" aria-hidden="true">CSS</span>
+      <h2>Take it with you</h2>
+      <p>The stage above wears exactly this text. Save it as <code id="bb-file"></code>, link it, name it.</p>
+    </header>
+    <div class="bb-out">
+      <div class="bb-out-side">
+        <div class="bb-seg" role="group" aria-label="Where the brand applies"><button type="button" data-scope="element">One element</button><button type="button" data-scope="page">Whole page</button></div>
+        <p class="bb-small" id="bb-scope-note"></p>
+        <h3><span>1</span> Register it</h3>
+        <div id="bb-register"></div>
+        <h3><span>2</span> Select it</h3>
+        <div id="bb-select"></div>
+        <h3><span>3</span> Offer it in the switcher</h3>
+        <p class="bb-small">Only for <code>setBrand()</code> and <code>&lt;vg-brand-switcher&gt;</code>. Add this to <code>brands</code> in <code>themes/brand.js</code> and use the whole-page pack. The sentences, the mark and the sample case are yours to rewrite.</p>
+        <div id="bb-entry"></div>
+        <h3><span>4</span> Give the scene its moves</h3>
+        <div id="bb-moves"></div>
+        <h3><span>+</span> Come back to it</h3>
+        <p class="bb-small">The address of this page holds the whole brand. Nothing is stored anywhere else.</p>
+        <button class="bb-btn" type="button" data-act="share">Copy the link</button>
+      </div>
+      <div id="bb-css"></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

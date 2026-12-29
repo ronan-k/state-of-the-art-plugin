@@ -1,0 +1,264 @@
+/* Atlas Air — airline and travel.
+   "Atlas Air flies short hops across Europe; when a flight is cancelled the agent rebooks or
+   refunds you before the gate screen has finished flipping."
+
+   Type     DIN Condensed capitals for anything that announces (headings, buttons, labels), Avenir
+            Next Condensed for anything you read, DIN Alternate for numbers, set like the flaps of
+            a departures board.
+   Colour   Navy, signal yellow and white. In the light the page is apron white and the ink is
+            navy with yellow lettering; in the dark the page is the night sky and the ink is the
+            yellow of runway paint. What waits for approval is amber, like a holding light.
+   Motion   Take-off. Firm, almost critically damped springs, short taxi then a long glide;
+            lists board row by row, a pressed button settles 1 px like a seat-belt click. */
+
+/* Off a Mac, the brand's own faces are missing. This name stands for fonts that Windows or Android already ship, resized to take
+   the room the Mac face takes. Nothing is downloaded: local() only. */
+@font-face { font-family: "Atlas Narrow"; src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"); font-weight: 100 900; size-adjust: 86%; }
+
+:root[data-brand="atlas"] {
+  /* Type */
+  --vg-font-sans: "Avenir Next Condensed", "Bahnschrift SemiCondensed", "sans-serif-condensed", "Roboto Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --vg-font-display: "DIN Condensed", "Bahnschrift Condensed", "Atlas Narrow", "sans-serif-condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --vg-font-mono: "DIN Alternate", "Bahnschrift", "SF Mono", Menlo, Consolas, monospace;
+  --vg-text-2xs: 12.5px;
+  --vg-text-xs: 14px;
+  --vg-text-sm: 15.5px;
+  --vg-text-md: 17px;
+  --vg-text-lg: 20px;
+  --vg-text-xl: 27px;
+  --vg-text-2xl: 46px;
+  --vg-leading-tight: 1.02;
+  --vg-tracking-caps: 0.12em;
+
+  /* Space: a timetable */
+  --vg-s-3: 6px;
+  --vg-s-4: 9px;
+  --vg-s-5: 13px;
+  --vg-s-6: 17px;
+  --vg-s-7: 24px;
+  --vg-s-8: 34px;
+  --vg-s-9: 50px;
+
+  /* Shape: ticket stock, 4 px corners, no outline drama */
+  --vg-radius-sm: 3px;
+  --vg-radius: 5px;
+  --vg-radius-pill: 4px;
+  --vg-border-w: 1.5px;
+  --vg-shadow-pop: 0 18px 40px -18px rgb(6 22 51 / 0.55), 0 0 0 1.5px var(--vg-line-strong);
+  --vg-shadow-raised: 0 10px 24px -14px rgb(6 22 51 / 0.45);
+  --vg-raise-filter: drop-shadow(0 8px 12px rgb(6 22 51 / 0.25));
+  --vg-control-h: 34px;
+  --vg-control-h-sm: 28px;
+
+  --vg-btn-radius: 3px;
+  --vg-btn-weight: 700;
+  --vg-btn-transform: uppercase;
+  --vg-btn-tracking: 0.1em;
+  --vg-btn-font: var(--vg-font-display);
+  --vg-btn-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.22);
+  --vg-btn-shadow-active: inset 0 -1px 0 rgb(0 0 0 / 0.22);
+  --vg-field-radius: 3px;
+  --vg-field-shadow: none;
+  --vg-tier-radius: 2px;
+  --vg-tier-border-w: 1.5px;
+  --vg-tier-weight: 700;
+  --vg-tier-transform: uppercase;
+  --vg-tier-tracking: 0.12em;
+  --vg-tier-font: var(--vg-font-display);
+  --vg-caps-font: var(--vg-font-display);
+  --vg-caps-weight: 700;
+  --vg-heading-weight: 700;
+  --vg-heading-transform: uppercase;
+  --vg-heading-tracking: 0.03em;
+
+  /* Motion: take-off */
+  --vg-dur-1: 100ms;
+  --vg-dur-2: 220ms;
+  --vg-dur-3: 400ms;
+  --vg-ease-out: cubic-bezier(0.16, 0.84, 0.3, 1);
+  --vg-ease-in-out: cubic-bezier(0.55, 0, 0.25, 1);
+  --vg-spring-snappy: cubic-bezier(0.16, 0.84, 0.3, 1);
+  --vg-spring-gentle: cubic-bezier(0.25, 0.8, 0.3, 1);
+  --vg-stagger-step: 55ms;
+  --vg-stagger-max: 330ms;
+  --vg-enter-distance: 18px;
+  --vg-exit-distance: 10px;
+  --vg-swap-distance: 10px;
+  --vg-press-scale: 0.985;
+  --vg-press-x: 0px;
+  --vg-press-y: 1px;
+  --vg-press-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+
+  /* Signal paint: runway lights, the plane, the flaps (private to Atlas Air) */
+  --vg-signal: #ffd400;
+  --vg-flap: #0a1c3c;
+
+  /* Colour, light: apron white, navy ink with yellow lettering */
+  --vg-bg: #eef1f6;
+  --vg-surface: #ffffff;
+  --vg-surface-2: #e2e8f2;
+  --vg-line: #c3cddd;
+  --vg-line-strong: #0b1f42;
+  --vg-fg: #0b1f42;
+  --vg-fg-2: #2b3e60;
+  --vg-fg-3: #445678;
+  --vg-ink: #0d2a5e;
+  --vg-ink-hover: #163a7c;
+  --vg-on-ink: #ffd400;
+  --vg-ink-soft: #dce5f5;
+  --vg-read: #3a4f9a;
+  --vg-read-soft: #e3e8fa;
+  --vg-write: #00704b;
+  --vg-write-soft: #d0f1e2;
+  --vg-costly: #8f4a00;
+  --vg-costly-soft: #ffeca6;
+  --vg-ok: #12703a;
+  --vg-ok-soft: #d5f3df;
+  --vg-warn: #6e5400;
+  --vg-warn-soft: #fff0b8;
+  --vg-fail: #b3141f;
+  --vg-fail-soft: #ffe0e1;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-arc: 0.36;
+  --vg-act-dot-size: 26px;
+  --vg-act-halo: 0px;
+  --vg-act-dot-shape: polygon(100% 50%, 88% 43%, 62% 41%, 38% 4%, 27% 4%, 38% 41%, 18% 41%, 8% 27%, 0% 27%, 5% 50%, 0% 73%, 8% 73%, 18% 59%, 38% 59%, 27% 96%, 38% 96%, 62% 59%, 88% 57%);
+  --vg-act-turn: path;
+  --vg-act-trail: dash;
+
+  /* Anatomy: a boarding pass. Solid navy strip, fields in columns with the label above, a tear line with two notches */
+  /* The pattern keeps to the margins: nothing runs behind what is read */
+  --vg-page-image: linear-gradient(90deg, transparent calc(50% - 610px), var(--vg-bg) calc(50% - 610px) calc(50% + 610px), transparent calc(50% + 610px)), repeating-linear-gradient(135deg, color-mix(in srgb, var(--vg-line) 45%, transparent) 0 1px, transparent 1px 14px);
+  --vg-frame-border: 0 solid transparent;
+  --vg-frame-radius: 12px;
+  --vg-frame-shadow: 0 14px 34px -14px rgb(6 22 51 / 0.5), 0 0 0 1px var(--vg-line);
+  --vg-head-bg: #0b2452;
+  --vg-head-fg-1: #ffffff;
+  --vg-head-fg-2: #ffffff;
+  --vg-head-fg-3: #ffffff;
+  --vg-head-surface: transparent;
+  --vg-head-surface-2: color-mix(in srgb, #ffffff 18%, transparent);
+  --vg-head-ink: #ffffff;
+  --vg-head-pad: 13px;
+  --vg-head-rule: 4px solid #ffd400;
+  --vg-mark-w: 0px;
+  --vg-mark-gap: 0px;
+  --vg-title-size: 32px;
+  --vg-rows-cols: repeat(auto-fit, minmax(118px, 1fr));
+  --vg-kv-span: auto;
+  --vg-kv-cols: 1fr;
+  --vg-kv-weight: 700;
+  --vg-foot-bg: radial-gradient(circle at 0 0, var(--vg-bg) 0 9px, transparent 9.6px), radial-gradient(circle at 100% 0, var(--vg-bg) 0 9px, transparent 9.6px);
+  --vg-foot-rule: 2px dashed var(--vg-line-strong);
+
+  /* Voice mode: the departures board: white letters on navy, what is understood lights up yellow */
+  --vg-voice-mark-order: 3;
+  --vg-voice-mark-flow: column;
+  --vg-voice-mark-justify: start;
+  --vg-voice-mark-margin: 0;
+  --vg-voice-mark-scale: 0.55;
+  --vg-voice-disc-w: 60px;
+  --vg-voice-disc-h: 60px;
+  --vg-voice-disc-radius: 6px;
+  --vg-voice-said-size: 34px;
+  --vg-voice-said-bg: #0b2452;
+  --vg-voice-said-fg: #ffffff;
+  --vg-voice-said-pad: 20px 0 24px;
+  --vg-voice-said-bleed: 1;
+  --vg-voice-said-border: 0 solid transparent;
+  --vg-voice-key-bg: #ffd400;
+  --vg-voice-key-fg: #0b2452;
+  --vg-voice-key-radius: 2px;
+  --vg-voice-key-in: k-rise;
+  --vg-voice-btn-radius: 6px;
+  --vg-voice-btn-flex: 1 1 0;
+  --vg-voice-controls-gap: 10px;
+}
+
+/* Dark: night flight, yellow runway paint */
+:root[data-brand="atlas"][data-theme="dark"] {
+  --vg-bg: #061633;
+  --vg-surface: #0d2348;
+  --vg-surface-2: #15305e;
+  --vg-line: #3d5c92;
+  --vg-line-strong: #bccbe7;
+  --vg-fg: #ffffff;
+  --vg-fg-2: #d8e2f3;
+  --vg-fg-3: #aabbd8;
+  --vg-ink: #ffd400;
+  --vg-ink-hover: #ffe14d;
+  --vg-on-ink: #061633;
+  --vg-ink-soft: #3b3510;
+  --vg-read: #a3c2ff;
+  --vg-read-soft: #152d58;
+  --vg-write: #62e0aa;
+  --vg-write-soft: #0f3a2d;
+  --vg-costly: #ffab4d;
+  --vg-costly-soft: #43280a;
+  --vg-ok: #79e6a0;
+  --vg-ok-soft: #113a25;
+  --vg-warn: #ffd66b;
+  --vg-warn-soft: #3f330c;
+  --vg-fail: #ff8c95;
+  --vg-fail-soft: #4d1520;
+}
+
+/* ---- generated by `node themes/_sync.mjs` from the blocks above and themes/brand.js: do not edit below ---- */
+:root[data-brand="atlas"] {
+  --vg-spring-snappy-dur: 246ms;
+  --vg-spring-gentle-dur: 275ms;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root[data-brand="atlas"] {
+    --vg-spring-snappy: linear(0, 0.0023 0.81%, 0.0191 2.44%, 0.0488 4.07%, 0.0882 5.69%, 0.1851 8.94%, 0.4015 15.45%, 0.5035 18.7%, 0.5955 21.95%, 0.6758 25.2%, 0.7442 28.46%, 0.8013 31.71%, 0.848 34.96%, 0.8856 38.21%, 0.9217 42.28%, 0.9524 47.15%, 0.9727 52.03%, 0.9872 57.72%, 1.0007 72.36%, 1);
+    --vg-spring-gentle: linear(0, 0.0059 1.45%, 0.022 2.9%, 0.0462 4.35%, 0.0936 6.52%, 0.1702 9.42%, 0.4614 19.57%, 0.5533 23.19%, 0.6342 26.81%, 0.7037 30.43%, 0.7624 34.06%, 0.8112 37.68%, 0.8512 41.3%, 0.8893 45.65%, 0.9227 50.72%, 0.9495 56.52%, 0.9677 62.32%, 0.9902 76.81%, 1);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-brand="atlas"]:not([data-theme="light"]) {
+    --vg-bg: #061633;
+    --vg-surface: #0d2348;
+    --vg-surface-2: #15305e;
+    --vg-line: #3d5c92;
+    --vg-line-strong: #bccbe7;
+    --vg-fg: #ffffff;
+    --vg-fg-2: #d8e2f3;
+    --vg-fg-3: #aabbd8;
+    --vg-ink: #ffd400;
+    --vg-ink-hover: #ffe14d;
+    --vg-on-ink: #061633;
+    --vg-ink-soft: #3b3510;
+    --vg-read: #a3c2ff;
+    --vg-read-soft: #152d58;
+    --vg-write: #62e0aa;
+    --vg-write-soft: #0f3a2d;
+    --vg-costly: #ffab4d;
+    --vg-costly-soft: #43280a;
+    --vg-ok: #79e6a0;
+    --vg-ok-soft: #113a25;
+    --vg-warn: #ffd66b;
+    --vg-warn-soft: #3f330c;
+    --vg-fail: #ff8c95;
+    --vg-fail-soft: #4d1520;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-brand="atlas"] {
+    --vg-dur-1: 0ms;
+    --vg-dur-2: 0ms;
+    --vg-dur-3: 0ms;
+    --vg-spring-snappy-dur: 0ms;
+    --vg-spring-gentle-dur: 0ms;
+    --vg-spring-firm-dur: 0ms;
+    --vg-spring-playful-dur: 0ms;
+    --vg-stagger-step: 0ms;
+    --vg-stagger-max: 0ms;
+    --vg-enter-distance: 0px;
+    --vg-exit-distance: 0px;
+    --vg-swap-distance: 0px;
+    --vg-press-scale: 1;
+    --vg-press-x: 0px;
+    --vg-press-y: 0px;
+  }
+}

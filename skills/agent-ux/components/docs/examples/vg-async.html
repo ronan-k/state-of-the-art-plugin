@@ -1,0 +1,111 @@
+<vg-example id="overview" title="A list that loads" note="Give it a load function and it runs the whole machine: nothing for answers under 150 ms, a skeleton that stays at least 400 ms once shown, the latest request wins, and the result is announced. Reload, or fail the next request to see the error and its retry." card>
+  <section class="ex-panel ex-medium">
+    <vg-async id="as" label="refund requests" label-one="refund request">
+      <vg-skeleton slot="loading" variant="row" rows="4" no-avatar></vg-skeleton>
+      <div slot="ready" class="ex-stack" id="as-list"></div>
+    </vg-async>
+  </section>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="as-reload">Reload</button>
+    <button type="button" id="as-fail" aria-pressed="false">Fail the next request</button>
+    <p class="ex-ev" id="as-ev">Reload to see the states go by.</p>
+  </div>
+  <script type="module">
+    const requests = [
+      { name: 'Camille Durand', order: '#4821', reason: 'Arrived damaged', amount: '84,00 €' },
+      { name: 'Hugo Marchand', order: '#4830', reason: 'Arrived late', amount: '46,00 €' },
+      { name: 'Nadia Benali', order: '#4862', reason: 'Arrived damaged', amount: '19,90 €' },
+      { name: 'Bastien Leroy', order: '#4907', reason: 'Returned to sender', amount: '212,50 €' },
+    ];
+    const el = document.getElementById('as');
+    const list = document.getElementById('as-list');
+    el.addEventListener('vg-async-settled', (e) => {
+      if (e.detail.status !== 'ready') return;
+      list.replaceChildren(...e.detail.data.map((r) => {
+        const p = document.createElement('p');
+        p.style.margin = '0';
+        p.textContent = `${r.name} · order ${r.order} · ${r.reason} · ${r.amount}`;
+        return p;
+      }));
+    });
+    // Replace with your own request; the signal aborts it when a newer one starts.
+    el.load = async ({ signal }) => {
+      await new Promise((r) => setTimeout(r, 900));
+      if (window.failNext) { window.failNext = false; throw new Error('503 Service Unavailable'); }
+      return requests;
+    };
+  </script>
+  <script type="module" data-nocode>
+    const el = document.getElementById('as');
+    const ev = document.getElementById('as-ev');
+    const fail = document.getElementById('as-fail');
+    el.addEventListener('vg-async-state', (e) => { ev.textContent = `vg-async-state { state: "${e.detail.state}", from: "${e.detail.from}" }`; });
+    document.getElementById('as-reload').addEventListener('click', () => el.run());
+    fail.addEventListener('click', () => { window.failNext = !window.failNext; fail.setAttribute('aria-pressed', String(window.failNext)); });
+    el.addEventListener('vg-async-settled', () => fail.setAttribute('aria-pressed', String(!!window.failNext)));
+  </script>
+</vg-example>
+
+<vg-example id="loading" title="Loading" note="Forced to loading, it shows the loading slot: here a table skeleton on the real table's grid tracks, so nothing jumps when the rows land.">
+  <section class="ex-panel ex-medium">
+    <vg-async state="loading" label="refund requests">
+      <vg-skeleton slot="loading" variant="table" rows="4" row-height="44" columns="2fr 80px 1.4fr 92px"></vg-skeleton>
+    </vg-async>
+  </section>
+</vg-example>
+
+<vg-example id="empty" title="Nothing to show" note="The empty slot holds a vg-empty that says why the list is empty and what to do next.">
+  <section class="ex-panel ex-medium">
+    <vg-async state="empty" label="refund requests">
+      <vg-empty slot="empty" heading="No refund requests yet" message="When a customer asks for their money back, the request lands here for you to approve or decline." action-label="Import from help desk"></vg-empty>
+    </vg-async>
+  </section>
+</vg-example>
+
+<vg-example id="failed" title="Failed, then retried" note="The first request fails. The slotted vg-error says what is safe; its Try again bubbles vg-retry, which the region turns into retry(). The second request works.">
+  <section class="ex-panel ex-medium">
+    <vg-async id="as" label="refund requests">
+      <vg-error slot="error" heading="Couldn’t load refund requests" message="The refund service didn’t answer. Nothing was changed, and requests customers file meanwhile are still recorded." reference="REQ-7F3A-19C2"></vg-error>
+      <div slot="ready" class="ex-stack" id="as-list"></div>
+    </vg-async>
+  </section>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="as-reset">Fail again</button>
+  </div>
+  <script type="module">
+    const el = document.getElementById('as');
+    let calls = 0;
+    el.addEventListener('vg-async-settled', (e) => {
+      if (e.detail.status !== 'ready') return;
+      document.getElementById('as-list').replaceChildren(...e.detail.data.map((t) => Object.assign(document.createElement('p'), { textContent: t, style: 'margin: 0' })));
+    });
+    el.load = async () => {
+      await new Promise((r) => setTimeout(r, 600));
+      if (calls++ % 2 === 0) throw new Error('503 Service Unavailable');
+      return ['Camille Durand · order #4821 · 84,00 €', 'Hugo Marchand · order #4830 · 46,00 €'];
+    };
+  </script>
+  <script type="module" data-nocode>
+    document.getElementById('as-reset').addEventListener('click', () => document.getElementById('as').run());
+  </script>
+</vg-example>
+
+<vg-example id="partial" title="Partly loaded" note="A load that returns items and a non-empty failed list gives partial: the rows that came back, with a notice above them about the ones that did not.">
+  <section class="ex-panel ex-medium">
+    <vg-async id="as" label="refund requests">
+      <vg-error slot="partial" variant="inline" heading="2 requests couldn’t be loaded." message="The 3 below are up to date." retry-label="Load the other 2"></vg-error>
+      <div slot="ready" class="ex-stack" id="as-list"></div>
+    </vg-async>
+  </section>
+  <script type="module">
+    const el = document.getElementById('as');
+    el.addEventListener('vg-async-settled', (e) => {
+      const items = e.detail.data?.items || [];
+      document.getElementById('as-list').replaceChildren(...items.map((t) => Object.assign(document.createElement('p'), { textContent: t, style: 'margin: 0' })));
+    });
+    el.load = async () => ({
+      items: ['Camille Durand · order #4821 · 84,00 €', 'Hugo Marchand · order #4830 · 46,00 €', 'Nadia Benali · order #4862 · 19,90 €'],
+      failed: ['#4907', '#4916'],
+    });
+  </script>
+</vg-example>

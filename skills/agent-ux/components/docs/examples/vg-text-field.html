@@ -1,0 +1,67 @@
+<vg-example id="overview" title="Four kinds of field" note="An email, a number with its unit, a note, and one the assistant filled: a bar, a tint and the reason. Edit that one and it becomes yours." width="520" card>
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-text-field label="Email address" type="email" name="email" icon="mail" placeholder="name@example.com"></vg-text-field>
+      <vg-text-field label="Delivery address" name="address" value="14 rue des Tanneurs, Nantes" filled filled-note="From your last order"></vg-text-field>
+      <vg-text-field label="Parcel weight" type="number" name="weight" value="2,4" unit="kg" min="0" step="0.1"></vg-text-field>
+      <vg-text-field label="Note for the driver" type="textarea" name="note" optional rows="2" placeholder="Where to leave it if you are out"></vg-text-field>
+    </div>
+  </div>
+</vg-example>
+
+<vg-example id="failed" title="What went wrong" note="Checked on leaving the field, never while typing. The complaint goes away with the first correction." width="520">
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-text-field id="tf-mail" label="Email address" type="email" name="email" icon="mail" value="camille.durand@example" required></vg-text-field>
+      <vg-text-field id="tf-people" label="Guests" type="number" name="guests" value="14" min="1" max="12" hint="The table seats 12"></vg-text-field>
+    </div>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="tf-check">Check both</button>
+    <p class="ex-ev" id="tf-ev">Correct one, then leave it.</p>
+  </div>
+  <script type="module">
+    const fields = ['tf-mail', 'tf-people'].map((id) => document.getElementById(id));
+    const ev = document.getElementById('tf-ev');
+    const check = () => fields.map((f) => f.validate());
+    check();
+    document.getElementById('tf-check').addEventListener('click', () => { ev.textContent = `validate(): ${check().join(', ')}`; });
+    document.addEventListener('vg-field-change', (e) => { ev.textContent = `vg-field-change: ${JSON.stringify(e.detail)}`; });
+  </script>
+</vg-example>
+
+<vg-example id="filling" title="The assistant fills it" note="Each field takes its value with a tint that fades, then keeps the bar and the source until you edit it." width="520">
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-text-field id="af-name" label="Name on the parcel" name="name" icon="user"></vg-text-field>
+      <vg-text-field id="af-order" label="Order number" name="order"></vg-text-field>
+      <vg-text-field id="af-why" label="What happened" type="textarea" name="why" rows="2"></vg-text-field>
+    </div>
+  </div>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="af-go">Fill the form</button>
+    <button type="button" id="af-reset">Empty it</button>
+  </div>
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const answers = [
+      ['af-name', 'Camille Durand', 'From your account'],
+      ['af-order', '4821', 'The only order delivered this week'],
+      ['af-why', 'The teapot arrived with a broken spout. The box was dented on one side.', 'From your message and photo'],
+    ];
+    let timers = [];
+    const go = () => { timers = answers.map(([id, value, note], i) => setTimeout(() => $(id).fill(value, note), 350 + i * 450)); };
+    $('af-go').addEventListener('click', go);
+    $('af-reset').addEventListener('click', () => { timers.forEach(clearTimeout); for (const [id] of answers) { $(id).value = ''; $(id).filled = false; } });
+    go();
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Length, and what cannot change" note="The count appears once three quarters are used. A field that is only shown is sunk and quiet." width="520">
+  <div class="ex-panel">
+    <div class="ex-stack-lg">
+      <vg-text-field label="Message on the card" type="textarea" name="card" maxlength="120" value="Happy birthday Inès. The blue one was sold out in your size, so this is the green one, and it suits you better anyway."></vg-text-field>
+      <vg-text-field label="Workshop" name="workshop" value="Maison Orvelle, 3 cour des Selliers" disabled></vg-text-field>
+    </div>
+  </div>
+</vg-example>

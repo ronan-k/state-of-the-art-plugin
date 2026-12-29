@@ -1,0 +1,65 @@
+<vg-example id="overview" title="Reach, limits and memory" note="What the agent can reach, what it cannot, and what it remembers. Memory belongs to you: edit a note, or forget it after one confirmation." card>
+  <vg-scope id="scope"></vg-scope>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="scope-reset">Reset</button>
+    <p class="ex-ev" id="scope-ev">Edit or forget a note to see the event.</p>
+  </div>
+  <script type="module">
+    const scope = () => ({
+      can: [
+        { label: 'Orders and refunds', detail: 'Shopfront, the last 24 months', icon: 'database' },
+        { label: 'Email from refunds@maison-lune.example', detail: 'Each message needs your approval', icon: 'mail' },
+      ],
+      cannot: [
+        { label: 'Refunds above 100 €', detail: 'Those go to a person in Finance' },
+      ],
+      memory: [
+        { id: 'm1', text: 'Refund damaged items under 100 € without asking for the item back.', source: 'what you said on ticket #9870', at: Date.now() - 6 * 86400000 },
+        { id: 'm2', text: 'Camille Durand prefers email to phone calls.', source: 'ticket #9912', at: Date.now() - 42 * 60000 },
+      ],
+    });
+    const el = document.getElementById('scope');
+    const ev = document.getElementById('scope-ev');
+    const reset = () => { el.scope = scope(); ev.textContent = 'Edit or forget a note to see the event.'; };
+    reset();
+    el.addEventListener('vg-memory-edit', (e) => { ev.textContent = `vg-memory-edit ${JSON.stringify({ id: e.detail.id, text: e.detail.text })}`; });
+    el.addEventListener('vg-memory-forget', (e) => { ev.textContent = `vg-memory-forget { id: "${e.detail.id}" }`; });
+    document.getElementById('scope-reset').addEventListener('click', reset);
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Many limits" note="A wider scope with every limit spelled out, and three notes in memory.">
+  <vg-scope id="scope"></vg-scope>
+  <script type="module">
+    document.getElementById('scope').scope = {
+      can: [
+        { label: 'Orders and refunds', detail: 'Shopfront, the last 24 months', icon: 'database' },
+        { label: 'Tickets in the Refunds queue', detail: 'Read, label and close', icon: 'file' },
+        { label: 'Refund policy, version 7', detail: 'Read only', icon: 'shield' },
+        { label: 'Email from refunds@maison-lune.example', detail: 'Each message needs your approval', icon: 'mail' },
+      ],
+      cannot: [
+        { label: 'Card numbers', detail: 'It sees the last four digits only' },
+        { label: 'Other teams’ queues', detail: 'Billing, Wholesale and Returns stay closed' },
+        { label: 'Customer passwords and logins' },
+        { label: 'Refunds above 100 €', detail: 'Those go to a person in Finance' },
+      ],
+      memory: [
+        { id: 'm1', text: 'Refund damaged items under 100 € without asking for the item back.', source: 'what you said on ticket #9870', at: Date.now() - 6 * 86400000 },
+        { id: 'm2', text: 'Camille Durand prefers email to phone calls.', source: 'ticket #9912', at: Date.now() - 42 * 60000 },
+        { id: 'm3', text: 'Sign customer emails “The Maison Lune team”, never with a first name.', source: 'your correction', at: Date.now() - 20 * 86400000 },
+      ],
+    };
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing remembered" note="A scope with no memory says so: the agent starts every conversation fresh.">
+  <vg-scope id="scope"></vg-scope>
+  <script type="module">
+    document.getElementById('scope').scope = {
+      can: [{ label: 'Tickets in the Returns queue', detail: 'Read only', icon: 'file' }],
+      cannot: [{ label: 'Refunds', detail: 'The returns agent cannot move money' }],
+      memory: [],
+    };
+  </script>
+</vg-example>

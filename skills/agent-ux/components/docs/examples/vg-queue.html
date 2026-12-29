@@ -1,0 +1,36 @@
+<vg-example id="waiting" title="Messages waiting" note="What you typed while the agent was busy waits in order and stays editable: move, edit (Enter saves, Escape cancels), remove, or send one now, which interrupts the current step." card>
+  <vg-queue id="q" busy-with="matching the bank refunds"></vg-queue>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="q-reset">Refill the queue</button>
+    <p class="ex-ev" id="q-ev">Reorder, edit, remove or send one.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('q');
+    const ev = document.getElementById('q-ev');
+    const fresh = () => [
+      { id: 'm1', text: 'When you get to Bastien Leroy, do not refund to the expired card. Ask him for an IBAN first.' },
+      { id: 'm2', text: 'Also check whether order #4907 was paid with a gift card.' },
+      { id: 'm3', text: 'Skip the weekly report today, I will do it myself.' },
+    ];
+    el.items = fresh();
+    el.addEventListener('vg-queue-change', (e) => { ev.textContent = `vg-queue-change { reason: "${e.detail.reason}", items: [${e.detail.items.map((m) => m.id).join(', ')}] }`; });
+    el.addEventListener('vg-queue-send-now', (e) => { ev.textContent = `vg-queue-send-now { id: "${e.detail.id}" }`; });
+    document.getElementById('q-reset').addEventListener('click', () => { el.items = fresh(); ev.textContent = 'Reorder, edit, remove or send one.'; });
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long messages" note="Long messages wrap in full: a queued instruction is never cut, because what it says decides what the agent does next.">
+  <vg-queue id="q" busy-with="triaging 38 new tickets from the weekend"></vg-queue>
+  <script type="module">
+    document.getElementById('q').items = [
+      { id: 'l1', text: 'For every ticket that mentions the Lyon hub between 14 and 18 December, tag it “Carrier delay, December” and do not promise a refund until the carrier confirms the delay for that parcel. If the customer already asked twice, move it to the Returns queue and assign it to Inès Roche instead.' },
+      { id: 'l2', text: 'Tomás Reyes wrote in Spanish: reply in Spanish.' },
+      { id: 'l3', text: 'Ignore ticket #9962, it is a test from the Wholesale team.' },
+      { id: 'l4', text: 'When you are done, give me the count of late parcels per carrier.' },
+    ];
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Nothing queued" note="With no message waiting the queue says so in one line.">
+  <vg-queue busy-with="matching the bank refunds"></vg-queue>
+</vg-example>

@@ -1,0 +1,32 @@
+<vg-example id="overview" title="Rows while a list loads" note="Shaped like the rows it replaces: an avatar and two lines, at the real row height. Hidden from assistive tech; the container announces loading once. The sweep stops under reduced motion." card>
+  <div class="ex-panel ex-medium">
+    <vg-skeleton variant="row" rows="4" row-height="56"></vg-skeleton>
+  </div>
+</vg-example>
+
+<vg-example id="text" title="Text and a line" note="A single line for a title, then a text block with a ragged edge and a short last line, like a paragraph about to arrive.">
+  <div class="ex-panel ex-medium ex-stack">
+    <vg-skeleton variant="line" width="42%"></vg-skeleton>
+    <vg-skeleton variant="text" lines="4"></vg-skeleton>
+  </div>
+</vg-example>
+
+<vg-example id="table" title="On the table's own grid" note="The table variant takes the real table's grid tracks, so columns land where the data will.">
+  <div class="ex-panel ex-medium">
+    <vg-skeleton variant="table" rows="5" row-height="44" columns="2fr 80px 1.4fr 92px"></vg-skeleton>
+  </div>
+</vg-example>
+
+<vg-example id="shape" title="Your own shape" note="For a layout no variant covers, nest bones in the shape slot: here a product photo beside a title and three lines of an order summary.">
+  <div class="ex-panel ex-medium">
+    <vg-skeleton>
+      <div slot="shape" class="ex-row">
+        <vg-skeleton variant="box" width="96px" height="96px"></vg-skeleton>
+        <div class="ex-stack" style="flex: 1 1 200px">
+          <vg-skeleton variant="line" width="70%"></vg-skeleton>
+          <vg-skeleton variant="text" lines="3"></vg-skeleton>
+        </div>
+      </div>
+    </vg-skeleton>
+  </div>
+</vg-example>

@@ -1,0 +1,125 @@
+{
+ "tag": "vg-subagent-group",
+ "name": "Subagent group",
+ "d": "Several sub-agents running in parallel under one summary line",
+ "lib": "agent",
+ "code": "AG·21",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "running",
+   "title": "Five in parallel",
+   "note": "Several sub-agents under one summary line, each a compact row that opens on its last steps: running, waiting for approval, queued and done side by side.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-subagent-group id=\"sag\" label=\"Matching 14 bank refunds to orders\"></vg-subagent-group>\n<script type=\"module\">\n  const now = Date.now();\n  document.getElementById('sag').agents = [\n    { id: 'a1', role: 'Payments reader', task: 'Find the charge for each of the 14 refunds in the payout of 17 December.', status: 'running', step: 'Looking up charge 9 of 14', stepIndex: 3, stepCount: 4, startedAt: now - 83_000, tokens: 18420, cost: 0.06, currency: 'EUR',\n      steps: [{ label: 'Read the payout: 14 refunds', status: 'done', durationMs: 4000 }, { label: 'Listed orders refunded since 10 December', status: 'done', durationMs: 11000 }, { label: 'Looking up charge 9 of 14', status: 'running' }] },\n    { id: 'b2', role: 'Order matcher', task: 'Match each charge to its order and customer.', status: 'running', step: 'Matching charge ch_3QM…a02 to order #4907', stepIndex: 2, stepCount: 3, startedAt: now - 61_000, tokens: 9100,\n      steps: [{ label: 'Loaded 31 orders refunded since 10 December', status: 'done', durationMs: 6000 }, { label: 'Matching charges to orders', status: 'running' }] },\n    { id: 'b3', role: 'Policy checker', task: 'Check each refund amount against the refund policy.', status: 'waiting', step: 'Needs approval to read the Finance exceptions list', stepIndex: 1, stepCount: 2, elapsedMs: 15000, steps: [] },\n    { id: 'b4', role: 'Report writer', task: 'Write the summary once the others finish.', status: 'queued', steps: [] },\n    { id: 'b5', role: 'Duplicate finder', task: 'Find refunds issued twice.', status: 'done', step: 'No duplicate found', elapsedMs: 27000, tokens: 4300, cost: 0.01, steps: [{ label: 'Compared 14 refunds pairwise', status: 'done', durationMs: 27000 }] },\n  ];\n</script>",
+   "code": "<vg-subagent-group id=\"sag\" label=\"Matching 14 bank refunds to orders\"></vg-subagent-group>\n<script type=\"module\">\n  const now = Date.now();\n  document.getElementById('sag').agents = [\n    { id: 'a1', role: 'Payments reader', task: 'Find the charge for each of the 14 refunds in the payout of 17 December.', status: 'running', step: 'Looking up charge 9 of 14', stepIndex: 3, stepCount: 4, startedAt: now - 83_000, tokens: 18420, cost: 0.06, currency: 'EUR',\n      steps: [{ label: 'Read the payout: 14 refunds', status: 'done', durationMs: 4000 }, { label: 'Listed orders refunded since 10 December', status: 'done', durationMs: 11000 }, { label: 'Looking up charge 9 of 14', status: 'running' }] },\n    { id: 'b2', role: 'Order matcher', task: 'Match each charge to its order and customer.', status: 'running', step: 'Matching charge ch_3QM…a02 to order #4907', stepIndex: 2, stepCount: 3, startedAt: now - 61_000, tokens: 9100,\n      steps: [{ label: 'Loaded 31 orders refunded since 10 December', status: 'done', durationMs: 6000 }, { label: 'Matching charges to orders', status: 'running' }] },\n    { id: 'b3', role: 'Policy checker', task: 'Check each refund amount against the refund policy.', status: 'waiting', step: 'Needs approval to read the Finance exceptions list', stepIndex: 1, stepCount: 2, elapsedMs: 15000, steps: [] },\n    { id: 'b4', role: 'Report writer', task: 'Write the summary once the others finish.', status: 'queued', steps: [] },\n    { id: 'b5', role: 'Duplicate finder', task: 'Find refunds issued twice.', status: 'done', step: 'No duplicate found', elapsedMs: 27000, tokens: 4300, cost: 0.01, steps: [{ label: 'Compared 14 refunds pairwise', status: 'done', durationMs: 27000 }] },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long roles and a failure",
+   "note": "A long role name truncates in its row instead of pushing the status away; a failed sub-agent is counted in the summary.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-subagent-group id=\"sag\" label=\"Checking 38 weekend tickets against carrier tracking\"></vg-subagent-group>\n<script type=\"module\">\n  document.getElementById('sag').agents = [\n    { id: 'c1', role: 'Carrier checker for Colissimo, Chronopost and DPD parcels', task: 'Read the tracking of every parcel named in the 38 tickets.', status: 'failed', error: 'The DPD site asked for a login the agent does not have.', elapsedMs: 42000, tokens: 6210, steps: [{ label: 'Read 21 Colissimo parcels', status: 'done', durationMs: 30000 }, { label: 'Read DPD parcels', status: 'failed', durationMs: 12000 }] },\n    { id: 'c2', role: 'Ticket summariser', task: 'Write one line per ticket for the carrier report.', status: 'done', elapsedMs: 54000, tokens: 12800, cost: 0.04, currency: 'EUR', steps: [{ label: 'Summarised 38 tickets', status: 'done', durationMs: 54000 }] },\n    { id: 'c3', role: 'Report writer', task: 'Group the late parcels by hub and day.', status: 'queued', steps: [] },\n  ];\n</script>",
+   "code": "<vg-subagent-group id=\"sag\" label=\"Checking 38 weekend tickets against carrier tracking\"></vg-subagent-group>\n<script type=\"module\">\n  document.getElementById('sag').agents = [\n    { id: 'c1', role: 'Carrier checker for Colissimo, Chronopost and DPD parcels', task: 'Read the tracking of every parcel named in the 38 tickets.', status: 'failed', error: 'The DPD site asked for a login the agent does not have.', elapsedMs: 42000, tokens: 6210, steps: [{ label: 'Read 21 Colissimo parcels', status: 'done', durationMs: 30000 }, { label: 'Read DPD parcels', status: 'failed', durationMs: 12000 }] },\n    { id: 'c2', role: 'Ticket summariser', task: 'Write one line per ticket for the carrier report.', status: 'done', elapsedMs: 54000, tokens: 12800, cost: 0.04, currency: 'EUR', steps: [{ label: 'Summarised 38 tickets', status: 'done', durationMs: 54000 }] },\n    { id: 'c3', role: 'Report writer', task: 'Group the late parcels by hub and day.', status: 'queued', steps: [] },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing delegated",
+   "note": "When the agent works alone the group says so in one line.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-subagent-group label=\"Weekly refund report\"></vg-subagent-group>",
+   "code": "<vg-subagent-group label=\"Weekly refund report\"></vg-subagent-group>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "running",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "delegate parallel workers multi-agent progress",
+ "registry": "agent-ux-subagent-group",
+ "file": "agent/subagent.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "agents",
+   "attr": "agents",
+   "type": "Array",
+   "reflect": false,
+   "doc": "Array of the same objects <vg-subagent> takes"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Sub-agents'",
+   "reflect": false,
+   "doc": "Heading: what they were delegated"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-after.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop (<code>vg-subagent</code>)</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>agent</code></td><td>object</td><td></td><td><code>{ id, role, task, status: 'queued'|'running'|'waiting'|'done'|'failed', step?, stepIndex?, stepCount?, startedAt?, elapsedMs?, tokens?, cost?, currency?, error?, steps?: [{ label, status, durationMs? }] }</code></td></tr><tr><td><code>compact</code></td><td>boolean</td><td><code>false</code></td><td>One-line row; the row is the toggle</td></tr><tr><td><code>open</code></td><td>boolean</td><td><code>false</code></td><td>Last steps shown (reflected)</td></tr><tr><td><code>last</code></td><td>number</td><td><code>5</code></td><td>How many of the last steps to list</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop (<code>vg-subagent-group</code>)</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>agents</code></td><td>array</td><td><code>[]</code></td><td>Same objects; each renders as a compact row</td></tr><tr><td><code>label</code></td><td>string</td><td><code>Sub-agents</code></td><td>What was delegated</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th></tr></thead><tbody><tr><td><code>vg-subagent-toggle</code></td><td><code>{ id, open }</code></td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Elapsed time ticks every second while <code>status</code> is <code>running</code> and <code>startedAt</code> is set; pass <code>elapsedMs</code> for a fixed value.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_after-util.js",
+  "agent/_tiers.js",
+  "agent/subagent.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-subagent-group",
+  "url": "https://agent-ux.example/registry/r/agent-ux-subagent-group.json",
+  "wrapper": "registry/react/subagent-group.tsx",
+  "target": "components/agent-ux/subagent-group.tsx",
+  "component": "VgSubagentGroup",
+  "handlers": [
+   "onToggle"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-subagent",
+ "next": "vg-taskboard"
+}

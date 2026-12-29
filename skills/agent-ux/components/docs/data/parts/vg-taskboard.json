@@ -1,0 +1,150 @@
+{
+ "tag": "vg-taskboard",
+ "name": "Task board",
+ "d": "Who is doing what, outside the transcript",
+ "lib": "agent",
+ "code": "AG·22",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Who is doing what",
+   "note": "Tasks with an owner and a status, grouped with what needs you on top. Rows are buttons: Up and Down move between them, Home and End jump, Enter selects.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-taskboard id=\"tb\" label=\"Refund desk\"></vg-taskboard>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <p class=\"ex-ev\" id=\"tb-ev\">Select a row to see the event.</p>\n</div>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  const A = (name) => ({ name, kind: 'agent' }), P = (name) => ({ name, kind: 'person' });\n  const el = document.getElementById('tb');\n  el.tasks = [\n    { id: 't1', title: 'Approve refund of 212,50 € by bank transfer for order #4907', owner: P('You'), status: 'needs-you', updatedAt: now - 4 * min, tier: 'costly' },\n    { id: 't3', title: 'Refund order #4907', owner: A('Refund agent'), status: 'failed', updatedAt: now - 64 * min, tier: 'costly' },\n    { id: 't4', title: 'Match 14 bank refunds to orders', owner: A('Refund agent'), status: 'running', updatedAt: now - 30_000, progress: 0.57, tier: 'read' },\n    { id: 't5', title: 'Triage 38 new tickets from the weekend', owner: A('Triage agent'), status: 'running', updatedAt: now - 2 * min, progress: 0.21, tier: 'write' },\n    { id: 't6', title: 'Call the carrier about parcel 6C1 5490 221', owner: P('Inès Roche'), status: 'running', updatedAt: now - 47 * min },\n    { id: 't7', title: 'Draft the weekly refund report', owner: A('Refund agent'), status: 'queued', updatedAt: now - 70 * min, tier: 'read' },\n    { id: 'd1', title: 'Refund order #4821 · Camille Durand', owner: A('Refund agent'), status: 'done', updatedAt: now - 96 * min, tier: 'costly' },\n  ];\n  el.selected = 't1';\n  el.addEventListener('vg-task-select', (e) => {\n    const t = e.detail.task;\n    document.getElementById('tb-ev').textContent = `vg-task-select { id: \"${t.id}\" } · ${t.owner.name}, ${t.status.replace('-', ' ')}`;\n  });\n</script>",
+   "code": "<vg-taskboard id=\"tb\" label=\"Refund desk\"></vg-taskboard>\n<p id=\"tb-ev\">Select a row to see the event.</p>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  const A = (name) => ({ name, kind: 'agent' }), P = (name) => ({ name, kind: 'person' });\n  const el = document.getElementById('tb');\n  el.tasks = [\n    { id: 't1', title: 'Approve refund of 212,50 € by bank transfer for order #4907', owner: P('You'), status: 'needs-you', updatedAt: now - 4 * min, tier: 'costly' },\n    { id: 't3', title: 'Refund order #4907', owner: A('Refund agent'), status: 'failed', updatedAt: now - 64 * min, tier: 'costly' },\n    { id: 't4', title: 'Match 14 bank refunds to orders', owner: A('Refund agent'), status: 'running', updatedAt: now - 30_000, progress: 0.57, tier: 'read' },\n    { id: 't5', title: 'Triage 38 new tickets from the weekend', owner: A('Triage agent'), status: 'running', updatedAt: now - 2 * min, progress: 0.21, tier: 'write' },\n    { id: 't6', title: 'Call the carrier about parcel 6C1 5490 221', owner: P('Inès Roche'), status: 'running', updatedAt: now - 47 * min },\n    { id: 't7', title: 'Draft the weekly refund report', owner: A('Refund agent'), status: 'queued', updatedAt: now - 70 * min, tier: 'read' },\n    { id: 'd1', title: 'Refund order #4821 · Camille Durand', owner: A('Refund agent'), status: 'done', updatedAt: now - 96 * min, tier: 'costly' },\n  ];\n  el.selected = 't1';\n  el.addEventListener('vg-task-select', (e) => {\n    const t = e.detail.task;\n    document.getElementById('tb-ev').textContent = `vg-task-select { id: \"${t.id}\" } · ${t.owner.name}, ${t.status.replace('-', ' ')}`;\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Twenty tasks",
+   "note": "A long Done group folds after eight rows; the groups that need attention never fold away.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-taskboard id=\"tb\" label=\"Refund desk, this week\"></vg-taskboard>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  const A = (name) => ({ name, kind: 'agent' }), P = (name) => ({ name, kind: 'person' });\n  const done = ['#4821 · Camille Durand', '#4830 · Hugo Marchand', '#4844 · Sofia Lindqvist', '#4851 · Tomás Reyes', '#4862 · Nadia Benali', '#4870 · Yuki Tanaka', '#4875 · Omar Haddad', '#4881 · Élise Fontaine', '#4890 · Marco Bianchi', '#4899 · Ana Sousa', '#4903 · Piotr Nowak'];\n  document.getElementById('tb').tasks = [\n    { id: 't1', title: 'Approve refund of 212,50 € by bank transfer for order #4907', owner: P('You'), status: 'needs-you', updatedAt: now - 4 * min, tier: 'costly' },\n    { id: 't2', title: 'Choose a reply for Nadia Benali: replacement or refund', owner: P('You'), status: 'needs-you', updatedAt: now - 22 * min },\n    { id: 't4', title: 'Match 14 bank refunds to orders', owner: A('Refund agent'), status: 'running', updatedAt: now - 30_000, progress: 0.57, tier: 'read' },\n    { id: 't5', title: 'Triage 38 new tickets from the weekend', owner: A('Triage agent'), status: 'running', updatedAt: now - 2 * min, progress: 0.21, tier: 'write' },\n    { id: 't7', title: 'Draft the weekly refund report', owner: A('Refund agent'), status: 'queued', updatedAt: now - 70 * min, tier: 'read' },\n    { id: 't8', title: 'Email customers whose refund is late because of the bank holiday on Thursday 25 December', owner: A('Refund agent'), status: 'queued', updatedAt: now - 75 * min, tier: 'costly' },\n    ...done.map((t, i) => ({ id: 'd' + i, title: `Refund order ${t}`, owner: i % 4 === 3 ? P('Inès Roche') : A('Refund agent'), status: 'done', updatedAt: now - (90 + i * 37) * min, tier: 'costly' })),\n  ];\n</script>",
+   "code": "<vg-taskboard id=\"tb\" label=\"Refund desk, this week\"></vg-taskboard>\n<script type=\"module\">\n  const now = Date.now(), min = 60_000;\n  const A = (name) => ({ name, kind: 'agent' }), P = (name) => ({ name, kind: 'person' });\n  const done = ['#4821 · Camille Durand', '#4830 · Hugo Marchand', '#4844 · Sofia Lindqvist', '#4851 · Tomás Reyes', '#4862 · Nadia Benali', '#4870 · Yuki Tanaka', '#4875 · Omar Haddad', '#4881 · Élise Fontaine', '#4890 · Marco Bianchi', '#4899 · Ana Sousa', '#4903 · Piotr Nowak'];\n  document.getElementById('tb').tasks = [\n    { id: 't1', title: 'Approve refund of 212,50 € by bank transfer for order #4907', owner: P('You'), status: 'needs-you', updatedAt: now - 4 * min, tier: 'costly' },\n    { id: 't2', title: 'Choose a reply for Nadia Benali: replacement or refund', owner: P('You'), status: 'needs-you', updatedAt: now - 22 * min },\n    { id: 't4', title: 'Match 14 bank refunds to orders', owner: A('Refund agent'), status: 'running', updatedAt: now - 30_000, progress: 0.57, tier: 'read' },\n    { id: 't5', title: 'Triage 38 new tickets from the weekend', owner: A('Triage agent'), status: 'running', updatedAt: now - 2 * min, progress: 0.21, tier: 'write' },\n    { id: 't7', title: 'Draft the weekly refund report', owner: A('Refund agent'), status: 'queued', updatedAt: now - 70 * min, tier: 'read' },\n    { id: 't8', title: 'Email customers whose refund is late because of the bank holiday on Thursday 25 December', owner: A('Refund agent'), status: 'queued', updatedAt: now - 75 * min, tier: 'costly' },\n    ...done.map((t, i) => ({ id: 'd' + i, title: `Refund order ${t}`, owner: i % 4 === 3 ? P('Inès Roche') : A('Refund agent'), status: 'done', updatedAt: now - (90 + i * 37) * min, tier: 'costly' })),\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No tasks",
+   "note": "An empty board says so in one line instead of drawing empty groups.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-taskboard label=\"Returns desk\"></vg-taskboard>",
+   "code": "<vg-taskboard label=\"Returns desk\"></vg-taskboard>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "kanban tasks board assign todo progress multi-agent",
+ "registry": "agent-ux-taskboard",
+ "file": "agent/taskboard.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "tasks",
+   "attr": "tasks",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, title, owner: { name, kind: 'agent'|'person' }, status: 'queued'|'running'|'needs-you'|'done'|'failed', updatedAt, progress?, tier? }]"
+  },
+  {
+   "name": "selected",
+   "attr": "selected",
+   "type": "String",
+   "reflect": true,
+   "doc": "Id of the selected task"
+  },
+  {
+   "name": "limit",
+   "attr": "limit",
+   "type": "Number",
+   "default": "8",
+   "reflect": false,
+   "doc": "Rows shown per group before \"Show more\""
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "default": "'Tasks'",
+   "reflect": false,
+   "doc": "Heading above the list"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-task-select",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-after.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>tasks</code></td><td>array</td><td><code>[]</code></td><td><code>{ id, title, owner: { name, kind: 'agent'|'person' }, status: 'queued'|'running'|'needs-you'|'done'|'failed', updatedAt, progress?, tier? }</code></td></tr><tr><td><code>selected</code></td><td>string</td><td></td><td>Id of the selected task (reflected)</td></tr><tr><td><code>limit</code></td><td>number</td><td><code>8</code></td><td>Rows per group before &quot;Show more&quot;</td></tr><tr><td><code>label</code></td><td>string</td><td><code>Tasks</code></td><td>Heading</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-task-select</code></td><td><code>{ id, task }</code></td><td>Cancelable</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Groups are ordered Needs you, Failed, Running, Queued, Done; most recently updated first inside a group.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: one row is in the tab order (roving tabindex). Up and Down move between rows across groups, Home and End jump to the first and last, Enter or Space selects. The selected row carries <code>aria-current</code>.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_after-util.js",
+  "agent/_tiers.js",
+  "agent/taskboard.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-taskboard",
+  "url": "https://agent-ux.example/registry/r/agent-ux-taskboard.json",
+  "wrapper": "registry/react/taskboard.tsx",
+  "target": "components/agent-ux/taskboard.tsx",
+  "component": "VgTaskboard",
+  "handlers": [
+   "onTaskSelect"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Overnight queue",
+   "block": "overnight-queue"
+  }
+ ],
+ "prev": "vg-subagent-group",
+ "next": "vg-timeline"
+}

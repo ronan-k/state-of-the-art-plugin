@@ -1,0 +1,163 @@
+{
+ "tag": "vg-checklist-artifact",
+ "name": "Checklist",
+ "d": "A task list the agent keeps up to date and the person can correct",
+ "lib": "canvas",
+ "code": "CA·03",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "A case the agent keeps up to date",
+   "note": "Tick an item, hand it to the agent or take it over, add one. Items the agent changed since you last looked carry a mark that clears once the pointer or the focus has been on them.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-checklist-artifact id=\"ck-o\" agent=\"Refund agent\"></vg-checklist-artifact>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"ck-o-reset\">Reset</button>\n  <button type=\"button\" id=\"ck-o-sim\">Agent finishes an item</button>\n  <p class=\"ex-ev\" id=\"ck-o-ev\">Tick, reassign or add an item to see the event.</p>\n</div>\n<script type=\"module\">\n  const list = document.getElementById('ck-o');\n  const ev = document.getElementById('ck-o-ev');\n  const reset = () => {\n    const t = Date.now();\n    list.lastSeen = String(t - 20 * 60000);\n    list.items = [\n      { id: 'refund', label: 'Refund 84,00 € to Visa ··4410', owner: 'agent', status: 'done', evidence: { label: 'Receipt #R-4821', href: '#receipt' }, changedBy: 'Refund agent', changedAt: t - 12 * 60000 },\n      { id: 'email', label: 'Send the confirmation email to camille.durand@example.com', owner: 'you', status: 'todo', note: 'waiting for your approval', changedBy: 'Refund agent', changedAt: t - 9 * 60000 },\n      { id: 'stock', label: 'Flag the batch of brass desk lamps for a packaging check', owner: 'agent', status: 'doing', changedBy: 'Refund agent', changedAt: t - 30 * 60000 },\n      { id: 'carrier', label: 'File the damage claim with the carrier', owner: 'agent', status: 'blocked', note: 'the carrier portal asks for a login the agent does not have', changedBy: 'Refund agent', changedAt: t - 6 * 60000 },\n      { id: 'close', label: 'Close ticket #9912', owner: 'you', status: 'todo', changedBy: 'you', changedAt: t - 50 * 60000 },\n    ];\n    ev.textContent = 'Tick, reassign or add an item to see the event.';\n  };\n  list.addEventListener('vg-checklist-change', (e) => { const { items, ...rest } = e.detail; ev.textContent = `vg-checklist-change ${JSON.stringify(rest)}`; });\n  list.addEventListener('vg-checklist-seen', (e) => { ev.textContent = `vg-checklist-seen ${JSON.stringify(e.detail)}`; });\n  document.getElementById('ck-o-sim').addEventListener('click', () => {\n    list.lastSeen = String(Date.now() - 1000);\n    list.items = list.items.map((i) => (i.id === 'stock' ? { ...i, status: 'done', evidence: { label: 'Batch L-0312 flagged', href: '#batch' }, changedBy: 'Refund agent', changedAt: Date.now() } : i));\n  });\n  document.getElementById('ck-o-reset').addEventListener('click', reset);\n  reset();\n</script>",
+   "code": "<vg-checklist-artifact id=\"ck-o\" agent=\"Refund agent\"></vg-checklist-artifact>\n<button type=\"button\" id=\"ck-o-reset\">Reset</button>\n<button type=\"button\" id=\"ck-o-sim\">Agent finishes an item</button>\n<p id=\"ck-o-ev\">Tick, reassign or add an item to see the event.</p>\n<script type=\"module\">\n  const list = document.getElementById('ck-o');\n  const ev = document.getElementById('ck-o-ev');\n  const reset = () => {\n    const t = Date.now();\n    list.lastSeen = String(t - 20 * 60000);\n    list.items = [\n      { id: 'refund', label: 'Refund 84,00 € to Visa ··4410', owner: 'agent', status: 'done', evidence: { label: 'Receipt #R-4821', href: '#receipt' }, changedBy: 'Refund agent', changedAt: t - 12 * 60000 },\n      { id: 'email', label: 'Send the confirmation email to camille.durand@example.com', owner: 'you', status: 'todo', note: 'waiting for your approval', changedBy: 'Refund agent', changedAt: t - 9 * 60000 },\n      { id: 'stock', label: 'Flag the batch of brass desk lamps for a packaging check', owner: 'agent', status: 'doing', changedBy: 'Refund agent', changedAt: t - 30 * 60000 },\n      { id: 'carrier', label: 'File the damage claim with the carrier', owner: 'agent', status: 'blocked', note: 'the carrier portal asks for a login the agent does not have', changedBy: 'Refund agent', changedAt: t - 6 * 60000 },\n      { id: 'close', label: 'Close ticket #9912', owner: 'you', status: 'todo', changedBy: 'you', changedAt: t - 50 * 60000 },\n    ];\n    ev.textContent = 'Tick, reassign or add an item to see the event.';\n  };\n  list.addEventListener('vg-checklist-change', (e) => { const { items, ...rest } = e.detail; ev.textContent = `vg-checklist-change ${JSON.stringify(rest)}`; });\n  list.addEventListener('vg-checklist-seen', (e) => { ev.textContent = `vg-checklist-seen ${JSON.stringify(e.detail)}`; });\n  document.getElementById('ck-o-sim').addEventListener('click', () => {\n    list.lastSeen = String(Date.now() - 1000);\n    list.items = list.items.map((i) => (i.id === 'stock' ? { ...i, status: 'done', evidence: { label: 'Batch L-0312 flagged', href: '#batch' }, changedBy: 'Refund agent', changedAt: Date.now() } : i));\n  });\n  document.getElementById('ck-o-reset').addEventListener('click', reset);\n  reset();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "All done, read-only",
+   "note": "A finished case shown to someone who cannot change it: no checkboxes to tick, no reassign buttons, the evidence links stay.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-checklist-artifact id=\"ck-d\" agent=\"Refund agent\" readonly></vg-checklist-artifact>\n<script type=\"module\">\n  document.getElementById('ck-d').items = [\n    { id: 'photos', label: 'Check the two photos against the order', owner: 'agent', status: 'done', evidence: { label: 'Photo check, 2 of 2 match', href: '#photos' } },\n    { id: 'refund', label: 'Refund 84,00 € to Visa ··4410', owner: 'agent', status: 'done', evidence: { label: 'Receipt #R-4821', href: '#receipt' } },\n    { id: 'email', label: 'Send the confirmation email', owner: 'you', status: 'done' },\n    { id: 'close', label: 'Close ticket #9912', owner: 'you', status: 'done' },\n  ];\n</script>",
+   "code": "<vg-checklist-artifact id=\"ck-d\" agent=\"Refund agent\" readonly></vg-checklist-artifact>\n<script type=\"module\">\n  document.getElementById('ck-d').items = [\n    { id: 'photos', label: 'Check the two photos against the order', owner: 'agent', status: 'done', evidence: { label: 'Photo check, 2 of 2 match', href: '#photos' } },\n    { id: 'refund', label: 'Refund 84,00 € to Visa ··4410', owner: 'agent', status: 'done', evidence: { label: 'Receipt #R-4821', href: '#receipt' } },\n    { id: 'email', label: 'Send the confirmation email', owner: 'you', status: 'done' },\n    { id: 'close', label: 'Close ticket #9912', owner: 'you', status: 'done' },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing on the list yet",
+   "note": "An empty list says so and offers the add field, never a blank box.",
+   "stage": "pad",
+   "width": 560,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-checklist-artifact id=\"ck-e\" agent=\"Refund agent\"></vg-checklist-artifact>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"ck-e-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"ck-e-ev\">Add an item to see the event.</p>\n</div>\n<script type=\"module\">\n  const list = document.getElementById('ck-e');\n  const ev = document.getElementById('ck-e-ev');\n  list.addEventListener('vg-checklist-change', (e) => { const { items, ...rest } = e.detail; ev.textContent = `vg-checklist-change ${JSON.stringify(rest)}`; });\n  document.getElementById('ck-e-reset').addEventListener('click', () => { list.items = []; ev.textContent = 'Add an item to see the event.'; });\n</script>",
+   "code": "<vg-checklist-artifact id=\"ck-e\" agent=\"Refund agent\"></vg-checklist-artifact>\n<button type=\"button\" id=\"ck-e-reset\">Reset</button>\n<p id=\"ck-e-ev\">Add an item to see the event.</p>\n<script type=\"module\">\n  const list = document.getElementById('ck-e');\n  const ev = document.getElementById('ck-e-ev');\n  list.addEventListener('vg-checklist-change', (e) => { const { items, ...rest } = e.detail; ev.textContent = `vg-checklist-change ${JSON.stringify(rest)}`; });\n  document.getElementById('ck-e-reset').addEventListener('click', () => { list.items = []; ev.textContent = 'Add an item to see the event.'; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long labels, many items",
+   "note": "Long labels wrap; a dozen items stay readable, with the progress line counting what is done, with the agent and blocked.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-checklist-artifact id=\"ck-l\" agent=\"Refund agent\"></vg-checklist-artifact>\n<script type=\"module\">\n  const steps = [\n    ['Read the ticket and the two photos Camille Durand attached', 'agent', 'done'],\n    ['Match the photos against the packing record for order #4821', 'agent', 'done'],\n    ['Confirm the order is inside the 30-day refund window', 'agent', 'done'],\n    ['Refund 84,00 € to Visa ··4410', 'agent', 'done'],\n    ['Send the confirmation email to camille.durand@example.com', 'you', 'todo'],\n    ['File the damage claim with the carrier, including the depot scan, both photos and the signed delivery note', 'agent', 'blocked', 'the carrier portal asks for a login the agent does not have'],\n    ['Flag batch L-0312 of brass desk lamps for a packaging check at the warehouse', 'agent', 'doing'],\n    ['Ask the warehouse whether other parcels from the same pallet were reported damaged this week', 'agent', 'todo'],\n    ['Update the macro for damaged items with the 30-day replacement window', 'you', 'todo'],\n    ['Tag ticket #9912 as “Damaged item”', 'agent', 'done'],\n    ['Add a note to Camille Durand’s contact record', 'agent', 'done'],\n    ['Close ticket #9912', 'you', 'todo'],\n  ];\n  document.getElementById('ck-l').items = steps.map(([label, owner, status, note], i) => ({ id: `s${i + 1}`, label, owner, status, note }));\n</script>",
+   "code": "<vg-checklist-artifact id=\"ck-l\" agent=\"Refund agent\"></vg-checklist-artifact>\n<script type=\"module\">\n  const steps = [\n    ['Read the ticket and the two photos Camille Durand attached', 'agent', 'done'],\n    ['Match the photos against the packing record for order #4821', 'agent', 'done'],\n    ['Confirm the order is inside the 30-day refund window', 'agent', 'done'],\n    ['Refund 84,00 € to Visa ··4410', 'agent', 'done'],\n    ['Send the confirmation email to camille.durand@example.com', 'you', 'todo'],\n    ['File the damage claim with the carrier, including the depot scan, both photos and the signed delivery note', 'agent', 'blocked', 'the carrier portal asks for a login the agent does not have'],\n    ['Flag batch L-0312 of brass desk lamps for a packaging check at the warehouse', 'agent', 'doing'],\n    ['Ask the warehouse whether other parcels from the same pallet were reported damaged this week', 'agent', 'todo'],\n    ['Update the macro for damaged items with the 30-day replacement window', 'you', 'todo'],\n    ['Tag ticket #9912 as “Damaged item”', 'agent', 'done'],\n    ['Add a note to Camille Durand’s contact record', 'agent', 'done'],\n    ['Close ticket #9912', 'you', 'todo'],\n  ];\n  document.getElementById('ck-l').items = steps.map(([label, owner, status, note], i) => ({ id: `s${i + 1}`, label, owner, status, note }));\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "todo tasks tick check list progress edit",
+ "registry": "agent-ux-checklist-artifact",
+ "file": "canvas/checklist-artifact.js",
+ "module": "canvas/index.js",
+ "props": [
+  {
+   "name": "items",
+   "attr": "items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label, owner: 'you'|'agent', status: 'todo'|'doing'|'done'|'blocked', evidence?: { label, href }, note?, changedAt?, changedBy? }]"
+  },
+  {
+   "name": "agent",
+   "attr": "agent",
+   "type": "String",
+   "default": "'The agent'",
+   "reflect": false,
+   "doc": "The agent's name"
+  },
+  {
+   "name": "lastSeen",
+   "attr": "last-seen",
+   "type": "String",
+   "reflect": false,
+   "doc": "When the person last looked (ms or ISO string). Items the agent changed after it are marked."
+  },
+  {
+   "name": "readonly",
+   "attr": "readonly",
+   "type": "Boolean",
+   "default": "false",
+   "reflect": false,
+   "doc": "The person cannot change the list"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-checklist-change",
+   "cancelable": true
+  },
+  {
+   "name": "vg-checklist-seen",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "canvas/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>items</code></td><td>Array</td><td></td><td><code>[{ id, label, owner: 'you' or 'agent', status: 'todo', 'doing', 'done', 'blocked', evidence?: { label, href }, note?, changedAt?, changedBy? }]</code></td></tr><tr><td><code>agent</code></td><td>String</td><td><code>The agent</code></td><td></td></tr><tr><td><code>lastSeen</code></td><td>String</td><td></td><td>Items the agent changed after this are marked &quot;changed while you were away&quot;</td></tr><tr><td><code>readonly</code></td><td>Boolean</td><td>false</td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-checklist-change</code></td><td><code>{ items, … }</code> with what changed</td><td>Cancelable</td></tr><tr><td><code>vg-checklist-seen</code></td><td><code>{ ids, remaining }</code></td><td>A marker cleared</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Markers clear when the pointer or focus leaves the item, or with &quot;Mark as seen&quot;.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Verified 2026-12-19.</p>"
+   }
+  ]
+ },
+ "files": [
+  "canvas/_util.js",
+  "canvas/checklist-artifact.js",
+  "canvas/split.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-checklist-artifact",
+  "url": "https://agent-ux.example/registry/r/agent-ux-checklist-artifact.json",
+  "wrapper": "registry/react/checklist-artifact.tsx",
+  "target": "components/agent-ux/checklist-artifact.tsx",
+  "component": "VgChecklistArtifact",
+  "handlers": [
+   "onChange",
+   "onSeen"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-canvas-layout",
+ "next": "vg-diff"
+}

@@ -1,0 +1,132 @@
+{
+ "tag": "vg-radio-group",
+ "name": "Radio group",
+ "d": "One of several, with a point that travels to the new choice",
+ "lib": "controls",
+ "code": "CO·11",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "One of several",
+   "note": "The point travels from the old choice to the new one. Native radios underneath: arrows and forms just work.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-radio-group id=\"rg\" label=\"Where should we leave it?\" value=\"home\"></vg-radio-group>\n<script type=\"module\">\n  document.getElementById('rg').options = [\n    { id: 'home', label: 'At home', detail: 'Tuesday, 9:00 to 11:00' },\n    { id: 'next', label: 'With a neighbour', detail: 'We leave a note in your letterbox' },\n    { id: 'shop', label: 'In the shop', detail: 'Closed this week', disabled: true },\n  ];\n</script>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"rg-ev\">Choose a place to see the event.</p></div>\n<script type=\"module\" data-nocode>\n  document.getElementById('rg').addEventListener('vg-radio-change', (e) => { document.getElementById('rg-ev').textContent = `vg-radio-change ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-radio-group id=\"rg\" label=\"Where should we leave it?\" value=\"home\"></vg-radio-group>\n<script type=\"module\">\n  document.getElementById('rg').options = [\n    { id: 'home', label: 'At home', detail: 'Tuesday, 9:00 to 11:00' },\n    { id: 'next', label: 'With a neighbour', detail: 'We leave a note in your letterbox' },\n    { id: 'shop', label: 'In the shop', detail: 'Closed this week', disabled: true },\n  ];\n</script>",
+   "react": ""
+  },
+  {
+   "id": "inline",
+   "title": "Side by side",
+   "note": "Short answers can share a line; they wrap when it is narrow.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-radio-group id=\"ri\" inline label=\"Milk\" value=\"oat\"></vg-radio-group>\n<script type=\"module\">\n  document.getElementById('ri').options = [{ id: 'none', label: 'None' }, { id: 'cow', label: 'Cow' }, { id: 'oat', label: 'Oat' }];\n</script>",
+   "code": "<vg-radio-group id=\"ri\" inline label=\"Milk\" value=\"oat\"></vg-radio-group>\n<script type=\"module\">\n  document.getElementById('ri').options = [{ id: 'none', label: 'None' }, { id: 'cow', label: 'Cow' }, { id: 'oat', label: 'Oat' }];\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "radio choice option select form settings",
+ "registry": "agent-ux-radio-group",
+ "file": "controls/radio-group.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "options",
+   "attr": "options",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, label, detail?, disabled? }]"
+  },
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "reflect": true,
+   "doc": "Id of the chosen option; empty when nothing is chosen"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "The question, shown above"
+  },
+  {
+   "name": "inline",
+   "attr": "inline",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Side by side when there is room"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Not available now"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-radio-change",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>options</code></td><td>Array</td><td></td><td><code>[{ id, label, detail?, disabled? }]</code></td></tr><tr><td><code>value</code></td><td>String</td><td></td><td></td></tr><tr><td><code>label</code></td><td>String</td><td></td><td>The question</td></tr><tr><td><code>inline</code></td><td>Boolean</td><td>false</td><td>Side by side when there is room</td></tr><tr><td><code>disabled</code></td><td>Boolean</td><td>false</td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-radio-change</code></td><td><code>{ value, previous }</code></td><td>Cancelable</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Native radios, so arrow keys and Space are the browser's. In a brand without curves the round becomes a diamond, never a square: a square is a checkbox. A question asked by an agent, with a frame per answer, is <code>&lt;vg-choice&gt;</code>.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/radio-group.js",
+  "core/element.js",
+  "core/format.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-radio-group",
+  "url": "https://agent-ux.example/registry/r/agent-ux-radio-group.json",
+  "wrapper": "registry/react/radio-group.tsx",
+  "target": "components/agent-ux/radio-group.tsx",
+  "component": "VgRadioGroup",
+  "handlers": [
+   "onChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-more-menu",
+ "next": "vg-rating"
+}

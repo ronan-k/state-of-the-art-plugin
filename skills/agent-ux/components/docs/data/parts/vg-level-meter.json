@@ -1,0 +1,122 @@
+{
+ "tag": "vg-level-meter",
+ "name": "Level meter",
+ "d": "Five bars that say I hear you",
+ "lib": "layers",
+ "code": "LA·07",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Who is speaking",
+   "note": "Five bars follow the voice, 90 ms at a time. Here the level is simulated; give it the one of your microphone.",
+   "stage": "pad",
+   "width": 440,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <p class=\"ex-title\">Call about order 4821</p>\n  <div class=\"ex-rows\">\n    <div><span><strong>You</strong><small>The microphone is open</small></span><vg-level-meter id=\"lm\" size=\"40\" show-label></vg-level-meter></div>\n    <div><span><strong>Refund assistant</strong><small>Reads the policy out loud</small></span><vg-level-meter state=\"speaking\" size=\"32\" show-label></vg-level-meter></div>\n    <div><span><strong>Order history</strong><small>Looking for the first charge</small></span><vg-level-meter state=\"working\" size=\"32\" show-label></vg-level-meter></div>\n    <div><span><strong>Inès Morel</strong><small>Listens in</small></span><vg-level-meter state=\"off\" size=\"32\" show-label></vg-level-meter></div>\n  </div>\n</div>\n<script type=\"module\">\n  const meter = document.getElementById('lm');\n  let t = 0;\n  setInterval(() => { t += 0.4; meter.level = Math.abs(Math.sin(t) * Math.sin(t * 0.37)); }, 90); // your analyser here\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <p class=\"ex-title\">Call about order 4821</p>\n  <div class=\"ex-rows\">\n    <div><span><strong>You</strong><small>The microphone is open</small></span><vg-level-meter id=\"lm\" size=\"40\" show-label></vg-level-meter></div>\n    <div><span><strong>Refund assistant</strong><small>Reads the policy out loud</small></span><vg-level-meter state=\"speaking\" size=\"32\" show-label></vg-level-meter></div>\n    <div><span><strong>Order history</strong><small>Looking for the first charge</small></span><vg-level-meter state=\"working\" size=\"32\" show-label></vg-level-meter></div>\n    <div><span><strong>Inès Morel</strong><small>Listens in</small></span><vg-level-meter state=\"off\" size=\"32\" show-label></vg-level-meter></div>\n  </div>\n</div>\n<script type=\"module\">\n  const meter = document.getElementById('lm');\n  let t = 0;\n  setInterval(() => { t += 0.4; meter.level = Math.abs(Math.sin(t) * Math.sin(t * 0.37)); }, 90); // your analyser here\n</script>",
+   "react": ""
+  },
+  {
+   "id": "hand",
+   "title": "By hand",
+   "note": "Move the slider: silence rests on a floor, so the bars never vanish.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-row-center\">\n  <vg-level-meter id=\"lh\" level=\"0.5\" size=\"40\"></vg-level-meter>\n  <label>Level <input type=\"range\" id=\"lh-r\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.5\"></label>\n</div>\n<script type=\"module\">\n  document.getElementById('lh-r').addEventListener('input', (e) => { document.getElementById('lh').level = Number(e.target.value); });\n</script>",
+   "code": "<div class=\"ex-row-center\">\n  <vg-level-meter id=\"lh\" level=\"0.5\" size=\"40\"></vg-level-meter>\n  <label>Level <input type=\"range\" id=\"lh-r\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.5\"></label>\n</div>\n<script type=\"module\">\n  document.getElementById('lh-r').addEventListener('input', (e) => { document.getElementById('lh').level = Number(e.target.value); });\n</script>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 440,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "audio level voice microphone sound bars listening",
+ "registry": "agent-ux-level-meter",
+ "file": "layers/level-meter.js",
+ "module": "layers/index.js",
+ "props": [
+  {
+   "name": "level",
+   "attr": "level",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "0..1, how loud it is now. Used in the level state."
+  },
+  {
+   "name": "state",
+   "attr": "state",
+   "type": "String",
+   "default": "'level'",
+   "reflect": true,
+   "doc": "level: follow the voice; working: a slow ripple; speaking: a quick one; off: flat",
+   "values": [
+    "level",
+    "working",
+    "speaking",
+    "off"
+   ]
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is shown to assistive tech, and beside the bars with show-label. A default per state."
+  },
+  {
+   "name": "showLabel",
+   "attr": "show-label",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Write the label beside the bars"
+  },
+  {
+   "name": "size",
+   "attr": "size",
+   "type": "Number",
+   "default": "24",
+   "reflect": false,
+   "doc": "Height in px"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "reference": {
+  "from": "layers/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p><code>level</code> (0 to 1), <code>state</code> (<code>level</code>, <code>working</code>, <code>speaking</code>, <code>off</code>), <code>label</code>, <code>show-label</code>, <code>size</code> (px).</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "layers/_logic.js",
+  "layers/level-meter.js"
+ ],
+ "install": {
+  "item": "agent-ux-level-meter",
+  "url": "https://agent-ux.example/registry/r/agent-ux-level-meter.json",
+  "wrapper": "registry/react/level-meter.tsx",
+  "target": "components/agent-ux/level-meter.tsx",
+  "component": "VgLevelMeter",
+  "handlers": []
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-footer",
+ "next": "vg-menu"
+}

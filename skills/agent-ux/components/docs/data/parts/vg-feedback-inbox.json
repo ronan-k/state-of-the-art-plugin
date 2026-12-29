@@ -1,0 +1,141 @@
+{
+ "tag": "vg-feedback-inbox",
+ "name": "Feedback inbox",
+ "d": "What people said about the agent's work, as a triage list",
+ "lib": "observe",
+ "code": "OB·06",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Complaints by reason",
+   "note": "Thumbs down, “why did it do that?” and undone actions, grouped by reason. Each links to its run, and each can become an eval case: how a complaint turns into a test the next version must pass.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-feedback-inbox id=\"fb\" run-href=\"#run/\"></vg-feedback-inbox>\n<p class=\"ex-ev\" id=\"fb-ev\" data-nocode data-nocard>Open a run or turn an item into an eval case.</p>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('fb');\n  el.items = data.feedback;\n  el.addEventListener('vg-feedback-to-eval', async (e) => {\n    // Create the eval case on your server; call e.preventDefault() to keep the item open until it answers.\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('fb-ev');\n  const el = document.getElementById('fb');\n  el.addEventListener('vg-feedback-to-eval', (e) => { ev.textContent = `vg-feedback-to-eval { id: \"${e.detail.item.id}\", reason: \"${e.detail.item.reason}\" }`; });\n  el.addEventListener('vg-feedback-open', (e) => { e.preventDefault(); ev.textContent = `vg-feedback-open { runId: \"${e.detail.runId}\", spanId: \"${e.detail.spanId || ''}\" }`; });\n</script>",
+   "code": "<vg-feedback-inbox id=\"fb\" run-href=\"#run/\"></vg-feedback-inbox>\n\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  const el = document.getElementById('fb');\n  el.items = data.feedback;\n  el.addEventListener('vg-feedback-to-eval', async (e) => {\n    // Create the eval case on your server; call e.preventDefault() to keep the item open until it answers.\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "done",
+   "title": "Already in the eval suite",
+   "note": "Filtered to items that became eval cases, each with the case it feeds.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-feedback-inbox id=\"fb\" only=\"done\"></vg-feedback-inbox>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('fb').items = data.feedback;\n</script>",
+   "code": "<vg-feedback-inbox id=\"fb\" only=\"done\"></vg-feedback-inbox>\n<script type=\"module\">\n  import { makeDataset } from '../observe/sample-data.js';\n  import { fmtCost, fmtPrice } from '../observe/_base.js';\n  const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });\n  document.getElementById('fb').items = data.feedback;\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "No feedback yet",
+   "note": "An empty inbox says what will arrive here.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-feedback-inbox></vg-feedback-inbox>",
+   "code": "<vg-feedback-inbox></vg-feedback-inbox>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "thumbs complaints triage ratings review",
+ "registry": "agent-ux-feedback-inbox",
+ "file": "observe/feedback-inbox.js",
+ "module": "observe/index.js",
+ "props": [
+  {
+   "name": "items",
+   "attr": "items",
+   "type": "Array",
+   "reflect": false,
+   "doc": "[{ id, kind: 'thumbs-down'|'why'|'undo', reason, note, runId, spanId?, at, by, about?, goal?, evalCaseId? }]"
+  },
+  {
+   "name": "only",
+   "attr": "only",
+   "type": "String",
+   "default": "'all'",
+   "reflect": false,
+   "doc": "all | open (not yet an eval case) | done",
+   "values": [
+    "all",
+    "open",
+    "done"
+   ]
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "default": "'Feedback to triage'",
+   "reflect": false,
+   "doc": "Heading of the panel"
+  },
+  {
+   "name": "runHref",
+   "attr": "run-href",
+   "type": "String",
+   "default": "'#'",
+   "reflect": false,
+   "doc": "Prefix of run links: href = runHref + runId"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-feedback-open",
+   "cancelable": true
+  },
+  {
+   "name": "vg-feedback-to-eval",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "observe/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "notes",
+    "html": "<table><thead><tr><th scope=\"col\"></th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Props</td><td><code>items</code> <code>[{ id, kind: 'down'|'why'|'undo', reason, text, about?, by, at, runId, spanId?, evalCaseId? }]</code> · <code>only</code> <code>all</code>|<code>open</code>|<code>done</code> · <code>heading</code> · <code>runHref</code> (link prefix)</td></tr><tr><td>Events</td><td><code>vg-feedback-open</code> <code>{ item, runId, spanId }</code> (cancelable: the link is followed unless prevented) · <code>vg-feedback-to-eval</code> <code>{ item }</code> (cancelable: prevent it to keep the item open until your backend confirms)</td></tr><tr><td>Slots</td><td>none</td></tr><tr><td>Keyboard</td><td>Groups are native disclosure buttons; links and buttons in tab order.</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "observe/_base.js",
+  "observe/_util.js",
+  "observe/feedback-inbox.js"
+ ],
+ "install": {
+  "item": "agent-ux-feedback-inbox",
+  "url": "https://agent-ux.example/registry/r/agent-ux-feedback-inbox.json",
+  "wrapper": "registry/react/feedback-inbox.tsx",
+  "target": "components/agent-ux/feedback-inbox.tsx",
+  "component": "VgFeedbackInbox",
+  "handlers": [
+   "onOpen",
+   "onToEval"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-eval-scorecard",
+ "next": "vg-latency-chart"
+}

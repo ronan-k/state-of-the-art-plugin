@@ -1,0 +1,14 @@
+<vg-example id="overview" title="One row per tool" note="Calls, failures, timing and how people answered each tool's requests. The sentence under payments.refund is the point: when people keep changing what the agent proposes, the proposal is what needs fixing." card>
+  <vg-tool-health id="th"></vg-tool-health>
+  <script type="module">
+    import { makeDataset } from '../observe/sample-data.js';
+    import { fmtCost, fmtPrice } from '../observe/_base.js';
+    const data = makeDataset(undefined, { price: (n, cents) => (cents ? fmtPrice(n) : fmtCost(n)) });
+    document.getElementById('th').calls = data.calls;
+  </script>
+</vg-example>
+
+
+<vg-example id="empty" title="No tool called yet" note="Before the agent has called a tool, the table says when rows will appear.">
+  <vg-tool-health></vg-tool-health>
+</vg-example>

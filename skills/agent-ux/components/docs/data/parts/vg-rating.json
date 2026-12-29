@@ -1,0 +1,161 @@
+{
+ "tag": "vg-rating",
+ "name": "Rating",
+ "d": "Five numbered steps, the chosen one solid",
+ "lib": "controls",
+ "code": "CO·12",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Three questions, out of five",
+   "note": "The chosen step is solid and the way up to it is tinted, one step after the other.",
+   "stage": "pad",
+   "width": 420,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel ex-stack-lg\">\n  <vg-rating id=\"rt\" value=\"4\" label=\"How was the fitting?\" low=\"Poor\" high=\"Excellent\"></vg-rating>\n  <vg-rating value=\"5\" label=\"And the repair itself?\" low=\"Poor\" high=\"Excellent\"></vg-rating>\n  <vg-rating label=\"Was it ready when we said?\" low=\"Late\" high=\"On the day\"></vg-rating>\n</div>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"rt-ev\">Choose a step to see the event.</p></div>\n<script type=\"module\" data-nocode>\n  document.getElementById('rt').addEventListener('vg-rating-change', (e) => { document.getElementById('rt-ev').textContent = `vg-rating-change ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<div class=\"ex-panel ex-stack-lg\">\n  <vg-rating id=\"rt\" value=\"4\" label=\"How was the fitting?\" low=\"Poor\" high=\"Excellent\"></vg-rating>\n  <vg-rating value=\"5\" label=\"And the repair itself?\" low=\"Poor\" high=\"Excellent\"></vg-rating>\n  <vg-rating label=\"Was it ready when we said?\" low=\"Late\" high=\"On the day\"></vg-rating>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Nothing chosen",
+   "note": "No step is preselected: silence is not a three.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-rating label=\"How hard was the climb?\" low=\"Easy\" high=\"Very hard\"></vg-rating>",
+   "code": "<vg-rating label=\"How hard was the climb?\" low=\"Easy\" high=\"Very hard\"></vg-rating>",
+   "react": ""
+  },
+  {
+   "id": "readonly",
+   "title": "An answer, shown",
+   "note": "Read only: no hover, no press.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-rating readonly value=\"5\" label=\"Hugo’s rating\"></vg-rating>",
+   "code": "<vg-rating readonly value=\"5\" label=\"Hugo’s rating\"></vg-rating>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 420,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "rating score stars review feedback survey scale",
+ "registry": "agent-ux-rating",
+ "file": "controls/rating.js",
+ "module": "controls/index.js",
+ "props": [
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "Number",
+   "default": "0",
+   "reflect": true,
+   "doc": "1 to `max`; 0 when nothing is chosen"
+  },
+  {
+   "name": "max",
+   "attr": "max",
+   "type": "Number",
+   "default": "5",
+   "reflect": false,
+   "doc": "Number of steps, 2 to 10"
+  },
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "The question: \"How was the delivery?\""
+  },
+  {
+   "name": "low",
+   "attr": "low",
+   "type": "String",
+   "reflect": false,
+   "doc": "Word under the first step: \"Poor\""
+  },
+  {
+   "name": "high",
+   "attr": "high",
+   "type": "String",
+   "reflect": false,
+   "doc": "Word under the last step: \"Excellent\""
+  },
+  {
+   "name": "readonly",
+   "attr": "readonly",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Show the answer, take no new one"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Not available now"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-rating-change",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "controls/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>value</code></td><td>Number</td><td>0</td><td>0: nothing chosen</td></tr><tr><td><code>max</code></td><td>Number</td><td>5</td><td>2 to 10</td></tr><tr><td><code>label</code>, <code>low</code>, <code>high</code></td><td>String</td><td></td><td>The question and the words under both ends</td></tr><tr><td><code>readonly</code>, <code>disabled</code></td><td>Boolean</td><td>false</td><td></td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>vg-rating-change</code></td><td><code>{ value, previous }</code></td><td>Cancelable</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: a radio group, arrows choose. Spoken as &quot;4 out of 5&quot;.</p>"
+   }
+  ]
+ },
+ "files": [
+  "controls/_logic.js",
+  "controls/_util.js",
+  "controls/rating.js",
+  "core/element.js",
+  "core/format.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-rating",
+  "url": "https://agent-ux.example/registry/r/agent-ux-rating.json",
+  "wrapper": "registry/react/rating.tsx",
+  "target": "components/agent-ux/rating.tsx",
+  "component": "VgRating",
+  "handlers": [
+   "onChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-radio-group",
+ "next": "vg-row-actions"
+}

@@ -1,0 +1,186 @@
+{
+ "tag": "vg-tag",
+ "name": "Tag",
+ "d": "Six kinds of label, told apart by shape as well as colour",
+ "lib": "data",
+ "code": "DA·12",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Six kinds",
+   "note": "Told apart by shape as much as by colour: solid, tinted, outlined, dotted, a dot, an icon.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <div class=\"ex-row-center\"><vg-tag kind=\"category\" label=\"Main course\"></vg-tag><vg-tag kind=\"category\" label=\"Winter\"></vg-tag></div>\n    <div class=\"ex-row-center\"><vg-tag label=\"Serves four\"></vg-tag><vg-tag kind=\"warning\" label=\"Contains nuts\"></vg-tag><vg-tag kind=\"uncertain\" label=\"perhaps chervil\"></vg-tag></div>\n    <div class=\"ex-row-center\"><vg-tag kind=\"status\" tone=\"ok\" label=\"Published\"></vg-tag><vg-tag kind=\"status\" tone=\"busy\" label=\"Being read\"></vg-tag><vg-tag kind=\"status\" label=\"Draft\"></vg-tag><vg-tag kind=\"status\" tone=\"fail\" label=\"Withdrawn\"></vg-tag></div>\n    <div class=\"ex-row-center\"><vg-tag kind=\"source\" label=\"Order 4821\" href=\"#order\"></vg-tag><vg-tag kind=\"source\" icon=\"mail\" label=\"Email of 18 December\" href=\"#mail\"></vg-tag></div>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <div class=\"ex-row-center\"><vg-tag kind=\"category\" label=\"Main course\"></vg-tag><vg-tag kind=\"category\" label=\"Winter\"></vg-tag></div>\n    <div class=\"ex-row-center\"><vg-tag label=\"Serves four\"></vg-tag><vg-tag kind=\"warning\" label=\"Contains nuts\"></vg-tag><vg-tag kind=\"uncertain\" label=\"perhaps chervil\"></vg-tag></div>\n    <div class=\"ex-row-center\"><vg-tag kind=\"status\" tone=\"ok\" label=\"Published\"></vg-tag><vg-tag kind=\"status\" tone=\"busy\" label=\"Being read\"></vg-tag><vg-tag kind=\"status\" label=\"Draft\"></vg-tag><vg-tag kind=\"status\" tone=\"fail\" label=\"Withdrawn\"></vg-tag></div>\n    <div class=\"ex-row-center\"><vg-tag kind=\"source\" label=\"Order 4821\" href=\"#order\"></vg-tag><vg-tag kind=\"source\" icon=\"mail\" label=\"Email of 18 December\" href=\"#mail\"></vg-tag></div>\n  </div>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "removable",
+   "title": "Take one away",
+   "note": "It shrinks out. For a field that adds and removes them, use vg-tag-input.",
+   "stage": "pad",
+   "width": 480,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-row-center\" id=\"tg-row\">\n    <vg-tag label=\"Under 30 min\" removable></vg-tag><vg-tag label=\"Vegetarian\" removable></vg-tag><vg-tag label=\"In season\" removable></vg-tag>\n  </div>\n</div>\n<div class=\"ex-bar\" data-nocode><p class=\"ex-ev\" id=\"tg-ev\">Filters of a search.</p></div>\n<script type=\"module\">\n  document.getElementById('tg-row').addEventListener('vg-tag-remove', (e) => { document.getElementById('tg-ev').textContent = `vg-tag-remove: ${e.detail.label}`; });\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-row-center\" id=\"tg-row\">\n    <vg-tag label=\"Under 30 min\" removable></vg-tag><vg-tag label=\"Vegetarian\" removable></vg-tag><vg-tag label=\"In season\" removable></vg-tag>\n  </div>\n</div>\n<p id=\"tg-ev\">Filters of a search.</p>\n<script type=\"module\">\n  document.getElementById('tg-row').addEventListener('vg-tag-remove', (e) => { document.getElementById('tg-ev').textContent = `vg-tag-remove: ${e.detail.label}`; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Too many words",
+   "note": "A long one wraps inside its shape.",
+   "stage": "pad",
+   "width": 300,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack\">\n    <vg-tag kind=\"warning\" label=\"Best before 24 December, open the smaller jar first\"></vg-tag>\n    <vg-tag kind=\"source\" label=\"Minutes of the meeting of the residents' association, page 4\"></vg-tag>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack\">\n    <vg-tag kind=\"warning\" label=\"Best before 24 December, open the smaller jar first\"></vg-tag>\n    <vg-tag kind=\"source\" label=\"Minutes of the meeting of the residents' association, page 4\"></vg-tag>\n  </div>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 480,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "tag label badge chip pill status category warning uncertain source removable etiquette",
+ "registry": "agent-ux-tag",
+ "file": "data/tag.js",
+ "module": "data/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "The words: \"Main course\""
+  },
+  {
+   "name": "kind",
+   "attr": "kind",
+   "type": "String",
+   "default": "'info'",
+   "reflect": true,
+   "doc": "category | info | warning | uncertain | status | source",
+   "values": [
+    "category",
+    "info",
+    "warning",
+    "uncertain",
+    "status",
+    "source"
+   ]
+  },
+  {
+   "name": "tone",
+   "attr": "tone",
+   "type": "String",
+   "default": "'neutral'",
+   "reflect": true,
+   "doc": "For a status: neutral | ok | warn | fail | busy",
+   "values": [
+    "neutral",
+    "ok",
+    "warn",
+    "fail",
+    "busy"
+   ]
+  },
+  {
+   "name": "icon",
+   "attr": "icon",
+   "type": "String",
+   "reflect": false,
+   "doc": "Icon before the words; a warning and a source have one already"
+  },
+  {
+   "name": "href",
+   "attr": "href",
+   "type": "String",
+   "reflect": false,
+   "doc": "Where the tag leads"
+  },
+  {
+   "name": "removable",
+   "attr": "removable",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Offer a × that takes it away"
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ remove?: string, notCertain?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-tag-remove",
+   "cancelable": true
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "data/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>One or two words that sort a thing. Each kind has its own shape, so colour is never alone in saying it.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>The words: &quot;Main course&quot;</td></tr><tr><td><code>kind</code></td><td>string</td><td><code>info</code></td><td>category | info | warning | uncertain | status | source</td></tr><tr><td><code>tone</code></td><td>string</td><td><code>neutral</code></td><td>For a status: neutral | ok | warn | fail | busy</td></tr><tr><td><code>icon</code></td><td>string</td><td></td><td>Icon before the words; a warning and a source have one already</td></tr><tr><td><code>href</code></td><td>string</td><td></td><td>Where the tag leads</td></tr><tr><td><code>removable</code></td><td>boolean</td><td></td><td>Offer a × that takes it away</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ remove?: string, notCertain?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-tag-remove</code></td><td><code>{ label }</code></td><td>The × is pressed; the tag then shrinks out and leaves the page. Cancelable.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Tab</td><td>Goes to the link or the ×</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "data/_logic.js",
+  "data/_words.js",
+  "data/tag.js",
+  "inputs/_icons.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-tag",
+  "url": "https://agent-ux.example/registry/r/agent-ux-tag.json",
+  "wrapper": "registry/react/tag.tsx",
+  "target": "components/agent-ux/tag.tsx",
+  "component": "VgTag",
+  "handlers": [
+   "onRemove"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-table",
+ "next": "vg-terms"
+}

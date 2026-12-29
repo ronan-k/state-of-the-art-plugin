@@ -1,0 +1,73 @@
+<vg-example id="done" title="Refund sent" note="What the customer keeps: the amount, where it goes, an honest arrival estimate, a reference to quote, and how long Undo stays open." stage="phone" card>
+  <vg-customer-receipt id="cr"
+    heading="Refund sent"
+    amount="84"
+    what="For the desk lamp in order #4821 that arrived cracked."
+    method="Visa ending 4410"
+    arrives="Usually 3 to 5 working days"
+    reference="RF-4821-01"></vg-customer-receipt>
+  <script type="module">
+    const receipt = document.getElementById('cr');
+    receipt.at = String(Date.now() - 60_000);
+    receipt.undoUntil = String(Date.now() + 29 * 60_000);
+  </script>
+</vg-example>
+
+<vg-example id="final" title="No undo" note="When the action cannot be taken back, the receipt says why instead of leaving the customer to look for a button." stage="phone">
+  <vg-customer-receipt id="cr-final"
+    heading="Claim sent to the carrier"
+    what="Your 2 photos and the delivery details of parcel 6A 2219 went to the Colis Rapide claims team."
+    reference="CLM-77310"
+    arrives="An answer within 5 working days"
+    no-undo-reason="The carrier already has the claim. Your refund does not depend on it."></vg-customer-receipt>
+  <script type="module">
+    document.getElementById('cr-final').at = String(Date.now() - 3 * 60_000);
+  </script>
+</vg-example>
+
+<vg-example id="interactive" title="Undo, share, save" note="The bare part. vg-undo is cancelable: the host cancels the refund on its server, and the receipt turns to Undone only if the event was not prevented." width="390">
+  <vg-customer-receipt id="cr-i"
+    heading="Refund sent"
+    amount="84"
+    what="For the desk lamp in order #4821 that arrived cracked."
+    method="Visa ending 4410"
+    arrives="Usually 3 to 5 working days"
+    reference="RF-4821-01"></vg-customer-receipt>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="cr-i-reset">Reset</button>
+    <p class="ex-ev" id="cr-i-ev">Press Undo, Share or Save.</p>
+  </div>
+  <script type="module">
+    const receipt = document.getElementById('cr-i');
+    receipt.at = String(Date.now() - 60_000);
+    receipt.undoUntil = String(Date.now() + 29 * 60_000);
+    receipt.addEventListener('vg-undo', (e) => {
+      // Cancel the refund on your server; call e.preventDefault() if it is too late.
+    });
+  </script>
+  <script type="module" data-nocode>
+    const receipt = document.getElementById('cr-i');
+    const ev = document.getElementById('cr-i-ev');
+    for (const name of ['vg-undo', 'vg-share', 'vg-save']) {
+      receipt.addEventListener(name, (e) => { ev.textContent = `${name} ${JSON.stringify(e.detail)}`; });
+    }
+    document.getElementById('cr-i-reset').addEventListener('click', () => {
+      receipt.status = 'done';
+      receipt.undoUntil = String(Date.now() + 29 * 60_000);
+      ev.textContent = 'Press Undo, Share or Save.';
+    });
+  </script>
+</vg-example>
+
+<vg-example id="undone" title="Undone" note="After Undo the same receipt says that nothing was sent and everything is back as it was; the arrival line goes away." stage="phone">
+  <vg-customer-receipt id="cr-undone"
+    heading="Refund sent"
+    amount="84"
+    what="For the desk lamp in order #4821 that arrived cracked."
+    method="Visa ending 4410"
+    reference="RF-4821-01"
+    status="undone"></vg-customer-receipt>
+  <script type="module">
+    document.getElementById('cr-undone').at = String(Date.now() - 5 * 60_000);
+  </script>
+</vg-example>

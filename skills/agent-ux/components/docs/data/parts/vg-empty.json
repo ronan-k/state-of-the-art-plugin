@@ -1,0 +1,234 @@
+{
+ "tag": "vg-empty",
+ "name": "Empty state",
+ "d": "An empty state that says why it is empty and what to do next",
+ "lib": "states",
+ "code": "ST·04",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "First use",
+   "note": "A list nobody has used yet: a line drawing, what will appear here, and a way to start. The only variant with a drawing.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-empty id=\"em\" class=\"ex-panel\" heading=\"No refund requests yet\"\n  message=\"When a customer asks for their money back, the request lands here for you to approve or decline.\"\n  action-label=\"Import from help desk\" secondary-label=\"See how requests arrive\"></vg-empty>\n<p class=\"ex-ev\" id=\"em-ev\" data-nocode data-nocard>Press an action to see the event.</p>\n<script type=\"module\" data-nocode>\n  const ev = document.getElementById('em-ev');\n  const el = document.getElementById('em');\n  el.addEventListener('vg-action', (e) => { ev.textContent = `vg-action ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-secondary', (e) => { ev.textContent = `vg-secondary ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-empty id=\"em\" class=\"ex-panel\" heading=\"No refund requests yet\"\n  message=\"When a customer asks for their money back, the request lands here for you to approve or decline.\"\n  action-label=\"Import from help desk\" secondary-label=\"See how requests arrive\"></vg-empty>",
+   "react": ""
+  },
+  {
+   "id": "no-results",
+   "title": "No match for these filters",
+   "note": "No drawing: the filters in force are the content, and each can be removed. Clear filters is the default action.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-empty id=\"em\" class=\"ex-panel\" variant=\"no-results\" heading=\"None of the 14 refund requests match\"></vg-empty>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"em-reset\">Reset</button>\n  <p class=\"ex-ev\" id=\"em-ev\">Remove a filter or clear them all.</p>\n</div>\n<script type=\"module\">\n  const all = [\n    { id: 'q', label: 'Search', value: 'durnad' },\n    { id: 'reason', label: 'Reason', value: 'Charged twice' },\n    { id: 'min', label: 'Over', value: '200,00 €' },\n  ];\n  const el = document.getElementById('em');\n  el.filters = all;\n  el.addEventListener('vg-remove-filter', (e) => { el.filters = el.filters.filter((f) => f.id !== e.detail.filter.id); });\n  el.addEventListener('vg-clear-filters', () => { el.filters = []; });\n</script>\n<script type=\"module\" data-nocode>\n  const el = document.getElementById('em');\n  const first = el.filters;\n  const ev = document.getElementById('em-ev');\n  el.addEventListener('vg-remove-filter', (e) => { ev.textContent = `vg-remove-filter { filter: ${JSON.stringify(e.detail.filter)} }`; });\n  el.addEventListener('vg-clear-filters', (e) => { ev.textContent = `vg-clear-filters { filters: ${e.detail.filters.length} }`; });\n  document.getElementById('em-reset').addEventListener('click', () => { el.filters = first; ev.textContent = 'Remove a filter or clear them all.'; });\n</script>",
+   "code": "<vg-empty id=\"em\" class=\"ex-panel\" variant=\"no-results\" heading=\"None of the 14 refund requests match\"></vg-empty>\n\n<script type=\"module\">\n  const all = [\n    { id: 'q', label: 'Search', value: 'durnad' },\n    { id: 'reason', label: 'Reason', value: 'Charged twice' },\n    { id: 'min', label: 'Over', value: '200,00 €' },\n  ];\n  const el = document.getElementById('em');\n  el.filters = all;\n  el.addEventListener('vg-remove-filter', (e) => { el.filters = el.filters.filter((f) => f.id !== e.detail.filter.id); });\n  el.addEventListener('vg-clear-filters', () => { el.filters = []; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "cleared",
+   "title": "All handled",
+   "note": "The good kind of empty: one line with a check and its action at the end. An emptied queue is not an event, so no drawing.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-empty class=\"ex-panel\" variant=\"cleared\" heading=\"All 14 refund requests handled\"\n  message=\"11 approved, 3 declined. New requests appear here as customers file them.\" secondary-label=\"View today’s decisions\"></vg-empty>",
+   "code": "<vg-empty class=\"ex-panel\" variant=\"cleared\" heading=\"All 14 refund requests handled\"\n  message=\"11 approved, 3 declined. New requests appear here as customers file them.\" secondary-label=\"View today’s decisions\"></vg-empty>",
+   "react": ""
+  },
+  {
+   "id": "no-access",
+   "title": "Not yours to see",
+   "note": "A lock before the heading and who can fix it, instead of a list that looks empty.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-empty class=\"ex-panel\" variant=\"no-access\" heading=\"You can’t see refunds over 500,00 €\"\n  message=\"Large refunds are reviewed by Finance. Ask Priya Raman if you need to work on them.\" action-label=\"Ask for access\"></vg-empty>",
+   "code": "<vg-empty class=\"ex-panel\" variant=\"no-access\" heading=\"You can’t see refunds over 500,00 €\"\n  message=\"Large refunds are reviewed by Finance. Ask Priya Raman if you need to work on them.\" action-label=\"Ask for access\"></vg-empty>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Long text at phone width",
+   "note": "A long heading and message in a narrow column: text wraps, actions stack, nothing is cut.",
+   "stage": "pad",
+   "width": 340,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-empty class=\"ex-panel\" heading=\"No refund requests from the Lyon showroom’s wholesale accounts yet\"\n  message=\"Wholesale accounts file refunds through their account manager. Once Inès Roche forwards one from the shared wholesale inbox, it appears here with the original invoice attached.\"\n  action-label=\"Open the wholesale inbox\" secondary-label=\"See how wholesale refunds work\"></vg-empty>",
+   "code": "<vg-empty class=\"ex-panel\" heading=\"No refund requests from the Lyon showroom’s wholesale accounts yet\"\n  message=\"Wholesale accounts file refunds through their account manager. Once Inès Roche forwards one from the shared wholesale inbox, it appears here with the original invoice attached.\"\n  action-label=\"Open the wholesale inbox\" secondary-label=\"See how wholesale refunds work\"></vg-empty>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "blank zero no results first use onboarding search",
+ "registry": "agent-ux-empty",
+ "file": "states/empty.js",
+ "module": "states/index.js",
+ "props": [
+  {
+   "name": "variant",
+   "attr": "variant",
+   "type": "String",
+   "default": "'first-use'",
+   "reflect": true,
+   "doc": "first-use | no-results | cleared | no-access",
+   "values": [
+    "first-use",
+    "no-results",
+    "cleared",
+    "no-access"
+   ]
+  },
+  {
+   "name": "heading",
+   "attr": "heading",
+   "type": "String",
+   "reflect": false,
+   "doc": "Why it is empty, as a statement: \"No refund requests yet\", \"All 14 refund requests handled\""
+  },
+  {
+   "name": "message",
+   "attr": "message",
+   "type": "String",
+   "reflect": false,
+   "doc": "What will appear here or what to do next (or use the default slot for richer text)"
+  },
+  {
+   "name": "filters",
+   "attr": "filters",
+   "type": "Array",
+   "reflect": false,
+   "doc": "no-results: the active filters, as strings or { id, label, value }; each can be removed"
+  },
+  {
+   "name": "actionLabel",
+   "attr": "action-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Label of the primary action: \"Import refund requests\". no-results defaults to \"Clear filters\""
+  },
+  {
+   "name": "secondaryLabel",
+   "attr": "secondary-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Label of a quieter second action: \"View handled requests\""
+  },
+  {
+   "name": "plain",
+   "attr": "plain",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "No line drawing (first-use shows one by default)"
+  },
+  {
+   "name": "level",
+   "attr": "level",
+   "type": "Number",
+   "default": "3",
+   "reflect": false,
+   "doc": "Heading level for the document outline"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-action",
+   "cancelable": false
+  },
+  {
+   "name": "vg-secondary",
+   "cancelable": false
+  },
+  {
+   "name": "vg-clear-filters",
+   "cancelable": false
+  },
+  {
+   "name": "vg-remove-filter",
+   "cancelable": false
+  }
+ ],
+ "slots": [
+  {
+   "name": "art"
+  },
+  {
+   "name": ""
+  },
+  {
+   "name": "actions"
+  }
+ ],
+ "reference": {
+  "from": "states/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>variant</code></td><td>String</td><td><code>first-use</code></td><td><code>first-use</code>, <code>no-results</code>, <code>cleared</code>, <code>no-access</code>.</td></tr><tr><td><code>heading</code></td><td>String</td><td>per variant</td><td>Why it is empty.</td></tr><tr><td><code>message</code></td><td>String</td><td>per variant</td><td>What appears here or what to do. Or the default slot.</td></tr><tr><td><code>filters</code></td><td>Array</td><td><code>[]</code></td><td><code>no-results</code>: strings or <code>{ id, label, value }</code>.</td></tr><tr><td><code>action-label</code></td><td>String</td><td></td><td>Primary action. <code>no-results</code> with filters defaults to &quot;Clear filters&quot;.</td></tr><tr><td><code>secondary-label</code></td><td>String</td><td></td><td>Second action.</td></tr><tr><td><code>plain</code></td><td>Boolean</td><td>false</td><td>No line drawing (<code>first-use</code> shows one by default).</td></tr><tr><td><code>level</code></td><td>Number</td><td>3</td><td>Heading level.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>The four variants do not share one layout: <code>first-use</code> has the 56px drawing; <code>no-results</code> has none (the filter chips are the content); <code>cleared</code> is a single line with a circled check and its action at the end; <code>no-access</code> puts a lock before the heading. Slotting your own <code>art</code> shows a drawing in any variant.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Slots: default (message), <code>art</code> (your own 56px line SVG), <code>actions</code>. Events: <code>vg-action</code>, <code>vg-secondary</code>, <code>vg-clear-filters</code> <code>{ filters }</code>, <code>vg-remove-filter</code> <code>{ filter }</code>.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Keyboard: every filter's remove control and every action is a button.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "states/_icons.js",
+  "states/empty.js"
+ ],
+ "install": {
+  "item": "agent-ux-empty",
+  "url": "https://agent-ux.example/registry/r/agent-ux-empty.json",
+  "wrapper": "registry/react/empty.tsx",
+  "target": "components/agent-ux/empty.tsx",
+  "component": "VgEmpty",
+  "handlers": [
+   "onAction",
+   "onSecondary",
+   "onClearFilters",
+   "onRemoveFilter"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [
+  {
+   "label": "Overnight queue",
+   "block": "overnight-queue"
+  }
+ ],
+ "prev": "vg-confirm",
+ "next": "vg-error"
+}

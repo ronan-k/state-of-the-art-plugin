@@ -1,0 +1,230 @@
+/* Segfault Cloud — terminal for engineers.
+   "Segfault rents bare-metal servers to people who read logs; a billing credit is issued
+   like a commit: terse, timestamped, greppable."
+
+   Type     One monospace family for titles, text and data, at 13 px. Hierarchy comes from
+            weight, never from size. Only the risk tags, whose words are the kit's own, are
+            lowercase: any other label may carry a customer's name, which keeps its case.
+   Colour   One phosphor. Green on near-black in the dark (its home), a green-bar listing on
+            paper in the light. Amber is reserved for what needs approval.
+   Motion   Stepped. Nothing eases: a change is repainted in two or three frames inside
+            140 ms, a list prints row by row, and a pressed button flips to inverse video. */
+
+:root[data-brand="segfault"] {
+  /* Type */
+  --vg-font-sans: "SF Mono", ui-monospace, Menlo, "Cascadia Mono", "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
+  --vg-font-display: "SF Mono", ui-monospace, Menlo, "Cascadia Mono", "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
+  --vg-font-mono: "SF Mono", ui-monospace, Menlo, "Cascadia Mono", "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
+  --vg-text-2xs: 12px;
+  --vg-text-xs: 13px;
+  --vg-text-sm: 13.5px;
+  --vg-text-md: 14.5px;
+  --vg-text-lg: 16px;
+  --vg-text-xl: 18px;
+  --vg-text-2xl: 25px;
+  --vg-leading: 1.45;
+  --vg-tracking-caps: 0em;
+
+  /* Space: compact */
+  --vg-s-2: 3px;
+  --vg-s-3: 5px;
+  --vg-s-4: 6px;
+  --vg-s-5: 10px;
+  --vg-s-6: 13px;
+  --vg-s-7: 20px;
+  --vg-s-8: 26px;
+  --vg-s-9: 39px;
+
+  /* Shape: character cells */
+  --vg-radius-sm: 0px;
+  --vg-radius: 0px;
+  --vg-radius-pill: 0px;
+  --vg-border-style: dashed;
+  --vg-shadow-pop: 6px 6px 0 rgb(0 0 0 / 0.35), 0 0 0 1px var(--vg-ink);
+  --vg-control-h: 26px;
+  --vg-control-h-sm: 24px;
+
+  --vg-btn-weight: 700;
+  --vg-btn-transform: none;       /* "Reply to Inès Martin": a button often names a person */
+  --vg-tier-border-w: 1px;
+  --vg-tier-weight: 400;
+  --vg-tier-transform: lowercase;
+  --vg-tier-tracking: 0em;
+  --vg-caps-transform: none;      /* labels carry names too: people, apps, record fields */
+  --vg-caps-weight: 400;
+  --vg-heading-weight: 700;
+  /* Headings keep their case: they carry customer names, emails and amounts. */
+
+  /* Motion: stepped */
+  --vg-dur-1: 60ms;
+  --vg-dur-2: 90ms;
+  --vg-dur-3: 140ms;
+  --vg-ease-out: steps(2, end);
+  --vg-ease-in-out: steps(3, end);
+  --vg-spring-snappy: steps(3, end);
+  --vg-spring-snappy-dur: 90ms;
+  --vg-spring-gentle: steps(4, end);
+  --vg-spring-gentle-dur: 140ms;
+  --vg-stagger-step: 30ms;
+  --vg-stagger-max: 240ms;
+  --vg-enter-distance: 13px;
+  --vg-exit-distance: 0px;
+  --vg-swap-distance: 13px;
+  --vg-press-scale: 1;
+  --vg-press-filter: invert(1) hue-rotate(180deg);
+  --vg-press-ease: steps(1, end);
+
+  /* Colour, light: green-bar listing paper */
+  --vg-bg: #eef3ea;
+  --vg-surface: #fafcf7;
+  --vg-surface-2: #e1eadb;
+  --vg-line: #c3d1bc;
+  --vg-line-strong: #6e8a68;
+  --vg-fg: #0b1a0b;
+  --vg-fg-2: #2e492f;
+  --vg-fg-3: #425d42;
+  --vg-ink: #0a6b1d;
+  --vg-ink-hover: #075216;
+  --vg-on-ink: #f2fff0;
+  --vg-ink-soft: #d3efd2;
+  --vg-read: #46584b;
+  --vg-read-soft: #e4ebe3;
+  --vg-write: #00626b;
+  --vg-write-soft: #d5eef0;
+  --vg-costly: #8f4a00;
+  --vg-costly-soft: #f8e6cc;
+  --vg-ok: #1a6b1a;
+  --vg-ok-soft: #daf0d8;
+  --vg-warn: #7a5600;
+  --vg-warn-soft: #f5ecc4;
+  --vg-fail: #b0201a;
+  --vg-fail-soft: #fadfdc;
+
+  /* What flies from a word to its target (act/) */
+  --vg-act-dot-radius: 0;
+  --vg-act-dot-size: 13px;
+  --vg-act-halo: 0px;
+  --vg-act-trail: ghost;
+  --vg-act-ring-w: 1px;
+
+  /* Anatomy: a pane of text. Scan lines, no card, a # before the title, buttons in brackets */
+  --vg-page-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--vg-line) 34%, transparent) 0 1px, transparent 1px 3px);
+  --vg-frame-bg: var(--vg-bg);
+  --vg-frame-border: 1px solid var(--vg-line-strong);
+  --vg-frame-radius: 0px;
+  --vg-head-bg: var(--vg-ink);
+  --vg-head-fg-1: var(--vg-on-ink);
+  --vg-head-fg-2: var(--vg-on-ink);
+  --vg-head-fg-3: var(--vg-on-ink);
+  --vg-head-surface: transparent;
+  --vg-head-surface-2: color-mix(in srgb, var(--vg-on-ink) 18%, transparent);
+  --vg-head-ink: var(--vg-on-ink);
+  --vg-head-pad: 5px;
+  --vg-mark-w: 0px;
+  --vg-mark-gap: 0px;
+  --vg-title-size: 15px;
+  --vg-title-before: "# " / "";
+  --vg-kv-rule: 0 solid transparent;
+  --vg-foot-rule: 1px dashed var(--vg-line-strong);
+  --vg-btn-before: "[" / "";
+  --vg-btn-after: "]" / "";
+
+  /* Voice mode: a prompt: the mark is one more line of output, the words follow a > */
+  --vg-voice-mark-flow: column;
+  --vg-voice-mark-justify: start;
+  --vg-voice-mark-margin: 0;
+  --vg-voice-mark-scale: 0.42;
+  --vg-voice-disc-w: 44px;
+  --vg-voice-disc-h: 44px;
+  --vg-voice-disc-bg: transparent;
+  --vg-voice-disc-radius: 0px;
+  --vg-voice-disc-shadow: none;
+  --vg-voice-said-size: 24px;
+  --vg-voice-said-before: "> " / "";
+  --vg-voice-key-bg: var(--vg-ink);
+  --vg-voice-key-fg: var(--vg-on-ink);
+  --vg-voice-key-in: k-blink;
+  --vg-voice-key-ease: steps(1);
+  --vg-voice-controls-gap: 6px;
+  --vg-voice-btn-radius: 0px;
+  --vg-voice-btn-flex: 1 1 0;
+}
+
+/* Dark: phosphor on glass */
+:root[data-brand="segfault"][data-theme="dark"] {
+  --vg-bg: #0a0f0a;
+  --vg-surface: #0e150e;
+  --vg-surface-2: #152015;
+  --vg-line: #1e3320;
+  --vg-line-strong: #3e7c47;
+  --vg-fg: #c8f7c5;
+  --vg-fg-2: #8fcb8c;
+  --vg-fg-3: #78ab76;
+  --vg-ink: #39ff14;
+  --vg-ink-hover: #7cff63;
+  --vg-on-ink: #031403;
+  --vg-ink-soft: #0f2a0c;
+  --vg-read: #8fa89a;
+  --vg-read-soft: #141c17;
+  --vg-write: #5ee6c8;
+  --vg-write-soft: #0b2622;
+  --vg-costly: #ffb000;
+  --vg-costly-soft: #2b1f00;
+  --vg-ok: #5be35b;
+  --vg-ok-soft: #0d260d;
+  --vg-warn: #f2c744;
+  --vg-warn-soft: #2a2406;
+  --vg-fail: #ff5f56;
+  --vg-fail-soft: #2e100e;
+  --vg-shadow-pop: 6px 6px 0 rgb(0 0 0 / 0.6), 0 0 0 1px var(--vg-ink);
+}
+
+/* ---- generated by `node themes/_sync.mjs` from the blocks above and themes/brand.js: do not edit below ---- */
+@media (prefers-color-scheme: dark) {
+  :root[data-brand="segfault"]:not([data-theme="light"]) {
+    --vg-bg: #0a0f0a;
+    --vg-surface: #0e150e;
+    --vg-surface-2: #152015;
+    --vg-line: #1e3320;
+    --vg-line-strong: #3e7c47;
+    --vg-fg: #c8f7c5;
+    --vg-fg-2: #8fcb8c;
+    --vg-fg-3: #78ab76;
+    --vg-ink: #39ff14;
+    --vg-ink-hover: #7cff63;
+    --vg-on-ink: #031403;
+    --vg-ink-soft: #0f2a0c;
+    --vg-read: #8fa89a;
+    --vg-read-soft: #141c17;
+    --vg-write: #5ee6c8;
+    --vg-write-soft: #0b2622;
+    --vg-costly: #ffb000;
+    --vg-costly-soft: #2b1f00;
+    --vg-ok: #5be35b;
+    --vg-ok-soft: #0d260d;
+    --vg-warn: #f2c744;
+    --vg-warn-soft: #2a2406;
+    --vg-fail: #ff5f56;
+    --vg-fail-soft: #2e100e;
+    --vg-shadow-pop: 6px 6px 0 rgb(0 0 0 / 0.6), 0 0 0 1px var(--vg-ink);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-brand="segfault"] {
+    --vg-dur-1: 0ms;
+    --vg-dur-2: 0ms;
+    --vg-dur-3: 0ms;
+    --vg-spring-snappy-dur: 0ms;
+    --vg-spring-gentle-dur: 0ms;
+    --vg-spring-firm-dur: 0ms;
+    --vg-spring-playful-dur: 0ms;
+    --vg-stagger-step: 0ms;
+    --vg-stagger-max: 0ms;
+    --vg-enter-distance: 0px;
+    --vg-exit-distance: 0px;
+    --vg-swap-distance: 0px;
+    --vg-press-scale: 1;
+    --vg-press-x: 0px;
+    --vg-press-y: 0px;
+  }
+}

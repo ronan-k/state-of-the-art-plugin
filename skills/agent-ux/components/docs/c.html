@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part</title>
+<script>try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="lib.css">
+<link rel="stylesheet" href="c.css">
+<script type="module" src="c.js"></script>
+</head>
+<body>
+<div class="l-wrap c-layout">
+  <nav class="c-rail" id="rail" aria-label="Parts of this library"></nav>
+  <main id="main" class="c-main">
+    <header class="c-head" id="head"></header>
+    <section class="c-bench" id="bench" aria-label="Live preview"></section>
+    <section class="c-sec" id="states" hidden></section>
+    <section class="c-sec" id="install"></section>
+    <section class="c-sec" id="api"></section>
+    <section class="c-sec" id="used" hidden></section>
+    <nav class="c-pn" id="pn" aria-label="Previous and next part"></nav>
+  </main>
+</div>
+</body>
+</html>

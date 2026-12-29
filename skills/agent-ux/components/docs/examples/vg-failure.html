@@ -1,0 +1,62 @@
+<vg-example id="failed" title="Failed, plan kept" note="A failed run is a state with exits: what is done and stays done, where it stopped, why in plain words. The plan is kept, so Resume starts from the failed step instead of starting over." card>
+  <vg-failure id="fail"></vg-failure>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="fail-reset">Reset</button>
+    <p class="ex-ev" id="fail-ev">Resume, retry or hand off to see the event.</p>
+  </div>
+  <script type="module">
+    const el = document.getElementById('fail');
+    const ev = document.getElementById('fail-ev');
+    let t;
+    const reset = () => {
+      clearTimeout(t);
+      el.state = '';
+      el.failure = {
+        title: 'Refund for order #4907 did not go through',
+        error: {
+          message: 'The payment provider refused the refund: the card used for order #4907 has expired. Bastien Leroy needs another way to be paid.',
+          code: 'charge_expired_card',
+          detail: 'POST /v1/refunds → 402\n{"error":{"type":"card_error","code":"charge_expired_card"}}\nrequest_id: req_8Hk2LmQ0vT',
+        },
+        done: ['Read order #4907 and its payment', 'Checked the parcel was returned to sender'],
+        notDone: ['Refund 212,50 € to the card ending 0931', 'Email the confirmation to Bastien Leroy'],
+        canResume: true, canRetry: true,
+      };
+      ev.textContent = 'Resume, retry or hand off to see the event.';
+    };
+    reset();
+    for (const name of ['vg-run-resume', 'vg-run-retry', 'vg-handoff']) {
+      el.addEventListener(name, (e) => {
+        ev.textContent = `${name} ${JSON.stringify(e.detail).slice(0, 110)}`;
+        if (name !== 'vg-handoff') t = setTimeout(() => { el.state = ''; ev.textContent = 'The provider refused again. Same state, plan still kept.'; }, 2200);
+      });
+    }
+    document.getElementById('fail-reset').addEventListener('click', reset);
+  </script>
+</vg-example>
+
+<vg-example id="uncertain" title="Outcome not confirmed" note="When the host cannot tell what happened it says so first, as “Not confirmed”, never as a fact. With no Resume on offer, retry runs the failed step again and the finished steps are kept.">
+  <vg-failure id="fail"></vg-failure>
+  <script type="module">
+    document.getElementById('fail').failure = {
+      title: 'The refund for order #4821 did not go through',
+      error: { message: 'The Finance API did not answer in time.', code: 'FIN-504', detail: 'payments.refund → 504 Gateway Timeout (attempt 1 of 1)' },
+      uncertain: 'whether the refund of 84,00 € reached the card. The request was sent and no answer came back, so check the order in Finance before retrying.',
+      done: ['Read order history', 'Checked the refund policy', 'Labelled the ticket'],
+      notDone: ['Refund 84,00 € to the original card', 'Email the confirmation'],
+      canResume: false, canRetry: true,
+    };
+  </script>
+</vg-example>
+
+<vg-example id="empty" title="Failed before anything ran" note="Nothing was read and nothing was changed, so there is nothing to resume: one retry from the start, and no hand-off offered.">
+  <vg-failure id="fail"></vg-failure>
+  <script type="module">
+    document.getElementById('fail').failure = {
+      title: 'Could not start the weekly refund report',
+      error: 'The orders database did not answer within 30 seconds. Nothing was read and nothing was changed.',
+      done: [], notDone: ['Read refunds of the last 7 days', 'Group them by reason', 'Write the report'],
+      canResume: false, canRetry: true, canHandoff: false,
+    };
+  </script>
+</vg-example>

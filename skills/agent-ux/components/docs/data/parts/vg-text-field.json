@@ -1,0 +1,299 @@
+{
+ "tag": "vg-text-field",
+ "name": "Text field",
+ "d": "A text, an email, a number or a note, checked on leaving",
+ "lib": "inputs",
+ "code": "IN·09",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Four kinds of field",
+   "note": "An email, a number with its unit, a note, and one the assistant filled: a bar, a tint and the reason. Edit that one and it becomes yours.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-text-field label=\"Email address\" type=\"email\" name=\"email\" icon=\"mail\" placeholder=\"name@example.com\"></vg-text-field>\n    <vg-text-field label=\"Delivery address\" name=\"address\" value=\"14 rue des Tanneurs, Nantes\" filled filled-note=\"From your last order\"></vg-text-field>\n    <vg-text-field label=\"Parcel weight\" type=\"number\" name=\"weight\" value=\"2,4\" unit=\"kg\" min=\"0\" step=\"0.1\"></vg-text-field>\n    <vg-text-field label=\"Note for the driver\" type=\"textarea\" name=\"note\" optional rows=\"2\" placeholder=\"Where to leave it if you are out\"></vg-text-field>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-text-field label=\"Email address\" type=\"email\" name=\"email\" icon=\"mail\" placeholder=\"name@example.com\"></vg-text-field>\n    <vg-text-field label=\"Delivery address\" name=\"address\" value=\"14 rue des Tanneurs, Nantes\" filled filled-note=\"From your last order\"></vg-text-field>\n    <vg-text-field label=\"Parcel weight\" type=\"number\" name=\"weight\" value=\"2,4\" unit=\"kg\" min=\"0\" step=\"0.1\"></vg-text-field>\n    <vg-text-field label=\"Note for the driver\" type=\"textarea\" name=\"note\" optional rows=\"2\" placeholder=\"Where to leave it if you are out\"></vg-text-field>\n  </div>\n</div>",
+   "react": ""
+  },
+  {
+   "id": "failed",
+   "title": "What went wrong",
+   "note": "Checked on leaving the field, never while typing. The complaint goes away with the first correction.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-text-field id=\"tf-mail\" label=\"Email address\" type=\"email\" name=\"email\" icon=\"mail\" value=\"camille.durand@example\" required></vg-text-field>\n    <vg-text-field id=\"tf-people\" label=\"Guests\" type=\"number\" name=\"guests\" value=\"14\" min=\"1\" max=\"12\" hint=\"The table seats 12\"></vg-text-field>\n  </div>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"tf-check\">Check both</button>\n  <p class=\"ex-ev\" id=\"tf-ev\">Correct one, then leave it.</p>\n</div>\n<script type=\"module\">\n  const fields = ['tf-mail', 'tf-people'].map((id) => document.getElementById(id));\n  const ev = document.getElementById('tf-ev');\n  const check = () => fields.map((f) => f.validate());\n  check();\n  document.getElementById('tf-check').addEventListener('click', () => { ev.textContent = `validate(): ${check().join(', ')}`; });\n  document.addEventListener('vg-field-change', (e) => { ev.textContent = `vg-field-change: ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-text-field id=\"tf-mail\" label=\"Email address\" type=\"email\" name=\"email\" icon=\"mail\" value=\"camille.durand@example\" required></vg-text-field>\n    <vg-text-field id=\"tf-people\" label=\"Guests\" type=\"number\" name=\"guests\" value=\"14\" min=\"1\" max=\"12\" hint=\"The table seats 12\"></vg-text-field>\n  </div>\n</div>\n<button type=\"button\" id=\"tf-check\">Check both</button>\n<p id=\"tf-ev\">Correct one, then leave it.</p>\n<script type=\"module\">\n  const fields = ['tf-mail', 'tf-people'].map((id) => document.getElementById(id));\n  const ev = document.getElementById('tf-ev');\n  const check = () => fields.map((f) => f.validate());\n  check();\n  document.getElementById('tf-check').addEventListener('click', () => { ev.textContent = `validate(): ${check().join(', ')}`; });\n  document.addEventListener('vg-field-change', (e) => { ev.textContent = `vg-field-change: ${JSON.stringify(e.detail)}`; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "filling",
+   "title": "The assistant fills it",
+   "note": "Each field takes its value with a tint that fades, then keeps the bar and the source until you edit it.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-text-field id=\"af-name\" label=\"Name on the parcel\" name=\"name\" icon=\"user\"></vg-text-field>\n    <vg-text-field id=\"af-order\" label=\"Order number\" name=\"order\"></vg-text-field>\n    <vg-text-field id=\"af-why\" label=\"What happened\" type=\"textarea\" name=\"why\" rows=\"2\"></vg-text-field>\n  </div>\n</div>\n<div class=\"ex-bar\" data-nocode>\n  <button type=\"button\" id=\"af-go\">Fill the form</button>\n  <button type=\"button\" id=\"af-reset\">Empty it</button>\n</div>\n<script type=\"module\">\n  const $ = (id) => document.getElementById(id);\n  const answers = [\n    ['af-name', 'Camille Durand', 'From your account'],\n    ['af-order', '4821', 'The only order delivered this week'],\n    ['af-why', 'The teapot arrived with a broken spout. The box was dented on one side.', 'From your message and photo'],\n  ];\n  let timers = [];\n  const go = () => { timers = answers.map(([id, value, note], i) => setTimeout(() => $(id).fill(value, note), 350 + i * 450)); };\n  $('af-go').addEventListener('click', go);\n  $('af-reset').addEventListener('click', () => { timers.forEach(clearTimeout); for (const [id] of answers) { $(id).value = ''; $(id).filled = false; } });\n  go();\n</script>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-text-field id=\"af-name\" label=\"Name on the parcel\" name=\"name\" icon=\"user\"></vg-text-field>\n    <vg-text-field id=\"af-order\" label=\"Order number\" name=\"order\"></vg-text-field>\n    <vg-text-field id=\"af-why\" label=\"What happened\" type=\"textarea\" name=\"why\" rows=\"2\"></vg-text-field>\n  </div>\n</div>\n<button type=\"button\" id=\"af-go\">Fill the form</button>\n<button type=\"button\" id=\"af-reset\">Empty it</button>\n<script type=\"module\">\n  const $ = (id) => document.getElementById(id);\n  const answers = [\n    ['af-name', 'Camille Durand', 'From your account'],\n    ['af-order', '4821', 'The only order delivered this week'],\n    ['af-why', 'The teapot arrived with a broken spout. The box was dented on one side.', 'From your message and photo'],\n  ];\n  let timers = [];\n  const go = () => { timers = answers.map(([id, value, note], i) => setTimeout(() => $(id).fill(value, note), 350 + i * 450)); };\n  $('af-go').addEventListener('click', go);\n  $('af-reset').addEventListener('click', () => { timers.forEach(clearTimeout); for (const [id] of answers) { $(id).value = ''; $(id).filled = false; } });\n  go();\n</script>",
+   "react": ""
+  },
+  {
+   "id": "long",
+   "title": "Length, and what cannot change",
+   "note": "The count appears once three quarters are used. A field that is only shown is sunk and quiet.",
+   "stage": "pad",
+   "width": 520,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-text-field label=\"Message on the card\" type=\"textarea\" name=\"card\" maxlength=\"120\" value=\"Happy birthday Inès. The blue one was sold out in your size, so this is the green one, and it suits you better anyway.\"></vg-text-field>\n    <vg-text-field label=\"Workshop\" name=\"workshop\" value=\"Maison Orvelle, 3 cour des Selliers\" disabled></vg-text-field>\n  </div>\n</div>",
+   "code": "<div class=\"ex-panel\">\n  <div class=\"ex-stack-lg\">\n    <vg-text-field label=\"Message on the card\" type=\"textarea\" name=\"card\" maxlength=\"120\" value=\"Happy birthday Inès. The blue one was sold out in your size, so this is the green one, and it suits you better anyway.\"></vg-text-field>\n    <vg-text-field label=\"Workshop\" name=\"workshop\" value=\"Maison Orvelle, 3 cour des Selliers\" disabled></vg-text-field>\n  </div>\n</div>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 520,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "input text textarea email number form field label hint error required validation counter unit filled assistant champ texte",
+ "registry": "agent-ux-text-field",
+ "file": "inputs/text-field.js",
+ "module": "inputs/index.js",
+ "props": [
+  {
+   "name": "label",
+   "attr": "label",
+   "type": "String",
+   "reflect": false,
+   "doc": "What the field is: \"Delivery note\""
+  },
+  {
+   "name": "name",
+   "attr": "name",
+   "type": "String",
+   "reflect": true,
+   "doc": "Key in events and in a surrounding form"
+  },
+  {
+   "name": "type",
+   "attr": "type",
+   "type": "String",
+   "default": "'text'",
+   "reflect": true,
+   "doc": "text | textarea | email | number | tel | url",
+   "values": [
+    "text",
+    "textarea",
+    "email",
+    "number",
+    "tel",
+    "url"
+   ]
+  },
+  {
+   "name": "value",
+   "attr": "value",
+   "type": "String",
+   "reflect": false,
+   "doc": "The text. For a number, as typed: \"12,5\""
+  },
+  {
+   "name": "placeholder",
+   "attr": "placeholder",
+   "type": "String",
+   "reflect": false,
+   "doc": "An example of what goes in, never the label"
+  },
+  {
+   "name": "hint",
+   "attr": "hint",
+   "type": "String",
+   "reflect": false,
+   "doc": "One line of help above the box"
+  },
+  {
+   "name": "error",
+   "attr": "error",
+   "type": "String",
+   "reflect": false,
+   "doc": "What is wrong, in words. Goes away as soon as the person edits."
+  },
+  {
+   "name": "required",
+   "attr": "required",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Leaving it empty is an error"
+  },
+  {
+   "name": "optional",
+   "attr": "optional",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Say \"(optional)\" after the label"
+  },
+  {
+   "name": "disabled",
+   "attr": "disabled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "Seen, not changed"
+  },
+  {
+   "name": "filled",
+   "attr": "filled",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "The assistant wrote this value: a bar and a tint, until the person edits it"
+  },
+  {
+   "name": "filledNote",
+   "attr": "filled-note",
+   "type": "String",
+   "reflect": false,
+   "doc": "Where the assistant took it from: \"From your last order\""
+  },
+  {
+   "name": "icon",
+   "attr": "icon",
+   "type": "String",
+   "reflect": false,
+   "doc": "Icon at the start of the box: mail, user, link…"
+  },
+  {
+   "name": "unit",
+   "attr": "unit",
+   "type": "String",
+   "reflect": false,
+   "doc": "Fixed text after the value: \"kg\", \"€\""
+  },
+  {
+   "name": "min",
+   "attr": "min",
+   "type": "String",
+   "reflect": false,
+   "doc": "Smallest number accepted"
+  },
+  {
+   "name": "max",
+   "attr": "max",
+   "type": "String",
+   "reflect": false,
+   "doc": "Largest number accepted"
+  },
+  {
+   "name": "step",
+   "attr": "step",
+   "type": "String",
+   "default": "'1'",
+   "reflect": false,
+   "doc": "What one press of the up or down key adds"
+  },
+  {
+   "name": "maxlength",
+   "attr": "maxlength",
+   "type": "Number",
+   "reflect": false,
+   "doc": "Longest text accepted. The count shows once three quarters are used."
+  },
+  {
+   "name": "rows",
+   "attr": "rows",
+   "type": "Number",
+   "default": "3",
+   "reflect": false,
+   "doc": "Lines a textarea starts with. It grows with its text and can be dragged."
+  },
+  {
+   "name": "autocomplete",
+   "attr": "autocomplete",
+   "type": "String",
+   "reflect": false,
+   "doc": "The browser's autofill hint: \"given-name\", \"postal-code\""
+  },
+  {
+   "name": "labels",
+   "attr": "labels",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ optional?: string, filledBy?: string, enterThis?: string, enterValue?: string, badEmail?: string, badNumber?: string, min?: string, max?: string, tooLong?: string, text?: string, ofMax?: string } The words the part says itself, to replace some. French is built in, with `lang=\"fr\"`."
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-field-input",
+   "cancelable": false
+  },
+  {
+   "name": "vg-field-change",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "inputs/README.md",
+  "blocks": [
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>One line, several lines, an email or a number, with its unit, icon and count. Checked on leaving, never while typing; the complaint goes as soon as the person edits.</p>"
+   },
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\">What it is</th></tr></thead><tbody><tr><td><code>label</code></td><td>string</td><td></td><td>What the field is: &quot;Delivery note&quot;</td></tr><tr><td><code>name</code></td><td>string</td><td></td><td>Key in events and in a surrounding form</td></tr><tr><td><code>type</code></td><td>string</td><td><code>text</code></td><td>text | textarea | email | number | tel | url</td></tr><tr><td><code>value</code></td><td>string</td><td></td><td>The text. For a number, as typed: &quot;12,5&quot;</td></tr><tr><td><code>placeholder</code></td><td>string</td><td></td><td>An example of what goes in, never the label</td></tr><tr><td><code>hint</code></td><td>string</td><td></td><td>One line of help above the box</td></tr><tr><td><code>error</code></td><td>string</td><td></td><td>What is wrong, in words. Goes away as soon as the person edits.</td></tr><tr><td><code>required</code></td><td>boolean</td><td></td><td>Leaving it empty is an error</td></tr><tr><td><code>optional</code></td><td>boolean</td><td></td><td>Say &quot;(optional)&quot; after the label</td></tr><tr><td><code>disabled</code></td><td>boolean</td><td></td><td>Seen, not changed</td></tr><tr><td><code>filled</code></td><td>boolean</td><td></td><td>The assistant wrote this value: a bar and a tint, until the person edits it</td></tr><tr><td><code>filledNote</code> (<code>filled-note</code>)</td><td>string</td><td></td><td>Where the assistant took it from: &quot;From your last order&quot;</td></tr><tr><td><code>icon</code></td><td>string</td><td></td><td>Icon at the start of the box: mail, user, link…</td></tr><tr><td><code>unit</code></td><td>string</td><td></td><td>Fixed text after the value: &quot;kg&quot;, &quot;€&quot;</td></tr><tr><td><code>min</code></td><td>string</td><td></td><td>Smallest number accepted</td></tr><tr><td><code>max</code></td><td>string</td><td></td><td>Largest number accepted</td></tr><tr><td><code>step</code></td><td>string</td><td><code>1</code></td><td>What one press of the up or down key adds</td></tr><tr><td><code>maxlength</code></td><td>number</td><td></td><td>Longest text accepted. The count shows once three quarters are used.</td></tr><tr><td><code>rows</code></td><td>number</td><td><code>3</code></td><td>Lines a textarea starts with. It grows with its text and can be dragged.</td></tr><tr><td><code>autocomplete</code></td><td>string</td><td></td><td>The browser's autofill hint: &quot;given-name&quot;, &quot;postal-code&quot;</td></tr><tr><td><code>labels</code></td><td>object</td><td></td><td>{ optional?: string, filledBy?: string, enterThis?: string, enterValue?: string, badEmail?: string, badNumber?: string, min?: string, max?: string, tooLong?: string, text?: string, ofMax?: string } The words the part says itself, to replace some. French is built in, with <code>lang=&quot;fr&quot;</code>.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th><th scope=\"col\">When</th></tr></thead><tbody><tr><td><code>vg-field-input</code></td><td><code>{ name, value }</code></td><td>At each keystroke</td></tr><tr><td><code>vg-field-change</code></td><td><code>{ name, value }</code></td><td>On leaving the field with another value</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "keyboard",
+    "html": "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>Up / Down</td><td>In a number: one step, inside the limits</td></tr><tr><td>Tab</td><td>Leaves the field and checks it</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "methods",
+    "html": "<table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td><code>validate()</code></td><td>Checks now, shows what is wrong, returns true when all is well</td></tr><tr><td><code>fill(value, note)</code></td><td>The assistant writes: the value, a tint that fades, the bar and the note</td></tr><tr><td><code>number</code></td><td>The value as a number (read only): a comma or a point both work</td></tr></tbody></table>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "inputs/_field.js",
+  "inputs/_logic.js",
+  "inputs/_util.js",
+  "inputs/_words.js",
+  "inputs/text-field.js",
+  "motion/_util.js"
+ ],
+ "install": {
+  "item": "agent-ux-text-field",
+  "url": "https://agent-ux.example/registry/r/agent-ux-text-field.json",
+  "wrapper": "registry/react/text-field.tsx",
+  "target": "components/agent-ux/text-field.tsx",
+  "component": "VgTextField",
+  "handlers": [
+   "onInput",
+   "onChange"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-tag-input",
+ "next": "vg-check-list"
+}

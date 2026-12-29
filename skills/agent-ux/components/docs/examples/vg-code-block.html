@@ -1,0 +1,98 @@
+<vg-example id="overview" title="A file with line numbers" note="Used by vg-markdown for fences, usable alone. Keywords, strings, comments and numbers are tinted; Copy confirms in place without changing the button's width, and Wrap and Line numbers are toggles." card>
+  <vg-code-block id="cb-o" language="js" line-numbers label="refund.js">
+    // Refund an order in full, unless it needs a second approval.
+    export async function refund(order, { approvedBy = null } = {}) {
+      const total = order.lines.reduce((sum, l) => sum + l.amount, 0);
+      if (total > 100 && !approvedBy) {
+        return { status: 'waiting', reason: `Refunds above 100 EUR need approval` };
+      }
+      const receipt = await orders.refund(order.id, { amount: total, currency: 'EUR' });
+      return { status: 'done', receipt };
+    }
+  </vg-code-block>
+  <div class="ex-bar" data-nocode data-nocard>
+    <p class="ex-ev" id="cb-o-ev">Press Copy to see vg-copy.</p>
+  </div>
+  <script type="module">
+    const ev = document.getElementById('cb-o-ev');
+    document.getElementById('cb-o').addEventListener('vg-copy', (e) => { ev.textContent = `vg-copy ${JSON.stringify({ language: e.detail.language, chars: e.detail.text.length })}`; });
+  </script>
+</vg-example>
+
+<vg-example id="running" title="Code still arriving" note="While the model writes, the header says Writing and the block grows line by line. Nothing is disabled: what has arrived can already be copied.">
+  <vg-code-block id="cb-r" language="json" label="orders.refund call" streaming></vg-code-block>
+  <div class="ex-bar" data-nocode>
+    <button type="button" id="cb-r-reset">Replay</button>
+    <p class="ex-ev" id="cb-r-ev">streaming: true</p>
+  </div>
+  <script type="module">
+    import { streamText } from '../chat/index.js';
+    const el = document.getElementById('cb-r');
+    const ev = document.getElementById('cb-r-ev');
+    const code = '{\n  "tool": "orders.refund",\n  "order": 4821,\n  "amount": 84.00,\n  "currency": "EUR",\n  "reason": "damaged_item",\n  "notify_customer": true\n}';
+    let abort = null;
+    async function play() {
+      abort?.abort();
+      const mine = (abort = new AbortController());
+      el.code = '';
+      el.streaming = true;
+      ev.textContent = 'streaming: true';
+      for await (const d of streamText(code, { chunk: [1, 3], interval: 90, signal: mine.signal })) el.code += d;
+      if (abort !== mine) return;
+      el.streaming = false;
+      ev.textContent = 'streaming: false';
+    }
+    document.getElementById('cb-r-reset').addEventListener('click', play);
+    play();
+  </script>
+</vg-example>
+
+<vg-example id="languages" title="Tinted languages" note="SQL, shell, Python and HTML are tinted by a small tokenizer. A language it does not know is shown plain, never guessed.">
+  <div class="ex-grid-2">
+    <vg-code-block language="sql">
+      SELECT o.id, o.total, t.reason
+      FROM orders o
+      JOIN tickets t ON t.order_id = o.id
+      WHERE t.status = 'open' -- still waiting
+        AND o.total > 100
+      ORDER BY o.created_at DESC;
+    </vg-code-block>
+    <vg-code-block language="bash">
+      # dry run first, then for real
+      desk refund 4821 --amount 84.00 --dry-run
+      if [ "$?" -eq 0 ]; then
+        desk refund 4821 --amount 84.00 --notify "$CUSTOMER_EMAIL"
+      fi
+    </vg-code-block>
+    <vg-code-block language="python">
+      def refundable(order, today):
+          """Damaged items: 30 days from delivery."""
+          age = (today - order.delivered_at).days
+          return age &lt;= 30 and not order.refunded
+    </vg-code-block>
+    <vg-code-block id="cb-l-html" language="html"></vg-code-block>
+    <vg-code-block language="yaml" label="refund-rules.yaml">
+      damaged_item:
+        window_days: 30
+        return_required_above: 100
+    </vg-code-block>
+  </div>
+  <script type="module">
+    document.getElementById('cb-l-html').code = '<!-- the refund email -->\n<p class="lead">Hello Camille,</p>\n<a href="https://desk.example.com/orders/4821">Your order</a>';
+  </script>
+</vg-example>
+
+<vg-example id="long" title="Long lines" note="A long line scrolls sideways by default; the code area is focusable and scrolls with the arrow keys. Wrap breaks it at the edge instead.">
+  <div class="ex-stack">
+    <vg-code-block language="text" label="Carrier reply, scrolling">
+      Claim DMG-2026-12-18-4821 received. The parcel was scanned as damaged at the Lyon hub on 9 December at 06:14 and released for delivery anyway; liability is accepted and the declared value of 79,00 EUR will be credited to your account within 10 working days.
+    </vg-code-block>
+    <vg-code-block language="text" wrap label="Carrier reply, wrapped">
+      Claim DMG-2026-12-18-4821 received. The parcel was scanned as damaged at the Lyon hub on 9 December at 06:14 and released for delivery anyway; liability is accepted and the declared value of 79,00 EUR will be credited to your account within 10 working days.
+    </vg-code-block>
+  </div>
+</vg-example>
+
+<vg-example id="empty" title="No code" note="An empty block keeps its header and says it is empty, so a failed generation never shows as a blank box.">
+  <vg-code-block language="yaml" label="refund-rules.yaml"></vg-code-block>
+</vg-example>

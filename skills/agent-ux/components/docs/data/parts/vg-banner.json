@@ -1,0 +1,240 @@
+{
+ "tag": "vg-banner",
+ "name": "Banner",
+ "d": "A condition that affects the whole page",
+ "lib": "states",
+ "code": "ST·02",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Offline, with changes waiting",
+   "note": "A condition that holds for the whole page, for as long as it holds. Offline says what happens to the changes made meanwhile; going back online shows “Back online” for a few seconds.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-banner id=\"bn\" kind=\"offline\" offline pending=\"3\"></vg-banner>\n<div class=\"ex-pad\" data-nocode>\n  <div class=\"ex-bar\">\n    <button type=\"button\" id=\"bn-toggle\" aria-pressed=\"true\">Offline</button>\n    <p class=\"ex-ev\" id=\"bn-ev\">Switch the connection to see the event.</p>\n  </div>\n</div>\n<script type=\"module\" data-nocode>\n  const el = document.getElementById('bn');\n  const b = document.getElementById('bn-toggle');\n  const ev = document.getElementById('bn-ev');\n  b.addEventListener('click', () => { el.offline = !el.offline; b.setAttribute('aria-pressed', String(el.offline)); });\n  el.addEventListener('vg-online', (e) => { ev.textContent = `vg-online ${JSON.stringify(e.detail)}`; });\n  el.addEventListener('vg-offline', () => { ev.textContent = 'vg-offline'; });\n</script>",
+   "code": "<vg-banner id=\"bn\" kind=\"offline\" offline pending=\"3\"></vg-banner>",
+   "react": ""
+  },
+  {
+   "id": "degraded",
+   "title": "Slow service, read-only",
+   "note": "Degraded service can be dismissed: it is safe to forget. Read-only cannot, because closing it would hide a state that still applies.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-banner kind=\"degraded\" dismissible lead=\"Refunds are taking longer than usual.\" message=\"The payments provider is slow. Approvals still go through, in about 2 minutes instead of seconds.\"></vg-banner>\n<vg-banner kind=\"read-only\" lead=\"Read-only until 14:00.\" message=\"Finance is closing the month. You can read requests and add notes; approving is switched off.\"></vg-banner>",
+   "code": "<vg-banner kind=\"degraded\" dismissible lead=\"Refunds are taking longer than usual.\" message=\"The payments provider is slow. Approvals still go through, in about 2 minutes instead of seconds.\"></vg-banner>\n<vg-banner kind=\"read-only\" lead=\"Read-only until 14:00.\" message=\"Finance is closing the month. You can read requests and add notes; approving is switched off.\"></vg-banner>",
+   "react": ""
+  },
+  {
+   "id": "session",
+   "title": "Session about to end",
+   "note": "Shown five minutes before the end, with a countdown that is not read out each second; the five-minute and one-minute marks and the end are announced.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-banner id=\"bn\" kind=\"session\"></vg-banner>\n<div class=\"ex-pad\" data-nocode>\n  <div class=\"ex-bar\">\n    <button type=\"button\" id=\"bn-end\">End the session now</button>\n    <button type=\"button\" id=\"bn-reset\">Reset</button>\n  </div>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('bn');\n  el.expiresAt = Date.now() + 272000;\n  el.addEventListener('vg-stay', async () => {\n    // Extend the session on your server, then give the new end time.\n    el.expiresAt = Date.now() + 30 * 60000;\n  });\n</script>\n<script type=\"module\" data-nocode>\n  const el = document.getElementById('bn');\n  document.getElementById('bn-end').addEventListener('click', () => { el.expiresAt = Date.now() - 1; });\n  document.getElementById('bn-reset').addEventListener('click', () => { el.expiresAt = Date.now() + 272000; });\n</script>",
+   "code": "<vg-banner id=\"bn\" kind=\"session\"></vg-banner>\n\n<script type=\"module\">\n  const el = document.getElementById('bn');\n  el.expiresAt = Date.now() + 272000;\n  el.addEventListener('vg-stay', async () => {\n    // Extend the session on your server, then give the new end time.\n    el.expiresAt = Date.now() + 30 * 60000;\n  });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "info",
+   "title": "A plain notice",
+   "note": "Info is for something worth knowing that changes nothing you can do now, with one action.",
+   "stage": "flush",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-banner kind=\"info\" dismissible lead=\"New refund rules from 1 January.\" message=\"Refunds over 200,00 € will need a second approval from Finance.\" action-label=\"Read the rules\"></vg-banner>",
+   "code": "<vg-banner kind=\"info\" dismissible lead=\"New refund rules from 1 January.\" message=\"Refunds over 200,00 € will need a second approval from Finance.\" action-label=\"Read the rules\"></vg-banner>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "flush"
+ },
+ "k": "offline alert notice warning session error failure notification",
+ "registry": "agent-ux-banner",
+ "file": "states/banner.js",
+ "module": "states/index.js",
+ "props": [
+  {
+   "name": "kind",
+   "attr": "kind",
+   "type": "String",
+   "default": "'info'",
+   "reflect": true,
+   "doc": "offline | degraded | read-only | session | info",
+   "values": [
+    "offline",
+    "degraded",
+    "read-only",
+    "session",
+    "info"
+   ]
+  },
+  {
+   "name": "lead",
+   "attr": "lead",
+   "type": "String",
+   "reflect": false,
+   "doc": "The condition in a few words; each kind has a default"
+  },
+  {
+   "name": "message",
+   "attr": "message",
+   "type": "String",
+   "reflect": false,
+   "doc": "What it means for the user's work (or use the default slot)"
+  },
+  {
+   "name": "actionLabel",
+   "attr": "action-label",
+   "type": "String",
+   "reflect": false,
+   "doc": "Label of the action button. session defaults to \"Stay signed in\"."
+  },
+  {
+   "name": "dismissible",
+   "attr": "dismissible",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "Let the user close it. Honoured only for degraded and info: the others describe a state that still holds."
+  },
+  {
+   "name": "auto",
+   "attr": "auto",
+   "type": "Boolean",
+   "reflect": false,
+   "doc": "offline: follow navigator.onLine and show only while the browser is offline"
+  },
+  {
+   "name": "offline",
+   "attr": "offline",
+   "type": "Boolean",
+   "reflect": true,
+   "doc": "offline: force the offline state (for apps with their own connectivity check)"
+  },
+  {
+   "name": "pending",
+   "attr": "pending",
+   "type": "Number",
+   "default": "0",
+   "reflect": false,
+   "doc": "offline: number of changes waiting to sync"
+  },
+  {
+   "name": "expiresAt",
+   "attr": "expires-at",
+   "type": "String",
+   "reflect": false,
+   "doc": "session: when the session ends (ms or ISO)"
+  },
+  {
+   "name": "warnAt",
+   "attr": "warn-at",
+   "type": "Number",
+   "default": "300000",
+   "reflect": false,
+   "doc": "session: show the banner this many ms before the end"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-offline",
+   "cancelable": false
+  },
+  {
+   "name": "vg-online",
+   "cancelable": false
+  },
+  {
+   "name": "vg-expired",
+   "cancelable": false
+  },
+  {
+   "name": "vg-action",
+   "cancelable": false
+  },
+  {
+   "name": "vg-stay",
+   "cancelable": false
+  },
+  {
+   "name": "vg-signin",
+   "cancelable": false
+  },
+  {
+   "name": "vg-dismiss",
+   "cancelable": true
+  }
+ ],
+ "slots": [
+  {
+   "name": ""
+  }
+ ],
+ "reference": {
+  "from": "states/README.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>kind</code></td><td>String</td><td><code>info</code></td><td><code>offline</code>, <code>degraded</code>, <code>read-only</code>, <code>session</code>, <code>info</code>.</td></tr><tr><td><code>lead</code> / <code>message</code></td><td>String</td><td>per kind</td><td>Condition / what it means. Message also via the default slot.</td></tr><tr><td><code>action-label</code></td><td>String</td><td></td><td><code>session</code> defaults to &quot;Stay signed in&quot;.</td></tr><tr><td><code>dismissible</code></td><td>Boolean</td><td>false</td><td>Honoured for <code>degraded</code> and <code>info</code> only.</td></tr><tr><td><code>auto</code></td><td>Boolean</td><td>false</td><td><code>offline</code>: follow <code>navigator.onLine</code>; shown only while offline.</td></tr><tr><td><code>offline</code></td><td>Boolean</td><td>false</td><td><code>offline</code>: force it (own connectivity check, or a demo).</td></tr><tr><td><code>pending</code></td><td>Number</td><td>0</td><td><code>offline</code>: changes waiting to sync.</td></tr><tr><td><code>expires-at</code></td><td>String</td><td></td><td><code>session</code>: end time (ms or ISO).</td></tr><tr><td><code>warn-at</code></td><td>Number</td><td>300000</td><td><code>session</code>: show this many ms before the end.</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Events: <code>vg-offline</code>, <code>vg-online</code> <code>{ pending }</code>, <code>vg-stay</code> (set a new <code>expires-at</code>), <code>vg-expired</code>, <code>vg-signin</code>, <code>vg-action</code>, <code>vg-dismiss</code> (cancelable). Getter: <code>visible</code>. Going back online shows &quot;Back online&quot; for 4 s.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Accessibility: the ticking countdown is hidden from assistive tech; the 5-minute and 1-minute marks and the end are announced.</p>"
+   }
+  ]
+ },
+ "files": [
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js",
+  "states/_icons.js",
+  "states/_util.js",
+  "states/banner.js",
+  "states/format.js"
+ ],
+ "install": {
+  "item": "agent-ux-banner",
+  "url": "https://agent-ux.example/registry/r/agent-ux-banner.json",
+  "wrapper": "registry/react/banner.tsx",
+  "target": "components/agent-ux/banner.tsx",
+  "component": "VgBanner",
+  "handlers": [
+   "onOffline",
+   "onOnline",
+   "onExpired",
+   "onAction",
+   "onStay",
+   "onSignin",
+   "onDismiss"
+  ]
+ },
+ "usedBy": [
+  "vg-notice"
+ ],
+ "usedIn": [],
+ "prev": "vg-async",
+ "next": "vg-confirm"
+}

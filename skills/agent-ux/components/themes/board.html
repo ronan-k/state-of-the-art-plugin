@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-vg-locale="fr-FR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand board</title>
+<!-- Brand board: one brand shown through real kit components, composed as a small screen.
+     themes/board.html?brand=<id>&theme=light|dark[&part=motion][&embed=1]
+     The page never asks which brand it wears: every difference comes from tokens. -->
+<script>
+  // Before first paint: wear the brand and the theme named in the URL. initBrand() in
+  // board.js then finds both in place, so nothing flashes. (Same snippet as themes/README.md.)
+  (function () {
+    var q = new URLSearchParams(location.search), root = document.documentElement;
+    var theme = q.get('theme'), brand = q.get('brand');
+    if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+    if (brand && /^[a-z][a-z0-9-]*$/.test(brand) && brand !== 'base') {
+      root.dataset.brand = brand;
+      var link = document.createElement('link');
+      link.rel = 'stylesheet'; link.href = brand + '.css';
+      link.setAttribute('data-vg-brand', brand); link.setAttribute('blocking', 'render');
+      document.head.appendChild(link);
+    }
+    if (q.get('part')) root.dataset.part = q.get('part');
+    if (q.get('embed')) root.dataset.embed = '';
+  })();
+</script>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="board.css">
+<script type="module" src="board.js"></script>
+</head>
+<body class="vg-page bd">
+<header class="bd-top">
+  <a class="bd-lockup" href="#" aria-label="">
+    <span class="bd-mark" data-logo></span>
+    <span class="bd-name" data-name></span>
+  </a>
+  <span class="bd-desk" data-desk></span>
+  <vg-agent-badge class="bd-badge" variant="compact" name="Refund agent" role="Handles refunds under your rules" model="refund-agent" version="2.1"
+    autonomy="ask" state="waiting" state-label="Waiting for your approval"
+    reach='["Order history","Tickets",{"label":"Refunds","detail":"Each one needs your approval","tier":"costly"}]'
+    cannot='["Card numbers","Other customers’ data"]' operator="Support operations" contact="ops@example.com"></vg-agent-badge>
+</header>
+
+<main class="bd-grid">
+  <section class="bd-case" aria-labelledby="bd-title">
+    <p class="bd-kicker" data-kicker></p>
+    <h1 class="bd-title" id="bd-title" data-title></h1>
+    <p class="bd-lede" data-lede></p>
+
+    <vg-run-track id="bd-track" class="bd-raise"></vg-run-track>
+    <vg-activity id="bd-activity" state="waiting" stuck-after="0"></vg-activity>
+    <vg-approval id="bd-approval" class="bd-raise" enforced-by="Finance API" approve-label="Approve refund"></vg-approval>
+
+    <h2 class="bd-h">Done so far</h2>
+    <div class="bd-stack">
+      <vg-receipt id="bd-r1" class="bd-raise" tier="write" agent="Refund agent"></vg-receipt>
+      <vg-receipt id="bd-r2" class="bd-raise" tier="read" agent="Refund agent"></vg-receipt>
+    </div>
+  </section>
+
+  <aside class="bd-side" aria-label="Run and controls">
+    <vg-budget id="bd-budget" class="bd-raise"></vg-budget>
+    <bd-controls class="bd-panel"></bd-controls>
+    <bd-type class="bd-panel"></bd-type>
+  </aside>
+
+  <bd-motion class="bd-panel bd-motion" id="bd-motion"></bd-motion>
+</main>
+
+<footer class="bd-foot">
+  <span data-foot></span>
+  <nav aria-label="Other brands" data-brands></nav>
+</footer>
+</body>
+</html>

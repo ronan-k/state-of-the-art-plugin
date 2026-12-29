@@ -1,0 +1,117 @@
+{
+ "tag": "vg-trust-metrics",
+ "name": "Trust measures",
+ "d": "Is the agent earning its autonomy? Five measures as one instrument panel",
+ "lib": "agent",
+ "code": "AG·25",
+ "flagship": false,
+ "examples": [
+  {
+   "id": "overview",
+   "title": "Is the autonomy earned",
+   "note": "Plans accepted unchanged, actions undone, escalations that then succeeded, runs stopped, and how often people asked why: each with a figure, a trend, the good direction and a plain reading. A task type undone often is flagged for review.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": true,
+   "imports": [],
+   "body": "<vg-trust-metrics id=\"tm\"></vg-trust-metrics>\n<div class=\"ex-bar\" data-nocode data-nocard>\n  <p class=\"ex-ev\" id=\"tm-ev\">Review the flagged type to see the event.</p>\n</div>\n<script type=\"module\">\n  const el = document.getElementById('tm');\n  el.metrics = {\n    period: 'Last 30 days', runs: 58,\n    plans: { proposed: 9, acceptedUnchanged: 7, trend: [50, 57, 60, 67, 71, 75, 78] },\n    undo: [\n      { type: 'Ticket labels', actions: 164, undone: 6 },\n      { type: 'Draft replies', actions: 71, undone: 9 },\n      { type: 'Queue reassignments', actions: 22, undone: 6 },\n      { type: 'Refunds', actions: 42, undone: 1 },\n      { type: 'Customer emails', actions: 38, undone: 0 },\n    ],\n    undoTrend: [9, 8, 8, 7, 8, 7, 7],\n    escalations: { total: 6, succeeded: 5, trend: [67, 67, 75, 80, 83, 83] },\n    stops: { runs: 58, stopped: 3, trend: [3, 4, 4, 5, 5, 5, 5] },\n    why: { runs: 58, requests: 4, trend: [9, 8, 6, 6, 5, 4] },\n  };\n  el.addEventListener('vg-autonomy-review', (e) => { document.getElementById('tm-ev').textContent = `vg-autonomy-review ${JSON.stringify(e.detail)}`; });\n</script>",
+   "code": "<vg-trust-metrics id=\"tm\"></vg-trust-metrics>\n<p id=\"tm-ev\">Review the flagged type to see the event.</p>\n<script type=\"module\">\n  const el = document.getElementById('tm');\n  el.metrics = {\n    period: 'Last 30 days', runs: 58,\n    plans: { proposed: 9, acceptedUnchanged: 7, trend: [50, 57, 60, 67, 71, 75, 78] },\n    undo: [\n      { type: 'Ticket labels', actions: 164, undone: 6 },\n      { type: 'Draft replies', actions: 71, undone: 9 },\n      { type: 'Queue reassignments', actions: 22, undone: 6 },\n      { type: 'Refunds', actions: 42, undone: 1 },\n      { type: 'Customer emails', actions: 38, undone: 0 },\n    ],\n    undoTrend: [9, 8, 8, 7, 8, 7, 7],\n    escalations: { total: 6, succeeded: 5, trend: [67, 67, 75, 80, 83, 83] },\n    stops: { runs: 58, stopped: 3, trend: [3, 4, 4, 5, 5, 5, 5] },\n    why: { runs: 58, requests: 4, trend: [9, 8, 6, 6, 5, 4] },\n  };\n  el.addEventListener('vg-autonomy-review', (e) => { document.getElementById('tm-ev').textContent = `vg-autonomy-review ${JSON.stringify(e.detail)}`; });\n</script>",
+   "react": ""
+  },
+  {
+   "id": "empty",
+   "title": "Before the first run",
+   "note": "With no runs yet there is nothing to measure, and the panel says so.",
+   "stage": "pad",
+   "width": 0,
+   "height": 0,
+   "card": false,
+   "imports": [],
+   "body": "<vg-trust-metrics></vg-trust-metrics>",
+   "code": "<vg-trust-metrics></vg-trust-metrics>",
+   "react": ""
+  }
+ ],
+ "card": {
+  "ex": "overview",
+  "width": 0,
+  "height": 0,
+  "stage": "pad"
+ },
+ "k": "kpi stats score dashboard measures accuracy data chart graph",
+ "registry": "agent-ux-trust-metrics",
+ "file": "agent/trust-metrics.js",
+ "module": "agent/index.js",
+ "props": [
+  {
+   "name": "metrics",
+   "attr": "metrics",
+   "type": "Object",
+   "reflect": false,
+   "doc": "{ period, runs, plans: { proposed, acceptedUnchanged, trend? }, undo: [{ type, actions, undone }], undoTrend?, escalations: { total, succeeded, trend? }, stops: { runs, stopped, trend? }, why: { runs, requests, trend? } } trend: numbers, oldest first"
+  },
+  {
+   "name": "flagAt",
+   "attr": "flag-at",
+   "type": "Number",
+   "default": "0.15",
+   "reflect": false,
+   "doc": "Undo share (0 to 1) from which a task type is flagged"
+  }
+ ],
+ "events": [
+  {
+   "name": "vg-autonomy-review",
+   "cancelable": false
+  }
+ ],
+ "slots": [],
+ "reference": {
+  "from": "agent/README-after.md",
+  "blocks": [
+   {
+    "kind": "table",
+    "topic": "props",
+    "html": "<table><thead><tr><th scope=\"col\">Prop</th><th scope=\"col\">Type</th><th scope=\"col\">Default</th><th scope=\"col\"></th></tr></thead><tbody><tr><td><code>metrics</code></td><td>object</td><td></td><td><code>{ period, runs, plans: { proposed, acceptedUnchanged, trend? }, undo: [{ type, actions, undone }], undoTrend?, escalations: { total, succeeded, trend? }, stops: { runs, stopped, trend? }, why: { runs, requests, trend? } }</code> Trends are numbers, oldest first.</td></tr><tr><td><code>flag-at</code></td><td>number</td><td><code>0.15</code></td><td>Undo share from which a task type is flagged (with at least 5 actions)</td></tr></tbody></table>"
+   },
+   {
+    "kind": "table",
+    "topic": "events",
+    "html": "<table><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Detail</th></tr></thead><tbody><tr><td><code>vg-autonomy-review</code></td><td><code>{ type, actions, undone }</code> from the Review button of a flagged type</td></tr></tbody></table>"
+   },
+   {
+    "kind": "prose",
+    "topic": "notes",
+    "html": "<p>Each measure shows a figure, a sparkline, the good direction and a plain reading. Missing sections are skipped.</p>"
+   },
+   {
+    "kind": "prose",
+    "topic": "keyboard",
+    "html": "<p>Accessibility: the figure is <code>aria-hidden</code>, because the reading says the same thing in words.</p>"
+   }
+  ]
+ },
+ "files": [
+  "agent/_after-util.js",
+  "agent/_tiers.js",
+  "agent/trust-metrics.js",
+  "core/element.js",
+  "core/format.js",
+  "core/icons.js"
+ ],
+ "install": {
+  "item": "agent-ux-trust-metrics",
+  "url": "https://agent-ux.example/registry/r/agent-ux-trust-metrics.json",
+  "wrapper": "registry/react/trust-metrics.tsx",
+  "target": "components/agent-ux/trust-metrics.tsx",
+  "component": "VgTrustMetrics",
+  "handlers": [
+   "onAutonomyReview"
+  ]
+ },
+ "usedBy": [],
+ "usedIn": [],
+ "prev": "vg-tool-call",
+ "next": "vg-agent-fill"
+}

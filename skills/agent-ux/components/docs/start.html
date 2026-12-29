@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start: install, tokens, brands, React</title>
+<meta name="description" content="Copy a folder and import one file, or add a part to a React project with one line. Tokens, light and dark, nine brands page-wide or scoped to one element, and an index for coding agents.">
+<script>try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="lib.css">
+<link rel="stylesheet" href="c.css">
+<link rel="stylesheet" href="pages.css">
+<script type="module" src="start.js"></script>
+</head>
+<body>
+<main id="main" class="l-wrap s-page">
+  <header class="s-head">
+    <p class="l-label">Getting started · no build step · no dependency</p>
+    <h1>A folder, a stylesheet, <span class="num">one</span> import.</h1>
+    <p class="p-lede">Plain ES modules and one file of tokens: a browser loads them as they are. React projects get typed wrappers through a registry in the shadcn format.</p>
+  </header>
+
+  <ol class="s-path" aria-label="The short path">
+    <li>
+      <span class="s-path-n">01</span>
+      <h2>Install</h2>
+      <p>Copy the kit next to your pages, link the tokens, import a library.</p>
+      <code class="s-path-code">&lt;script type="module" src="components/agent/index.js"&gt;&lt;/script&gt;</code>
+      <a href="#install">Three ways in, React included</a>
+    </li>
+    <li>
+      <span class="s-path-n">02</span>
+      <h2>Use a part</h2>
+      <p>Every tag of that library is now defined. Put one on the page.</p>
+      <code class="s-path-code">&lt;vg-receipt action="Refunded order #4821" tier="costly"&gt;&lt;/vg-receipt&gt;</code>
+      <a href="#install" data-step="use">Attributes, properties, events</a>
+    </li>
+    <li>
+      <span class="s-path-n">03</span>
+      <h2>Theme it</h2>
+      <p>One attribute changes the scheme, one more the whole brand.</p>
+      <code class="s-path-code">&lt;html data-theme="dark" data-brand="bonk"&gt;</code>
+      <a href="#theming">Tokens, dark, your own values</a>
+    </li>
+  </ol>
+
+  <div class="s-topics" id="s-topics">
+    <div class="s-tabs" role="tablist" aria-label="Getting started topics">
+      <button role="tab" type="button" id="t-install" aria-controls="install" aria-selected="true">Install</button>
+      <button role="tab" type="button" id="t-tokens" aria-controls="tokens" aria-selected="false" tabindex="-1">Tokens</button>
+      <button role="tab" type="button" id="t-theming" aria-controls="theming" aria-selected="false" tabindex="-1">Theming</button>
+      <button role="tab" type="button" id="t-brands" aria-controls="brands" aria-selected="false" tabindex="-1">Brands</button>
+      <button role="tab" type="button" id="t-react" aria-controls="react" aria-selected="false" tabindex="-1">React</button>
+      <button role="tab" type="button" id="t-agents" aria-controls="agents" aria-selected="false" tabindex="-1">For agents</button>
+    </div>
+
+    <section class="s-panel" role="tabpanel" id="install" aria-labelledby="t-install" tabindex="0">
+      <p class="s-intro">Three ways in, from the least machinery to the most. They mix: the files are the same.</p>
+      <div class="s-with">
+      <div>
+      <ol class="s-steps">
+        <li class="s-step">
+          <h3>Copy the folder<small>any page, any stack</small></h3>
+          <p>Link the tokens once and import a library; every tag of that library is then defined.</p>
+          <script type="text/plain" data-code>
+<link rel="stylesheet" href="components/tokens/tokens.css">
+<link rel="stylesheet" href="components/motion/motion.css">
+<script type="module" src="components/agent/index.js"><\/script>
+
+<vg-receipt action="Refunded order #4821" target="Camille Durand · 84,00 €" tier="costly" at="2026-12-23T11:42"></vg-receipt>
+          </script>
+          <p id="s-use">Strings, numbers and booleans are attributes. Objects and arrays are properties, and what the user decides comes back as a <code>vg-*</code> event:</p>
+          <script type="text/plain" data-code data-fold="4">
+<vg-plan id="plan"></vg-plan>
+
+<script type="module">
+  const plan = document.getElementById('plan');
+  plan.plan = {
+    goal: 'Refund the cracked desk lamp',
+    steps: [
+      { id: 's1', label: 'Read order history', target: 'Camille Durand', tier: 'read' },
+      { id: 's2', label: 'Label the ticket', target: 'Ticket #9912', tier: 'write' },
+      { id: 's3', label: 'Refund 84,00 €', target: 'Order #4821', tier: 'costly' },
+    ],
+  };
+  plan.addEventListener('vg-plan-decide', (e) => send(e.detail));   // go, edit or cancel
+<\/script>
+          </script>
+        </li>
+        <li class="s-step">
+          <h3>Take one part<small>only the files it needs</small></h3>
+          <p>A part is one file plus a short import closure, listed on its page under Install. <code id="s-one-tag">vg-plan</code> needs <span id="s-one-files">its own file and the tokens</span>.</p>
+        </li>
+        <li class="s-step">
+          <h3>One line, in a React project<small>shadcn registry</small></h3>
+          <p>The CLI copies the wrapper, the unchanged Web Component source and the tokens under <code>components/agent-ux/</code>. The rest is under <a href="#react">React</a>.</p>
+          <div id="s-npx"></div>
+          <p class="c-small" data-registry-note></p>
+        </li>
+      </ol>
+      </div>
+      <div>
+      <figure class="s-live" data-live="install"></figure>
+      <p class="s-callout"><b>The one rule the parts are built around.</b> Sort every tool the agent can call by how hard it is to take back. <code>read</code> owes a visible step and its sources, <code>write</code> owes a receipt with Undo, <code>costly</code> owes a plan approved before it runs. A part reports the decision; your server is what refuses a costly action without one.</p>
+      </div>
+      </div>
+    </section>
+
+    <section class="s-panel" role="tabpanel" id="tokens" aria-labelledby="t-tokens" tabindex="0" hidden>
+      <p class="s-intro"><code>tokens/tokens.css</code> is the only place a colour, a size, a duration or an easing is written. Parts read them through <code>var()</code>, and custom properties cross every shadow root, so one file themes everything. Colour is rationed: surfaces are neutral, and chroma means the agent, the risk of an action, or its outcome.</p>
+      <div class="s-tokens"><ul class="s-roles" id="s-roles"></ul></div>
+      <div class="s-two">
+        <div class="c-table-wrap"><table class="c-table">
+          <thead><tr><th scope="col">Group</th><th scope="col">Tokens</th></tr></thead>
+          <tbody>
+            <tr><td>Type</td><td><code>--vg-font-sans</code> <code>--vg-font-display</code> <code>--vg-font-mono</code>, sizes <code>--vg-text-2xs</code> to <code>--vg-text-2xl</code> (11 to 28 px)</td></tr>
+            <tr><td>Space</td><td><code>--vg-s-1</code> to <code>--vg-s-9</code>: 2, 4, 6, 8, 12, 16, 24, 32, 48 px. Controls: <code>--vg-control-h</code>, <code>--vg-control-h-sm</code></td></tr>
+            <tr><td>Shape</td><td><code>--vg-radius-sm</code> <code>--vg-radius</code> <code>--vg-radius-pill</code>, <code>--vg-border</code>, one shadow for what floats: <code>--vg-shadow-pop</code></td></tr>
+            <tr><td>Motion</td><td><code>--vg-dur-1/2/3</code> (120, 200, 320 ms), <code>--vg-ease-out</code>, two springs, stagger and travel distances. All zero under reduced motion</td></tr>
+          </tbody>
+        </table></div>
+        <div>
+          <p class="s-note">Your own page uses the same names:</p>
+          <script type="text/plain" data-code>
+.panel {
+  background: var(--vg-surface); border: var(--vg-border);
+  border-radius: var(--vg-radius); padding: var(--vg-s-6);
+}
+.panel time { font-family: var(--vg-font-mono); color: var(--vg-fg-3); }
+          </script>
+          <figure class="s-live s-live-in" data-live="tokens"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="s-panel" role="tabpanel" id="theming" aria-labelledby="t-theming" tabindex="0" hidden>
+      <p class="s-intro">Light and dark are the same token names with other values; a brand is the same again. Nothing in a part changes, so theming is only ever a stylesheet or an attribute.</p>
+      <div class="s-two">
+        <div>
+          <h3>Light and dark</h3>
+          <p>Leave it out and the kit follows the system setting. Set it on <code>&lt;html&gt;</code> to force one, or on any element with <code>data-vg-theme</code> (see <a href="#brands">Brands</a>). The swatches under <a href="#tokens">Tokens</a> follow the button in the top bar.</p>
+          <script type="text/plain" data-code>
+<html data-theme="dark">
+          </script>
+          <h3>Change a value</h3>
+          <p>One line, for the whole kit:</p>
+          <script type="text/plain" data-code>
+:root { --vg-ink: #0b6e4f; --vg-radius: 2px; }
+          </script>
+        </div>
+        <div>
+          <h3>Your own brand</h3>
+          <p>Write the positioning sentence first, then only what differs. Colours are hex so the contrast check can read them: <code>node themes/_extract.mjs</code> prints the report, and <code>makeBrand()</code> in <code>themes/make.js</code> builds an AA-safe pack from six choices.</p>
+          <script type="text/plain" data-code data-fold="4">
+/* Tide: "A fishmonger that delivers by bike and says sorry in person." */
+:root[data-brand="tide"] {
+  --vg-font-display: Rockwell, "Roboto Slab", serif;
+  --vg-radius: 2px;  --vg-border-w: 2px;
+  --vg-dur-2: 160ms; --vg-press-scale: 0.95;
+  --vg-bg: #eef4f6; --vg-surface: #ffffff; --vg-surface-2: #dde9ee;
+  --vg-line: #b9cdd6; --vg-line-strong: #6f8c99;
+  --vg-fg: #0c2530; --vg-fg-2: #2f4a56; --vg-fg-3: #48636f;
+  --vg-ink: #005f73; --vg-on-ink: #ffffff;
+}
+          </script>
+        </div>
+      </div>
+      <div class="s-three">
+        <figure class="s-live s-live-in" data-live="dark"></figure>
+        <figure class="s-live s-live-in" data-live="value"></figure>
+        <figure class="s-live s-live-in" data-live="tide"></figure>
+      </div>
+    </section>
+
+    <section class="s-panel" role="tabpanel" id="brands" aria-labelledby="t-brands" tabindex="0" hidden>
+      <div class="s-two s-lead">
+        <p class="s-intro">A brand is a stylesheet that gives the tokens other values: colour, type, shape, density and how things move. Parts never branch on the brand, so any part works in all nine. The kit ships <span id="s-brand-names"></span>; all companies are invented. <a href="brand.html">Make your own</a>.</p>
+        <div>
+          <h3>The whole page</h3>
+          <p>Link one pack and name it on <code>&lt;html&gt;</code>. Try the swatches: the code follows. <code>setBrand('bonk')</code> from <code>themes/brand.js</code> does both steps, remembers the choice and fires <code>vg-brand-change</code>; <code>initBrand()</code> restores it on load.</p>
+        </div>
+      </div>
+      <div id="s-brand-bench"></div>
+      <h3>One element</h3>
+      <p>Link <code>themes/scoped.css</code> and put <code>data-vg-brand</code> (and <code>data-vg-theme</code>) on any element: everything inside wears that brand, whatever the page around it does. That is how two companies sit side by side below, and how <code>&lt;vg-phone brand="…"&gt;</code> and <code>&lt;vg-kinetic-scene brand="…"&gt;</code> work.</p>
+      <div class="s-pair" id="s-pair"></div>
+      <script type="text/plain" data-code data-fold="5">
+<link rel="stylesheet" href="components/tokens/tokens.css">
+<link rel="stylesheet" href="components/themes/scoped.css">
+
+<section data-vg-brand="bonk">
+  <vg-permission-ask heading="Refund your Chili Puffs?" amount="8"></vg-permission-ask>
+</section>
+
+<section data-vg-brand="fern" data-vg-theme="dark">
+  <vg-not-sure heading="Which would help most?"></vg-not-sure>
+</section>
+      </script>
+    </section>
+
+    <section class="s-panel" role="tabpanel" id="react" aria-labelledby="t-react" tabindex="0" hidden>
+      <p class="s-intro">All <span id="s-react-n">97</span> parts and two blocks have a typed wrapper, distributed as a registry in the shadcn format. A wrapper turns props into attributes or properties, <code>vg-*</code> events into <code>onXxx</code> handlers, and loads the kit in an effect so a server render never touches <code>HTMLElement</code>.</p>
+      <p class="s-callout"><b>Tested in one stack.</b> On 2026-12-22 all 101 registry items (97 parts, two blocks, the core and the themes) were installed, type-checked, built and rendered in Next.js 16 with React 19. The 62 newer parts passed the same test that day. React 19 or later is required. Set <code>data-theme="light"</code> or <code>"dark"</code> on <code>&lt;html&gt;</code>, or the parts follow the system while your page does not. Both runs came before the items took their <code>agent-ux-</code> prefix; they were not repeated since.</p>
+      <div class="s-with">
+      <ol class="s-steps">
+        <li class="s-step">
+          <h3>Add a part</h3>
+          <p>Every item depends on <code>agent-ux-core</code>, which the CLI fetches by itself. The line for each part is on its page.</p>
+          <div id="s-react-lines"></div>
+          <p class="c-small" data-registry-note></p>
+          <details class="s-more">
+            <summary>Try it before it is published</summary>
+            <p>Serve the kit and build the registry for that address:</p>
+            <script type="text/plain" data-code>
+python3 tools/serve.py 4173 .
+REGISTRY_BASE=http://localhost:4173/registry/r node registry/build.mjs
+npx shadcn@latest add http://localhost:4173/registry/r/agent-ux-plan.json
+            </script>
+          </details>
+        </li>
+        <li class="s-step">
+          <h3>Load the tokens once</h3>
+          <p>Then add <code>components/agent-ux/ux-env.d.ts</code> to the <code>include</code> of your <code>tsconfig</code>: the kit itself is plain JavaScript.</p>
+          <script type="text/plain" data-code>
+/* app/globals.css */
+@import "../components/agent-ux/kit/tokens/tokens.css";
+@import "../components/agent-ux/kit/motion/motion.css";
+@import "../components/agent-ux/kit/themes/scoped.css";   /* optional: brands on one element */
+          </script>
+        </li>
+        <li class="s-step">
+          <h3>Use it</h3>
+          <script type="text/plain" data-code data-fold="5">
+import { VgPlan } from "@/components/agent-ux/plan";
+import { VgReceipt } from "@/components/agent-ux/receipt";
+
+export function RefundRun({ run }) {
+  return (
+    <div className="grid gap-4">
+      <VgPlan plan={run.plan} onDecide={(e) => api.runs.decide(run.id, e.detail)} />
+      <VgReceipt
+        action="Refunded order #4821" target="Camille Durand" tier="costly"
+        at={Date.now()} undoUntil={Date.now() + 30 * 60_000}
+        onUndo={() => api.receipts.undo(run.id)}
+      />
+    </div>
+  );
+}
+          </script>
+          <details class="s-more">
+            <summary>What each prop becomes</summary>
+            <div class="c-table-wrap"><table class="c-table">
+              <thead><tr><th scope="col">You write</th><th scope="col">The element gets</th></tr></thead>
+              <tbody>
+                <tr><td><code>tier="costly"</code>, <code>undoUntil={t}</code></td><td>Attributes in kebab-case (<code>undo-until</code>), so the first paint and the server output are right</td></tr>
+                <tr><td><code>plan={plan}</code></td><td>A DOM property, set after a render when the value changed</td></tr>
+                <tr><td><code>onUndo={fn}</code></td><td>A listener for <code>vg-undo</code>; <code>e.detail</code> is typed and cancelable events accept <code>e.preventDefault()</code></td></tr>
+                <tr><td><code>className</code>, <code>style</code>, <code>ref</code>, <code>aria-*</code></td><td>Passed to the host element. Tailwind lays the element out; its inside is styled by the tokens</td></tr>
+                <tr><td>children</td><td>Slotted content: a message in a thread, a screen in a phone</td></tr>
+              </tbody>
+            </table></div>
+            <p class="c-small">To wrap a part of your own, copy a wrapper and change the tag, the module path and the typed props: <code>registry/README.md</code>.</p>
+          </details>
+        </li>
+      </ol>
+      <figure class="s-live" data-live="react"></figure>
+      </div>
+    </section>
+
+    <section class="s-panel" role="tabpanel" id="agents" aria-labelledby="t-agents" tabindex="0" hidden>
+      <p class="s-intro">If an agent is building with the kit, point it at one file. <a href="llms.txt"><code>docs/llms.txt</code></a> lists every part with one line, its source file, its events, its React wrapper and its page; it is generated from the same data as this site, so it cannot drift.</p>
+      <div id="s-llms-copy"></div>
+      <div class="s-agents">
+        <div>
+          <h3>What to read, in order</h3>
+          <div class="c-table-wrap"><table class="c-table">
+            <tbody>
+              <tr><td><a href="llms.txt"><code>docs/llms.txt</code></a></td><td>The index: which part exists for which job</td></tr>
+              <tr><td><code>docs/data/parts/&lt;tag&gt;.json</code></td><td>Props, events, slots, runnable examples with HTML and React code, files to copy</td></tr>
+              <tr><td><code>docs/frame.html?c=&lt;tag&gt;&amp;ex=&lt;id&gt;</code></td><td>One example alone on a page, in any brand and theme, to look at or screenshot</td></tr>
+              <tr><td><code>CONVENTIONS.md</code></td><td>The contract: data shapes for plan, step, receipt and approval, the run event stream</td></tr>
+              <tr><td><code>DESIGN.md</code></td><td>The look, its reasons, and what is banned</td></tr>
+            </tbody>
+          </table></div>
+          <h3>Rules that keep an agent out of trouble</h3>
+          <ul class="s-rules">
+            <li>Use tokens, never a hex colour or a px font size on or around a part.</li>
+            <li>Objects go in as properties, not as <code>[object Object]</code> attributes.</li>
+            <li>Listen for the <code>vg-*</code> event and send the decision to the server. The interface is a request, not a permission.</li>
+            <li>Check the result: <code>node tools/cap.mjs "docs/frame.html?c=vg-plan" out.png --w 390 --h 844</code> prints console errors and saves a screenshot at a true phone width.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="l-label s-txt-label">docs/llms.txt</p>
+          <pre class="s-txt" id="s-llms" tabindex="0">Loading…</pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="s-next" aria-label="Where next">
+    <a href="index.html"><span>Browse</span><strong id="s-next-parts">All parts</strong></a>
+    <a href="blocks.html"><span>Compose</span><strong>Blocks</strong></a>
+    <a href="choreography.html"><span>Move</span><strong>Motion</strong></a>
+  </nav>
+</main>
+</body>
+</html>

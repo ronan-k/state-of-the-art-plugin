@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changed</title>
+<meta name="description" content="New parts, new pages and fixes, by day, newest first.">
+<script>try { var t = localStorage.getItem('vg-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="lib.css">
+<link rel="stylesheet" href="pages.css">
+<script type="module">import { mountShell } from './lib.js'; mountShell('changelog');</script>
+</head>
+<body>
+<main id="main" class="l-wrap s-page">
+  <header class="s-head">
+    <p class="l-label">Parts, pages and fixes, by day</p>
+    <h1>What changed</h1>
+  </header>
+
+  <ol class="cl-days">
+    <li>
+      <h2><time datetime="2026-12-23">23 December 2026</time></h2>
+      <ul>
+        <li><b>Better</b><a href="c.html?c=vg-voice-mode">Voice mode</a> is composed by each brand: where the mark sits, how the words are set, how a word that was understood lights up. The call buttons stay in reach however long the sentence.</li>
+        <li><b>Fixed</b><a href="c.html?c=vg-trace">Trace</a>: column headings keep clear of each other in every brand, step names have more room on a wide screen, and the time axis is never empty.</li>
+        <li><b>Fixed</b>Durations and token counts use the same decimal mark as the prices beside them.</li>
+        <li><b>Fixed</b><a href="c.html?c=vg-suggest-doc">Suggested edits</a>: no dead “Accept 0 of 1” button when the last change has to be read on its own.</li>
+        <li><b>Fixed</b><a href="c.html?c=vg-canvas-layout">Canvas layout</a> keeps the capitals of the names you give its two panes.</li>
+        <li><b>Better</b>Install lines show the whole address, down to the part’s name, and the home page has one install block instead of two.</li>
+        <li><b>Better</b><a href="c.html?c=vg-drawer">Drawer</a>, <a href="c.html?c=vg-dialog">dialog</a> and <a href="c.html?c=vg-command-palette">command palette</a> are shown open, over a page, on their card and on a phone. Their events are in the reference.</li>
+        <li><b>Fixed</b><a href="c.html?c=vg-kinetic-scene">Kinetic scene</a>: the outline around the word that waited goes once you approve.</li>
+      </ul>
+    </li>
+    <li>
+      <h2><time datetime="2026-12-22">22 December 2026</time></h2>
+      <ul>
+        <li><b class="new">New</b>62 parts in five libraries: <a href="c.html?c=vg-button">controls</a>, <a href="c.html?c=vg-text-field">inputs</a>, <a href="c.html?c=vg-week">data</a>, <a href="c.html?c=vg-drawer">layers</a> and <a href="c.html?c=vg-spoken-line">act</a>, which makes any words on a page fly to what they change.</li>
+        <li><b class="new">New</b><a href="themes.html?brand=lapcount">Lapcount</a>, a ninth brand: a graphite measuring desk with a ruler, tracks and a playhead.</li>
+        <li><b>Better</b>Each brand has its own silhouette: page, frame, card header, title and buttons, as well as colour, type and motion.</li>
+        <li><b class="new">New</b><a href="brand.html">Brand</a>: make a brand of your own on real parts, check its contrast, copy it as one stylesheet.</li>
+        <li><b class="new">New</b>Every part page has a <a href="c.html?c=vg-approval">props panel</a> beside the preview: change a value, and the part and the code follow.</li>
+        <li><b class="new">New</b>All 159 parts have a typed React wrapper and install with <a href="start.html#react">one line</a>.</li>
+        <li><b class="new">New</b>The search finds blocks and pages as well as parts, and knows more everyday words: money, approve, voice, waiting.</li>
+        <li><b class="new">New</b>The home page has a shortlist of ten flagship parts and a way to jump to a library.</li>
+        <li><b>Better</b>The <a href="themes.html">nine brands</a> are shown on one live screen of real parts: press one and it changes.</li>
+        <li><b>Better</b>The home page opens on the <a href="c.html?c=vg-kinetic-scene">kinetic scene</a>, playing, with its own pause and replay.</li>
+        <li><b>Better</b>The states of a part are drawn at a size you can read, and reference tables read row by row on a phone.</li>
+        <li><b>Better</b>The mock agent can ask again when an approval ran out before its action started.</li>
+        <li><b>Fixed</b>Pages no longer jump to a preview, or lose the keyboard focus to one, while they load.</li>
+        <li><b>Fixed</b>A wrong currency or locale no longer leaves a part blank: it formats what it can and warns once.</li>
+        <li><b>Fixed</b>Pausing the kinetic scene no longer wipes the words in flight.</li>
+        <li><b>Fixed</b>An email draft’s attachments no longer hide behind the send bar.</li>
+        <li><b>Fixed</b>On a phone, all five sections fit in the top bar, and the run table stays inside the page.</li>
+      </ul>
+    </li>
+    <li>
+      <h2><time datetime="2026-12-21">21 December 2026</time></h2>
+      <ul>
+        <li><b class="new">New</b>This site: every part live, with its states, its code in HTML and React, and its reference.</li>
+        <li><b class="new">New</b><a href="blocks.html">Blocks</a>: fourteen whole screens built from the parts.</li>
+        <li><b class="new">New</b><a href="choreography.html">Motion</a>: eight choreographies and four moods to play.</li>
+        <li><b class="new">New</b><a href="start.html">Start</a>: three steps, then install, tokens, theming, brands and React, one tab each.</li>
+        <li><b class="new">New</b><a href="llms.txt">llms.txt</a>: an index of every part for coding agents.</li>
+        <li><b>Better</b>A preview that does not load tries again, then says so and offers a button.</li>
+        <li><b>Fixed</b>Eleven faults in the parts, among them a budget’s wording once finished, the amount on an approval, and long email subjects that did not wrap.</li>
+      </ul>
+    </li>
+    <li>
+      <h2><time datetime="2026-12-19">19 December 2026</time></h2>
+      <ul>
+        <li><b class="new">New</b>The foundation: design tokens, light and dark, and the receipt, the part the others were modelled on.</li>
+        <li><b class="new">New</b><a href="index.html?lib=agent">Agent</a>, <a href="index.html?lib=presence">Presence</a> and <a href="index.html?lib=states">States</a>: the first three libraries.</li>
+        <li><b class="new">New</b><a href="index.html?lib=client">Client</a>: twelve parts for the customer’s side, on a phone.</li>
+        <li><b class="new">New</b><a href="index.html?lib=kinetic">Kinetic</a>: words that become actions you can watch, stop and take back, on screen or by voice.</li>
+        <li><b class="new">New</b>Four moods: the way a customer writes sets the pace of the scene.</li>
+        <li><b class="new">New</b><a href="themes.html">Brands</a>: five packs beside the default, then Wobble and Atlas Air. A brand can dress a whole page or a single element.</li>
+        <li><b class="new">New</b><a href="index.html?lib=chat">Chat</a>, <a href="index.html?lib=genui">GenUI</a>, <a href="index.html?lib=canvas">Canvas</a>, <a href="index.html?lib=observe">Observe</a> and <a href="index.html?lib=motion">Motion</a> libraries.</li>
+        <li><b class="new">New</b>A React registry in the shadcn format, starting with 24 wrappers.</li>
+        <li><b>Better</b>Dates, amounts and 24-hour time follow one locale setting for the whole kit.</li>
+      </ul>
+    </li>
+  </ol>
+</main>
+</body>
+</html>

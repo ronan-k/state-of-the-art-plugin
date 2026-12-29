@@ -1,0 +1,52 @@
+<vg-example id="overview" title="Saved in place" note="The new value shows at once, then Saving…, then Saved for two seconds. If the save fails the field reopens with what was typed, says why, and offers Retry. Enter saves, Escape cancels." card>
+  <div class="ex-panel ex-medium ex-stack">
+    <vg-inline-edit id="ie-note" label="Internal note" value="Customer sent photos of the damage" placeholder="Add a note"></vg-inline-edit>
+    <vg-inline-edit id="ie-ref" label="Carrier claim number" placeholder="Add a claim number" maxlength="24"></vg-inline-edit>
+  </div>
+  <div class="ex-bar" data-nocode data-nocard>
+    <button type="button" id="ie-fail" aria-pressed="true">Fail the next save</button>
+    <p class="ex-ev" id="ie-ev">Edit a field to see the events.</p>
+  </div>
+  <script type="module">
+    // Your request; throw an Error with a readable message to show it in the field.
+    const save = async (value, { previous }) => {
+      await new Promise((r) => setTimeout(r, 900));
+      if (window.failNext) { window.failNext = false; throw new Error('Order #4821 is locked while Finance reviews it.'); }
+    };
+    document.getElementById('ie-note').save = save;
+    document.getElementById('ie-ref').save = save;
+  </script>
+  <script type="module" data-nocode>
+    window.failNext = true;
+    const b = document.getElementById('ie-fail');
+    const ev = document.getElementById('ie-ev');
+    b.addEventListener('click', () => { window.failNext = !window.failNext; b.setAttribute('aria-pressed', String(window.failNext)); });
+    for (const el of document.querySelectorAll('vg-inline-edit')) {
+      el.addEventListener('vg-saved', (e) => { ev.textContent = `vg-saved ${JSON.stringify(e.detail)}`; });
+      el.addEventListener('vg-save-failed', (e) => { ev.textContent = `vg-save-failed ${JSON.stringify(e.detail)}`; b.setAttribute('aria-pressed', 'false'); });
+    }
+  </script>
+</vg-example>
+
+<vg-example id="waiting" title="Saving" note="While the save is in flight the new value is already shown, marked as saving. Set state=&quot;saving&quot; to show it from markup.">
+  <div class="ex-panel ex-medium">
+    <vg-inline-edit label="Internal note" value="Carrier accepted the claim; refund of 84,00 € sent to the Visa ending 4410" state="saving"></vg-inline-edit>
+  </div>
+</vg-example>
+
+<vg-example id="failed" title="Not saved" note="A failed save keeps the field open with the typed text and says why, in words. Retry sends it again.">
+  <div class="ex-panel ex-medium">
+    <vg-inline-edit id="ie" label="Carrier claim number" value="CR-2219-8804" state="failed"
+      error="Order #4821 is locked while Finance reviews it."></vg-inline-edit>
+  </div>
+  <script type="module">
+    // Retry calls save again; this one goes through.
+    document.getElementById('ie').save = () => new Promise((r) => setTimeout(r, 600));
+  </script>
+</vg-example>
+
+<vg-example id="long" title="A long value" note="A long note wraps in its read view instead of running off the panel.">
+  <div class="ex-panel ex-medium">
+    <vg-inline-edit label="Internal note" value="Customer says the box looked fine but the lamp base has a crack right across it, and she cannot use the lamp. She prefers a refund to a replacement, on the Visa ending 4410, and does not want to send the lamp back."></vg-inline-edit>
+  </div>
+</vg-example>
