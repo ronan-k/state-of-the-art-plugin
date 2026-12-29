@@ -1,0 +1,4 @@
+date,amount,label,ref,correction
+2026-12-03,"-40,00",RETRAIT DAB,,two real withdrawals the same day: keep both
+2026-12-05,"-59,00",PRLV ENERGIE,R1004,belongs to November
+2026-12-09,"-3,20",FRAIS TENUE DE COMPTE,,charged twice by the bank: refund asked on 2026-12-11

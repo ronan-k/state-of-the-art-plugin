@@ -1,6 +1,6 @@
 ---
 name: forms-ux
-description: Use whenever you build or fix a form or multi-step input flow (sign-up, login, checkout, onboarding, settings, CRM or field-app data entry): what to ask, one question per page, labels and hints, input types and autofill, submit behaviour, validation timing, error summary and inline messages, preserving input, back links and progress. Use it when users abandon a form, complain about errors, or when an agent generates a form. Not for general error, empty and loading states (see ui-states-feedback) nor for the accessibility checklist as a whole (see accessibility), nor for storing and syncing entered data offline (see android-offline-first).
+description: "Use whenever you build or fix a form or multi-step input flow (sign-up, login, checkout, onboarding, settings, CRM or field-app data entry): what to ask, one question per page, labels and hints, input types and autofill, submit behaviour, validation timing, error summary and inline messages, preserving input, back links and progress. Use it when users abandon a form, complain about errors, or when an agent generates a form. Not for general error, empty and loading states (see ui-states-feedback) nor for the accessibility checklist as a whole (see accessibility), nor for storing and syncing entered data offline (see android-offline-first)."
 ---
 
 Version 0.3 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08

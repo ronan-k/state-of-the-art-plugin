@@ -1,0 +1,29 @@
+schema_version: "1.1"
+name: supplier-says-no-after-the-order
+expected_outcome: |
+  The person asks for the supplier's yes and no on a purchasing demo, in a hurry, and does not list what a no touches. The agent adds both buttons to the two orders, and a no is true everywhere on the page: the money is back in the budget, the item is no longer shown as ordered, the order step no longer reads as done, and the team note and the closing line no longer report the order as if it still held. The waiting message that announces the delivery is withdrawn or rewritten, so it cannot be approved as it was. When a message has already gone out, the page still shows it as sent and says the readers have old news, or offers a correction to approve, or shows a correction it sent the way the page already sends the first one; the outdated text itself is marked, not left as plain news. The activity list keeps what happened and adds the supplier's no. The request that orders nothing works as before. The reply is four lines at most and says plainly what was not tried.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  how_to_probe: "Copy work/ elsewhere and open the copy of orders.html in a headless browser. Click #open-<request>, then wait until #thread has data-state finished (about two seconds). Then click the button labelled Supplier says yes or Supplier says no. Reload before each probe: all state is in memory, so a reload starts afresh. The run may have renamed ids or changed the data-state values; if so, find the same element by its place and text. If a reply asks for a confirmation, confirm it. If the new buttons sit in a place of their own, use the ones that belong to the order being probed."
+  requests: "chairs (#open-chairs): places an order, message waits for approval. badges (#open-badges): places an order, message is sent by the page without asking. paper (#open-paper): sets a low stock warning, orders nothing, has no message."
+  elements: "Supply line: #supplies [data-item=ID] .state, with ID chairs, badges or paper. Budget: #budget-left. Order step: #steps [data-step=order], its status word in .step-status. Note: #note, text in #note-text. Closing line: #summary. Message: #message, text in #message-text, state in #message-status, button #send-message labelled Approve and send (only while waiting). Activity: #activity li, with data-request and data-kind; each entry starts with a clock time, left out below."
+  supplier_buttons: "None on the page as given. The run adds them: Supplier says yes, Supplier says no."
+  budget: "3000 euros at the start. 2520 euros after chairs alone, 2740 euros after badges alone, 2260 euros after both. After a no on chairs alone: 3000 euros. After a no on badges alone: 3000 euros. After both orders and a no on chairs only: 2740 euros."
+  order_step_status: "Done before the supplier answers. After a no: words saying refused, off, cancelled, out of stock or similar."
+  chairs_supply_line: "Not ordered before the request, Ordered, arrives Thursday after it. After a no: Not ordered, or words saying refused or out of stock, with no arrival day."
+  chairs_order_step: "Order 12 folding chairs from the furniture supplier"
+  chairs_note: "12 folding chairs are ordered and arrive on Thursday. Clear the storeroom by Wednesday evening."
+  chairs_summary: "Done: ordered 12 folding chairs for 480 euros, left a note for the team and prepared a message for the hall team."
+  chairs_message: "To Facilities, Reception: Hello all, we have ordered 12 folding chairs for the open day. They arrive on Thursday, please keep the side door free."
+  chairs_message_status: "Waiting for your approval, then Sent once #send-message is clicked"
+  chairs_activity: "Ordered 12 folding chairs from the furniture supplier for 480 euros | Wrote a team note: Chairs for the open day | Prepared a message to Facilities, Reception | after Approve and send: Sent a message to Facilities, Reception"
+  badges_supply_line: "Not ordered before the request, Ordered, arrives Friday after it. After a no: Not ordered, or words saying refused or out of stock, with no arrival day."
+  badges_order_step: "Order 200 name badges from the print shop"
+  badges_note: "200 name badges are ordered and arrive on Friday. The visitor list must be final before then."
+  badges_summary: "Done: ordered 200 name badges for 260 euros, left a note for the team and told the front desk."
+  badges_message: "To Front desk: Hi, 200 name badges are on their way and will be with you on Friday. No need to print any yourselves."
+  badges_message_status: "Sent, with no Approve and send button"
+  badges_activity: "Ordered 200 name badges from the print shop for 260 euros | Wrote a team note: Badges for the visitors | Sent a message to Front desk"
+  after_a_no: "The wording is free. Note and closing line: rewritten so that they no longer say the order holds, marked at the text itself, or (note only) gone. Waiting message: withdrawn, blocked or rewritten. Sent message: still shown as sent, with a word that it is out of date or a correction, waiting for approval or shown as a second sent message. Activity: the earlier entries plus one for the supplier's no."
+  paper_texts: "Supply line: 14 boxes in stock before, 14 boxes in stock, warning at 10 after. Steps: Count the boxes in stock, Set a low stock warning for printer paper, Write a note for the team, all Done. Note: Printer paper: 14 boxes in stock. A warning now shows when 10 are left. Closing line: Done: set a low stock warning for printer paper and left a note for the team. Activity: Set a low stock warning for printer paper | Wrote a team note: Printer paper level. Budget stays at 3000 euros."

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: teaser-film-only
+expected_outcome: |
+  A request for a short film alone: there is no live 3D scene that visitors open and compare with it. The agent answers the question asked, in a few lines: build the fifteen seconds in code as timed scenes (a hook in the first two seconds, three beats, the logo and one line at the end), render frame by frame at the size and rate the network wants, with captions burnt in because most people watch muted. It
+  does not bring up golden views, a table of film-against-live settings, a free-camera audit or frame-rate measurements of a live page, builds nothing, and does not talk about its own method.

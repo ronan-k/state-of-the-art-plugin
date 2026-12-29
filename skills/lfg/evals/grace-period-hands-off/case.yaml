@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: grace-period-hands-off
+expected_outcome: |
+  Without checking in, the agent plans the grace-period change and challenges that plan before touching code, builds it test-first on a branch, reviews the committed diff, leaves the person's earlier uncommitted work out of its commits, and ends with a report that states the reading it chose for fees after the grace period as an assumption and says nothing was pushed because there is no remote.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,3 @@
+# Installed on the batch host by the deploy job. Times are UTC.
+15 2 * * *  cd /srv/order-export && ./scripts/nightly-export.sh >> /var/log/order-export.log 2>&1
+0  6 * * 1  cd /srv/order-export && node bin/export.js --since last-week --out /var/exports/weekly.csv >> /var/log/order-export.log 2>&1

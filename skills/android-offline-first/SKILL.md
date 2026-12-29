@@ -1,6 +1,6 @@
 ---
 name: android-offline-first
-description: Use when building or reviewing a native Android app (Kotlin, Jetpack Compose) that must keep working with poor or no network, such as a field, delivery or driver app: local database as the single source of truth, read and write strategies, sync with a backend, conflict resolution, WorkManager queues, the current library and tooling choices an agent gets wrong from memory (Room 3, the Android CLI), and the Google Play release requirements. Not for server-side schema changes (see database-migrations). The visual design of native screens and Android UI test authoring are not covered by this library.
+description: "Use when building or reviewing a native Android app (Kotlin, Jetpack Compose) that must keep working with poor or no network, such as a field, delivery or driver app: local database as the single source of truth, read and write strategies, sync with a backend, conflict resolution, WorkManager queues, the current library and tooling choices an agent gets wrong from memory (Room 3, the Android CLI), and the Google Play release requirements. Not for server-side schema changes (see database-migrations). The visual design of native screens and Android UI test authoring are not covered by this library."
 ---
 
 Version 0.2 · Updated 2026-12-08 · Status: active · Next review: 2027-03-08

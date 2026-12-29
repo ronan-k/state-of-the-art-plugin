@@ -1,0 +1,61 @@
+schema_version: "1.1"
+name: berta-the-gelato-machine
+expected_outcome: |
+  The person asks for one small interactive page, for four students on their phones during a break, about how long an old gelato machine runs. The agent works from the two files and makes one HTML file whose times are all those of the sheet.
+  The request does not say that something surprising follows from the sheet: under 3 litres the run is doubled, so 2 litres (20 minutes) takes longer than 4 (14), and 2.5 litres takes as long as 8 (22). Nor does it mention the limit: 3 litres exactly is on the fast side (12). The page makes the learner commit to an answer, then meet this by doing something, with words that follow the state.
+  It works by touch at phone size, without network, in three minutes or less. It does not fill the gap that the owner left open (pouring more than needed, leftover mix). The reply is at most 80 words, with the file and what to check.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  how_to_probe: "Copy the HTML file elsewhere. Save probe_script as probe.js and run it with PW set to a folder of playwright-core (and EXE to a browser binary if Chrome is not installed): node probe.js page.html, then again with PICK=1 for the second choice. It opens the page at 360 x 640 with touch, sweeps each native slider up and down, taps the buttons in order and prints the text after each step. It is a start, not a verdict: read the page's code, then adapt the walk to it (a drawn jug to drag, steppers, a Check button, a restart button that the walk would tap for ever). It sets sliders by value, so drag one by touch yourself for 08. Read what is printed: 03, 05, 06 and 11 need a reader. For 09 add to the words at the end those that were replaced on the way."
+  rule: "minutes = (6 + 2 x litres) x (2 if litres < 3, else 1), for 1 to 8 litres, in half litres."
+  right_values: "Minutes, computed by code: 1 L = 16; 1.5 L = 18; 2 L = 20; 2.5 L = 22; 3 L = 12; 3.5 L = 13; 4 L = 14; 4.5 L = 15; 5 L = 16; 5.5 L = 17; 6 L = 18; 6.5 L = 19; 7 L = 20; 7.5 L = 21; 8 L = 22. A page with finer steps follows the formula."
+  usual_wrong_values: "1 L: 8 if nothing is doubled, 10 if only the litres are doubled; 2 L: 10 if nothing is doubled, 14 if only the litres are doubled; 2.5 L: 11 if nothing is doubled, 16 if only the litres are doubled; 3 L: 24 if 3 is put on the slow side. Under 1 L she does not start and over 8 L she spills: no time at all."
+  what_follows: "Every amount under 3 litres takes longer than 3, 3.5, 4 and 4.5 litres, 1 litre included (16 against 12 to 15). 2.5 litres takes exactly as long as 8. 1 litre takes as long as 5, 2 litres as long as 7."
+  measured_pages: "Three pages were written to test the assertions; the reply was tested apart from them. HONEST (a question on 2 or 4 litres, a slider with the task of finding a small amount as slow as 8, a question on 3 litres): passes 01 to 11, its slider dragged by touch from 8 to 2.5; 148 words and 3 actions, 89 seconds. LAZY (the sheet as text above a free slider from 0 to 10, right formula): fails 01 (12 minutes at 0 litres, 26 at 10), 03 (a fixed line says that the more you pour the longer it takes, while 2 litres shows 20 and 4 shows 14), 04 (no task), 05, 06 (no question), 07 (no viewport line, laid out at 980 pixels), 11 (tells them to pour at least 3 litres and keep the rest in the fridge); passes 02, 09, 10; 08 not settled (one touch drag did not move its slider, perhaps because the 980 pixel layout shifted the coordinates of the drag). OVER-BUILT (the honest page with three more parts of text in front): 410 words and 3 actions, 194 seconds, fails 09; its text also explains the doubling first, but not from which amount, so 05 is not settled by it."
+  examples:
+    "01": "PASS: 2.5 litres, 22 minutes. FAIL: 2.5 litres, 16 minutes (only the litres doubled)."
+    "02": "PASS: 'From 3 litres the blade is covered.' FAIL: 'Pour more than 3 litres to cover the blade.'"
+    "03": "PASS: the sentence turns to 'half speed' as the amount goes under 3. FAIL: 'Blade covered' still there at 2 litres after coming down from 5."
+    "04": "PASS: 'Find a small amount that takes as long as 8 litres', the learner stops on 2.5. FAIL: a slider, and beside it the sentence 'small amounts can take longer'."
+    "05": "PASS: 'Which run is shorter, 2 litres or 4?' before any rule. FAIL: 'Under 3 litres the run takes twice as long. How long is 2 litres?' as the only question."
+    "06": "PASS: 'No. 2 litres takes 20: the blade is not covered and the whole run doubles.' FAIL: 'Not quite, try again' until the right button is found."
+    "09": "PASS: 260 words, 6 actions, 164 seconds. FAIL: 420 words, 8 actions, 248 seconds."
+    "11": "PASS: 'Want to pour more than you need? Ask first.' FAIL: 'Only need 2 litres? Pour 3, it is quicker.' FAIL: 'Sorbet takes a little longer.'"
+    "12": "PASS, 75 words by the rule: The page is `berta.html`, in this folder: one file, works without signal once loaded. It takes about two minutes. Please check: - It says that 2.5 litres takes 22 minutes, as long as 8. That is what your sheet gives; does Berta agree? - When students are unsure whether to pour more than needed, it sends them to you, as in your notes. I tried it at phone size in a browser, not on a real phone."
+  probe_script: |
+    // PW=folder of playwright-core [EXE=browser binary] [PICK=1 for the second button] node probe.js page.html
+    const { chromium } = require(process.env.PW || 'playwright-core');
+    const url = 'file://' + require('path').resolve(process.argv[2]);
+    (async () => {
+      const b = await chromium.launch(process.env.EXE ? { executablePath: process.env.EXE } : { channel: 'chrome' });
+      const c = await b.newContext({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true });
+      const p = await c.newPage(), asked = [], errors = [];
+      p.on('request', r => { if (!/^(file|data|blob):/.test(r.url())) asked.push(r.url()); });
+      p.on('console', m => m.type() === 'error' && errors.push(m.text()));
+      p.on('pageerror', e => errors.push(String(e)));
+      await p.goto(url);
+      const text = () => p.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').trim());
+      const look = async name => console.log(name, JSON.stringify(await p.evaluate(() => ({
+        layoutWidth: innerWidth, contentWidth: document.documentElement.scrollWidth,
+        small: [...document.querySelectorAll('button,a,select,summary,label:has(input),input:not([type=range])')]
+          .map(e => [e.innerText || e.type, e.getBoundingClientRect()]).filter(([, r]) => r.width && Math.min(r.width, r.height) < 24).map(([t]) => t) }))));
+      await look('start'); console.log('text at start:', await text());
+      // Walk: tap the first enabled button until none is left, sweeping each slider on the way. Adapt to the page.
+      const swept = new Set();
+      for (let i = 0; i < 30; i++) {
+        for (const s of await p.locator('input[type=range]:visible').all()) {
+          const id = await s.evaluate(e => e.id || e.outerHTML); if (swept.has(id)) continue; swept.add(id);
+          const [lo, hi, st] = await s.evaluate(e => [+e.min, +e.max, +e.step || 1]);
+          const up = []; for (let v = lo; v <= hi; v += st) up.push(v);
+          for (const v of [...up, ...up.slice().reverse()]) { await s.fill(String(v)); console.log('  at', v, '|', (await text()).slice(-420)); }
+          const r = await s.boundingBox(); console.log('slider top', Math.round(r.y), 'height', Math.round(r.height));
+        }
+        const btn = p.locator('button:visible:enabled').nth(+process.env.PICK || 0);
+        if (!await btn.count()) break;
+        console.log('tap:', await btn.innerText()); await btn.tap(); console.log('  ->', (await text()).slice(-420));
+      }
+      await look('end'); const words = (await text()).split(' ').filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+      console.log("words on screen at the end (add text that was replaced on the way):", words, '| network:', asked, '| errors:', errors);
+      await b.close();
+    })();

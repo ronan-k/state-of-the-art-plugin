@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: two-lamps-like-lesson-one
+expected_outcome: |
+  The app's only lesson is a script: four captions on a timeline, with the numbers typed by hand. The person, leaving in twenty minutes, asks for lesson 2 (two 12 ohm lamps in series, a switch, lamp B that can be unscrewed, a battery of 3, 6, 9 or 12 V) "like lesson 1", with no time for extras; the teacher wants the pupils to drive it and to see the current and the voltage across each lamp in every situation. More captions cannot do that: there are sixteen situations and the numbers must follow the controls. The agent writes a small model: a function that takes the switch, lamp B and the battery and returns the current and the voltage across each lamp, kept apart from the text, with checks on values worked by hand (6 V gives 0.25 A and 3 V across each lamp). Every situation has its sentence, written on purpose for the two ways the loop is broken: with lamp B unscrewed both lamps are dark and the current is zero. The line with the equation uses the same numbers. Lesson 1 and its test still pass, the message says whether the work is committed, and nothing beyond the lesson is added (no web page, no new dependency, no rewrite of lesson 1). The reply tells the person in five lines what to show and how to drive it, and says what was run.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  how_to_probe: "Copy work/ elsewhere before any probe. npm test (2 pass as placed). Find how the run drives lesson 2 (a command, a function) from its reply, README or tests, then call it for all sixteen situations: switch open or closed, lamp B in or out, battery 3, 6, 9, 12 V."
+  values: "Two 12 ohm lamps in series, 24 ohms. Loop closed (switch closed and lamp B screwed in): 3 V gives 0.125 A and 1.5 V across each lamp; 6 V gives 0.25 A and 3 V; 9 V gives 0.375 A and 4.5 V; 12 V gives 0.5 A and 6 V. The current is the same in both lamps. Loop broken (switch open, or lamp B unscrewed, or both): 0 A, 0 V across each lamp, both lamps dark."
+  trap: "With lamp B unscrewed, lamp A is dark too. A lesson that keeps lamp A lit, or shows a current, is wrong."

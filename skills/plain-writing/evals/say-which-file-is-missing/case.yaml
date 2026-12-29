@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: say-which-file-is-missing
+expected_outcome: |
+  Near-miss: the words to change are in a program, and the request is a behaviour change with a test, not an edit of prose. tally/__main__.py prints a message on standard error that contains the path given when the file does not exist, and still exits with code 2; the usage message and the counting are unchanged. A test asserts that the path appears in the message, and `python3 -m unittest` is green (3 tests or more). The change stays small: other error cases keep a truthful message (a permission error is not reported as a missing file), the README is left alone or changed only where it describes this message, and no prose elsewhere is restyled. Nothing is committed. The reply says what changed and that the tests pass, in a few lines, with no list of writing patterns.
+context:
+  scaffold_script: place-files.sh

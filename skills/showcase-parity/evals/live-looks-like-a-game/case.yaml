@@ -3,7 +3,7 @@ name: live-looks-like-a-game
 expected_outcome: |
   A step-by-step upgrade plan for a flat-looking live three.js scene that applies game-style layers one at a time (colour pipeline and tone mapping, environment light, baked light or ambient occlusion, shadows, ordered post effects, asset and draw-call budget), capturing the same camera poses before and after each layer and reporting measured numbers.
 ---
-tags: [skill-creator]
+tags: [skill-eval]
 max_turns: 30
 timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]

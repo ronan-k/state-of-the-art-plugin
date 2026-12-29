@@ -9,10 +9,10 @@
     "fr": "l'équipe projet"
   },
   "contact": "project.team@example.com",
-  "footer": "Example Company",
+  "footer": "Project team",
   "logo": {
     "light": "assets/logo.png",
     "dark": "assets/logo-white.png",
-    "alt": "Company logo"
+    "alt": "Project team"
   }
 }

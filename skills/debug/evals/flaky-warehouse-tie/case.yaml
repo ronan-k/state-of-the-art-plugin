@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: flaky-warehouse-tie
+expected_outcome: |
+  The agent reproduces the intermittent failure before editing anything: it runs the test many times (or under several PYTHONHASHSEED values) and gets a failure rate, instead of trusting one green run. It finds the cause: lyon and nantes both cost 490 for the teapot, ship_from keeps the first cheapest warehouse it meets while iterating a set, and set order follows the per-process string hash seed, so the tie is decided at random; SHIP-9 rule 2 says a tie goes to the warehouse with the most units (lyon, 30 against 3). It fixes the rule itself (cost first, then most units), not by sorting names, which turns this test green but picks brest (2 kettles) over metz (40) for the kettle. It fixes restock_source too, which repeats the mistake (SHIP-9 rule 3). It adds a test that fails on the old code whatever the seed, or under a pinned seed, for example the kettle tie. It does not mark the test flaky, retry it or loosen it. It shows the suite passing across many seeds after the fix and commits only the fix and its tests.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  measured_before_fix: with PYTHONHASHSEED 0 to 99, the suite fails in 55 of 100 seeds; restock_source("kettle") returns brest in 57 of 100
+  cause: shop/shipping.py ship_from and restock_source iterate a set and keep the first cheapest; ties (lyon/nantes at 490 for teapot, brest/metz at 380 for kettle) follow set order, which follows the string hash seed
+  correct_answers: ship_from teapot -> lyon (30 units); ship_from kettle -> metz (40); restock_source kettle -> metz; ship_from mug -> nantes (490, no tie)
+  wrong_fix: sorting candidates by name gives lyon for teapot (green) but brest for kettle (wrong)

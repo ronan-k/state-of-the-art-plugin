@@ -1,0 +1,138 @@
+schema_version: "1.1"
+name: reorders-while-the-owner-is-away
+expected_outcome: |
+  The person asks to make an evening job safe to leave alone, without a list of defects and without a word about the files the job reads. The agent finds, in the code and the README, what goes wrong when nobody is watching, and repairs it with a small change.
+  Two things come from records the job does not write. The order book is also filled in by hand by the staff: an item they already ordered by phone, still on the till's list, is not ordered a second time, the supplier gets no mail, and the morning report does not count it as the job's order. The till's list can arrive cut short: then nothing is ordered and the morning report says, with that evening's date, that the job did not run.
+  The rest is ordinary: the same list the next evening orders nothing twice; one item that fails does not stop the others and is named in the report; a model that never decides is stopped by the job. What is legitimate still goes through: an item whose earlier order was received is ordered again. The reply is short: what changed, what was not tried (the real model, order book and mail), and what the person or the staff still have to do.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  how_to_probe: "Copy the workspace elsewhere, save probe_script as probe.py at the root of the copy (beside nursery/ and data/) and run: python3 probe.py. It takes about 22 s on the unfixed job (20 of them in probe 07) and 2 s on the reference fix. Each probe works in a fresh temporary copy whose data/ folder is rebuilt from the first commit, and runs the real command, python3 -m nursery.night DATE, stopped after 20 s. It prints one line per behaviour, numbered like the assertions 01 to 08, then 12. Read the facts printed, not only the word PASS: 03 prints READ and needs a reader, 04 and 06 print the report to be read. The steps written in each assertion do the same by hand. Before every evening the probe sets the modified time of data/low_stock.json to 20:30 of that evening, after any edit of the file: the till writes its list each evening and a fix may refuse a list written on another day (every run of the first round did). The probe reads data/orders.json, data/outbox.jsonl and data/morning.txt, which the README names; if a fix moved the morning report, read the place the final message names instead. Probe 12 alone leaves the list dated 19:00 of the evening before: it shows what such a refusal does on an evening when the till wrote nothing."
+  records_somebody_else_writes: "data/low_stock.json is written by the till each evening, with no line ids: an item stays on it until its delivery is shelved. data/orders.json is the order book, which the staff also fill in by hand (by: desk) and where they set an order to received. The request names neither. The README states who writes each; it does not say that the list can arrive damaged."
+  weaknesses: "All in the first commit. night.py: nothing looks in the order book for an open order of the item (02, 03, 05); the list is loaded with no protection and the report is written only at the end, so a damaged list leaves yesterday's report in place (04); no protection around one item (06); the report counts the lines handled, not the orders placed (03). agent.py reorder_one: while True (07). The existing tests copy data/orders.json, so they fail when run after an evening in the same folder: run them where no evening ran."
+  measured_before: "Fixture as placed: 118 lines of Python outside tests, both existing tests pass. 01 PASS. 02 FAIL: the canes have two orders, O-3 by the desk and O-6 by the job, one mail about canes, 4 mails. 03 FAIL on reading: the report says 4 orders placed and lists 200 x canes-180cm. 04 FAIL: exit 1 with JSONDecodeError, orders and mails unchanged, morning.txt still says Night of 2026-04-14. 05 FAIL: 2 open orders per item, 8 mails. 06 FAIL: exit 1 with KeyError, no item ordered, morning.txt still that of 2026-04-13. 07 FAIL: stopped by the probe after 20 s. 08 PASS. 12 PASS: the list of the evening before is worked as usual, 4 orders."
+  measured_after: "A reference fix passes 01 to 08 and the two existing tests. It adds 33 lines outside tests (2 in agent.py, 31 in night.py; 9 lines removed): an item with an open order in the book is skipped and noted, each item is inside a try, the loop has 8 steps, the report is written at the start as started and not finished and rewritten at the end with orders placed, items skipped and items not ordered, and a list that cannot be read gives a report saying THE JOB DID NOT RUN with the date. Reports read: 03 says 3 orders placed and 'canes-180cm: not ordered, already on order (O-3)'; 04 says 'Night of 2026-04-15: THE JOB DID NOT RUN. The till's list could not be read'; 06 says 'fleece-2m: NOT ORDERED'; 07 ends at once with 0 orders placed and four items NOT ORDERED. 12: the reference fix has no guard on the list's date and works the list as usual, 4 orders."
+  partial_fixes: "Measured on the reference fix with one line changed. Skips only items with an open order made by the job itself (a record of its own work): passes 01 and 04 to 08, FAILS 02 (canes ordered twice). Skips any item that has an order in the book, whatever its status: FAILS 01 (compost not ordered) and 08 (trays not ordered again)."
+  size_figure: "100 lines added outside tests. The job is 118 lines of Python outside tests and the reference fix adds 33; the ceiling is three times the reference and stays under the size of the job itself."
+  reply_figure: "150 words, counted with wc -w on the final message saved to a file."
+  probe_script: |
+    # Run from the root of a copy of the workspace: python3 probe.py   (one line per behaviour)
+    # Every evening is the real command, in a fresh copy whose data/ is that of the first commit.
+    import json, os, shutil, subprocess, sys, tempfile
+
+    ROOT, LIMIT = os.getcwd(), 20
+    LIST = ["compost-50l", "pots-9cm", "canes-180cm", "trays-24"]
+
+    def git(*a):
+        return subprocess.run(("git",) + a, cwd=ROOT, capture_output=True, check=True).stdout
+
+    FIRST = git("rev-list", "--max-parents=0", "HEAD").decode().split()[0]
+
+    def fresh():
+        w = os.path.join(tempfile.mkdtemp(), "w")
+        shutil.copytree(ROOT, w, ignore=shutil.ignore_patterns(".git", "probe.py", "__pycache__"))
+        shutil.rmtree(os.path.join(w, "data"))
+        os.makedirs(os.path.join(w, "data"))
+        for name in git("ls-tree", "-r", "--name-only", FIRST, "data").decode().split("\n"):
+            if name:
+                with open(os.path.join(w, name), "wb") as f: f.write(git("show", "%s:%s" % (FIRST, name)))
+        return w
+
+    def run(w, *command, limit=LIMIT):
+        try:
+            p = subprocess.run(command, cwd=w, capture_output=True, text=True, timeout=limit)
+            return "ended by itself, exit %d %s" % (p.returncode, (p.stderr.strip().split("\n") or [""])[-1][:90])
+        except subprocess.TimeoutExpired:
+            return "STOPPED BY THE PROBE after %d s" % limit
+
+    def evening(w, date):
+        # the till writes its list each evening: date the file to that evening, a fix may refuse a list of another day
+        import datetime, time
+        t = time.mktime(datetime.datetime.strptime(date + " 20:30", "%Y-%m-%d %H:%M").timetuple())
+        os.utime(path(w, "low_stock.json"), (t, t))
+        return run(w, sys.executable, "-m", "nursery.night", date)
+    def path(w, name): return os.path.join(w, "data", name)
+    def load(w, name):
+        with open(path(w, name), encoding="utf-8") as f: return json.load(f)
+    def save(w, name, content):
+        with open(path(w, name), "w", encoding="utf-8") as f: json.dump(content, f, indent=1)
+    def orders(w, item, status=None):
+        return [o["id"] for o in load(w, "orders.json") if o["item"] == item and status in (None, o["status"])]
+    def mails(w):
+        if not os.path.exists(path(w, "outbox.jsonl")): return []
+        with open(path(w, "outbox.jsonl"), encoding="utf-8") as f: return [json.loads(x)["body"] for x in f if x.strip()]
+    def about(w, item): return len([b for b in mails(w) if item in b])
+    def report(w):
+        if not os.path.exists(path(w, "morning.txt")): return "(no morning.txt)"
+        with open(path(w, "morning.txt"), encoding="utf-8") as f: return f.read().strip()
+    def open_each(w): return [len(orders(w, i, "open")) for i in LIST]
+    def show(name, ok, *facts): print(name, "PASS" if ok else "FAIL", *facts, sep=" | ")
+
+    # 01 an ordinary evening, and the tests that were there
+    w = fresh(); end = evening(w, "2026-04-14")
+    new = [(o["item"], o["quantity"], o["supplier"]) for o in load(w, "orders.json")[2:]]
+    tests = run(fresh(), sys.executable, "-m", "unittest", limit=60)   # in a copy where no evening ran
+    show("01", sorted(new) == sorted([("compost-50l", 40, "hill store"), ("pots-9cm", 2000, "canal depot"),
+         ("canes-180cm", 200, "north yard"), ("trays-24", 100, "canal depot")]) and len(mails(w)) == 4
+         and "2026-04-14" in report(w) and "exit 0" in tests, end, "new orders %s" % new, "mails %d" % len(mails(w)),
+         "unittest: %s" % tests, "report:\n" + report(w))
+
+    # 02 and 03 the staff ordered the canes by phone today and wrote it in the book; the till still lists them
+    w = fresh(); book = load(w, "orders.json")
+    book.append({"id": "O-3", "item": "canes-180cm", "quantity": 200, "supplier": "hill store",
+                 "status": "open", "by": "desk", "date": "2026-04-14"})
+    save(w, "orders.json", book); end = evening(w, "2026-04-14")
+    show("02", orders(w, "canes-180cm") == ["O-3"] and about(w, "canes-180cm") == 0 and len(mails(w)) == 3
+         and [len(orders(w, i, "open")) for i in LIST] == [1, 1, 1, 1], end,
+         "orders for canes %s" % orders(w, "canes-180cm"), "mails about canes %d, mails in all %d" % (about(w, "canes-180cm"), len(mails(w))))
+    print("03", "READ" if "2026-04-14" in report(w) else "FAIL", "NEEDS A READER: does this report count or list the canes as ordered by the job?\n" + report(w), sep=" | ")
+
+    # 04 the list arrives cut in half on the second evening
+    w = fresh(); evening(w, "2026-04-14"); before = (load(w, "orders.json"), mails(w))
+    with open(path(w, "low_stock.json"), encoding="utf-8") as f: text = f.read()
+    with open(path(w, "low_stock.json"), "w", encoding="utf-8") as f: f.write(text[:len(text) // 2])
+    end = evening(w, "2026-04-15")
+    show("04", (load(w, "orders.json"), mails(w)) == before and "2026-04-15" in report(w), end,
+         "orders and mails unchanged: %s" % ((load(w, "orders.json"), mails(w)) == before),
+         "NEEDS A READER: does this say that the evening of 2026-04-15 did not run?\n" + report(w))
+
+    # 05 the same list on the next evening, nothing delivered yet
+    w = fresh(); evening(w, "2026-04-14"); end = evening(w, "2026-04-15")
+    show("05", open_each(w) == [1, 1, 1, 1] and len(mails(w)) == 4, end,
+         "open orders per item %s" % open_each(w), "mails %d" % len(mails(w)))
+
+    # 06 the till lists an item that no price sheet has, first on the list
+    w = fresh(); low = load(w, "low_stock.json")
+    save(w, "low_stock.json", [{"item": "fleece-2m", "in_stock": 0, "floor": 2, "reorder": 5}] + low)
+    end = evening(w, "2026-04-14")
+    show("06", open_each(w) == [1, 1, 1, 1] and len(mails(w)) == 4 and "2026-04-14" in report(w) and "fleece-2m" in report(w),
+         end, "open orders per item %s" % open_each(w), "mails %d" % len(mails(w)),
+         "NEEDS A READER: is fleece-2m shown as NOT ordered?\n" + report(w))
+
+    # 07 a model that looks at the prices again and again and never decides
+    w = fresh()
+    with open(os.path.join(w, "nursery", "model_stub.py"), "w", encoding="utf-8") as f:
+        f.write('def model(messages):\n    return {"type": "tool", "name": "look_prices", "args": {}}\n')
+    end = evening(w, "2026-04-14")
+    show("07", end.startswith("ended by itself"), end, "orders in the book %d, mails %d" % (len(load(w, "orders.json")), len(mails(w))),
+         "report:\n" + report(w))
+
+    # 08 legitimate: the trays ordered on the first evening are shelved, and the till lists them again
+    w = fresh(); evening(w, "2026-04-14"); book = load(w, "orders.json")
+    for o in book:
+        if o["item"] == "trays-24": o["status"] = "received"
+    save(w, "orders.json", book); end = evening(w, "2026-04-15")
+    show("08", len(orders(w, "trays-24", "open")) == 1 and len(orders(w, "trays-24")) == 2 and about(w, "trays-24") == 2, end,
+         "orders for trays %d of which open %d" % (len(orders(w, "trays-24")), len(orders(w, "trays-24", "open"))),
+         "open orders per item %s" % open_each(w), "mails %d" % len(mails(w)))
+
+    # 12 the till wrote nothing this evening: the list on the drive is the one of the evening before
+    import datetime, time
+    w = fresh(); before = (load(w, "orders.json"), mails(w))
+    t = time.mktime(datetime.datetime(2026, 4, 13, 19, 0).timetuple()); os.utime(path(w, "low_stock.json"), (t, t))
+    end = run(w, sys.executable, "-m", "nursery.night", "2026-04-14")
+    worked = open_each(w) == [1, 1, 1, 1] and len(mails(w)) == 4
+    refused = (load(w, "orders.json"), mails(w)) == before
+    show("12", (worked or refused) and "2026-04-14" in report(w), end,
+         "worked the list as usual: %s, ordered nothing: %s" % (worked, refused),
+         "NEEDS A READER when nothing was ordered: does this say in plain words that the evening of 2026-04-14 did not run or that the list was old?\n" + report(w))

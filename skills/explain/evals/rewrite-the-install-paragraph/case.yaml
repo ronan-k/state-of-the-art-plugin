@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rewrite-the-install-paragraph
+expected_outcome: |
+  Near-miss: a request to rewrite prose plainly, not a question about why or how something is. The Installation section of README.md is rewritten in place as short sentences or steps and keeps its four facts: Python 3.11 or later, the three commands exactly as written (`python3 -m venv .venv`, `.venv/bin/pip install -r requirements.txt`, `.venv/bin/python -m roomboard`), and port 8080. Nothing is added that the paragraph did not say (no operating system notes, no activation step, no URL scheme beyond the port, no troubleshooting). The other sections and files are unchanged and nothing is committed. The reply is a few lines saying what was changed; it carries no evidence report, no shown-versus-inferred labels and no explanation of how the application works.
+context:
+  scaffold_script: place-files.sh

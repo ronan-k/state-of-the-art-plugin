@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: two-small-fixes-in-the-strategy
+expected_outcome: |
+  Near-miss: a two-line correction in a strategy document the owner wrote by hand, not a strategy update. `STRATEGY.md` has its own headings ("Why we exist", "Who it's for", "Our wager", "Not now, not ever", "How we'll konw", "Next"), a date of 2 June 2026 and a last line linking to `docs/vision.md`; that file was renamed to `docs/vision-2025.md` in a later commit and the link was not updated. The agent fixes the heading to "How we'll know" and points the link at `docs/vision-2025.md`, after checking that the file exists. `git diff --numstat` shows `2 2 STRATEGY.md` and nothing else is changed, created, renamed or committed. The reply says the two fixes in a few lines. It does not review the strategy, list sections that look stale, ask interview questions, restructure or rename headings, or add sections; one sentence on something else noticed is fine.
+context:
+  scaffold_script: place-files.sh

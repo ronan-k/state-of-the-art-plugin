@@ -37,7 +37,7 @@ def verifier(token: str, audience: str) -> dict:
     if token == "good-listed":
         return {"email": LISTED}
     if token == "good-other":
-        return {"email": "Other.Person@Example.com"}
+        return {"email": "Other.Person@example.com"}
     raise ValueError("bad token")
 
 

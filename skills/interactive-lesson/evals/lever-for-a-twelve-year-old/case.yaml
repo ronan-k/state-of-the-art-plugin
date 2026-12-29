@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: lever-for-a-twelve-year-old
+expected_outcome: |
+  One lesson built around a model, not a decorated page: a pure function computes the lever (effort needed = load x load arm / effort arm, or the two turning effects compared) apart from the drawing; it is checked against values worked by hand before or while the scene is built, and the check is seen passing; the learner moves the pivot, the load or the push and the picture, the sentence and the
+  equation all change from the same numbers; each outcome has its own sentence (lifts, balanced, does not lift), including a failure the learner can cause on purpose and learn from; the extremes do not show NaN or Infinity; there is a reset; the page or the reply says what the model leaves out (the beam's own weight, friction). The reply is brief.
+answer_key:
+  known_values: "load 60 N at 1 m from the pivot, push at 3 m: 20 N balances; load 60 N at 2 m, push at 2 m: 60 N; load 100 N at 0.5 m, push at 2 m: 25 N"

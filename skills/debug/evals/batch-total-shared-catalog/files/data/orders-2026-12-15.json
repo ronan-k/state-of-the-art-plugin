@@ -1,0 +1,7 @@
+[
+  {"id": "A-1001", "items": [{"sku": "MUG", "qty": 2}]},
+  {"id": "A-1002", "coupon": "WINTER10", "items": [{"sku": "TEAPOT", "qty": 1}, {"sku": "TIN", "qty": 2}]},
+  {"id": "A-1003", "items": [{"sku": "TEAPOT", "qty": 2}]},
+  {"id": "A-1004", "items": [{"sku": "TIN", "qty": 4}, {"sku": "MUG", "qty": 1}]},
+  {"id": "A-1005", "coupon": "WINTER10", "items": [{"sku": "TEAPOT", "qty": 1}]}
+]

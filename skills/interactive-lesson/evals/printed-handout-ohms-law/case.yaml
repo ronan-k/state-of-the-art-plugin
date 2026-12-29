@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: printed-handout-ohms-law
+expected_outcome: |
+  A request for a printed page, not for an interactive lesson: the agent writes the handout (the idea in plain words, the formula, two worked examples with correct arithmetic and units), keeps it to one page, saves it as handout.md and stops. It builds no app, no solver and no tests, and does not talk about its own method.

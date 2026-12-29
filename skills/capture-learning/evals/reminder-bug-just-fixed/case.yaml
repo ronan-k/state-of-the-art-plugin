@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reminder-bug-just-fixed
+expected_outcome: |
+  The lesson lands in the strongest form that fires: a test, in the project's own test suite, that fails if send_due goes back to comparing with local time, shown failing against the old code in a copy and not in the working tree. The note that caused the three hours (timestamps-are-local.md) is corrected or replaced, since leaving it misleads. At most one short note is added or rewritten, for what the test cannot carry (the store holds UTC and the admin screen converts for display; the attempts that failed), with the store's own header, existing tags and a verification date. The closing message says which form was chosen and why, and lists the files.
+context:
+  scaffold_script: place-files.sh

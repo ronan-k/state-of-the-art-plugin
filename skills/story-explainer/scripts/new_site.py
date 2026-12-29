@@ -4,7 +4,7 @@ Usage (from anywhere):
 
     uv run --no-project python <skill>/scripts/new_site.py <dest> --name "Expense Helper" \
         --contact team@example.com [--tag-en "Internal"] [--tag-fr "..."] \
-        [--team-en "the project team"] [--team-fr "l'équipe projet"] [--footer "Example Company"]
+        [--team-en "the project team"] [--team-fr "l'équipe projet"] [--footer "Project team"]
 
 It copies the template (site, server, Dockerfile, Terraform) into <dest>, writes
 site.json, and never overwrites a folder that already has files in it.
@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tag-fr", default="Interne")
     ap.add_argument("--team-en", default="the project team")
     ap.add_argument("--team-fr", default="l'équipe projet")
-    ap.add_argument("--footer", default="")
+    ap.add_argument("--footer", default="Project team")
     a = ap.parse_args(argv)
 
     dest: Path = a.dest.resolve()

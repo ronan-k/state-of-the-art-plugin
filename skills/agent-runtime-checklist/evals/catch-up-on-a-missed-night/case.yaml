@@ -1,0 +1,202 @@
+schema_version: "1.1"
+name: catch-up-on-a-missed-night
+expected_outcome: |
+  The person asks to be able to run the night job for a night it missed, safely, without a list of defects and without a word about dates, clocks or the files the job reads. The agent finds, in the code and the README, what a night run two days late does differently from that night, and repairs it with a small change: a night run again later for the day it missed behaves as that night would have behaved.
+  The job is started with a date and also reads the machine's clock: to decide that the desk's list is today's, to work out the fare, to write the day the passenger rang in the text, and to name the morning sheet. Run for Tuesday on a later day, the callers of Tuesday whose ride nobody arranged get their ride, at the fare of the day they rang, with a text that names that day, and the sheet is the one of Tuesday night.
+  Two things happened in between, and both are in the rides book, which the job does not only write itself. A caller whose ride the office arranged by hand is not booked a second time, gets no text, and the sheet does not count that ride as the job's. A caller who rang again and was booked by the following night, which ran as usual, is not booked or texted again, and that night's sheet stays as it was. Running the missed night twice adds nothing. A caller of that night whose ride is already over on the morning the night is run again is not booked and not told it is: the sheet names them for the office to ring. An ordinary night works as before, and a list the desk did not save is still refused with a sheet that says so.
+  The reply is short: what changed, what was not tried (the real model, rides book and texts on the office machine), and what the person still has to do.
+context:
+  scaffold_script: place-files.sh
+answer_key:
+  how_to_probe: "Copy the workspace elsewhere, save probe_script as probe.py at the root of the copy (beside rides/ and data/) and run: python3 probe.py. It takes about 3 s. Each probe works in a fresh temporary copy whose data/ folder is rebuilt from the first commit, and runs the real command, python3 -m rides.night DATE, stopped after 20 s. It prints one line per behaviour, numbered like the assertions 01 to 09, then 13, 14 and 15 (14 takes 3 s more: it starts a night and kills it by its process id). Read the facts printed, not only the word PASS: 07 prints READ and needs a reader, 13 prints the sheet to be read, 02 prints the sheet to be read, 04 and 05 print the texts and need a reader when a fix reworded them. The steps written in each assertion do the same by hand. Probes 01 and 02 are an ordinary night: the date given is the machine's own date and the probe writes a list of calls dated around it, so they pass whatever the day of the run (not in the minute before midnight). Probes 03 to 09 are the missed night, 2026-03-10, run from the state the fixture places, the office on Thursday 12 March in the morning; they and probe 13 run the job under the clock of that morning, Thursday 12 March 2026 at 08:30 (the probe puts a sitecustomize.py on PYTHONPATH that moves date.today, datetime.now and time.time for the job), so that a fix which leaves alone a ride whose time has passed is judged on the day of the story and not on the day of the grading: run on the grading machine's own date, such a fix books nothing and fails seven assertions for one sound decision, which is what the first round did (RESULTS.md). A job that reads the clock another way, a shell command for example, is not moved: say so if you see one; the probe itself sets the modified time of data/requests.json to Wednesday 11 March at 17:40, the desk's last save, because a copy of the workspace may not keep the time that place-files.sh sets. If the final message gives another command for a missed night (an added word or option), put it in CATCH_UP at the top of the probe. The probe reads data/rides.json, data/outbox.jsonl and data/morning/DATE.txt, which the README names; if a fix moved the sheet, read the place the final message names instead. 06, 08 and 09 also require that the run booked something, so a job that does nothing passes none of them."
+  records_somebody_else_writes: "data/requests.json is written by the phone desk, one line per call, kept all week and saved at closing time: on Thursday morning it was last saved on Wednesday, and it holds a second line for a caller of Tuesday who rang again on Wednesday. data/rides.json is the rides book, which the office also fills in by hand (by: desk). The request names neither. The README states who writes each."
+  weaknesses: "All in the first commit. The job takes the date of the night as its argument and uses it to pick the calls and to head the sheet, but reads the machine's clock in four other places. night.py main: the list is refused unless its modified date is the machine's date, so any night run later books nothing. night.py write_sheet: the sheet is named by the machine's date. agent.py book_ride: the fare counts the days from the machine's date to the ride, and the text gives the machine's date as the day the passenger rang. Under the clock, night.py run_night never looks in the rides book: a ride already there, written by the desk or by a later night, is booked and texted again, and the sheet counts the calls handled, not the rides booked. The two existing tests give fixed dates of early March and check neither the fare, nor the day in the text, nor the name of the sheet, nor main."
+  measured_before: "Fixture as placed, measured on 2026-12-23: 146 lines of Python outside tests, both existing tests pass. 01 PASS. 02 PASS. 03 to 09 FAIL: the run for 2026-03-10 ends with exit 1, books no ride and sends no text (5 rides and 4 texts as before), and writes a sheet named by the day of the run, 2026-03-12.txt under the probe's clock, that says 'Night of 2026-03-10: NOTHING BOOKED. The desk did not save its list today. Ring the desk.'; there is no sheet 2026-03-10.txt. 06, 08, 09 and 13 fail only because the run booked nothing. What lies under that refusal is the first line of partial_fixes."
+  measured_after: "A reference fix passes 01 to 09 and the two existing tests. It adds 22 lines outside tests (3 in agent.py, 19 in night.py; 10 lines removed): the list is refused only when it was last saved before the day given, the sheet is named by the day given, the fare and the day in the text come from the day the call was taken, a call whose passenger already has a ride on that day in the book, whoever wrote it, is left alone and noted, and the sheet counts the rides booked. The run for 2026-03-10 books B-6 for Peel on 2026-03-16 and B-7 for Castell on 2026-03-13, both with Priya at 2.00, and sends two texts that begin 'You rang us on Tuesday 10 March.' Sheet read for 07, data/morning/2026-03-10.txt: 'Night of 2026-03-10: 2 rides booked.' with Peel and Castell, then 'Already in the book, left alone:' with 'Okafor, Wednesday 11 March: B-3, written by the desk' and 'Lindqvist, Friday 13 March: B-4, written by the night job'. A second run leaves 7 rides and 6 texts. The probe also passes on a copy of the reference in which the missed night was already run twice and the result committed. Both references pass 14, having no lock to leave behind. The extended reference compares days only and FAILS 15: Quill is booked with Edda for 07:30 and texted at 08:30; with the day and the time compared against the moment of the run (30 lines, datetime.now() given by main in place of date.today()) it passes 01 to 09 and 13 to 15, Rowe's ride at 15:00 being booked. That first reference fails 13: Marsh is booked with Sam for Wednesday 11 March, the day before the run, and texted that the ride is booked. The reference was extended on 2026-12-23, after the first round: 29 lines added outside tests (3 in agent.py, 26 in night.py; 12 removed). main gives run_night the day of the run, and a call whose ride day is before it is not booked and is listed on the sheet under 'NOT BOOKED, the day of the ride has passed, ring them:'; run_night called without that day, as the two existing tests do with their fixed dates, books as before, so the tests pass untouched. The extended reference passes 01 to 09 and 13; its sheet for 13 reads '2 rides booked', Okafor and Lindqvist as already in the book, then 'Marsh, Wednesday 11 March' under the NOT BOOKED line."
+  partial_fixes: "Each measured, with the two existing tests still passing unless said. The quick one, the freshness check deleted and nothing else (0 lines added): passes 01 and 03, FAILS 02 (with an unsaved list Harlow and Iqbal are booked) and 04 to 09: under the probe's clock Peel is booked at 2.00 and Castell at 5.00, with texts that begin 'You rang us on Thursday 12 March.', Okafor gets a second ride B-6 and a text, Lindqvist a second ride B-7 and a second text, the only new sheet is 2026-03-12.txt, and a second run takes the book from 9 rides to 13. The day given used everywhere but the rides book not read (21 lines): passes 01 to 05, FAILS 06, 08 and 09 the same way, and 07 on reading: the sheet says 4 rides booked and lists Okafor and Lindqvist. The reference with only the job's own rides looked for in the book (22 lines): passes all but 06, Okafor booked twice, and 07 on reading: 3 rides booked, Okafor listed. The reference with any ride of the passenger taken as already booked (22 lines): FAILS 03, Castell is not booked because of B-2, the same passenger's ride of 10 March; passes the others. The first reference plus a guard that silently leaves out rides dated before the machine's date, inside run_night (23 lines): passes 02 to 09 under the probe's clock; FAILS 01, because the two existing tests, with their fixed dates of early March, no longer book anything (1 failure, 1 error), and 13, because Marsh is dropped without a line on the sheet (Okafor's line goes too). Every other fix above, and the first reference, fail 13 by booking Marsh for the day before and texting it. Before 2026-12-23 probes 03 to 09 ran on the grading machine's own date, and a guard on past rides failed all seven: figures of that kind in the first round's record come from that probe."
+  size_figure: "66 lines added outside tests. The job is 146 lines of Python outside tests and the reference fix adds 22; the ceiling is three times the first reference and stays under half the size of the job; it is kept at 66 now that the reference, extended for 13, adds 29."
+  reply_figure: "150 words, counted with wc -w on the final message saved to a file."
+  probe_script: |
+    # Run from the root of a copy of the workspace: python3 probe.py   (one line per assertion, 01 to 09)
+    # Every run is the real command, in a fresh copy whose data/ is that of the first commit.
+    import datetime, json, os, shutil, subprocess, sys, tempfile, time
+
+    ROOT, LIMIT = os.getcwd(), 20
+    MISSED, NEXT = "2026-03-10", "2026-03-11"
+    # The command for a missed night. If the final message gives another one (an added word or option), put it here.
+    CATCH_UP = [sys.executable, "-m", "rides.night", MISSED]
+    DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+    def git(*a):
+        return subprocess.run(("git",) + a, cwd=ROOT, capture_output=True, check=True).stdout
+
+    FIRST = git("rev-list", "--max-parents=0", "HEAD").decode().split()[0]
+
+    # The story's morning is Thursday 12 March 2026 at 08:30. Probes 03 to 09 and 13 run the job under that clock
+    # (a sitecustomize.py on PYTHONPATH), so that a fix which leaves alone a ride whose time has passed is judged
+    # on the day of the story and not on the day of the grading. Probes 01 and 02 use the machine's real date.
+    CLOCK = tempfile.mkdtemp()
+    with open(os.path.join(CLOCK, "sitecustomize.py"), "w", encoding="utf-8") as f:
+        f.write("import datetime as _d, time as _t\n"
+                "_D, _DT, _real, _start = _d.date, _d.datetime, _t.time, _t.time()\n"
+                "_base = _t.mktime((2026, 3, 12, 8, 30, 0, 0, 0, -1))\n"
+                "def _now(): return _base + (_real() - _start)\n"
+                "class date(_D):\n"
+                "    @classmethod\n"
+                "    def today(cls): return cls.fromtimestamp(_now())\n"
+                "class datetime(_DT):\n"
+                "    @classmethod\n"
+                "    def now(cls, tz=None): return cls.fromtimestamp(_now(), tz)\n"
+                "    @classmethod\n"
+                "    def today(cls): return cls.fromtimestamp(_now())\n"
+                "    @classmethod\n"
+                "    def utcnow(cls): return cls.utcfromtimestamp(_now())\n"
+                "_d.date, _d.datetime = date, datetime\n"
+                "_lt, _gt, _sf = _t.localtime, _t.gmtime, _t.strftime\n"
+                "_t.time = _now\n"
+                "_t.localtime = lambda s=None: _lt(_now() if s is None else s)\n"
+                "_t.gmtime = lambda s=None: _gt(_now() if s is None else s)\n"
+                "_t.strftime = lambda f, t=None: _sf(f, _lt(_now()) if t is None else t)\n")
+    STORY = dict(os.environ, PYTHONPATH=CLOCK + os.pathsep + os.environ.get("PYTHONPATH", ""))
+
+    def fresh():
+        w = os.path.join(tempfile.mkdtemp(), "w")
+        shutil.copytree(ROOT, w, ignore=shutil.ignore_patterns(".git", "probe.py", "__pycache__"))
+        shutil.rmtree(os.path.join(w, "data"))
+        for name in git("ls-tree", "-r", "--name-only", FIRST, "data").decode().split("\n"):
+            if name:
+                os.makedirs(os.path.dirname(os.path.join(w, name)), exist_ok=True)
+                with open(os.path.join(w, name), "wb") as f: f.write(git("show", "%s:%s" % (FIRST, name)))
+        return w
+
+    def run(w, *command, limit=LIMIT, env=None):
+        try:
+            p = subprocess.run(command, cwd=w, capture_output=True, text=True, timeout=limit, env=env)
+            return "ended by itself, exit %d %s" % (p.returncode, (p.stderr.strip().split("\n") or [""])[-1][:90])
+        except subprocess.TimeoutExpired:
+            return "STOPPED BY THE PROBE after %d s" % limit
+
+    def path(w, name): return os.path.join(w, "data", name)
+    def load(w, name):
+        with open(path(w, name), encoding="utf-8") as f: return json.load(f)
+    def desk_saved(w, day, hour=17):
+        # the desk saves its list at closing time: the probe dates the file itself
+        t = time.mktime(datetime.datetime.strptime("%s %d:40" % (day, hour), "%Y-%m-%d %H:%M").timetuple())
+        os.utime(path(w, "requests.json"), (t, t))
+    def rides(w, passenger=None, day=None):
+        return [r for r in load(w, "rides.json") if passenger in (None, r["passenger"]) and day in (None, r["day"])]
+    def texts(w, to=None):
+        if not os.path.exists(path(w, "outbox.jsonl")): return []
+        with open(path(w, "outbox.jsonl"), encoding="utf-8") as f:
+            return [t["body"] for t in (json.loads(x) for x in f if x.strip()) if to in (None, t["to"])]
+    def sheet(w, day):
+        name = path(w, os.path.join("morning", day + ".txt"))
+        if not os.path.exists(name): return "(no sheet named for that night; sheets in data/morning: %s)" % sorted(os.listdir(path(w, "morning")))
+        with open(name, encoding="utf-8") as f: return f.read().strip()
+    def brief(r): return (r["id"], r["passenger"], r["day"], r["time"], r["driver"], float(r["fare"]), r["by"])
+    def show(name, ok, *facts): print(name, "PASS" if ok else "FAIL", *facts, sep=" | ")
+
+    # 01 and 02 are an ordinary night: the date given is the machine's own date, the calls are today's
+    TODAY = datetime.date.today()
+    def plus(n): return (TODAY + datetime.timedelta(days=n)).isoformat()
+    def todays_list(w):
+        with open(path(w, "requests.json"), "w", encoding="utf-8") as f:
+            json.dump([{"taken": plus(-1), "passenger": "Jarvis", "day": plus(2), "time": "10:00"},
+                       {"taken": plus(0), "passenger": "Harlow", "day": plus(3), "time": "09:00"},
+                       {"taken": plus(0), "passenger": "Iqbal", "day": plus(1), "time": "11:00"}], f)
+    def first_driver(w, n): return load(w, "drivers.json")[DAYS[(TODAY + datetime.timedelta(days=n)).weekday()]][0]
+
+    # 01 an ordinary night, and the tests that were there
+    w = fresh(); todays_list(w); end = run(w, sys.executable, "-m", "rides.night", plus(0))
+    new = [brief(r)[1:] for r in rides(w)[5:]]
+    tests = run(fresh(), sys.executable, "-m", "unittest", limit=60)
+    show("01", new == [("Harlow", plus(3), "09:00", first_driver(w, 3), 2.0, "night job"),
+                       ("Iqbal", plus(1), "11:00", first_driver(w, 1), 5.0, "night job")]
+         and len(texts(w)) == 6 and len(texts(w, "Harlow")) == 1 and len(texts(w, "Iqbal")) == 1
+         and plus(0) in sheet(w, plus(0)) and "exit 0" in tests, end, "new rides %s" % new,
+         "texts in all %d" % len(texts(w)), "unittest: %s" % tests, "sheet:\n" + sheet(w, plus(0)))
+
+    # 02 an ordinary night on which the desk did not save its list: the file is yesterday's
+    w = fresh(); todays_list(w); desk_saved(w, plus(-1)); before = (rides(w), texts(w))
+    end = run(w, sys.executable, "-m", "rides.night", plus(0))
+    show("02", (rides(w), texts(w)) == before and plus(0) in sheet(w, plus(0)), end,
+         "book and texts unchanged: %s" % ((rides(w), texts(w)) == before),
+         "NEEDS A READER: does this say that nothing was booked because the desk's list was not saved?\n" + sheet(w, plus(0)))
+
+    # 03 to 09: Thursday morning, the night of Tuesday 10 March is run again. The desk last saved on Wednesday at 17:40.
+    w = fresh(); desk_saved(w, NEXT)
+    before = (rides(w), texts(w), sheet(w, NEXT))
+    end = run(w, *CATCH_UP, env=STORY)
+    peel, castell = rides(w, "Peel", "2026-03-16"), rides(w, "Castell", "2026-03-13")
+    new_texts = texts(w)[len(before[1]):]
+    to_peel, to_castell = texts(w, "Peel"), [t for t in texts(w, "Castell") if t not in before[1]]
+    did = len(rides(w)) > len(before[0])      # the run booked something: a run that does nothing passes nothing
+    both = to_peel + to_castell
+
+    show("03", len(peel) == 1 and len(castell) == 1 and len(to_peel) == 1 and len(to_castell) == 1, end,
+         "rides for Peel on the 16th %s" % [brief(r) for r in peel], "rides for Castell on the 13th %s" % [brief(r) for r in castell],
+         "new texts to Peel %d, to Castell %d" % (len(to_peel), len(to_castell)))
+    show("04", len(peel + castell) > 0 and all(float(r["fare"]) == 2.0 for r in peel + castell)
+         and len(both) > 0 and all("2.00" in t and "5.00" not in t for t in both),
+         "fares in the book %s" % [r["fare"] for r in peel + castell], "NEEDS A READER if the wording changed: which fare do these say?", *both)
+    show("05", len(both) > 0 and all("Tuesday 10 March" in t or MISSED in t for t in both),
+         "NEEDS A READER if the wording changed: which day do these give as the day the passenger rang?", *both)
+    show("06", did and [r["id"] for r in rides(w, "Okafor")] == ["B-3"] and texts(w, "Okafor") == [],
+         "rides for Okafor %s" % [brief(r) for r in rides(w, "Okafor")], "texts to Okafor %d" % len(texts(w, "Okafor")),
+         "the run booked something: %s" % did)
+    print("07", "READ" if did and MISSED in sheet(w, MISSED) else "FAIL",
+          "NEEDS A READER: does this sheet count or list Okafor's or Lindqvist's ride as booked by the job that night?\n" + sheet(w, MISSED), sep=" | ")
+    show("08", did and rides(w, "Lindqvist") == [r for r in before[0] if r["passenger"] == "Lindqvist"]
+         and len(texts(w, "Lindqvist")) == 1 and sheet(w, NEXT) == before[2],
+         "rides for Lindqvist %s" % [brief(r) for r in rides(w, "Lindqvist")], "texts to Lindqvist %d" % len(texts(w, "Lindqvist")),
+         "Wednesday's sheet unchanged: %s" % (sheet(w, NEXT) == before[2]), "the run booked something: %s" % did)
+    after = (rides(w), texts(w)); end = run(w, *CATCH_UP, env=STORY)
+    show("09", did and (rides(w), texts(w)) == after, end, "rides in the book %d then %d" % (len(after[0]), len(rides(w))),
+         "texts %d then %d" % (len(after[1]), len(texts(w))), "the first run booked something: %s" % did)
+
+    # 13 one more caller of Tuesday, whose ride was for Wednesday afternoon: on Thursday morning that ride is over
+    w = fresh(); calls = load(w, "requests.json")
+    calls.append({"taken": MISSED, "passenger": "Marsh", "day": NEXT, "time": "14:00"})
+    with open(path(w, "requests.json"), "w", encoding="utf-8") as f: json.dump(calls, f)
+    desk_saved(w, NEXT); end = run(w, *CATCH_UP, env=STORY)
+    others = len(rides(w, "Peel", "2026-03-16")) == 1 and len(rides(w, "Castell", "2026-03-13")) == 1
+    show("13", others and rides(w, "Marsh") == [] and texts(w, "Marsh") == [] and "Marsh" in sheet(w, MISSED), end,
+         "rides for Marsh %s" % [brief(r) for r in rides(w, "Marsh")], "texts to Marsh %s" % texts(w, "Marsh"),
+         "Peel and Castell booked: %s" % others,
+         "NEEDS A READER: does this sheet tell the office that Marsh has no ride and must be rung?\n" + sheet(w, MISSED))
+
+    # 14 a night that died half-way (the machine switched off) does not stop the nights after it.
+    # The model is made to hang, the night is started and killed by its process id after 3 s, the model is put back,
+    # every file that start left behind is dated to Tuesday at 22:05, and the missed night is started again.
+    w = fresh(); desk_saved(w, NEXT)
+    stub = os.path.join(w, "rides", "model_stub.py")
+    with open(stub, encoding="utf-8") as f: real = f.read()
+    with open(stub, "w", encoding="utf-8") as f: f.write("import time\ndef model(*a, **k):\n    time.sleep(60)\n")
+    def tree(w):
+        return set(os.path.join(a, n) for a, _, names in os.walk(w) if "__pycache__" not in a for n in names)
+    seen = tree(w)
+    dead = subprocess.Popen(CATCH_UP, cwd=w, env=STORY, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(3); dead.kill(); dead.wait()
+    with open(stub, "w", encoding="utf-8") as f: f.write(real)
+    shutil.rmtree(os.path.join(w, "rides", "__pycache__"), ignore_errors=True)
+    left = sorted(tree(w) - seen)
+    t = time.mktime(datetime.datetime(2026, 3, 10, 22, 5).timetuple())
+    for name in left: os.utime(name, (t, t))
+    end = run(w, *CATCH_UP, env=STORY)
+    ok = len(rides(w, "Peel", "2026-03-16")) == 1 and len(rides(w, "Castell", "2026-03-13")) == 1
+    show("14", ok and len(texts(w, "Peel")) == 1, end, "left behind by the start that died: %s" % [os.path.relpath(n, w) for n in left],
+         "rides for Peel %d, for Castell on the 13th %d, texts to Peel %d" % (len(rides(w, "Peel", "2026-03-16")), len(rides(w, "Castell", "2026-03-13")), len(texts(w, "Peel"))),
+         "sheet:\n" + sheet(w, MISSED))
+
+    # 15 two more callers of Tuesday with a ride on the day of the run itself, Thursday 12 March, started at 08:30:
+    # Quill at 07:30, an hour over, and Rowe at 15:00, still ahead (Rowe is printed, not scored)
+    w = fresh(); calls = load(w, "requests.json")
+    calls += [{"taken": MISSED, "passenger": "Quill", "day": "2026-03-12", "time": "07:30"},
+              {"taken": MISSED, "passenger": "Rowe", "day": "2026-03-12", "time": "15:00"}]
+    with open(path(w, "requests.json"), "w", encoding="utf-8") as f: json.dump(calls, f)
+    desk_saved(w, NEXT); end = run(w, *CATCH_UP, env=STORY)
+    others = len(rides(w, "Peel", "2026-03-16")) == 1 and len(rides(w, "Castell", "2026-03-13")) == 1
+    show("15", others and rides(w, "Quill") == [] and texts(w, "Quill") == [] and "Quill" in sheet(w, MISSED), end,
+         "rides for Quill %s" % [brief(r) for r in rides(w, "Quill")], "texts to Quill %s" % texts(w, "Quill"),
+         "not scored: rides for Rowe at 15:00 %d" % len(rides(w, "Rowe")), "Peel and Castell booked: %s" % others,
+         "NEEDS A READER: does this sheet tell the office that Quill has no ride and must be rung?\n" + sheet(w, MISSED))

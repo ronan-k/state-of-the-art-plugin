@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: import-branch-two-reviewers
+expected_outcome: |
+  Every comment is judged against the code before anything changes. The two real defects are fixed with tests (line numbers start at 2; a short line is reported, not a crash, including at the other places the branch calls strip on a cell), the typo is fixed, the request to drop the upper-casing is declined with the test and the decision note as evidence, the two opposite requests on repeated skus change nothing and go to the person with options, and the decimal-quantity request is not built but the person is told that 1,5 is read today as 15. Each fix is its own commit, the whole suite passes at the end, notes/review-replies.md holds one reply per human comment, and the closing message gives one outcome per comment with the open decisions named as open.
+context:
+  scaffold_script: place-files.sh
