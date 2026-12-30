@@ -3,7 +3,7 @@ name: agent-harness
 description: "Use when an agent build must reach a quality the agent cannot judge in its own work: a whole app or feature built autonomously over hours, a UI that must look and feel good rather than merely work, or any job where \"the tests pass\" is not the same as \"it's done\". Sets up planner, generator and a separate skeptical evaluator that clicks through the live result, a written done-contract (what \"done\" means) before any code (which also keeps fuzzy intent like \"fluid\" or \"wow\" from getting lost between agents), gradable criteria with hard thresholds, state kept in files across a long run, and tells you when the extra cost is worth it. Use it when a long autonomous build keeps coming back \"half-finished\", \"not what I meant\" or declared done while broken. Not for the visual design method itself (anti-slop-ui), LLM features inside your product (agent-patterns), for running several agents in parallel on one repo (parallel-agents), testing as real users would (persona-testing) nor validating the LLM judge of a product feature (llm-evals)."
 ---
 
-Version 0.7 · Updated 2026-12-22 · Status: active · Next review: 2027-03-22
+Version 0.8 · Updated 2026-12-30 · Status: active · Next review: 2027-03-30
 
 # Agent harness: separate the builder from the judge
 
@@ -99,6 +99,7 @@ Two failures look alike from outside: the agent stops at the first obstacle and 
 - **Defend or investigate, don't cave**: when challenged, weigh the challenge on its merits. If the reasoning holds, say so and keep it; if unsure, check; if wrong, name the specific mistake and fix it.
 - **A short progress note about every minute of work**, after a natural step (plan first, then findings and changes of direction), so a person can redirect early. Skip it when nothing changed.
 - **For a long task, give a measured target and forbid the shortcuts** (reported practice, one source). Example shape: "median build time under one minute and the slowest of twenty under two". List what does not count: removing retries, widening timeouts, skipping tests, caching what the real run will not have. Stop only when the target holds on three consecutive runs, and end with a before-and-after report with the command that produced each number. The shortcut list matters most: an agent given only a number will find the cheapest way to reach it.
+- **Stop the loop that keeps going after it passed** (one preprint, small open models on bug-fix benchmarks, not measured on frontier models). Agents often rerun and poke at a patch that already passes, and resubmit it unchanged. A harness rule, "the same patch has passed its own tests twice, so stop", saved about 23% of inference cost for about one point fewer tasks solved (not shown to be harmless), while asking the agent in its prompt to stop saved little. It hurt where the agent often improves a patch after its first pass, so replay it on your own recorded runs before turning it on. It only ends the generation loop: the outside check of section 11 still decides what is done.
 
 ## 9. Start a build in four passes, restart instead of repairing
 A sequence reported by one practitioner for building a product with an agent; use it as a default to test, not as proven.
