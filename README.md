@@ -259,7 +259,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `forms-ux` | 5d. Interfaces: forms | 0.3 | active | 2026-12-08 | 2027-03-08 |
 | `ui-motion` | 5e. Interfaces: motion | 0.5 | active | 2026-12-19 | 2027-03-08 |
 | `accessibility` | 5f. Interfaces: accessibility | 0.3 | active | 2026-12-08 | 2027-03-08 |
-| `agent-harness` | 2b. Agent dev method: builder and judge | 0.7 | active | 2026-12-22 | 2027-03-22 |
+| `agent-harness` | 2b. Agent dev method: builder and judge | 0.8 | active | 2026-12-30 | 2027-03-30 |
 | `parallel-agents` | 2c. Agent dev method: parallel agents | 0.7 | active | 2026-12-29 | 2027-03-21 |
 | `persona-testing` | 10b. Testing: as real users | 0.7 | active | 2026-12-29 | 2027-03-21 |
 | `agent-ux` | 5g. Interfaces: agent experiences | 0.9 | active | 2026-12-29 | 2027-01-07 |
@@ -546,3 +546,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-27 (owner request): the library is public, so it is now agnostic by rule (2.12) and checked in CI; examples and one eval case made neutral, and a company name, domain and brand colours replaced by placeholders in the story template. `voice-agent` 0.3, `story-explainer` 0.2. Version 0.38.0.
 - 2026-12-29 (owner request): the library is open to contributions. Every skill ends with an invitation to send a fix as a pull request (rule 2.13), with `CONTRIBUTING.md` and a pull request template. The README names the author, credits the contributor of `story-explainer` and gives the real install command. No change to any skill's method. Version 0.38.1.
 - 2026-12-29 (owner request): merged `main` into the unification branch, nothing dropped: `blind-review` 0.4, `voice-agent` 0.3, `llm-evals` 0.7 and the contribution section of every skill come in. `e2e-testing` 0.6, `parallel-agents` 0.7, `persona-testing` 0.7 and `claude-code-fundamentals` 0.10 carry the additions of both sides. New Credits section and `THIRD_PARTY_NOTICES.md`: the build-method skills adapt Compound Engineering (MIT), which the library had not said. 53 skills. `agent-ux` 0.9 joins the component library of 0.4 and the method of 0.8. Evals not rerun after the merge. Version 0.40.0.
+- 2026-12-30 (watch): `agent-harness` 0.8: a harness rule that ends a loop once the same patch has passed its tests twice, with what it saved and where it hurt (one preprint; no new eval run, so the effect with this skill is not measured). Version 0.40.1.
