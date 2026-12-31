@@ -74,7 +74,7 @@ For a skill that guards a discipline, see `references/pressure-and-loopholes.md`
 
 ### A skill, or a whole pack, that does not help
 
-A similar overall score can hide tasks rescued and tasks broken, so compare task by task. Then find which of three links is weak before editing, because strengthening one that already works adds text and cost for nothing:
+A similar overall score can hide tasks rescued and tasks broken, so compare task by task. Then find which of three links is weak before editing, because strengthening one that already works may add text and cost without improving results:
 
 | Question, answered from the transcripts | If no, fix |
 |---|---|
