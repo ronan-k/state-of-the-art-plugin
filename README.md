@@ -280,7 +280,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `plan` | 2d. Agent dev method: planning | 0.3 | active | 2026-12-21 | 2027-03-21 |
 | `execute-plan` | 2e. Agent dev method: execution | 0.2 | active | 2026-12-21 | 2027-01-20 |
 | `debug` | 2f. Agent dev method: debugging | 0.3 | active | 2026-12-22 | 2027-01-20 |
-| `verify-before-done` | 2g. Agent dev method: completion | 0.3 | to verify | 2026-12-21 | 2027-01-20 |
+| `verify-before-done` | 2g. Agent dev method: completion | 0.4 | to verify | 2026-12-31 | 2027-01-20 |
 | `handoff` | 2h. Agent dev method: continuity | 0.2 | active | 2026-12-21 | 2027-01-20 |
 | `capture-learning` | 2i. Agent dev method: learning | 0.2 | active | 2026-12-21 | 2027-01-20 |
 | `session-retro` | 2j. Agent dev method: retrospective | 0.2 | active | 2026-12-22 | 2027-01-20 |
@@ -291,7 +291,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `review-diff` | 13b. Shipping: reviewing a diff | 0.4 | to verify | 2026-12-22 | 2027-01-20 |
 | `address-review-feedback` | 13c. Shipping: answering review | 0.3 | active | 2026-12-21 | 2027-01-20 |
 | `commit-and-pr` | 13d. Shipping: commits and PRs | 0.3 | active | 2026-12-22 | 2027-01-20 |
-| `write-skill` | 14. Skills and MCP | 0.2 | active | 2026-12-22 | 2027-01-20 |
+| `write-skill` | 14. Skills and MCP | 0.3 | active | 2026-12-31 | 2027-01-20 |
 | `explain` | 18c. Explaining code and history | 0.5 | active | 2026-12-22 | 2027-01-20 |
 | `plain-writing` | 21. Writing | 0.2 | active | 2026-12-22 | 2027-01-20 |
 | `office-documents` | 22. Office documents | 0.1 | to verify | 2026-12-19 | 2027-01-18 |
@@ -547,3 +547,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-29 (owner request): the library is open to contributions. Every skill ends with an invitation to send a fix as a pull request (rule 2.13), with `CONTRIBUTING.md` and a pull request template. The README names the author, credits the contributor of `story-explainer` and gives the real install command. No change to any skill's method. Version 0.38.1.
 - 2026-12-29 (owner request): merged `main` into the unification branch, nothing dropped: `blind-review` 0.4, `voice-agent` 0.3, `llm-evals` 0.7 and the contribution section of every skill come in. `e2e-testing` 0.6, `parallel-agents` 0.7, `persona-testing` 0.7 and `claude-code-fundamentals` 0.10 carry the additions of both sides. New Credits section and `THIRD_PARTY_NOTICES.md`: the build-method skills adapt Compound Engineering (MIT), which the library had not said. 53 skills. `agent-ux` 0.9 joins the component library of 0.4 and the method of 0.8. Evals not rerun after the merge. Version 0.40.0.
 - 2026-12-30 (watch): `agent-harness` 0.8: a harness rule that ends a loop once the same patch has passed its tests twice, with what it saved and where it hurt (one preprint; no new eval run, so the effect with this skill is not measured). Version 0.40.1.
+- 2026-12-31 (watch): `verify-before-done` 0.4: a request with several requirements gets a numbered list before the work and one check per line at the end. `write-skill` 0.3: the procedure carries the skill, checks must be runnable, and a skill that does not help is diagnosed by loading, following and requirement coverage before editing (two preprints; no new eval run, so the effect with these skills is not measured). Version 0.40.2.
