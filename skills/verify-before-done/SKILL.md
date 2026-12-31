@@ -3,11 +3,17 @@ name: verify-before-done
 description: "Use whenever you are about to say work is done, fixed, passing, deployed or ready (in a message, a commit, a PR, a ticket or a report): run the command or observe the behaviour that proves the claim in this session, read the actual output, and report exactly what was and was not verified. Not for building a separate judge for work the agent cannot grade itself (agent-harness), the testing method itself (test-first, e2e-testing) nor reviewing someone's diff (review-diff)."
 ---
 
-Version 0.3 · Updated 2026-12-21 · Status: to verify · Next review: 2027-01-20
+Version 0.4 · Updated 2026-12-31 · Status: to verify · Next review: 2027-01-20
 
 # Verify before done: evidence first, claim second
 
 "Should work now" is the most expensive sentence an agent writes. The person relies on it, ships on it, and finds out later. The rule is simple: **no completion claim without fresh evidence from this session that proves that exact claim.**
+
+## 0. A request with several requirements: list them before the work
+
+The check at the end can only cover what is still in view. When a request, issue or spec asks for more than one thing, write the requirements as a numbered list **before** changing anything, in the person's words and with their exact values, including the ones phrased in passing ("and keep the old export working"). Add to the list when the request changes. Before the claim, give each line its own check and result: passed, failed, not verified or not done. Tests written from the part you understood first pass while the rest of the request is missing, and the more requirements there are, the likelier that is.
+
+A single-requirement fix needs no list.
 
 ## 1. The gate
 

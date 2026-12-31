@@ -3,7 +3,7 @@ name: write-skill
 description: "Use when creating, editing, splitting, merging or testing an agent skill (a SKILL.md with optional reference files and scripts), including fixing a skill that does not trigger or is ignored: decide whether a skill is the right container, write a description that triggers on the user's real wording and names its closest neighbour, keep the body to what the base model does not know, split detail into files, and test it against scenarios run with and without the skill. Not for one lesson or fact (capture-learning), why a session misused skills overall (session-retro) nor reviewing any other document (challenge-audit)."
 ---
 
-Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
+Version 0.3 · Updated 2026-12-31 · Status: active · Next review: 2027-01-20
 
 # Write a skill: trigger right, say only what is missing, prove it helps
 
@@ -52,6 +52,7 @@ The description is the only part always in context, and the agent decides from i
 - **One default, one escape hatch.** A menu of five equivalent tools makes the agent choose at random; name the one to use and the case where it does not fit.
 - **One term per thing**, used throughout. Synonyms read as different things.
 - **Numbered sections, a success criterion, an out-of-scope section** pointing to neighbours.
+- **Put the effort into the procedure**: ordered steps saying what to inspect, what to change and how to confirm it. Every check or command the skill asks for has to run where the agent works; try it there, since an impossible check cannot guide or stop anything. Say what to do when a check fails. When cutting, cut examples before steps.
 - **Short.** Keep the main file well under about 200 lines; move detail, long examples and reference tables into files the main file names and says when to read. Link every such file directly from the main file: a file reached only through another reference tends to be skimmed, not read. Give a long reference a contents list at the top.
 - **Scripts** for deterministic steps the model would otherwise redo by hand each time; keep them small and documented. Say whether to run a script or read it. Have it handle its own error cases with a message that names the fix, and call it through its interpreter (`bash scripts/x.sh`), since packaging can drop the executable bit.
 - **Examples**: one complete, real one beats several thin ones. Avoid examples so specific they narrow exploration; vary them if you give several.
@@ -70,6 +71,18 @@ The full procedure, the case folder layout and the result record are in `referen
 7. **Wording check, cheap.** Before a full rerun, try a single contested sentence on its own: several fresh one-shot runs with it, several without, in the real surrounding context. If the runs without it do not show the failure, do not add the sentence. If runs with it scatter into different readings, tighten the form before adding words.
 
 For a skill that guards a discipline, see `references/pressure-and-loopholes.md` for building the pressure case and closing the excuses it reveals.
+
+### A skill, or a whole pack, that does not help
+
+A similar overall score can hide tasks rescued and tasks broken, so compare task by task. Then find which of three links is weak before editing, because strengthening one that already works adds text and cost for nothing:
+
+| Question, answered from the transcripts | If no, fix |
+|---|---|
+| Was the relevant skill loaded? | the description, and links from the skill that runs first |
+| Did the agent do the steps? | the step's form (table above), and whether it is feasible here |
+| Did its checks cover every requirement of the task? | have the skill list the requirements first and check each at the end |
+
+Following the steps is not the same as succeeding: a run can obey a method perfectly and verify only half of the request.
 
 ## 6. Maintain
 
