@@ -3,7 +3,7 @@ name: optimize-metric
 description: "Use when a working system must get measurably better on a named metric (latency, throughput, memory, bundle size, cost per request, token spend, build or test time, an eval score, conversion) and the win must be proven rather than assumed: define the metric and the workload, measure a baseline with its noise, attribute where the cost goes, try one change at a time, keep only changes that beat the noise, and guard the other metrics. Not for something broken (debug), quality of LLM outputs as a discipline (llm-evals), database schema changes (database-migrations) nor front-end feel measured as a user (persona-testing)."
 ---
 
-Version 0.2 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
+Version 0.3 · Updated 2027-01-01 · Status: active · Next review: 2027-04-01
 
 # Optimise a metric: measure, attribute, change one thing, keep winners
 
@@ -30,11 +30,14 @@ Start from a clean tree, so the baseline describes a known state.
 
 Real gains lost in the noise are a reason for more runs or a bigger sample, never for a lower threshold.
 
+**When the metric is the cost of an agent or model calls**, read `references/model-cost.md` first: token counts are not the bill.
+
 ## 3. Attribute before changing
 
 Find where the cost actually goes: a profiler, tracing, query plans, flame graphs, bundle analysis, token accounting per step. Rank the contributors. Work on the biggest one; a 50% gain on 2% of the time is 1%.
 
 - **Prefer the cheapest step that would change what gets built.** A locating measurement (per-stage timing, a query count) usually costs less than implementing a guess. While one is available and would settle whether an idea is worth trying, take it first. If it would settle the question but cannot be obtained, stop and report the blocker instead of implementing blind.
+- **Ask an agent for the ranked list before any code**: candidate changes with expected gain and what each one costs or risks, and no edits yet. Have it drop what someone is already changing or has changed but not released (open branches, recent commits), then pick the ones to do.
 - **Write the forecast before the experiment**: expected effect with units, the evidence behind it, and the upper bound the measured share allows. "Unknown" is an honest forecast if it names the cheapest measurement that would resolve it. Never rebuild a forecast from the result afterwards.
 - **Rank ideas** by expected gain, confidence, cost to try and risk to behaviour, not by a gut priority label. A short list of supported ideas beats a long list of guesses.
 - **After a kept change the shares have moved.** Re-attribute before choosing the next idea when the old profile can no longer say which one is worth it.

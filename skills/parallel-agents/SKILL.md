@@ -3,7 +3,7 @@ name: parallel-agents
 description: "Use when several coding agents work at the same time on one product or repository (for example console, mobile app, server and demo moving in parallel), or when deciding whether to: picking subagents vs separate sessions vs a scripted fan-out vs agent teams vs one machine per agent, isolating files, ports and databases, splitting ownership so agents never edit the same files, writing the shared interface contract (API, types, events) before they start, merge order, steering, and the cost of a multi-agent run. Use it when parallel agents overwrite each other, fight over a dev server or database, drift apart on an interface, or burn tokens. Not for agents inside your product and whether that feature needs several (agent-patterns), how to write a safe migration (database-migrations), the builder/evaluator split and its done-contract (agent-harness) nor for day-to-day basics and cost habits with one agent (claude-code-fundamentals)."
 ---
 
-Version 0.7 · Updated 2026-12-29 · Status: active · Next review: 2027-03-21
+Version 0.8 · Updated 2027-01-01 · Status: active · Next review: 2027-04-01
 
 # Running agents in parallel
 
@@ -23,6 +23,8 @@ Teams are best for research, review, new modules each owned by one teammate, and
 
 Whether more than one agent pays at all follows the three cases in `agent-patterns` ("One agent or several"). Applied to a repository: parallelize independent deliverables, never one feature split by role; an outside judge is the exception (`agent-harness`).
 
+**Expect little from extra agents on one build, and price it.** In one study of agents building repositories, subagents added a few points over a single agent at about three times the cost, with more gain on the hard tasks and more broken code where the parts were coupled. Agents working alone often stopped as soon as their own checks passed, so where a working reference program can be run, first try the cheap fix: tell the single agent to probe it before finishing. Once progress on a long run had slowed, a fresh session advanced faster at first than resuming, though final results usually ended close. Few runs per setup: a reason to measure on your own task, not a constant.
+
 ## 2. Isolate everything an agent touches
 - **Files**: one worktree per agent (`claude --worktree <name>`, or `isolation: worktree` in a subagent definition). Add `.claude/worktrees/` to `.gitignore`. A worktree is a fresh checkout: install dependencies there, and list gitignored files it needs (such as `.env`) in `.worktreeinclude`.
 - **Ports**: give each agent its own range (agent 1: 3100-3199, agent 2: 3200-3299…) through an env file in its worktree.
@@ -33,6 +35,8 @@ Whether more than one agent pays at all follows the three cases in `agent-patter
 - Each agent owns **a set of files** (a package, a layer, a screen). Two agents editing the same file overwrite each other.
 - Size tasks as self-contained deliverables (a function, a screen, a test file). Aim for 5-6 tasks per teammate so the lead can reassign.
 - Start with **3-5 agents**. Three focused agents often beat five scattered ones; coordination overhead grows with each one.
+
+- **Coupled work does not split.** When two tasks change the same logic, give them one owner or run one after the other. In one study of pairs of agents on shared code, merging parallel patches afterwards (by git or by a model) recovered little, telling each agent that a peer existed barely helped, and messages were often read only after the first edit. If agents must share code, have them agree who owns the contested part and read their messages before editing it.
 
 ## 4. Write the interface contract first
 Before parallel work starts, one agent (or you) writes and **commits to the main branch** the interface the others build against:
