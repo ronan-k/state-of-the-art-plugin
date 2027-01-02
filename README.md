@@ -259,7 +259,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `forms-ux` | 5d. Interfaces: forms | 0.3 | active | 2026-12-08 | 2027-03-08 |
 | `ui-motion` | 5e. Interfaces: motion | 0.5 | active | 2026-12-19 | 2027-03-08 |
 | `accessibility` | 5f. Interfaces: accessibility | 0.3 | active | 2026-12-08 | 2027-03-08 |
-| `agent-harness` | 2b. Agent dev method: builder and judge | 0.8 | active | 2026-12-30 | 2027-03-30 |
+| `agent-harness` | 2b. Agent dev method: builder and judge | 0.9 | active | 2027-01-02 | 2027-03-30 |
 | `parallel-agents` | 2c. Agent dev method: parallel agents | 0.7 | active | 2026-12-29 | 2027-03-21 |
 | `persona-testing` | 10b. Testing: as real users | 0.7 | active | 2026-12-29 | 2027-03-21 |
 | `agent-ux` | 5g. Interfaces: agent experiences | 0.9 | active | 2026-12-29 | 2027-01-07 |
@@ -279,7 +279,7 @@ Packs published by others (not benchmarked here) that cover what our skills deli
 | `product-strategy` | 1a. Product: direction | 0.5 | active | 2026-12-22 | 2027-01-20 |
 | `plan` | 2d. Agent dev method: planning | 0.3 | active | 2026-12-21 | 2027-03-21 |
 | `execute-plan` | 2e. Agent dev method: execution | 0.2 | active | 2026-12-21 | 2027-01-20 |
-| `debug` | 2f. Agent dev method: debugging | 0.3 | active | 2026-12-22 | 2027-01-20 |
+| `debug` | 2f. Agent dev method: debugging | 0.4 | active | 2027-01-02 | 2027-01-20 |
 | `verify-before-done` | 2g. Agent dev method: completion | 0.4 | to verify | 2026-12-31 | 2027-01-20 |
 | `handoff` | 2h. Agent dev method: continuity | 0.2 | active | 2026-12-21 | 2027-01-20 |
 | `capture-learning` | 2i. Agent dev method: learning | 0.2 | active | 2026-12-21 | 2027-01-20 |
@@ -549,3 +549,4 @@ Otherwise it stays in the backlog, with a note on what is missing.
 - 2026-12-30 (watch): `agent-harness` 0.8: a harness rule that ends a loop once the same patch has passed its tests twice, with what it saved and where it hurt (one preprint; no new eval run, so the effect with this skill is not measured). Version 0.40.1.
 - 2026-12-31 (watch): `verify-before-done` 0.4: a request with several requirements gets a numbered list before the work and one check per line at the end. `write-skill` 0.3: the procedure carries the skill, checks must be runnable, and a skill that does not help is diagnosed by loading, following and requirement coverage before editing (two preprints; no new eval run, so the effect with these skills is not measured). Version 0.40.2.
 - 2027-01-01 (watch): `parallel-agents` 0.8: what extra agents add on one build and what they cost, and why coupled work gets one owner or runs in sequence. `optimize-metric` 0.3: ranked candidates before any edit, and how to compare the cost of agent setups (three preprints and one practitioner post; no new eval run, so the effect with these skills is not measured). Version 0.40.3.
+- 2027-01-02 (watch): `debug` 0.4: the reporter's explanation of a bug is checked against the code before any edit. `agent-harness` 0.9: checks the builder never sees, and a full recheck of every revision (two preprints; no new eval run, so the effect with these skills is not measured). Version 0.40.4.

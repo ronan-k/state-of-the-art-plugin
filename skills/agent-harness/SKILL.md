@@ -3,7 +3,7 @@ name: agent-harness
 description: "Use when an agent build must reach a quality the agent cannot judge in its own work: a whole app or feature built autonomously over hours, a UI that must look and feel good rather than merely work, or any job where \"the tests pass\" is not the same as \"it's done\". Sets up planner, generator and a separate skeptical evaluator that clicks through the live result, a written done-contract (what \"done\" means) before any code (which also keeps fuzzy intent like \"fluid\" or \"wow\" from getting lost between agents), gradable criteria with hard thresholds, state kept in files across a long run, and tells you when the extra cost is worth it. Use it when a long autonomous build keeps coming back \"half-finished\", \"not what I meant\" or declared done while broken. Not for the visual design method itself (anti-slop-ui), LLM features inside your product (agent-patterns), for running several agents in parallel on one repo (parallel-agents), testing as real users would (persona-testing) nor validating the LLM judge of a product feature (llm-evals)."
 ---
 
-Version 0.8 · Updated 2026-12-30 · Status: active · Next review: 2027-03-30
+Version 0.9 · Updated 2027-01-02 · Status: active · Next review: 2027-03-30
 
 # Agent harness: separate the builder from the judge
 
@@ -124,6 +124,7 @@ A written rule such as "run the tests before you say done" is context, and agent
 - **A text check is a weak second layer.** Scanning the closing message for "all tests pass" or "looks good" with no evidence beside it catches sloppy claims but misses flat ones; use it to prompt a verification run, not as the verdict.
 - **Cheap structural checks beat opinions**: new public symbols with no caller, files the plan named but the diff never touched, tests that pass but don't import the changed module. Report them as advisory first; make them blocking once the false-positive rate is known.
 - **Grade from outside the agent.** The harness that scores the run (compiles, matches a reference on fresh inputs, reaches the target) must not be editable by the agent, and the agent's own report is never counted.
+- **Keep checks the builder never sees, and recheck every revision.** In one preprint on bug-fix tasks, agents asked outright whether their patch was right did barely better than endorsing everything, and the tests they wrote and ran themselves filtered poorly. Independent behaviour checks, hidden from them, withheld about a third of the false claims without losing a correct one, and many still got through. Revising after a rejection fixed as many patches as it broke in the sample studied, so a revised patch goes through the whole gate again. Small study (24 issues, Python): treat the sizes as indicative.
 - A verification step can be packaged as a skill and chained at the end of the skills that produce work, so it runs without being remembered; add team-wide gates only once the chain stops changing.
 
 ## 12. Prune the harness when the model improves

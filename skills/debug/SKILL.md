@@ -3,7 +3,7 @@ name: debug
 description: "Use when something fails or behaves wrong (a bug, a failing or flaky test, an error in logs, a slow path, a build that breaks) and before proposing any fix: reproduce it, read the evidence, form one hypothesis at a time, prove the root cause, fix it with a regression test, and know when to step back after repeated failed fixes. Not for planned feature work (execute-plan), measured performance tuning of a working system (optimize-metric), flaky end-to-end browser test specifics (e2e-testing) nor why an agent session went badly (session-retro)."
 ---
 
-Version 0.3 · Updated 2026-12-22 · Status: active · Next review: 2027-01-20
+Version 0.4 · Updated 2027-01-02 · Status: active · Next review: 2027-01-20
 
 # Debug: find the cause before touching the code
 
@@ -13,6 +13,7 @@ The expensive debugging failure is not slowness, it is a confident fix for the w
 
 - Get the exact failure: command, input, environment, full error and stack, first occurrence. Read error messages to the end; they often name the cause.
 - If the bug came as a ticket, read the whole thread and weigh the latest comments most: they often carry narrowed scope, new repro steps or a fix that already failed. If the person says they have been stuck on it, ask what they tried before you repeat it.
+- **The reporter's explanation is a claim, not a spec.** "It fails because X does Y" mixes a symptom, which you reproduce, with an account of the code, which you check. Before the first edit, find the lines that confirm or refute that account and say which it is. If they refute it, say so with the file and line, and do not change the code so that the account becomes true. In one preprint, most coding agents acted on false claims of this kind even after reading the line that disproved them, and one sentence asking them to check the message against the repository first raised correct handling to nearly all cases, at the cost of acting slightly less often on true claims (Python scenarios, not measured with this skill).
 - Reproduction is done when you hold one named, repeatable check (test, script, request, CLI run) that you have run and seen fail on the reported symptom, not on some error nearby. That check is the instrument for every later step. Reading the code and "seeing the problem" is not reproduction.
 - Cannot build such a check? Say what you tried and what is missing, and ask for the environment, a captured artifact or leave to proceed on observation alone. Do not start theorising as if it had reproduced.
 - Intermittent? Run it many times to get a failure rate, then compare a pass and a fail one variable at a time (data, test order, parallelism, timing, environment) until one difference decides the outcome.
